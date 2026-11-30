@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
+import { isNoticeActive } from "@/lib/notice-period";
 
 const navItems = [
   { label: "市政情報",     ruby: "しせいじょうほう",     href: "/shisei" },
@@ -17,12 +18,14 @@ const navItems = [
 type FontSize = "normal" | "large" | "xlarge";
 type AlertLevel = "emergency" | "important" | "info";
 
-const ALERTS: { id: string; level: AlertLevel; text: string; href?: string }[] = [
+// until: 掲載終了日（日本時間・この日の終わりまで表示）。過ぎると自動で非表示になる。
+const ALERTS: { id: string; level: AlertLevel; text: string; href?: string; until?: string }[] = [
   {
     id: "shiminzei-3ki-r8-11-13",
     level: "info",
     text: "【市民税・県民税 第3期】令和8年度 普通徴収の第3期 納期限は11月28日（金）です。お忘れなくお手続きください。",
     href: "/news/r8-shiminzei-3ki",
+    until: "2026-11-28",
   },
 ];
 
@@ -42,6 +45,9 @@ export default function SiteHeader({ current }: { current?: string }) {
   const [searchQuery, setSearchQuery] = useState("");
   // alertId → dismiss した UNIX ミリ秒 のマップ
   const [dismissedMap, setDismissedMap] = useState<Record<string, number>>({});
+  // 掲載期間の判定は表示する端末の日付で行う（読み込み後に確定）
+  const [alertsReady, setAlertsReady] = useState(false);
+  useEffect(() => { setAlertsReady(true); }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -196,7 +202,8 @@ export default function SiteHeader({ current }: { current?: string }) {
         </div>
       </nav>
       {/* アラートバー */}
-      {ALERTS.filter(a => {
+      {alertsReady && ALERTS.filter(a => {
+        if (!isNoticeActive(a.until)) return false;
         const ts = dismissedMap[a.id];
         return !ts || Date.now() - ts >= ALERT_DISMISS_TTL;
       }).map(alert => (
