@@ -16,13 +16,13 @@ export default function Sidebar() {
         <div className="population-box">
           <table>
             <tbody>
-              <tr><td>総人口</td><td>35,189人</td></tr>
-              <tr><td>男性</td><td>17,207人</td></tr>
+              <tr><td>総人口</td><td>35,187人</td></tr>
+              <tr><td>男性</td><td>17,205人</td></tr>
               <tr><td>女性</td><td>17,982人</td></tr>
-              <tr><td>世帯数</td><td>14,496世帯</td></tr>
+              <tr><td>世帯数</td><td>14,495世帯</td></tr>
             </tbody>
           </table>
-          <p className="population-note">令和8年11月1日現在（住民基本台帳）</p>
+          <p className="population-note">令和8年12月1日現在（住民基本台帳）</p>
         </div>
       </div>
 
