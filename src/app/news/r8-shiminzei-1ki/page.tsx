@@ -49,9 +49,9 @@ export default function Page() {
               <tbody>
                 {[
                   ["第1期", "令和8年7月31日（金）"],
-                  ["第2期", "令和8年9月30日（火）"],
-                  ["第3期", "令和8年11月28日（金）"],
-                  ["第4期", "令和9年2月27日（金）"],
+                  ["第2期", "令和8年9月30日（水）"],
+                  ["第3期", "令和8年11月30日（月）"],
+                  ["第4期", "令和9年3月1日（月）"],
                 ].map(([kigo, date]) => (
                   <tr key={kigo}>
                     <td style={{ border: "1px solid #ccc", padding: "6px 10px", textAlign: "center", fontWeight: "bold", background: kigo === "第1期" ? "#fffbf0" : undefined }}>{kigo}</td>

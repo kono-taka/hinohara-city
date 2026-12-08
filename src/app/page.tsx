@@ -24,7 +24,7 @@ const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
   { date: "2026.11.13", tag: "info",      label: "お知らせ",   text: "令和8年第4回 市議会定例会（12月定例会）の開催について（12月3日開会）",                 href: "/news/r8-gikai-4kai-teireikai" },
-  { date: "2026.11.13", tag: "info",      label: "お知らせ",   text: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月28日）",                 href: "/news/r8-shiminzei-3ki" },
+  { date: "2026.11.13", tag: "info",      label: "お知らせ",   text: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月30日）",                 href: "/news/r8-shiminzei-3ki" },
   { date: "2026.11.06", tag: "info",      label: "お知らせ",   text: "令和8年度 市内里芋直売所が開設されました",   href: "/news/r8-satoimo-chokubai" },
   { date: "2026.10.30", tag: "info",      label: "お知らせ",   text: "令和8年第3回 市議会定例会（9月定例会）会議録の公開について",   href: "/news/r8-gikai-3kai-kaigiroku" },
   { date: "2026.10.23", tag: "info",      label: "お知らせ",   text: "令和8年度 落花生・里芋 秋の農産物直売所のご案内",   href: "/news/r8-rakkasei-chokubai" },
@@ -128,7 +128,7 @@ export default function Home() {
       {/* 緊急情報バー */}
       <div className="notice-bar">
         <span className="notice-label">お知らせ</span>
-        <a href="/news/r8-shiminzei-3ki">【市民税・県民税 第3期】令和8年度 普通徴収 第3期の納期限は11月28日（金）です。お早めにお手続きください。</a>
+        <a href="/news/r8-shiminzei-3ki">【市民税・県民税 第4期】令和8年度 普通徴収 第4期の納期限は令和9年3月1日（月）です。お早めにお手続きください。</a>
       </div>
 
       <div className="main-container">

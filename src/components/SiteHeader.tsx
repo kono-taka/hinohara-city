@@ -21,7 +21,7 @@ const ALERTS: { id: string; level: AlertLevel; text: string; href?: string }[] =
   {
     id: "shiminzei-3ki-r8-11-13",
     level: "info",
-    text: "【市民税・県民税 第3期】令和8年度 普通徴収の第3期 納期限は11月28日（金）です。お忘れなくお手続きください。",
+    text: "【市民税・県民税 第4期】令和8年度 普通徴収の第4期 納期限は令和9年3月1日（月）です。お忘れなくお手続きください。",
     href: "/news/r8-shiminzei-3ki",
   },
 ];

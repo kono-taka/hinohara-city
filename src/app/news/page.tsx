@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "お知らせ・新着情報", descri
 
 const allNews = [
   { date: "2026.11.13", tag: "info", label: "お知らせ", text: "令和8年第4回 市議会定例会（12月定例会）の開催について（12月3日開会）", dept: "議会事務局", href: "/news/r8-gikai-4kai-teireikai" },
-  { date: "2026.11.13", tag: "info", label: "お知らせ", text: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月28日）", dept: "税務課", href: "/news/r8-shiminzei-3ki" },
+  { date: "2026.11.13", tag: "info", label: "お知らせ", text: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月30日）", dept: "税務課", href: "/news/r8-shiminzei-3ki" },
   { date: "2026.11.06", tag: "info", label: "お知らせ", text: "令和8年度 市内里芋直売所が開設されました", dept: "農林振興課", href: "/news/r8-satoimo-chokubai" },
   { date: "2026.10.30", tag: "info", label: "お知らせ", text: "令和8年第3回 市議会定例会（9月定例会）会議録の公開について", dept: "議会事務局", href: "/news/r8-gikai-3kai-kaigiroku" },
   { date: "2026.10.23", tag: "info", label: "お知らせ", text: "令和8年度 落花生・里芋 秋の農産物直売所のご案内", dept: "農林振興課", href: "/news/r8-rakkasei-chokubai" },
