@@ -131,7 +131,7 @@ export default function HikingPage() {
                 }}>{c.difficulty}</span>
               </div>
 
-              <table className="content-table" style={{ marginBottom: 12 }}>
+              <table className="content-table content-table--pairs" style={{ marginBottom: 12 }}>
                 <tbody>
                   <tr>
                     <th style={{ width: 100 }}>最高地点</th><td>{c.peak}</td>

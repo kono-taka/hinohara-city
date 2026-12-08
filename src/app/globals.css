@@ -509,6 +509,23 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 }
 .content-table td { padding: 8px 12px; border: 1px solid var(--border-light); line-height: 1.7; }
 
+/* 1行に「見出し・値」を2組並べる表：スマホでは1組ずつ縦に並べる */
+@media (max-width: 600px) {
+  .content-table--pairs,
+  .content-table--pairs tbody { display: block; }
+  .content-table--pairs {
+    border-top: 1px solid var(--border-light);
+    border-left: 1px solid var(--border-light);
+  }
+  .content-table--pairs tr { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); }
+  .content-table--pairs th,
+  .content-table--pairs td {
+    display: block; width: auto !important; min-width: 0;
+    white-space: normal; overflow-wrap: anywhere;
+    border-width: 0 1px 1px 0;
+  }
+}
+
 /* ===== 議会 ===== */
 .council-member-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
 .council-member-card {
