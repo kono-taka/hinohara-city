@@ -47,9 +47,9 @@ export default function Page() {
 
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "var(--radius-sm)" }}>
             <strong>相談窓口</strong>　市役所1階 福祉課<br />
-            電話番号は各制度のページに掲載しています。
+            電話：0100-88-1120
           </div>
-          <PageInfo department="福祉課" updated="令和8年11月23日" />
+          <PageInfo department="福祉課" tel="0100-88-1120" updated="令和8年11月23日" />
         </main>
         <Sidebar />
       </div>

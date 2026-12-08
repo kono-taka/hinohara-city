@@ -196,7 +196,7 @@ export default function ShogaiPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="福祉課" division="障がい福祉係" tel="0100-88-1161（内線 161）" updated="令和6年4月1日" />
+          <PageInfo department="福祉課" division="障がい福祉係" tel="0100-88-1120" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

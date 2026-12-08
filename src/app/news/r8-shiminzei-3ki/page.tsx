@@ -5,7 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月28日）",
+  title: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月30日）",
 };
 
 export default function Page() {
@@ -26,7 +26,7 @@ export default function Page() {
             <span className="news-tag info" style={{ fontSize: 11 }}>お知らせ</span>
           </div>
 
-          <h1 className="page-title">令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月28日）</h1>
+          <h1 className="page-title">令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月30日）</h1>
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
@@ -34,8 +34,9 @@ export default function Page() {
             </p>
 
             <div style={{ background: "#fff3f0", border: "1px solid #f0b8a8", padding: "12px 16px", borderRadius: 3, marginBottom: 16 }}>
-              <strong style={{ fontSize: 14 }}>第3期 納期限：令和8年11月28日（金）</strong><br />
-              <span style={{ fontSize: 12, color: "#666" }}>※金融機関の窓口・ATMでお支払いいただく場合は、営業時間内にお手続きください。</span>
+              <strong style={{ fontSize: 14 }}>第3期 納期限：令和8年11月30日（月）</strong><br />
+              <span style={{ fontSize: 12, color: "#666" }}>※金融機関の窓口・ATMでお支払いいただく場合は、営業時間内にお手続きください。</span><br />
+              <span style={{ fontSize: 12, color: "#666" }}>※当初の期限日（11月28日）は土曜日のため、納期限は翌開庁日の11月30日（月）となります。</span>
             </div>
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>納付期限一覧（全4期）</h3>
@@ -50,9 +51,9 @@ export default function Page() {
               <tbody>
                 {[
                   ["第1期", "令和8年7月31日（金）", "納付済み"],
-                  ["第2期", "令和8年9月30日（火）", "納付済み"],
-                  ["第3期", "令和8年11月28日（金）", "今期"],
-                  ["第4期", "令和9年2月27日（金）", ""],
+                  ["第2期", "令和8年9月30日（水）", "納付済み"],
+                  ["第3期", "令和8年11月30日（月）", "今期"],
+                  ["第4期", "令和9年3月1日（月）", ""],
                 ].map(([kigo, date, status]) => (
                   <tr key={kigo}>
                     <td style={{ border: "1px solid #ccc", padding: "6px 10px", textAlign: "center", fontWeight: "bold", background: kigo === "第3期" ? "#fffbf0" : undefined }}>{kigo}</td>
@@ -77,7 +78,7 @@ export default function Page() {
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>口座振替をご利用の方へ</h3>
             <p>
-              口座振替をご登録の方は、令和8年11月28日（金）に登録口座から自動引き落としされます。前日までに残高をご確認ください。引き落としができなかった場合は、改めて督促状を送付いたします。
+              口座振替をご登録の方は、令和8年11月30日（月）に登録口座から自動引き落としされます。前日までに残高をご確認ください。引き落としができなかった場合は、改めて督促状を送付いたします。
             </p>
             <p>
               口座振替のご登録は、市役所税務課窓口または市内の取扱金融機関窓口で受け付けています。通帳・口座届出印・納税通知書をお持ちの上、お手続きください。
@@ -85,7 +86,7 @@ export default function Page() {
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>年末・年始の納付にあたって</h3>
             <p>
-              年末年始（12月29日〜1月3日）は金融機関・コンビニのATMが休止または営業時間が短縮される場合があります。第4期（令和9年2月27日）の納付に際しましても、あらかじめ余裕をもってお手続きいただくようお願いいたします。
+              年末年始（12月29日〜1月3日）は金融機関・コンビニのATMが休止または営業時間が短縮される場合があります。第4期（令和9年3月1日・月曜日）の納付に際しましても、あらかじめ余裕をもってお手続きいただくようお願いいたします。
             </p>
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>納付が困難な場合</h3>
