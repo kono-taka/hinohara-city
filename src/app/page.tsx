@@ -3,6 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
 import HeroSlider from "@/components/HeroSlider";
+import TimedNotice from "@/components/TimedNotice";
 import WebTantoAvatar from "@/components/WebTantoAvatar";
 import { posts, formatDate } from "@/app/blog/posts";
 import {
@@ -126,10 +127,9 @@ export default function Home() {
       <SiteHeader />
 
       {/* 緊急情報バー */}
-      <div className="notice-bar">
-        <span className="notice-label">お知らせ</span>
-        <a href="/news/r8-shiminzei-3ki">【市民税・県民税 第3期】令和8年度 普通徴収 第3期の納期限は11月28日（金）です。お早めにお手続きください。</a>
-      </div>
+      <TimedNotice until="2026-11-28" href="/news/r8-shiminzei-3ki">
+        【市民税・県民税 第3期】令和8年度 普通徴収 第3期の納期限は11月28日（金）です。お早めにお手続きください。
+      </TimedNotice>
 
       <div className="main-container">
         <main className="main-content">
