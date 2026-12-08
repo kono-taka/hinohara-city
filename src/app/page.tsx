@@ -24,6 +24,8 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2026.12.04", tag: "important", label: "重要",       text: "冬期間の路面凍結・積雪に関する注意喚起（令和8年度）",                                   href: "/news/r8-romen-toketsu" },
+  { date: "2026.12.04", tag: "info",      label: "お知らせ",   text: "年末年始のごみ収集スケジュールについて（令和8年度）",                                   href: "/news/r8-gomi-nenmatsu" },
   { date: "2026.11.13", tag: "info",      label: "お知らせ",   text: "令和8年第4回 市議会定例会（12月定例会）の開催について（12月3日開会）",                 href: "/news/r8-gikai-4kai-teireikai" },
   { date: "2026.11.13", tag: "info",      label: "お知らせ",   text: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月28日）",                 href: "/news/r8-shiminzei-3ki" },
   { date: "2026.11.06", tag: "info",      label: "お知らせ",   text: "令和8年度 市内里芋直売所が開設されました",   href: "/news/r8-satoimo-chokubai" },
@@ -127,8 +129,8 @@ export default function Home() {
       <SiteHeader />
 
       {/* 緊急情報バー */}
-      <TimedNotice until="2026-11-28" href="/news/r8-shiminzei-3ki">
-        【市民税・県民税 第3期】令和8年度 普通徴収 第3期の納期限は11月28日（金）です。お早めにお手続きください。
+      <TimedNotice until="2027-01-04" href="/news/r8-gomi-nenmatsu">
+        【年末年始ごみ収集】12月29日（火）〜1月4日（月）はごみ収集を休止します。年末最終収集日は燃やすごみ12月28日（月）です。
       </TimedNotice>
 
       <div className="main-container">

@@ -21,11 +21,18 @@ type AlertLevel = "emergency" | "important" | "info";
 // until: 掲載終了日（日本時間・この日の終わりまで表示）。過ぎると自動で非表示になる。
 const ALERTS: { id: string; level: AlertLevel; text: string; href?: string; until?: string }[] = [
   {
-    id: "shiminzei-3ki-r8-11-13",
+    id: "gomi-nenmatsu-r8-12-04",
     level: "info",
-    text: "【市民税・県民税 第3期】令和8年度 普通徴収の第3期 納期限は11月28日（金）です。お忘れなくお手続きください。",
-    href: "/news/r8-shiminzei-3ki",
-    until: "2026-11-28",
+    text: "【年末年始のごみ収集】令和8年12月29日（火）〜令和9年1月4日（月）はごみ収集を休止します。年末最終収集日は燃やすごみ12月28日（月）です。",
+    href: "/news/r8-gomi-nenmatsu",
+    until: "2027-01-04",
+  },
+  {
+    id: "romen-toketsu-r8-12-04",
+    level: "important",
+    text: "【路面凍結注意】白峰・原野地区など山間部の市道で路面凍結が始まっています。スタッドレスタイヤの装着・早朝走行にご注意ください。",
+    href: "/news/r8-romen-toketsu",
+    until: "2027-02-28",
   },
 ];
 
