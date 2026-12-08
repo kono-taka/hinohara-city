@@ -162,7 +162,9 @@ const pages: PageDef[] = [
   { path: "/furusato/H008",                 freq: "monthly", priority: 0.6 },
 
   // ── お知らせ ──
-  { path: "/news",                          freq: "daily",   priority: 0.9, lastmod: "2026-12-04" },
+  { path: "/news",                           freq: "daily",   priority: 0.9, lastmod: "2026-12-08" },
+  { path: "/news/r8-nenmatsu-shiyakusho",  freq: "monthly", priority: 0.5, lastmod: "2026-12-08" },
+  { path: "/news/r8-suido-toketsu",        freq: "monthly", priority: 0.5, lastmod: "2026-12-08" },
   { path: "/news/r8-romen-toketsu",        freq: "monthly", priority: 0.5, lastmod: "2026-12-04" },
   { path: "/news/r8-gomi-nenmatsu",        freq: "monthly", priority: 0.5, lastmod: "2026-12-04" },
   { path: "/news/r8-gikai-4kai-teireikai", freq: "monthly", priority: 0.5, lastmod: "2026-11-13" },

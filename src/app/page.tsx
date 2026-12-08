@@ -24,6 +24,8 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2026.12.08", tag: "info",      label: "お知らせ",   text: "年末年始の市役所窓口業務のお知らせ（令和8年度）",                                       href: "/news/r8-nenmatsu-shiyakusho" },
+  { date: "2026.12.08", tag: "info",      label: "お知らせ",   text: "冬季の水道管凍結・破裂防止対策について（令和8年度）",                                   href: "/news/r8-suido-toketsu" },
   { date: "2026.12.04", tag: "important", label: "重要",       text: "冬期間の路面凍結・積雪に関する注意喚起（令和8年度）",                                   href: "/news/r8-romen-toketsu" },
   { date: "2026.12.04", tag: "info",      label: "お知らせ",   text: "年末年始のごみ収集スケジュールについて（令和8年度）",                                   href: "/news/r8-gomi-nenmatsu" },
   { date: "2026.11.13", tag: "info",      label: "お知らせ",   text: "令和8年第4回 市議会定例会（12月定例会）の開催について（12月3日開会）",                 href: "/news/r8-gikai-4kai-teireikai" },
