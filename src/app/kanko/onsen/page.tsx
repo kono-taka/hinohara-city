@@ -150,7 +150,7 @@ export default function OnsenPage() {
                     </div>
                     <span style={{ fontSize: 13, fontWeight: "bold", color: "#1a6e5a" }}>{r.price}</span>
                   </div>
-                  <table className="content-table" style={{ margin: 0, fontSize: 12 }}>
+                  <table className="content-table content-table--pairs" style={{ margin: 0, fontSize: 12 }}>
                     <tbody>
                       <tr><th style={{ width: 70 }}>客室数</th><td>{r.rooms}室</td><th style={{ width: 70 }}>浴場</th><td>{r.bath}</td></tr>
                       <tr><th>日帰り</th><td>{r.dayUse}</td><th>電話</th><td>{r.tel}</td></tr>
@@ -169,7 +169,7 @@ export default function OnsenPage() {
               {dayUse.map((d, i) => (
                 <div key={i} style={{ border: "1px solid var(--border-light)", padding: "12px 14px", background: "#fff" }}>
                   <div style={{ fontWeight: "bold", fontSize: 14, marginBottom: 8 }}>{d.name}</div>
-                  <table className="content-table" style={{ margin: 0, fontSize: 12 }}>
+                  <table className="content-table content-table--pairs" style={{ margin: 0, fontSize: 12 }}>
                     <tbody>
                       <tr><th style={{ width: 80 }}>営業時間</th><td colSpan={3}>{d.hours}</td></tr>
                       <tr><th>入浴料</th><td>{d.price}</td><th style={{ width: 60 }}>浴場</th><td>{d.bath}</td></tr>
