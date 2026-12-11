@@ -1,0 +1,121 @@
+/*
+ * 市の無料ツール（公共SaaS）共通の見た目
+ * 部品は共通デザインシステム Generic Design（kono-taka/generic-design、CDN の @1）の gd-* を使う。
+ * ここに書くのは「日野原市の色」と「市サイトの中に置くための調整」だけ。部品の見た目は generic-design 側で直す。
+ * すべて .hc-gd の中だけに効かせ、市サイトのほかのページには影響させない。
+ */
+
+/* 市の色（テーマカラー #1a6e5a）。市サイトはライト表示だけなので、端末がダークでも明るい配色に固定する */
+.hc-gd {
+  --gd-accent: #1a6e5a;
+  --gd-accent-strong: #145646;
+  --gd-accent-weak: #e7f2ee;
+  --gd-good: #1a6e5a;
+  --gd-good-weak: #e7f2ee;
+  --gd-bg: #ffffff;
+  --gd-c-1: #7ca765;
+  --gd-c-2: #5f97cf;
+  --gd-c-3: #de9371;
+  --gd-c-4: #9b7cbe;
+  --gd-c-5: #cfac61;
+  --gd-c-6: #cc7d96;
+  --gd-c-7: #6aa29f;
+  --gd-c-8: #a3a3a3;
+  --gd-c-neg: #cd7769;
+  --gd-c-pos: #7ca765;
+  --gd-danger: #a3482f;
+  --gd-danger-weak: #f5e6df;
+  --gd-field: #ffffff;
+  --gd-grid: #f0f0f0;
+  --gd-info: #707070;
+  --gd-info-weak: #f5f5f5;
+  --gd-ink: #222222;
+  --gd-ink-faint: #a3a3a3;
+  --gd-ink-muted: #666666;
+  --gd-line: #e6e6e6;
+  --gd-line-strong: #b8b8b8;
+  --gd-on-accent: #ffffff;
+  --gd-shadow: none;
+  --gd-shadow-ctl: none;
+  --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.10);
+  --gd-surface: #ffffff;
+  --gd-surface-2: #f5f5f5;
+  --gd-surface-3: #ececec;
+  --gd-warn: #9a6414;
+  --gd-warn-weak: #f5ecdc;
+  color: var(--gd-ink);
+  color-scheme: light;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: auto-phrase;
+}
+.hc-gd *, .hc-gd *::before, .hc-gd *::after { box-sizing: border-box; }
+.hc-gd h2, .hc-gd h3, .hc-gd p { margin: 0; }
+.hc-gd button, .hc-gd input, .hc-gd select, .hc-gd textarea { font-family: inherit; }
+.hc-gd button { cursor: pointer; }
+.hc-gd :focus-visible { outline: 2px solid var(--gd-accent); outline-offset: 2px; }
+.hc-gd .gd-card:first-child { border-top: 0; }
+.hc-gd .gd-card:first-child > .gd-card__head { padding-top: 8px; }
+
+/* 2画面: 左に入力、右に仕上がり（PC）。スマホでは縦に積む */
+.hc-tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 8px; }
+@media (min-width: 1100px) {
+  .hc-tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .hc-tool__preview { position: sticky; top: 12px; }
+  .hc-tool__preview .hc-sheet { min-width: 0; padding: 28px 24px 32px; font-size: 11.5px; }
+}
+.hc-tool__bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 4px; }
+.hc-note { font-size: 13.5px; color: var(--gd-ink-muted); line-height: 1.7; }
+.hc-req { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14.5px; }
+.hc-req li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--gd-line); padding: 4px 0; }
+.hc-req__ok { color: var(--gd-accent); font-weight: 700; white-space: nowrap; }
+.hc-req__ng { color: var(--gd-danger); font-weight: 700; white-space: nowrap; }
+.hc-line-amount { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* ---- 仕上がり（請求書の紙面）。画面でも印刷でも同じ見た目 ---- */
+.hc-sheet, .hc-sheet *, .hc-sheet *::before, .hc-sheet *::after { box-sizing: border-box; }
+.hc-sheet-scroll { overflow-x: auto; border: 1px solid var(--gd-line-strong); border-radius: 8px; background: #f3f3f3; padding: 12px; }
+.hc-sheet {
+  min-width: 600px; max-width: 794px; margin: 0 auto; background: #fff; color: #111;
+  padding: 40px 40px 48px; font-size: 12.5px; line-height: 1.6;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.hc-sheet__title { text-align: center; font-size: 24px; font-weight: 700; letter-spacing: 0.5em; margin: 0 0 20px; padding-left: 0.5em; }
+.hc-sheet__meta { text-align: right; font-size: 11.5px; line-height: 1.7; }
+.hc-sheet__parties { display: flex; justify-content: space-between; gap: 24px; margin: 18px 0 16px; }
+.hc-sheet__to { flex: 1; }
+.hc-sheet__toname { font-size: 17px; font-weight: 700; border-bottom: 1px solid #111; padding-bottom: 4px; display: inline-block; min-width: 60%; }
+.hc-sheet__from { width: 42%; flex: none; font-size: 11.5px; line-height: 1.7; white-space: pre-wrap; }
+.hc-sheet__fromname { font-size: 14px; font-weight: 700; }
+.hc-sheet__lead { margin: 4px 0 10px; }
+.hc-sheet__amount { display: inline-flex; align-items: baseline; gap: 14px; border-bottom: 2px solid #111; padding: 6px 4px 6px 0; margin: 8px 0 4px; white-space: nowrap; }
+.hc-sheet__amount b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.hc-sheet__sub { font-size: 11.5px; margin-bottom: 14px; }
+.hc-sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hc-sheet th, .hc-sheet td { border: 1px solid #999; padding: 5px 8px; vertical-align: top; }
+.hc-sheet th { background: #eee; font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+.hc-sheet td.num { text-align: right; white-space: nowrap; }
+.hc-sheet td.c { text-align: center; white-space: nowrap; }
+.hc-sheet table.hc-sheet__totals { margin-left: auto; width: 56%; margin-top: 10px; }
+.hc-sheet__totals td:first-child { background: #f6f6f6; }
+.hc-sheet__totals tr.grand td { font-weight: 700; font-size: 14px; }
+.hc-sheet__box { margin-top: 14px; border: 1px solid #999; padding: 8px 10px; white-space: pre-wrap; min-height: 40px; }
+.hc-sheet__box b { display: block; font-size: 11.5px; margin-bottom: 2px; }
+.hc-sheet__foot { margin-top: 10px; font-size: 11px; }
+.hc-sheet__empty { color: #999; }
+
+/* 印刷用の紙面は画面には出さない（画面では .hc-tool__preview の中に同じものを出す） */
+.hc-print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body > *:not(.hc-print-root) { display: none !important; }
+  body { background: #fff !important; }
+  .hc-print-root { display: block; }
+  .hc-print-root .hc-sheet { min-width: 0; max-width: none; width: 100%; padding: 0 1px; box-shadow: none; }
+}
+
+/* スマホでは仕上がりを縮めて、紙面全体が一目で見えるようにする（印刷には影響しない） */
+@media screen and (max-width: 640px) { .hc-sheet-scroll .hc-sheet { zoom: 0.75; } }
+@media screen and (max-width: 480px) { .hc-sheet-scroll { padding: 8px; } .hc-sheet-scroll .hc-sheet { zoom: 0.52; } }
