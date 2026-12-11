@@ -24,6 +24,7 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2026.12.11", tag: "info",      label: "お知らせ",   text: "年末年始の救急・在宅当番医のご案内（令和8〜9年）",                                       href: "/news/r8-nenmatsu-iryo" },
   { date: "2026.12.08", tag: "info",      label: "お知らせ",   text: "年末年始の市役所窓口業務のお知らせ（令和8年度）",                                       href: "/news/r8-nenmatsu-shiyakusho" },
   { date: "2026.12.08", tag: "info",      label: "お知らせ",   text: "冬季の水道管凍結・破裂防止対策について（令和8年度）",                                   href: "/news/r8-suido-toketsu" },
   { date: "2026.12.04", tag: "important", label: "重要",       text: "冬期間の路面凍結・積雪に関する注意喚起（令和8年度）",                                   href: "/news/r8-romen-toketsu" },

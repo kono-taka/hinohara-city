@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "お知らせ・新着情報", description: "日野原市からの最新のお知らせ、行政情報、イベント情報、緊急・重要情報を掲載しています。" };
 
 const allNews = [
+  { date: "2026.12.11", tag: "info", label: "お知らせ", text: "年末年始の救急・在宅当番医のご案内（令和8〜9年）", dept: "健康推進課", href: "/news/r8-nenmatsu-iryo" },
   { date: "2026.12.08", tag: "info", label: "お知らせ", text: "年末年始の市役所窓口業務のお知らせ（令和8年度）", dept: "市民課・総務課", href: "/news/r8-nenmatsu-shiyakusho" },
   { date: "2026.12.08", tag: "info", label: "お知らせ", text: "冬季の水道管凍結・破裂防止対策について（令和8年度）", dept: "上下水道課", href: "/news/r8-suido-toketsu" },
   { date: "2026.12.04", tag: "important", label: "重要", text: "冬期間の路面凍結・積雪に関する注意喚起（令和8年度）", dept: "建設課", href: "/news/r8-romen-toketsu" },
