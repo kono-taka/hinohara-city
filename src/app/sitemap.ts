@@ -120,6 +120,8 @@ const pages: PageDef[] = [
   { path: "/sangyo/nogyoiinkai",            freq: "monthly", priority: 0.6 },
   { path: "/sangyo/shoko",                  freq: "monthly", priority: 0.7 },
   { path: "/jigyosha",                      freq: "monthly", priority: 0.7 },
+  { path: "/tools",                         freq: "monthly", priority: 0.7 },
+  { path: "/tools/invoice",                 freq: "monthly", priority: 0.7 },
   { path: "/sangyo/kanko",                  freq: "monthly", priority: 0.7 },
   { path: "/sangyo/shigoto",                freq: "monthly", priority: 0.7 },
   { path: "/sangyo/kigyoyuchi",             freq: "monthly", priority: 0.6 },

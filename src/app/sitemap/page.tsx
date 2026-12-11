@@ -196,6 +196,8 @@ const SITEMAP: Section[] = [
           { href: "/sangyo/nogyoiinkai",    label: "├ 農業委員会（農地・転用）" },
           { href: "/sangyo/shoko",          label: "商工業" },
           { href: "/jigyosha",              label: "├ 事業者向け情報まとめ" },
+          { href: "/tools",                 label: "市の無料ツール" },
+          { href: "/tools/invoice",         label: "├ 請求書・見積書メーカー" },
           { href: "/sangyo/kanko",          label: "観光振興" },
           { href: "/sangyo/shigoto",        label: "しごと・雇用" },
           { href: "/sangyo/kigyoyuchi",     label: "企業誘致" },
