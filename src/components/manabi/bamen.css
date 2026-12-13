@@ -1,0 +1,59 @@
+/* ばめん(生活の 場面)と、学年ページの「ものがたり」。.mx の 中だけ */
+.mx .bm-toi { margin-top: 10px; font-size: 18px; font-weight: 900; line-height: 1.7; }
+
+/* えらぶ コマ: 押せる 見た目(白い 面・ふち・下の 厚み)。どれも 同じ 重さで ならべる */
+.mx .mn-erabu { margin: var(--mx-sp-5) 0 0; }
+.mx .mn-erabu-q { font-size: 20px; font-weight: 900; line-height: 1.7; margin: 0 0 var(--mx-sp-3); }
+.mx .mn-erabu-opts { display: grid; gap: 10px; }
+.mx .mn-erabu-opts button {
+  min-height: 56px; padding: 12px 18px; text-align: left; font: inherit; font-size: 18px; font-weight: 900; line-height: 1.6; color: var(--mx-ink);
+  background: #fff; border: 2px solid var(--mx-line-soft); border-radius: 18px; box-shadow: inset 0 -4px 0 #e8e4da; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: transform var(--mx-dur-2) var(--mx-ease-spring), border-color var(--mx-dur-2);
+}
+.mx .mn-erabu-opts button:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 #e8e4da; }
+.mx .mn-erabu-opts button.on { border-color: var(--mx-subj); background: var(--mx-subj-soft); box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--mx-subj) 35%, #fff); }
+.mx .mn-erabu-opts button:focus-visible { outline: 3px solid var(--mx-subj); outline-offset: 3px; }
+.mx .mn-erabu-after { margin-top: var(--mx-sp-4); padding: var(--mx-sp-4) var(--mx-sp-4) var(--mx-sp-3); border-radius: var(--mx-r-m); background: var(--mx-subj-soft); }
+.mx .mn-erabu-after > p:first-child { margin-top: 0; }
+.mx .mx-kids .mn-erabu-after p.mn-erabu-more { font-size: 16px; color: var(--mx-ink-2); margin: var(--mx-sp-3) 0 0; }
+
+/* であう コマ: 単元への 入口 */
+.mx .bm-deau { display: grid; gap: 4px; margin: var(--mx-sp-5) 0 0; padding: 16px 20px; border-radius: var(--mx-r-m); text-decoration: none; border: 2px solid var(--mx-subj); }
+.mx .bm-deau small { font-size: 14px; font-weight: 900; color: var(--mx-subj-deep); }
+.mx .bm-deau .t { font-size: 20px; font-weight: 900; line-height: 1.6; color: var(--mx-ink); }
+.mx .bm-deau .n { font-size: 16px; color: var(--mx-ink-2); line-height: 1.7; }
+
+.mx .mx-kids p.bm-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--mx-sp-5) 0 0; }
+
+/* ばめんの カード(学年ページ・ほかの ばめん) */
+.mx .bm-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.mx .bm-card { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--mx-r-m); text-decoration: none; min-height: 84px; }
+.mx .bm-card .ic { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--mx-subj-soft, #e2f8f5); }
+.mx .bm-card small { display: block; font-size: 14px; font-weight: 900; color: var(--mx-ink-2); }
+.mx .bm-card .t { display: block; font-size: 18px; font-weight: 900; line-height: 1.5; color: var(--mx-ink); }
+.mx .bm-card .q { display: block; font-size: 16px; line-height: 1.6; color: var(--mx-ink-2); margin-top: 2px; }
+
+.mx .bm-units { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.mx .bm-units a { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 48px; padding: 8px 14px; border-radius: 14px; background: #fff; border: 1.5px solid var(--mx-line-soft); text-decoration: none; color: var(--mx-ink); font-weight: 900; font-size: 17px; }
+
+.mx .mn-photo { margin: var(--mx-sp-4) 0; }
+.mx .mn-photo img { display: block; width: 100%; height: auto; border-radius: var(--mx-r-m); }
+
+.mx .bm-table { overflow-x: auto; }
+.mx .bm-table table { border-collapse: collapse; width: 100%; font-size: 14px; table-layout: fixed; }
+.mx .bm-table th:nth-child(1) { width: 30%; }
+.mx .bm-table th:nth-child(2) { width: 4.5em; }
+.mx .bm-table td { overflow-wrap: anywhere; }
+.mx .bm-table th, .mx .bm-table td { border: 1px solid var(--mx-line-soft); padding: 6px 8px; text-align: left; vertical-align: top; }
+.mx .bm-table ul { margin: 0; padding-left: 1.1em; }
+
+/* 学年ページの ものがたり */
+.mx .gr-mono { margin-top: var(--mx-sp-5); padding: var(--mx-sp-5); border-radius: var(--mx-r-l); background: #fff; border: 1.5px solid var(--mx-line-soft); border-top: 6px solid var(--g); }
+.mx .gr-mono h2 { margin: 0 0 var(--mx-sp-3); font-size: var(--mx-fs-h2); }
+.mx .gr-mono .gr-mono-lead { font-weight: 900; margin: var(--mx-sp-4) 0 var(--mx-sp-3); }
+.mx .gr-mono .bm-card { background: #fff; border: 1.5px solid var(--mx-line-soft); }
+.mx .gr-mono .bm-card .ic { background: color-mix(in srgb, var(--g) 12%, #fff); }
+@media (max-width: 480px) {
+  .mx .gr-mono { padding: var(--mx-sp-4); }
+  .mx .mn-erabu-q { font-size: 18px; }
+}

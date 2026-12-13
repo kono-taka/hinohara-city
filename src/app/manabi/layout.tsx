@@ -5,6 +5,7 @@ import { Illust } from "@/components/manabi/Illust";
 import RubyTap from "@/components/manabi/RubyTap";
 import HeaderNav from "@/components/manabi/HeaderNav";
 import { courses } from "@/lib/manabi/courses";
+import { BAMEN } from "@/lib/manabi/bamen";
 import "./manabi.css";
 import "./steps.css";
 import "./flow.css";
@@ -42,7 +43,7 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
               <small>だれでも学べるWeb教科書</small>
             </span>
           </Link>
-          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} />
+          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} bamen={Object.fromEntries(BAMEN.map((b) => [b.slug, b.grade]))} />
         </div>
       </header>
       {children}

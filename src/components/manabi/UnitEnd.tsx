@@ -15,14 +15,14 @@ import Burst from "./Burst";
  */
 type To = { href: string; title: ReactNode };
 
-export default function UnitEnd({ id, path, label, hasPractice, toc, prev, next, up, drill }: { id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string }) {
+export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string }) {
   const done = !!useProgress().units[id]?.done;
   useEffect(() => {
     setLast(path, label);
   }, [path, label]);
   const cheer = done || !hasPractice;
   return (
-    <section className={`mn-end ${cheer ? "done" : ""}`} aria-label="この たんげんの おしまい">
+    <section className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の おしまい`}>
       <div className="mn-end-top">
         {done ? (
           <span className="mn-end-who"><Burst /><CharacterAnim id="hinopon" anim="joy" size={96} label="" /></span>
@@ -44,23 +44,23 @@ export default function UnitEnd({ id, path, label, hasPractice, toc, prev, next,
       </div>
       {next ? (
         <Link className="mx-btn mn-end-next" href={next.href}>
-          <small>つぎの たんげんへ</small>
+          <small>つぎの {word}へ</small>
           <span className="t">{next.title}</span>
         </Link>
       ) : (
         <Link className="mx-btn mn-end-next" href={up?.href ?? toc}>
-          <small>さいごの たんげんまで きたよ</small>
+          <small>さいごの {word}まで きたよ</small>
           <span className="t">{up?.title ?? "もくじへ もどる"}</span>
         </Link>
       )}
-      <nav className="mn-end-sub" aria-label="たんげんの いどう">
+      <nav className="mn-end-sub" aria-label={`${word}の いどう`}>
         {prev && (
           <Link className="mx-btn ghost sm" href={prev.href}>
-            ← まえの たんげん
+            ← まえの {word}
           </Link>
         )}
         <Link className="mx-btn ghost sm" href={toc}>
-          もくじ
+          {tocLabel}
         </Link>
         {drill && (
           <Link className="mx-btn ghost sm" href={drill}>

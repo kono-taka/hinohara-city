@@ -404,6 +404,14 @@ export const illusts = {
       <circle cx={24} cy={24} r={6} fill="#ffd23f" {...st} />
     </g>
   ),
+  /* 10円玉(ばめんの おつりで つかう) */
+  coin10: (
+    <g>
+      <circle cx={24} cy={24} r={19} fill="#c98a4b" {...st} />
+      <circle cx={24} cy={24} r={14} fill="none" stroke="#8a5a2b" strokeWidth={1.5} />
+      <text x={24} y={30} textAnchor="middle" fontSize={16} fontWeight={900} fill="#5c3a17">10</text>
+    </g>
+  ),
   candy: (
     <g>
       <path d="M14 24 4 16v16zM34 24l10-8v16z" fill="#ffd23f" {...st} />

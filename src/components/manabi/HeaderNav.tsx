@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 
 /*
  * ヘッダーの「ひとつ 上へ もどる」。どの ページでも、同じ 場所から 1つ 上の ページへ もどれる。
- *   単元 → もくじ、もくじ → その 学年、漢字・50音・ドリル → その 学年、学年 → ホーム
+ *   単元 → もくじ、ばめん → その 学年、もくじ → その 学年、漢字・50音・ドリル → その 学年、学年 → ホーム
  * ホームへは 左の ロゴ。
  */
 export type CourseInfo = Record<string, { grade: number; extra: boolean }>;
 
-function up(path: string, courses: CourseInfo): { href: string; label: string } | null {
+function up(path: string, courses: CourseInfo, bamen: Record<string, number>): { href: string; label: string } | null {
   const seg = path.replace(/\/+$/, "").split("/").slice(2); // ["sansu1", "kazu-10"]
   if (seg.length === 0) return null;
   const home = { href: "/manabi", label: "ホーム" };
@@ -19,14 +19,15 @@ function up(path: string, courses: CourseInfo): { href: string; label: string } 
   if (a === "nen") return home;
   if (a === "kanji" || a === "drill") return nen(b && /^[1-6]$/.test(b) ? b : 1);
   if (a === "kotoba") return nen(1);
+  if (a === "bamen") return nen(b ? bamen[b] ?? 1 : 1);
   const c = courses[a];
   if (!c) return home;
   if (b) return { href: `/manabi/${a}`, label: "もくじ" };
   return c.extra ? home : nen(c.grade);
 }
 
-export default function HeaderNav({ courses }: { courses: CourseInfo }) {
-  const to = up(usePathname() ?? "/manabi", courses);
+export default function HeaderNav({ courses, bamen = {} }: { courses: CourseInfo; /** ばめんの slug → 学年 */ bamen?: Record<string, number> }) {
+  const to = up(usePathname() ?? "/manabi", courses, bamen);
   return (
     <nav aria-label="まなびのメニュー">
       {to && (
