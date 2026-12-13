@@ -32,7 +32,7 @@ export const ADVISOR_TOOLS: AdvisorTool[] = [
     title: "ライフプラン試算",
     who: "これからのお金の見通しを立てたいすべての方",
     desc: "収入・住まい・子育て・老後までのお金の流れを、年ごとの資産の推移で確かめられます。",
-    url: "https://fppj.hinoharahiro.com/",
+    url: "https://fppj.vercel.app/",
   },
 ];
 
