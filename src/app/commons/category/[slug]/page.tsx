@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const names = toolsIn(c.slug).map((t) => t.title).join("・");
   return {
     title: `${c.title}のツール（無料・登録不要）`,
-    description: `${c.lead}${names ? `（${names}）` : ""} 日野原市の公共SaaS「${COMMONS.name}」。`,
+    description: `${c.lead}${names ? `（${names}）` : ""} 日野原市の無料ウェブツール「${COMMONS.name}」。`,
     alternates: { canonical: categoryPath(c.slug) },
   };
 }
@@ -76,12 +76,12 @@ export default async function CategoryPage({ params }: Props) {
       {tools.length > 0 ? (
         <div className="cm-tools">{tools.map((t, i) => <ToolCard key={t.slug} t={t} i={i} />)}</div>
       ) : (
-        <div className="cm-callout" data-reveal>このカテゴリーのツールは、いま準備しています。</div>
+        <div className="cm-callout" data-reveal>このカテゴリーのツールは準備中です。</div>
       )}
 
       {soon.length > 0 && (
         <>
-          <div className="cm-soon-title" data-reveal>これからつくるもの</div>
+          <div className="cm-soon-title" data-reveal>準備中のツール</div>
           <div className="cm-soon" data-reveal>
             {soon.map((u) => (
               <div key={u.title}>

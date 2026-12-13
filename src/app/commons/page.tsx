@@ -12,22 +12,22 @@ export const metadata: Metadata = {
 };
 
 const promises: { icon: IconName; tone: string; title: string; body: string }[] = [
-  { icon: "tag", tone: "life", title: "無料で使える", body: "広告も、有料プランへの誘いもありません。だれでも無料で使えます。" },
-  { icon: "bolt", tone: "work", title: "登録なしで、すぐ", body: "名前もメールアドレスも聞きません。ページを開いたら、そのまま使えます。" },
-  { icon: "lock", tone: "money", title: "入力は端末の中だけ", body: "入れた内容は市に送られず、あなたの端末のブラウザの中にだけ保存されます。" },
-  { icon: "hall", tone: "safe", title: "安心して使えるように", body: "日野原市がつくり、公開の前に確かめています。使いやすくなるよう、少しずつ直していきます。" },
+  { icon: "tag", tone: "life", title: "無料です", body: "使うのにお金はかかりません。広告や、商品・サービスのご案内も載せていません。" },
+  { icon: "bolt", tone: "work", title: "登録は要りません", body: "お名前やメールアドレスの入力は要りません。ページを開けば、そのまま使えます。" },
+  { icon: "lock", tone: "money", title: "入力した内容は市に届きません", body: "入力した金額などは、お使いの端末の中にだけ保存されます。市が内容を見ることはありません。" },
+  { icon: "hall", tone: "safe", title: "くわしいことは窓口へ", body: "計算の結果は目安です。ご自身の場合にどうなるかは、市役所や税務署などの窓口でご相談ください。" },
 ];
 
 const ideas = [
-  { title: "ソフトウェアは、安くなった。", body: "AIの進歩で、便利なソフトウェアはだれでもつくれる時代になりました。でも、自分でつくる人はまだ多くありません。多くの人は、安くて信頼できる「既製品」を使い続けます。" },
-  { title: "だから、公共がつくる。", body: "図書館が本を、公共のジムが運動の場をみんなに開いてきたように、暮らしに必要な道具も、市がていねいにつくって、だれにでも開きます。" },
-  { title: "古くならない道具を。", body: "家計、書類づくり、お金の見通し。流行を追わなくても、ずっと役に立つ道具だけを選んで、ていねいに育てていきます。" },
+  { title: "自分の場合がわかるように", body: "手取りや税金の計算のしかたは、国や市のページで公開されています。それでも、自分の年収や家族の場合にいくらになるかを出すのは手間がかかります。数字をいくつか入れるだけで、自分の場合の目安がわかるようにしました。" },
+  { title: "気兼ねなく使えるように", body: "インターネットには便利な計算サイトが数多くありますが、会員登録や広告、商品の案内がついてくるものもあります。市のツールには、そのどれもありません。図書館や公民館のように、どなたでも気兼ねなく使える場所をめざしています。" },
+  { title: "毎年くり返し使えるように", body: "年末調整、ふるさと納税、家計の見直し、確定申告の前の準備など、毎年の暮らしの中でくり返し必要になる計算から用意しています。税制が変わったときは、その年の決まりに合わせて計算を改めます。" },
 ];
 
 const steps: { icon: IconName; title: string; body: string }[] = [
-  { icon: "layers", title: "型でつくる", body: "すべてのツールを同じデザインシステムでつくります。見た目と操作がそろっているので、ひとつ使えば、ほかも迷わず使えます。" },
-  { icon: "gauge", title: "自動で確かめる", body: "計算のきまりはテストで確かめ、スマートフォンでの表示や印刷も、公開の前に毎回チェックします。" },
-  { icon: "eye", title: "人が見て、公開する", body: `最後は人の目で確かめます。公共SaaS推進顧問の ${ADVISOR.name} が監修し、市が公開を判断します。` },
+  { icon: "layers", title: "同じ形でつくる", body: "どのツールも、入力欄やボタンの形をそろえています。ひとつ使えば、ほかのツールも同じように使えます。" },
+  { icon: "gauge", title: "計算を確かめる", body: "国税庁などが公表している計算のきまりに沿って、計算の結果を確かめています。スマートフォンでの表示や印刷も、公開の前に確認しています。" },
+  { icon: "eye", title: "監修を受けて公開する", body: `${ADVISOR.title}の ${ADVISOR.name} の監修を受け、市が内容を確認してから公開しています。` },
 ];
 
 export default function CommonsHome() {
@@ -37,16 +37,16 @@ export default function CommonsHome() {
         <div className="cm-hero__glow" aria-hidden="true" />
         <div className="cm-container cm-hero__grid">
           <div>
-            <span className="cm-eyebrow" data-enter style={{ "--i": 0 } as React.CSSProperties}>日野原市の公共SaaS</span>
+            <span className="cm-eyebrow" data-enter style={{ "--i": 0 } as React.CSSProperties}>日野原市の無料ウェブツール</span>
             <h1 className="cm-display" data-enter style={{ "--i": 1 } as React.CSSProperties}>
-              暮らしの道具を、<br />みんなのものに。
+              お金の計算を、<br />市がお手伝いします。
             </h1>
             <p className="cm-lead" data-enter style={{ "--i": 2 } as React.CSSProperties}>
-              ひのはらコモンズは、日野原市がつくって公開している無料のウェブツール集です。図書館の本のように、だれでも、登録なしで、安心して使えます。
+              手取りはいくらになるか、ふるさと納税はいくらまでできるか、相続税はかかるのか。ご自宅で目安を確かめられるよう、日野原市がウェブのツールを用意しました。登録は要りません。市外の方もお使いいただけます。
             </p>
             <div className="cm-actions" data-enter style={{ "--i": 3 } as React.CSSProperties}>
-              <a className="cm-btn cm-btn--primary cm-btn--lg" href="#tools">ツールを見る<Icon name="arrow" className="cm-btn__arrow" /></a>
-              <a className="cm-btn cm-btn--lg cm-btn--ghost" href="#about">考え方</a>
+              <a className="cm-btn cm-btn--primary cm-btn--lg" href="#tools">ツールを選ぶ<Icon name="arrow" className="cm-btn__arrow" /></a>
+              <a className="cm-btn cm-btn--lg cm-btn--ghost" href="#about">このページについて</a>
             </div>
           </div>
           <div className="cm-stage" aria-hidden="true">
@@ -99,9 +99,9 @@ export default function CommonsHome() {
 
         <section className="cm-section" id="tools" style={{ scrollMarginTop: 64 }}>
           <div className="cm-section__head" data-reveal>
-            <span className="cm-eyebrow">TOOLS</span>
+            <span className="cm-eyebrow">ツール一覧</span>
             <h2 className="cm-h2">いま使えるツール</h2>
-            <p className="cm-lead">日野原市民の暮らしと仕事のためにつくりました。市外の方も、どなたでも無料でお使いいただけます。</p>
+            <p className="cm-lead">市民のみなさんの暮らしと仕事に役立つよう、市が用意しています。結果は目安としてお使いください。</p>
           </div>
           <div className="cm-tools">
             {TOOLS.map((t, i) => <ToolCard key={t.slug} t={t} i={i} />)}
@@ -110,9 +110,9 @@ export default function CommonsHome() {
 
         <section className="cm-section" id="categories" style={{ scrollMarginTop: 64 }}>
           <div className="cm-section__head" data-reveal>
-            <span className="cm-eyebrow">CATEGORIES</span>
-            <h2 className="cm-h2">困りごとから探す</h2>
-            <p className="cm-lead">準備中のものも含めて、これからツールをふやしていきます。</p>
+            <span className="cm-eyebrow">目的からさがす</span>
+            <h2 className="cm-h2">困りごとからさがす</h2>
+            <p className="cm-lead">準備中のツールも載せています。公開したものから順にお知らせします。</p>
           </div>
           <div className="cm-cats" data-reveal>
             {CATEGORIES.map((c) => {
@@ -133,8 +133,8 @@ export default function CommonsHome() {
 
         <section className="cm-section" id="about" style={{ scrollMarginTop: 64 }}>
           <div className="cm-band" data-reveal>
-            <span className="cm-eyebrow">WHY</span>
-            <h2 className="cm-h2" style={{ marginTop: 12, maxWidth: "18em" }}>なぜ、市がソフトウェアをつくるのか。</h2>
+            <span className="cm-eyebrow">このページについて</span>
+            <h2 className="cm-h2" style={{ marginTop: 12, maxWidth: "18em" }}>市がこのツールを用意している理由</h2>
             <div className="cm-band__cols">
               {ideas.map((d, i) => (
                 <div key={d.title}>
@@ -149,9 +149,9 @@ export default function CommonsHome() {
 
         <section className="cm-section">
           <div className="cm-section__head" data-reveal>
-            <span className="cm-eyebrow">QUALITY</span>
-            <h2 className="cm-h2">信頼できる道具の、つくり方。</h2>
-            <p className="cm-lead">公開するすべてのツールは、同じ3つの段階を通ります。</p>
+            <span className="cm-eyebrow">公開までの手順</span>
+            <h2 className="cm-h2">公開する前に確かめていること</h2>
+            <p className="cm-lead">どのツールも、次の3つの手順を経てから公開しています。</p>
           </div>
           <div className="cm-steps">
             {steps.map((s, i) => (

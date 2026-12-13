@@ -56,7 +56,7 @@ export function ToolHead({ tool, lead }: { tool: CommonsTool; lead: React.ReactN
         <span className="cm-badge cm-badge--line"><Icon name="tag" />無料</span>
         <span className="cm-badge cm-badge--line"><Icon name="bolt" />登録不要</span>
         <span className="cm-badge cm-badge--line"><Icon name="lock" />入力は端末の中だけ</span>
-        <span className="cm-badge cm-badge--line"><Icon name="people" />だれでも使えます</span>
+        <span className="cm-badge cm-badge--line"><Icon name="people" />市外の方も使えます</span>
       </div>
     </div>
   );
@@ -66,8 +66,8 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <section className="cm-section" style={{ paddingTop: 72 }}>
       <div className="cm-section__head" data-reveal>
-        <span className="cm-eyebrow">FAQ</span>
-        <h2 className="cm-h2">よくある質問</h2>
+        <span className="cm-eyebrow">お問い合わせの前に</span>
+        <h2 className="cm-h2">よくあるご質問</h2>
       </div>
       <div className="cm-faq" data-reveal>
         {items.map(({ q, a }) => (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import Basics, { StackBar } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
 import Souzoku from "./Souzoku";
@@ -29,6 +30,25 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>財産のだいたいの合計と家族を入れるだけで、相続税がかかるかどうか、かかるならいくらかの目安がわかります。</>} />
       <Souzoku />
+      <Basics
+        title="相続税のしくみ"
+        lead={<>相続税は、亡くなった方の財産を受け継いだときにかかる税金です。ただし、財産が「基礎控除」の額までなら、相続税はかからず、申告も要りません。</>}
+        figure={
+          <StackBar
+            caption="配偶者と子ども2人が相続する場合の基礎控除"
+            total="4,800万円"
+            parts={[
+              { label: "どなたにもある分", value: "3,000万円", ratio: 30 / 48, color: "var(--cm-c-1)" },
+              { label: "600万円×相続する人の数（3人）", value: "1,800万円", ratio: 18 / 48, color: "var(--cm-c-2)" },
+            ]}
+          />
+        }
+        steps={[
+          { icon: "people", title: "だれが相続するかを確かめる", body: "配偶者はいつも相続人になります。そのほかは、子ども、子どもがいなければ親、親もいなければ兄弟姉妹の順です。この人たちを「法定相続人」といいます。" },
+          { icon: "wallet", title: "財産の合計と基礎控除をくらべる", body: "預貯金・土地や家・株などの合計から、借金やお葬式の費用を引きます。それが「3,000万円＋600万円×法定相続人の数」以下なら、相続税はかかりません。" },
+          { icon: "invoice", title: "こえたら申告する", body: "基礎控除をこえた分に、10〜55%の税率で相続税がかかります。配偶者には税額を軽くする特例があります。申告と納付は、亡くなった日の翌日から10か月以内です。" },
+        ]}
+      />
       <Talk id="souzoku" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>

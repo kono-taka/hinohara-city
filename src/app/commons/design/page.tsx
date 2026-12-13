@@ -24,11 +24,11 @@ const colors = [
 ];
 
 const types = [
-  ["大見出し", "--cm-text-3xl", "34〜68px / 800 / 行間1.18", "cm-display", "暮らしの道具を、みんなのものに。"],
+  ["大見出し", "--cm-text-3xl", "34〜68px / 800 / 行間1.18", "cm-display", "お金の計算を、市がお手伝いします。"],
   ["見出し", "--cm-text-2xl", "26〜36px / 800 / 行間1.35", "cm-h2", "信頼できる道具の、つくり方。"],
   ["小見出し", "--cm-text-xl", "21〜24px / 700 / 行間1.4", "cm-h3", "毎月お金がたまる家計です"],
   ["リード", "lead", "17〜20px / 400 / 行間1.95", "cm-lead", "図書館の本のように、だれでも、登録なしで、安心して使えます。"],
-  ["本文", "--cm-text-body", "17px / 400 / 行間1.9 / 字間0.03em", "", "入れた内容は市に送られず、あなたの端末のブラウザの中にだけ保存されます。"],
+  ["本文", "--cm-text-body", "17px / 400 / 行間1.9 / 字間0.03em", "", "入れた内容は市に送られず、お使いの端末のブラウザの中にだけ保存されます。"],
   ["補足", "--cm-text-sm", "14px / 400 / 行間1.8", "cm-note", "目安は、家族の人数・住む地域・働き方で大きく変わります。"],
 ];
 
@@ -149,7 +149,7 @@ export default function DesignPage() {
             <button type="button" className="cm-btn cm-btn--sm"><Icon name="plus" />追加</button>
             <button type="button" className="cm-btn cm-btn--sm cm-btn--danger">削除</button>
             <span className="cm-badge cm-badge--accent"><Icon name="lock" />入力は端末の中だけ</span>
-            <span className="cm-badge cm-badge--sun"><Icon name="sparkle" />NEW</span>
+            <span className="cm-badge cm-badge--sun"><Icon name="sparkle" />新しく公開</span>
             <span className="cm-badge">準備中</span>
           </div>
         </div>

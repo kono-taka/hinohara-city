@@ -9,7 +9,7 @@ export type TalkLine = { who: Extract<CharacterId, "hinopon" | "kurumisensei">; 
 export const TALKS: Record<string, TalkLine[]> = {
   home: [
     { who: "hinopon", face: "think", text: "はじめてで、どれを使えばいいかわからないぽん。" },
-    { who: "kurumisensei", face: "normal", text: "まず、下の「困りごとから探す」から、いまの困りごとに近いものを選んでみましょう。つぎに、わかる数字をひとつ入れてみてください。入れた内容は、お使いの端末の中だけに保存されます。" },
+    { who: "kurumisensei", face: "normal", text: "まず、下の「困りごとからさがす」から、いまの困りごとに近いものを選んでみましょう。つぎに、わかる数字をひとつ入れてみてください。入れた内容は、お使いの端末の中だけに保存されます。" },
     { who: "hinopon", face: "happy", text: "ひとつ入れてみるぽん!" },
   ],
   lifeplan: [

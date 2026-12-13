@@ -114,6 +114,11 @@ export function computeTax(income: number, family: Family = NO_FAMILY, age40to64
   const sd = salaryDeduction(income);
   const totalIncome = Math.max(0, income - sd);
   const social = income > 0 ? socialInsurance(income, age40to64) : 0;
+  return finish(income, sd, totalIncome, social, family);
+}
+
+/** 所得（合計所得）と社会保険料から、所得税・住民税を出す（会社員・自営業で共通） */
+function finish(income: number, sd: number, totalIncome: number, social: number, family: Family): TaxResult {
   const fam = familyDeductions(family, totalIncome);
   const taxableIT = Math.max(0, Math.floor((totalIncome - social - basicDeductionIncomeTax(totalIncome) - fam.incomeTax) / 1000) * 1000);
   const taxableRT = Math.max(0, Math.floor((totalIncome - social - basicDeductionResident(totalIncome) - fam.resident) / 1000) * 1000);
@@ -134,6 +139,32 @@ export function computeTax(income: number, family: Family = NO_FAMILY, age40to64
     takeHome: income - social - it - residentTax,
     rate: incomeTaxRate(taxableIT),
   };
+}
+
+export type Age = "u40" | "40to64" | "o65";
+export type Blue = "blue65" | "blue10" | "white";
+export const BLUE_DEDUCTION: Record<Blue, number> = { blue65: 650_000, blue10: 100_000, white: 0 };
+
+// 自営業の社会保険料の目安（令和8年度）
+//   国民年金: 月17,920円（日本年金機構）。65歳以上は払わない扱いにする
+//   国民健康保険: 市区町村で料率がちがう。ここでは平均的な形として
+//     （所得−43万円）×10%（40〜64歳は介護分を足して12%）＋均等割5万円、上限96万円（介護分ありは113万円）
+export const KOKUMIN_NENKIN_MONTH = 17_920;
+export function kokuhoEstimate(totalIncome: number, age: Age): number {
+  const base = Math.max(0, totalIncome - 430_000);
+  const kaigo = age === "40to64";
+  const fee = base * (kaigo ? 0.12 : 0.1) + 50_000;
+  return Math.round(Math.min(fee, kaigo ? 1_130_000 : 960_000));
+}
+
+/** 自営業（個人事業主）の場合。売上−経費−青色申告特別控除 が事業所得になる */
+export function computeTaxBusiness(sales: number, expenses: number, blue: Blue, family: Family = NO_FAMILY, age: Age = "u40"): TaxResult {
+  const profit = Math.max(0, sales - expenses);
+  const blueDed = Math.min(profit, BLUE_DEDUCTION[blue]);
+  const totalIncome = profit - blueDed;
+  const social = profit > 0 ? kokuhoEstimate(totalIncome, age) + (age === "o65" ? 0 : KOKUMIN_NENKIN_MONTH * 12) : 0;
+  // 手取りは、売上から経費を引いた「もうけ」から税金と保険料を引いたもの
+  return finish(profit, blueDed, totalIncome, social, family);
 }
 
 /**

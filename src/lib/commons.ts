@@ -6,9 +6,9 @@ import { ADVISOR, ADVISOR_TOOLS } from "@/lib/advisor";
 export const COMMONS = {
   name: "ひのはらコモンズ",
   nameEn: "HINOHARA COMMONS",
-  tagline: "暮らしの道具を、みんなのものに。",
+  tagline: "日野原市の無料ウェブツール",
   description:
-    "ひのはらコモンズは、日野原市がつくって公開している無料のウェブツール集です。手取り・ふるさと納税・相続税の計算から、ライフプラン、家計の見直し、請求書づくりまで。登録不要で、入力した内容はお使いの端末の中だけに保存されます。どなたでも使えます。",
+    "日野原市が提供している無料のウェブツールです。手取り・ふるさと納税・相続税の計算、ライフプラン、家計の見直し、請求書づくりに使えます。登録は要りません。入力した内容は市に送られず、お使いの端末の中だけに保存されます。市外の方もお使いいただけます。",
   base: "/commons",
   origin: "https://hinohara.city",
   department: "企画政策課",
@@ -30,19 +30,19 @@ export type Category = {
 
 export const CATEGORIES: Category[] = [
   { slug: "mitoshi", title: "お金の見通し", short: "見通し", icon: "growth", tone: "life",
-    lead: "これから先、お金は足りるのか。ライフプランや家計の見直しで、一生のお金の流れをつかむためのツールです。" },
+    lead: "これから先のお金が足りるかどうかを確かめるための、ライフプランと家計のツールです。" },
   { slug: "zeikin", title: "給料と税金", short: "税金", icon: "coin", tone: "money",
-    lead: "手取りはいくら？ふるさと納税はいくらまで？給料と税金の「よくわからない」を、年収を入れるだけで計算します。" },
+    lead: "手取りやふるさと納税の上限など、給料と税金にかかわる計算のツールです。年収などを入れると目安がわかります。" },
   { slug: "kazoku", title: "家族と相続", short: "相続", icon: "people", tone: "safe",
-    lead: "相続税はかかるのか、だれがどれだけ相続するのか。家族のお金のこれからを、落ち着いて確かめるためのツールです。" },
+    lead: "相続税がかかるかどうか、だれがどれだけ相続するかを確かめるためのツールです。" },
   { slug: "sumai", title: "住まい", short: "住まい", icon: "home", tone: "life",
-    lead: "住宅ローンの返済額、借りられる額、繰上げ返済の効果。住まいのお金を、契約の前に確かめるためのツールです。" },
+    lead: "住宅ローンの返済額や借りられる額など、住まいのお金を契約の前に確かめるためのツールです。" },
   { slug: "shisan", title: "資産づくり", short: "資産", icon: "sparkle", tone: "money",
-    lead: "つみたて投資やNISA・iDeCoで、いくら増える見込みか。資産づくりの基本を確かめるためのツールです。" },
+    lead: "つみたて投資やNISA・iDeCoの増え方や節税額の目安を確かめるためのツールです。" },
   { slug: "shigoto", title: "仕事と事業", short: "事業", icon: "briefcase", tone: "work",
     lead: "個人事業主・フリーランス・小さなお店のための、書類づくりと税金のツールです。" },
   { slug: "anshin", title: "くらしの安心", short: "安心", icon: "shield", tone: "safe",
-    lead: "詐欺やネットのトラブルから身を守り、スマホを安心して使うためのツールです。" },
+    lead: "詐欺やネットのトラブルを防ぎ、スマートフォンを安心して使うためのツールです。" },
 ];
 
 export type CommonsTool = {
@@ -65,41 +65,41 @@ const lifeplan = ADVISOR_TOOLS.find((t) => t.slug === "lifeplan")!;
 // 並び順 = 入口ページでの並び順（いちばん上に置きたいものから）
 export const TOOLS: CommonsTool[] = [
   {
-    slug: lifeplan.slug, title: "ライフプラン試算", catch: "これからのお金の流れを、一生分。",
+    slug: lifeplan.slug, title: "ライフプラン試算", catch: "これから先のお金の流れを、年ごとに確かめられます。",
     desc: lifeplan.desc, who: lifeplan.who, icon: "growth", tone: "life", category: "mitoshi",
     audience: ["personal"], maker: "advisor",
     keywords: ["ライフプラン", "シミュレーション", "老後資金", "教育費", "住宅ローン"],
   },
   {
-    slug: "tedori", title: "手取り計算", catch: "年収を入れるだけで、手取りがわかる。",
+    slug: "tedori", title: "手取り計算", catch: "年収から、手取りの目安を計算します。",
     desc: "年収から、税金と社会保険料を引いた手取りの目安を計算します。月々の手取りや、何にいくら引かれているかもわかります。",
     who: "会社員・パート・アルバイトの方", icon: "coin", tone: "money", category: "zeikin",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["手取り", "年収", "所得税", "住民税", "社会保険料"],
   },
   {
-    slug: "furusato", title: "ふるさと納税の上限", catch: "いくらまでなら、実質2,000円？",
-    desc: "年収と家族構成から、自己負担2,000円で済むふるさと納税の上限額の目安を計算します。",
-    who: "ふるさと納税をしたい会社員の方", icon: "gift", tone: "money", category: "zeikin",
+    slug: "furusato", title: "ふるさと納税の上限", catch: "自己負担2,000円で済む寄付額の目安がわかります。",
+    desc: "年収（自営業の方は売上と経費）と家族構成から、自己負担2,000円で済むふるさと納税の上限額の目安を計算します。",
+    who: "ふるさと納税をしたい会社員・自営業の方", icon: "gift", tone: "money", category: "zeikin",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["ふるさと納税", "上限額", "控除", "限度額", "シミュレーション"],
   },
   {
-    slug: "souzoku", title: "相続税の目安", catch: "うちは相続税がかかる？を3分で。",
+    slug: "souzoku", title: "相続税の目安", catch: "相続税がかかるかどうかを確かめられます。",
     desc: "財産の合計と家族を入れると、基礎控除と相続税の目安、だれがどれだけ受け取るかがわかります。",
     who: "相続を考えはじめた方・そのご家族", icon: "people", tone: "safe", category: "kazoku",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["相続税", "基礎控除", "法定相続分", "計算", "シミュレーション"],
   },
   {
-    slug: "kakei", title: "家計の見直しシート", catch: "毎月いくら残る？をかんたんに。",
+    slug: "kakei", title: "家計の見直しシート", catch: "毎月の収支と、見直しどころがわかります。",
     desc: "手取りと毎月の主な支出を入れると、残るお金と見直しどころがわかります。見直した場合の1年・10年の効果も計算します。",
-    who: "家計を見直したいすべての方", icon: "wallet", tone: "money", category: "mitoshi",
+    who: "家計を見直したい方", icon: "wallet", tone: "money", category: "mitoshi",
     audience: ["personal"], maker: "city",
     keywords: ["家計", "家計簿", "固定費", "節約", "貯金"],
   },
   {
-    slug: "invoice", title: "請求書・見積書メーカー", catch: "インボイス対応の請求書を、登録なしで。",
+    slug: "invoice", title: "請求書・見積書メーカー", catch: "インボイス対応の請求書・見積書をつくれます。",
     desc: "インボイス（適格請求書）の記載事項に対応した請求書・見積書をつくり、印刷やPDF保存ができます。",
     who: "個人事業主・小さなお店・フリーランス", icon: "invoice", tone: "work", category: "shigoto",
     audience: ["business"], maker: "city",
