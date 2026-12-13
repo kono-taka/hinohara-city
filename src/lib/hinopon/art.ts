@@ -1,7 +1,7 @@
 /*
  * ひのぽんと なかまたち の絵(SVG)。ここが唯一の原本です。
  *
- * - 48×48 の格子に描く。線の太さ 2.2、角と線の端は丸。
+ * - 48×48 の格子に描く。線の太さは 1.45 前後(描くときは 2.2 で書き、LINE_SCALE で細くする)。角と線の端は丸。
  * - 輪郭の線は黒にせず、キャラクターごとの色を深くした色(LINE)。目と口だけ EYE。どのサイトでも同じ色。
  * - React でも、静的な .svg ファイルでも同じ絵になるよう、文字列で組み立てる(依存なし)。
  * - 見本とルール: /hinopon
@@ -342,8 +342,13 @@ function kurumisensei(f: Face, { ink, eye }: Opt) {
 const DRAW: Record<CharacterId, (face: Face, o: Opt) => string> = { hinopon, noppy, harasensei, kurumisensei };
 
 /** <svg> の中身だけ(viewBox 0 0 48 48 に入れて使う) */
+/** 線の太さの倍率。全部の線をまとめて細くする(ごちゃごちゃして見えないように) */
+export const LINE_SCALE = 0.66;
+const thin = (svg: string) =>
+  svg.replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${Math.max(0.6, +(Number(w) * LINE_SCALE).toFixed(2))}"`);
+
 export function characterInner(id: CharacterId, face: Face = "normal"): string {
-  return DRAW[id](face, { ink: LINE[id], eye: EYE });
+  return thin(DRAW[id](face, { ink: LINE[id], eye: EYE }));
 }
 
 /** そのまま保存できる .svg ファイルの中身 */
@@ -377,7 +382,7 @@ export function characterIcon(id: CharacterId, face: Face = "normal", uid = `${i
     `<defs><clipPath id="${clip}"><rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}"/></clipPath></defs>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="${ICON_BG[id]}"/>` +
     `<g clip-path="url(#${clip})"><g transform="translate(0 4)">${characterInner(id, face)}</g></g>` +
-    `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="none" stroke="${LINE[id]}" stroke-width="1.6"/>`;
+    `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="none" stroke="${LINE[id]}" stroke-width="1.2"/>`;
   return { viewBox: `${x - 1} ${y - 1} ${w + 2} ${w + 2}`, inner };
 }
 
