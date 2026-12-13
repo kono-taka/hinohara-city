@@ -135,6 +135,17 @@ export default async function GradePage({ params }: { params: Params }) {
           </>
         )}
 
+        <h2 className="mx-sec-title mx-reveal">れんしゅう ドリル</h2>
+        <div className="gr-words">
+          <Link href={`/manabi/drill/${g}`} className="mx-card gr-word mx-reveal">
+            <span className="big" aria-hidden="true">{g <= 3 ? "+" : "字"}</span>
+            <span>
+              <h3>{g <= 3 ? "けいさんと かんじの ドリル" : "かんじの ドリル"}</h3>
+              <p>1かい 10もん。まちがえた もんだいは あとで また でるよ</p>
+            </span>
+          </Link>
+        </div>
+
         {open.length >= 3 && wordsBlock}
       </div>
     </main>
