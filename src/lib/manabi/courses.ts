@@ -1,0 +1,24 @@
+import type { Course } from "./types";
+import { sansu1 } from "./sansu1";
+import { kokugo1 } from "./kokugo1";
+import { seikatsu1 } from "./seikatsu1";
+import { ongaku1 } from "./ongaku1";
+import { zuko1 } from "./zuko1";
+import { taiiku1 } from "./taiiku1";
+import { doutoku1 } from "./doutoku1";
+
+/*
+ * ひのはら まなび の 教科の一覧。ならびは 時間割の ならび(指導要領の教科の順)。
+ * 新しい教科・学年は ここに足すと、もくじ・単元ページが自動でできる。
+ */
+export const courses: Course[] = [kokugo1, sansu1, seikatsu1, ongaku1, zuko1, taiiku1, doutoku1];
+
+export function findCourse(slug: string) {
+  return courses.find((c) => c.slug === slug);
+}
+
+export function findCourseUnit(course: string, unit: string) {
+  const c = findCourse(course);
+  const u = c?.units.find((x) => x.slug === unit);
+  return c && u ? { c, u } : undefined;
+}

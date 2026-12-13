@@ -44,7 +44,15 @@ export type Block =
   /** たいせつなこと(まとめ) */
   | { t: "key"; text: string }
   /** しき(大きく見せる) */
-  | { t: "eq"; text: string };
+  | { t: "eq"; text: string }
+  /** ふきだし(だれかが はなす) */
+  | { t: "say"; who: IllustName; name?: string; text: string }
+  /** おはなし・せつめいの ぶんしょう(よみあげ ボタンつき)。市が書き下ろしたもの */
+  | { t: "story"; title?: string; by?: string; lines: string[] }
+  /** 大きな もじの カード(おすと よみあげる) */
+  | { t: "chars"; chars: string[]; caption?: string }
+  /** やってみよう(からだや 手を うごかす かつどう。じゅんばんに) */
+  | { t: "try"; steps: string[] };
 
 export type Exercise = {
   q: string;
@@ -52,13 +60,29 @@ export type Exercise = {
   a: string;
   fig?: Figure;
   choices?: string[];
+  /** こたえが 1つで ない とい(どれを えらんでも よい。どうとく など) */
+  open?: boolean;
 };
 
 /** あそんで まなぶ(ミニゲーム) */
 export type Game =
   | { kind: "make10" }
   | { kind: "clock"; minutes: boolean }
-  | { kind: "shop"; max: number };
+  | { kind: "shop"; max: number }
+  /** じゅんばんに ならべる(もじで ことばを つくる・そだつ じゅんばん など) */
+  | { kind: "order"; rounds: { prompt: string; items: string[]; icon?: IllustName }[] }
+  /** なかまわけ */
+  | { kind: "sort"; prompt: string; groups: string[]; items: { label: string; icon?: IllustName; g: number }[] }
+  /** リズムを きいて たたく */
+  | { kind: "rhythm"; patterns: string[] }
+  /** けんばんで ドレミ */
+  | { kind: "keys"; tunes: { title: string; notes: string }[] }
+  /** いろを まぜる */
+  | { kind: "mix" }
+  /** もようを つくる(こたえは ない) */
+  | { kind: "pattern" }
+  /** うごきカード(タイマーつき) */
+  | { kind: "moves"; cards: { icon: IllustName; text: string; sec: number }[] };
 
 export type Unit = {
   slug: string;
@@ -90,6 +114,14 @@ export type Unit = {
 
 export type Course = {
   slug: string;
+  /** 教科の色・アイコンの名前(sansu, kokugo …) */
+  key: "sansu" | "kokugo" | "seikatsu" | "ongaku" | "zuko" | "taiiku" | "doutoku";
+  /** トップの ひとこと(子ども向け) */
+  lead: string;
+  /** 指導要領の どこに対応するか(大人向け。例: 算数 第1学年) */
+  csTitle: string;
+  /** 単元ページの見出しを 教科に あわせて かえる(なければ さんすうと おなじ) */
+  labels?: { intro?: string; learn?: string; practice?: string };
   grade: number;
   subject: string;
   /** ひらがなの教科名 */

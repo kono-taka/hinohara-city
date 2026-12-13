@@ -6,18 +6,23 @@ import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
 import GameBox from "@/components/manabi/Games";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
-import { sansu1, findUnit } from "@/lib/manabi/sansu1";
+import { Speak, Chars } from "@/components/manabi/Speak";
+import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import type { Block } from "@/lib/manabi/types";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return sansu1.units.map((u) => ({ unit: u.slug }));
+  return courses.flatMap((c) => c.units.map((u) => ({ course: c.slug, unit: u.slug })));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ unit: string }> }): Promise<Metadata> {
-  const { unit } = await params;
-  const u = findUnit(unit);
-  if (!u) return {};
-  return { title: `${u.title}(1ねん さんすう ${u.no})`, description: u.aim };
+type Params = Promise<{ course: string; unit: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { course, unit } = await params;
+  const f = findCourseUnit(course, unit);
+  if (!f) return {};
+  return { title: `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
 }
 
 function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
@@ -46,6 +51,37 @@ function Blocks({ blocks }: { blocks: Block[] }) {
     } else if (b.t === "p") out.push(<p key={i}>{b.text}</p>);
     else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal">{b.text}</div>);
     else if (b.t === "eq") out.push(<div key={i}><span className="mn-eq">{b.text}</span></div>);
+    else if (b.t === "say")
+      out.push(
+        <div key={i} className="mn-say mx-reveal">
+          <span className="who"><Illust name={b.who} size={56} />{b.name && <small>{b.name}</small>}</span>
+          <p>{b.text}</p>
+        </div>,
+      );
+    else if (b.t === "story")
+      out.push(
+        <article key={i} className="mn-story mx-reveal">
+          <header>
+            {b.title && <h3>{b.title}</h3>}
+            <Speak text={[b.title, ...b.lines].filter(Boolean).join("。")} />
+          </header>
+          {b.lines.map((l, j) => <p key={j}>{l}</p>)}
+          {b.by && <p className="by">{b.by}</p>}
+        </article>,
+      );
+    else if (b.t === "chars")
+      out.push(
+        <div key={i} className="mx-reveal">
+          <Chars chars={b.chars} />
+          {b.caption && <p className="mn-cap">{b.caption}</p>}
+        </div>,
+      );
+    else if (b.t === "try")
+      out.push(
+        <ol key={i} className="mn-try mx-reveal">
+          {b.steps.map((st, j) => <li key={j}>{st}</li>)}
+        </ol>,
+      );
   }
   return <>{out}</>;
 }
@@ -59,32 +95,39 @@ function SecHead({ id, icon, title }: { id: string; icon: IllustName; title: str
   );
 }
 
-export default async function UnitPage({ params }: { params: Promise<{ unit: string }> }) {
-  const { unit } = await params;
-  const u = findUnit(unit);
-  if (!u) notFound();
-  const units = sansu1.units;
+export default async function UnitPage({ params }: { params: Params }) {
+  const { course, unit } = await params;
+  const f = findCourseUnit(course, unit);
+  if (!f) notFound();
+  const { c, u } = f;
+  const units = c.units;
+  const name = `${c.grade}ねん ${c.subjectKana}`;
+  const L = {
+    intro: c.labels?.intro ?? "かんがえよう",
+    learn: c.labels?.learn ?? "わかったこと",
+    practice: c.labels?.practice ?? "れんしゅう",
+  };
   const idx = units.indexOf(u);
   const prev = units[idx - 1];
   const next = units[idx + 1];
 
   const steps: [string, string][] = [
-    ["intro", "かんがえよう"],
-    ["learn", "わかったこと"],
+    ["intro", L.intro],
+    ["learn", L.learn],
     ...(u.game ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
-    ["practice", "れんしゅう"],
+    ...(u.practice.length ? ([["practice", L.practice]] as [string, string][]) : []),
     ...(u.think ? ([["think", "なぜ?"]] as [string, string][]) : []),
   ];
 
   return (
-    <main className="mx-s-sansu">
+    <main className={`mx-s-${c.key}`}>
       <section className="mx-hero mx-unit-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
         <div className="mx-wrap">
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
-            <Link href="/manabi/sansu1">1ねん さんすう</Link><span>›</span>
+            <Link href={`/manabi/${c.slug}`}>{name}</Link><span>›</span>
             <span>{u.no}</span>
           </nav>
           <span className="mx-chip glass mx-in">たんげん {u.no}</span>
@@ -97,12 +140,18 @@ export default async function UnitPage({ params }: { params: Promise<{ unit: str
 
       <div className="mx-wrap">
         <section className="mx-sec mx-kids">
-          <SecHead id="intro" icon="idea" title="かんがえよう" />
+          <SecHead id="intro" icon="idea" title={L.intro} />
+          {u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
+            <div className="mn-say mn-guide">
+              <span className="who"><Illust name={u.no % 2 ? "hinopon" : "noppa"} size={56} /><small>{u.no % 2 ? "ひのぽん" : "のっぱ"}</small></span>
+              <p>{u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえよう!" : "「" + u.title + "」だって。どんな ことかな?"}</p>
+            </div>
+          )}
           <Blocks blocks={u.intro} />
         </section>
 
         <section className="mx-sec mx-kids">
-          <SecHead id="learn" icon="book" title="わかったこと" />
+          <SecHead id="learn" icon="book" title={L.learn} />
           <Blocks blocks={u.learn} />
         </section>
 
@@ -113,10 +162,12 @@ export default async function UnitPage({ params }: { params: Promise<{ unit: str
           </section>
         )}
 
-        <section className="mx-sec mx-kids">
-          <SecHead id="practice" icon="practice" title="れんしゅう" />
-          <Practice items={u.practice} figs={u.practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
-        </section>
+        {u.practice.length > 0 && (
+          <section className="mx-sec mx-kids">
+            <SecHead id="practice" icon="practice" title={L.practice} />
+            <Practice items={u.practice} figs={u.practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
+          </section>
+        )}
 
         {u.think && (
           <section className="mx-sec mx-kids">
@@ -124,7 +175,10 @@ export default async function UnitPage({ params }: { params: Promise<{ unit: str
             <ul className="mn-think">
               {u.think.map((q, i) => <li key={i}>{q}</li>)}
             </ul>
-            <p className="mn-cap">こたえは 1つじゃ ないよ。おうちの ひとや ともだちと はなして みよう。</p>
+            <div className="mn-say">
+              <span className="who"><Illust name="harasensei" size={64} /><small>はら先生</small></span>
+              <p>こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの ひとや ともだちと はなして みよう。</p>
+            </div>
           </section>
         )}
 
@@ -141,18 +195,18 @@ export default async function UnitPage({ params }: { params: Promise<{ unit: str
             <p>{u.home}</p>
             <h3>この単元のねらい</h3>
             <p>{u.aim}</p>
-            <h3>学習指導要領との対応(平成29年告示 算数 第1学年)</h3>
+            <h3>学習指導要領との対応(平成29年告示 {c.csTitle})</h3>
             <ul>
-              {u.cs.map((code) => <li key={code}>{sansu1.cs[code]}</li>)}
+              {u.cs.map((code) => <li key={code}>{c.cs[code]}</li>)}
             </ul>
             <p style={{ margin: "8px 0 0", color: "var(--mx-ink-2)" }}>授業時数のめやす: {u.hours}単位時間</p>
           </div>
         </section>
 
         <nav className="mx-nav" aria-label="たんげんの いどう">
-          {prev ? <Link className="mx-card flat" href={`/manabi/sansu1/${prev.slug}`}><small>← まえ</small>{prev.no}. {prev.title}</Link> : <span />}
-          <Link className="mx-btn ghost mx-toc" href="/manabi/sansu1">もくじ</Link>
-          {next ? <Link className="mx-card next" href={`/manabi/sansu1/${next.slug}`}><small>つぎ →</small>{next.no}. {next.title}</Link> : <span />}
+          {prev ? <Link className="mx-card flat" href={`/manabi/${c.slug}/${prev.slug}`}><small>← まえ</small>{prev.no}. {prev.title}</Link> : <span />}
+          <Link className="mx-btn ghost mx-toc" href={`/manabi/${c.slug}`}>もくじ</Link>
+          {next ? <Link className="mx-card next" href={`/manabi/${c.slug}/${next.slug}`}><small>つぎ →</small>{next.no}. {next.title}</Link> : <span />}
         </nav>
       </div>
     </main>

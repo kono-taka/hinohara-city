@@ -5,6 +5,7 @@ import Figure from "./Figure";
 import { Illust, type IllustName } from "./Illust";
 import Burst from "./Burst";
 import type { Game } from "@/lib/manabi/types";
+import { Order, Sort, Rhythm, Keys, Mix, Pattern, Moves } from "./Games2";
 
 /*
  * あそんで まなぶ(ミニゲーム)。
@@ -212,5 +213,12 @@ export default function GameBox({ game }: { game: Game }) {
     case "make10": return <Make10 />;
     case "clock": return <ClockGame minutes={game.minutes} />;
     case "shop": return <Shop max={game.max} />;
+    case "order": return <Order rounds={game.rounds} />;
+    case "sort": return <Sort prompt={game.prompt} groups={game.groups} items={game.items} />;
+    case "rhythm": return <Rhythm patterns={game.patterns} />;
+    case "keys": return <Keys tunes={game.tunes} />;
+    case "mix": return <Mix />;
+    case "pattern": return <Pattern />;
+    case "moves": return <Moves cards={game.cards} />;
   }
 }
