@@ -51,7 +51,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
             <div>
               <Brand id="foot" />
               <p style={{ marginTop: 16, maxWidth: "28em" }}>
-                日野原市がつくり、責任を持って公開・保守している無料のウェブツール集です。どなたでも、登録なしで使えます。
+                日野原市がつくって公開している無料のウェブツール集です。安心して使ってもらえる道具をめざしています。どなたでも、登録なしで使えます。
               </p>
             </div>
             <div>
