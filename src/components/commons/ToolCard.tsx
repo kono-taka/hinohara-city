@@ -10,7 +10,7 @@ export default function ToolCard({ t, i = 0 }: { t: CommonsTool; i?: number }) {
         <span className={`cm-icon-tile cm-tone-${t.tone}`}><Icon name={t.icon} /></span>
         <span className="cm-badges" style={{ justifyContent: "flex-end" }}>
           {t.isNew && <span className="cm-badge cm-badge--sun"><Icon name="sparkle" />新しく公開</span>}
-          {t.maker === "advisor" && <span className="cm-badge">外部サイト</span>}
+          {t.maker === "advisor" && <span className="cm-badge">提携外部サービス</span>}
         </span>
       </div>
       <div>
