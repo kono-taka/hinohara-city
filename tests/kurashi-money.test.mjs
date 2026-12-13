@@ -90,3 +90,14 @@ test("年収の壁: 150万円なら130万円までの壁をこえ、次は配偶
   assert.deepEqual(s.passed.map((k) => k.amount), [1_100_000, 1_300_000]);
   assert.equal(s.next[0].amount, 1_690_000);
 });
+
+test("消費税: 売上550万円（税込・10%）は売上の税50万円。令和8年分の2割特例は10万円、令和9年分の3割特例は15万円", async () => {
+  const { shohizei } = await import("../src/lib/kurashi-money.ts");
+  const a = shohizei(5_500_000, 0, 5, 2026);
+  assert.equal(a.uriageTax, 500_000);
+  assert.equal(a.tokurei, 100_000);
+  assert.equal(a.kani, 250_000); // サービス業 みなし仕入率50%
+  assert.equal(shohizei(5_500_000, 0, 5, 2027).tokurei, 150_000);
+  assert.equal(shohizei(5_500_000, 0, 1, 2027).kani, 50_000); // 卸売業90%なら簡易課税のほうが少ない
+  assert.equal(shohizei(0, 1_080_000, 2, 2026).uriageTax, 80_000); // 軽減税率8%
+});

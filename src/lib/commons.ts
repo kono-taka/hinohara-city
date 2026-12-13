@@ -139,6 +139,13 @@ export const TOOLS: CommonsTool[] = [
     keywords: ["贈与税", "110万円", "暦年贈与", "特例税率", "計算"],
   },
   {
+    slug: "shohizei", title: "個人事業者の消費税", catch: "インボイス登録後に納める消費税の目安がわかります。",
+    desc: "1年の売上から、インボイス登録した個人事業者が納める消費税の目安を、2割特例・3割特例・簡易課税で比べます。",
+    who: "インボイス登録をした個人事業主・フリーランスの方", icon: "invoice", tone: "work", category: "okane",
+    audience: ["business"], maker: "city", isNew: true,
+    keywords: ["消費税", "2割特例", "3割特例", "インボイス", "簡易課税", "個人事業主"],
+  },
+  {
     slug: "kakei", title: "家計の見直しシート", catch: "毎月の収支と、見直しどころがわかります。",
     desc: "手取りと毎月の主な支出を入れると、残るお金と見直しどころがわかります。見直した場合の1年・10年の効果も計算します。",
     who: "家計を見直したい方", icon: "wallet", tone: "money", category: "okane",
@@ -207,7 +214,6 @@ export const TOOLS: CommonsTool[] = [
 export const UPCOMING: { title: string; desc: string; category: string; audience: Audience[] }[] = [
   { title: "老後資金の目安", desc: "年金の見込みと、今から毎月いくら備えればいいか。", category: "okane", audience: ["personal"] },
   { title: "教育費の目安", desc: "公立・私立の進路ごとに、子どもひとりにかかるお金。", category: "okane", audience: ["personal"] },
-  { title: "消費税の計算（2割特例）", desc: "インボイス登録した小さな事業者の消費税の目安。", category: "shorui", audience: ["business"] },
   { title: "あやしい連絡チェッカー", desc: "届いたメールやSMSが詐欺の手口に似ていないか、落ち着いて確かめる。", category: "anshin", audience: ["personal"] },
   { title: "スマホ安心ガイド", desc: "設定・パスワード・家族の見守りなど、スマホを安心して使う基本。", category: "anshin", audience: ["personal"] },
 ];

@@ -112,4 +112,9 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、税金の壁は、こえた分にだけ税金がかかるので、手取りが逆に減ることはありません。つぎに、気をつけたいのは、家族の扶養から外れて保険料を払いはじめる130万円です。勤め先や家族の健康保険に確かめてみましょう。" },
     { who: "hinopon", face: "happy", text: "どの壁が大事か、わかったぽん!" },
   ],
+  shohizei: [
+    { who: "hinopon", face: "think", text: "インボイスに登録したら、消費税はいくら納めるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、売上に含まれる消費税を出します。つぎに、登録をきっかけに消費税を納めるようになった方は、令和8年分はその2割、令和9年分と令和10年分は3割が目安です。どの方法で申告するかは、税務署で相談できます。" },
+    { who: "hinopon", face: "happy", text: "売上を入れて確かめるぽん!" },
+  ],
 };

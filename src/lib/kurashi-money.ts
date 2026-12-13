@@ -175,3 +175,29 @@ export function kabePassed(k: Kabe, income: number): boolean {
 export function kabeStatus(income: number) {
   return { passed: KABE.filter((k) => kabePassed(k, income)), next: KABE.filter((k) => !kabePassed(k, income)) };
 }
+
+// ---------- 消費税（インボイス登録した小さな個人事業者） ----------
+export type Gyoushu = 1 | 2 | 3 | 4 | 5 | 6;
+/** 簡易課税のみなし仕入率（第1種〜第6種） */
+export const MINASHI: Record<Gyoushu, number> = { 1: 0.9, 2: 0.8, 3: 0.7, 4: 0.6, 5: 0.5, 6: 0.4 };
+export const GYOUSHU_LABEL: Record<Gyoushu, string> = {
+  1: "卸売業", 2: "小売業", 3: "製造業・建設業・農林漁業など", 4: "飲食店など（ほかに当てはまらない事業）", 5: "サービス業・運輸・金融など", 6: "不動産業",
+};
+
+/** 売上（税込）に含まれる消費税（国と地方の合計）。軽減税率8%の分は別に渡す */
+export function uriageZei(sales10: number, sales8 = 0): number {
+  return Math.floor((sales10 * 10) / 110 + (sales8 * 8) / 108);
+}
+
+/**
+ * 納める消費税の目安。
+ * tokurei: 令和8年分は2割特例（売上の税の20%）、令和9・10年分は3割特例（30%。個人事業者のみ）
+ * kani: 簡易課税（売上の税 ×（1 − みなし仕入率））
+ * 百円未満は切り捨て
+ */
+export function shohizei(sales10: number, sales8: number, gyoushu: Gyoushu, year: 2026 | 2027 | 2028) {
+  const tax = uriageZei(sales10, sales8);
+  const ratio = year === 2026 ? 0.2 : 0.3;
+  const round = (n: number) => Math.floor(Math.round(n) / 100) * 100;
+  return { uriageTax: tax, tokurei: round(tax * ratio), tokureiRatio: ratio, kani: round(tax * (1 - MINASHI[gyoushu])) };
+}
