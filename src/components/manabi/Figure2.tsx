@@ -4,6 +4,7 @@ import { T, type Pick } from "./Figure";
 /*
  * 2年生から使う図。1年の図(Figure.tsx)と同じ色・線の太さで描く。
  * かけ算のアレイ、分数、位取りの表、めもりの線、長方形、角、テープ図、図形、ぼうグラフ、表。
+ * 4年から: おれ線グラフ、垂直・平行の 2本の 直線。
  */
 
 const C1 = "#3a5bff";
@@ -308,5 +309,68 @@ export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
         ))}
       </tbody>
     </table>
+  );
+}
+
+/** おれ線グラフ。点を 線で むすぶ。from〜to の めもり(tick ごと)。〜の 波線は from が 0 で ない とき */
+export function LineGraph({ points, unit = "", from = 0, to, tick = 1 }: { points: { label: string; v: number }[]; unit?: string; from?: number; to?: number; tick?: number }) {
+  const top = to ?? Math.ceil(Math.max(...points.map((p) => p.v)) / tick) * tick;
+  const H = Math.max(180, Math.round((top - from) / tick) * 16);
+  const cw = Math.max(26, Math.min(48, 300 / points.length));
+  const left = 44;
+  const w = left + points.length * cw + 12;
+  const y = (v: number) => 22 + H - (H * (v - from)) / (top - from);
+  const ticks = Math.round((top - from) / tick);
+  const labelEvery = ticks > 16 ? Math.ceil(ticks / 8) : 1;
+  const fs = 13;
+  const px = (i: number) => left + i * cw + cw / 2;
+  return (
+    <svg {...svgProps(w, H + 58, `おれ線グラフ(${unit})`)}>
+      {Array.from({ length: ticks + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1={left} x2={w - 8} y1={y(from + i * tick)} y2={y(from + i * tick)} stroke={LINE} strokeWidth={i === 0 ? 2 : 1} />
+          {i % labelEvery === 0 && <text x={left - 6} y={y(from + i * tick) + 5} textAnchor="end" fontSize={fs} fill={INK}>{fmt(from + i * tick)}</text>}
+        </g>
+      ))}
+      {from !== 0 && <path d={`M${left - 8} ${y(from) + 8}l5 -4l6 4l5 -4`} fill="none" stroke={INK} strokeWidth={2} />}
+      {unit && <text x={4} y={14} fontSize={12} fill={INK}>({unit})</text>}
+      <polyline points={points.map((p, i) => `${px(i)},${y(p.v)}`).join(" ")} fill="none" stroke={C1} strokeWidth={3} strokeLinejoin="round" />
+      {points.map((p, i) => (
+        <g key={i}>
+          <circle cx={px(i)} cy={y(p.v)} r={5} fill={C1} stroke={INK} strokeWidth={2} />
+          <text x={px(i)} y={H + 44} textAnchor="middle" fontSize={13} fontWeight={700} fill={INK}>{p.label}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** 2本の 直線。suichoku=直角に まじわる、heikou=どこまで のばしても まじわらない、naname=ななめに まじわる */
+export function Lines({ kind }: { kind: "suichoku" | "heikou" | "naname" }) {
+  const w = 220, h = 160;
+  return (
+    <svg {...svgProps(w, h, kind === "suichoku" ? "垂直な 2本の 直線" : kind === "heikou" ? "平行な 2本の 直線" : "ななめに まじわる 2本の 直線")}>
+      {kind === "suichoku" && (
+        <g>
+          <line x1={20} y1={110} x2={200} y2={110} stroke={C1} strokeWidth={3} strokeLinecap="round" />
+          <line x1={100} y1={14} x2={100} y2={150} stroke={C2} strokeWidth={3} strokeLinecap="round" />
+          <path d="M100 92h18v18" fill="none" stroke={INK} strokeWidth={2} />
+        </g>
+      )}
+      {kind === "heikou" && (
+        <g>
+          <line x1={14} y1={50} x2={206} y2={40} stroke={C1} strokeWidth={3} strokeLinecap="round" />
+          <line x1={14} y1={120} x2={206} y2={110} stroke={C2} strokeWidth={3} strokeLinecap="round" />
+          <line x1={60} y1={48} x2={60} y2={118} stroke={INK} strokeWidth={1.5} strokeDasharray="4 4" />
+          <line x1={160} y1={43} x2={160} y2={113} stroke={INK} strokeWidth={1.5} strokeDasharray="4 4" />
+        </g>
+      )}
+      {kind === "naname" && (
+        <g>
+          <line x1={20} y1={110} x2={200} y2={110} stroke={C1} strokeWidth={3} strokeLinecap="round" />
+          <line x1={60} y1={150} x2={160} y2={14} stroke={C2} strokeWidth={3} strokeLinecap="round" />
+        </g>
+      )}
+    </svg>
   );
 }

@@ -7,6 +7,7 @@ import { Illust } from "./Illust";
  * - 色は 子ども向けの あたたかい 色と ちがう、しずかな 青灰色。文字は ふつうの ゴシック・ふつうの 太さ
  * 1ページに 1つだけ、ページの いちばん 下(子どもの「つぎへ・もくじ」より 後ろ)に おく。
  * はじめは たたんで おき、大人が ひらいて 読む(学習者に 毎回 スクロールさせない。12/13 たか)。
+ * 中身は 要点だけ: 「この単元のポイント」(2〜3文)と「教え方」の流れ。つまずき・指導要領・出典は AdultMore で さらに たたむ(12/13 たか「こんなに出さなくてよくない?」)。
  * 中は 見出し(h2)ごとに ブロックを ならべる。#teach などの リンクで 来たときは 自動で ひらく(RubyTap)。
  */
 export function AdultZone({ children, id = "adult" }: { children: ReactNode; id?: string }) {
@@ -18,7 +19,7 @@ export function AdultZone({ children, id = "adult" }: { children: ReactNode; id?
         </span>
         <span>
           <b>おうちのかた・先生へ</b>
-          <small>教え方や単元のねらいなど、大人の方に向けた説明です。</small>
+          <small>教え方・ねらいなど(大人の方向け)</small>
         </span>
         <span className="mx-adult-open" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -38,5 +39,15 @@ export function AdultBlock({ title, id, className = "", children }: { title?: Re
       {title && <h2 className="mx-adult-h">{title}</h2>}
       {children}
     </div>
+  );
+}
+
+/** 大人向けの 欄の 中で、さらに たたんで おく くわしい 説明(指導要領・出典・つまずき など) */
+export function AdultMore({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <details className="mx-adult mx-adult-more">
+      <summary>{title}</summary>
+      <div>{children}</div>
+    </details>
   );
 }

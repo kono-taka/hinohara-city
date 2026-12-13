@@ -14,8 +14,9 @@ import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
 import UnitEnd from "@/components/manabi/UnitEnd";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
-import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
+import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
+import { WAKES } from "@/lib/manabi/wakes";
 import { Speak, Chars } from "@/components/manabi/Speak";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
@@ -146,12 +147,13 @@ export default async function UnitPage({ params }: { params: Params }) {
   // うごき・おとの 教科は 読むより さきに やって みる(アニメで しめす コーチ・リズムゲーム)
   const gameFirst = !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
 
+  const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
   const steps: [string, string][] = [
     ...(gameFirst ? ([["game", u.game!.game.kind === "coach" ? "アニメで みる" : "リズムゲーム"]] as [string, string][]) : []),
     ["intro", L.intro],
     ...(u.steps?.length ? ([["steps", "ステップ"]] as [string, string][]) : []),
     ["learn", L.learn],
-    ...(u.wake ? ([["wake", "どこで つかう?"]] as [string, string][]) : []),
+    ...(wake ? ([["wake", "どこで つかう?"]] as [string, string][]) : []),
     ...(u.game && !gameFirst ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
     ...(u.practice.length ? ([["practice", L.practice]] as [string, string][]) : []),
     ...(u.think ? ([["think", "なぜ?"]] as [string, string][]) : []),
@@ -227,11 +229,11 @@ export default async function UnitPage({ params }: { params: Params }) {
           <Blocks blocks={u.learn} />
         </section>
 
-        {u.wake && (
+        {wake && (
           <section className="mx-sec mx-kids">
             <SecHead id="wake" icon="idea" title="どこで つかう?" />
             <ul className="mn-wake">
-              {u.wake.scenes.map((s, i) => (
+              {wake.scenes.map((s, i) => (
                 <li key={i} className="mx-reveal" style={{ ["--i" as string]: i }}>
                   <span className="ic"><Illust name={s.icon} size={56} /></span>
                   <span>{bun(s.text)}</span>
@@ -239,8 +241,8 @@ export default async function UnitPage({ params }: { params: Params }) {
               ))}
             </ul>
             <div className="mn-say mn-wow">
-              <span className="who"><Who name={u.wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(u.wake.who ?? "harasensei"))}</small></span>
-              <p>{bun(u.wake.wow)}</p>
+              <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
+              <p>{bun(wake.wow)}</p>
             </div>
           </section>
         )}
@@ -291,34 +293,38 @@ export default async function UnitPage({ params }: { params: Params }) {
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
         />
 
+
         <AdultZone>
-        {u.teach && (
+          <AdultBlock title="この単元のポイント">
+            <p>{u.home}</p>
+            <p className="mx-adult-aim"><b>ねらい</b>{u.aim}</p>
+          </AdultBlock>
+          {u.teach && (
             <AdultBlock id="teach" title="教え方" className="mn-teach">
-              <p>この順番で進めれば、教え方に慣れていなくても同じ流れで学べます。子どもが止まったら、ひとつ前のステップに戻ってください。画面でも、まちがえるとヒントと図が出ます。2回まちがえると、答えと考え方を見られます。</p>
-              <h3>すすめかた</h3>
+              <p className="mx-adult-note">この順に進めます。子どもが止まったら、ひとつ前のステップに戻ってください。</p>
               <ol>
                 {u.teach.flow.map((t, i) => <li key={i}>{t}</li>)}
               </ol>
-              <h3>つまずきやすいところと手だて</h3>
-              <dl>
-                {u.teach.stuck.map(([k, v], i) => (
-                  <div key={i}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
+              {u.teach.stuck.length > 0 && (
+                <AdultMore title={`つまずきやすいところと手だて(${u.teach.stuck.length})`}>
+                  <dl>
+                    {u.teach.stuck.map(([k, v], i) => (
+                      <div key={i}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </AdultMore>
+              )}
             </AdultBlock>
-        )}
-          <AdultBlock title="この単元について">
-            <p>{u.home}</p>
-            <h3>この単元のねらい</h3>
-            <p>{u.aim}</p>
+          )}
+          <AdultMore title={`${c.extra ? "単元表とのつながり" : "学習指導要領との対応"}・授業時数${u.refs?.length ? "・よりどころ" : ""}`}>
             <h3>{c.extra ? `単元表と土台の教科とのつながり(${c.csTitle})` : `学習指導要領との対応(平成29年告示 ${c.csTitle})`}</h3>
             <ul>
               {u.cs.map((code) => <li key={code}>{c.cs[code]}</li>)}
             </ul>
-            <p style={{ margin: "8px 0 0", color: "var(--mx-ink-2)" }}>授業時数のめやす: {u.hours}単位時間</p>
+            <p>授業時数のめやす: {u.hours}単位時間</p>
             {u.refs && u.refs.length > 0 && (
               <>
                 <h3>よりどころ(参考にした研究・資料)</h3>
@@ -332,7 +338,7 @@ export default async function UnitPage({ params }: { params: Params }) {
                 </ul>
               </>
             )}
-          </AdultBlock>
+          </AdultMore>
         </AdultZone>
 
       </div>

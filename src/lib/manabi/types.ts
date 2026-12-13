@@ -70,6 +70,11 @@ export type Figure =
   | { k: "shapes"; items: ShapeKind[] }
   /** ぼうグラフ(タッチで えらべる) */
   | { k: "bargraph"; cols: { label: string; n: number }[]; unit?: string; max?: number; tick?: number }
+  /* ---- 4年生から ---- */
+  /** おれ線グラフ(from が 0 で ない ときは 〜で はぶく) */
+  | { k: "linegraph"; points: { label: string; v: number }[]; unit?: string; from?: number; to?: number; tick?: number }
+  /** 2本の 直線の かんけい */
+  | { k: "lines"; kind: "suichoku" | "heikou" | "naname" }
   /** 表 */
   | { k: "table"; head: string[]; rows: string[][] };
 
@@ -119,6 +124,8 @@ export type PlayW =
   | { k: "share"; n: number; d: number; /** くばる ものの 絵(題材が ある とき) */ icon?: IllustName }
   /** 小数: 0.1Lを ふやして、1Lの ますに ためる */
   | { k: "deci"; max?: number }
+  /** 分度器: 角を ひらいて、分度器の めもりで 何度かを よむ */
+  | { k: "protractor"; deg?: number }
   /** 円: コンパスの 開きを かえて かく。半径・直径を 見る */
   | { k: "circle" }
   /** くりあがり: a と b → b を わける → うつして 10 → 10と のこり(1つずつ ボタンで) */

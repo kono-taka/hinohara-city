@@ -331,6 +331,49 @@ function MulPlay({ a, b }: { a: number; b: number }) {
   );
 }
 
+/* ---------- 分度器: 角を ひらいて 何度かを よむ ---------- */
+function ProtractorPlay({ deg: d0 = 40 }: { deg?: number }) {
+  const [deg, setDeg] = useState(d0);
+  const [show, setShow] = useState(false);
+  const W = 300, ox = 150, oy = 170, R = 130;
+  const pt = (a: number, r: number) => [ox + r * Math.cos((a * Math.PI) / 180), oy - r * Math.sin((a * Math.PI) / 180)];
+  const [ex, ey] = pt(deg, R + 6);
+  const [ax, ay] = pt(deg, 34);
+  const set = (v: number) => { setDeg(Math.max(0, Math.min(180, v))); setShow(false); };
+  return (
+    <div className="pl">
+      <svg viewBox={`0 0 ${W} 190`} width="100%" style={{ maxWidth: W }} role="img" aria-label={`分度器。角は ${deg}度`}>
+        <path d={`M${ox - R} ${oy}A${R} ${R} 0 0 1 ${ox + R} ${oy}Z`} fill={C1S} stroke={INK} strokeWidth={2} />
+        {Array.from({ length: 181 }, (_, a) => {
+          const big = a % 10 === 0, mid = a % 5 === 0;
+          if (!mid && !big && a % 1 !== 0) return null;
+          const [x1, y1] = pt(a, R);
+          const [x2, y2] = pt(a, R - (big ? 12 : mid ? 8 : 4));
+          return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={big ? 1.6 : 0.8} />;
+        })}
+        {Array.from({ length: 19 }, (_, i) => {
+          const [x, y] = pt(i * 10, R - 24);
+          return <text key={i} x={x} y={y + 4} textAnchor="middle" fontSize={10} fill={INK}>{i * 10}</text>;
+        })}
+        <line x1={ox} y1={oy} x2={ox + R + 6} y2={oy} stroke={C2} strokeWidth={3.5} strokeLinecap="round" />
+        <line x1={ox} y1={oy} x2={ex} y2={ey} stroke={C2} strokeWidth={3.5} strokeLinecap="round" />
+        {deg > 0 && <path d={`M${ox + 34} ${oy}A34 34 0 0 0 ${ax} ${ay}`} fill="none" stroke={INK} strokeWidth={2} />}
+        <circle cx={ox} cy={oy} r={4} fill={INK} />
+      </svg>
+      <p className="pl-eq"><b>{show ? `${deg}°(${deg}度)` : "0の 線から 何度 ひらいて いるかな"}</b></p>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn" onClick={() => set(deg - 10)} disabled={deg <= 0}>−10°</button>
+        <button type="button" className="pl-btn" onClick={() => set(deg - 1)} disabled={deg <= 0}>−1°</button>
+        <button type="button" className="pl-btn" onClick={() => set(deg + 1)} disabled={deg >= 180}>+1°</button>
+        <button type="button" className="pl-btn" onClick={() => set(deg + 10)} disabled={deg >= 180}>+10°</button>
+      </div>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide" onClick={() => setShow(true)} disabled={show}>こたえを 見る</button>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- わり算: 同じ数ずつ くばる ---------- */
 function SharePlay({ n: n0, d, icon }: { n: number; d: number; icon?: IllustName }) {
   const [n, setN] = useState(n0);
@@ -910,6 +953,7 @@ export default function Play({ w }: { w: PlayW }) {
     case "hide": return <HidePlay n={w.n} show={w.show} />;
     case "fill": return <FillPlay n={w.n} />;
     case "mul": return <MulPlay a={w.a} b={w.b} />;
+    case "protractor": return <ProtractorPlay deg={w.deg} />;
     case "share": return <SharePlay n={w.n} d={w.d} icon={w.icon} />;
     case "deci": return <DeciPlay max={w.max} />;
     case "circle": return <CirclePlay />;
