@@ -1,5 +1,6 @@
 import { bun } from "@/components/manabi/bun";
 import Link from "next/link";
+import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
@@ -92,9 +93,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           );
         })}
 
-        <section className="mx-sec mx-reveal">
-          <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={32} /></span><h2 style={{ fontSize: 22 }}>{c.extra ? "おうちのかた・先生へ: 単元表と土台の教科とのつながり" : "おうちのかた・先生へ: 学習指導要領との対応"}</h2></div>
-          <div className="mx-adult">
+        <AdultZone>
+          <AdultBlock title={c.extra ? "単元表と土台の教科とのつながり" : "学習指導要領との対応"}>
             {c.extra ? (
               <p>
                 「3つの力」は、学習指導要領どおりの教科の上に日野原市が足す独自の学びです。1つの単元で教える新しい考え方は1つだけにし、前の単元と、土台の教科でそれまでに習ったことだけで学べる順に並べています。単元の並びと、何年生に置くかの根拠は、市の「3つの力 カリキュラム案」にまとめています。
@@ -120,8 +120,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                 </tbody>
               </table>
             </div>
-          </div>
-        </section>
+          </AdultBlock>
+        </AdultZone>
       </div>
     </main>
   );

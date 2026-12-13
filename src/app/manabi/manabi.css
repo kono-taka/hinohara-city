@@ -655,3 +655,17 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-kanji .mx-q, .mx-adult .mx-q { display: inline; }
 /* ふりがな(bun.tsx の 位{くらい})。サイト全体の「ふりがなを隠す」は .mx の外だけ(globals.css)。display は さわらない(ブラウザ本来の ruby) */
 .mx ruby rt { font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
+
+/* ===== おうちのかた・先生へ(AdultZone)=====
+   子ども向けと はっきり わける: 帯の 見出し・しずかな 青灰色・ふつうの ゴシック。2026-12 たか「明確にセクションをわけよう」 */
+.mx-adult-zone { --mx-adult-bg: #eef1f6; --mx-adult-ink: #2b3245; --mx-adult-line: #d5dbe6; margin-top: var(--mx-sp-8, 64px); padding: var(--mx-sp-5); background: var(--mx-adult-bg); border-radius: var(--mx-r-l); display: grid; gap: var(--mx-sp-4); color: var(--mx-adult-ink); font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; font-weight: 400; }
+.mx-adult-tag { display: flex; align-items: center; gap: 12px; padding-bottom: var(--mx-sp-3); border-bottom: 1.5px solid var(--mx-adult-line); }
+.mx-adult-tag .ic { width: 44px; height: 44px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex: none; }
+.mx-adult-tag b { display: block; font-size: 17px; font-weight: 700; letter-spacing: 0.02em; }
+.mx-adult-tag small { display: block; font-size: 13px; color: #5a6378; margin-top: 2px; }
+.mx-adult-zone .mx-adult { background: #fff; border: 0; box-shadow: none; border-radius: var(--mx-r-m); font-family: inherit; font-weight: 400; font-size: 15px; color: var(--mx-adult-ink); }
+.mx-adult-zone .mx-adult :is(p, li, dd, td) { font-weight: 400; }
+.mx-adult-zone .mx-adult :is(h3, dt, th, strong, b) { font-weight: 700; }
+.mx-adult-zone .mx-adult-h { font-size: 17px; font-weight: 700; margin: 0 0 var(--mx-sp-2); padding-left: 10px; border-left: 4px solid #8a96b0; letter-spacing: 0.02em; line-height: 1.4; }
+.mx-adult-zone .mx-adult h3 { font-size: 15px; }
+@media (max-width: 760px) { .mx-adult-zone { padding: var(--mx-sp-4); margin-left: calc(var(--mx-sp-2) * -1); margin-right: calc(var(--mx-sp-2) * -1); } }

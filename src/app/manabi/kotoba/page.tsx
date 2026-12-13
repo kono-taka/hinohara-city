@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import type { Metadata } from "next";
 import Gojuon from "@/components/manabi/Gojuon";
 import { SRC } from "@/lib/manabi/refs";
@@ -22,12 +23,12 @@ export default function KotobaPage() {
       </section>
       <div className="mx-wrap mx-kids" style={{ paddingTop: 32, paddingBottom: 64 }}>
         <Gojuon />
-        <section className="mx-sec">
-          <div className="mx-adult">
+        <AdultZone>
+          <AdultBlock title="この50音表について">
             <p>紙の50音表では1つの文字に1つの言葉しか載せられませんが、ここでは1つの文字からたくさんの言葉に広げられます。「ほかにも ないかな?」と一緒に探すと、語彙(ごい)がぐんと増えます。カタカナに切りかえると、同じ音のカタカナも確かめられます。</p>
             <p>「この音で始まる言葉」を探す遊びは、言葉のはじめの音を取り出す力(音韻意識)を育てます。この力は、ひらがな1文字を読めるようになることと強く関係していることが、研究で示されています(<a href={SRC.fukagawa2017.url} target="_blank" rel="noopener noreferrer">{SRC.fukagawa2017.by}「{SRC.fukagawa2017.title}」</a>)。</p>
-          </div>
-        </section>
+          </AdultBlock>
+        </AdultZone>
       </div>
     </main>
   );
