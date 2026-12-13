@@ -5,6 +5,7 @@ import type { Motion } from "@/lib/manabi/diagram";
 import Burst from "./Burst";
 import Diagram from "./Diagram";
 import Runner, { type RunFocus } from "./Runner";
+import Mover, { MOVER_MOTIONS, type MoverHi, type MoverMotion } from "./Mover";
 
 /*
  * うごきの コーチ(たいいく)
@@ -13,7 +14,7 @@ import Runner, { type RunFocus } from "./Runner";
  * コツは 3つまで。1がめんに 1つだけ 大きく 見せて、こえでも よみあげる。
  */
 
-export type CoachTip = { text: string; why?: string; focus?: RunFocus };
+export type CoachTip = { text: string; why?: string; focus?: RunFocus; hi?: MoverHi[] };
 
 function say(text: string, on: boolean) {
   if (!on || typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -85,6 +86,8 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
           <div className="co-anim" key={i}>
             {motion === "run" ? (
               <Runner focus={tip?.focus} label={tip ? tip.text : title} />
+            ) : MOVER_MOTIONS.includes(motion) ? (
+              <Mover motion={motion as MoverMotion} hi={tip?.hi} />
             ) : (
               <Diagram d={{ k: "move", motion }} />
             )}

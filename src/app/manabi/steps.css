@@ -168,3 +168,6 @@
 .rn-ctrl button { font: inherit; font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 10px; border: 2px solid var(--mx-ink); background: #fff; box-shadow: 0 3px 0 var(--mx-ink); cursor: pointer; }
 .rn-ctrl button.on { background: var(--mx-subj-soft); }
 .rn-ctrl button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mx-ink); }
+.dg-frame0 { margin: var(--mx-sp-3) 0; max-width: 520px; }
+.dg-frame0-pts { margin: 10px 0 0; padding-left: 22px; }
+.dg-frame0-pts li { margin: 2px 0; }
