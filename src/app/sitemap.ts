@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 import { posts } from "./blog/posts";
-import { CATEGORIES, TOOLS, categoryPath } from "@/lib/commons";
+import { TOOLS, categoryPath, visibleCategories } from "@/lib/commons";
 
 const BASE = "https://hinohara.city";
 
@@ -229,7 +229,7 @@ const blogPages: PageDef[] = [
 // ひのはらコモンズのツールとカテゴリは一覧（src/lib/commons.ts）から自動で入れる
 const commonsPages: PageDef[] = [
   ...TOOLS.map((t): PageDef => ({ path: `/commons/${t.slug}`, freq: "monthly", priority: 0.7, lastmod: "2026-12-13" })),
-  ...CATEGORIES.map((c): PageDef => ({ path: categoryPath(c.slug), freq: "monthly", priority: 0.6, lastmod: "2026-12-13" })),
+  ...visibleCategories().map((c): PageDef => ({ path: categoryPath(c.slug), freq: "monthly", priority: 0.6, lastmod: "2026-12-13" })),
 ];
 
 const DEFAULT_LASTMOD = new Date("2026-06-10T00:00:00.000Z");

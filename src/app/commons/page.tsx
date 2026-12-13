@@ -3,7 +3,7 @@ import Link from "next/link";
 import Icon, { type IconName } from "@/components/commons/Icon";
 import Talk from "@/components/commons/Talk";
 import ToolCard from "@/components/commons/ToolCard";
-import { CATEGORIES, COMMONS, TOOLS, UPCOMING, categoryPath, toolsIn } from "@/lib/commons";
+import { COMMONS, TOOLS, UPCOMING, categoryPath, toolsIn, visibleCategories } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 
 export const metadata: Metadata = {
@@ -115,7 +115,7 @@ export default function CommonsHome() {
             <p className="cm-lead">準備中のツールも載せています。公開したものから順にお知らせします。</p>
           </div>
           <div className="cm-cats" data-reveal>
-            {CATEGORIES.map((c) => {
+            {visibleCategories().map((c) => {
               const live = toolsIn(c.slug).length;
               const soon = UPCOMING.filter((u) => u.category === c.slug).length;
               return (
@@ -123,7 +123,8 @@ export default function CommonsHome() {
                   <span className={`cm-icon-tile cm-icon-tile--sm cm-tone-${c.tone}`}><Icon name={c.icon} /></span>
                   <span>
                     <b>{c.title}</b>
-                    <span className="cm-cat__meta">{live > 0 ? `${live}つ公開中` : "準備中"}{live > 0 && soon > 0 ? `・${soon}つ準備中` : ""}</span>
+                    <span className="cm-cat__meta">公開中 {live}件{soon > 0 ? `・準備中 ${soon}件` : ""}</span>
+                    <ul className="cm-cat__tools">{toolsIn(c.slug).map((t) => <li key={t.slug}>{t.title}</li>)}</ul>
                   </span>
                 </Link>
               );

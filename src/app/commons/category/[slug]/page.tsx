@@ -3,19 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/commons/Icon";
 import ToolCard from "@/components/commons/ToolCard";
-import { AUDIENCE_LABEL, CATEGORIES, COMMONS, UPCOMING, categoryPath, toolUrl, toolsIn } from "@/lib/commons";
+import { AUDIENCE_LABEL, COMMONS, UPCOMING, categoryPath, toolUrl, toolsIn, visibleCategories } from "@/lib/commons";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ slug: c.slug }));
+  return visibleCategories().map((c) => ({ slug: c.slug }));
 }
 
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const c = CATEGORIES.find((x) => x.slug === slug);
+  const c = visibleCategories().find((x) => x.slug === slug);
   if (!c) return {};
   const names = toolsIn(c.slug).map((t) => t.title).join("・");
   return {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-  const c = CATEGORIES.find((x) => x.slug === slug);
+  const c = visibleCategories().find((x) => x.slug === slug);
   if (!c) notFound();
   const tools = toolsIn(c.slug);
   const soon = UPCOMING.filter((u) => u.category === c.slug);
@@ -65,7 +65,7 @@ export default async function CategoryPage({ params }: Props) {
         </div>
         <p className="cm-lead" data-enter style={{ "--i": 2 } as React.CSSProperties}>{c.lead}</p>
         <nav className="cm-catnav" aria-label="カテゴリー" data-enter style={{ "--i": 3 } as React.CSSProperties}>
-          {CATEGORIES.map((x) => (
+          {visibleCategories().map((x) => (
             <Link key={x.slug} href={categoryPath(x.slug)} aria-current={x.slug === c.slug ? "page" : undefined}>
               <Icon name={x.icon} />{x.title}
             </Link>

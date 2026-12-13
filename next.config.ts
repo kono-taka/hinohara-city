@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/tools", destination: "/commons", permanent: true },
       { source: "/tools/:slug", destination: "/commons/:slug", permanent: true },
+      // コモンズのカテゴリーを8つから2つにまとめた(2026-12-13)。前のカテゴリーのURLは、まとめた先へ
+      ...[["mitoshi", "okane"], ["zeikin", "okane"], ["kazoku", "okane"], ["sumai", "okane"], ["shisan", "okane"], ["shigoto", "shorui"]]
+        .map(([from, to]) => ({ source: `/commons/category/${from}`, destination: `/commons/category/${to}`, permanent: true })),
+      // 公開中のツールがまだないカテゴリーは、入口へ
+      { source: "/commons/category/anshin", destination: "/commons#categories", permanent: false },
       // まなび おかねは 学年で 区切らない 道すじに した(2026-12)
       { source: "/manabi/okane3", destination: "/manabi/okane", permanent: true },
       { source: "/manabi/okane3/:unit", destination: "/manabi/okane/:unit", permanent: true },

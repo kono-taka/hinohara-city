@@ -28,24 +28,20 @@ export type Category = {
   tone: Tone;
 };
 
+// カテゴリーは少なく保つ（12/13 たか「カテゴリーおおすぎない？」）。ツールが1つもないカテゴリーは出さない（visibleCategories）
 export const CATEGORIES: Category[] = [
-  { slug: "mitoshi", title: "お金の見通し", short: "見通し", icon: "growth", tone: "life",
-    lead: "これから先のお金が足りるかどうかを確かめるための、ライフプランと家計のツールです。" },
-  { slug: "zeikin", title: "給料と税金", short: "税金", icon: "coin", tone: "money",
-    lead: "手取りやふるさと納税の上限など、給料と税金にかかわる計算のツールです。年収などを入れると目安がわかります。" },
-  { slug: "kazoku", title: "家族と相続", short: "相続", icon: "people", tone: "safe",
-    lead: "相続税がかかるかどうか、だれがどれだけ相続するかを確かめるためのツールです。" },
-  { slug: "sumai", title: "住まい", short: "住まい", icon: "home", tone: "life",
-    lead: "住宅ローンの返済額や借りられる額など、住まいのお金を契約の前に確かめるためのツールです。" },
-  { slug: "shisan", title: "資産づくり", short: "資産", icon: "sparkle", tone: "money",
-    lead: "つみたて投資やNISA・iDeCoの増え方や節税額の目安を確かめるためのツールです。" },
-  { slug: "shigoto", title: "仕事と事業", short: "事業", icon: "briefcase", tone: "work",
-    lead: "個人事業主・フリーランス・小さなお店のための、書類づくりと税金のツールです。" },
+  { slug: "okane", title: "お金と税金", short: "お金", icon: "coin", tone: "money",
+    lead: "手取り・ふるさと納税・相続税の計算や、ライフプラン・家計の見直しなど、暮らしのお金を確かめるためのツールです。年収などを入れると目安がわかります。" },
   { slug: "shorui", title: "書類と写真", short: "書類", icon: "photo", tone: "work",
-    lead: "オンライン申請や手続きに出す写真・書類をととのえたり、チラシや掲示に使うQRコードをつくったりするためのツールです。処理はすべてお使いの端末の中で行います。" },
+    lead: "申請に出す写真やPDFをととのえたり、請求書やQRコードをつくったりするためのツールです。写真やPDFの処理は、すべてお使いの端末の中で行います。" },
   { slug: "anshin", title: "くらしの安心", short: "安心", icon: "shield", tone: "safe",
     lead: "詐欺やネットのトラブルを防ぎ、スマートフォンを安心して使うためのツールです。" },
 ];
+
+// 前のカテゴリー（12/13 まで）。古いURLは next.config.ts で新しいカテゴリーへ転送している
+export const OLD_CATEGORY_TO: Record<string, string> = {
+  mitoshi: "okane", zeikin: "okane", kazoku: "okane", sumai: "okane", shisan: "okane", shigoto: "shorui",
+};
 
 export type CommonsTool = {
   slug: string;
@@ -68,35 +64,35 @@ const lifeplan = ADVISOR_TOOLS.find((t) => t.slug === "lifeplan")!;
 export const TOOLS: CommonsTool[] = [
   {
     slug: lifeplan.slug, title: "ライフプラン試算", catch: "これから先のお金の流れを、年ごとに確かめられます。",
-    desc: lifeplan.desc, who: lifeplan.who, icon: "growth", tone: "life", category: "mitoshi",
+    desc: lifeplan.desc, who: lifeplan.who, icon: "growth", tone: "life", category: "okane",
     audience: ["personal"], maker: "advisor",
     keywords: ["ライフプラン", "シミュレーション", "老後資金", "教育費", "住宅ローン"],
   },
   {
     slug: "tedori", title: "手取り計算", catch: "収入から、手取りの目安を計算します。",
     desc: "年収（自営業の方は売上と経費）から、税金と社会保険料を引いた手取りの目安を計算します。何にいくら引かれているかもわかります。",
-    who: "会社員・パート・自営業の方", icon: "coin", tone: "money", category: "zeikin",
+    who: "会社員・パート・自営業の方", icon: "coin", tone: "money", category: "okane",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["手取り", "年収", "所得税", "住民税", "社会保険料"],
   },
   {
     slug: "furusato", title: "ふるさと納税の上限", catch: "自己負担2,000円で済む寄付額の目安がわかります。",
     desc: "年収（自営業の方は売上と経費）と家族構成から、自己負担2,000円で済むふるさと納税の上限額の目安を計算します。",
-    who: "ふるさと納税をしたい会社員・自営業の方", icon: "gift", tone: "money", category: "zeikin",
+    who: "ふるさと納税をしたい会社員・自営業の方", icon: "gift", tone: "money", category: "okane",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["ふるさと納税", "上限額", "控除", "限度額", "シミュレーション"],
   },
   {
     slug: "souzoku", title: "相続税の目安", catch: "相続税がかかるかどうかを確かめられます。",
     desc: "財産の合計と家族を入れると、基礎控除と相続税の目安、だれがどれだけ受け取るかがわかります。",
-    who: "相続を考えはじめた方・そのご家族", icon: "people", tone: "safe", category: "kazoku",
+    who: "相続を考えはじめた方・そのご家族", icon: "people", tone: "safe", category: "okane",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["相続税", "基礎控除", "法定相続分", "計算", "シミュレーション"],
   },
   {
     slug: "kakei", title: "家計の見直しシート", catch: "毎月の収支と、見直しどころがわかります。",
     desc: "手取りと毎月の主な支出を入れると、残るお金と見直しどころがわかります。見直した場合の1年・10年の効果も計算します。",
-    who: "家計を見直したい方", icon: "wallet", tone: "money", category: "mitoshi",
+    who: "家計を見直したい方", icon: "wallet", tone: "money", category: "okane",
     audience: ["personal"], maker: "city",
     keywords: ["家計", "家計簿", "固定費", "節約", "貯金"],
   },
@@ -152,7 +148,7 @@ export const TOOLS: CommonsTool[] = [
   {
     slug: "invoice", title: "請求書・見積書メーカー", catch: "インボイス対応の請求書・見積書をつくれます。",
     desc: "インボイス（適格請求書）の記載事項に対応した請求書・見積書をつくり、印刷やPDF保存ができます。",
-    who: "個人事業主・小さなお店・フリーランス", icon: "invoice", tone: "work", category: "shigoto",
+    who: "個人事業主・小さなお店・フリーランス", icon: "invoice", tone: "work", category: "shorui",
     audience: ["business"], maker: "city",
     keywords: ["請求書", "見積書", "インボイス", "テンプレート", "無料"],
   },
@@ -160,16 +156,16 @@ export const TOOLS: CommonsTool[] = [
 
 // これからつくるもの（日付は決めていない）。カテゴリーごとに表示する
 export const UPCOMING: { title: string; desc: string; category: string; audience: Audience[] }[] = [
-  { title: "老後資金の目安", desc: "年金の見込みと、今から毎月いくら備えればいいか。", category: "mitoshi", audience: ["personal"] },
-  { title: "教育費の目安", desc: "公立・私立の進路ごとに、子どもひとりにかかるお金。", category: "mitoshi", audience: ["personal"] },
-  { title: "年収の壁チェック", desc: "パート・アルバイトで、どこまで働くと税金や社会保険がかかるか。", category: "zeikin", audience: ["personal"] },
-  { title: "医療費控除の計算", desc: "1年の医療費で、税金がいくら戻るかの目安。", category: "zeikin", audience: ["personal"] },
-  { title: "贈与税の目安", desc: "子や孫にお金を渡すとき、贈与税がかかるかどうか。", category: "kazoku", audience: ["personal"] },
-  { title: "住宅ローンの返済額", desc: "借入額・金利・年数から、毎月の返済額と総額。", category: "sumai", audience: ["personal"] },
-  { title: "借りられる額の目安", desc: "年収から、無理なく返せる住宅ローンの額。", category: "sumai", audience: ["personal"] },
-  { title: "つみたて投資の計算", desc: "毎月の積立額と年数から、増え方の目安（複利）。", category: "shisan", audience: ["personal"] },
-  { title: "iDeCoの節税額", desc: "掛金でいくら税金が安くなるかの目安。", category: "shisan", audience: ["personal"] },
-  { title: "消費税の計算（2割特例）", desc: "インボイス登録した小さな事業者の消費税の目安。", category: "shigoto", audience: ["business"] },
+  { title: "老後資金の目安", desc: "年金の見込みと、今から毎月いくら備えればいいか。", category: "okane", audience: ["personal"] },
+  { title: "教育費の目安", desc: "公立・私立の進路ごとに、子どもひとりにかかるお金。", category: "okane", audience: ["personal"] },
+  { title: "年収の壁チェック", desc: "パート・アルバイトで、どこまで働くと税金や社会保険がかかるか。", category: "okane", audience: ["personal"] },
+  { title: "医療費控除の計算", desc: "1年の医療費で、税金がいくら戻るかの目安。", category: "okane", audience: ["personal"] },
+  { title: "贈与税の目安", desc: "子や孫にお金を渡すとき、贈与税がかかるかどうか。", category: "okane", audience: ["personal"] },
+  { title: "住宅ローンの返済額", desc: "借入額・金利・年数から、毎月の返済額と総額。", category: "okane", audience: ["personal"] },
+  { title: "借りられる額の目安", desc: "年収から、無理なく返せる住宅ローンの額。", category: "okane", audience: ["personal"] },
+  { title: "つみたて投資の計算", desc: "毎月の積立額と年数から、増え方の目安（複利）。", category: "okane", audience: ["personal"] },
+  { title: "iDeCoの節税額", desc: "掛金でいくら税金が安くなるかの目安。", category: "okane", audience: ["personal"] },
+  { title: "消費税の計算（2割特例）", desc: "インボイス登録した小さな事業者の消費税の目安。", category: "shorui", audience: ["business"] },
   { title: "あやしい連絡チェッカー", desc: "届いたメールやSMSが詐欺の手口に似ていないか、落ち着いて確かめる。", category: "anshin", audience: ["personal"] },
   { title: "スマホ安心ガイド", desc: "設定・パスワード・家族の見守りなど、スマホを安心して使う基本。", category: "anshin", audience: ["personal"] },
 ];
@@ -188,6 +184,11 @@ export function commonsCategory(slug: string): Category {
 
 export function toolsIn(category: string): CommonsTool[] {
   return TOOLS.filter((t) => t.category === category);
+}
+
+/** 公開中のツールがあるカテゴリーだけ（準備中だけのカテゴリーは、入口やナビに出さない） */
+export function visibleCategories(): Category[] {
+  return CATEGORIES.filter((c) => toolsIn(c.slug).length > 0);
 }
 
 export function makerLabel(t: CommonsTool): string {

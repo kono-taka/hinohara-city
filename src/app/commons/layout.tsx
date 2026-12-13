@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Inter, Noto_Sans_JP } from "next/font/google";
 import Brand from "@/components/commons/Logo";
 import Motion from "@/components/commons/Motion";
-import { CATEGORIES, COMMONS, TOOLS, categoryPath } from "@/lib/commons";
+import { COMMONS, TOOLS, categoryPath, visibleCategories } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 import "./commons.css";
 import "./tools.css";
@@ -64,7 +64,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
             <div>
               <div className="cm-footer__title">困りごとからさがす</div>
               <ul>
-                {CATEGORIES.map((c) => <li key={c.slug}><Link href={categoryPath(c.slug)}>{c.title}</Link></li>)}
+                {visibleCategories().map((c) => <li key={c.slug}><Link href={categoryPath(c.slug)}>{c.title}</Link></li>)}
               </ul>
             </div>
             <div>
