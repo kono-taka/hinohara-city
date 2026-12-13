@@ -1080,7 +1080,7 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "fold": return <Fold caption={caption} />;
     case "move":
       // きほんの うごきは 指導資料に あわせた Mover / Runner で 描く(体育スレッド)
-      if (d.motion === "run") return <Frame0 caption={caption} points={d.points}><Runner label={d.points?.join("。") ?? "はしる"} /></Frame0>;
+      if (d.motion === "run") return <Frame0 caption={caption} points={d.points}><Runner label={d.points ? plain(d.points.join("。")) : "はしる"} /></Frame0>;
       if (MOVER_MOTIONS.includes(d.motion)) return <Frame0 caption={caption} points={d.points}><Mover motion={d.motion as MoverMotion} /></Frame0>;
       return <Move motion={d.motion} points={d.points} caption={caption} />;
     case "heart": return <Heart before={d.before} act={d.act} after={d.after} caption={caption} />;

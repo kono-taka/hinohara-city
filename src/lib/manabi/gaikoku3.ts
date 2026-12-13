@@ -69,7 +69,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "happy(うれしい)" }, { text: "fine(元気{げんき})" }, { text: "sleepy(ねむい)" }, { text: "hungry(おなかがすいた)" }] }, caption: "気持{きも}ちを表{あらわ}す言葉{ことば}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "harasensei", text: "How are you?" }, { icon: "noppy", text: "I'm sleepy." }] }, caption: "たずねて、こたえる" },
-      { t: "key", text: "How are you? と聞{き}かれたら、I'm 〜. で今{いま}の気持{きも}ちを言{い}う。" },
+      { t: "key", text: "How are you? と聞{き}かれたら、I'm happy. のように、I'm のあとに今{いま}の気持{きも}ちを言{い}う。" },
     ],
     practice: [
       { q: "「おなかがすいた」は?", a: "hungry", choices: ["hungry", "happy", "sleepy"] },
@@ -103,7 +103,7 @@ const units: Unit[] = [
       { t: "diagram", d: { k: "chips", parts: [{ text: "one", label: "1" }, { text: "two", label: "2" }, { text: "three", label: "3" }, { text: "ten", label: "10", hi: true }, { text: "twenty", label: "20" }] }, caption: "数{かず}の言{い}い方{かた}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "How many apples?" }, { icon: "hinopon", text: "Five apples." }] }, caption: "いくつ? と聞{き}く" },
       { t: "p", text: "英語{えいご}では、2つ以上{いじょう}の物{もの}には、ことばの終{お}わりに「s」をつけることが多{おお}い(apple → apples)。" },
-      { t: "key", text: "How many 〜? で数{かず}をたずねて、数{かず}で答{こた}える。" },
+      { t: "key", text: "How many apples? のように数{かず}をたずねて、Five apples. と数{かず}で答{こた}える。" },
     ],
     practice: [
       { q: "「3」は?", a: "three", choices: ["three", "tree", "ten"] },
@@ -136,7 +136,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "red(赤{あか})" }, { text: "blue(青{あお})" }, { text: "yellow(黄色{きいろ})" }, { text: "green(みどり)" }] }, caption: "色{いろ}の言{い}い方{かた}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Do you like blue?" }, { icon: "hinopon", text: "Yes, I do. I like blue." }] }, caption: "好{す}き? と聞{き}く" },
-      { t: "key", text: "I like 〜. で好{す}きな物{もの}を言{い}い、Do you like 〜? で相手{あいて}に聞{き}く。" },
+      { t: "key", text: "I like blue. で好{す}きな物{もの}を言{い}い、Do you like blue? で相手{あいて}に聞{き}く。" },
     ],
     practice: [
       { q: "「わたしは赤{あか}が好{す}き」は?", a: "I like red.", choices: ["I like red.", "Red like I.", "I red."] },
@@ -144,7 +144,7 @@ const units: Unit[] = [
       { q: "「黄色{きいろ}」は?", a: "yellow", choices: ["yellow", "green", "white"] },
     ],
     think: ["友達{ともだち}の好{す}きな物{もの}を知{し}ると、どんないいことがあるかな?"],
-    kurashi: "家族{かぞく}の好{す}きな色{いろ}を Do you like 〜? で聞{き}いて、表{ひょう}にまとめよう。",
+    kurashi: "家族{かぞく}の好{す}きな色{いろ}を Do you like red? のように聞{き}いて、表{ひょう}にまとめよう。",
     home: "Do you like ~? のやり取りは、相手を知ろうとする気持ちが土台です。家族の好みを聞き合ってみてください。",
     wake: {
       scenes: [
@@ -203,7 +203,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "hinopon", text: "What's this?" }, { icon: "noppy", text: "Hint, please." }, { icon: "hinopon", text: "It's red. It's a fruit." }, { icon: "noppy", text: "It's an apple!" }] }, caption: "クイズのやり取{と}り" },
       { t: "p", text: "ヒントは、色{いろ}(red)・形{かたち}(round)・なかま(fruit, animal)などで出{だ}す。" },
-      { t: "key", text: "What's this? と聞{き}いて、It's a 〜. で答{こた}える。" },
+      { t: "key", text: "What's this? と聞{き}いて、It's a cat. のように答{こた}える。" },
     ],
     practice: [
       { q: "「これは何{なん}?」は?", a: "What's this?", choices: ["What's this?", "How many?", "How are you?"] },
@@ -236,7 +236,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ text: "This is biwa.(これはびわです)" }, { text: "It's sweet.(あまいです)" }, { text: "I like biwa.(わたしはびわが好{す}き)" }] }, caption: "3つの文{ぶん}でしょうかい" },
       { t: "p", text: "絵{え}や写真{しゃしん}を見{み}せながら話{はな}すと、言葉{ことば}が少{すく}なくても伝{つた}わる。" },
-      { t: "key", text: "This is 〜. It's 〜. I like 〜. の3つの文{ぶん}で、物{もの}をしょうかいできる。" },
+      { t: "key", text: "This is biwa. It's sweet. I like biwa. のように、3つの文{ぶん}で物{もの}をしょうかいできる。" },
       { t: "say", who: "harasensei", text: "ほうほう、自分{じぶん}の町{まち}のよさを伝{つた}えられるのは、すてきなことだね。" },
     ],
     practice: [
