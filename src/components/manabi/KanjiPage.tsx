@@ -59,7 +59,7 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
   const data = board(grade);
   const n = GRADE_COUNT[grade];
   return (
-    <main className="mx-s-kokugo">
+    <main className="mx-s-kokugo" data-g={grade}>
       <section className="mx-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />

@@ -8,6 +8,7 @@ import { parse, serverSnapshot, snapshot, subscribe } from "@/lib/manabi/kanji-m
 import Diagram from "./Diagram";
 import KanjiStrokes, { KanjiTrace } from "./KanjiStrokes";
 import KanjiQuiz from "./KanjiQuiz";
+import StepNav from "./StepNav";
 import { bun } from "./bun";
 import "./gojuon.css";
 
@@ -44,6 +45,7 @@ export default function KanjiBoard({ groups, grade, parts, nakama, radicals }: B
   const [tab, setTab] = useState<Tab>("miru");
   const [quiz, setQuiz] = useState(false);
   const mem = parse(useSyncExternalStore(subscribe, snapshot, serverSnapshot));
+  const order = useMemo(() => all.map((x) => x.c), [all]);
   const k = all.find((x) => x.c === cur) ?? all[0];
   const done = all.filter((x) => mem[x.c]?.[2] === 1).length;
 
@@ -151,6 +153,7 @@ export default function KanjiBoard({ groups, grade, parts, nakama, radicals }: B
               </>
             )}
           </div>
+          <StepNav list={order} cur={k.c} onGo={setCur} />
         </aside>
       </div>
     </>

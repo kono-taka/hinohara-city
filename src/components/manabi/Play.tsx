@@ -79,8 +79,8 @@ function PlacePlay({ start = 0, max = 999 }: { start?: number; max?: number }) {
   const o = n % 10;
   const add = (d: number) => {
     const next = Math.min(max, n + d);
-    if (d === 1 && o === 9) setMsg("1が 10こ そろった! 10の ぼう 1本に まとめたよ。");
-    else if (d === 10 && t === 9) setMsg("10が 10本 そろった! 100の いた 1まいに まとめたよ。");
+    if (d === 1 && o === 9) setMsg("1が 10こ そろった! 10の ぼう 1本{ぽん}に まとめたよ。");
+    else if (d === 10 && t === 9) setMsg("10が 10本{ぽん} そろった! 100の いた 1まいに まとめたよ。");
     else setMsg(null);
     setN(next);
   };
@@ -150,7 +150,7 @@ function FracPlay({ d: d0 = 2, shape = "bar" }: { d?: number; shape?: "bar" | "c
         <Stepper label="いくつに わける" value={d} set={changeD} min={1} max={12} />
       </div>
       <p className="pl-eq"><b>{n === 0 ? "ピースを タッチしよう" : n === d ? `${d}/${d} = 1(ぜんぶ)` : `${n}/${d}`}</b></p>
-      <Line who="harasensei">{n === 0 ? "おなじ 大きさに わけた ピースを タッチして、色を ぬろう。" : `${d}こに わけた ${n}こぶんで「${d}分の${n}」。`}</Line>
+      <Line who="harasensei">{n === 0 ? "おなじ 大{おお}きさに わけた ピースを タッチして、色{いろ}を ぬろう。" : `${d}こに わけた ${n}こぶんで「${d}分の${n}」。`}</Line>
     </div>
   );
 }
@@ -185,20 +185,20 @@ function HissanPlay({ a, b, op }: { a: number; b: number; op: "+" | "-" }) {
   }
   const last = L + 1;
   const say = (s: number): string => {
-    if (s === 0) return "位{くらい}を たてに そろえて 書いたよ。計算は 一の位{くらい}から。";
+    if (s === 0) return "位{くらい}を たてに そろえて 書{か}いたよ。計算{けいさん}は 一の位{くらい}から。";
     if (s === last) return `こたえは ${res}。`;
     const i = s - 1;
     const k = cols[i];
     const P = `${PLACE[i]}の位{くらい}`;
     const nx = `${PLACE[i + 1]}の位{くらい}`;
     if (plus) {
-      if (i >= la && i >= lb) return `${P}: くり上げた 1を 書く。`;
+      if (i >= la && i >= lb) return `${P}: くり上{あ}げた 1を 書{か}く。`;
       const sum = i < lb ? `${k.top} + ${k.bot}` : `${k.top}`;
-      return `${P}: ${sum}${k.cin ? " + 1(くり上げ)" : ""} = ${k.t}。${k.cout ? `${k.r}を 書いて、1を ${nx}へ くり上げる。` : ""}`;
+      return `${P}: ${sum}${k.cin ? " + 1(くり上{あ}げ)" : ""} = ${k.t}。${k.cout ? `${k.r}を 書{か}いて、1を ${nx}へ くり上{あ}げる。` : ""}`;
     }
     const pre = k.cin ? (k.t < 0 ? `${P}は 0。${nx}から 10 かりて、1 かすので 9。` : `1 かしたので ${k.top} → ${k.t}。`) : "";
     const t = k.t < 0 ? 9 : k.t;
-    if (i >= lr) return `${P}: ${pre}こたえの この位{くらい}は 0なので 書かない。`;
+    if (i >= lr) return `${P}: ${pre}こたえの この位{くらい}は 0なので 書{か}かない。`;
     if (k.cout && k.t >= 0) return `${P}: ${pre}${t} - ${k.bot} は ひけない。${nx}から 10 かりて ${t + 10} - ${k.bot} = ${k.r}。`;
     if (i >= lb) return `${P}: ${pre}${t}を そのまま おろす。`;
     return `${P}: ${pre}${t} - ${k.bot} = ${k.r}。`;
@@ -261,9 +261,9 @@ function MulPlay({ a, b }: { a: number; b: number }) {
     const p1 = a * bo, p2 = a * bt;
     const last = 3;
     const lines = [
-      `かける数 ${b}を、一の位{くらい}の ${bo}と 十の位{くらい}の ${bt}0に 分けて 計算するよ。`,
-      `${a} × ${bo} = ${p1}。一の位{くらい}から 書く。`,
-      `${a} × ${bt}0 = ${p2 * 10}。${p2}を 十の位{くらい}から 書く(一の位{くらい}の 0は 書かない)。`,
+      `かける数 ${b}を、一の位{くらい}の ${bo}と 十の位{くらい}の ${bt}0に 分{わ}けて 計算{けいさん}するよ。`,
+      `${a} × ${bo} = ${p1}。一の位{くらい}から 書{か}く。`,
+      `${a} × ${bt}0 = ${p2 * 10}。${p2}を 十の位{くらい}から 書{か}く(一の位{くらい}の 0は 書{か}かない)。`,
       `${p1} + ${p2 * 10} = ${res}。こたえは ${res}。`,
     ];
     return (
@@ -302,9 +302,9 @@ function MulPlay({ a, b }: { a: number; b: number }) {
     const i = st - 1;
     const k = cols[i];
     const P = `${PLACE[i]}の位{くらい}`;
-    const head = `${P}: ${k.d} × ${b} = ${k.d * b}${k.cin ? `、くり上げた ${k.cin}を たして ${k.s}` : ""}。`;
-    if (i === la - 1) return head + (k.s >= 10 ? `${k.s}を そのまま 書く。` : "");
-    return head + (k.s >= 10 ? `${k.s % 10}を 書いて、${Math.floor(k.s / 10)}を ${PLACE[i + 1]}の位{くらい}へ くり上げる。` : "");
+    const head = `${P}: ${k.d} × ${b} = ${k.d * b}${k.cin ? `、くり上{あ}げた ${k.cin}を たして ${k.s}` : ""}。`;
+    if (i === la - 1) return head + (k.s >= 10 ? `${k.s}を そのまま 書{か}く。` : "");
+    return head + (k.s >= 10 ? `${k.s % 10}を 書{か}いて、${Math.floor(k.s / 10)}を ${PLACE[i + 1]}の位{くらい}へ くり上{あ}げる。` : "");
   };
   return (
     <div className="pl">
@@ -623,16 +623,16 @@ function GraphPlay({ items, who = false, dots = false, table = false }: { items:
   const unit = who ? "人" : "こ";
   const lines: [CharacterId, Face, string][] = who
     ? [
-        ["harasensei", "normal", `${items.length}人に、すきな くだものを 1つずつ きいたよ。カード 1まいが 1人の こたえ。`],
-        ["noppy", "happy", "おなじ くだものの カードを たてに ならべたら、どれが 多いか すぐ わかるね!"],
-        ...(dots ? ([["harasensei", "normal", "カードを ○に かえて みたよ。○ 1つが 1人。数は かわらないね。"]] as [CharacterId, Face, string][]) : []),
-        ...(table ? ([["hinopon", "happy", "かぞえた 数を 書くと「ひょう」。人の 数を「人数」と いうぽん。"]] as [CharacterId, Face, string][]) : []),
+        ["harasensei", "normal", `${items.length}人{にん}に、すきな くだものを 1つずつ きいたよ。カード 1まいが 1人{ひとり}の こたえ。`],
+        ["noppy", "happy", "おなじ くだものの カードを たてに ならべたら、どれが 多{おお}いか すぐ わかるね!"],
+        ...(dots ? ([["harasensei", "normal", "カードを ○に かえて みたよ。○ 1つが 1人{ひとり}。数{かず}は かわらないね。"]] as [CharacterId, Face, string][]) : []),
+        ...(table ? ([["hinopon", "happy", "かぞえた 数{かず}を 書{か}くと「ひょう」。人{ひと}の 数{かず}を「人数{にんずう}」と いうぽん。"]] as [CharacterId, Face, string][]) : []),
       ]
     : [
-        ["harasensei", "normal", "ばらばらだと、どれが 多いか わかりにくいね。"],
-        ["noppy", "happy", "おなじ なかまを したから ならべたら、高い ほうが 多いって すぐ わかる!"],
-        ...(dots ? ([["harasensei", "normal", "絵を ○に かえても、○ 1つが 1こ。数は かわらないね。"]] as [CharacterId, Face, string][]) : []),
-        ...(table ? ([["hinopon", "happy", "かぞえた 数を 書くと「ひょう」ぽん。"]] as [CharacterId, Face, string][]) : []),
+        ["harasensei", "normal", "ばらばらだと、どれが 多{おお}いか わかりにくいね。"],
+        ["noppy", "happy", "おなじ なかまを したから ならべたら、高{たか}い ほうが 多{おお}いって すぐ わかる!"],
+        ...(dots ? ([["harasensei", "normal", "絵{え}を ○に かえても、○ 1つが 1こ。数{かず}は かわらないね。"]] as [CharacterId, Face, string][]) : []),
+        ...(table ? ([["hinopon", "happy", "かぞえた 数{かず}を 書{か}くと「ひょう」ぽん。"]] as [CharacterId, Face, string][]) : []),
       ];
   const btn = ["なかまごとに ならべる", ...(dots ? ["○に かえる"] : []), ...(table ? ["かぞえて ひょうに する"] : [])];
   return (

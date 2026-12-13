@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
 import { Illust } from "@/components/manabi/Illust";
+import RubyTap from "@/components/manabi/RubyTap";
 import "./manabi.css";
 import "./steps.css";
 
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 export default function ManabiLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`mx ${font.variable}`}>
+      <RubyTap />
       <header className="mx-header">
         <div className="mx-wrap">
           <Link href="/manabi" className="mx-logo">

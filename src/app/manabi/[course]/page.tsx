@@ -34,7 +34,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const name = c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`;
   const hashira = c.extra ? HASHIRA.find((h) => h.course === c.slug) : undefined;
   return (
-    <main className={`mx-s-${c.key}`}>
+    <main className={`mx-s-${c.key}`} data-g={c.grade}>
       <section className="mx-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />

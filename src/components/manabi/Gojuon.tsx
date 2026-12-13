@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { NOTE, ROWS, ROWS_DAKU, WORDS, toKata, type Word } from "@/lib/manabi/gojuon";
 import { WordArt } from "./WordArt";
+import StepNav from "./StepNav";
 import KanjiStrokes, { KanjiTrace } from "./KanjiStrokes";
 import "./gojuon.css";
 
@@ -66,9 +67,15 @@ export default function Gojuon() {
   const show = (c: string) => (kata ? toKata(c) : c);
   const words = WORDS[cur] ?? [];
 
+  const order = rows.flat().filter(Boolean);
+
   const pick = (c: string) => {
     setCur(c);
     setOpen(true);
+    if (can) say(show(c));
+  };
+  const go = (c: string) => {
+    setCur(c);
     if (can) say(show(c));
   };
 
@@ -219,6 +226,7 @@ export default function Gojuon() {
               </>
             )}
           </div>
+          <StepNav list={order} cur={cur} onGo={go} show={show} />
         </section>
       </div>
       <Practice kata={kata} can={can} />
