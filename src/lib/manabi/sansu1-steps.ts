@@ -21,9 +21,9 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         title: "1つずつ むすんで くらべる",
         body: [
           { t: "p", text: "かずを しらなくても、どちらが おおいか わかるよ。1つずつ せんで むすんで みよう。" },
-          { t: "fig", fig: { k: "match", top: 4, bottom: 3 }, caption: "あまった ほうが おおい" },
+          { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "いぬが 1ぴき あまった。いぬの ほうが おおい" },
         ],
-        check: ch("おおい ほうを タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5 }, hint: "せんで むすばれて いない ●が ある ほうが おおいよ。" }),
+        check: ch("おおい ほうを タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5, topIcons: ["cat"], bottomIcons: ["fish"] }, hint: "せんで むすばれずに あまって いる ほうが おおいよ。" }),
       },
       {
         title: "ゆびで さして かぞえる",
@@ -125,7 +125,8 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "5を 2つに わける",
         body: [
-          { t: "p", text: "こんどは ぎゃく。5この ●を、いろで 2つに わけて みよう。" },
+          { t: "p", text: "こんどは ぎゃく。5この ●を、2つに わけて みよう。わけた ところから 色を かえるよ。" },
+          { t: "fig", fig: { k: "dots", n: 5 }, caption: "ぜんぶで 5こ" },
           { t: "fig", fig: { k: "groups", parts: [1, 4] }, caption: "1と 4" },
           { t: "fig", fig: { k: "groups", parts: [2, 3] }, caption: "2と 3" },
           { t: "fig", fig: { k: "groups", parts: [3, 2] }, caption: "3と 2" },
@@ -136,9 +137,11 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かくれた ●を かぞえる",
         body: [
-          { t: "p", text: "ぜんぶで 6こ。あおい ●が 4こ みえて いて、てんてんの ○は かくれて いる ぶん。" },
+          { t: "say", who: "noppy", face: "think", text: "ぜんぶで 6こ。でも 4こしか 見えないよ。のこりは どこ?" },
+          { t: "play", w: { k: "hide", n: 6, show: 4 } },
+          { t: "p", text: "これからは、はこの 中の ぶんを てんてんの ○で かくよ。" },
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "6は 4と 2" },
-          { t: "say", who: "harasensei", name: "はら先生", text: "てんてんの ○を ゆびで かぞえれば こたえが わかるよ。むずかしい けいさんは いらないよ。" },
+          { t: "say", who: "harasensei", text: "てんてんの ○を ゆびで さして かぞえよう。" },
         ],
         check: q("7は 5と いくつ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
       },

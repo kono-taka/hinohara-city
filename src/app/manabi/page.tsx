@@ -31,6 +31,7 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
 ];
 
 export default function ManabiHome() {
+  const upper = courses.filter((c) => c.grade > 1).sort((a, b) => a.grade - b.grade);
   return (
     <main>
       <section className="mx-hero mx-home-hero">
@@ -65,7 +66,7 @@ export default function ManabiHome() {
         <h2 className="mx-sec-title mx-reveal" id="subjects">1ねんせい</h2>
         <p className="mx-sec-lead mx-reveal">7つの きょうかが ぜんぶ そろったよ。2ねんせいから 6ねんせいも、じゅんばんに ふえるよ。</p>
         <div className="mx-grid subjects">
-          {courses.map((c, i) => {
+          {courses.filter((c) => c.grade === 1).map((c, i) => {
             const lk = look[c.key];
             return (
               <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject ${lk.size} mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
@@ -86,6 +87,26 @@ export default function ManabiHome() {
             );
           })}
         </div>
+
+        {upper.length > 0 && (
+          <>
+            <h2 className="mx-sec-title mx-reveal" id="upper">2ねんせいから</h2>
+            <p className="mx-sec-lead mx-reveal">さんすうから じゅんばんに ふえて いくよ。</p>
+            <ul className="mx-units">
+              {upper.map((c, i) => (
+                <li key={c.slug} className="mx-in" style={{ ["--i" as string]: i }}>
+                  <Link href={`/manabi/${c.slug}`} className={`mx-card mx-unit-card mx-s-${c.key}`}>
+                    <span className="mx-unit-no">{c.grade}</span>
+                    <span>
+                      <span className="t">{c.grade}ねん {c.subjectKana}</span>
+                      <span className="s"><span className="mx-chip subj">{c.units.length}たんげん</span></span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
         <p className="mx-sec-lead mx-reveal">「日」「野」「原」から うまれた 3にん。どの きょうかにも でて くるよ。</p>

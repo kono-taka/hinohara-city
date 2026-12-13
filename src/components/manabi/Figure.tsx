@@ -1,5 +1,6 @@
 import type { Figure as Fig } from "@/lib/manabi/types";
 import { IllustAt, type IllustName } from "./Illust";
+import { Angle, ArrayFig, BarGraph, Frac, Place, Rect, Scale, SHAPE_NAME, Shapes, Table, Tape } from "./Figure2";
 
 /*
  * Web教科書の図。すべて SVG で描き、データから同じ見た目で出す。
@@ -43,11 +44,13 @@ export function pickValues(fig: Fig): string[] {
     case "solids": return fig.items.map((i) => SOLID_NAME[i]);
     case "letters": return fig.chars;
     case "palette": return fig.colors;
+    case "shapes": return fig.items.map((k) => SHAPE_NAME[k]);
+    case "bargraph": return fig.cols.map((c) => c.label);
     default: return [];
   }
 }
 
-function T({ v, pick, children, box }: { v: string; pick?: Pick; children: React.ReactNode; box: [number, number, number, number] }) {
+export function T({ v, pick, children, box }: { v: string; pick?: Pick; children: React.ReactNode; box: [number, number, number, number] }) {
   if (!pick) return <g>{children}</g>;
   const on = pick.value === v;
   const state = on ? pick.result ?? "" : "";
@@ -123,24 +126,34 @@ function Take({ n, minus }: { n: number; minus: number }) {
   );
 }
 
-function Match({ top, bottom, pick }: { top: number; bottom: number; pick?: Pick }) {
+/**
+ * 1対1で むすんで くらべる。絵(topIcons / bottomIcons)が あれば ●に おきかえず その絵を むすぶ
+ * (「絵が ●に なる」と「●を むすぶ」の 2つを いっぺんに させない)。
+ */
+function Match({ top, bottom, topIcons, bottomIcons, pick }: { top: number; bottom: number; topIcons?: IllustName[]; bottomIcons?: IllustName[]; pick?: Pick }) {
+  const pic = !!(topIcons?.length || bottomIcons?.length);
+  const s = pic ? 52 : S;
   const n = Math.max(top, bottom);
-  const w = n * S + 8;
-  const h = S * 3;
+  const w = n * s + 8;
+  const h = s * 3;
+  const r = pic ? s / 2 - 4 : R;
+  const cx = (i: number) => 4 + s / 2 + i * s;
+  const item = (icons: IllustName[] | undefined, i: number, cy: number, fill: string, key: string) =>
+    icons?.length ? (
+      <IllustAt key={key} name={icons[i % icons.length]} x={cx(i) - r} y={cy - r} size={r * 2} />
+    ) : (
+      <circle key={key} cx={cx(i)} cy={cy} r={R} fill={fill} stroke={INK} strokeWidth={2} />
+    );
   return (
     <svg {...svgProps(w, h, `上が${top}こ、下が${bottom}こ`)}>
       {Array.from({ length: Math.min(top, bottom) }, (_, i) => (
-        <line key={`l${i}`} x1={4 + S / 2 + i * S} y1={S / 2 + R} x2={4 + S / 2 + i * S} y2={S * 2.5 - R} stroke={LINE} strokeWidth={2} />
+        <line key={`l${i}`} x1={cx(i)} y1={s / 2 + r + 2} x2={cx(i)} y2={s * 2.5 - r - 2} stroke={pic ? INK : LINE} strokeWidth={pic ? 2.5 : 2} strokeLinecap="round" />
       ))}
-      <T v="うえ" pick={pick} box={[0, 0, top * S + 8, S]}>
-        {Array.from({ length: top }, (_, i) => (
-          <circle key={`t${i}`} cx={4 + S / 2 + i * S} cy={S / 2} r={R} fill={C1} stroke={INK} strokeWidth={2} />
-        ))}
+      <T v="うえ" pick={pick} box={[0, 0, top * s + 8, s]}>
+        {Array.from({ length: top }, (_, i) => item(topIcons, i, s / 2, C1, `t${i}`))}
       </T>
-      <T v="した" pick={pick} box={[0, S * 2, bottom * S + 8, S]}>
-        {Array.from({ length: bottom }, (_, i) => (
-          <circle key={`b${i}`} cx={4 + S / 2 + i * S} cy={S * 2.5} r={R} fill={C2} stroke={INK} strokeWidth={2} />
-        ))}
+      <T v="した" pick={pick} box={[0, s * 2, bottom * s + 8, s]}>
+        {Array.from({ length: bottom }, (_, i) => item(bottomIcons, i, s * 2.5, C2, `b${i}`))}
       </T>
     </svg>
   );
@@ -561,7 +574,7 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "dots": return <Dots n={fig.n} cols={fig.cols} />;
     case "groups": return <Groups parts={fig.parts} />;
     case "take": return <Take n={fig.n} minus={fig.minus} />;
-    case "match": return <Match top={fig.top} bottom={fig.bottom} pick={pick} />;
+    case "match": return <Match top={fig.top} bottom={fig.bottom} topIcons={fig.topIcons} bottomIcons={fig.bottomIcons} pick={pick} />;
     case "tenframe": return <TenFrame n={fig.n} />;
     case "tens": return <Tens tens={fig.tens} ones={fig.ones} />;
     case "clock": return <Clock h={fig.h} m={fig.m} />;
@@ -578,5 +591,15 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "parts": return <Parts n={fig.n} show={fig.show} />;
     case "make10": return <Make10 a={fig.a} b={fig.b} />;
     case "break10": return <Break10 n={fig.n} minus={fig.minus} />;
+    case "array": return <ArrayFig rows={fig.rows} cols={fig.cols} mark={fig.mark} />;
+    case "frac": return <Frac d={fig.d} n={fig.n} shape={fig.shape} />;
+    case "place": return <Place cols={fig.cols} digits={fig.digits} />;
+    case "scale": return <Scale {...fig} />;
+    case "rect": return <Rect {...fig} />;
+    case "angle": return <Angle deg={fig.deg} showDeg={fig.showDeg} />;
+    case "tape": return <Tape rows={fig.rows} total={fig.total} />;
+    case "shapes": return <Shapes items={fig.items} pick={pick} />;
+    case "bargraph": return <BarGraph cols={fig.cols} unit={fig.unit} max={fig.max} tick={fig.tick} pick={pick} />;
+    case "table": return <Table head={fig.head} rows={fig.rows} />;
   }
 }

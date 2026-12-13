@@ -1,5 +1,6 @@
 import type { Diagram, Motion } from "./diagram";
 import type { IllustName } from "@/components/manabi/Illust";
+import type { CharacterId, Face } from "@/lib/hinopon/art";
 
 /*
  * ひのはら まなび(Web教科書)の共通の型
@@ -17,7 +18,7 @@ export type Figure =
   /** n こから minus こを×で消す(のこりは) */
   | { k: "take"; n: number; minus: number }
   /** 2つの列を1対1で線で結んで比べる(ちがいは) */
-  | { k: "match"; top: number; bottom: number }
+  | { k: "match"; top: number; bottom: number; topIcons?: IllustName[]; bottomIcons?: IllustName[] }
   /** 10のわく(n が10をこえると2つ) */
   | { k: "tenframe"; n: number }
   /** 10のたば(ぼう)と ばら */
@@ -49,7 +50,30 @@ export type Figure =
   /** くりあがり: a と b。b を 10のわくの すきまに うつして「10と いくつ」に する */
   | { k: "make10"; a: number; b: number }
   /** くりさがり: n(10と いくつ)から minus を 10の まとまりから とる */
-  | { k: "break10"; n: number; minus: number };
+  | { k: "break10"; n: number; minus: number }
+  /* ---- 2年生から ---- */
+  /** かけ算の アレイ(rows 行 × cols 列の ●)。mark した行は 色を かえる */
+  | { k: "array"; rows: number; cols: number; mark?: number }
+  /** 分数(d 等分の n こぶんに 色)。bar=テープ、circle=円 */
+  | { k: "frac"; d: number; n: number; shape?: "bar" | "circle" }
+  /** 位取りの表。cols=位の名前(大きい位から)、digits=数字(空なら□) */
+  | { k: "place"; cols: string[]; digits: string[] }
+  /** めもりの線(大きな数・小数・分数)。step ごとに めもり、every めもりごとに 数字 */
+  | { k: "scale"; from: number; to: number; step: number; every?: number; marks?: number[]; blank?: number[]; unit?: string }
+  /** 長方形(たて h × よこ w)。grid で 1めもりの ます を見せる */
+  | { k: "rect"; w: number; h: number; unit?: string; grid?: boolean; label?: string }
+  /** 角(deg 度)。arc で 角の しるし */
+  | { k: "angle"; deg: number; showDeg?: boolean }
+  /** テープ図。top の テープを ならべ、total で ぜんたいを しめす(? は もとめる ところ) */
+  | { k: "tape"; rows: { label?: string; parts: { len: number; text: string; q?: boolean }[] }[]; total?: string }
+  /** 図形を ならべる(タッチで えらべる) */
+  | { k: "shapes"; items: ShapeKind[] }
+  /** ぼうグラフ(タッチで えらべる) */
+  | { k: "bargraph"; cols: { label: string; n: number }[]; unit?: string; max?: number; tick?: number }
+  /** 表 */
+  | { k: "table"; head: string[]; rows: string[][] };
+
+export type ShapeKind = "sankaku" | "shikaku" | "chokaku-sankaku" | "seihoukei" | "chouhoukei" | "nitouhen" | "seisankaku" | "heikou" | "daikei" | "hishigata" | "en";
 
 export type Block =
   | { t: "p"; text: string }
@@ -59,7 +83,9 @@ export type Block =
   /** しき(大きく見せる) */
   | { t: "eq"; text: string }
   /** ふきだし(だれかが はなす) */
-  | { t: "say"; who: IllustName; name?: string; text: string }
+  | { t: "say"; who: IllustName | CharacterId; name?: string; text: string; face?: Face }
+  /** さわって ためす 図(Webだから できる。lib の PlayW を見る) */
+  | { t: "play"; w: PlayW; caption?: string }
   /** おはなし・せつめいの ぶんしょう(よみあげ ボタンつき)。市が書き下ろしたもの */
   | { t: "story"; title?: string; by?: string; lines: string[] }
   /** 大きな もじの カード(おすと よみあげる) */
@@ -68,6 +94,23 @@ export type Block =
   | { t: "try"; steps: string[] }
   /** 図解・説明アニメーション(lib/manabi/diagram.ts) */
   | { t: "diagram"; d: Diagram; caption?: string };
+
+/** さわって ためす 図の しゅるい */
+export type PlayW =
+  /** かけ算: 1つぶんの 数(a)と いくつぶん(b)を ふやしたり へらしたり */
+  | { k: "array"; a: number; b: number; max?: number }
+  /** 位の ブロック: 100・10・1 を ふやす。1が 10こで 10に まとまる */
+  | { k: "place"; start?: number; max?: number }
+  /** 分数: いくつに わけるかを えらび、ピースを タッチして 色を ぬる */
+  | { k: "frac"; d?: number; shape?: "bar" | "circle" }
+  /** ひっ算を 1つずつ すすめて 見る */
+  | { k: "hissan"; a: number; b: number; op: "+" | "-" }
+  /** ものさしで 長さを はかる(テープの 長さを かえる) */
+  | { k: "measure"; mm?: number }
+  /** いくつと いくつ: おなじ 色の n この あいだを タッチして 2つに わける */
+  | { k: "split"; n: number }
+  /** かくれた 数: n この うち show こ 見えて、のこりは はこの 下。はこを タッチすると 見える */
+  | { k: "hide"; n: number; show: number };
 
 export type Exercise = {
   q: string;
