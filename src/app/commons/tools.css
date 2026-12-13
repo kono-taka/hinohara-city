@@ -1,0 +1,97 @@
+/*
+ * ひのはらコモンズ: ツールの中だけで使う見た目（請求書の紙面・印刷・家計の見直しシート）
+ * 共通の部品は commons.css（Commons Design System）にある。
+ */
+
+/* 広い画面では、右側の紙面を少し小さくして全体が見えるようにする */
+@media (min-width: 1080px) { .cm-tool__preview .cm-sheet { min-width: 0; padding: 28px 24px 32px; font-size: 11.5px; } }
+
+.cm-req { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 15px; }
+.cm-req li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--cm-line); padding: 8px 0; }
+.cm-req__ok, .cm-req__ng { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.cm-req__ok { color: var(--cm-accent); }
+.cm-req__ok .cm-icon { animation: cm-pop var(--cm-dur-move) var(--cm-ease-spring); }
+.cm-req__ng { color: var(--cm-ink-3); }
+.cm-line-amount { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+
+/* ---- 仕上がり（請求書の紙面）。画面でも印刷でも同じ見た目 ---- */
+.cm-sheet, .cm-sheet *, .cm-sheet *::before, .cm-sheet *::after { box-sizing: border-box; }
+.cm-sheet-scroll { overflow-x: auto; border-radius: var(--cm-r-lg); background: var(--cm-surface-3); padding: 16px; }
+.cm-sheet {
+  min-width: 600px; max-width: 794px; margin: 0 auto; background: #fff; color: #111;
+  padding: 40px 40px 48px; font-size: 12.5px; line-height: 1.6;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 30px -12px rgba(0,0,0,.18); border-radius: 4px;
+}
+.cm-sheet__title { text-align: center; font-size: 24px; font-weight: 700; letter-spacing: 0.5em; margin: 0 0 20px; padding-left: 0.5em; }
+.cm-sheet__meta { text-align: right; font-size: 11.5px; line-height: 1.7; }
+.cm-sheet__parties { display: flex; justify-content: space-between; gap: 24px; margin: 18px 0 16px; }
+.cm-sheet__to { flex: 1; }
+.cm-sheet__toname { font-size: 17px; font-weight: 700; border-bottom: 1px solid #111; padding-bottom: 4px; display: inline-block; min-width: 60%; }
+.cm-sheet__from { width: 42%; flex: none; font-size: 11.5px; line-height: 1.7; white-space: pre-wrap; }
+.cm-sheet__fromname { font-size: 14px; font-weight: 700; }
+.cm-sheet__lead { margin: 4px 0 10px; }
+.cm-sheet__amount { display: inline-flex; align-items: baseline; gap: 14px; border-bottom: 2px solid #111; padding: 6px 4px 6px 0; margin: 8px 0 4px; white-space: nowrap; }
+.cm-sheet__amount b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.cm-sheet__sub { font-size: 11.5px; margin-bottom: 14px; }
+.cm-sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cm-sheet th, .cm-sheet td { border: 1px solid #999; padding: 5px 8px; vertical-align: top; }
+.cm-sheet th { background: #eee; font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+.cm-sheet td.num { text-align: right; white-space: nowrap; }
+.cm-sheet td.c { text-align: center; white-space: nowrap; }
+.cm-sheet table.cm-sheet__totals { margin-left: auto; width: 56%; margin-top: 10px; }
+.cm-sheet__totals td:first-child { background: #f6f6f6; }
+.cm-sheet__totals tr.grand td { font-weight: 700; font-size: 14px; }
+.cm-sheet__box { margin-top: 14px; border: 1px solid #999; padding: 8px 10px; white-space: pre-wrap; min-height: 40px; }
+.cm-sheet__box b { display: block; font-size: 11.5px; margin-bottom: 2px; }
+.cm-sheet__foot { margin-top: 10px; font-size: 11px; }
+.cm-sheet__empty { color: #999; }
+.cm-sheet--compact th, .cm-sheet--compact td { padding: 3px 8px; }
+.cm-sheet--compact .cm-sheet__box { min-height: 0; }
+
+/* 印刷用の紙面は画面には出さない（画面では .cm-tool__preview の中に同じものを出す） */
+.cm-print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body > *:not(.cm-print-root) { display: none !important; }
+  body { background: #fff !important; }
+  .cm-print-root { display: block; }
+  .cm-print-root .cm-sheet { min-width: 0; max-width: none; width: 100%; padding: 0 1px; box-shadow: none; }
+}
+
+/* スマホでは仕上がりを縮めて、紙面全体が一目で見えるようにする（印刷には影響しない） */
+@media screen and (max-width: 640px) { .cm-sheet-scroll .cm-sheet { zoom: 0.75; } }
+@media screen and (max-width: 480px) { .cm-sheet-scroll { padding: 8px; } .cm-sheet-scroll .cm-sheet { zoom: 0.52; } }
+
+
+/* ---- 家計の見直しシート ---- */
+.cm-kakei-entries { --cm-entry-cols: minmax(0, 1fr) 8.5em 8.5em; }
+@media (max-width: 560px) {
+  /* スマホ: 費目の名前を1行目に、今と見直し後の入力を2行目に横並びにする */
+  .cm-kakei-entries { --cm-entry-cols: minmax(0, 1fr) minmax(0, 1fr); }
+  .cm-kakei-entries .cm-entries__head > span:first-child { display: none; }
+  .cm-kakei-entries .cm-entry { padding-top: 6px; }
+  .cm-kakei-name { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .cm-kakei-entries .cm-input { font-size: 16px; }
+}
+.cm-kakei-name { display: flex; flex-direction: column; min-width: 0; font-weight: 700; font-size: 15.5px; line-height: 1.35; }
+.cm-kakei-name small { font-weight: 400; font-size: 12px; color: var(--cm-ink-3); margin-top: 2px; }
+.cm-kakei-guide { margin-top: -2px; }
+.cm-kakei-guide > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; cursor: pointer; }
+.cm-kakei-guide > summary::-webkit-details-marker { display: none; }
+.cm-kakei-guide__tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--cm-r-pill); background: var(--cm-sun-100); color: var(--cm-warn); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; animation: cm-rise var(--cm-dur-move) var(--cm-ease-out) both; }
+.cm-kakei-guide__more { font-size: 13px; font-weight: 600; color: var(--cm-accent); display: inline-flex; align-items: center; gap: 4px; }
+.cm-kakei-guide__more::after { content: ""; width: 6px; height: 6px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--cm-dur-move) var(--cm-ease-spring); }
+.cm-kakei-guide[open] .cm-kakei-guide__more::after { transform: rotate(225deg) translateY(-1px); }
+.cm-kakei-guide p { margin-top: 8px; font-size: 14px; line-height: 1.8; color: var(--cm-ink-2); background: var(--cm-surface-2); border-radius: var(--cm-r-sm); padding: 10px 14px; }
+.cm-kakei-entries .cm-input::placeholder { opacity: 0.45; }
+/* 日付: 入力欄の上に「2026年12月13日」と和文で重ねる（ブラウザの mm/dd/yyyy を見せない）。カレンダーはそのまま開ける */
+.cm-date { position: relative; }
+.cm-date > .cm-input { color: transparent; }
+.cm-date > .cm-input::-webkit-datetime-edit { color: transparent; }
+.cm-date > .cm-input:focus, .cm-date > .cm-input:focus::-webkit-datetime-edit { color: var(--cm-ink); }
+.cm-date > .cm-input:focus + .cm-date__label { opacity: 0; }
+.cm-date__label { position: absolute; left: 17px; top: 50%; translate: 0 -50%; pointer-events: none; font-size: 17px; font-variant-numeric: tabular-nums; transition: opacity var(--cm-dur-quick); }
+.cm-date__label.is-empty { color: var(--cm-ink-3); }
+.cm-kakei-h3 { font-size: 15px; font-weight: 700; margin: 28px 0 6px; }
