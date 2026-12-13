@@ -3,9 +3,9 @@
 import { Fragment, useState } from "react";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
-import type { Exercise } from "@/lib/manabi/types";
+import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
 import Burst from "./Burst";
-import Figure from "./Figure";
+import Figure, { pickValues } from "./Figure";
 import { Illust } from "./Illust";
 
 /*
@@ -25,10 +25,28 @@ function normalize(s: string) {
     .trim();
 }
 
+const SOLID_KIND = { "はこの かたち": "hako", "つつの かたち": "tsutsu", "ボールの かたち": "ball" } as const;
+
+/**
+ * 図の中を タッチして こたえられるか。えらぶ ことばが ぜんぶ 図の中に あれば、
+ * ボタンを ならべるより 図を さわる ほうが 1年生には わかりやすい。
+ * かたちの もんだいで 図が ない ときは、かたちの 図を つける。
+ */
+export function tapFig(ex: Exercise): Fig | null {
+  if (!ex.choices) return null;
+  let fig = ex.fig;
+  if (!fig && ex.choices.every((c) => c in SOLID_KIND)) {
+    fig = { k: "solids", items: ex.choices.map((c) => SOLID_KIND[c as keyof typeof SOLID_KIND]) };
+  }
+  if (!fig) return null;
+  const vals = pickValues(fig);
+  return vals.length > 0 && ex.choices.every((c) => vals.includes(c)) ? fig : null;
+}
+
 const LV: Record<1 | 2 | 3, [string, string]> = {
   1: ["ずを みて", "ずの ●を かぞえれば わかるよ。"],
-  2: ["ずを すこし へらして", "わからない ときは ゆびや おはじきを つかおう。"],
-  3: ["かずだけで", "まちがえても だいじょうぶ。ずが でて たすけて くれるよ。"],
+  2: ["ずを へらして", "わからない ときは ゆびや おはじきを つかおう。"],
+  3: ["かずだけで", "まちがえても だいじょうぶ。ずが でて きて たすけて くれるよ。"],
 };
 
 /**
@@ -55,13 +73,24 @@ export function ExItem({
     const ok = normalize(value) === normalize(ex.a);
     onChange({ value, result: ok ? "ok" : "ng", miss: ok ? s.miss : s.miss + 1 });
   };
+  const tap = tapFig(ex);
   const help = s.miss > 0 && s.result !== "ok" ? helpFigure(ex) : undefined;
   const showHelpFig = help && !(ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help));
   return (
     <li className={`mn-ex mx-reveal ${s.result ?? ""} ${className}`}>
       <div className="mn-ex-q">{ex.q}</div>
-      {fig && <div className="mn-fig">{fig}</div>}
-      {ex.choices ? (
+      {tap ? (
+        <div className="mn-fig mn-tap">
+          <Figure fig={tap} pick={{ value: s.value || null, on: check, result: s.result === "ok" || s.result === "ng" ? s.result : null }} />
+          <p className="mn-tap-cap" aria-hidden="true">
+            <TapIcon />
+            えの なかを タッチ
+          </p>
+        </div>
+      ) : (
+        fig && <div className="mn-fig">{fig}</div>
+      )}
+      {tap ? null : ex.choices ? (
         <div className="mn-choices">
           {ex.choices.map((c) => (
             <button key={c} type="button" className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={() => check(c)}>
@@ -109,6 +138,15 @@ export function ExItem({
         </div>
       )}
     </li>
+  );
+}
+
+function TapIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 26V11a3 3 0 0 1 6 0v12l9 2a4 4 0 0 1 3 4.6L36.5 38a6 6 0 0 1-6 5H25a6 6 0 0 1-4.6-2.2L13 32a3 3 0 0 1 4.4-4z" />
+      <path d="M14 12a9 9 0 0 1 18 0" opacity={0.5} />
+    </svg>
   );
 }
 

@@ -5,6 +5,7 @@ import type { Motion } from "@/lib/manabi/diagram";
 import Burst from "./Burst";
 import Diagram from "./Diagram";
 import Runner, { type RunFocus } from "./Runner";
+import Mover, { MOVER_MOTIONS, type MoverHi, type MoverMotion } from "./Mover";
 
 /*
  * うごきの コーチ(たいいく)
@@ -13,7 +14,7 @@ import Runner, { type RunFocus } from "./Runner";
  * コツは 3つまで。1がめんに 1つだけ 大きく 見せて、こえでも よみあげる。
  */
 
-export type CoachTip = { text: string; why?: string; focus?: RunFocus };
+export type CoachTip = { text: string; why?: string; focus?: RunFocus; hi?: MoverHi[] };
 
 function say(text: string, on: boolean) {
   if (!on || typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -35,14 +36,14 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const tip = i >= 1 && i <= n ? tips[i - 1] : null;
-  const labels = ["みる", ...tips.map((_, k) => `コツ ${k + 1}`), "やってみよう", "ふりかえり"];
+  const labels = ["みる", ...tips.map((_, k) => `コツ ${k + 1}`), "やって みよう", "ふりかえり"];
   const go = (k: number) => {
     const next = Math.max(0, Math.min(labels.length - 1, k));
     setI(next);
     if (next === 0) say(`${title}。まずは おてほんを みよう。`, voice);
     else if (next <= n) say(`コツ ${next}。${tips[next - 1].text}`, voice);
     else if (next === n + 1) say("やって みよう。じゅんびが できたら スタートを おしてね。", voice);
-    else say("ふりかえろう。できた コツを おしてね。", voice);
+    else say("ふりかえろう。できた コツに しるしを つけてね。", voice);
   };
 
   useEffect(() => () => {
@@ -61,7 +62,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
       if (l <= 0) {
         if (timer.current) clearInterval(timer.current);
         setRunning(false);
-        say("おしまい! よく できました。", voice);
+        say("おしまい! よく がんばったね。", voice);
       }
     }, 200);
   };
@@ -85,6 +86,8 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
           <div className="co-anim" key={i}>
             {motion === "run" ? (
               <Runner focus={tip?.focus} label={tip ? tip.text : title} />
+            ) : MOVER_MOTIONS.includes(motion) ? (
+              <Mover motion={motion as MoverMotion} hi={tip?.hi} />
             ) : (
               <Diagram d={{ k: "move", motion }} />
             )}
@@ -123,7 +126,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
         )}
         {i === n + 2 && (
           <div className="co-text co-check">
-            <p className="co-big">できた コツを おそう</p>
+            <p className="co-big">できた コツに しるしを つけよう</p>
             <div className="co-checks">
               {tips.map((t, k) => (
                 <button key={t.text} type="button" className={done[k] ? "on" : ""} aria-pressed={done[k]} onClick={() => setDone((d) => d.map((v, q) => (q === k ? !v : v)))}>
@@ -133,7 +136,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
               ))}
             </div>
             {allDone ? (
-              <div className="mn-res ok"><Burst />ぜんぶ できたね! まえの じぶんより きっと はやく なって いるよ。</div>
+              <div className="mn-res ok"><Burst />ぜんぶ できたね! まえの じぶんより きっと じょうずに なって いるよ。</div>
             ) : (
               <p className="mn-cap">できなかった コツは、もういちど「コツ」を みて やって みよう。</p>
             )}

@@ -4,6 +4,8 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import type { Diagram as D, DItem, Motion } from "@/lib/manabi/diagram";
 import { Illust, IllustAt } from "./Illust";
 import "./diagram.css";
+import Mover, { MOVER_MOTIONS, type MoverMotion } from "./Mover";
+import Runner from "./Runner";
 
 /*
  * 図解と説明アニメーション。
@@ -995,6 +997,20 @@ function Heart({ before, act, after, caption }: { before: string; act: string; a
 }
 
 /* ========================================================= */
+function Frame0({ caption, points, children }: { caption?: string; points?: string[]; children: ReactNode }) {
+  return (
+    <figure className="dg-frame0">
+      {children}
+      {points && (
+        <ul className="dg-frame0-pts">
+          {points.map((x) => <li key={x}>{x}</li>)}
+        </ul>
+      )}
+      {caption && <figcaption className="mn-cap">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 export default function Diagram({ d, caption }: { d: D; caption?: string }) {
   switch (d.k) {
     case "steps": return <Steps items={d.items} caption={caption} />;
@@ -1011,7 +1027,11 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "volume": return <Volume items={d.items} caption={caption} />;
     case "mix": return <Mix a={d.a} b={d.b} out={d.out} names={d.names} caption={caption} />;
     case "fold": return <Fold caption={caption} />;
-    case "move": return <Move motion={d.motion} points={d.points} caption={caption} />;
+    case "move":
+      // きほんの うごきは 指導資料に あわせた Mover / Runner で 描く(体育スレッド)
+      if (d.motion === "run") return <Frame0 caption={caption} points={d.points}><Runner label={d.points?.join("。") ?? "はしる"} /></Frame0>;
+      if (MOVER_MOTIONS.includes(d.motion)) return <Frame0 caption={caption} points={d.points}><Mover motion={d.motion as MoverMotion} /></Frame0>;
+      return <Move motion={d.motion} points={d.points} caption={caption} />;
     case "heart": return <Heart before={d.before} act={d.act} after={d.after} caption={caption} />;
   }
 }

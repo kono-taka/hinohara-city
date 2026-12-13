@@ -84,7 +84,7 @@ const units: Unit[] = [
         kind: "beatgame",
         songs: [
           { title: "たん たん たた たん", bpm: 80, bars: ["ta ta tt ta", "ta ta tt ta", "ta ta tt ta", "ta ta ta un"] },
-          { title: "たた が いっぱい", bpm: 80, bars: ["tt tt ta un", "ta tt ta un", "tt tt ta un", "ta tt ta un"] },
+          { title: "「たた」が いっぱい", bpm: 80, bars: ["tt tt ta un", "ta tt ta un", "tt tt ta un", "ta tt ta un"] },
           { title: "うんで ひとやすみ", bpm: 88, bars: ["ta un tt ta", "tt ta ta un", "ta un tt ta", "tt tt ta un"] },
         ],
       },
@@ -159,7 +159,7 @@ const units: Unit[] = [
       { t: "diagram", d: { k: "keys", seq: "ド レ ミ ファ ミ レ ド" }, caption: "かえるの うたの はじまり" },
       { t: "key", text: "ド レ ミ ファ ソ ラ シ ド。おとの なまえ(かいめい)。" },
       { t: "key", text: "いきは「トゥー」と やさしく ふきこむ(タンギング)。" },
-      { t: "key", text: "ゆびは、おやゆびが 1、こゆびが 5。ド に おやゆびを おく。" },
+      { t: "key", text: "ゆびは、おやゆびが 1、こゆびが 5。ドに おやゆびを おく。" },
     ],
     game: {
       title: "けんばんで ひいて みよう",
@@ -167,7 +167,7 @@ const units: Unit[] = [
         kind: "keys",
         tunes: [
           { title: "ドレミの かいだん", notes: "ド レ ミ ファ ソ ラ シ ド2" },
-          { title: "かえるの うた(ドイツ民謡)", notes: "ド レ ミ ファ ミ レ ド ミ ファ ソ ラ ソ ファ ミ" },
+          { title: "かえるの うた(ドイツの うた)", notes: "ド レ ミ ファ ミ レ ド ミ ファ ソ ラ ソ ファ ミ" },
           { title: "きらきら星(フランス民謡)", notes: "ド ド ソ ソ ラ ラ ソ ファ ファ ミ ミ レ レ ド" },
         ],
       },
@@ -249,7 +249,7 @@ const units: Unit[] = [
       { q: "1にんが ならして もう1にんが こたえるのは?", a: "よびかけと こたえ", choices: ["よびかけと こたえ", "ひとりごと", "おやすみ"] },
     ],
     think: ["おとだけで「あさ」を あらわすと、どんな おんがくに なるかな?"],
-    kurashi: "そとで 1ぷん め を つぶって、きこえた おとを ぜんぶ かぞえて みよう。",
+    kurashi: "そとで 1ぷん 目を つぶって、きこえた おとを ぜんぶ かぞえて みよう。",
     home: "音楽づくりに正解はありません。「どうしてその音にしたの?」と理由を聞いてあげると、表現の工夫を言葉にする力が育ちます。",
   },
   {

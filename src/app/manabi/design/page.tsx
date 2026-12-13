@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
 import Figure from "@/components/manabi/Figure";
-import { colors, subjectColors, type as typeScale, motion, principles } from "@/lib/manabi/design";
+import { colors, subjectColors, type as typeScale, motion, principles, voices, wording } from "@/lib/manabi/design";
 import MotionDemo from "./MotionDemo";
+import TapDemo from "./TapDemo";
 
 export const metadata: Metadata = {
   title: "デザインシステム",
@@ -26,7 +27,7 @@ export default function DesignPage() {
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>デザインシステム</span></nav>
           <h1 className="mx-in">Manabi Design System</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
-            ひのはら まなび の見た目と動きの決まりです。市サイトとは別の、子ども向けWeb教材のためのデザインです。部品はすべてここの値だけを使って作ります。
+            ひのはら まなび の見た目・動き・ことばの決まりです。市サイトとは別の、子ども向けWeb教材のためのデザインです。部品はすべてここの値だけを使って作ります。
           </p>
         </div>
       </section>
@@ -131,6 +132,40 @@ export default function DesignPage() {
             </div>
           </div>
         </div>
+
+        <span id="words" />
+        <H>ことばのルール: だれが、だれに話すか</H>
+        <p className="mx-sec-lead">文章も部品のひとつです。見出し・ふきだし・ボタン・説明の1つのかたまりは、下のどれか1つの声だけで書きます。声をまぜると「だれ目線?」とわかりにくくなります。</p>
+        <div className="mx-rule-grid">
+          {voices.map((v) => (
+            <div key={v.key} className="mx-rule">
+              <h3>{v.name}</h3>
+              <p className="mx-spec" style={{ margin: "0 0 8px" }}>{v.who}</p>
+              <ul>
+                {v.rules.map((r) => <li key={r}>{r}</li>)}
+              </ul>
+              <div className="demo" style={{ display: "block" }}>
+                <p style={{ margin: 0, fontSize: 15 }}><b style={{ color: "var(--mx-good)" }}>よい</b> {v.ok}</p>
+                {v.ng && <p style={{ margin: "4px 0 0", fontSize: 15, color: "var(--mx-ink-2)" }}><b style={{ color: "var(--mx-retry)" }}>さける</b> {v.ng}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ overflowX: "auto", marginTop: 20 }}>
+          <table className="mx-table">
+            <thead><tr><th>さける言いかた</th><th>こう書く</th></tr></thead>
+            <tbody>
+              {wording.map(([a, b]) => <tr key={a}><td>{a}</td><td><strong>{b}</strong></td></tr>)}
+            </tbody>
+          </table>
+        </div>
+
+        <H>タッチで こたえる</H>
+        <p className="mx-sec-lead">「うえと したの どちらが おおい?」と文字でえらばせるより、絵の中のおおいほうを直接さわる方が1年生には自然です。えらぶ答えがぜんぶ絵の中にある問題(くらべる・ならび・グラフ・かたち)は、ボタンを出さずに絵をタッチして答えます。問題文は「〜を タッチしよう」で終えます。</p>
+        <TapDemo />
+        <p className="mx-spec" style={{ marginTop: 12 }}>
+          つかい方: Exercise に choices と fig を入れるだけ。choices がすべて図の中の名前(match: うえ/した、bars・cups・grid: ラベル、graph・row: 絵の名前、solids: 「はこの かたち」など)なら、自動でタッチ式になります。かたちの問題で fig がないときは、かたちの図を自動でつけます。
+        </p>
 
         <H>ボタン</H>
         <div className="mx-card">

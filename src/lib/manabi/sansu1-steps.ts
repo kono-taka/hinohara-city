@@ -23,7 +23,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "p", text: "かずを しらなくても、どちらが おおいか わかるよ。1つずつ せんで むすんで みよう。" },
           { t: "fig", fig: { k: "match", top: 4, bottom: 3 }, caption: "あまった ほうが おおい" },
         ],
-        check: ch("どちらが おおい?", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5 }, hint: "せんで むすばれて いない ●が ある ほうが おおいよ。" }),
+        check: ch("おおい ほうを タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5 }, hint: "せんで むすばれて いない ●が ある ほうが おおいよ。" }),
       },
       {
         title: "ゆびで さして かぞえる",
@@ -73,7 +73,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "p", text: "この ページでは ひだりが まえ。まえから じゅんばんに ゆびで さそう。" },
           { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
         ],
-        check: ch("いちばん まえは?", "いぬ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
+        check: ch("いちばん まえを タッチしよう", "いぬ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
       },
       {
         title: "「なんばんめ」は 1つだけ",
@@ -81,7 +81,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [2] }, caption: "まえから 3ばんめ" },
           { t: "key", text: "「3ばんめ」は、3つめの 1ぴきだけ。" },
         ],
-        check: ch("まえから 2ばんめは?", "ねこ", ["いぬ", "ねこ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
+        check: ch("まえから 2ばんめを タッチしよう", "ねこ", ["いぬ", "ねこ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
       },
       {
         title: "「いくつ」は ぜんぶ",
@@ -94,7 +94,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "うしろから かぞえる",
         body: [{ t: "p", text: "うしろ(みぎ)から かぞえる ときは、みぎの はしから 1、2、3。" }],
-        check: ch("うしろから 2ばんめは?", "くま", ["くま", "ねこ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] }, hint: "みぎの はしが 1ばんめ。そこから ひだりへ かぞえよう。" }),
+        check: ch("うしろから 2ばんめを タッチしよう", "くま", ["くま", "ねこ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] }, hint: "みぎの はしが 1ばんめ。そこから ひだりへ かぞえよう。" }),
       },
     ],
     teach: {
@@ -291,7 +291,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "p", text: "ながさを くらべる ときは、ひだりの はしを そろえる。みぎに でて いる ほうが ながい。" },
           { t: "fig", fig: { k: "bars", items: [{ label: "あ", len: 6 }, { label: "い", len: 4 }] } },
         ],
-        check: ch("ながいのは どっち?", "い", ["あ", "い"], { fig: { k: "bars", items: [{ label: "あ", len: 3 }, { label: "い", len: 7 }] } }),
+        check: ch("ながい ほうを タッチしよう", "い", ["あ", "い"], { fig: { k: "bars", items: [{ label: "あ", len: 3 }, { label: "い", len: 7 }] } }),
       },
       {
         title: "ますの いくつぶん",
@@ -304,7 +304,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "ちがいを かぞえる",
         body: [{ t: "p", text: "ながい ほうの、はみだして いる ますを かぞえると ちがいが わかる。" }],
-        check: q("あと いは ますの いくつぶん ちがう?", 2, { fig: { k: "bars", items: [{ label: "あ", len: 7 }, { label: "い", len: 5 }], unit: true } }),
+        check: q("「あ」と「い」は ますの いくつぶん ちがう?", 2, { fig: { k: "bars", items: [{ label: "あ", len: 7 }, { label: "い", len: 5 }], unit: true } }),
       },
       {
         title: "おなじ ものさしで",
@@ -333,7 +333,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "p", text: "おなじ なかまを たてに 1つずつ ならべると、どれが おおいか ひと目で わかる。" },
           { t: "fig", fig: { k: "graph", cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } },
         ],
-        check: ch("いちばん おおいのは?", "りんご", ["りんご", "バナナ", "さかな"], { fig: { k: "graph", cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
+        check: ch("いちばん おおいのを タッチしよう", "りんご", ["りんご", "バナナ", "さかな"], { fig: { k: "graph", cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
       },
       {
         title: "かずを よむ",
@@ -379,7 +379,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "どっちが おおきい?",
         body: [{ t: "p", text: "かずの せんで みぎに ある ほうが おおきい。" }],
-        check: ch("おおきいのは どっち?", "17", ["13", "17"], { fig: { k: "line", from: 10, to: 20, marks: [13, 17] } }),
+        check: ch("おおきい ほうを えらぼう", "17", ["13", "17"], { fig: { k: "line", from: 10, to: 20, marks: [13, 17] } }),
       },
     ],
     teach: {
@@ -464,7 +464,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "おなじ いれものなら たかさで",
         body: [{ t: "fig", fig: { k: "cups", items: [{ label: "あ", level: 7 }, { label: "い", level: 4 }] }, caption: "おなじ いれものなら、たかい ほうが おおい" }],
-        check: ch("みずが おおいのは?", "い", ["あ", "い"], { fig: { k: "cups", items: [{ label: "あ", level: 3 }, { label: "い", level: 8 }] } }),
+        check: ch("みずが おおい ほうを タッチしよう", "い", ["あ", "い"], { fig: { k: "cups", items: [{ label: "あ", level: 3 }, { label: "い", level: 8 }] } }),
       },
       {
         title: "コップ なんばいぶん",
@@ -548,12 +548,12 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "fig", fig: { k: "solids", items: ["hako", "tsutsu", "ball"] } },
           { t: "p", text: "まるい ところが ある かたちは ころがる。" },
         ],
-        check: ch("どの むきでも ころがるのは?", "ボールの かたち", ["はこの かたち", "ボールの かたち"]),
+        check: ch("どの むきでも ころがる かたちを タッチしよう", "ボールの かたち", ["はこの かたち", "ボールの かたち"]),
       },
       {
         title: "つめる かたち",
         body: [{ t: "p", text: "たいらな ところが ある かたちは、うえに つみやすい。" }],
-        check: ch("たかく つみやすいのは?", "はこの かたち", ["はこの かたち", "ボールの かたち"]),
+        check: ch("たかく つみやすい かたちを タッチしよう", "はこの かたち", ["はこの かたち", "ボールの かたち"]),
       },
       {
         title: "かたちを うつす",
@@ -624,7 +624,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かさねて くらべる",
         body: [{ t: "p", text: "2まいの かみを かさねて、はみだした ほうが ひろい。" }],
-        check: ch("ひろいのは どっち?", "い", ["あ", "い"], { fig: { k: "grid", items: [{ label: "あ", w: 2, h: 2 }, { label: "い", w: 4, h: 3 }] } }),
+        check: ch("ひろい ほうを タッチしよう", "い", ["あ", "い"], { fig: { k: "grid", items: [{ label: "あ", w: 2, h: 2 }, { label: "い", w: 4, h: 3 }] } }),
       },
       {
         title: "ますの かずで くらべる",
