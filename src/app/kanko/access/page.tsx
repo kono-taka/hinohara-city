@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市へのアクセス" };
 
 export default function AccessPage() {
@@ -88,11 +89,11 @@ export default function AccessPage() {
               </tbody>
             </table>
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "12px 0 6px" }}>デマンドタクシー（予約型乗合）</h3>
-            <p style={{ fontSize: 13, lineHeight: 1.7 }}>バス路線のない地区をカバーする予約型の乗合タクシー。前日17時までに予約が必要。料金: 300〜500円（地区ごとに異なる）。予約: ☎0100-88-1100（市コールセンター）</p>
+            <p style={{ fontSize: 13, lineHeight: 1.7 }}>バス路線のない地区をカバーする予約型の乗合タクシー。前日17時までに予約が必要。料金: 300〜500円（地区ごとに異なる）。予約: <Glyph name="phone" />0100-88-1100（市コールセンター）</p>
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "12px 0 6px" }}>タクシー会社</h3>
             <ul style={{ paddingLeft: 18, fontSize: 13, lineHeight: 1.8 }}>
-              <li>日野原交通 ☎0100-88-3300</li>
-              <li>白嶺タクシー ☎0100-56-2200</li>
+              <li>日野原交通 <Glyph name="phone" />0100-88-3300</li>
+              <li>白嶺タクシー <Glyph name="phone" />0100-56-2200</li>
             </ul>
           </div>
 

@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "保育所・幼稚園のご案内" };
 
 export default function HoikuPage() {
@@ -188,7 +189,7 @@ export default function HoikuPage() {
               <li><strong>入所（4月1日）</strong>　入所説明会は3月中旬に各施設で実施</li>
             </ol>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8, lineHeight: 1.8 }}>
-              ※年度途中の入所は随時受け付けています。空き状況は子育て支援課（☎ 0100-88-1123）にお問い合わせください。
+              ※年度途中の入所は随時受け付けています。空き状況は子育て支援課（<Glyph name="phone" /> 0100-88-1123）にお問い合わせください。
             </p>
           </div>
 
@@ -196,7 +197,7 @@ export default function HoikuPage() {
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
             子育て支援課（市役所1階）<br />
-            ☎ 0100-88-1123　受付時間：平日 8:30〜17:15
+            <Glyph name="phone" /> 0100-88-1123　受付時間：平日 8:30〜17:15
           </div>
           <PageInfo department="子育て支援課" division="保育係" tel="0100-88-1172（内線 172）" updated="令和8年4月1日" />
         </main>

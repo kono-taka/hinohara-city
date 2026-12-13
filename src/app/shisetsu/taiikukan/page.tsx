@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市総合体育館" };
 
 export default function Page() {
@@ -84,7 +85,7 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ・ご予約</strong>　日野原市総合体育館　☎ 0100-53-0010<br />
+            <strong>お問い合わせ・ご予約</strong>　日野原市総合体育館　<Glyph name="phone" /> 0100-53-0010<br />
             受付時間：開館時間中（午前9時〜午後9時・火曜除く）
           </div>
           <PageInfo department="生涯学習課" division="スポーツ振興係" tel="0100-88-8311（内線 311）" updated="令和6年4月1日" />

@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "情報公開・個人情報保護" };
 
 export default function JohoPage() {
@@ -94,7 +95,7 @@ export default function JohoPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>総務課 情報公開係</td></tr>
-                <tr><th>電話</th><td>☎<strong>0100-88-1112</strong></td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1112</strong></td></tr>
                 <tr><th>FAX</th><td>0100-88-1199</td></tr>
                 <tr><th>メール</th><td>joho@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>

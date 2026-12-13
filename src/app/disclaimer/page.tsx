@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "免責事項" };
 
 export default function DisclaimerPage() {
@@ -49,7 +50,7 @@ export default function DisclaimerPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>総務課 広報情報係</td></tr>
-                <tr><th>電話</th><td>☎0100-88-1113</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1113</td></tr>
                 <tr><th>メール</th><td>somu@city.hinohara.lg.jp</td></tr>
               </tbody>
             </table>

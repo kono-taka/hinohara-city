@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "観光・移住", description: "白嶺高原・やまびこ祭りなど観光情報、移住・定住支援制度、空き家バンク、特産品（びわ・落花生）など日野原市の魅力をご案内します。" };
 
 const spots = [
@@ -180,7 +181,7 @@ export default function KankoPage() {
                 </tr>
                 <tr>
                   <th>移住相談窓口</th>
-                  <td>市役所 企画政策課 移住定住推進係　☎ 0100-88-1114<br />オンライン相談も受け付けています（要予約）。</td>
+                  <td>市役所 企画政策課 移住定住推進係　<Glyph name="phone" /> 0100-88-1114<br />オンライン相談も受け付けています（要予約）。</td>
                 </tr>
               </tbody>
             </table>
@@ -201,7 +202,7 @@ export default function KankoPage() {
                 </tr>
                 <tr>
                   <th>高速バス</th>
-                  <td>東京駅八重洲口〜日野原中央バスターミナル 直行便（所要約1時間50分）<br />1日3往復運行。詳細は日野原市観光協会（☎0100-58-8888）まで</td>
+                  <td>東京駅八重洲口〜日野原中央バスターミナル 直行便（所要約1時間50分）<br />1日3往復運行。詳細は日野原市観光協会（<Glyph name="phone" />0100-58-8888）まで</td>
                 </tr>
                 <tr>
                   <th>車</th>
@@ -213,7 +214,7 @@ export default function KankoPage() {
           <div className="content-box" style={{ borderLeft: "4px solid #1a6e5a", background: "#eaf3ef" }}>
             <h2 className="section-title">観光マップ・資料ダウンロード</h2>
             <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "10px 0" }}>
-              <span style={{ fontSize: 36, flexShrink: 0 }}>🗺️</span>
+              <span style={{ fontSize: 36, flexShrink: 0 }}><Glyph name="map" size={40} /></span>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: "bold", fontSize: 14, marginBottom: 3 }}>
                   日野原市観光マップ

@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import PageInfo from "@/components/PageInfo";
 import { useState } from "react";
 
+import Glyph from "@/components/Glyph";
 const departments = [
   { name: "市民課（住民登録・戸籍・マイナンバー）", tel: "0100-88-1113", mail: "shimin@city.hinohara.lg.jp" },
   { name: "税務課（市税・固定資産税）", tel: "0100-88-1116", mail: "zeimu@city.hinohara.lg.jp" },
@@ -86,7 +87,7 @@ export default function InquiryPage() {
 
           {submitted ? (
             <div style={{ background: "#e8f5e9", border: "1px solid #66bb6a", borderRadius: 4, padding: "24px 20px", textAlign: "center" }}>
-              <div style={{ fontSize: 24, marginBottom: 8 }}>✅</div>
+              <div style={{ fontSize: 24, marginBottom: 8 }}><Glyph name="check" size={32} /></div>
               <div style={{ fontSize: 16, fontWeight: "bold", color: "#2e7d32", marginBottom: 8 }}>
                 お問い合わせを受け付けました
               </div>
@@ -107,7 +108,7 @@ export default function InquiryPage() {
               </p>
               {error && (
                 <div style={{ background: "#fff3cd", border: "1px solid #ffc107", padding: "8px 12px", fontSize: 13, marginBottom: 10, color: "#856404", borderRadius: 2 }}>
-                  ⚠ {error}
+                  <Glyph name="warn" /> {error}
                 </div>
               )}
               <form onSubmit={handleSubmit}>

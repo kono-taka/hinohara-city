@@ -6,6 +6,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "びわ狩り観光農園（ぽんなわびわ）",
   description: "日野原市の幻の在来種「ぽんなわびわ」（糖度15〜17度）が楽しめるびわ狩り観光農園。5月のぽんなわびわシーズンと6月の房州びわシーズンの2回楽しめます。",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "びわ狩りの時期はいつですか？", a: "「ぽんなわびわ」は5月上旬〜下旬、一般的な房州びわは6月上旬〜下旬が旬です。2シーズンで楽しめるのが日野原市の特徴です。" },
   { q: "ぽんなわびわとは何ですか？", a: "日野原市旧本縄地区に伝わる在来種のびわです。糖度15〜17度と非常に甘く、市場にほとんど出回らない希少品です。「幻のびわ」とも呼ばれています。" },
-  { q: "びわ狩りの料金はいくらですか？", a: "農園ごとに料金が異なります。目安は大人1,500〜2,000円程度（食べ放題・30分）です。事前予約が必要な農園が多いため、観光案内所（☎0100-88-1150）または各農園へお問い合わせください。" },
+  { q: "びわ狩りの料金はいくらですか？", a: "農園ごとに料金が異なります。目安は大人1,500〜2,000円程度（食べ放題・30分）です。事前予約が必要な農園が多いため、観光案内所（電話 0100-88-1150）または各農園へお問い合わせください。" },
   { q: "アクセス方法を教えてください。", a: "日野原中央バスターミナルから路線バス「本縄行き」で約20分。お車の場合は館山自動車道「君津IC」から約40分です。農園によって駐車場の有無が異なりますのでご確認ください。" },
   { q: "びわの直売所はありますか？", a: "はい。シーズン中は市内各所に直売所が開設されます。令和8年度の直売所情報は市ウェブサイトの「お知らせ」でご確認ください。" },
 ];
@@ -121,9 +122,9 @@ export default function BiwaPage() {
             <h2 className="section-title">お問い合わせ・観光案内所</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>日野原市観光案内所</th><td>☎ <strong>0100-88-1150</strong></td></tr>
+                <tr><th>日野原市観光案内所</th><td><Glyph name="phone" /> <strong>0100-88-1150</strong></td></tr>
                 <tr><th>開館時間</th><td>9:00〜17:00（年中無休）</td></tr>
-                <tr><th>産業振興課 観光係</th><td>☎ <strong>0100-88-1144</strong>（内線 144）</td></tr>
+                <tr><th>産業振興課 観光係</th><td><Glyph name="phone" /> <strong>0100-88-1144</strong>（内線 144）</td></tr>
               </tbody>
             </table>
           </div>

@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "特定健康診査（メタボ健診）" };
 
 export default function Page() {
@@ -46,7 +47,7 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　健康推進課　☎ 0100-88-1122
+            <strong>お問い合わせ</strong>　健康推進課　<Glyph name="phone" /> 0100-88-1122
           </div>
           <PageInfo department="健康推進課" division="保健係" tel="0100-88-1167（内線 167）" updated="令和7年4月1日" />
         </main>

@@ -6,6 +6,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "公共交通・バス路線",
   description: "日野原市の公共交通案内。市営ひのはらバス3路線の時刻表・路線案内、デマンドタクシーの利用方法、東京方面高速バス、JR君津駅アクセス方法など。",
@@ -104,7 +105,7 @@ export default function KotsuPage() {
             </div>
 
             <div style={{ background: "#f4f6fb", border: "1px solid var(--border-light)", padding: 10, fontSize: 12, lineHeight: 1.8 }}>
-              📄 <strong>時刻表PDFダウンロード</strong>：
+              <Glyph name="doc" /> <strong>時刻表PDFダウンロード</strong>：
               <a href="/files/kotsu/r8-bus-chuo.pdf" style={{ marginLeft: 8 }}>中央線</a>
               <a href="/files/kotsu/r8-bus-haruno.pdf">原野温泉線</a>
               <a href="/files/kotsu/r8-bus-shirotaki.pdf">白嶺高原線（夏季）</a>
@@ -122,7 +123,7 @@ export default function KotsuPage() {
               <tbody>
                 <tr><th style={{ width: 130 }}>対象地域</th><td>市内全域（バス路線上も利用可）</td></tr>
                 <tr><th>利用者登録</th><td>市役所建設課窓口または市ウェブサイトで事前登録が必要です。</td></tr>
-                <tr><th>予約受付</th><td>☎ 0100-88-1181　乗車日の前日17:00まで（平日・土曜のみ）</td></tr>
+                <tr><th>予約受付</th><td><Glyph name="phone" /> 0100-88-1181　乗車日の前日17:00まで（平日・土曜のみ）</td></tr>
                 <tr><th>運賃</th><td>1乗車 <strong>500円</strong>（65歳以上・障害者手帳所持者は <strong>300円</strong>）</td></tr>
                 <tr><th>運行日時</th><td>平日・土曜 8:00〜18:00（日曜・祝日・年末年始は運休）</td></tr>
                 <tr><th>乗降場所</th><td>市内の指定停留所（自宅前への対応は要相談）</td></tr>
@@ -153,7 +154,7 @@ export default function KotsuPage() {
                 </tr>
                 <tr>
                   <th>問い合わせ</th>
-                  <td>日野原市観光協会 ☎ 0100-58-8888（9:00〜17:00）</td>
+                  <td>日野原市観光協会 <Glyph name="phone" /> 0100-58-8888（9:00〜17:00）</td>
                 </tr>
               </tbody>
             </table>
@@ -202,7 +203,7 @@ export default function KotsuPage() {
                 </tr>
                 <tr>
                   <th>通院支援</th>
-                  <td>介護認定を受けた方の通院に、福祉有償運送サービスが利用できます。詳しくは地域福祉課（☎ 0100-88-1125）へ。</td>
+                  <td>介護認定を受けた方の通院に、福祉有償運送サービスが利用できます。詳しくは地域福祉課（<Glyph name="phone" /> 0100-88-1125）へ。</td>
                 </tr>
               </tbody>
             </table>

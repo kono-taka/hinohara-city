@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市民文化センター" };
 
 export default function Page() {
@@ -86,7 +87,7 @@ export default function Page() {
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
             <strong>お問い合わせ・ご予約</strong><br />
-            日野原市民文化センター　☎ 0100-88-3800<br />
+            日野原市民文化センター　<Glyph name="phone" /> 0100-88-3800<br />
             受付時間：開館時間中（午前9時〜午後9時30分）
           </div>
           <PageInfo department="生涯学習課" division="文化施設係" tel="0100-88-8312（内線 312）" updated="令和7年4月1日" />

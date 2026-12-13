@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "子育て支援センター（ひのはらキッズひろば）" };
 
 export default function Page() {
@@ -48,7 +49,7 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　子育て支援課　☎ 0100-88-1123
+            <strong>お問い合わせ</strong>　子育て支援課　<Glyph name="phone" /> 0100-88-1123
           </div>
           <PageInfo department="子育て支援課" tel="0100-88-1172（内線 172）" updated="令和7年4月1日" />
         </main>

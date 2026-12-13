@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市立白嶺小学校" };
 
 export default function Page() {
@@ -22,7 +23,7 @@ export default function Page() {
 
           <div style={{ padding: "8px 12px", background: "#fff3cd", border: "1px solid #ffc107", fontSize: 12, marginBottom: 12, lineHeight: 1.7 }}>
             ※白嶺地区の少子化に伴い、令和10年度を目途に近隣校との統合について保護者・地域と協議中です。
-            詳細は学校教育課（☎ 0100-88-1140）または学校へお問い合わせください。
+            詳細は学校教育課（<Glyph name="phone" /> 0100-88-1140）または学校へお問い合わせください。
           </div>
 
           <div className="content-box">
@@ -51,8 +52,8 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ</strong>　日野原市立白嶺小学校　☎ 0100-58-1200（平日 8:00〜17:00）<br />
-            スクールバス（市街地〜白嶺）については学校または学校教育課（☎ 0100-88-1140）へ。
+            <strong>お問い合わせ</strong>　日野原市立白嶺小学校　<Glyph name="phone" /> 0100-58-1200（平日 8:00〜17:00）<br />
+            スクールバス（市街地〜白嶺）については学校または学校教育課（<Glyph name="phone" /> 0100-88-1140）へ。
           </div>
           <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和3年4月1日" />
         </main>

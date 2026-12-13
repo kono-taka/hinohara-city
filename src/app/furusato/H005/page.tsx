@@ -3,6 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "白嶺高原牧場 乳製品詰め合わせ｜ふるさと納税" };
 
 export default function Page() {
@@ -50,7 +51,7 @@ export default function Page() {
                 <tr><th>配送</th><td>クール便（冷蔵）</td></tr>
                 <tr><th>賞味期限</th><td>発送から7〜14日（各商品により異なります）</td></tr>
                 <tr><th>注意</th><td>冷蔵にて保存し、お早めにお召し上がりください</td></tr>
-                <tr><th>提供者</th><td>有限会社 白嶺高原牧場（☎ 0100-58-3100）</td></tr>
+                <tr><th>提供者</th><td>有限会社 白嶺高原牧場（<Glyph name="phone" /> 0100-58-3100）</td></tr>
               </tbody>
             </table>
           </div>

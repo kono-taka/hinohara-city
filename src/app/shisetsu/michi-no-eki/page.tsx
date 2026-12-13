@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph, { type GlyphName } from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "道の駅ひのはら（原野地区）",
   description: "日野原市の道の駅「ひのはら原野」のご案内。農産物直売所・地元グルメ食堂・観光情報コーナー・毎週土曜の朝市など。国道410号沿い。",
@@ -45,7 +46,7 @@ export default function MichiNoEkiPage() {
               <tbody>
                 <tr><th style={{ width: 130 }}>名称</th><td>道の駅ひのはら（愛称：原野の里）</td></tr>
                 <tr><th>所在地</th><td>〒298-0XXX　千葉県日野原市原野字宮前246番地</td></tr>
-                <tr><th>電話番号</th><td>☎ 0100-55-8000</td></tr>
+                <tr><th>電話番号</th><td><Glyph name="phone" /> 0100-55-8000</td></tr>
                 <tr><th>営業時間</th><td>
                   農産物直売所・売店：9:00〜17:00（年中無休）<br />
                   食堂：11:00〜15:00（月曜定休）<br />
@@ -64,33 +65,33 @@ export default function MichiNoEkiPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 1, border: "1px solid var(--border-light)", borderBottom: "none" }}>
               {[
                 {
-                  icon: "🥬",
+                  icon: "vegetable" as GlyphName,
                   name: "農産物直売所（産直コーナー）",
                   desc: "市内農家約120戸が出荷する新鮮な農産物を毎朝入荷。ぽんなわびわ（5月・要確認）・房州びわ（6月）・落花生（9〜10月）・里芋・棚田米・菜の花・山菜・きのこなど、季節の旬の品が揃います。加工品（びわゼリー・落花生バター・ひのはら味噌・棚田米）も充実。",
                 },
                 {
-                  icon: "🍱",
+                  icon: "bento" as GlyphName,
                   name: "地元食堂（原野食堂）",
                   desc: "里芋コロッケ定食・落花生入りカレー・びわソフトクリームなど、地元食材を使った日替わりメニューを提供。人気の「山の幸定食」（850円）は里芋・山菜・棚田米の組み合わせ。席数40席。",
                 },
                 {
-                  icon: "🗺️",
+                  icon: "map" as GlyphName,
                   name: "観光情報コーナー",
                   desc: "日野原市の観光パンフレット・ハイキングマップ・宿泊情報などを無料配布。観光協会スタッフが観光相談にも対応します（土日祝のみ）。",
                 },
                 {
-                  icon: "🌸",
+                  icon: "blossom" as GlyphName,
                   name: "ひのぽんショップ",
                   desc: "市マスコット「ひのぽん」グッズ・オリジナル商品を販売。日野原市限定のびわ飴・落花生プリンなどのお土産品も好評。",
                 },
                 {
-                  icon: "🌳",
+                  icon: "tree" as GlyphName,
                   name: "休憩・緑地エリア",
                   desc: "敷地内に木製ベンチ・テーブルを設置。桜並木（4月中旬〜下旬）や山野草を眺めながら休憩できます。",
                 },
               ].map((item, i) => (
                 <div key={i} style={{ display: "flex", gap: 14, padding: "12px 14px", borderBottom: "1px solid var(--border-light)", background: "#fff" }}>
-                  <div style={{ fontSize: 28, flexShrink: 0, width: 40, textAlign: "center" }}>{item.icon}</div>
+                  <div style={{ flexShrink: 0, width: 40, textAlign: "center" }}><Glyph name={item.icon} size={36} /></div>
                   <div>
                     <div style={{ fontWeight: "bold", fontSize: 13, marginBottom: 4 }}>{item.name}</div>
                     <div style={{ fontSize: 12, color: "#555", lineHeight: 1.7 }}>{item.desc}</div>
@@ -137,8 +138,8 @@ export default function MichiNoEkiPage() {
             <h2 className="section-title">お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>道の駅直通</th><td>☎ <strong>0100-55-8000</strong>（9:00〜17:00）</td></tr>
-                <tr><th>管理・運営</th><td>日野原市産業振興公社　（産業振興課 ☎ 0100-88-1144）</td></tr>
+                <tr><th>道の駅直通</th><td><Glyph name="phone" /> <strong>0100-55-8000</strong>（9:00〜17:00）</td></tr>
+                <tr><th>管理・運営</th><td>日野原市産業振興公社　（産業振興課 <Glyph name="phone" /> 0100-88-1144）</td></tr>
               </tbody>
             </table>
           </div>

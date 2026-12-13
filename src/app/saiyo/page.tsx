@@ -6,6 +6,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph, { type GlyphName } from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "採用情報（職員募集）",
   description: "日野原市職員採用試験・会計年度任用職員募集のご案内。事務・技術・保育士・司書など各職種の試験日程・受験資格・採用実績をご確認ください。",
@@ -190,7 +191,7 @@ export default function SaiyoPage() {
               </table>
             </div>
             <p style={{ fontSize: 12, color: "#888", marginTop: 8 }}>
-              ※ 上記以外の職種についても随時募集する場合があります。総務課人事係（☎ 0100-88-1111 内線 111）へお問い合わせください。
+              ※ 上記以外の職種についても随時募集する場合があります。総務課人事係（<Glyph name="phone" /> 0100-88-1111 内線 111）へお問い合わせください。
             </p>
           </div>
 
@@ -199,15 +200,15 @@ export default function SaiyoPage() {
             <h2 className="section-title">職場環境・福利厚生</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8 }}>
               {[
-                { icon: "👶", title: "育児支援", desc: "育児休業（最大3年）・育児短時間勤務・所定外労働免除。男性取得も積極推進。" },
-                { icon: "🏠", title: "テレワーク", desc: "在宅勤務・サテライトオフィス勤務を導入。週2日まで取得可能。" },
-                { icon: "📅", title: "年次有給休暇", desc: "初年度15日付与（4月1日）。時間単位取得・半日取得も可能。取得率73%。" },
-                { icon: "🎓", title: "研修・キャリア", desc: "初任者研修・職階別研修・国・県への出向派遣・自己啓発支援制度あり。" },
-                { icon: "🏥", title: "健康管理", desc: "定期健康診断（全職員）・人間ドック補助・ストレスチェック・EAP（相談窓口）。" },
-                { icon: "🌳", title: "ワークライフ", desc: "ノー残業デー（毎週水・金曜日）。フレックスタイム制（一部部署）。" },
+                { icon: "baby" as GlyphName, title: "育児支援", desc: "育児休業（最大3年）・育児短時間勤務・所定外労働免除。男性取得も積極推進。" },
+                { icon: "home" as GlyphName, title: "テレワーク", desc: "在宅勤務・サテライトオフィス勤務を導入。週2日まで取得可能。" },
+                { icon: "calendar" as GlyphName, title: "年次有給休暇", desc: "初年度15日付与（4月1日）。時間単位取得・半日取得も可能。取得率73%。" },
+                { icon: "graduate" as GlyphName, title: "研修・キャリア", desc: "初任者研修・職階別研修・国・県への出向派遣・自己啓発支援制度あり。" },
+                { icon: "health" as GlyphName, title: "健康管理", desc: "定期健康診断（全職員）・人間ドック補助・ストレスチェック・EAP（相談窓口）。" },
+                { icon: "tree" as GlyphName, title: "ワークライフ", desc: "ノー残業デー（毎週水・金曜日）。フレックスタイム制（一部部署）。" },
               ].map((item) => (
                 <div key={item.title} style={{ padding: "12px 14px", background: "#f8fbf9", border: "1px solid #d0e8d8", borderRadius: 4 }}>
-                  <div style={{ fontSize: 20, marginBottom: 4 }}>{item.icon}</div>
+                  <div style={{ marginBottom: 4 }}><Glyph name={item.icon} size={32} /></div>
                   <div style={{ fontWeight: "bold", fontSize: 13, color: "#1a6e5a", marginBottom: 4 }}>{item.title}</div>
                   <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6 }}>{item.desc}</div>
                 </div>
@@ -234,7 +235,7 @@ export default function SaiyoPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>総務課 人事係（市役所1階）</td></tr>
-                <tr><th>電話</th><td>☎ <strong>0100-88-1111</strong>（内線 111）</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /> <strong>0100-88-1111</strong>（内線 111）</td></tr>
                 <tr><th>メール</th><td>jinji@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>

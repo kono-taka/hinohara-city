@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "ごみ・リサイクルのご案内 | 日野原市",
 };
@@ -185,7 +186,7 @@ export default function GomiPage() {
               ].map((d) => (
                 <a key={d.file} href={`/files/gomi/${d.file}.pdf`}
                   style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", background: "#c0392b", color: "#fff", fontSize: 12, fontWeight: "bold", borderRadius: 2, textDecoration: "none" }}>
-                  📄 {d.label}
+                  <Glyph name="doc" /> {d.label}
                 </a>
               ))}
             </div>
@@ -205,7 +206,7 @@ export default function GomiPage() {
             <h2 className="section-title">粗大ごみの申込方法</h2>
             <p>粗大ごみは事前に申込が必要です。収集日の3日前までにお申し込みください。</p>
             <ul>
-              <li><strong>電話：</strong>☎ 0100-88-1200（平日 8:30〜17:00）</li>
+              <li><strong>電話：</strong><Glyph name="phone" /> 0100-88-1200（平日 8:30〜17:00）</li>
               <li><strong>市ウェブサイト：</strong>24時間受付（収集希望日の1週間前まで）</li>
             </ul>
             <p>申込時に品目・個数をお伝えください。処理手数料（1点300円）は収集当日にお支払いいただきます（現金またはPayPay）。</p>
@@ -222,7 +223,7 @@ export default function GomiPage() {
                 </tr>
                 <tr>
                   <th>電話番号</th>
-                  <td>☎ 0100-88-1136</td>
+                  <td><Glyph name="phone" /> 0100-88-1136</td>
                 </tr>
                 <tr>
                   <th>開庁時間</th>

@@ -3,6 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "白嶺温泉郷 旅館宿泊ペアご招待券（1泊2食）｜ふるさと納税" };
 
 export default function Page() {
@@ -50,7 +51,7 @@ export default function Page() {
                 <tr><th>対象旅館</th><td>白嶺温泉旅館組合加盟6旅館</td></tr>
                 <tr><th>利用方法</th><td>有効期限内に旅館へ直接ご予約ください</td></tr>
                 <tr><th>有効期限</th><td>発行日から1年間</td></tr>
-                <tr><th>提供者</th><td>白嶺温泉旅館組合（☎ 0100-58-8888）</td></tr>
+                <tr><th>提供者</th><td>白嶺温泉旅館組合（<Glyph name="phone" /> 0100-58-8888）</td></tr>
               </tbody>
             </table>
           </div>
