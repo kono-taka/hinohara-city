@@ -32,7 +32,7 @@ export default function LifeplanPage() {
     <main className="cm-container">
       <ToolHead
         tool={tool}
-        lead={<>これからの収入・住まい・子育て・老後までのお金の流れを、年ごとの資産の推移で確かめられます。名前もメールアドレスも聞かず、入力も結果もあなたの端末の中にだけ残ります。</>}
+        lead={<>これからの収入・住まい・子育て・老後までのお金の流れを、年ごとの資産の推移で確かめられます。名前もメールアドレスも聞かず、入力も結果もお使いの端末の中にだけ残ります。</>}
       />
       <div className="cm-actions" data-reveal>
         <a className="cm-btn cm-btn--primary cm-btn--lg" href={src.url} target="_blank" rel="noopener noreferrer">
@@ -45,7 +45,7 @@ export default function LifeplanPage() {
 
       <section className="cm-section" style={{ paddingTop: 72 }}>
         <div className="cm-section__head" data-reveal>
-          <span className="cm-eyebrow">FEATURES</span>
+          <span className="cm-eyebrow">主な機能</span>
           <h2 className="cm-h2">できること</h2>
         </div>
         <div className="cm-cards">
@@ -70,7 +70,7 @@ export default function LifeplanPage() {
               <dt>公開している人</dt><dd>{ADVISOR.name}（{ADVISOR.title}）</dd>
               <dt>開く場所</dt><dd><a href={src.url} target="_blank" rel="noopener noreferrer">{host}</a></dd>
               <dt>料金・登録</dt><dd>無料・登録不要</dd>
-              <dt>入力した内容</dt><dd>あなたの端末のブラウザの中だけに保存され、市にも顧問にも送られません。送られるのは、使った人数を数えるための「1人ふえた」という合図だけです。</dd>
+              <dt>入力した内容</dt><dd>お使いの端末のブラウザの中だけに保存され、市にも顧問にも送られません。送られるのは、使った人数を数えるための「1人ふえた」という合図だけです。</dd>
             </dl>
             <p className="cm-note" style={{ marginTop: 16 }}>
               試算の結果は一般的な目安にもとづく概算で、将来を保証するものではありません。保険や投資の判断に迷うときは、専門家にご相談ください。

@@ -39,7 +39,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
           <nav className="cm-header__nav" aria-label="ひのはらコモンズ">
             <Link href="/commons#tools">ツール</Link>
             <Link href="/commons#categories" className="cm-hide-sm">さがす</Link>
-            <Link href="/commons#about" className="cm-hide-sm">考え方</Link>
+            <Link href="/commons#about" className="cm-hide-sm">このページについて</Link>
             <Link href="/commons/design" className="cm-hide-sm">デザイン</Link>
             <Link href="/">日野原市</Link>
           </nav>
@@ -52,7 +52,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
             <div>
               <Brand id="foot" />
               <p style={{ marginTop: 16, maxWidth: "28em" }}>
-                日野原市がつくって公開している無料のウェブツール集です。安心して使ってもらえる道具をめざしています。どなたでも、登録なしで使えます。
+                日野原市が提供している、暮らしと仕事の計算に使える無料のウェブツールです。安心してお使いいただけるものをめざしてつくっています。登録は要りません。
               </p>
             </div>
             <div>
@@ -62,7 +62,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
               </ul>
             </div>
             <div>
-              <div className="cm-footer__title">困りごとから探す</div>
+              <div className="cm-footer__title">困りごとからさがす</div>
               <ul>
                 {CATEGORIES.map((c) => <li key={c.slug}><Link href={categoryPath(c.slug)}>{c.title}</Link></li>)}
               </ul>

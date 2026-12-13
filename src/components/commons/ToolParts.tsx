@@ -56,7 +56,7 @@ export function ToolHead({ tool, lead }: { tool: CommonsTool; lead: React.ReactN
         <span className="cm-badge cm-badge--line"><Icon name="tag" />無料</span>
         <span className="cm-badge cm-badge--line"><Icon name="bolt" />登録不要</span>
         <span className="cm-badge cm-badge--line"><Icon name="lock" />入力は端末の中だけ</span>
-        <span className="cm-badge cm-badge--line"><Icon name="people" />だれでも使えます</span>
+        <span className="cm-badge cm-badge--line"><Icon name="people" />市外の方も使えます</span>
       </div>
     </div>
   );

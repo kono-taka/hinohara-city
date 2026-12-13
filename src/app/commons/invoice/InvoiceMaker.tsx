@@ -163,7 +163,7 @@ export default function InvoiceMaker() {
           </section>
 
           <section className="cm-card">
-            <div className="cm-card__head"><h2 className="cm-card__title">あなた（発行する人）</h2></div>
+            <div className="cm-card__head"><h2 className="cm-card__title">発行する人（ご自身）</h2></div>
             <div className="cm-card__body">
               <div className="cm-grid cm-grid--wide">
                 <label className="cm-field">
@@ -330,7 +330,7 @@ export default function InvoiceMaker() {
             )}
           </div>
           <p className="cm-note" style={{ margin: "4px 0 12px" }}>
-            PDFにするときは、印刷の画面で送信先を「PDFに保存」にします。あなたの情報と振込先は残ります。
+            PDFにするときは、印刷の画面で送信先を「PDFに保存」にします。発行する人の情報と振込先は残ります。
           </p>
           <div className="cm-sheet-scroll">
             <Sheet doc={doc} />

@@ -18,7 +18,7 @@ export default function TaxForm({ v, setV }: { v: TaxInput; setV: (f: (p: TaxInp
   const set = <K extends keyof TaxInput>(k: K, val: TaxInput[K]) => setV((p) => ({ ...p, [k]: val }));
   return (
     <section className="cm-card">
-      <div className="cm-card__head"><h2 className="cm-card__title">あなたのこと</h2></div>
+      <div className="cm-card__head"><h2 className="cm-card__title">収入と家族</h2></div>
       <div className="cm-card__body">
         <ManField label="年収（額面）" note="源泉徴収票の「支払金額」。ボーナスも含めた1年の合計" value={v.income} placeholder="例 450" onChange={(x) => set("income", x)} />
         <div style={{ marginTop: 20 }}>
