@@ -4,13 +4,13 @@ import Icon, { type IconName } from "@/components/commons/Icon";
 
 export type BasicStep = { icon: IconName; title: string; body: ReactNode };
 
-export default function Basics({ title, lead, figure, steps, note }: {
-  title: string; lead: ReactNode; figure?: ReactNode; steps: BasicStep[]; note?: ReactNode;
+export default function Basics({ title, lead, figure, steps, note, eyebrow = "制度のきほん" }: {
+  eyebrow?: string; title: string; lead: ReactNode; figure?: ReactNode; steps: BasicStep[]; note?: ReactNode;
 }) {
   return (
     <section className="cm-section cm-basics" style={{ paddingTop: 72 }}>
       <div className="cm-section__head" data-reveal>
-        <span className="cm-eyebrow">制度のきほん</span>
+        <span className="cm-eyebrow">{eyebrow}</span>
         <h2 className="cm-h2">{title}</h2>
         <p className="cm-lead">{lead}</p>
       </div>

@@ -202,6 +202,7 @@ const SITEMAP: Section[] = [
           { href: "/commons/furusato",      label: "├ ふるさと納税の上限計算" },
           { href: "/commons/souzoku",       label: "├ 相続税の計算" },
           { href: "/commons/kakei",         label: "├ 家計の見直しシート" },
+          { href: "/commons/shashin",       label: "├ 写真の容量を小さくする" },
           { href: "/commons/invoice",       label: "├ 請求書・見積書メーカー" },
           { href: "/sangyo/kanko",          label: "観光振興" },
           { href: "/sangyo/shigoto",        label: "しごと・雇用" },

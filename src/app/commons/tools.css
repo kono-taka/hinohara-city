@@ -104,3 +104,19 @@
   .cm-kakei-entries--single .cm-entries__head > span:first-child { display: block; }
 }
 .cm-kakei-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* ---- 写真の容量を小さくする ---- */
+.cm-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 32px 20px; border: 1.5px dashed var(--cm-line-strong, #c8cfc6); border-radius: 20px; background: var(--cm-surface-2); text-align: center; cursor: pointer; transition: background var(--cm-dur-quick, 200ms), border-color var(--cm-dur-quick, 200ms); }
+.cm-drop:hover, .cm-drop.is-over { border-color: var(--cm-forest-500); background: var(--cm-forest-50); }
+.cm-drop:focus-within { box-shadow: var(--cm-focus); }
+.cm-drop > .cm-icon { width: 32px; height: 32px; color: var(--cm-forest-500); }
+.cm-drop b { font-size: 16px; }
+.cm-drop span { font-size: 13.5px; color: var(--cm-ink-3); }
+.cm-photos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cm-photos li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: var(--cm-surface-2); }
+.cm-photos__thumb { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: var(--cm-surface-3); display: grid; place-items: center; color: var(--cm-ink-3); }
+.cm-photos__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cm-photos__info { display: flex; flex-direction: column; min-width: 0; }
+.cm-photos__info > b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-photos__info small { font-size: 13px; color: var(--cm-ink-2); font-variant-numeric: tabular-nums; }
+.cm-photos .is-error { color: var(--cm-berry-500, #c0392b); }
