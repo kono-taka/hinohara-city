@@ -224,8 +224,13 @@ export type Unit = {
   practice: Exercise[];
   /** おうちのかたへ */
   home: string;
-  /** くらしとつながる(実生活・社会とのつながり) */
+  /** くらしとつながる(家で やって みる こと) */
   kurashi?: string;
+  /**
+   * まなぶ わけ(まとめの すぐ後)。この 単元で わかった ことが、くらしや 社会の どこで つかわれて いるか(場面 3つ)と、
+   * 人が なぜ それを 大切に して きたか・どこが おもしろいか(なかまの ひとこと 1つ)。新しい ことばは 出さない。
+   */
+  wake?: { scenes: { icon: IllustName; text: string }[]; wow: string; who?: "harasensei" | "hinopon" | "noppy" };
   /** なぜ?を かんがえよう(答えが一つでない問い。丸暗記にしないため) */
   think?: string[];
   /** あそんで まなぶ */
