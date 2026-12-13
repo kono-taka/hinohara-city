@@ -8,5 +8,5 @@ import type { IllustName } from "@/components/manabi/Illust";
 export const characters: { icon: IllustName; name: string; kanji: string; role: string; text: string }[] = [
   { icon: "hinopon", name: "ひのぽん", kanji: "日", role: "1ねんせい", text: "日野原の ぽんなわびわから うまれた ようせい。みんなと いっしょに まなぶ。「なんでぽん?」が くちぐせ。" },
   { icon: "noppy", name: "のっぴー", kanji: "野", role: "ひのぽんの クラスメイト", text: "のはらで めを だした ふたばの こ。じっくり かんがえるのが とくい。" },
-  { icon: "harasensei", name: "はら先生", kanji: "原", role: "ふたりの せんせい", text: "ものしりな ふくろうの せんせい。こたえの かわりに、ヒントを くれる。" },
+  { icon: "harasensei", name: "はら先生", kanji: "原", role: "ふたりの せんせい", text: "ものしりな ふくろうの せんせい。こたえの かわりに、ヒントを くれる。「ほうほう」が くちぐせ。" },
 ];
