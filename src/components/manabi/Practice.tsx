@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
 import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
@@ -23,6 +23,91 @@ function normalize(s: string) {
     .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
     .replace(/\s+/g, "")
     .trim();
+}
+
+/*
+ * パソコンでの そうさ(キーボードだけで すすめる)
+ * - なにも えらんで いない ときに すうじを おすと、いちばん 見えて いる まだの 問題に こたえる
+ *   (入力の 問題は 入力らんに カーソルが うつって そのまま 入る。えらぶ 問題は その すうじ/なんばんめ を えらぶ)
+ * - せいかいすると、つぎの 問題へ カーソルが うつる
+ * - 問題の カードの どこを クリックしても 入力らんに カーソルが うつる
+ * 画面に 1つだけ リスナーを おき、DOM から いまの 問題を さがす(問題リストが いくつ あっても 動く)。
+ */
+function pickables(li: Element): HTMLElement[] {
+  return Array.from(li.querySelectorAll<HTMLElement>(".mn-choices .mn-choice, .mn-tap [role=button]"));
+}
+function labelOf(el: HTMLElement) {
+  return (el.getAttribute("aria-label") ?? el.textContent ?? "").trim();
+}
+function visibleOpen(): HTMLElement | null {
+  const mid = window.innerHeight / 2;
+  let best: HTMLElement | null = null;
+  let bestD = Infinity;
+  document.querySelectorAll<HTMLElement>(".mx li.mn-ex:not(.ok):not(.open)").forEach((li) => {
+    const r = li.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    const d = Math.abs((r.top + r.bottom) / 2 - mid);
+    if (d < bestD) {
+      bestD = d;
+      best = li;
+    }
+  });
+  return best;
+}
+/** さいごの そうさが キーボードか(マウス・タッチなら false) */
+let byKeyboard = false;
+function onPointer() {
+  byKeyboard = false;
+}
+function onKey(e: KeyboardEvent) {
+  byKeyboard = true;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+  const t = e.target as HTMLElement | null;
+  if (t && (t.closest("input, textarea, select, [contenteditable=true]") || (t.closest("button, [role=button], a") && e.key === "Enter"))) return;
+  const k = e.key.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  if (!/^[0-9]$/.test(k)) return;
+  const li = visibleOpen();
+  if (!li) return;
+  const input = li.querySelector<HTMLInputElement>(".mn-answer input");
+  if (input) {
+    // ここで カーソルを うつすと、おした すうじは そのまま 入力らんに 入る
+    input.focus({ preventScroll: true });
+    return;
+  }
+  const opts = pickables(li);
+  const hit = opts.find((o) => labelOf(o) === k) ?? (Number(k) >= 1 ? opts[Number(k) - 1] : undefined);
+  if (hit) {
+    e.preventDefault();
+    hit.focus({ preventScroll: true });
+    // 図の中の えらぶ ところは SVG なので click() が ない。クリックの イベントを おくる
+    hit.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  }
+}
+let listeners = 0;
+function useKeyboard() {
+  useEffect(() => {
+    if (listeners++ === 0) {
+      document.addEventListener("keydown", onKey);
+      document.addEventListener("pointerdown", onPointer);
+    }
+    return () => {
+      if (--listeners === 0) {
+        document.removeEventListener("keydown", onKey);
+        document.removeEventListener("pointerdown", onPointer);
+      }
+    };
+  }, []);
+}
+/** せいかいの あと、つぎの まだの 問題へ カーソルを うつす */
+function focusNext(from: HTMLElement | null) {
+  if (!from) return;
+  const all = Array.from(document.querySelectorAll<HTMLElement>(".mx li.mn-ex"));
+  const next = all.slice(all.indexOf(from) + 1).find((li) => !li.classList.contains("ok") && !li.classList.contains("open"));
+  if (!next) return;
+  const target = next.querySelector<HTMLElement>(".mn-answer input") ?? pickables(next)[0];
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  next.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
 }
 
 const SOLID_KIND = { "はこの かたち": "hako", "つつの かたち": "tsutsu", "ボールの かたち": "ball" } as const;
@@ -68,16 +153,27 @@ export function ExItem({
   label: string;
   className?: string;
 }) {
-  const check = (value: string) => {
+  useKeyboard();
+  const check = (value: string, el?: Element | null) => {
     if (ex.open) return onChange({ value, result: "open" });
     const ok = normalize(value) === normalize(ex.a);
     onChange({ value, result: ok ? "ok" : "ng", miss: ok ? s.miss : s.miss + 1 });
+    // キーボードで こたえて いた ときだけ、つぎへ すすめる(タッチの ときは がめんを うごかさない)
+    const li = (el ?? document.activeElement)?.closest?.("li.mn-ex") as HTMLElement | null;
+    if (ok && li && byKeyboard) setTimeout(() => focusNext(li), 700);
   };
   const tap = tapFig(ex);
   const help = s.miss > 0 && s.result !== "ok" ? helpFigure(ex) : undefined;
   const showHelpFig = help && !(ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help));
   return (
-    <li className={`mn-ex mx-reveal ${s.result ?? ""} ${className}`}>
+    <li
+      className={`mn-ex mx-reveal ${s.result ?? ""} ${className}`}
+      onClick={(e) => {
+        // カードの あいて いる ところを クリックしても 入力らんに カーソルが うつる
+        if ((e.target as HTMLElement).closest("button, input, a, [role=button]")) return;
+        e.currentTarget.querySelector<HTMLInputElement>(".mn-answer input")?.focus();
+      }}
+    >
       <div className="mn-ex-q">{ex.q}</div>
       {tap ? (
         <div className="mn-fig mn-tap">
@@ -85,6 +181,7 @@ export function ExItem({
           <p className="mn-tap-cap" aria-hidden="true">
             <TapIcon />
             えの なかを タッチ
+            <span className="mn-kbd">(すうじキーでも えらべるよ)</span>
           </p>
         </div>
       ) : (
@@ -93,17 +190,18 @@ export function ExItem({
       {tap ? null : ex.choices ? (
         <div className="mn-choices">
           {ex.choices.map((c) => (
-            <button key={c} type="button" className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={() => check(c)}>
+            <button key={c} type="button" className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
               {c}
             </button>
           ))}
+          <span className="mn-kbd" aria-hidden="true">すうじキーでも えらべるよ</span>
         </div>
       ) : (
         <form
           className="mn-answer"
           onSubmit={(e) => {
             e.preventDefault();
-            check(s.value);
+            check(s.value, e.currentTarget);
           }}
         >
           <input
@@ -114,6 +212,7 @@ export function ExItem({
             onChange={(e) => onChange({ value: e.target.value, result: null })}
           />
           <button type="submit">こたえあわせ</button>
+          <span className="mn-kbd" aria-hidden="true">Enterで こたえあわせ</span>
         </form>
       )}
       {s.result === "ok" && <div className="mn-res ok"><Burst />せいかい!</div>}
