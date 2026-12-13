@@ -26,7 +26,7 @@ export default function TobuShoPage() {
             <table className="content-table">
               <tbody>
                 <tr><th style={{ width: 140 }}>学校名</th><td>日野原市立東部小学校</td></tr>
-                <tr><th>所在地</th><td>〒384-0003　千葉県日野原市東部2丁目4番地</td></tr>
+                <tr><th>所在地</th><td>千葉県日野原市東部2丁目4番地</td></tr>
                 <tr><th>電話番号</th><td>0100-88-2400</td></tr>
                 <tr><th>FAX</th><td>0100-88-2401</td></tr>
                 <tr><th>校長名</th><td>関口 誠一（せきぐち せいいち）</td></tr>
@@ -96,7 +96,7 @@ export default function TobuShoPage() {
               受付時間：平日 8:00〜17:00
             </p>
             <p style={{ margin: "8px 0 0", fontSize: 12, color: "#666" }}>
-              ※学校へのご意見・ご要望は、日野原市教育委員会学校教育係（0100-88-1188）でも受け付けております。
+              ※学校へのご意見・ご要望は、日野原市教育委員会 学校教育課（0100-88-1140）でも受け付けております。
             </p>
           </div>
           <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和4年4月1日" />

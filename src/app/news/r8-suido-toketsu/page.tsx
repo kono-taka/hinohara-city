@@ -30,7 +30,7 @@ export default function Page() {
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
-              本市は山間部を多く含む地形のため、12月から2月にかけて気温が氷点下を下回る日が多くなります。特に白峰地区・原野地区など標高の高いエリアでは、早朝の気温が－5℃以下に達することもあり、屋外に露出した水道管や蛇口が凍結・破裂するおそれがあります。水道管の凍結・破裂は突然の断水や高額の修理費につながりますので、事前の対策をお願いいたします。
+              本市は山間部を多く含む地形のため、12月から2月にかけて最低気温が0℃を下回る日が多くなります。特に白嶺地区・原野地区など標高の高いエリアでは、早朝の気温が－5℃以下に達することもあり、屋外に露出した水道管や蛇口が凍結・破裂するおそれがあります。水道管の凍結・破裂は突然の断水や高額の修理費につながりますので、事前の対策をお願いいたします。
             </p>
 
             <div style={{ background: "#fff3f3", border: "1px solid #e08080", padding: "10px 14px", borderRadius: 3, marginBottom: 20 }}>
@@ -88,12 +88,12 @@ export default function Page() {
               <strong>水道の漏水・断水（緊急時）の連絡先</strong><br />
               <span style={{ display: "block", marginTop: 6 }}>
                 緊急の漏水・断水が発生した場合は、夜間・休日でも対応いたします。<br />
-                上下水道課 緊急専用：<strong>0439-88-1275</strong>（24時間対応）
+                上下水道課 緊急専用：<strong>0100-88-1275</strong>（24時間対応）
               </span>
             </div>
           </div>
 
-          <PageInfo department="上下水道課" division="給水管理係" tel="0439-88-3131（内線 283）" updated="令和8年12月8日" />
+          <PageInfo department="上下水道課" division="給水管理係" tel="0100-88-3131（内線 283）" updated="令和8年12月8日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
-  title: "住民登録・戸籍・マイナンバー | 日野原市",
+  title: "住民登録・戸籍・マイナンバー",
 };
 
 export default function JuminPage() {
@@ -22,7 +22,7 @@ export default function JuminPage() {
           <h1 className="page-title">住民登録・戸籍・マイナンバー</h1>
 
           <div className="content-box">
-            <h2 className="section-title">転入・転出・転居の手続き</h2>
+            <h2 className="section-title">引越し・結婚・出生・死亡の届出</h2>
             <table className="content-table">
               <thead>
                 <tr>
@@ -37,7 +37,7 @@ export default function JuminPage() {
                   <td>転入届</td>
                   <td>転出証明書・本人確認書類（マイナンバーカード、運転免許証など）</td>
                   <td>無料</td>
-                  <td>市民課</td>
+                  <td>市民課（住み始めてから14日以内）</td>
                 </tr>
                 <tr>
                   <td>転出届</td>
@@ -49,7 +49,7 @@ export default function JuminPage() {
                   <td>転居届</td>
                   <td>本人確認書類</td>
                   <td>無料</td>
-                  <td>市民課</td>
+                  <td>市民課（住み始めてから14日以内）</td>
                 </tr>
                 <tr>
                   <td>婚姻届</td>
@@ -78,6 +78,7 @@ export default function JuminPage() {
               </tbody>
             </table>
             <p>※届出の際は、届出人（本人・世帯主・同居の親族など）がお越しください。代理人が届け出る場合は委任状が必要です。</p>
+            <p>転入した方は、あわせて次の手続きもご確認ください：<a href="/kenko/kokuho/tetsuzuki">国民健康保険の加入</a>・<a href="/kenko/kosodate/jidoteate">児童手当</a>・<a href="/kurashi/suido">水道の使用開始</a>・<a href="/kurashi/gomi">ごみの出し方</a></p>
           </div>
 
           <div className="content-box">
@@ -94,7 +95,7 @@ export default function JuminPage() {
                 <tr>
                   <td>住民票の写し</td>
                   <td>1通 300円</td>
-                  <td>マイナンバーカードで自動交付機利用時は200円</td>
+                  <td>マイナンバーカードを使うと1通200円（自動交付機・コンビニ交付）</td>
                 </tr>
                 <tr>
                   <td>印鑑登録証明書</td>
@@ -118,7 +119,7 @@ export default function JuminPage() {
                 </tr>
               </tbody>
             </table>
-            <p>自動交付機はマイナンバーカードをお持ちの方が利用できます。市役所1階・市民文化センター・北部出張所に設置しています（稼働時間：平日8:30〜17:00）。</p>
+            <p>自動交付機はマイナンバーカードをお持ちの方が利用できます。市役所1階・市民文化センター・北部出張所に設置しています（稼働時間：平日8:30〜17:00）。コンビニ交付の利用時間や郵送での請求は「<a href="/kurashi/shomeisho">各種証明書の申請</a>」をご覧ください。</p>
           </div>
 
           <div className="content-box">

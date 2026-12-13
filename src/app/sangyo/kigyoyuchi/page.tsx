@@ -51,7 +51,7 @@ export default function KigyoyuchiPage() {
 
           <div className="content-box">
             <h2 className="section-title">産業用地情報</h2>
-            <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "10px 0 6px" }}>日野原工業団地（残区画）</h3>
+            <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "10px 0 6px" }}>北部産業団地（残区画）</h3>
             <table className="content-table">
               <thead>
                 <tr><th>区画番号</th><th>面積</th><th>坪単価</th><th>備考</th></tr>
@@ -61,7 +61,7 @@ export default function KigyoyuchiPage() {
                 <tr><td>第11区画</td><td>15,000m²（約4,538坪）</td><td><strong>2.5万円/坪</strong></td><td>大型車両進入可。分割売却相談可</td></tr>
               </tbody>
             </table>
-            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※ 用途地域: 準工業地域。工業専用地域への変更手続きも相談可。現地見学随時受付中。</p>
+            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※ 用途地域: 工業地域。現地見学は随時受け付けています。</p>
           </div>
 
           <div className="content-box">

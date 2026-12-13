@@ -46,7 +46,7 @@ export default function Page() {
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>
           <div className="cm-callout__title">お使いになる前に</div>
-          QRコードは、だれでも作れます。市民のみなさんがQRコードを読み取るときも、開いたページのアドレスが見覚えのあるものかを確かめてから、入力や支払いをしてください。QRコードは株式会社デンソーウェーブの登録商標です。
+          QRコードはだれでも作れるため、にせのページへ誘うものもあります。読み取って開いたページで入力や支払いをする前に、アドレスに見覚えがあるかを確かめてください。QRコードは株式会社デンソーウェーブの登録商標です。
         </div>
         <Credit tool={tool} updated="令和8年12月13日" />
       </section>

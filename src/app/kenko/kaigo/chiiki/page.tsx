@@ -27,8 +27,8 @@ export default function Page() {
               
               <tbody>
                 <tr><th>中央センター（担当：中央・東部地区）</th><td>〒299-1401　市中央1丁目5番地（市福祉センター内）<Glyph name="phone" /> 0100-88-6500</td></tr>
-                <tr><th>原野センター（担当：原野地区）</th><td>〒298-8812　原野字中沢130番地（原野公民館内）<Glyph name="phone" /> 0100-55-6500</td></tr>
-                <tr><th>白嶺センター（担当：白嶺地区）</th><td>〒298-8821　白嶺字里150番地（白嶺地区センター内）<Glyph name="phone" /> 0100-58-6500</td></tr>
+                <tr><th>原野センター（担当：原野・北部地区）</th><td>〒298-8812　原野字中沢130番地（原野公民館内）<Glyph name="phone" /> 0100-55-6500</td></tr>
+                <tr><th>白嶺センター（担当：白嶺・南部地区）</th><td>〒298-8821　白嶺字里150番地（白嶺地区センター内）<Glyph name="phone" /> 0100-58-6500</td></tr>
               </tbody>
             </table>
           </div>
@@ -47,7 +47,7 @@ export default function Page() {
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
             <strong>お問い合わせ</strong>　高齢者支援課　<Glyph name="phone" /> 0100-88-1121
           </div>
-          <PageInfo department="介護保険課" division="地域支援係" tel="0100-88-1162（内線 164）" updated="令和6年4月1日" />
+          <PageInfo department="高齢者支援課" division="地域支援係" tel="0100-88-1121" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

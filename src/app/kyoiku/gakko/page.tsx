@@ -36,12 +36,15 @@ export default function GakkoPage() {
             <table className="content-table">
               <thead><tr><th>学校名</th><th>種別</th><th>所在地</th><th>電話</th><th>児童・生徒数</th></tr></thead>
               <tbody>
-                <tr><td>ひのはら市立中央小学校</td><td>小学校</td><td>中央2丁目</td><td>0100-88-2100</td><td>412名</td></tr>
-                <tr><td>ひのはら市立北部小学校</td><td>小学校</td><td>北部3丁目</td><td>0100-53-1100</td><td>286名</td></tr>
-                <tr><td>ひのはら市立原野小学校</td><td>小学校</td><td>原野地区</td><td>0100-54-1100</td><td>163名</td></tr>
-                <tr><td>ひのはら市立白嶺小学校</td><td>小学校</td><td>白嶺地区</td><td>0100-55-1100</td><td>72名</td></tr>
-                <tr><td>ひのはら市立第一中学校</td><td>中学校</td><td>中央4丁目</td><td>0100-88-3100</td><td>412名</td></tr>
-                <tr><td>ひのはら市立第二中学校</td><td>中学校</td><td>北部2丁目</td><td>0100-53-2100</td><td>298名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/chuo-sho">日野原市立中央小学校</a></td><td>小学校</td><td>中央2丁目</td><td>0100-88-2100</td><td>342名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/hokubu-sho">日野原市立北部小学校</a></td><td>小学校</td><td>北部3丁目</td><td>0100-88-2200</td><td>218名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/nanbu-sho">日野原市立南部小学校</a></td><td>小学校</td><td>南部1丁目</td><td>0100-88-2300</td><td>196名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/tobu-sho">日野原市立東部小学校</a></td><td>小学校</td><td>東部2丁目</td><td>0100-88-2400</td><td>143名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/haruno-sho">日野原市立原野小学校</a></td><td>小学校</td><td>原野地区</td><td>0100-55-1100</td><td>84名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/shirotaki-sho">日野原市立白嶺小学校</a></td><td>小学校</td><td>白嶺地区</td><td>0100-58-1200</td><td>47名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/daiichi-chu">日野原市立第一中学校</a></td><td>中学校</td><td>中央4丁目</td><td>0100-88-3100</td><td>428名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/daini-chu">日野原市立第二中学校</a></td><td>中学校</td><td>北部2丁目</td><td>0100-88-3200</td><td>312名</td></tr>
+                <tr><td><a href="/kyoiku/gakko/haruno-chu">日野原市立原野中学校</a></td><td>中学校</td><td>原野地区</td><td>0100-55-1300</td><td>98名</td></tr>
               </tbody>
             </table>
           </div>
@@ -122,7 +125,7 @@ export default function GakkoPage() {
             <table className="content-table" style={{ marginTop: 10 }}>
               <thead><tr><th>区分</th><th>月額給食費</th><th>備考</th></tr></thead>
               <tbody>
-                <tr><td>小学校（1〜3年生）</td><td>4,200円</td><td rowSpan={2} style={{ verticalAlign: "middle", fontSize: 12 }}>就学援助対象者は全額補助。第3子以降は市独自軽減あり。</td></tr>
+                <tr><td>小学校</td><td>4,200円</td><td rowSpan={2} style={{ verticalAlign: "middle", fontSize: 12 }}>就学援助対象者は全額補助。第3子以降は市独自軽減あり。</td></tr>
                 <tr><td>中学校</td><td>4,800円</td></tr>
               </tbody>
             </table>

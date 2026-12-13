@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         <h1 className="page-title">個人情報保護方針</h1>
         <div className="content-box">
           <p style={{ fontSize: 13, lineHeight: 1.9, marginBottom: 16 }}>
-            日野原市（以下「本市」といいます。）は、個人情報の保護に関する法律（平成15年法律第57号）および日野原市個人情報保護条例に基づき、個人情報を適切に取り扱うことを宣言します。
+            日野原市（以下「本市」といいます。）は、個人情報の保護に関する法律（平成15年法律第57号）に基づき、個人情報を適切に取り扱うことを宣言します。
           </p>
           {[
             {
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
             },
             {
               title: "5. 個人情報の開示・訂正・削除",
-              body: "本人からの個人情報の開示・訂正・削除の請求については、日野原市個人情報保護条例の定めるところにより対応します。請求手続きの詳細については、総務課（情報公開担当）にお問い合わせください。",
+              body: "本人からの個人情報の開示・訂正・削除の請求については、個人情報の保護に関する法律の定めるところにより対応します。請求手続きの詳細については、総務課（情報公開担当）にお問い合わせください。",
             },
             {
               title: "6. ウェブサイトにおける個人情報の取り扱い",
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
             最終改定：令和6年（2024年）4月1日
           </p>
         </div>
-        <PageInfo department="総務課" division="個人情報保護係" tel="0100-88-1121（内線 201）" updated="令和5年4月1日" />
+        <PageInfo department="総務課" division="個人情報保護係" tel="0100-88-1112" updated="令和5年4月1日" />
       </div>
       <SiteFooter />
     </>

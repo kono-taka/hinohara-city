@@ -8,20 +8,20 @@ import type { Metadata } from "next";
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "ハイキング・トレッキング",
-  description: "日野原市のハイキング・トレッキングコース案内。日野原アルプス（原野岳382m）・原野川渓谷コース・白嶺の棚田散策路。コース詳細・難易度・注意事項。",
+  description: "日野原市のハイキング・トレッキングコース案内。日野原アルプス（大台山382m）・原野川渓谷コース・白嶺の棚田散策路。コース詳細・難易度・注意事項。",
 };
 
 const courses = [
   {
-    name: "日野原アルプス・原野岳（大台山）コース",
-    peak: "原野岳（大台山）382m",
+    name: "日野原アルプス・大台山コース",
+    peak: "大台山 382m",
     difficulty: "中級",
     distance: "約8km（周回）",
     time: "約3時間30分",
     season: "通年（春・秋が最適。夏季は熱中症注意）",
     start: "大台登山口駐車場（原野字大台 / 無料・30台）",
     highlights: [
-      "市内最高峰・原野岳（382m）からの360度パノラマ眺望",
+      "市内最高峰・大台山（382m）からの360度パノラマ眺望",
       "6月下旬〜7月：ヤマユリ（市の花）の群生が見られる",
       "春：コアジサイ・ヤマツツジ・タチツボスミレ",
       "秋：コナラ・クヌギの黄葉・アケビ・ムラサキシキブの実",
@@ -29,8 +29,8 @@ const courses = [
     notes: [
       "登山口から山頂まで整備された登山道あり。一部急登区間あり（ロープ設置）",
       "山頂付近に休憩ベンチ・展望台あり",
-      "熊注意エリア（熊鈴の携行推奨）",
-      "冬季（12〜3月）は積雪・凍結あり。アイゼン等を準備",
+      "イノシシやヤマビルが出ることがあります。長そで・長ズボンで歩き、イノシシに出会ったら静かに離れてください",
+      "冬（12〜2月）の朝は登山道が凍ることがあります。すべりにくい靴で歩いてください",
       "トイレ：登山口駐車場にあり（山頂付近はなし）",
     ],
     map: "/files/kanko/hiking-alps.pdf",
@@ -101,9 +101,9 @@ export default function HikingPage() {
 
           <div className="content-box" style={{ borderLeft: "4px solid #1a6e5a", background: "#f5faf7" }}>
             <p style={{ fontSize: 13, lineHeight: 1.85, margin: 0 }}>
-              房総丘陵の自然に囲まれた日野原市では、市内最高峰・原野岳（382m）への登山コースから、
+              房総丘陵の自然に囲まれた日野原市では、市内最高峰・大台山（382m）への登山コースから、
               ホタルが舞う原野川渓谷の散策路、棚田百選の里山歩きまで、さまざまなコースが楽しめます。
-              春のヤマユリ、秋の紅葉と、四季折々の自然に出会えるのが日野原市ならではの魅力です。
+              夏のヤマユリ、秋の紅葉と、四季折々の自然に出会えるのが日野原市ならではの魅力です。
             </p>
           </div>
 
@@ -164,7 +164,7 @@ export default function HikingPage() {
 
               <div style={{ marginTop: 10 }}>
                 <a href={c.map} style={{ fontSize: 12, color: "#1a6e5a", fontWeight: "bold" }}>
-                  <Glyph name="doc" /> コースマップPDFをダウンロード →
+                  <Glyph name="doc" /> コース案内（PDF）を開く →
                 </a>
               </div>
             </div>
@@ -183,14 +183,14 @@ export default function HikingPage() {
                   <li>行動食・お菓子</li>
                   <li>地図・コンパス（またはダウンロードした地図アプリ）</li>
                   <li>救急セット・ばんそうこう</li>
-                  <li>熊鈴（原野岳コース）</li>
+                  <li>虫よけ・ヒルよけ（夏から秋）</li>
                   <li>スマートフォン（フル充電・地図アプリ・緊急連絡用）</li>
                 </ul>
               </div>
               <div>
                 <div style={{ fontWeight: "bold", fontSize: 13, marginBottom: 6 }}>緊急時の連絡先</div>
                 <ul style={{ fontSize: 12, lineHeight: 1.9, paddingLeft: 18, margin: 0 }}>
-                  <li>救急・警察：110 / 119</li>
+                  <li>救急・火災：119 ／ 警察：110</li>
                   <li>日野原市観光協会：<Glyph name="phone" /> 0100-58-8888（コース状況・道路情報）</li>
                   <li>市役所産業振興課：<Glyph name="phone" /> 0100-88-1144（平日のみ）</li>
                 </ul>

@@ -107,7 +107,7 @@ export default function KosodatePage() {
               </thead>
               <tbody>
                 <tr><td>生活保護世帯</td><td>無料</td><td>無料</td></tr>
-                <tr><td>市民税非課税世帯</td><td>6,000円</td><td>無料</td></tr>
+                <tr><td>市民税非課税世帯</td><td>無料</td><td>無料</td></tr>
                 <tr><td>市民税課税（所得割77,100円未満）</td><td>16,500円</td><td>無料</td></tr>
                 <tr><td>市民税課税（所得割211,200円未満）</td><td>27,000円</td><td>無料</td></tr>
                 <tr><td>それ以上</td><td>最大44,500円</td><td>無料</td></tr>
@@ -119,21 +119,20 @@ export default function KosodatePage() {
           {/* 児童手当 */}
           <h2 className="section-title">児童手当</h2>
           <div className="content-box">
-            <p>中学校修了前の児童を養育している保護者に支給されます。毎年6月・10月・2月に4か月分を振り込みます。</p>
+            <p>高校生年代（18歳になった後の最初の3月31日まで）の児童を養育している保護者に支給されます。偶数月（2月・4月・6月・8月・10月・12月）に、前月までの2か月分を振り込みます。</p>
             <table className="content-table" style={{ marginTop: 10 }}>
               <thead>
                 <tr><th>対象</th><th>支給額（月額）</th></tr>
               </thead>
               <tbody>
-                <tr><td>3歳未満</td><td>15,000円</td></tr>
-                <tr><td>3歳〜小学校修了前（第1・2子）</td><td>10,000円</td></tr>
-                <tr><td>3歳〜小学校修了前（第3子以降）</td><td>15,000円</td></tr>
-                <tr><td>中学生</td><td>10,000円</td></tr>
+                <tr><td>3歳未満（第1・2子）</td><td>15,000円</td></tr>
+                <tr><td>3歳〜高校生年代（第1・2子）</td><td>10,000円</td></tr>
+                <tr><td>第3子以降（年齢にかかわらず）</td><td>30,000円</td></tr>
               </tbody>
             </table>
             <p style={{ fontSize: 12, color: "#666", marginTop: 6 }}>※令和6年10月より所得制限が撤廃され、全ての児童を養育する方に支給されます。</p>
             <p style={{ marginTop: 10, lineHeight: 1.8 }}>
-              <strong>申請に必要な書類：</strong>認定請求書・請求者名義の口座通帳・健康保険証（被用者の場合）・個人番号確認書類
+              <strong>申請に必要な書類：</strong>認定請求書・請求者の個人番号確認書類・口座情報がわかるもの
             </p>
           </div>
 
@@ -160,7 +159,7 @@ export default function KosodatePage() {
           <h2 className="section-title">ひとり親家庭への支援</h2>
           <div className="content-box">
             <h3 style={{ fontSize: 14, fontWeight: "bold", marginBottom: 6 }}>児童扶養手当</h3>
-            <p style={{ lineHeight: 1.8 }}>父または母と生計を同じくしていない18歳以下（障がいの場合は20歳未満）の児童を養育しているひとり親家庭の方に支給します。所得に応じて月額最大44,635円（全部支給・令和8年度額）。</p>
+            <p style={{ lineHeight: 1.8 }}>ひとり親家庭で、18歳になった後の最初の3月31日まで（障がいのある場合は20歳未満）の子どもを養育している方に支給します。月額は所得に応じて決まり、全部支給の場合は45,500円です。</p>
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "12px 0 6px" }}>就業支援・法律相談</h3>
             <ul style={{ paddingLeft: 20, lineHeight: 2 }}>
               <li>就業訓練（職業訓練受講給付金との併用可）</li>

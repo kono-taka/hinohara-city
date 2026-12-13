@@ -59,9 +59,12 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
             ← まえの {word}
           </Link>
         )}
-        <Link className="mx-btn ghost sm" href={toc}>
-          {tocLabel}
-        </Link>
+        {/* さいごの 単元で 大きな ボタンが もくじに もどる ときは、同じ リンクを 2回 出さない */}
+        {(next || up) && (
+          <Link className="mx-btn ghost sm" href={toc}>
+            {tocLabel}
+          </Link>
+        )}
         {map && (
           <Link className="mx-btn ghost sm" href={map}>
             ちずを みる

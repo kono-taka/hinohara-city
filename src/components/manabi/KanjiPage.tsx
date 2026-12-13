@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { bun } from "./bun";
 import { AdultBlock, AdultZone } from "./AdultZone";
 import { KANJI_GROUPS, type Kanji } from "@/lib/manabi/kanji1";
 import { GRADE_COUNT, GRADE_GROUPS } from "@/lib/manabi/kanji-grades";
@@ -67,14 +68,17 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link>
             <span>›</span>
-            <Link href="/manabi/kokugo1">1ねん こくご</Link>
+            <Link href={`/manabi/nen/${grade}`}>{grade}ねんせい</Link>
             <span>›</span>
-            <span>{grade}ねんせいの かんじ</span>
+            <span>かんじ</span>
           </nav>
           <h1 className="mx-in">{grade}ねんせいの かんじ {n}じ</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
-            {grade === 1 ? "なかまごとに ならべたよ。" : "おなじ ぶぶん(ぶしゅ)を もつ なかまごとに ならべたよ。"}
-            かんじを タッチして、みる・わける・かく の じゅんに ためそう。
+            {grade === 1
+              ? "なかまごとに ならべたよ。かんじを タッチして、みる・わける・かく の じゅんに ためそう。"
+              : grade === 2
+                ? "おなじ ぶぶんを もつ なかまごとに ならべたよ。かんじを タッチして、みる・わける・かく の じゅんに ためそう。"
+                : bun("同{おな}じ部首{ぶしゅ}をもつ字{じ}ごとにならべたよ。漢字{かんじ}をタッチして、「みる・わける・かく」の順{じゅん}にためそう。")}
           </p>
         </div>
       </section>

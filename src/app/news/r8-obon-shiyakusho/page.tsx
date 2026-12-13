@@ -109,7 +109,7 @@ export default function Page() {
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <tbody>
                 {[
-                  ["水道の漏水・断水（緊急）", "0439-88-1275（上下水道課 24時間緊急専用）"],
+                  ["水道の漏水・断水（緊急）", "0100-88-1275（上下水道課 24時間緊急専用）"],
                   ["火災・救急", "119番"],
                   ["事件・事故", "110番"],
                   ["DV・ハラスメント相談", "よりそいホットライン　0120-279-338（24時間）"],
@@ -128,7 +128,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="市民課・総務課" tel="0439-88-1201（市民課 内線201）" updated="令和8年8月4日" />
+          <PageInfo department="市民課・総務課" tel="0100-88-1201（市民課 内線201）" updated="令和8年8月4日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "保育所の入所申込はいつできますか？", a: "翌年度4月入所の申込受付は毎年11月〜12月に行います。年度途中の入所希望は随時受け付けています。申込書は子育て支援課（市役所2階）または各保育所窓口で配布しています。" },
-  { q: "児童手当はいくらもらえますか？", a: "0〜2歳は月額1万5千円（一律）、3歳〜小学校修了前は月額1万円（第3子以降1万5千円）、中学生は月額1万円です。所得制限は令和6年10月から撤廃されました。" },
+  { q: "保育所の入所申込はいつできますか？", a: "翌年度4月入所の一次申込は、毎年10月1日から11月中旬まで受け付けます。一次申込の後は、1月に二次申込があります（令和9年度入所分は令和9年1月6日〜1月31日）。年度途中の入所希望は随時受け付けています。申込書は子育て支援課（市役所1階）または各保育所窓口で配布しています。" },
+  { q: "児童手当はいくらもらえますか？", a: "高校生年代まで支給します。3歳未満は月額1万5千円、3歳から高校生年代までは月額1万円です（第3子以降はどの年齢も月額3万円）。所得制限は令和6年10月から撤廃されました。" },
   { q: "子ども医療費助成の対象は何歳までですか？", a: "日野原市では0歳から高校3年生（18歳到達後最初の3月31日）まで医療費の自己負担分を助成しています。市内医療機関では窓口での支払いが原則不要です。" },
-  { q: "学童保育（放課後児童クラブ）はどこにありますか？", a: "市内小学校区に計8か所あります。利用時間は放課後〜18:00（延長あり19:00まで）。長期休みは8:00から利用できます。申込は毎年2月に行います。" },
+  { q: "学童保育（放課後児童クラブ）はどこにありますか？", a: "市内に計7か所（市立6か所・民間1か所）あります。利用時間は放課後〜18:00（延長あり19:00まで）。長期休みは8:00から利用できます。4月からの利用の申込は、毎年2月1日から3月15日まで受け付けます。" },
   { q: "一時預かり保育は利用できますか？", a: "市立ひのはら保育所・北部保育所で一時預かり保育を実施しています。利用日の1週間前までに電話予約が必要です。料金は1日2,000円（給食費別途）です。" },
-  { q: "ひとり親家庭の支援制度にはどんなものがありますか？", a: "児童扶養手当（月額最大4万5,500円）、医療費助成（マル親）、学習支援・就労支援、家賃補助制度などがあります。詳しくは子育て支援課（電話 0100-88-1111 内線241）へ。" },
+  { q: "ひとり親家庭の支援制度にはどんなものがありますか？", a: "児童扶養手当（所得に応じて支給）、医療費助成（マル親）、学習支援・就労支援、家賃補助制度などがあります。詳しくは子育て支援課（電話 0100-88-1123）へ。" },
 ];
 
 const categories = [
@@ -29,7 +29,7 @@ const categories = [
     items: [
       { label: "妊娠届・母子健康手帳",     href: "/kenko/kosodate/kenshin",  desc: "妊娠がわかったら最初に手続き" },
       { label: "妊婦・乳幼児健診",          href: "/kenko/kosodate/kenshin",  desc: "健診の種類・受診票の使い方" },
-      { label: "出産育児一時金",             href: "/kenko/kokuho/tetsuzuki", desc: "国保加入者は約50万円支給" },
+      { label: "出産育児一時金",             href: "/kenko/kokuho", desc: "国保加入の方に原則50万円" },
       { label: "産後ケア・育児相談",         href: "/kenko/kosodate/center",  desc: "助産師・保健師に相談できます" },
     ],
   },
@@ -39,7 +39,7 @@ const categories = [
     bg: "#e3f2fd",
     items: [
       { label: "保育所・認定こども園の入所", href: "/kenko/kosodate/nyusho",  desc: "申込方法・必要書類・スケジュール" },
-      { label: "一時預かり保育",             href: "/kenko/kosodate/nyusho",  desc: "急な用事や育児負担軽減に" },
+      { label: "一時預かり保育",             href: "/kenko/kosodate/center",  desc: "急な用事や育児負担軽減に" },
       { label: "保育料・無償化",             href: "/kenko/kosodate/nyusho",  desc: "3歳〜5歳は原則無償" },
       { label: "病児・病後児保育",           href: "/kenko/kosodate/center",  desc: "子どもの急病時の預かり" },
     ],
@@ -49,10 +49,10 @@ const categories = [
     color: "#388e3c",
     bg: "#e8f5e9",
     items: [
-      { label: "児童手当",         href: "/kenko/kosodate/jidoteate", desc: "中学生まで月額1万円〜" },
-      { label: "子ども医療費助成", href: "/kenko/kosodate/kenshin",   desc: "高校3年生まで医療費を助成" },
+      { label: "児童手当",         href: "/kenko/kosodate/jidoteate", desc: "高校生年代まで月額1万円〜" },
+      { label: "子ども医療費助成", href: "/kenko/kokuho/joshi",   desc: "高校3年生まで医療費を助成" },
       { label: "児童扶養手当",     href: "/kenko/kosodate/hitorioya", desc: "ひとり親家庭の支援給付" },
-      { label: "特別児童扶養手当", href: "/kenko/shogai/techo",       desc: "障がいのあるお子さんへ" },
+      { label: "特別児童扶養手当", href: "/kenko/shogai",       desc: "障がいのあるお子さんへ" },
     ],
   },
   {
@@ -61,7 +61,7 @@ const categories = [
     bg: "#fff3e0",
     items: [
       { label: "就学・学校の選択",   href: "/kyoiku/gakko",            desc: "入学手続き・就学相談" },
-      { label: "放課後児童クラブ",   href: "/kenko/kosodate/gakudo",   desc: "学童保育・8か所・申込方法" },
+      { label: "放課後児童クラブ",   href: "/kenko/kosodate/gakudo",   desc: "学童保育・7か所・申込方法" },
       { label: "就学援助",           href: "/kyoiku/gakko",            desc: "経済的支援・学用品費など" },
       { label: "不登校・教育相談",   href: "/kyoiku/gakko",            desc: "教育支援センターの利用" },
     ],
@@ -117,18 +117,17 @@ export default function KosodatePage() {
           {/* キャッチ */}
           <div className="content-box" style={{ borderLeft: "4px solid #e91e63", background: "#fce4ec22", marginBottom: 20 }}>
             <p style={{ fontSize: 13, lineHeight: 1.9, margin: 0 }}>
-              日野原市では、妊娠・出産から子どもの自立まで、切れ目のない子育て支援を提供しています。
-              保育所・学童保育・各種手当・移住支援（子育て加算）など、お子様の年齢や状況に合わせてご活用ください。
-              わからないことは<strong>子育て支援課（<Glyph name="phone" /> 0100-88-1111 内線 241）</strong>にお気軽にご相談ください。
+              妊娠・出産、保育所、学童保育、手当、移住支援（子育て加算）などの手続きと窓口を、お子さんの年齢ごとにまとめています。
+              わからないことは<strong>子育て支援課（<Glyph name="phone" /> 0100-88-1123）</strong>にお気軽にご相談ください。
             </p>
           </div>
 
           {/* 統計カード */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10, marginBottom: 24 }}>
             {[
-              { label: "保育所・こども園", value: "5", unit: "施設", note: "公立3・私立2" },
+              { label: "保育所・こども園・幼稚園", value: "5", unit: "施設", note: "公立3・私立2" },
               { label: "保育定員",         value: "330", unit: "名",  note: "令和8年度" },
-              { label: "放課後児童クラブ", value: "8",   unit: "か所", note: "全小学校区" },
+              { label: "放課後児童クラブ", value: "7",   unit: "か所", note: "市立6・民間1" },
               { label: "子ども医療費助成", value: "18",  unit: "歳まで", note: "高3まで対象" },
             ].map((s) => (
               <div key={s.label} style={{ background: "#fff", border: "1px solid #f3c0d0", borderTop: "3px solid #e91e63", borderRadius: 4, padding: "12px", textAlign: "center" }}>
@@ -213,15 +212,15 @@ export default function KosodatePage() {
             <h2 className="section-title">子育て支援課 窓口</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>担当課</th><td>子育て支援課（市役所2階）</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /> <strong>0100-88-1111</strong>（内線 241）</td></tr>
+                <tr><th>担当課</th><td>子育て支援課（市役所1階）</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /> <strong>0100-88-1123</strong></td></tr>
                 <tr><th>メール</th><td>kosodate@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>
             </table>
           </div>
 
-          <PageInfo department="子育て支援課" tel="0100-88-1111（内線 241）" updated="令和8年4月1日" />
+          <PageInfo department="子育て支援課" tel="0100-88-1123" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

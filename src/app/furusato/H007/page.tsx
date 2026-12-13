@@ -30,7 +30,7 @@ export default function Page() {
               </div>
               <div style={{ fontSize: 12, color: "#666", lineHeight: 1.7 }}>
                 発送時期：通年発送<br />
-                配送方法：通年
+                配送方法：常温便
               </div>
             </div>
           </div>

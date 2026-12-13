@@ -117,7 +117,7 @@ export function Related({ tool }: { tool: CommonsTool }) {
         ))}
       </ul>
       <p className="cm-related__more" data-reveal>
-        <Link href="/commons">ほかのお困りごとのツールを見る<Icon name="arrow" /></Link>
+        <Link href="/commons#tools">ほかのツールを見る<Icon name="arrow" /></Link>
       </p>
     </section>
   );

@@ -545,6 +545,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 
 /* ===== 議会 ===== */
 .council-member-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+@media (max-width: 600px) { .council-member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .council-member-card {
   border: 1px solid var(--border-light); text-align: center; padding: 14px 10px;
   font-size: 12px; background: var(--bg-card); border-radius: var(--radius-sm);
@@ -875,6 +876,9 @@ ruby rt:not(.mx *) {
   /* テーブル */
   .content-table th { min-width: 80px; font-size: 12px; }
   .content-table td { font-size: 12px; }
+  /* 列の多い表はスマホ幅に収まらない。ページ全体を横にずらさず、表だけを横にスクロールさせる */
+  .content-table:not(.content-table--pairs) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .content-table thead th { white-space: normal; min-width: 4.5em; width: auto; }
 
   /* フッター */
   .footer-nav-inner { gap: 16px; }

@@ -38,7 +38,7 @@ export default function Page() {
             <table className="content-table">
               
               <tbody>
-                <tr><th>対象</th><td>令和8年度中に65・70・75・80・85・90・95・100歳になる方（個別通知します）</td></tr>
+                <tr><th>対象</th><td>令和8年度中に65歳になる方（個別通知します）</td></tr>
                 <tr><th>費用</th><td>2,500円（非課税世帯無料）</td></tr>
                 <tr><th>接種方法</th><td>通知書を持参し市指定医療機関で接種（1回のみ）</td></tr>
               </tbody>
@@ -49,7 +49,7 @@ export default function Page() {
             <table className="content-table">
               
               <tbody>
-                <tr><th>帯状疱疹ワクチン</th><td>50歳以上が対象。費用の一部助成あり（1回8,000円助成・要申請）</td></tr>
+                <tr><th>帯状疱疹ワクチン</th><td>65歳以上が対象。費用の一部を助成します（生ワクチン4,000円・不活化ワクチン1回10,000円。<a href="/news/r8-taijo-yobo">令和8年度のお知らせ</a>）</td></tr>
                 <tr><th>成人麻疹（はしか）</th><td>麻疹の免疫が不十分な方への任意接種（助成なし・実費）</td></tr>
               </tbody>
             </table>

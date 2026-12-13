@@ -21,7 +21,7 @@ export default function Page() {
               <img src="/images/furusato/furusato-h004.png" alt="商品写真" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 11, color: "#888", marginBottom: 4 }}>品番：H004　提供者：日野原市味噌工房</div>
+              <div style={{ fontSize: 11, color: "#888", marginBottom: 4 }}>品番：H004　提供者：ひのはら味噌工房</div>
               <h1 style={{ fontSize: 18, fontWeight: "bold", color: "var(--city-blue)", margin: "0 0 8px", lineHeight: 1.4 }}>
                 ひのはら味噌 熟成蔵出し2種セット（計2kg）
               </h1>
@@ -30,7 +30,7 @@ export default function Page() {
               </div>
               <div style={{ fontSize: 12, color: "#666", lineHeight: 1.7 }}>
                 発送時期：通年発送<br />
-                配送方法：通年
+                配送方法：冷蔵便
               </div>
             </div>
           </div>
@@ -51,7 +51,7 @@ export default function Page() {
                 <tr><th>アレルギー</th><td>大豆（小麦を含む場合あり）</td></tr>
                 <tr><th>保存方法</th><td>冷蔵保存（開封後は早めにご使用ください）</td></tr>
                 <tr><th>賞味期限</th><td>発送から4か月</td></tr>
-                <tr><th>提供者</th><td>日野原市味噌工房（日野原市下原）</td></tr>
+                <tr><th>提供者</th><td>ひのはら味噌工房（日野原市下原）</td></tr>
               </tbody>
             </table>
           </div>

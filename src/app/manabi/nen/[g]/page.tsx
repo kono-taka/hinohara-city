@@ -82,8 +82,11 @@ export default async function GradePage({ params }: { params: Params }) {
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{g}ねんせい</span></nav>
           <h1 className="mx-in"><span className="n">{g}</span>ねんせい</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1, marginTop: 8 }}>
-            {open.length > 0 ? `${open.length}つの きょうかが ひらけるよ。` : "きょうかは じゅんびちゅう。かんじは もう ひらけるよ。"}
-            {soon > 0 && open.length > 0 && " ほかの きょうかも じゅんばんに ふえるよ。"}
+            {open.length === 0
+              ? "きょうかは じゅんびちゅう。かんじは もう まなべるよ。"
+              : g <= 2
+              ? `${open.length}つの きょうかを まなべるよ。${soon > 0 ? "ほかの きょうかは じゅんびちゅう。" : ""}`
+              : bun(`${open.length}つの教科{きょうか}を学{まな}べるよ。${soon > 0 ? "ほかの教科{きょうか}はじゅんびちゅう。" : ""}`)}
           </p>
           <GradePicker current={g} compact />
         </div>
@@ -149,8 +152,8 @@ export default async function GradePage({ params }: { params: Params }) {
 
         {extra.length > 0 && (
           <>
-            <h2 className="mx-sec-title mx-reveal">ひのはらの 3つの ちから</h2>
-            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun("きょうかに プラスする、日野原市{ひのはらし}の まなび。学年{がくねん}で わけずに、どこからでも はじめられるよ。")}</p>
+            <h2 className="mx-sec-title mx-reveal">きょうかの ほかに</h2>
+            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>
             <div className="mx-grid subjects">
               {extra.map(({ h, c, here }, i) => (
                 <Link key={h.key} href={`/manabi/${c!.slug}`} className={`mx-card mx-subject std mx-s-${c!.key} mx-in`} style={{ ["--i" as string]: i }}>
@@ -172,7 +175,7 @@ export default async function GradePage({ params }: { params: Params }) {
             <span className="big" aria-hidden="true">{g <= 3 ? "+" : "字"}</span>
             <span>
               <h3>{g <= 3 ? "けいさんと かんじの ドリル" : "かんじの ドリル"}</h3>
-              <p>1かい 10もん。まちがえた もんだいは あとで また でるよ</p>
+              <p>{bun(g <= 2 ? "1回{かい} 10もん。まちがえた もんだいは、あとで もう 一度{いちど} 出{で}るよ。" : "1回{かい}10問{もん}。まちがえた問題{もんだい}は、あとでもう一度{いちど}出{で}るよ。")}</p>
             </span>
           </Link>
         </div>

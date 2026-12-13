@@ -40,8 +40,8 @@ export default function Page() {
             <div style={{ background: "#fff3f3", border: "1px solid #e08080", padding: "10px 14px", borderRadius: 3, marginBottom: 20 }}>
               <strong>【救急・重症の場合】</strong><br />
               <span style={{ fontSize: 13, display: "block", marginTop: 4 }}>
-                日野原市立病院の救急外来は年末年始を含め<strong>24時間365日対応</strong>しています。<br />
-                日野原市立病院　<Glyph name="phone" /> 0439-88-2000（代表）<br />
+                日野原市民病院の救急外来は年末年始を含め<strong>24時間365日対応</strong>しています。<br />
+                日野原市民病院　<Glyph name="phone" /> 0100-88-2000（代表）<br />
                 所在地：日野原市中央二丁目1番1号
               </span>
             </div>
@@ -61,12 +61,12 @@ export default function Page() {
               </thead>
               <tbody>
                 {([
-                  ["12月29日（火）", "中央内科クリニック", "中央一丁目15番3号　電話 0439-88-3301", "内科・消化器科"],
-                  ["12月30日（水）", "原野医院", "原野町北川原地内　電話 0439-85-1082", "内科・外科"],
-                  ["12月31日（木）", "白嶺クリニック", "白嶺町高峰地内　電話 0439-86-2210", "内科・整形外科"],
-                  ["1月1日（金）元日", "対応なし（市立病院救急のみ）", "日野原市立病院　電話 0439-88-2000", "救急外来（24時間）"],
-                  ["1月2日（土）", "川辺内科外科クリニック", "北部町川辺地内　電話 0439-85-5520", "内科・外科・整形外科"],
-                  ["1月3日（日）", "こずえ医院", "中央三丁目8番12号　電話 0439-88-4401", "内科・小児科"],
+                  ["12月29日（火）", "中央内科クリニック", "中央一丁目15番3号　電話 0100-88-3301", "内科・消化器科"],
+                  ["12月30日（水）", "原野医院", "原野町北川原地内　電話 0100-85-1082", "内科・外科"],
+                  ["12月31日（木）", "白嶺クリニック", "白嶺町高峰地内　電話 0100-86-2210", "内科・整形外科"],
+                  ["1月1日（金）元日", "対応なし（市立病院救急のみ）", "日野原市民病院　電話 0100-88-2000", "救急外来（24時間）"],
+                  ["1月2日（土）", "川辺内科外科クリニック", "北部町川辺地内　電話 0100-85-5520", "内科・外科・整形外科"],
+                  ["1月3日（日）", "こずえ医院", "中央三丁目8番12号　電話 0100-88-4401", "内科・小児科"],
                 ] as [string, string, string, string][]).map(([day, name, addr, dept], i) => (
                   <tr key={i} style={i === 3 ? { background: "#fff8f0" } : {}}>
                     <td style={{ border: "1px solid #ccc", padding: "6px 10px", whiteSpace: "nowrap", fontWeight: i === 3 ? "bold" : "normal" }}>{day}</td>
@@ -78,7 +78,7 @@ export default function Page() {
               </tbody>
             </table>
             <p style={{ marginTop: 8, color: "#666", fontSize: 12 }}>
-              ※ 1月1日（元日）は在宅当番医の対応はありません。急病の場合は日野原市立病院救急外来（<Glyph name="phone" /> 0439-88-2000）にご相談ください。<br />
+              ※ 1月1日（元日）は在宅当番医の対応はありません。急病の場合は日野原市民病院救急外来（<Glyph name="phone" /> 0100-88-2000）にご相談ください。<br />
               ※ 受診前に必ず電話でご確認ください。混雑状況により受付時間が短縮される場合があります。<br />
               ※ 1月4日（月）以降は各医療機関の通常診療が順次再開されます。
             </p>
@@ -117,7 +117,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" tel="0439-88-1161（内線 161）" updated="令和8年12月11日" />
+          <PageInfo department="健康推進課" tel="0100-88-1161（内線 161）" updated="令和8年12月11日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

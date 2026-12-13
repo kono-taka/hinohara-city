@@ -30,7 +30,7 @@ const ALERTS: { id: string; level: AlertLevel; text: string; href?: string; unti
   {
     id: "romen-toketsu-r8-12-04",
     level: "important",
-    text: "【路面凍結注意】白峰・原野地区など山間部の市道で路面凍結が始まっています。スタッドレスタイヤの装着・早朝走行にご注意ください。",
+    text: "【路面凍結注意】白嶺・原野地区など山間部の市道で路面凍結が始まっています。スタッドレスタイヤの装着・早朝走行にご注意ください。",
     href: "/news/r8-romen-toketsu",
     until: "2027-02-28",
   },

@@ -49,7 +49,7 @@ export default function Page() {
       <GuideHead
         guide={guide}
         sections={sections}
-        lead={<>ふるさと納税は、名前に「納税」とありますが、手続きとしては市区町村への寄付です。寄付するとなぜ税金が安くなるのか、いくらまでなら得なのか、何の手続きが要るのかを、1つずつ説明します。</>}
+        lead={<>ふるさと納税は、名前に「納税」とありますが、手続きとしては市区町村への寄付です。寄付するとなぜ税金が安くなるのか、いくらまでなら自己負担が2,000円で済むのか、何の手続きが要るのかを、1つずつ説明します。</>}
       />
 
       <GuideSection id="nani" title="ふるさと納税とは">
@@ -105,6 +105,7 @@ export default function Page() {
       <GuideFoot
         guide={guide}
         faqs={faqs}
+        consult="税務署・市役所の窓口や、税理士などの専門家"
         sources={[
           { label: "総務省「ふるさと納税ポータルサイト」", url: "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/about.html" },
           { label: "総務省「ふるさと納税のしくみ（税金の控除について）」", url: "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html" },

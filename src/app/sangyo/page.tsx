@@ -57,7 +57,7 @@ export default function SangyoPage() {
                 { label: "創業・起業支援（ひのはら創業塾）", href: "/sangyo/shoko", desc: "創業計画の作成から開業後のフォローまで伴走支援。年2回開催。" },
                 { label: "プレミアム付商品券・地域経済応援策", href: "/sangyo/shoko", desc: "令和8年度 日野原市プレミアム付商品券の販売情報。" },
                 { label: "空き店舗活用支援事業", href: "/sangyo/shoko", desc: "中央商店街の空き店舗を活用した新規出店への補助金（改装費の1/2・上限50万円）。" },
-                { label: "しごと・就職支援", href: "/sangyo/shigoto", desc: "ハローワーク松本との連携による出張相談会（毎月第3火曜・市役所2階）。" },
+                { label: "しごと・就職支援", href: "/sangyo/shigoto", desc: "ハローワーク木更津との連携による出張相談会（毎月第3火曜・市役所2階）。" },
               ],
             },
             {

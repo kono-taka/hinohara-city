@@ -19,7 +19,7 @@ const S = {
   rika: { key: "rika", kana: "りか", mark: "理" },
   seikatsu: { key: "seikatsu", kana: "せいかつ", mark: "生" },
   ongaku: { key: "ongaku", kana: "おんがく", mark: "音" },
-  zuko: { key: "zuko", kana: "ずこう", mark: "図" },
+  zuko: { key: "zuko", kana: "ずがこうさく", mark: "図" },
   katei: { key: "katei", kana: "かてい", mark: "家" },
   taiiku: { key: "taiiku", kana: "たいいく", mark: "体" },
   gaikoku: { key: "gaikoku", kana: "えいご", mark: "英" },

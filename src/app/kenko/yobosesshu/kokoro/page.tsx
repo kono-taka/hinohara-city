@@ -28,9 +28,9 @@ export default function Page() {
               <tbody>
                 <tr><th>健康推進課（市役所1階）</th><td>精神保健福祉士・保健師による相談（<Glyph name="phone" /> 0100-88-1122）要予約・無料</td></tr>
                 <tr><th>こころの健康相談（月1回）</th><td>精神科医による相談。市役所相談室。要予約（定員4名）</td></tr>
-                <tr><th>よりそいホットライン</th><td><Glyph name="phone" /> 0120-100-000（24時間・無料）</td></tr>
+                <tr><th>よりそいホットライン</th><td><Glyph name="phone" /> 0120-279-338（24時間・無料）</td></tr>
+                <tr><th>こころの健康相談統一ダイヤル</th><td><Glyph name="phone" /> 0570-064-556（お住まいの都道府県の相談窓口につながります）</td></tr>
                 <tr><th>いのちの電話（千葉県）</th><td><Glyph name="phone" /> 043-227-3900（毎日16時〜21時）</td></tr>
-                <tr><th>よりそいホットライン（女性専用）</th><td><Glyph name="phone" /> 0120-100-000（24時間）</td></tr>
               </tbody>
             </table>
           </div>

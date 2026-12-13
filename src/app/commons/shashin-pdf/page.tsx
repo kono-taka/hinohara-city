@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <main className="cm-container">
       <FaqJsonLd items={faqs} />
-      <ToolHead tool={tool} lead={<>申請書類や領収書をスマートフォンで撮り、1つのPDFにまとめます。スキャナーがなくても、オンライン申請にPDFで添付できます。写真は端末の中で処理し、どこにも送りません。</>} />
+      <ToolHead tool={tool} lead={<>申請書類や領収書をスマートフォンで撮り、1つのPDFにまとめます。スキャナーがなくても、オンライン申請にPDFで添付できます。</>} />
       <PhotoPdf />
       <Related tool={tool} />
       <Basics
@@ -37,7 +37,7 @@ export default function Page() {
         steps={[
           { icon: "pdf", title: "1つのファイルに", body: "何ページの書類でも1つのファイルになり、添付や送付の手間が減ります。並べる順番も決められます。" },
           { icon: "print", title: "A4で印刷できる", body: "「A4に合わせる」を選ぶと、受け取った人がそのままA4で印刷できます。" },
-          { icon: "lock", title: "位置情報は残らない", body: "PDFの中の写真には、撮影した場所などの付帯情報は含まれません。" },
+          { icon: "gauge", title: "枚数と容量", body: "写真の枚数が多いほど、PDFの容量は大きくなります。申請先に容量の上限があるときは、画質を「軽く」にしてまとめ直します。" },
         ]}
       />
       <Talk id="shashin-pdf" />

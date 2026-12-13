@@ -35,7 +35,7 @@ export default function Page() {
 
             <div style={{ background: "#fff8e1", border: "1px solid #f9c740", padding: "10px 14px", borderRadius: 3, marginTop: 16, marginBottom: 16, fontSize: 13 }}>
               <strong>【受診票の有効期間】</strong><br />
-              令和8年4月1日（水）〜令和8年10月31日（金）<br />
+              令和8年4月1日（水）〜令和8年10月31日（土）<br />
               <span style={{ color: "#c0392b", fontWeight: "bold" }}>※ 有効期間を過ぎますと受診できなくなります。お早めにご受診ください。</span>
             </div>
 
@@ -94,10 +94,10 @@ export default function Page() {
               </thead>
               <tbody>
                 {[
-                  ["令和8年8月5日（火）", "日野原市保健センター（中央地区 市民会館隣）", "8:30〜10:00"],
-                  ["令和8年8月19日（火）", "原野地区公民館（原野地区 下原）", "8:30〜10:00"],
-                  ["令和8年9月2日（火）", "北部コミュニティセンター（北部地区 新田）", "8:30〜10:00"],
-                  ["令和8年9月18日（木）", "白嶺地区集会所（白嶺地区）", "8:30〜10:00"],
+                  ["令和8年8月5日（水）", "日野原市保健センター（中央地区 市民会館隣）", "8:30〜10:00"],
+                  ["令和8年8月19日（水）", "原野地区公民館（原野地区 下原）", "8:30〜10:00"],
+                  ["令和8年9月2日（水）", "北部コミュニティセンター（北部地区 新田）", "8:30〜10:00"],
+                  ["令和8年9月18日（金）", "白嶺地区集会所（白嶺地区）", "8:30〜10:00"],
                   ["令和8年10月7日（水）", "日野原市保健センター（中央地区 市民会館隣）", "8:30〜10:00"],
                 ].map(([date, venue, time]) => (
                   <tr key={date}>
@@ -109,7 +109,7 @@ export default function Page() {
               </tbody>
             </table>
             <p style={{ marginTop: 8, color: "#666", fontSize: 12 }}>
-              ※ 集団健診は事前予約制です。健康推進課（電話 0439-88-1163）または市ホームページ予約フォームからお申し込みください。<br />
+              ※ 集団健診は事前予約制です。健康推進課（電話 0100-88-1163）または市ホームページ予約フォームからお申し込みください。<br />
               ※ 健診当日は朝食を抜いてご来場ください（水・お茶は可）。
             </p>
 
@@ -129,7 +129,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="健康づくり係" tel="0439-88-1163（内線 163）" updated="令和8年7月21日" />
+          <PageInfo department="健康推進課" division="健康づくり係" tel="0100-88-1163（内線 163）" updated="令和8年7月21日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

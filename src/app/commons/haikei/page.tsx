@@ -28,7 +28,7 @@ export default function Page() {
   return (
     <main className="cm-container">
       <FaqJsonLd items={faqs} />
-      <ToolHead tool={tool} lead={<>商品の写真を白い背景にしたい、チラシに人物だけを切り抜いて載せたい。そんなときに、写真の背景を消します。白い紙に押したはんこやサインの白い部分も消せます。写真は端末の中で処理し、どこにも送りません。</>} />
+      <ToolHead tool={tool} lead={<>商品の写真を白い背景にしたい、チラシに人物だけを切り抜いて載せたい。そんなときに、写真の背景を消します。白い紙に押したはんこやサインの白い部分も消せます。</>} />
       <Haikei />
       <Related tool={tool} />
       <Basics
@@ -37,7 +37,7 @@ export default function Page() {
         lead={<>背景を消した部分は、色のない「透明」になります。チラシや資料に貼ると、下の色や模様がそのまま見えます。</>}
         steps={[
           { icon: "photo", title: "透明が残る形式", body: "透明な部分を残せるのはPNGです。JPEGには透明がないため、消した部分を白にして保存します。" },
-          { icon: "sparkle", title: "AIで見分ける", body: "写真の中の人や物と背景を、AIが見分けます。AIはこの端末の中で動くので、写真は外に出ません。" },
+          { icon: "sparkle", title: "AIで見分ける", body: "写真の中の人や物と背景を、AIが見分けます。" },
           { icon: "eye", title: "使う前に確かめる", body: "ふちが欠けていないか、拡大して確かめてから使ってください。" },
         ]}
       />

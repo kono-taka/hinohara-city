@@ -45,7 +45,7 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 12, background: "#fff8e6", border: "1px solid #f39c12", fontSize: 13, lineHeight: 1.8, borderRadius: "var(--radius-sm)", marginBottom: 16 }}>
-            生活保護は「最後のセーフティネット」です。生活に困ったらためらわずにご相談ください。相談に来ることで申請したことにはなりません。
+            生活保護は「最後のセーフティネット」です。生活に困ったらためらわずにご相談ください。相談しただけでは申請にはなりません。申請したいときは、窓口でその意思をはっきりお伝えください。
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
             <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1120

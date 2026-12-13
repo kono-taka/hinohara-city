@@ -38,11 +38,22 @@ const eases = [
   ["in-out", "--cm-ease-in-out", "--cm-dur-move", "画面の中を移動する。"],
 ];
 
+// 文章のきまり（12/13 の通し点検で見つかったことから）
+const TEXT_RULES = [
+  "ツールの札は「ひとこと」と「説明」で役を分けます。ひとことは何がわかるか、説明は何を入れるか・ほかに何ができるか。同じことを言いなおしません。",
+  "「入力は端末の中だけ」は、札と、入力欄のそばの一文で伝えます。1ページに2か所まで（札と、入力欄のそばの一文）。ほかの場所では書きません。",
+  "せりふや案内で画面の部品を名指すときは、画面にある文言そのままにします（「この範囲で切り抜く」「いま使えるツール」など）。画面にない見出しを名指しません。",
+  "「〜のきほん」の3つめの段落に、すぐ上の注記と同じことを書きません。",
+  "同じ期限や数字は、ツールと「制度のしくみ」で同じ書き方にします（例: 亡くなったことを知った日の翌日から10か月以内）。",
+  "相談先は、そのページの内容に合う窓口だけを書きます。",
+  "ことばは、使う前に1文で説明します（所得・所得割・インボイスなど）。",
+];
+
 export default function DesignPage() {
   return (
     <main className="cm-container">
       <div className="cm-toolhead">
-        <span className="cm-eyebrow" data-enter>DESIGN SYSTEM</span>
+        <span className="cm-eyebrow" data-enter>デザインのきまり</span>
         <h1 data-enter style={{ marginTop: 14, "--i": 1 } as React.CSSProperties}>Commons Design System</h1>
         <p className="cm-lead" data-enter style={{ "--i": 2 } as React.CSSProperties}>
           ひのはらコモンズのすべてのツールは、このデザインシステムでつくります。見た目と操作がそろっていれば、ひとつ使えた人は、ほかのツールも迷わず使えます。静かな画面に、手ごたえのある動き。公共の道具としての信頼感と、使っていて気持ちのいい軽さの両立をめざしています。
@@ -200,6 +211,16 @@ export default function DesignPage() {
           </div>
           <div className="cm-callout cm-callout--accent"><div className="cm-callout__title">見直しの効果</div>支出が毎月 <b>15,000円</b> 減ります。1年で <b>18万円</b>、10年で <b>180万円</b> です。</div>
           <div className="cm-callout cm-callout--warn"><div className="cm-callout__title"><Icon name="info" />目安より多め</div>通信費が手取りの5%を超えています。</div>
+        </div>
+      </section>
+
+      <section className="cm-ds-block">
+        <h2>文章</h2>
+        <p>画面に書く文章は、次の点をそろえます。</p>
+        <div className="cm-ds-panel">
+          <ul style={{ margin: 0, paddingLeft: "1.2em", display: "grid", gap: 8 }}>
+            {TEXT_RULES.map((t) => <li key={t}>{t}</li>)}
+          </ul>
         </div>
       </section>
 

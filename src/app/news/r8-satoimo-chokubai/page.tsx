@@ -30,13 +30,13 @@ export default function Page() {
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
-              日野原市の特産品である里芋の収穫期を迎え、令和8年11月6日（木）より市内各所の里芋直売所が開設されました。
+              日野原市の特産品である里芋の収穫期を迎え、令和8年11月6日（金）より市内各所の里芋直売所が開設されました。
               今年度は生育期間中の気候にも恵まれ、良質な里芋の収穫が期待されます。ぜひこの機会に地元の新鮮な里芋をお求めください。
             </p>
 
             <div style={{ background: "#f4f9f0", border: "1px solid #9ec87a", padding: "12px 16px", borderRadius: 3, marginBottom: 16 }}>
               <strong style={{ fontSize: 13 }}>令和8年度 里芋直売所 開設期間</strong><br />
-              <span style={{ fontSize: 15, fontWeight: "bold" }}>令和8年11月6日（木）〜 令和8年11月下旬（予定）</span><br />
+              <span style={{ fontSize: 15, fontWeight: "bold" }}>令和8年11月6日（金）〜 令和8年11月下旬（予定）</span><br />
               <span style={{ fontSize: 12, color: "#666", marginTop: 4, display: "block" }}>
                 ※在庫状況により、予定より早く終了する場合があります。各直売所へ事前にお電話でご確認いただくことをお勧めします。
               </span>
@@ -55,8 +55,8 @@ export default function Page() {
               <tbody>
                 {[
                   ["原野農産物直売所", "日野原市原野地区 市道原野中央線沿い", "9:00〜16:00", "水・木曜日"],
-                  ["北部ふれあい市場", "日野原市北部地区 JAちば東葛日野原北部出張所前", "8:30〜17:00", "日曜日"],
-                  ["白峰高原農家直売コーナー", "日野原市白峰地区 白峰高原入口付近", "10:00〜15:00", "月・火曜日"],
+                  ["北部ふれあい市場", "日野原市北部地区 JAひのはら日野原北部出張所前", "8:30〜17:00", "日曜日"],
+                  ["白嶺高原農家直売コーナー", "日野原市白嶺地区 白嶺高原入口付近", "10:00〜15:00", "月・火曜日"],
                   ["中央地区 農産物販売所", "日野原市中央地区 市民会館駐車場内（臨時設置）", "9:00〜12:00", "土・日・祝日"],
                 ].map(([name, place, hours, closed], i) => (
                   <tr key={i}>
@@ -77,7 +77,7 @@ export default function Page() {
             <p>
               日野原市の里芋は、市内北部・原野地区を中心に栽培されており、粘り気が強く、やわらかな食感が特長です。
               煮物や汁物はもちろん、地元ではすり流しや芋煮鍋など秋の郷土料理に広く活用されています。
-              JAちば東葛の直売所（市内各所）でもお求めいただけます。
+              JAひのはらの直売所（市内各所）でもお求めいただけます。
             </p>
 
             <div style={{ background: "#f0f8ff", border: "1px solid #a0c4e8", padding: "10px 14px", borderRadius: 3, marginTop: 20, fontSize: 13 }}>
@@ -88,7 +88,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="農林振興課" division="農業振興係" tel="0439-88-1271（内線 271）" updated="令和8年11月6日" />
+          <PageInfo department="農林振興課" division="農業振興係" tel="0100-88-1271（内線 271）" updated="令和8年11月6日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

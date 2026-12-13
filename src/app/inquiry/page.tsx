@@ -57,7 +57,7 @@ export default function InquiryPage() {
               <tr><th>代表FAX</th><td>0100-88-1119</td></tr>
               <tr><th>代表メール</th><td>info@city.hinohara.lg.jp</td></tr>
               <tr><th>所在地</th><td>〒299-1401　千葉県日野原市中央一丁目1番地1号</td></tr>
-              <tr><th>休日・時間外</th><td>土日祝・年末年始（12月29日〜1月3日）はお問い合わせに対応できない場合があります。緊急の場合は千葉県庁代表（043-223-2110）へ。</td></tr>
+              <tr><th>休日・時間外</th><td>土日祝・年末年始（12月29日〜1月3日）は窓口を閉めています。水道管の破裂や道路の陥没など急ぎの連絡は、代表電話で当直が受け付けます。火事・救急は119番、事件・事故は110番へ。</td></tr>
             </tbody>
           </table>
         </div>
@@ -126,7 +126,7 @@ export default function InquiryPage() {
                           placeholder={f.placeholder}
                           value={f.value}
                           onChange={e => f.setter(e.target.value)}
-                          style={{ flex: 1, padding: "5px 8px", fontSize: 13, border: "1px solid #c8d4e8", fontFamily: "inherit" }}
+                          style={{ flex: 1, minWidth: 0, padding: "5px 8px", fontSize: 13, border: "1px solid #c8d4e8", fontFamily: "inherit" }}
                         />
                       </div>
                     ))}
@@ -137,7 +137,7 @@ export default function InquiryPage() {
                         placeholder="お問い合わせの内容をご入力ください"
                         value={content}
                         onChange={e => setContent(e.target.value)}
-                        style={{ flex: 1, padding: "5px 8px", fontSize: 13, border: "1px solid #c8d4e8", fontFamily: "inherit", resize: "vertical" }}
+                        style={{ flex: 1, minWidth: 0, padding: "5px 8px", fontSize: 13, border: "1px solid #c8d4e8", fontFamily: "inherit", resize: "vertical" }}
                       />
                     </div>
                     <div style={{ textAlign: "center", marginTop: 4 }}>
@@ -156,7 +156,7 @@ export default function InquiryPage() {
             </>
           )}
         </div>
-        <PageInfo department="総務課" division="広聴係" tel="0100-88-1121（内線 121）" updated="令和5年4月1日" />
+        <PageInfo department="総務課" division="広聴係" tel="0100-88-1111" updated="令和5年4月1日" />
       </div>
       <SiteFooter />
     </>

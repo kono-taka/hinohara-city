@@ -26,7 +26,7 @@ export default function ChuoShoPage() {
             <table className="content-table">
               <tbody>
                 <tr><th style={{ width: 140 }}>学校名</th><td>日野原市立中央小学校</td></tr>
-                <tr><th>所在地</th><td>〒384-0000　千葉県日野原市中央2丁目12番地</td></tr>
+                <tr><th>所在地</th><td>〒299-1401　千葉県日野原市中央2丁目12番地</td></tr>
                 <tr><th>電話番号</th><td>0100-88-2100</td></tr>
                 <tr><th>FAX</th><td>0100-88-2101</td></tr>
                 <tr><th>校長名</th><td>田口 幸子（たぐち さちこ）</td></tr>
@@ -51,7 +51,6 @@ export default function ChuoShoPage() {
           <div className="section-title">学校の特色・取り組み</div>
           <div className="content-box">
             <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 2 }}>
-              <li>中央市街地に位置する、日野原市内最大規模の小学校です。</li>
               <li>算数・理科の研究指定校（令和6〜8年度・千葉県教育委員会）として、思考力・問題解決力を育む授業研究を実施しています。</li>
               <li>畑活動や総合学習を通じた地域連携が盛んで、地域の方々を講師に迎えた体験学習を年間を通して行っています。</li>
               <li>放課後子供教室「なかよしクラブ」を月曜日〜金曜日の放課後に開室し、安心・安全な居場所を提供しています。</li>
@@ -99,7 +98,7 @@ export default function ChuoShoPage() {
               受付時間：平日 8:00〜17:00
             </p>
             <p style={{ margin: "8px 0 0", fontSize: 12, color: "#666" }}>
-              ※学校へのご意見・ご要望は、日野原市教育委員会学校教育係（0100-88-1188）でも受け付けております。
+              ※学校へのご意見・ご要望は、日野原市教育委員会 学校教育課（0100-88-1140）でも受け付けております。
             </p>
           </div>
           <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和4年4月1日" />

@@ -61,7 +61,7 @@ export default function HeaderNav({ courses, bamen = {} }: { courses: CourseInfo
           ちず
         </Link>
       )}
-      <Link href="/manabi/about" className="hide-sm">おうちのかたへ</Link>
+      <Link href="/manabi/about" className="hide-sm">おうちのかた・先生へ</Link>
     </nav>
   );
 }

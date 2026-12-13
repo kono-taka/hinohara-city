@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
-  title: "防災・安全のご案内 | 日野原市",
+  title: "防災・安全のご案内",
 };
 
 export default function BousaiPage() {
@@ -84,12 +84,12 @@ export default function BousaiPage() {
               <tbody>
                 <tr>
                   <td><strong>レベル1</strong>（早期注意情報）</td>
-                  <td>気象庁が発表。大雨・洪水注意報等</td>
+                  <td>気象庁が発表。数日先までに警報が出るおそれがあるとき</td>
                   <td>災害への心構えを高める。最新情報に注意する</td>
                 </tr>
                 <tr>
-                  <td><strong>レベル2</strong>（洪水注意報等）</td>
-                  <td>気象庁が発表。避難行動確認が必要</td>
+                  <td><strong>レベル2</strong>（大雨・洪水注意報）</td>
+                  <td>気象庁が発表。避難のしかたを確かめておく段階</td>
                   <td>ハザードマップ等で自宅の危険度を再確認する</td>
                 </tr>
                 <tr>
@@ -185,7 +185,7 @@ export default function BousaiPage() {
                 </tr>
               </tbody>
             </table>
-            <p>※避難所はペット同伴不可の場合があります。ペットは専用スペースをご利用ください。福祉避難所については総務課防災係にお問い合わせください。</p>
+            <p>※避難所によっては、ペットと同じ部屋には入れません。その場合は避難所のペット用スペースをご利用ください。介助が必要な方のための福祉避難所については、総務課防災係にお問い合わせください。</p>
           </div>
 
           <div className="content-box">
@@ -200,11 +200,11 @@ export default function BousaiPage() {
 
           <div className="content-box">
             <h2 className="section-title">ハザードマップ</h2>
-            <p>改訂版ハザードマップを令和8年5月に全戸配布しました。洪水・土砂災害・地震・火山の各リスクを掲載しています。</p>
+            <p>改訂版ハザードマップを令和8年5月に全戸配布しました。洪水・土砂災害・地震の各リスクを掲載しています。</p>
             <ul>
               <li>PDF版は市ウェブサイトからダウンロードできます</li>
               <li>紙のハザードマップは市役所・各公民館で配布しています（なくなり次第終了）</li>
-              <li>国土交通省「重ねるハザードマップ」でもご確認いただけます</li>
+              <li>国土交通省「<a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener noreferrer">重ねるハザードマップ</a>」でもご確認いただけます</li>
             </ul>
           </div>
 
@@ -231,7 +231,7 @@ export default function BousaiPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="総務課" division="防災係" tel="0100-88-1123（内線 123）" updated="令和8年4月1日" />
+          <PageInfo department="総務課" division="防災係" tel="0100-88-1112" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>
