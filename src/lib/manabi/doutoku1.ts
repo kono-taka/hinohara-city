@@ -130,7 +130,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "compare", a: { title: "ちくちく ことば", icon: "think", text: "あいてが いやな きもちに なる" }, b: { title: "ふわふわ ことば", icon: "heart", text: "あいてが うれしく なる" }, good: "b" }, caption: "ことばで きもちは かわる" },
       { t: "p", text: "ころは、どんな ことを かんがえて いたかな。" },
-      { t: "key", text: "あいてに よって、ちくちくする ことば と ふわふわする ことば が ある。" },
+      { t: "key", text: "ことばには、あいての こころを ちくちく させる ことばと、ふわふわ させる ことばが ある。" },
       { t: "key", text: "すきな あそびが ちがっても、いっしょに たのしむ ほうほうは みつけられる。" },
       { t: "diagram", d: { k: "chips", parts: [{ text: "うれしい" }, { text: "かなしい" }, { text: "くやしい" }, { text: "こわい" }, { text: "おこってる" }] }, caption: "いまの きもちに なまえを つけて みよう" },
       { t: "key", text: "いやな ことが あったら、たたいたり にげたり しないで、「わたし、〜が いやだったよ」と きもちを ことばで つたえる。" },
@@ -224,9 +224,9 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "bento", text: "おべんとう" }, { icon: "parent", text: "つくって くれた ひと" }, { icon: "leaf", text: "やさいを そだてた ひと" }, { icon: "hands", text: "ありがとう" }] }, caption: "あたりまえの うしろに、だれかの しごとが ある" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "bento", text: "おべんとう" }, { icon: "parent", text: "つくって くれた ひと" }, { icon: "leaf", text: "やさいを そだてた ひと" }, { icon: "hands", text: "ありがとう" }] }, caption: "いつもの おべんとうの うしろに いる ひと" },
       { t: "p", text: "ぽんは、おべんとうを みて なにに きが ついたのかな。" },
-      { t: "key", text: "あたりまえに みえる ことの うしろに、だれかの しごとや きもちが ある。" },
+      { t: "key", text: "いつもの ごはんの うしろには、つくって くれた ひとや、やさいを そだてた ひとが いる。" },
       { t: "key", text: "「ありがとう」を いうと、いわれた ひとも いった ひとも うれしい。" },
     ],
     practice: [
@@ -475,7 +475,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "branch", scene: "だれも みて いない とき", options: [{ text: "きまりを まもる", then: "じぶんの こころに うそが ない" }, { text: "やぶって しまう", then: "どんな きもちが のこる?" }, { text: "きまりを かえたい", then: "みんなで はなしあう" }] }, caption: "どうする? どうして?" },
       { t: "p", text: "くうは、どうしたら いいと おもう? どうして そう おもう?" },
-      { t: "key", text: "だれも みて いない とき、どう するか。そこに じぶんの こころが あらわれる。" },
+      { t: "key", text: "だれも みて いなくても、じぶんは みて いる。" },
       { t: "key", text: "やくそくを かえたい ときは、だまって やぶるのでは なく、はなしあう。" },
     ],
     practice: [
