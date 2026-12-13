@@ -1,3 +1,4 @@
+import { Resume } from "@/components/manabi/Marks";
 import Link from "next/link";
 import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
@@ -84,6 +85,7 @@ export default async function GradePage({ params }: { params: Params }) {
       </section>
 
       <div className="mx-wrap">
+        <Resume under={open.map((c) => `/manabi/${c.slug}`)} />
         {open.length < 3 && wordsBlock}
         <h2 className="mx-sec-title mx-reveal">きょうか</h2>
         <div className="mx-grid subjects">

@@ -87,3 +87,30 @@
 .mx .mn-resume .t { font-size: 18px; font-weight: 900; line-height: 1.5; color: var(--mx-ink); }
 
 .mx .pl-btn.ghost { font-size: 16px; }
+
+/* ---------- ページから ページへ ---------- */
+.mx .mx-header nav a { font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.mx .mx-header nav a.mx-up { font-weight: 900; background: #fff; border: 2px solid var(--mx-line); box-shadow: 0 3px 0 var(--mx-edge, #d9d3c4); padding: 0 16px 0 12px; border-radius: 22px; }
+.mx .mx-header nav a.mx-up:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mx-edge, #d9d3c4); }
+.mx .mx-crumb { font-size: 15px; gap: 2px 6px; align-items: center; }
+.mx .mx-crumb a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.mx .mn-back-up { margin: var(--mx-sp-7, 48px) 0 0; }
+.mx .mx-chip { font-size: 14px; }
+
+/* ---------- 数の基準に そろえる(押せる 44px 以上、ラベル 14px 以上) ---------- */
+.mx .mx-logo { min-height: 44px; }
+.mx .mx-steps a { min-height: 44px; font-size: 15px; }
+.mx .dg-btn { min-height: 44px; font-size: 15px; padding-left: 16px; padding-right: 16px; }
+.mx .co-steps button, .mx .rn-ctrl button { min-height: 44px; font-size: 15px; }
+.mx .co-n, .mx .mn-key::before, .mx .mn-coin small, .mx .mn-beat small, .mx .dg-chips .lb, .mx .dg-chips .rd, .mx .dg-time .tx { font-size: 14px; }
+.mx .mn-pen, .mx .kj-close { min-width: 44px; min-height: 44px; }
+.mx .mx-kids .mn-story p.by { font-size: 14px; }
+
+/* となりあう 図・しきの 表示が 画面から はみ出さないように */
+.mx .mn-fig-row .mn-fig-item { min-width: 0; max-width: 100%; }
+.mx .mn-fig-row .mn-fig { max-width: 100%; overflow-x: auto; }
+.mx .mn-game-eq { flex-wrap: wrap; max-width: 100%; }
+.mx main .dg-btn { min-height: 44px; font-size: 15px; }
+.mx main .dg-chips .lb, .mx main .dg-chips .rd, .mx main .dg-time .tx, .mx main .kj-nav-pos { font-size: 14px; }
+.mx .mn-end p a { display: inline-block; padding: 9px 0; }
+.mx main .gj-say { min-height: 44px; }

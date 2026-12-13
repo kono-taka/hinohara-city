@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
   for (const u of urls) {
     for (const w of [390]) {
       await p.setViewportSize({ width: w, height: 900 });
-      const r = await p.goto('http://localhost:3123'+u, { waitUntil: 'load' }); if (!r || r.status() !== 200) continue; n++;
+      const r = await p.goto('http://localhost:3123'+u+'?all=1', { waitUntil: 'load' }); if (!r || r.status() !== 200) continue; n++;
       await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
       const bad = await p.evaluate(() => {
         const out = [];

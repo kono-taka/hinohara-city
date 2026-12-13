@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -165,7 +167,8 @@ export default async function UnitPage({ params }: { params: Params }) {
         <div className="mx-wrap">
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
-            <Link href={`/manabi/${c.slug}`}>{name}</Link><span>›</span>
+            {!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{c.grade}ねんせい</Link><span>›</span></>}
+            <Link href={`/manabi/${c.slug}`}>{c.subjectKana}</Link><span>›</span>
             <span>{c.extra ? u.title : u.no}</span>
           </nav>
           {michi ? (
@@ -283,6 +286,8 @@ export default async function UnitPage({ params }: { params: Params }) {
           hasPractice={u.practice.length > 0}
           toc={`/manabi/${c.slug}`}
           prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
+          up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: `${c.grade}ねんせいの きょうかへ` }}
+          drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
         />
 

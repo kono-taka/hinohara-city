@@ -100,6 +100,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           );
         })}
 
+        {!c.extra && (
+          <p className="mn-back-up">
+            <Link className="mx-btn ghost" href={`/manabi/nen/${c.grade}`}>← {c.grade}ねんせいの ほかの きょうか</Link>
+          </p>
+        )}
+
         <AdultZone>
           <AdultBlock title={c.extra ? "単元表と土台の教科とのつながり" : "学習指導要領との対応"}>
             {c.extra ? (

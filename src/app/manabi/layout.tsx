@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
 import { Illust } from "@/components/manabi/Illust";
 import RubyTap from "@/components/manabi/RubyTap";
+import HeaderNav from "@/components/manabi/HeaderNav";
+import { courses } from "@/lib/manabi/courses";
 import "./manabi.css";
 import "./steps.css";
 import "./flow.css";
@@ -40,10 +42,7 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
               <small>だれでも学べるWeb教科書</small>
             </span>
           </Link>
-          <nav aria-label="まなびのメニュー">
-            <Link href="/manabi">きょうか</Link>
-            <Link href="/manabi/about" className="hide-sm">おうちのかたへ</Link>
-          </nav>
+          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} />
         </div>
       </header>
       {children}

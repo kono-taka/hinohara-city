@@ -15,7 +15,7 @@ import Burst from "./Burst";
  */
 type To = { href: string; title: ReactNode };
 
-export default function UnitEnd({ id, path, label, hasPractice, toc, prev, next }: { id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To }) {
+export default function UnitEnd({ id, path, label, hasPractice, toc, prev, next, up, drill }: { id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string }) {
   const done = !!useProgress().units[id]?.done;
   useEffect(() => {
     setLast(path, label);
@@ -48,9 +48,9 @@ export default function UnitEnd({ id, path, label, hasPractice, toc, prev, next 
           <span className="t">{next.title}</span>
         </Link>
       ) : (
-        <Link className="mx-btn mn-end-next" href={toc}>
-          <small>ぜんぶの たんげんを 見たよ</small>
-          <span className="t">もくじへ もどる</span>
+        <Link className="mx-btn mn-end-next" href={up?.href ?? toc}>
+          <small>さいごの たんげんまで きたよ</small>
+          <span className="t">{up?.title ?? "もくじへ もどる"}</span>
         </Link>
       )}
       <nav className="mn-end-sub" aria-label="たんげんの いどう">
@@ -59,9 +59,12 @@ export default function UnitEnd({ id, path, label, hasPractice, toc, prev, next 
             ← まえの たんげん
           </Link>
         )}
-        {next && (
-          <Link className="mx-btn ghost sm" href={toc}>
-            もくじ
+        <Link className="mx-btn ghost sm" href={toc}>
+          もくじ
+        </Link>
+        {drill && (
+          <Link className="mx-btn ghost sm" href={drill}>
+            ドリルで れんしゅう
           </Link>
         )}
       </nav>

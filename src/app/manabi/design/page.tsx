@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
 import Figure from "@/components/manabi/Figure";
-import { colors, subjectColors, type as typeScale, motion, principles, voices, wording } from "@/lib/manabi/design";
+import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes } from "@/lib/manabi/design";
 import MotionDemo from "./MotionDemo";
 import TapDemo from "./TapDemo";
 import NavDemo from "./NavDemo";
@@ -10,7 +10,7 @@ import Diagram from "@/components/manabi/Diagram";
 import { bun } from "@/components/manabi/bun";
 
 export const metadata: Metadata = {
-  title: "デザインシステム",
+  title: "つくる人のための決まり(デザインシステム)",
   description: "まなびのはらっぱ のデザインシステム。色・文字・余白・かたち・うごき・イラスト・部品の決まり。",
   robots: { index: false },
 };
@@ -28,9 +28,9 @@ export default function DesignPage() {
         <div className="mx-hero-shape b" />
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>デザインシステム</span></nav>
-          <h1 className="mx-in">Manabi Design System</h1>
+          <h1 className="mx-in">つくる人のための決まり</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
-            まなびのはらっぱ の見た目・動き・ことばの決まりです。市サイトとは別の、子ども向けWeb教材のためのデザインです。部品はすべてここの値だけを使って作ります。
+            まなびのはらっぱ の教材をつくる人が使う、見た目・動き・ことば・学びの流れの決まり(デザインシステム)です。このページのボタンやカードは見本で、押しても先へは進みません。保護者・先生に向けた説明は「おうちのかた・先生へ」にあります。
           </p>
         </div>
       </section>
@@ -190,6 +190,31 @@ export default function DesignPage() {
           つかい方: {"{ t: \"diagram\", d: { k: \"steps\", items: [{ icon, text }, …] } }"}。くりかえすものは k: cycle(わ)、時間の長さがあるものは k: timeline を使います。
         </p>
 
+        <span id="susumu" />
+        <H>学びの流れ: すすむ・こたえる・まちがえる・おしまい</H>
+        <p className="mx-sec-lead">部品の見た目だけでなく、子どもが「つぎに何をするか」で迷わないための決まりです。単元は長い1枚にせず、いま見るものを1つにします。</p>
+        <div className="mx-grid">
+          {flow.map((f) => (
+            <div key={f.title} className="mx-card flat">
+              <h3 style={{ fontSize: 19 }}>{f.title}</h3>
+              <p style={{ marginTop: 8, color: "var(--mx-ink-2)", fontSize: 16 }}>{f.body}</p>
+              <p className="mx-spec" style={{ marginTop: 8 }}>{f.part}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mx-spec" style={{ marginTop: 12 }}>点検や下見で全部を1ページに並べたいときは、単元のURLに ?all=1 を付けます。</p>
+
+        <span id="sizes" />
+        <H>数の基準</H>
+        <div className="mx-adult" style={{ marginBottom: 20 }}>
+          <table className="mx-table">
+            <thead><tr><th>なにを</th><th>基準</th><th>補足</th></tr></thead>
+            <tbody>
+              {sizes.map((z) => <tr key={z.name}><td><strong>{z.name}</strong></td><td>{z.value}</td><td>{z.note}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+
         <span id="nav" />
         <H>まえ・つぎ</H>
         <p className="mx-sec-lead">1つずつ見ていくもの(50音表の字、漢字一覧の字)は、くわしく見るまどの下に「まえ・つぎ」をおきます。ボタンには前と後の字も見せ、まん中に「いま何番目か」を出します。スマホではまどの下にとめ、PCは ← → キーでも動けます。</p>
@@ -198,7 +223,7 @@ export default function DesignPage() {
 
         <span id="adult" />
         <H>大人向けの説明は、子どもの動線の外に</H>
-        <p className="mx-sec-lead">「おうちのかた・先生へ」の欄(AdultZone)は、子どもの「つぎへ・もくじ」より後ろに置き、最初はたたんでおきます。学習者が毎回、大人向けの説明をスクロールしなくてすむようにします。色は青灰色、文字はふつうのゴシック。#teach などのリンクで来たときは自動でひらきます。</p>
+        <p className="mx-sec-lead">「おうちのかた・先生へ」の欄(AdultZone)は、子どもの「おしまい・つぎの たんげんへ」より後ろに置き、最初はたたんでおきます。学習者が毎回、大人向けの説明をスクロールしなくてすむようにします。色は青灰色、文字はふつうのゴシック。#teach などのリンクで来たときは自動でひらきます。</p>
 
         <span id="hook" />
         <H>なかまの ひとことは、単元ごとに</H>

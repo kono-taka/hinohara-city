@@ -245,6 +245,8 @@ function Tens({ tens, ones }: { tens: number; ones: number }) {
 }
 
 function Clock({ h, m }: { h: number; m: number }) {
+  // 小数の まるめ(サーバーと ブラウザで 三角関数の 末尾の けたが ちがい、表示が ずれるのを ふせぐ)
+  const f = (v: number) => Math.round(v * 100) / 100;
   const c = 80;
   const r = 70;
   const ha = (((h % 12) + m / 60) * 30 * Math.PI) / 180;
@@ -256,20 +258,20 @@ function Clock({ h, m }: { h: number; m: number }) {
         const a = (i * 6 * Math.PI) / 180;
         const r1 = i % 5 === 0 ? r - 9 : r - 5;
         return (
-          <line key={i} x1={c + Math.sin(a) * r1} y1={c - Math.cos(a) * r1} x2={c + Math.sin(a) * (r - 1)} y2={c - Math.cos(a) * (r - 1)} stroke={INK} strokeWidth={i % 5 === 0 ? 2 : 1} />
+          <line key={i} x1={f(c + Math.sin(a) * r1)} y1={f(c - Math.cos(a) * r1)} x2={f(c + Math.sin(a) * (r - 1))} y2={f(c - Math.cos(a) * (r - 1))} stroke={INK} strokeWidth={i % 5 === 0 ? 2 : 1} />
         );
       })}
       {Array.from({ length: 12 }, (_, i) => {
         const n = i + 1;
         const a = (n * 30 * Math.PI) / 180;
         return (
-          <text key={n} x={c + Math.sin(a) * (r - 20)} y={c - Math.cos(a) * (r - 20) + 5} textAnchor="middle" fontSize={14} fontWeight={900} fill={INK}>
+          <text key={n} x={f(c + Math.sin(a) * (r - 20))} y={f(c - Math.cos(a) * (r - 20) + 5)} textAnchor="middle" fontSize={14} fontWeight={900} fill={INK}>
             {n}
           </text>
         );
       })}
-      <line x1={c} y1={c} x2={c + Math.sin(ha) * 36} y2={c - Math.cos(ha) * 36} stroke={INK} strokeWidth={6} strokeLinecap="round" />
-      <line x1={c} y1={c} x2={c + Math.sin(ma) * 50} y2={c - Math.cos(ma) * 50} stroke={C2} strokeWidth={4} strokeLinecap="round" />
+      <line x1={c} y1={c} x2={f(c + Math.sin(ha) * 36)} y2={f(c - Math.cos(ha) * 36)} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <line x1={c} y1={c} x2={f(c + Math.sin(ma) * 50)} y2={f(c - Math.cos(ma) * 50)} stroke={C2} strokeWidth={4} strokeLinecap="round" />
       <circle cx={c} cy={c} r={5} fill="#ffd23f" stroke={INK} strokeWidth={2} />
     </svg>
   );

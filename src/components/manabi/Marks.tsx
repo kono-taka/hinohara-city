@@ -19,9 +19,9 @@ export function UnitMark({ course, slug, order }: { course: string; slug: string
 }
 
 /** トップ・もくじの「つづきから」 */
-export function Resume({ under }: { under?: string }) {
+export function Resume({ under }: { under?: string | string[] }) {
   const { last } = useProgress();
-  if (!last || (under && !last.path.startsWith(under + "/"))) return null;
+  if (!last || (under && ![under].flat().some((u) => last.path.startsWith(u + "/")))) return null;
   return (
     <Link href={last.path} className="mx-card mn-resume">
       <small>つづきから</small>
