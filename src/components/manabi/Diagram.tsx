@@ -1,5 +1,6 @@
 "use client";
 
+import { bun, plain } from "./bun";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Diagram as D, DItem, Motion } from "@/lib/manabi/diagram";
 import { Illust, IllustAt } from "./Illust";
@@ -90,7 +91,7 @@ function Frame({
     <figure ref={bind} className={`dg mx-reveal ${wide ? "dg-wide" : ""}`} aria-label={label}>
       <div className="dg-stage">{children}</div>
       <figcaption className="dg-cap">
-        {caption && <span>{caption}</span>}
+        {caption && <span>{bun(caption)}</span>}
         {!clock.reduced && (
           <button type="button" className="dg-btn" onClick={clock.toggle} aria-pressed={!clock.playing}>
             <svg viewBox="0 0 16 16" width={14} height={14} aria-hidden>
@@ -121,7 +122,7 @@ function Steps({ items, caption }: { items: DItem[]; caption?: string }) {
   const total = items.length * STEP + 1.2;
   const now = clock.reduced ? -1 : Math.floor((clock.t % total) / STEP);
   return (
-    <Frame clock={clock} label={items.map((x, i) => `${i + 1}. ${x.text}`).join(" ")} caption={caption} wide>
+    <Frame clock={clock} label={plain(items.map((x, i) => `${i + 1}. ${x.text}`).join(" "))} caption={caption} wide>
       <ol className="dg-steps">
         {items.map((x, i) => (
           <li key={i} className={`${i === now ? "on" : ""} ${clock.reduced || i <= now || now < 0 ? "seen" : ""}`}>
@@ -131,7 +132,7 @@ function Steps({ items, caption }: { items: DItem[]; caption?: string }) {
                 <Illust name={x.icon} size={52} />
               </span>
             )}
-            <span className="tx">{x.text}</span>
+            <span className="tx">{bun(x.text)}</span>
           </li>
         ))}
       </ol>
@@ -155,7 +156,7 @@ function Cycle({ items, center, caption }: { items: DItem[]; center?: string; ca
   const [dx, dy] = at(pos);
   const active = clock.reduced ? -1 : Math.round(pos) % n;
   return (
-    <Frame clock={clock} label={`${items.map((x) => x.text).join(" → ")} → ${items[0].text}(くりかえす)`} caption={caption}>
+    <Frame clock={clock} label={plain(`${items.map((x) => x.text).join(" → ")} → ${items[0].text}(くりかえす)`)} caption={caption}>
       <svg {...svgBox(W, W)}>
         <circle cx={cx} cy={cy} r={R} fill="none" stroke={SOFT} strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" />
         {items.map((_, k) => {
@@ -174,7 +175,7 @@ function Cycle({ items, center, caption }: { items: DItem[]; center?: string; ca
             <g key={k} transform={`translate(${px},${py}) scale(${on ? 1.12 : 1})`} style={{ transition: "transform .3s" }}>
               <circle r={30} fill="#fff" stroke={on ? "var(--mx-subj)" : "#e8e4da"} strokeWidth={on ? 4 : 2.5} />
               {x.icon ? <IllustAt name={x.icon} x={-20} y={-20} size={40} /> : <text textAnchor="middle" dy={7} fontSize={20} fontWeight={900} fill={INK}>{k + 1}</text>}
-              <text textAnchor="middle" y={50} fontSize={15} fontWeight={900} fill={INK} paintOrder="stroke" stroke="#fff" strokeWidth={5}>{x.text}</text>
+              <text textAnchor="middle" y={50} fontSize={15} fontWeight={900} fill={INK} paintOrder="stroke" stroke="#fff" strokeWidth={5}>{plain(x.text)}</text>
             </g>
           );
         })}
@@ -192,14 +193,14 @@ function Timeline({ items, caption }: { items: DItem[]; caption?: string }) {
   const total = n * 0.9 + 2.2;
   const tt = clock.t % total;
   return (
-    <Frame clock={clock} label={items.map((x) => x.text).join(" → ")} caption={caption} wide>
+    <Frame clock={clock} label={plain(items.map((x) => x.text).join(" → "))} caption={caption} wide>
       <ol className="dg-time">
         {items.map((x, i) => {
           const p = span(tt, i * 0.9, i * 0.9 + 0.7);
           return (
             <li key={i} style={{ ["--h" as string]: `${30 + (70 * (i + 1)) / n}%`, opacity: 0.25 + 0.75 * p, transform: `translateY(${(1 - p) * 10}px)` }}>
               <span className="bar">{x.icon && <Illust name={x.icon} size={44} />}</span>
-              <span className="tx">{x.text}</span>
+              <span className="tx">{bun(x.text)}</span>
             </li>
           );
         })}
@@ -230,11 +231,11 @@ function Compare({ a, b, good, caption }: { a: DItem & { title: string }; b: DIt
         {ok && <Check p={pc} />}
       </div>
       {x.icon && <Illust name={x.icon} size={64} label={side} />}
-      <p>{x.text}</p>
+      <p>{bun(x.text)}</p>
     </div>
   );
   return (
-    <Frame clock={clock} label={`${a.title}: ${a.text}。${b.title}: ${b.text}`} caption={caption} wide>
+    <Frame clock={clock} label={plain(`${a.title}: ${a.text}。${b.title}: ${b.text}`)} caption={caption} wide>
       <div className="dg-cmp">
         {card(a, pa, good === "a", a.title)}
         <span className="vs" aria-hidden>
@@ -252,7 +253,7 @@ function Branch({ scene, options, caption }: { scene: string; options: { text: s
   const clock = useClock(10);
   const tt = clock.t % (2 + options.length * 1.6 + 2);
   return (
-    <Frame clock={clock} label={`${scene}。${options.map((o) => `${o.text}と、${o.then}`).join("。")}`} caption={caption} wide>
+    <Frame clock={clock} label={plain(`${scene}。${options.map((o) => `${o.text}と、${o.then}`).join("。")}`)} caption={caption} wide>
       <div className="dg-br">
         <div className="scene">
           <Illust name="think" size={40} />
@@ -265,7 +266,7 @@ function Branch({ scene, options, caption }: { scene: string; options: { text: s
             return (
               <li key={i}>
                 <span className="line" style={{ transform: `scaleX(${p1})` }} />
-                <span className="opt" style={{ opacity: 0.2 + 0.8 * p1 }}>{o.text}</span>
+                <span className="opt" style={{ opacity: 0.2 + 0.8 * p1 }}>{bun(o.text)}</span>
                 <span className="then" style={{ opacity: p2, transform: `translateX(${(1 - p2) * -8}px)` }}>{o.then}</span>
               </li>
             );
@@ -292,7 +293,7 @@ function Chips({ parts, caption }: { parts: { text: string; label?: string; read
           return (
             <span key={i} className={`chip ${x.hi ? "hi" : ""}`} style={{ opacity: p, transform: `translateY(${(1 - p) * 14}px) scale(${0.85 + 0.15 * p})` }}>
               {x.read && <span className="rd" style={{ opacity: q }}>「{x.read}」と よむ</span>}
-              <span className="t">{x.text}</span>
+              <span className="t">{bun(x.text)}</span>
               {x.label && <span className="lb" style={{ opacity: q }}>{x.label}</span>}
             </span>
           );

@@ -1,5 +1,6 @@
 "use client";
 
+import { bun, plain } from "./bun";
 import { useEffect, useRef, useState } from "react";
 import type { Motion } from "@/lib/manabi/diagram";
 import { CharacterAnim } from "@/components/hinopon/Character";
@@ -42,7 +43,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
     const next = Math.max(0, Math.min(labels.length - 1, k));
     setI(next);
     if (next === 0) say(`${title}。まずは おてほんを みよう。`, voice);
-    else if (next <= n) say(`コツ ${next}。${tips[next - 1].text}`, voice);
+    else if (next <= n) say(plain(`コツ ${next}。${tips[next - 1].text}`), voice);
     else if (next === n + 1) say("やって みよう。じゅんびが できたら スタートを おしてね。", voice);
     else say("ふりかえろう。できた コツに しるしを つけてね。", voice);
   };
@@ -86,7 +87,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
         {i <= n && (
           <div className="co-anim" key={i}>
             {motion === "run" ? (
-              <Runner focus={tip?.focus} label={tip ? tip.text : title} />
+              <Runner focus={tip?.focus} label={plain(tip ? tip.text : title)} />
             ) : MOVER_MOTIONS.includes(motion) ? (
               <Mover motion={motion as MoverMotion} hi={tip?.hi} />
             ) : (
@@ -103,8 +104,8 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
         {tip && (
           <div className="co-text" key={`t${i}`}>
             <span className="co-n">コツ {i}</span>
-            <p className="co-big">{tip.text}</p>
-            {tip.why && <p className="co-why">{tip.why}</p>}
+            <p className="co-big">{bun(tip.text)}</p>
+            {tip.why && <p className="co-why">{bun(tip.why)}</p>}
           </div>
         )}
         {i === n + 1 && (
@@ -116,7 +117,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
             <div className="co-text">
               <p className="co-big">やって みよう!</p>
               <ul>
-                {tips.map((t) => <li key={t.text}>{t.text}</li>)}
+                {tips.map((t) => <li key={t.text}>{bun(t.text)}</li>)}
               </ul>
               {safety && <p className="co-safe">{safety}</p>}
               <button type="button" className="mn-btn" onClick={startTimer} disabled={running}>
@@ -132,7 +133,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
               {tips.map((t, k) => (
                 <button key={t.text} type="button" className={done[k] ? "on" : ""} aria-pressed={done[k]} onClick={() => setDone((d) => d.map((v, q) => (q === k ? !v : v)))}>
                   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                  {t.text}
+                  {bun(t.text)}
                 </button>
               ))}
             </div>

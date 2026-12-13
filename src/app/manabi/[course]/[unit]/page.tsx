@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Who, { charName } from "@/components/manabi/Who";
+import { bun, plain } from "@/components/manabi/bun";
 import Play from "@/components/manabi/Play";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
@@ -34,7 +35,7 @@ function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
   return (
     <div className="mn-fig-item">
       <div className="mn-fig"><Figure fig={b.fig} /></div>
-      {b.caption && <p className="mn-cap">{b.caption}</p>}
+      {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
     </div>
   );
 }
@@ -44,11 +45,11 @@ function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
  */
 function Dot({ text }: { text: string }) {
   const parts = text.split(/(あおい ●|あかい ●)/);
-  if (parts.length === 1) return <>{text}</>;
+  if (parts.length === 1) return <>{bun(text)}</>;
   return (
     <>
       {parts.map((t, i) =>
-        t === "あおい ●" ? <span key={i}>あおい <span className="mn-dot b">●</span></span> : t === "あかい ●" ? <span key={i}>あかい <span className="mn-dot r">●</span></span> : t,
+        t === "あおい ●" ? <span key={i}>あおい <span className="mn-dot b">●</span></span> : t === "あかい ●" ? <span key={i}>あかい <span className="mn-dot r">●</span></span> : <span key={i}>{bun(t)}</span>,
       )}
     </>
   );
@@ -83,17 +84,17 @@ function Blocks({ blocks }: { blocks: Block[] }) {
       out.push(
         <figure key={i} className="mn-play mx-reveal">
           <Play w={b.w} />
-          {b.caption && <figcaption className="mn-cap">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
         </figure>,
       );
     else if (b.t === "story")
       out.push(
         <article key={i} className="mn-story mx-reveal">
           <header>
-            {b.title && <h3>{b.title}</h3>}
-            <Speak text={[b.title, ...b.lines].filter(Boolean).join("。")} />
+            {b.title && <h3>{bun(b.title)}</h3>}
+            <Speak text={plain([b.title, ...b.lines].filter(Boolean).join("。"))} />
           </header>
-          {b.lines.map((l, j) => <p key={j}>{l}</p>)}
+          {b.lines.map((l, j) => <p key={j}>{bun(l)}</p>)}
           {b.by && <p className="by">{b.by}</p>}
         </article>,
       );
@@ -101,7 +102,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
       out.push(
         <div key={i} className="mx-reveal">
           <Chars chars={b.chars} />
-          {b.caption && <p className="mn-cap">{b.caption}</p>}
+          {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
         </div>,
       );
     else if (b.t === "try")
@@ -114,7 +115,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   return <>{out}</>;
 }
 
-function SecHead({ id, icon, title }: { id: string; icon: IllustName; title: string }) {
+function SecHead({ id, icon, title }: { id: string; icon: IllustName; title: ReactNode }) {
   return (
     <div className="mx-sec-h mx-reveal" id={id}>
       <span className="ic"><Illust name={icon} size={34} /></span>
@@ -156,7 +157,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   ];
 
   return (
-    <main className={`mx-s-${c.key}`}>
+    <main className={`mx-s-${c.key}${c.grade >= 3 ? " mx-kanji" : ""}`}>
       <section className="mx-hero mx-unit-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
@@ -167,7 +168,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             <span>{u.no}</span>
           </nav>
           <span className="mx-chip glass mx-in">たんげん {u.no}</span>
-          <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{u.title}</h1>
+          <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(u.title)}</h1>
           <nav className="mx-steps mx-in" style={{ ["--i" as string]: 2 }} aria-label="この ページの なかみ">
             {steps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
@@ -177,7 +178,7 @@ export default async function UnitPage({ params }: { params: Params }) {
       <div className="mx-wrap">
         {u.game && gameFirst && (
           <section className="mx-sec mx-kids">
-            <SecHead id="game" icon="play" title={`まずは やって みよう「${u.game.title}」`} />
+            <SecHead id="game" icon="play" title={bun(`まずは やって みよう「${u.game.title}」`)} />
             <GameBox game={u.game.game} />
           </section>
         )}
@@ -187,7 +188,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           {u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
             <div className="mn-say mn-guide">
               <span className="who"><Who name={u.no % 2 ? "hinopon" : "noppy"} face={u.no % 2 ? "happy" : "think"} /><small>{u.no % 2 ? "ひのぽん" : "のっぴー"}</small></span>
-              <p>{u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえるぽん!" : "「" + u.title + "」だって。どんな ことかな?"}</p>
+              <p>{bun(u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえるぽん!" : "「" + u.title + "」だって。どんな ことかな?")}</p>
             </div>
           )}
           <Blocks blocks={u.intro} />
@@ -208,7 +209,7 @@ export default async function UnitPage({ params }: { params: Params }) {
 
         {u.game && !gameFirst && (
           <section className="mx-sec mx-kids">
-            <SecHead id="game" icon="play" title={`あそんで まなぶ「${u.game.title}」`} />
+            <SecHead id="game" icon="play" title={bun(`あそんで まなぶ「${u.game.title}」`)} />
             <GameBox game={u.game.game} />
           </section>
         )}
@@ -224,7 +225,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           <section className="mx-sec mx-kids">
             <SecHead id="think" icon="think" title="なぜ? を かんがえよう" />
             <ul className="mn-think">
-              {u.think.map((q, i) => <li key={i}>{q}</li>)}
+              {u.think.map((q, i) => <li key={i}>{bun(q)}</li>)}
             </ul>
             <div className="mn-say">
               <span className="who"><Who name="harasensei" face="think" size={64} /><small>はら先生</small></span>
@@ -236,7 +237,7 @@ export default async function UnitPage({ params }: { params: Params }) {
         {u.kurashi && (
           <section className="mx-sec mx-kids">
             <SecHead id="kurashi" icon="home" title="くらしと つながる" />
-            <div className="mn-kurashi">{u.kurashi}</div>
+            <div className="mn-kurashi">{bun(u.kurashi)}</div>
           </section>
         )}
 
@@ -290,9 +291,9 @@ export default async function UnitPage({ params }: { params: Params }) {
         </section>
 
         <nav className="mx-nav" aria-label="たんげんの いどう">
-          {prev ? <Link className="mx-card flat" href={`/manabi/${c.slug}/${prev.slug}`}><small>← まえ</small>{prev.no}. {prev.title}</Link> : <span />}
+          {prev ? <Link className="mx-card flat" href={`/manabi/${c.slug}/${prev.slug}`}><small>← まえ</small>{prev.no}. {bun(prev.title)}</Link> : <span />}
           <Link className="mx-btn ghost mx-toc" href={`/manabi/${c.slug}`}>もくじ</Link>
-          {next ? <Link className="mx-card next" href={`/manabi/${c.slug}/${next.slug}`}><small>つぎ →</small>{next.no}. {next.title}</Link> : <span />}
+          {next ? <Link className="mx-card next" href={`/manabi/${c.slug}/${next.slug}`}><small>つぎ →</small>{next.no}. {bun(next.title)}</Link> : <span />}
         </nav>
       </div>
     </main>

@@ -103,14 +103,24 @@ export type PlayW =
   | { k: "place"; start?: number; max?: number }
   /** 分数: いくつに わけるかを えらび、ピースを タッチして 色を ぬる */
   | { k: "frac"; d?: number; shape?: "bar" | "circle" }
-  /** ひっ算を 1つずつ すすめて 見る */
+  /** ひっ算を 1つずつ すすめて 見る(たし算・ひき算。けたは いくつでも) */
   | { k: "hissan"; a: number; b: number; op: "+" | "-" }
   /** ものさしで 長さを はかる(テープの 長さを かえる) */
   | { k: "measure"; mm?: number }
   /** いくつと いくつ: おなじ 色の n この あいだを タッチして 2つに わける */
   | { k: "split"; n: number }
   /** かくれた 数: n この うち show こ 見えて、のこりは はこの 下。はこを タッチすると 見える */
-  | { k: "hide"; n: number; show: number };
+  | { k: "hide"; n: number; show: number }
+  /** あと いくつで 10: 10の わくに ●が n こ。あいた ますを タッチして うめる */
+  | { k: "fill"; n: number }
+  /** かけ算の ひっ算を 1つずつ(b は 1けた か 2けた) */
+  | { k: "mul"; a: number; b: number }
+  /** わり算: n こを d 人に 1こずつ くばる(あまりも 見える) */
+  | { k: "share"; n: number; d: number }
+  /** 小数: 0.1Lを ふやして、1Lの ますに ためる */
+  | { k: "deci"; max?: number }
+  /** 円: コンパスの 開きを かえて かく。半径・直径を 見る */
+  | { k: "circle" };
 
 export type Exercise = {
   q: string;

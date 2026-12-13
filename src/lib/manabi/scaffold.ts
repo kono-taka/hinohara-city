@@ -22,6 +22,8 @@ export function helpFigure(ex: Exercise): Figure | undefined {
     const a = num(m[2]);
     if (n <= 20 && a <= n) return { k: "parts", n, show: a };
   }
+  // ●が a こ。あと いくつで 10こ?(10の わくの あいた ますを かぞえる)
+  if ((m = q.match(/●が (\d+)こ。あと いくつで 10こ/))) return { k: "tenframe", n: num(m[1]) };
   // a と b で いくつ
   if ((m = q.match(/^(\d+)と (\d+)で いくつ/))) {
     const a = num(m[1]);
@@ -103,7 +105,7 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
     case "frac":
       return "ぜんたいを いくつに わけたか(下の かず)と、色の ついた ぶん(上の かず)を かぞえよう。";
     case "place":
-      return "位ごとに 1つずつ 見て いこう。0の 位も わすれずに。";
+      return "位{くらい}ごとに 1つずつ 見て いこう。0の 位{くらい}も わすれずに。";
     case "scale":
       return "1めもりが いくつかを、さいしょに たしかめよう。";
     case "rect":
