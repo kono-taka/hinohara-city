@@ -16,7 +16,7 @@ export default function KanjiPage() {
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href="/manabi/kokugo1">1ねん こくご</Link><span>›</span><span>1ねんせいの かんじ</span></nav>
           <h1 className="mx-in">1ねんせいの かんじ 80じ</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>なかまごとに ならべたよ。かんじを おすと、よみかたや つかいかたが わかるよ。</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>なかまごとに ならべたよ。かんじを タッチすると、よみかたや つかいかたが わかるよ。</p>
         </div>
       </section>
       <div className="mx-wrap mx-kids" style={{ paddingTop: 32, paddingBottom: 64 }}>

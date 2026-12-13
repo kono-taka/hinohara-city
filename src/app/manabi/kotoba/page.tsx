@@ -5,7 +5,7 @@ import { SRC } from "@/lib/manabi/refs";
 
 export const metadata: Metadata = {
   title: "50おんひょう・ことばずかん",
-  description: "もじを おすと、その おとで はじまる ことばが 絵で たくさん でてくる 50音表。ひらがな・カタカナ・にごる おとも。",
+  description: "もじを タッチすると、その おとで はじまる ことばが 絵で たくさん でてくる 50音表。ひらがな・カタカナ・にごる おとも。",
 };
 
 export default function KotobaPage() {
@@ -17,7 +17,7 @@ export default function KotobaPage() {
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href="/manabi/kokugo1">1ねん こくご</Link><span>›</span><span>50おんひょう</span></nav>
           <h1 className="mx-in">50おんひょう・ことばずかん</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>もじを おすと、その おとで はじまる ことばが でて くるよ。ことばを おすと よみあげるよ。</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>もじを タッチすると、その おとで はじまる ことばが でて くるよ。ことばを タッチすると よみあげるよ。</p>
         </div>
       </section>
       <div className="mx-wrap mx-kids" style={{ paddingTop: 32, paddingBottom: 64 }}>
