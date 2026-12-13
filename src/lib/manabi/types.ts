@@ -108,7 +108,9 @@ export type PlayW =
   /** ものさしで 長さを はかる(テープの 長さを かえる) */
   | { k: "measure"; mm?: number }
   /** いくつと いくつ: おなじ 色の n この あいだを タッチして 2つに わける */
-  | { k: "split"; n: number };
+  | { k: "split"; n: number }
+  /** かくれた 数: n この うち show こ 見えて、のこりは はこの 下。はこを タッチすると 見える */
+  | { k: "hide"; n: number; show: number };
 
 export type Exercise = {
   q: string;

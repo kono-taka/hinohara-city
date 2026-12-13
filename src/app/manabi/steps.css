@@ -244,3 +244,4 @@
 .mx .pl-gap.on { border-color: var(--mx-subj); background: var(--mx-subj-soft); box-shadow: 0 4px 0 var(--mx-subj); }
 .mx .mn-dot.b { color: #3a5bff; }
 .mx .mn-dot.r { color: #ff5a4e; }
+.mx .pl-lid { cursor: pointer; transition: transform var(--mx-dur-3) var(--mx-ease-spring), opacity var(--mx-dur-3); }

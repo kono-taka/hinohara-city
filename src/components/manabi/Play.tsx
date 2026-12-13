@@ -270,6 +270,37 @@ function SplitPlay({ n }: { n: number }) {
   );
 }
 
+/* ---------- かくれた 数(はこを あけて たしかめる) ---------- */
+function HidePlay({ n, show }: { n: number; show: number }) {
+  const [open, setOpen] = useState(false);
+  const s = 52;
+  const hid = n - show;
+  const w = n * s + 8;
+  const bx = 4 + show * s - 4;
+  return (
+    <div className="pl">
+      <svg viewBox={`0 0 ${w} ${s + 40}`} width="100%" style={{ maxWidth: w }} role="img" aria-label={open ? `はこの 中に ${hid}こ` : `${show}こ 見えて いる`}>
+        {Array.from({ length: n }, (_, i) => (
+          <circle key={i} cx={4 + s / 2 + i * s} cy={32 + s / 2} r={s * 0.36} fill={i < show ? C1 : C2} stroke={INK} strokeWidth={2.5} />
+        ))}
+        <g className="pl-lid" style={{ transform: open ? "translateY(-40px)" : "none", opacity: open ? 0.25 : 1 }} onClick={() => setOpen((o) => !o)}>
+          <rect x={bx} y={22} width={hid * s + 8} height={s + 14} rx={10} fill={SUN} stroke={INK} strokeWidth={2.5} />
+          <text x={bx + (hid * s + 8) / 2} y={22 + (s + 14) / 2 + 8} textAnchor="middle" fontSize={24} fontWeight={900} fill={INK}>?</text>
+        </g>
+      </svg>
+      <p className="pl-eq"><b>ぜんぶで {n}こ</b></p>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide" onClick={() => setOpen((o) => !o)}>{open ? "はこを しめる" : "はこを あける"}</button>
+      </div>
+      {open ? (
+        <Line who="noppy" face="surprise">はこの 中に {hid}こ あった! {n}は {show}と {hid}。</Line>
+      ) : (
+        <Line who="harasensei">はこの 中に いくつ かくれて いるかな。よそうしてから、はこを あけて みよう。</Line>
+      )}
+    </div>
+  );
+}
+
 export default function Play({ w }: { w: PlayW }) {
   switch (w.k) {
     case "array": return <ArrayPlay a={w.a} b={w.b} max={w.max} />;
@@ -278,5 +309,6 @@ export default function Play({ w }: { w: PlayW }) {
     case "hissan": return <HissanPlay a={w.a} b={w.b} op={w.op} />;
     case "measure": return <MeasurePlay mm={w.mm} />;
     case "split": return <SplitPlay n={w.n} />;
+    case "hide": return <HidePlay n={w.n} show={w.show} />;
   }
 }

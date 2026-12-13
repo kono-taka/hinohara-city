@@ -137,9 +137,11 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かくれた ●を かぞえる",
         body: [
-          { t: "p", text: "ぜんぶで 6こ。あおい ●が 4こ みえて いて、てんてんの ○は かくれて いる ぶん。" },
+          { t: "say", who: "noppy", face: "think", text: "ぜんぶで 6こ。でも 4こしか 見えないよ。のこりは どこ?" },
+          { t: "play", w: { k: "hide", n: 6, show: 4 } },
+          { t: "p", text: "これからは、はこの 中の ぶんを てんてんの ○で かくよ。" },
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "6は 4と 2" },
-          { t: "say", who: "harasensei", name: "はら先生", text: "てんてんの ○を ゆびで かぞえれば こたえが わかるよ。むずかしい けいさんは いらないよ。" },
+          { t: "say", who: "harasensei", text: "てんてんの ○を ゆびで さして かぞえよう。" },
         ],
         check: q("7は 5と いくつ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
       },
