@@ -139,7 +139,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         body: [
           { t: "say", who: "noppy", face: "think", text: "ぜんぶで 6こ。でも 4こしか 見{み}えないよ。のこりは どこ?" },
           { t: "play", w: { k: "hide", n: 6, show: 4 } },
-          { t: "p", text: "これからは、はこの 中{なか}の 文{ぶん}を てんてんの ○で 書{か}くよ。" },
+          { t: "p", text: "これからは、はこの 中{なか}に かくれた ●を、てんてんの ○で 書{か}くよ。" },
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "6は 4と 2" },
           { t: "say", who: "harasensei", text: "てんてんの ○を ゆびで さして 数{かぞ}えよう。" },
         ],

@@ -276,22 +276,22 @@ export function BarGraph({ cols, unit = "", max, tick = 1, pick }: { cols: { lab
   const cw = 56;
   const left = 44;
   const w = left + cols.length * cw + 12;
-  const y = (v: number) => 14 + H - (H * v) / top;
+  const y = (v: number) => 22 + H - (H * v) / top;
   const ticks = Math.round(top / tick);
   const labelEvery = ticks > 10 ? Math.ceil(ticks / 5) : 1;
   return (
-    <svg {...svgProps(w, H + 50, `ぼうグラフ(${unit})`)}>
+    <svg {...svgProps(w, H + 58, `ぼうグラフ(${unit})`)}>
       {Array.from({ length: ticks + 1 }, (_, i) => (
         <g key={i}>
           <line x1={left} x2={w - 8} y1={y(i * tick)} y2={y(i * tick)} stroke={LINE} strokeWidth={i === 0 ? 2 : 1} />
           {i % labelEvery === 0 && <text x={left - 6} y={y(i * tick) + 5} textAnchor="end" fontSize={13} fill={INK}>{fmt(i * tick)}</text>}
         </g>
       ))}
-      {unit && <text x={4} y={10} fontSize={12} fill={INK}>({unit})</text>}
+      {unit && <text x={4} y={14} fontSize={12} fill={INK}>({unit})</text>}
       {cols.map((c, i) => (
-        <T key={i} v={c.label} pick={pick} box={[left + i * cw + 4, 4, cw - 8, H + 44]}>
-          <rect x={left + i * cw + 12} y={y(c.n)} width={cw - 24} height={14 + H - y(c.n)} fill={C1} stroke={INK} strokeWidth={2} />
-          <text x={left + i * cw + cw / 2} y={H + 36} textAnchor="middle" fontSize={14} fontWeight={700} fill={INK}>{c.label}</text>
+        <T key={i} v={c.label} pick={pick} box={[left + i * cw + 4, 12, cw - 8, H + 44]}>
+          <rect x={left + i * cw + 12} y={y(c.n)} width={cw - 24} height={22 + H - y(c.n)} fill={C1} stroke={INK} strokeWidth={2} />
+          <text x={left + i * cw + cw / 2} y={H + 44} textAnchor="middle" fontSize={14} fontWeight={700} fill={INK}>{c.label}</text>
         </T>
       ))}
     </svg>
