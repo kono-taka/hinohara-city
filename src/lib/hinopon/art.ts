@@ -57,8 +57,6 @@ function eyes(face: Face, ink: string, f: FaceAt) {
   const s = (w: number) => stroke(ink, w);
   const up = (x: number) => `<path d="M${x - 2.5} ${y + 0.9}Q${x} ${y - 2.8} ${x + 2.5} ${y + 0.9}" fill="none" ${s(2.4)}/>`; // ^
   const down = (x: number) => `<path d="M${x - 2.5} ${y - 0.6}Q${x} ${y + 2.2} ${x + 2.5} ${y - 0.6}" fill="none" ${s(2.4)}/>`; // ‿
-  const gt = (x: number) => `<path d="M${x - 2} ${y - 2.2}L${x + 2} ${y}L${x - 2} ${y + 2.2}" fill="none" ${s(2.4)}/>`; // >
-  const lt = (x: number) => `<path d="M${x + 2} ${y - 2.2}L${x - 2} ${y}L${x + 2} ${y + 2.2}" fill="none" ${s(2.4)}/>`; // <
   const flat = (x: number) => `<path d="M${x - 2.5} ${y + 0.6}Q${x} ${y + 1.4} ${x + 2.5} ${y + 0.6}" fill="none" ${s(2.2)}/>`;
   const dot = (x: number, rr = r, ox = 0, oy = 0) =>
     `<circle cx="${x + ox}" cy="${y + oy}" r="${rr}" fill="${ink}"/><circle cx="${x + ox + rr * 0.36}" cy="${y + oy - rr * 0.38}" r="${rr * 0.38}" fill="#fff"/>`;
@@ -66,8 +64,10 @@ function eyes(face: Face, ink: string, f: FaceAt) {
   switch (face) {
     case "happy":
       return up(lx) + up(rx);
-    case "laugh":
-      return gt(lx) + lt(rx);
+    case "laugh": { // ∩∩ 大きく つむった笑い目(><は泣きにも見えるので使わない)
+      const arc = (x: number) => `<path d="M${x - 3} ${y + 1.4}C${x - 2.4} ${y - 3.2} ${x + 2.4} ${y - 3.2} ${x + 3} ${y + 1.4}" fill="none" ${s(2.6)}/>`;
+      return arc(lx) + arc(rx);
+    }
     case "wink":
       return `<g class="hp-eyes">${dot(lx, r * 1.1)}</g>` + up(rx);
     case "proud":
@@ -154,8 +154,10 @@ function faceExtras(face: Face, f: FaceAt) {
   switch (face) {
     case "sad":
       return tear(f.lx) + tear(f.rx);
-    case "laugh": // うれしなみだ
-      return `<path d="M${f.lx - 3.8} ${f.y - 1.4}c-0.8 1 -1.2 1.8 -1.2 2.4a1.2 1.2 0 0 0 2.4 0c0 -0.6 -0.4 -1.4 -1.2 -2.4z" fill="#9fdcff" stroke="#4a90c8" stroke-width="0.8"/><path d="M${f.rx + 3.8} ${f.y - 1.4}c-0.8 1 -1.2 1.8 -1.2 2.4a1.2 1.2 0 0 0 2.4 0c0 -0.6 -0.4 -1.4 -1.2 -2.4z" fill="#9fdcff" stroke="#4a90c8" stroke-width="0.8"/>`;
+    case "laugh": { // 顔の横に 笑いの線(なみだに見えないよう、あたたかい色の短い線)
+      const c = "#f08a3c";
+      return `<path d="M${f.lx - 7} ${f.y - 7.4}l-2 -2.2M${f.lx - 8.2} ${f.y - 3.6}l-2.8 -0.6M${f.rx + 7} ${f.y - 7.4}l2 -2.2M${f.rx + 8.2} ${f.y - 3.6}l2.8 -0.6" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/>`;
+    }
     case "shy": {
       const hatch = (x: number) => `<path d="M${x - 2.2} ${f.y + 5}l1.2 -1.8M${x} ${f.y + 5}l1.2 -1.8M${x + 2.2} ${f.y + 5}l1.2 -1.8" fill="none" stroke="#e8574a" stroke-width="1" stroke-linecap="round"/>`;
       return hatch(f.lx - 4.2) + hatch(f.rx + 3.4);
