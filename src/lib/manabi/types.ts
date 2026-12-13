@@ -36,7 +36,13 @@ export type Figure =
   /** はこ・つつ・ボールの形 */
   | { k: "solids"; items: ("hako" | "saikoro" | "tsutsu" | "ball")[] }
   /** いろいた(三角)のならべ方 */
-  | { k: "tiles"; cells: [number, number, number][] };
+  | { k: "tiles"; cells: [number, number, number][] }
+  /** ぜんぶで n こ。show こ見えていて、のこりは からっぽの ○(かくれている ぶん。数えれば こたえ) */
+  | { k: "parts"; n: number; show: number }
+  /** くりあがり: a と b。b を 10のわくの すきまに うつして「10と いくつ」に する */
+  | { k: "make10"; a: number; b: number }
+  /** くりさがり: n(10と いくつ)から minus を 10の まとまりから とる */
+  | { k: "break10"; n: number; minus: number };
 
 export type Block =
   | { t: "p"; text: string }
@@ -62,6 +68,29 @@ export type Exercise = {
   choices?: string[];
   /** こたえが 1つで ない とい(どれを えらんでも よい。どうとく など) */
   open?: boolean;
+  /** だんかい。1=図を見れば わかる、2=図が すこし、3=かずだけ(まちがえたら 図が出る) */
+  lv?: 1 | 2 | 3;
+  /** まちがえた ときの ヒント(なければ 図に あわせた ヒントを出す) */
+  hint?: string;
+  /** まちがえた ときに 出す たすけの図(なければ しきから つくる) */
+  help?: Figure;
+  /** こたえを 見た ときの かんがえかた */
+  why?: string;
+};
+
+/** ステップ: 1つの ことだけを まなび、すぐ 1もん たしかめる */
+export type Step = {
+  title: string;
+  body: Block[];
+  check?: Exercise;
+};
+
+/** 教える人へ(先生・おうちのかた)。だれが教えても 同じ順で すすめられるように */
+export type Teach = {
+  /** すすめかた(声かけの台本)。じゅんばんに */
+  flow: string[];
+  /** つまずき → 手だて */
+  stuck: [string, string][];
 };
 
 /** あそんで まなぶ(ミニゲーム) */
@@ -110,6 +139,10 @@ export type Unit = {
   think?: string[];
   /** あそんで まなぶ */
   game?: { title: string; game: Game };
+  /** すこしずつ やってみよう(ステップ) */
+  steps?: Step[];
+  /** 教える人へ */
+  teach?: Teach;
 };
 
 export type Course = {
