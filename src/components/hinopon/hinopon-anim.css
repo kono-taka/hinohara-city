@@ -1,0 +1,123 @@
+/*
+ * ひのぽんと なかまたち の アニメーション(体の動き+表情の切りかえ)。
+ * 構造: svg.hp-anim.hp-anim--<id> > g.hp-anim-body > g.hp-layer.hp-a-<id>-<番号>(表情ごとの絵)
+ * 腕は .hp-arm-l / .hp-arm-r(肩を軸に回す)。動きを減らす設定では、最後の表情で止める。
+ */
+.hp-anim { overflow: visible; display: inline-block; flex-shrink: 0; --hp-dur: 1.6s; }
+.hp-anim .hp-anim-body { transform-box: fill-box; transform-origin: 50% 100%; }
+.hp-anim .hp-arm-l { transform-box: fill-box; transform-origin: 85% 15%; }
+.hp-anim .hp-arm-r { transform-box: fill-box; transform-origin: 15% 15%; }
+.hp-anim .hp-layer { opacity: 0; }
+.hp-anim .hp-layer:first-child { opacity: 1; }
+.hp-anim .hp-anim-body,
+.hp-anim .hp-layer,
+.hp-anim .hp-arm-l,
+.hp-anim .hp-arm-r,
+.hp-anim .hp-mark { animation-duration: var(--hp-dur); animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.hp-anim .hp-mark { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* ---------- わらう(laugh) ----------
+ * にっこり → 大わらいに変わり、ぴょんぴょん2回はねて、うでをバンザイ。最後は くすくす ゆれる */
+.hp-anim--laugh .hp-anim-body { animation-name: hp-laugh-body; }
+.hp-anim--laugh .hp-a-laugh-0 { animation-name: hp-laugh-f0; }
+.hp-anim--laugh .hp-a-laugh-1 { animation-name: hp-laugh-f1; }
+.hp-anim--laugh .hp-arm-l { animation-name: hp-laugh-arm-l; }
+.hp-anim--laugh .hp-arm-r { animation-name: hp-laugh-arm-r; }
+.hp-anim--laugh .hp-mark { animation-name: hp-laugh-mark; }
+@keyframes hp-laugh-f0 { 0%, 14% { opacity: 1; } 15%, 92% { opacity: 0; } 93%, 100% { opacity: 1; } }
+@keyframes hp-laugh-f1 { 0%, 14% { opacity: 0; } 15%, 92% { opacity: 1; } 93%, 100% { opacity: 0; } }
+@keyframes hp-laugh-body {
+  0% { transform: translateY(0) scale(1, 1) rotate(0); }
+  10% { transform: translateY(0) scale(1.08, 0.9) rotate(0); }
+  22% { transform: translateY(-14%) scale(0.94, 1.08) rotate(-4deg); }
+  32% { transform: translateY(0) scale(1.08, 0.9) rotate(0); }
+  44% { transform: translateY(-10%) scale(0.96, 1.05) rotate(4deg); }
+  54% { transform: translateY(0) scale(1.05, 0.94) rotate(0); }
+  62% { transform: translateY(0) scale(1, 1) rotate(-3deg); }
+  70% { transform: translateY(0) scale(1, 1) rotate(3deg); }
+  78% { transform: translateY(0) scale(1, 1) rotate(-3deg); }
+  86% { transform: translateY(0) scale(1, 1) rotate(2deg); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0); }
+}
+@keyframes hp-laugh-arm-l {
+  0%, 8% { transform: rotate(0); }
+  20% { transform: rotate(110deg); }
+  32% { transform: rotate(80deg); }
+  44% { transform: rotate(120deg); }
+  56% { transform: rotate(90deg); }
+  66%, 80% { transform: rotate(40deg); }
+  73% { transform: rotate(60deg); }
+  94%, 100% { transform: rotate(0); }
+}
+@keyframes hp-laugh-arm-r {
+  0%, 8% { transform: rotate(0); }
+  20% { transform: rotate(-110deg); }
+  32% { transform: rotate(-80deg); }
+  44% { transform: rotate(-120deg); }
+  56% { transform: rotate(-90deg); }
+  66%, 80% { transform: rotate(-40deg); }
+  73% { transform: rotate(-60deg); }
+  94%, 100% { transform: rotate(0); }
+}
+@keyframes hp-laugh-mark {
+  0%, 15% { transform: translateY(0) scale(0); }
+  25% { transform: translateY(-20%) scale(1.2) rotate(-10deg); }
+  45% { transform: translateY(-40%) scale(1) rotate(10deg); }
+  70% { transform: translateY(-60%) scale(1) rotate(-8deg); }
+  90%, 100% { transform: translateY(-80%) scale(0.6); opacity: 0; }
+}
+
+/* ---------- なく(cry) ----------
+ * こまり顔でしゅんと ちぢむ → 滝なみだで「うわーん」と上を向き、しゃくりあげて体が小きざみにゆれる。
+ * うでは じたばた。最後は しゅんと もどる */
+.hp-anim--cry .hp-anim-body { animation-name: hp-cry-body; }
+.hp-anim--cry .hp-a-cry-0 { animation-name: hp-cry-f0; }
+.hp-anim--cry .hp-a-cry-1 { animation-name: hp-cry-f1; }
+.hp-anim--cry .hp-arm-l { animation-name: hp-cry-arm-l; }
+.hp-anim--cry .hp-arm-r { animation-name: hp-cry-arm-r; }
+@keyframes hp-cry-f0 { 0%, 17% { opacity: 1; } 18%, 87% { opacity: 0; } 88%, 100% { opacity: 1; } }
+@keyframes hp-cry-f1 { 0%, 17% { opacity: 0; } 18%, 87% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes hp-cry-body {
+  0% { transform: translateY(0) scale(1, 1) rotate(0); }
+  12% { transform: translateY(0) scale(1.04, 0.92) rotate(0); }
+  20% { transform: translateY(-6%) scale(0.95, 1.08) rotate(0); }
+  26% { transform: translateY(0) scale(1.03, 0.95) rotate(-2deg); }
+  32% { transform: translateY(-3%) scale(0.98, 1.03) rotate(2deg); }
+  38% { transform: translateY(0) scale(1.03, 0.95) rotate(-2deg); }
+  44% { transform: translateY(-3%) scale(0.98, 1.03) rotate(2deg); }
+  50% { transform: translateY(0) scale(1.03, 0.95) rotate(-2deg); }
+  56% { transform: translateY(-3%) scale(0.98, 1.03) rotate(2deg); }
+  62% { transform: translateY(0) scale(1.03, 0.95) rotate(-1deg); }
+  68% { transform: translateY(-2%) scale(0.99, 1.02) rotate(1deg); }
+  76% { transform: translateY(0) scale(1.02, 0.96) rotate(0); }
+  90% { transform: translateY(0) scale(1.04, 0.93) rotate(0); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0); }
+}
+@keyframes hp-cry-arm-l {
+  0%, 10% { transform: rotate(0); }
+  20% { transform: rotate(70deg); }
+  26% { transform: rotate(35deg); }
+  32% { transform: rotate(75deg); }
+  38% { transform: rotate(35deg); }
+  44% { transform: rotate(75deg); }
+  50% { transform: rotate(35deg); }
+  56% { transform: rotate(65deg); }
+  66% { transform: rotate(30deg); }
+  80%, 100% { transform: rotate(0); }
+}
+@keyframes hp-cry-arm-r {
+  0%, 10% { transform: rotate(0); }
+  20% { transform: rotate(-35deg); }
+  26% { transform: rotate(-75deg); }
+  32% { transform: rotate(-35deg); }
+  38% { transform: rotate(-75deg); }
+  44% { transform: rotate(-35deg); }
+  50% { transform: rotate(-70deg); }
+  56% { transform: rotate(-35deg); }
+  66% { transform: rotate(-60deg); }
+  80%, 100% { transform: rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-anim .hp-anim-body, .hp-anim .hp-layer, .hp-anim .hp-arm-l, .hp-anim .hp-arm-r, .hp-anim .hp-mark { animation: none !important; }
+}

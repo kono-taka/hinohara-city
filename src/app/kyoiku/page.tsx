@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "教育・文化", description: "市立小中学校・保育所・認定こども園・生涯学習・図書館・スポーツなど、日野原市の教育・文化に関する情報をご案内します。" };
 
 const schools = [
@@ -36,7 +37,7 @@ export default function KyoikuPage() {
           >
             <div style={{ fontWeight: "bold", fontSize: 16, color: "#1a6e5a" }}>ひのはら まなび（だれでも学べるWeb教科書）</div>
             <div style={{ fontSize: 13, lineHeight: 1.8, marginTop: 4 }}>
-              市がつくるWeb教科書を、無料・登録不要で公開しています。まずは「1ねん さんすう」全20単元から。（試作版）
+              市がつくるWeb学習教材を、無料・登録不要で公開しています。小学1年の7教科（国語・算数・生活・音楽・図画工作・体育・道徳）に対応しています。（試作版）
             </div>
           </Link>
 
@@ -90,7 +91,7 @@ export default function KyoikuPage() {
                 ].map((f, i) => (
                   <div key={i} style={{ padding: "8px 12px", borderBottom: "1px solid #e8edf4", fontSize: 12 }}>
                     <div style={{ fontWeight: "bold" }}><a href="/kyoiku/hoiku">{f.name}</a></div>
-                    <div style={{ color: "#666", marginTop: 2 }}>{f.type}　{f.address}　☎ {f.tel}</div>
+                    <div style={{ color: "#666", marginTop: 2 }}>{f.type}　{f.address}　<Glyph name="phone" /> {f.tel}</div>
                   </div>
                 ))}
               </div>
@@ -118,8 +119,8 @@ export default function KyoikuPage() {
           <div className="section-title">生涯学習・文化活動</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff", marginBottom: 16 }}>
             {[
-              { label: "市立中央図書館", href: "/kyoiku/toshokan", desc: "蔵書約14万冊。月曜休館。インターネット端末・複写サービスあり。☎ 0100-88-4500" },
-              { label: "市民文化センター（ホール・会議室）", href: "/shisetsu/bunka-center", desc: "大ホール800席・中ホール250席。各種公演・市民活動に。☎ 0100-88-3800" },
+              { label: "市立中央図書館", href: "/kyoiku/toshokan", desc: "蔵書約14万冊。月曜休館。インターネット端末・複写サービスあり。 電話 0100-88-4500" },
+              { label: "市民文化センター（ホール・会議室）", href: "/shisetsu/bunka-center", desc: "大ホール800席・中ホール250席。各種公演・市民活動に。 電話 0100-88-3800" },
               { label: "生涯学習センター（まなびの館）", href: "/kyoiku/shogaigakushu", desc: "各種講座・サークル活動の拠点。陶芸室・音楽室・調理実習室あり。" },
               { label: "日野原市歴史民俗資料館", href: "/shisetsu/rekishi-shiryokan", desc: "縄文〜近代の地域の歴史を展示。下原遺跡出土品の常設展示。入館300円。" },
               { label: "青少年育成・子どもの居場所づくり", href: "/kyoiku/shogaigakushu", desc: "放課後子供教室・青少年センター・ジュニアリーダー養成事業。" },
@@ -135,7 +136,7 @@ export default function KyoikuPage() {
           <div className="section-title">スポーツ振興</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
             {[
-              { label: "市総合体育館・屋内プールの利用", href: "/kyoiku/sport", desc: "利用料・予約方法・各種スポーツ教室のご案内。☎ 0100-53-0010" },
+              { label: "市総合体育館・屋内プールの利用", href: "/kyoiku/sport", desc: "利用料・予約方法・各種スポーツ教室のご案内。 電話 0100-53-0010" },
               { label: "市民グラウンド・野球場・テニスコート", href: "/kyoiku/sport", desc: "各施設の予約方法と利用料金。" },
               { label: "ひのはらスポーツクラブ（総合型地域SC）", href: "/kyoiku/sport", desc: "子どもから高齢者まで、30種類以上の教室・チームが活動中。" },
               { label: "令和8年度 市民体育祭（10月12日開催予定）", href: "/kyoiku/sport", desc: "参加チーム・種目の申込は8月1日から受付。" },

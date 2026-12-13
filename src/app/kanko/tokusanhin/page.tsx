@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市の特産品" };
 
 export default function TokusanhinPage() {
@@ -22,7 +23,7 @@ export default function TokusanhinPage() {
 
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "10px 0 6px", borderBottom: "1px solid #ddd", paddingBottom: 4 }}>びわ（ぽんなわびわ・房州びわ）</h3>
             <div style={{ background: "#fffbe8", border: "1px solid #e8c840", padding: "8px 12px", fontSize: 12, marginBottom: 8, lineHeight: 1.7 }}>
-              <strong>🏆 ぽんなわびわ</strong>　令和4年「千葉県地理的表示推奨産品」認定。市内旧本縄地区（ほんなわ→ぽんなわ）に江戸時代末期から伝わる希少な在来品種。糖度15〜17度・大玉（1個90〜120g）・皮薄で種小さく食べやすいのが特徴。一般的な房州びわより2週間ほど早い5月上旬〜下旬が旬。生産農家14戸・年産約3.8トン。ふるさと納税の返礼品でも人気No.1。
+              <strong><Glyph name="trophy" /> ぽんなわびわ</strong>　令和4年「千葉県地理的表示推奨産品」認定。市内旧本縄地区（ほんなわ→ぽんなわ）に江戸時代末期から伝わる希少な在来品種。糖度15〜17度・大玉（1個90〜120g）・皮薄で種小さく食べやすいのが特徴。一般的な房州びわより2週間ほど早い5月上旬〜下旬が旬。生産農家14戸・年産約3.8トン。ふるさと納税の返礼品でも人気No.1。
             </div>
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>温暖な房総丘陵の気候が育む、甘みと香りが豊かなびわ。千葉県は全国第2位のびわ産地で、千葉県南部が中心産地です。日野原市では「ぽんなわびわ（5月）」に続き「房州早生（6月）」まで長い旬を楽しめます。収穫期には観光農園でのびわ狩り体験も人気です。毎年6月中旬に「日野原びわまつり」を開催しています。</p>
 
@@ -50,19 +51,19 @@ export default function TokusanhinPage() {
                   <td><strong>道の駅「ひのはら原野」</strong></td>
                   <td>原野字上原1234（国道410号沿い）</td>
                   <td>9:00〜18:00（冬季〜17:00）火定休</td>
-                  <td>☎0100-58-7700</td>
+                  <td><Glyph name="phone" />0100-58-7700</td>
                 </tr>
                 <tr>
                   <td>中央直売所「みのりの里」</td>
                   <td>中央3丁目5-2</td>
                   <td>8:00〜12:00（土日のみ）</td>
-                  <td>☎0100-88-9900</td>
+                  <td><Glyph name="phone" />0100-88-9900</td>
                 </tr>
                 <tr>
                   <td>白嶺農産物直売所</td>
                   <td>白嶺字里255</td>
                   <td>9:00〜16:00（6〜10月のみ）</td>
-                  <td>☎0100-56-4455</td>
+                  <td><Glyph name="phone" />0100-56-4455</td>
                 </tr>
               </tbody>
             </table>
@@ -81,7 +82,7 @@ export default function TokusanhinPage() {
                 <tr><th>事業者名</th><th>主な商品</th><th>見学・直売</th></tr>
               </thead>
               <tbody>
-                <tr><td>ひのはら味噌工房</td><td>白嶺こうじ味噌・減塩味噌・麦味噌</td><td>直売あり（要事前連絡）☎0100-55-1188</td></tr>
+                <tr><td>ひのはら味噌工房</td><td>白嶺こうじ味噌・減塩味噌・麦味噌</td><td>直売あり（要事前連絡）<Glyph name="phone" />0100-55-1188</td></tr>
                 <tr><td>日野原農産加工所</td><td>煎り落花生・落花生バター・落花生油</td><td>工場直売所（月〜土 9:00〜17:00）</td></tr>
                 <tr><td>白嶺乳業（株）</td><td>白嶺牛乳・ヨーグルト・バター・チーズ</td><td>牧場見学・直売（土日のみ）</td></tr>
                 <tr><td>高原菓子工房「ひのはら堂」</td><td>びわゼリー・落花生まんじゅう・地酒ケーキ</td><td>市内2店舗にて販売</td></tr>

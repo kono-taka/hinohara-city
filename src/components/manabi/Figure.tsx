@@ -23,6 +23,53 @@ function svgProps(w: number, h: number, label: string) {
   };
 }
 
+/* ---------- タッチで えらぶ ---------- */
+/** 図の中を タッチして こたえる ときの しくみ。pick が なければ ふつうの 図 */
+export type Pick = { value: string | null; on: (v: string) => void; result?: "ok" | "ng" | null };
+/** 絵の なまえ(こたえの ことばと そろえる) */
+export const ICON_NAME: Partial<Record<IllustName, string>> = {
+  dog: "いぬ", cat: "ねこ", rabbit: "うさぎ", bear: "くま", panda: "パンダ", pig: "ぶた",
+  fish: "さかな", onigiri: "おにぎり", flower: "はな", apple: "りんご", banana: "バナナ", candy: "あめ", orange: "みかん",
+};
+export const SOLID_NAME = { hako: "はこの かたち", saikoro: "はこの かたち", tsutsu: "つつの かたち", ball: "ボールの かたち" } as const;
+
+/** この 図で タッチして えらべる こたえ */
+export function pickValues(fig: Fig): string[] {
+  switch (fig.k) {
+    case "match": return ["うえ", "した"];
+    case "bars": case "cups": case "grid": return fig.items.map((i) => i.label);
+    case "graph": return fig.cols.map((c) => ICON_NAME[c.icon] ?? "");
+    case "row": return fig.items.map((i) => ICON_NAME[i] ?? "");
+    case "solids": return fig.items.map((i) => SOLID_NAME[i]);
+    default: return [];
+  }
+}
+
+function T({ v, pick, children, box }: { v: string; pick?: Pick; children: React.ReactNode; box: [number, number, number, number] }) {
+  if (!pick) return <g>{children}</g>;
+  const on = pick.value === v;
+  const state = on ? pick.result ?? "" : "";
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={v}
+      aria-pressed={on}
+      className={`fg-tap ${on ? "on" : ""} ${state}`}
+      onClick={() => pick.on(v)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pick.on(v);
+        }
+      }}
+    >
+      <rect className="fg-hit" x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx={12} />
+      {children}
+    </g>
+  );
+}
+
 function Dots({ n, cols = 5 }: { n: number; cols?: number }) {
   const rows = Math.max(1, Math.ceil(n / cols));
   const w = Math.max(1, Math.min(n, cols)) * S + 8;
@@ -74,7 +121,7 @@ function Take({ n, minus }: { n: number; minus: number }) {
   );
 }
 
-function Match({ top, bottom }: { top: number; bottom: number }) {
+function Match({ top, bottom, pick }: { top: number; bottom: number; pick?: Pick }) {
   const n = Math.max(top, bottom);
   const w = n * S + 8;
   const h = S * 3;
@@ -83,12 +130,16 @@ function Match({ top, bottom }: { top: number; bottom: number }) {
       {Array.from({ length: Math.min(top, bottom) }, (_, i) => (
         <line key={`l${i}`} x1={4 + S / 2 + i * S} y1={S / 2 + R} x2={4 + S / 2 + i * S} y2={S * 2.5 - R} stroke={LINE} strokeWidth={2} />
       ))}
-      {Array.from({ length: top }, (_, i) => (
-        <circle key={`t${i}`} cx={4 + S / 2 + i * S} cy={S / 2} r={R} fill={C1} stroke={INK} strokeWidth={2} />
-      ))}
-      {Array.from({ length: bottom }, (_, i) => (
-        <circle key={`b${i}`} cx={4 + S / 2 + i * S} cy={S * 2.5} r={R} fill={C2} stroke={INK} strokeWidth={2} />
-      ))}
+      <T v="うえ" pick={pick} box={[0, 0, top * S + 8, S]}>
+        {Array.from({ length: top }, (_, i) => (
+          <circle key={`t${i}`} cx={4 + S / 2 + i * S} cy={S / 2} r={R} fill={C1} stroke={INK} strokeWidth={2} />
+        ))}
+      </T>
+      <T v="した" pick={pick} box={[0, S * 2, bottom * S + 8, S]}>
+        {Array.from({ length: bottom }, (_, i) => (
+          <circle key={`b${i}`} cx={4 + S / 2 + i * S} cy={S * 2.5} r={R} fill={C2} stroke={INK} strokeWidth={2} />
+        ))}
+      </T>
     </svg>
   );
 }
@@ -178,7 +229,7 @@ function Clock({ h, m }: { h: number; m: number }) {
   );
 }
 
-function Bars({ items, unit }: { items: { label: string; len: number }[]; unit?: boolean }) {
+function Bars({ items, unit, pick }: { items: { label: string; len: number }[]; unit?: boolean; pick?: Pick }) {
   const u = 26;
   const lw = 40;
   const max = Math.max(...items.map((i) => i.len));
@@ -188,6 +239,7 @@ function Bars({ items, unit }: { items: { label: string; len: number }[]; unit?:
       <line x1={lw} y1={0} x2={lw} y2={items.length * 40} stroke={INK} strokeWidth={2} />
       {items.map((it, i) => (
         <g key={i} transform={`translate(0,${4 + i * 40})`}>
+          <T v={it.label} pick={pick} box={[0, 2, lw + it.len * u + 6, 30]}>
           <text x={lw - 10} y={22} textAnchor="end" fontSize={18} fill={INK}>
             {it.label}
           </text>
@@ -196,6 +248,7 @@ function Bars({ items, unit }: { items: { label: string; len: number }[]; unit?:
             Array.from({ length: it.len - 1 }, (_, k) => (
               <line key={k} x1={lw + (k + 1) * u} x2={lw + (k + 1) * u} y1={6} y2={28} stroke="#fff" strokeWidth={2} />
             ))}
+          </T>
         </g>
       ))}
     </svg>
@@ -236,22 +289,22 @@ function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: numbe
   );
 }
 
-function Row({ items, mark = [] }: { items: IllustName[]; mark?: number[] }) {
+function Row({ items, mark = [], pick }: { items: IllustName[]; mark?: number[]; pick?: Pick }) {
   const s = 52;
   const w = items.length * s + 8;
   return (
     <svg {...svgProps(w, s + 8, `${items.length}こ ならんで いる`)}>
       {items.map((it, i) => (
-        <g key={i}>
+        <T key={i} v={ICON_NAME[it] ?? it} pick={pick} box={[4 + i * s, 2, s - 4, s + 4]}>
           {mark.includes(i) && <rect x={4 + i * s} y={2} width={s - 4} height={s + 4} rx={12} fill="#ffd23f" stroke={INK} strokeWidth={2.5} />}
           <IllustAt name={it} x={4 + i * s + 2} y={6} size={s - 8} />
-        </g>
+        </T>
       ))}
     </svg>
   );
 }
 
-function Graph({ cols }: { cols: { icon: IllustName; n: number }[] }) {
+function Graph({ cols, pick }: { cols: { icon: IllustName; n: number }[]; pick?: Pick }) {
   const s = 40;
   const max = Math.max(...cols.map((c) => c.n));
   const w = cols.length * (s + 8) + 8;
@@ -261,6 +314,7 @@ function Graph({ cols }: { cols: { icon: IllustName; n: number }[] }) {
       <line x1={4} x2={w - 4} y1={max * s + 4} y2={max * s + 4} stroke={INK} strokeWidth={2} />
       {cols.map((c, ci) => (
         <g key={ci} transform={`translate(${8 + ci * (s + 8)},0)`}>
+          <T v={ICON_NAME[c.icon] ?? c.icon} pick={pick} box={[-3, 0, s + 6, h - 2]}>
           {Array.from({ length: c.n }, (_, i) => (
             <g key={i}>
               <rect x={0} y={4 + (max - 1 - i) * s} width={s} height={s} fill="#fff" stroke={LINE} />
@@ -268,13 +322,14 @@ function Graph({ cols }: { cols: { icon: IllustName; n: number }[] }) {
             </g>
           ))}
           <IllustAt name={c.icon} x={3} y={max * s + 8} size={s - 6} />
+          </T>
         </g>
       ))}
     </svg>
   );
 }
 
-function Cups({ items }: { items: { label: string; level: number; cap?: number }[] }) {
+function Cups({ items, pick }: { items: { label: string; level: number; cap?: number }[]; pick?: Pick }) {
   const cw = 70;
   const ch = 110;
   const w = items.length * (cw + 30) + 10;
@@ -285,20 +340,20 @@ function Cups({ items }: { items: { label: string; level: number; cap?: number }
         const x = 10 + i * (cw + 30);
         const fh = (ch * it.level) / cap;
         return (
-          <g key={i}>
+          <T key={i} v={it.label} pick={pick} box={[x - 8, 2, cw + 16, ch + 38]}>
             <rect x={x} y={10 + ch - fh} width={cw} height={fh} fill="#9cc9e6" />
             <path d={`M${x} 10v${ch}h${cw}v${-ch}`} fill="none" stroke={INK} strokeWidth={3} />
             <text x={x + cw / 2} y={ch + 34} textAnchor="middle" fontSize={18} fill={INK}>
               {it.label}
             </text>
-          </g>
+          </T>
         );
       })}
     </svg>
   );
 }
 
-function Grid({ items }: { items: { label: string; w: number; h: number }[] }) {
+function Grid({ items, pick }: { items: { label: string; w: number; h: number }[]; pick?: Pick }) {
   const c = 24;
   const maxH = Math.max(...items.map((i) => i.h));
   const offsets = items.map((_, i) => 8 + items.slice(0, i).reduce((a, it) => a + it.w * c + 30, 0));
@@ -306,12 +361,14 @@ function Grid({ items }: { items: { label: string; w: number; h: number }[] }) {
   const nodes = items.map((it, i) => {
     return (
       <g key={i} transform={`translate(${offsets[i]},8)`}>
+        <T v={it.label} pick={pick} box={[-6, -6, it.w * c + 12, maxH * c + 40]}>
         {Array.from({ length: it.w * it.h }, (_, k) => (
           <rect key={k} x={(k % it.w) * c} y={Math.floor(k / it.w) * c} width={c} height={c} fill={i % 2 ? "#ffe6e3" : "#e6ebff"} stroke={i % 2 ? C2 : C1} />
         ))}
         <text x={(it.w * c) / 2} y={maxH * c + 26} textAnchor="middle" fontSize={18} fill={INK}>
           {it.label}
         </text>
+        </T>
       </g>
     );
   });
@@ -354,12 +411,14 @@ function Solid({ kind, x }: { kind: "hako" | "saikoro" | "tsutsu" | "ball"; x: n
   }
 }
 
-function Solids({ items }: { items: ("hako" | "saikoro" | "tsutsu" | "ball")[] }) {
+function Solids({ items, pick }: { items: ("hako" | "saikoro" | "tsutsu" | "ball")[]; pick?: Pick }) {
   const names = { hako: "はこのかたち", saikoro: "さいころのかたち", tsutsu: "つつのかたち", ball: "ボールのかたち" };
   return (
     <svg {...svgProps(items.length * 140, 130, items.map((i) => names[i]).join("、"))}>
       {items.map((k, i) => (
-        <Solid key={i} kind={k} x={10 + i * 140} />
+        <T key={i} v={SOLID_NAME[k]} pick={pick} box={[4 + i * 140, 2, 132, 126]}>
+          <Solid kind={k} x={10 + i * 140} />
+        </T>
       ))}
     </svg>
   );
@@ -458,22 +517,22 @@ function Break10({ n, minus }: { n: number; minus: number }) {
   );
 }
 
-export default function Figure({ fig }: { fig: Fig }) {
+export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
   switch (fig.k) {
     case "dots": return <Dots n={fig.n} cols={fig.cols} />;
     case "groups": return <Groups parts={fig.parts} />;
     case "take": return <Take n={fig.n} minus={fig.minus} />;
-    case "match": return <Match top={fig.top} bottom={fig.bottom} />;
+    case "match": return <Match top={fig.top} bottom={fig.bottom} pick={pick} />;
     case "tenframe": return <TenFrame n={fig.n} />;
     case "tens": return <Tens tens={fig.tens} ones={fig.ones} />;
     case "clock": return <Clock h={fig.h} m={fig.m} />;
-    case "bars": return <Bars items={fig.items} unit={fig.unit} />;
+    case "bars": return <Bars items={fig.items} unit={fig.unit} pick={pick} />;
     case "line": return <NumLine from={fig.from} to={fig.to} marks={fig.marks} blank={fig.blank} />;
-    case "row": return <Row items={fig.items} mark={fig.mark} />;
-    case "graph": return <Graph cols={fig.cols} />;
-    case "cups": return <Cups items={fig.items} />;
-    case "grid": return <Grid items={fig.items} />;
-    case "solids": return <Solids items={fig.items} />;
+    case "row": return <Row items={fig.items} mark={fig.mark} pick={pick} />;
+    case "graph": return <Graph cols={fig.cols} pick={pick} />;
+    case "cups": return <Cups items={fig.items} pick={pick} />;
+    case "grid": return <Grid items={fig.items} pick={pick} />;
+    case "solids": return <Solids items={fig.items} pick={pick} />;
     case "tiles": return <Tiles cells={fig.cells} />;
     case "parts": return <Parts n={fig.n} show={fig.show} />;
     case "make10": return <Make10 a={fig.a} b={fig.b} />;

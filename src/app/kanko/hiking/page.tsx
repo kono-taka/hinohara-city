@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "ハイキング・トレッキング",
   description: "日野原市のハイキング・トレッキングコース案内。日野原アルプス（原野岳382m）・原野川渓谷コース・白嶺の棚田散策路。コース詳細・難易度・注意事項。",
@@ -51,7 +52,7 @@ const courses = [
     notes: [
       "全体的になだらかで、小学生からシニアまで歩きやすい",
       "渡り橋（木製）数か所あり、雨後はスリップ注意",
-      "増水時・大雨直後はコース閉鎖の場合あり（観光協会☎ 0100-58-8888で確認）",
+      "増水時・大雨直後はコース閉鎖の場合あり（観光協会 電話 0100-58-8888で確認）",
       "トイレ：入口・中間点・終点の3か所あり",
     ],
     map: "/files/kanko/hiking-keikoku.pdf",
@@ -155,7 +156,7 @@ export default function HikingPage() {
               </div>
 
               <div style={{ background: "#fff8f0", border: "1px solid #f0c070", padding: "10px 14px", borderRadius: 2 }}>
-                <div style={{ fontWeight: "bold", fontSize: 12, marginBottom: 4, color: "#a05000" }}>⚠ 注意事項</div>
+                <div style={{ fontWeight: "bold", fontSize: 12, marginBottom: 4, color: "#a05000" }}><Glyph name="warn" /> 注意事項</div>
                 <ul style={{ margin: 0, paddingLeft: 20, fontSize: 12, lineHeight: 1.8, color: "#555" }}>
                   {c.notes.map((n, j) => <li key={j}>{n}</li>)}
                 </ul>
@@ -163,7 +164,7 @@ export default function HikingPage() {
 
               <div style={{ marginTop: 10 }}>
                 <a href={c.map} style={{ fontSize: 12, color: "#1a6e5a", fontWeight: "bold" }}>
-                  📄 コースマップPDFをダウンロード →
+                  <Glyph name="doc" /> コースマップPDFをダウンロード →
                 </a>
               </div>
             </div>
@@ -190,8 +191,8 @@ export default function HikingPage() {
                 <div style={{ fontWeight: "bold", fontSize: 13, marginBottom: 6 }}>緊急時の連絡先</div>
                 <ul style={{ fontSize: 12, lineHeight: 1.9, paddingLeft: 18, margin: 0 }}>
                   <li>救急・警察：110 / 119</li>
-                  <li>日野原市観光協会：☎ 0100-58-8888（コース状況・道路情報）</li>
-                  <li>市役所産業振興課：☎ 0100-88-1144（平日のみ）</li>
+                  <li>日野原市観光協会：<Glyph name="phone" /> 0100-58-8888（コース状況・道路情報）</li>
+                  <li>市役所産業振興課：<Glyph name="phone" /> 0100-88-1144（平日のみ）</li>
                 </ul>
                 <div style={{ marginTop: 10, fontSize: 12, color: "#c62828", lineHeight: 1.8 }}>
                   ※入山前に出発地・ルート・帰宅予定時刻を家族や知人に伝えてください。<br />

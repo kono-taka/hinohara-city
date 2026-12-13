@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "国民健康保険のご案内" };
 
 export default function KokuhoPage() {
@@ -208,7 +209,7 @@ export default function KokuhoPage() {
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
             市民課 国保係（市役所1階）<br />
-            ☎ 0100-88-1113　受付時間：平日 8:30〜17:15
+            <Glyph name="phone" /> 0100-88-1113　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>国民健康保険 関連情報</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>

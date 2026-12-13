@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "医療費の助成（子ども・障がい者）" };
 
 export default function Page() {
@@ -55,7 +56,7 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　市民課（国保係）　☎ 0100-88-1113
+            <strong>お問い合わせ</strong>　市民課（国保係）　<Glyph name="phone" /> 0100-88-1113
           </div>
           <PageInfo department="健康推進課" division="国保係" tel="0100-88-1165（内線 165）" updated="令和6年10月1日" />
         </main>

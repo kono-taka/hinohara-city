@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "後期高齢者医療制度のご案内" };
 
 export default function Page() {
@@ -42,12 +43,12 @@ export default function Page() {
                 <tr><th>住所変更</th><td>市民課へ住所変更の届出と同時に手続き</td></tr>
                 <tr><th>保険証の紛失・破損</th><td>市民課へ再交付申請（当日交付可）</td></tr>
                 <tr><th>高額療養費の申請</th><td>支給対象の場合は広域連合から申請書が届きます</td></tr>
-                <tr><th>お問い合わせ窓口</th><td>市民課（日野原市役所）または千葉県後期高齢者医療広域連合（☎ 043-224-5500）</td></tr>
+                <tr><th>お問い合わせ窓口</th><td>市民課（日野原市役所）または千葉県後期高齢者医療広域連合（<Glyph name="phone" /> 043-224-5500）</td></tr>
               </tbody>
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　市民課（国保係）　☎ 0100-88-1113
+            <strong>お問い合わせ</strong>　市民課（国保係）　<Glyph name="phone" /> 0100-88-1113
           </div>
           <PageInfo department="健康推進課" division="後期高齢者医療係" tel="0100-88-1165（内線 166）" updated="令和6年4月1日" />
         </main>

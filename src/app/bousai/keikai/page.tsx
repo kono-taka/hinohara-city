@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "避難情報・警戒レベル" };
 
 export default function KeikaiPage() {
@@ -20,7 +21,7 @@ export default function KeikaiPage() {
         <div style={{ background: "#ff6f00", color: "#fff", borderRadius: 6, padding: "16px 20px", marginBottom: 20 }}>
           <div style={{ fontSize: 13, marginBottom: 4 }}>令和8年6月1日（日） 午前9時現在</div>
           <div style={{ fontSize: 20, fontWeight: "bold", marginBottom: 8 }}>
-            ⚠ 土砂災害警戒情報 発令中
+            <Glyph name="warn" /> 土砂災害警戒情報 発令中
           </div>
           <div style={{ fontSize: 16, fontWeight: "bold" }}>
             対象地区: <span style={{ background: "rgba(0,0,0,0.2)", padding: "2px 8px", borderRadius: 3 }}>白嶺地区</span>
@@ -120,7 +121,7 @@ export default function KeikaiPage() {
                 <td><strong>白嶺地区センター</strong></td>
                 <td>白嶺字里100</td>
                 <td>200人</td>
-                <td>☎0100-56-3300</td>
+                <td><Glyph name="phone" />0100-56-3300</td>
               </tr>
             </tbody>
           </table>
@@ -134,7 +135,7 @@ export default function KeikaiPage() {
         <div className="content-box" style={{ background: "#f3e5f5", border: "1px solid #ce93d8" }}>
           <h2 className="section-title">防災行政無線 放送内容確認ダイヤル</h2>
           <p style={{ fontSize: 15, fontWeight: "bold", textAlign: "center", padding: "10px 0" }}>
-            ☎ <span style={{ fontSize: 22, color: "#6a1b9a" }}>0100-88-7799</span>（24時間自動応答）
+            <Glyph name="phone" /> <span style={{ fontSize: 22, color: "#6a1b9a" }}>0100-88-7799</span>（24時間自動応答）
           </p>
           <p style={{ fontSize: 13, textAlign: "center", color: "#555" }}>防災行政無線の放送が聞き取れなかった場合は、上記番号に電話すると直近の放送内容を自動音声で確認できます。</p>
         </div>

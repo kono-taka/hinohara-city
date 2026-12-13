@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "夏の水難事故防止について（令和8年度）",
 };
@@ -89,8 +90,8 @@ export default function Page() {
             <div style={{ background: "#fffbf0", border: "1px solid #e8d9a0", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>水難事故・救急に関する問い合わせ先</strong><br />
               <span style={{ display: "block", marginTop: 6 }}>
-                ・緊急の場合　☎ <strong>119</strong>（救急・火災）<br />
-                ・日野原市消防本部 予防課　☎ 0439-88-1119（内線 291）　平日 8:30〜17:15<br />
+                ・緊急の場合　<Glyph name="phone" /> <strong>119</strong>（救急・火災）<br />
+                ・日野原市消防本部 予防課　<Glyph name="phone" /> 0439-88-1119（内線 291）　平日 8:30〜17:15<br />
                 ・千葉県水難事故防止キャンペーン情報　千葉県防災安全部（代表 043-223-2110）
               </span>
             </div>

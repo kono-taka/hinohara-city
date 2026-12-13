@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市歴史民俗資料館" };
 
 export default function Page() {
@@ -77,7 +78,7 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ</strong>　日野原市歴史民俗資料館　☎ 0100-88-7200<br />
+            <strong>お問い合わせ</strong>　日野原市歴史民俗資料館　<Glyph name="phone" /> 0100-88-7200<br />
             団体見学・体験学習の予約は電話またはメール（rekishi@city.hinohara.lg.jp）で受け付けています。
           </div>
           <PageInfo department="生涯学習課" division="文化財・歴史係" tel="0100-88-8313（内線 313）" updated="令和5年4月1日" />

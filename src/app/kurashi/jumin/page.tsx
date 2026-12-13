@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "住民登録・戸籍・マイナンバー | 日野原市",
 };
@@ -150,7 +151,7 @@ export default function JuminPage() {
                 </tr>
                 <tr>
                   <th>電話番号</th>
-                  <td>☎ 0100-88-1113</td>
+                  <td><Glyph name="phone" /> 0100-88-1113</td>
                 </tr>
                 <tr>
                   <th>開庁時間</th>

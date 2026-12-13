@@ -1,5 +1,6 @@
 import { Fragment } from "react";
-import Character, { CharacterIcon } from "@/components/hinopon/Character";
+import Character, { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
+import { ANIMS, ANIM_IDS } from "@/lib/hinopon/anim";
 import { CHARACTER_IDS, EYE, FACES, LINE, MARKS, PALETTE, markSvg, type CharacterId, type Face } from "@/lib/hinopon/art";
 import { CHARACTERS, DIALOGUES, DONTS, FACE_INFO, MARK_INFO, MOTIONS, PLACES, SHAPE_RULES, WORD_RULES, byId } from "@/lib/hinopon/characters";
 import type { Motion } from "@/components/hinopon/Character";
@@ -158,6 +159,19 @@ export default function HinoponPage() {
               </div>
             ))}
           </div>
+
+          <h3 className="hpx-h3" style={{ marginTop: 40 }}>アニメーション部品</h3>
+          <p className="hpx-sub">表情と体の動きをひとまとめにした部品です。顔だけでなく、体のはね・かたむき・うでの動きまでセットで使います。ひとつずつ ふやしていきます。</p>
+          {ANIM_IDS.map((a) => (
+            <div key={a} className="hpx-anim">
+              <div className="hpx-anim__row">
+                {CHARACTER_IDS.map((id) => (
+                  <CharacterAnim key={id} id={id} anim={a} size={120} label={`${byId(id).name}が${ANIMS[a].name}`} />
+                ))}
+              </div>
+              <p><b>{ANIMS[a].name}</b>(<code>{a}</code>, {ANIMS[a].duration}秒でくりかえし)<br />{ANIMS[a].use}</p>
+            </div>
+          ))}
 
           <h2 style={{ marginTop: 72 }}><small>05</small>かたち と いろ</h2>
           <div className="hpx-shape">

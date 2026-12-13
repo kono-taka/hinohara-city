@@ -79,15 +79,19 @@ const units: Unit[] = [
       { t: "key", text: "ちからだめし: すもう、つなひき。ともだちと ちからを くらべる。" },
     ],
     game: {
-      title: "うごきカード(バランス)",
+      title: "かたあしバランスの コツ",
       game: {
-        kind: "moves",
-        cards: [
-          { icon: "tree", text: "かたあしで たつ(みぎ)", sec: 10 },
-          { icon: "tree", text: "かたあしで たつ(ひだり)", sec: 10 },
-          { icon: "bear", text: "くまあるき(てと あしで あるく)", sec: 10 },
-          { icon: "run", text: "その ばで ケンケン", sec: 10 },
+        kind: "coach",
+        motion: "balance",
+        title: "かたあしで ぴたっと たつ",
+        // 動きの要素は NSW『Get Skilled: Get Active』・Victoria『Fundamental Motor Skills』に、前転がりは 文科省・千葉県の 低学年 指導計画に よる
+        tips: [
+          { text: "めは まえの 1てんを みる", why: "あたまが ゆれると からだも ゆれるよ。かべの しるしを じっと みよう。", hi: ["eyes", "head"] },
+          { text: "あげた あしは まげて、ささえる あしに つけない", why: "ささえる あしの うらは ぺたっと ゆかに つけたまま。", hi: ["legs"] },
+          { text: "うでを ひろげて、からだは まっすぐ", why: "うでで バランスを とる。おなかに ちからを いれて、せなかを のばそう。", hi: ["arms", "body"] },
         ],
+        sec: 10,
+        safety: "まわりに ぶつかる ものが ない ところで。ふらついたら すぐ あしを ついて いいよ。",
       },
     },
     practice: [
@@ -137,7 +141,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "star"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "move", motion: "run", points: ["ゴールの さきを みる", "うでを まえと うしろに ふる", "ももを あげる"] }, caption: "はやく はしる こつ" },
+      { t: "diagram", d: { k: "move", motion: "run", points: ["ゴールの さきを みる", "うでを まえと うしろに ふる", "ももを あげる"] }, caption: "はやく はしる コツ" },
       { t: "key", text: "ゴールの さきを みて、まっすぐ はしる。" },
       { t: "key", text: "うでを まえと うしろに おおきく ふる。" },
       { t: "key", text: "リレーは、バトンを わたす ひとが「はい!」と こえを かける。" },
@@ -195,7 +199,7 @@ const units: Unit[] = [
         prompt: "プールで この こうどうは?",
         groups: ["あんぜん", "きけん"],
         items: [
-          { label: "じゅんび うんどう を する", g: 0 },
+          { label: "じゅんびうんどうを する", g: 0 },
           { label: "プールサイドを はしる", g: 1 },
           { label: "バディ(ふたりぐみ)で たしかめあう", g: 0 },
           { label: "ともだちを みずに おす", g: 1 },
@@ -230,10 +234,20 @@ const units: Unit[] = [
       { t: "key", text: "ゆうぐ: じゅんばんを まもる。うえから とびおりない。" },
     ],
     game: {
-      title: "まえころがりの じゅんばん",
+      title: "まえころがりの コツ",
       game: {
-        kind: "order",
-        rounds: [{ prompt: "まえころがりの じゅんばんに ならべよう", items: ["りょうてを マットに つく", "あごを ひいて おへそを みる", "せなかを まるくして ころがる", "たちあがる"] }],
+        kind: "coach",
+        motion: "roll",
+        title: "まえころがり",
+        // 動きの要素は NSW『Get Skilled: Get Active』・Victoria『Fundamental Motor Skills』に、前転がりは 文科省・千葉県の 低学年 指導計画に よる
+        tips: [
+          { text: "しゃがんで、てを かたの はばに つく", why: "ては あしの すこし まえ。てと ての あいだを みよう。", hi: ["arms"] },
+          { text: "あごを ひいて、おへそを みる", why: "ぼうしを あごに はさむ つもりで。あたまの てっぺんでは なく、うしろが マットに つくよ。", hi: ["head", "eyes"] },
+          { text: "せなかを まるく して ころがる", why: "ひざを むねに ちかづけて、ボールの ように まるく。せなか → おしりの じゅんに マットに つく。", hi: ["body", "legs"] },
+          { text: "さいごは あしの うらで たつ", why: "うでを まえに のばすと、たちあがりやすいよ。", hi: ["legs", "arms"] },
+        ],
+        sec: 15,
+        safety: "かならず マットの うえで。くびが いたい ときは やらない。おとなが そばで みて いるときに しよう。",
       },
     },
     practice: [
@@ -264,14 +278,20 @@ const units: Unit[] = [
       { t: "key", text: "まとあて・ころがしドッジなど、きまりを くふうして あそぼう。" },
     ],
     game: {
-      title: "うごきカード(ボール)",
+      title: "ボールを なげる コツ",
       game: {
-        kind: "moves",
-        cards: [
-          { icon: "ball", text: "ボールを うえに なげて キャッチ", sec: 15 },
-          { icon: "ball", text: "ボールを からだの まわりで くるくる", sec: 10 },
-          { icon: "ball", text: "かべに あてて とる", sec: 15 },
+        kind: "coach",
+        motion: "throw",
+        title: "うえから とおくへ なげる",
+        // 動きの要素は NSW『Get Skilled: Get Active』・Victoria『Fundamental Motor Skills』に、前転がりは 文科省・千葉県の 低学年 指導計画に よる
+        tips: [
+          { text: "めあてを みる", why: "なげる まえから なげおわるまで、ねらう ところを みて いよう。", hi: ["eyes", "head"] },
+          { text: "なげる うでを うしろに ひく", why: "ボールを もった うでを、うしろに おおきく のばす。からだは よこむきに。", hi: ["arms"] },
+          { text: "はんたいの あしを まえに ふみだす", why: "みぎてで なげる ときは、ひだりあしを めあての ほうへ 1ぽ。", hi: ["legs"] },
+          { text: "なげたら うでを まえに ふりおろす", why: "うでは からだの まえを とおって、はんたいの こしの ほうへ。", hi: ["arms", "body"] },
         ],
+        sec: 20,
+        safety: "なげる ほうこうに ひとが いない ことを たしかめよう。やわらかい ボールで。",
       },
     },
     practice: [
@@ -297,7 +317,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "compare", a: { title: "うさぎ", icon: "rabbit", text: "ぴょん ぴょん かるく はやく" }, b: { title: "くま", icon: "bear", text: "のっし のっし おもく ゆっくり" } }, caption: "とくちょうを さがして なりきろう" },
       { t: "key", text: "とくちょうを さがす: うさぎは ぴょん、くまは のっし のっし。" },
-      { t: "key", text: "はやい・おそい、おおきい・ちいさい、たかい・ひくい を かえると、ようすが かわる。" },
+      { t: "key", text: "はやい・おそい、おおきい・ちいさい、たかい・ひくいを かえると、ようすが かわる。" },
       { t: "key", text: "ともだちの うごきの「いいな」を みつけて まねして みる。" },
     ],
     game: {
@@ -308,7 +328,7 @@ const units: Unit[] = [
           { icon: "rabbit", text: "うさぎに なって はねる", sec: 10 },
           { icon: "bear", text: "おおきな くまに なって あるく", sec: 10 },
           { icon: "fish", text: "さかなに なって およぐ", sec: 10 },
-          { icon: "tree", text: "かぜに ゆれる き に なる", sec: 10 },
+          { icon: "tree", text: "かぜに ゆれる 木に なる", sec: 10 },
         ],
       },
     },
@@ -367,14 +387,19 @@ const units: Unit[] = [
       { t: "key", text: "とびばこは、りょうあしで ふみきって、てを ついて またぐ・とびのる。" },
     ],
     game: {
-      title: "うごきカード(とぶ)",
+      title: "りょうあしで とぶ コツ",
       game: {
-        kind: "moves",
-        cards: [
-          { icon: "run", text: "ケン・ケン・パー を くりかえす", sec: 15 },
-          { icon: "rope", text: "なわを もたずに なわとびの まね", sec: 15 },
-          { icon: "rabbit", text: "りょうあしで まえに ジャンプ", sec: 10 },
+        kind: "coach",
+        motion: "jump",
+        title: "りょうあしで まえへ とぶ",
+        // 動きの要素は NSW『Get Skilled: Get Active』・Victoria『Fundamental Motor Skills』に、前転がりは 文科省・千葉県の 低学年 指導計画に よる
+        tips: [
+          { text: "ひざを まげて、うでを うしろへ", why: "ばねを ちぢめる ように。めは まえを みる。", hi: ["legs", "arms"] },
+          { text: "うでを まえ・うえに ふりあげて とぶ", why: "うでの いきおいで からだが まえに とぶよ。あしは ぐーんと のばす。", hi: ["arms"] },
+          { text: "ひざを まげて ふんわり ちゃくち", why: "あしの まえの ほうで ついて、ひざを まげる。ぴたっと とまれたら せいこう。", hi: ["legs"] },
         ],
+        sec: 15,
+        safety: "すべらない ゆかで。まえに ひとや ものが ない ことを たしかめよう。",
       },
     },
     practice: [

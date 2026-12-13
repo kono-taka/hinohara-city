@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "令和8年度 各種がん検診の受診申込受付について",
 };
@@ -104,7 +105,7 @@ export default function Page() {
               以下のいずれかの方法でお申し込みください。
             </p>
             <ul style={{ paddingLeft: 20, marginBottom: 12 }}>
-              <li><strong>電話：</strong>健康推進課（保健センター内）☎ 0439-88-1161（内線 161）へお電話ください。平日 8:30〜17:15 受付。</li>
+              <li><strong>電話：</strong>健康推進課（保健センター内）<Glyph name="phone" /> 0439-88-1161（内線 161）へお電話ください。平日 8:30〜17:15 受付。</li>
               <li><strong>窓口：</strong>市役所1階 健康推進課窓口または保健センター（市役所から徒歩約5分、中央地区 保健センター通り）にお越しください。</li>
               <li><strong>申請書郵送：</strong>市ホームページから「がん検診受診申込書」をダウンロードのうえ、必要事項をご記入いただき、健康推進課（〒299-XXXX 日野原市○○ 1-1）までご郵送ください。</li>
             </ul>

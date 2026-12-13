@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "水道・下水道",
   description: "日野原市の水道・下水道に関する手続き（開栓・閉栓・名義変更）、水道料金、凍結対策、浄化槽の管理などをご案内します。",
@@ -52,7 +53,7 @@ export default function SuidoPage() {
                 <tr>
                   <th>申込方法</th>
                   <td>
-                    ☎ <strong>0100-88-1170</strong>（上下水道課　平日 8:30〜17:15）<br />
+                    <Glyph name="phone" /> <strong>0100-88-1170</strong>（上下水道課　平日 8:30〜17:15）<br />
                     または市ウェブサイトの電子申請フォームからも受付中（24時間）
                   </td>
                 </tr>
@@ -126,7 +127,7 @@ export default function SuidoPage() {
               </tbody>
             </table>
             <p style={{ fontSize: 13, lineHeight: 1.8, marginTop: 10 }}>
-              <strong>水道管が破裂した場合：</strong>まず元栓（止水栓）を閉めてください。その後、上下水道課（☎ 0100-88-1170）または夜間・休日は市役所当直（☎ 0100-88-1111）にご連絡ください。
+              <strong>水道管が破裂した場合：</strong>まず元栓（止水栓）を閉めてください。その後、上下水道課（<Glyph name="phone" /> 0100-88-1170）または夜間・休日は市役所当直（<Glyph name="phone" /> 0100-88-1111）にご連絡ください。
             </p>
           </div>
 
@@ -153,7 +154,7 @@ export default function SuidoPage() {
                 </tr>
                 <tr>
                   <th>浄化槽の法定検査</th>
-                  <td>浄化槽は年1回の法定検査（水質検査）が義務です。千葉県指定検査機関（☎ 043-000-0000）にお申し込みください。</td>
+                  <td>浄化槽は年1回の法定検査（水質検査）が義務です。千葉県指定検査機関（<Glyph name="phone" /> 043-000-0000）にお申し込みください。</td>
                 </tr>
               </tbody>
             </table>
@@ -181,9 +182,9 @@ export default function SuidoPage() {
             <h2 className="section-title">お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>上下水道課</th><td>市役所2階　☎ <strong>0100-88-1170</strong>（内線 170）</td></tr>
+                <tr><th>上下水道課</th><td>市役所2階　<Glyph name="phone" /> <strong>0100-88-1170</strong>（内線 170）</td></tr>
                 <tr><th>開庁時間</th><td>平日 8:30〜17:15（土日祝・年末年始を除く）</td></tr>
-                <tr><th>夜間・休日の緊急連絡</th><td>市役所当直 ☎ 0100-88-1111（水道管破裂等の緊急時）</td></tr>
+                <tr><th>夜間・休日の緊急連絡</th><td>市役所当直 <Glyph name="phone" /> 0100-88-1111（水道管破裂等の緊急時）</td></tr>
               </tbody>
             </table>
           </div>

@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "入札・契約情報" };
 
 const currentBids = [
@@ -226,7 +227,7 @@ export default function ChotatsuPage() {
                 { title: "建設工事成績評定結果（令和7年度）（PDF）", href: "/shisei/chotatsu/shikaku" },
               ].map((item, i) => (
                 <a key={i} href={item.href} style={{ fontSize: 12, display: "flex", gap: 5, alignItems: "flex-start", padding: "4px 0", color: "var(--link-color)" }}>
-                  <span style={{ flexShrink: 0 }}>📄</span>{item.title}
+                  <span style={{ flexShrink: 0 }}><Glyph name="doc" /></span>{item.title}
                 </a>
               ))}
             </div>
@@ -234,8 +235,8 @@ export default function ChotatsuPage() {
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.9, marginTop: 16 }}>
             <strong>お問い合わせ</strong><br />
-            入札・契約全般：総務課 契約検査係　☎ 0100-88-1122（内線 122）<br />
-            工事・設計監理：建設課 工事係　☎ 0100-88-1183（内線 183）<br />
+            入札・契約全般：総務課 契約検査係　<Glyph name="phone" /> 0100-88-1122（内線 122）<br />
+            工事・設計監理：建設課 工事係　<Glyph name="phone" /> 0100-88-1183（内線 183）<br />
             受付時間：平日 8:30〜17:15
           </div>
 

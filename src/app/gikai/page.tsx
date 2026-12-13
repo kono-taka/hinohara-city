@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import Image from "next/image";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "市議会", description: "日野原市議会の議員一覧、会派構成、会議録（概要版）、傍聴のご案内など、市議会に関する情報を掲載しています。" };
 
 const members = [
@@ -105,7 +106,7 @@ export default function GikaiPage() {
             ].map((item, i) => (
               <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 14px", borderBottom: "1px solid #e8edf4" }}>
                 <a href={item.href} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13 }}>
-                  📄 {item.label}
+                  <Glyph name="doc" /> {item.label}
                 </a>
                 <span style={{ fontSize: 11, color: "#999", whiteSpace: "nowrap", marginLeft: 12 }}>{item.date}</span>
               </div>

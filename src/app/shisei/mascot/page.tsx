@@ -1,10 +1,13 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
+import ActivityIcon from "@/components/hinopon/ActivityIcons";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "ひのぽん｜日野原市マスコットキャラクター" };
 
 export default function MascotPage() {
@@ -14,7 +17,7 @@ export default function MascotPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisei">市政情報</a><span>›</span>
             <span>ひのぽん</span>
           </div>
@@ -64,15 +67,15 @@ export default function MascotPage() {
           <div className="content-box" style={{ borderTop: "none" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
               {[
-                { icon: "🎪", title: "イベントPR", desc: "日野原びわまつり・落花生フェスタ・やまびこ祭りなど、市内のイベントに登場してにぎやかしをするぽん！" },
-                { icon: "🏡", title: "移住促進", desc: "東京や横浜での移住相談会に出動して「ぽんなわびわ食べに来てぽん！」と呼びかけているぽん。" },
-                { icon: "🏫", title: "学校訪問", desc: "市内の小中学校を訪問して、ふるさと日野原の自然・農業・歴史を一緒に学ぶぽん！" },
-                { icon: "📸", title: "SNS発信", desc: "市公式Instagram・Xで日野原の日常や季節の風景をレポートしているぽん。フォローよろしくぽん！" },
-                { icon: "🎁", title: "ふるさと納税", desc: "ひのぽんシールつきのぽんなわびわは返礼品No.1ぽん。全国のみなさんに届けーぽん！" },
-                { icon: "🌿", title: "環境活動", desc: "ゼロカーボンシティ宣言のアンバサダーとして、環境フォーラムや緑化活動にも参加しているぽん。" },
+                { icon: "event" as const, title: "イベントPR", desc: "日野原びわまつり・落花生フェスタ・やまびこ祭りなど、市内のイベントに登場してにぎやかしをするぽん！" },
+                { icon: "iju" as const, title: "移住促進", desc: "東京や横浜での移住相談会に出動して「ぽんなわびわ食べに来てぽん！」と呼びかけているぽん。" },
+                { icon: "gakko" as const, title: "学校訪問", desc: "市内の小中学校を訪問して、ふるさと日野原の自然・農業・歴史を一緒に学ぶぽん！" },
+                { icon: "sns" as const, title: "SNS発信", desc: "市公式Instagram・Xで日野原の日常や季節の風景をレポートしているぽん。フォローよろしくぽん！" },
+                { icon: "furusato" as const, title: "ふるさと納税", desc: "ひのぽんシールつきのぽんなわびわは返礼品No.1ぽん。全国のみなさんに届けーぽん！" },
+                { icon: "kankyo" as const, title: "環境活動", desc: "ゼロカーボンシティ宣言のアンバサダーとして、環境フォーラムや緑化活動にも参加しているぽん。" },
               ].map((item, i) => (
                 <div key={i} style={{ border: "1px solid var(--border-light)", background: "#fff", borderRadius: 4, padding: "12px 10px", textAlign: "center" }}>
-                  <div style={{ fontSize: 28, marginBottom: 4 }}>{item.icon}</div>
+                  <div style={{ display: "flex", justifyContent: "center", marginBottom: 4 }}><ActivityIcon id={item.icon} size={44} /></div>
                   <div style={{ fontSize: 13, fontWeight: "bold", marginBottom: 4, color: "var(--city-primary)" }}>{item.title}</div>
                   <div style={{ fontSize: 11, color: "#555", lineHeight: 1.6 }}>{item.desc}</div>
                 </div>
@@ -110,7 +113,7 @@ export default function MascotPage() {
 
           <div className="content-box" style={{ background: "#f4f6fb", border: "1px solid var(--border-light)" }}>
             <strong>ひのぽんに関するお問い合わせ</strong><br />
-            <span style={{ fontSize: 13 }}>日野原市役所 企画政策課 広報広聴係　☎ 0100-88-1115　メール：koho@city.hinohara.lg.jp</span>
+            <span style={{ fontSize: 13 }}>日野原市役所 企画政策課 広報広聴係　<Glyph name="phone" /> 0100-88-1115　メール：koho@city.hinohara.lg.jp</span>
           </div>
           <PageInfo department="秘書広報課" division="広報係" tel="0100-88-1105（内線 105）" updated="令和6年4月1日" />
         </main>

@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph, { type GlyphName } from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "オンライン申請・電子手続き",
   description: "日野原市のオンライン申請・電子手続き。マイナポータル、施設予約、各種申請書ダウンロードなど、パソコン・スマートフォンから24時間手続きできます。",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 const onlineProcs = [
   {
     category: "マイナポータルで手続き",
-    icon: "🪪",
+    icon: "idcard" as GlyphName,
     color: "#1565c0",
     bg: "#e3f2fd",
     note: "マイナンバーカードが必要",
@@ -29,7 +30,7 @@ const onlineProcs = [
   },
   {
     category: "施設・予約・申込",
-    icon: "📅",
+    icon: "calendar" as GlyphName,
     color: "#2e7d32",
     bg: "#e8f5e9",
     note: "利用者登録が必要な場合あり",
@@ -45,7 +46,7 @@ const onlineProcs = [
   },
   {
     category: "電子申請（LoGoフォーム）",
-    icon: "💻",
+    icon: "computer" as GlyphName,
     color: "#6a1b9a",
     bg: "#f3e5f5",
     note: "メールアドレスがあれば利用可",
@@ -172,7 +173,7 @@ export default function ShinseiPage() {
             {onlineProcs.map((proc) => (
               <div key={proc.category} style={{ border: `2px solid ${proc.color}`, borderRadius: 6, overflow: "hidden" }}>
                 <div style={{ background: proc.color, color: "#fff", padding: "10px 16px", display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 20 }}>{proc.icon}</span>
+                  <Glyph name={proc.icon} size={26} />
                   <div>
                     <div style={{ fontWeight: "bold", fontSize: 14 }}>{proc.category}</div>
                     <div style={{ fontSize: 11, opacity: 0.85 }}>{proc.note}</div>
@@ -182,7 +183,7 @@ export default function ShinseiPage() {
                   <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, lineHeight: 2 }}>
                     {proc.items.map((item) => (
                       <li key={item.label} style={{ color: item.available ? "#333" : "#aaa" }}>
-                        {item.available ? "✅" : "🔜"} {item.label}
+                        <Glyph name={item.available ? "check" : "soon"} /> {item.label}
                       </li>
                     ))}
                   </ul>
@@ -205,7 +206,7 @@ export default function ShinseiPage() {
 
           {/* コンビニ交付 */}
           <div className="content-box" style={{ borderLeft: "4px solid #f57c00", background: "#fff8e1" }}>
-            <h2 className="section-title" style={{ color: "#e65100" }}>🏪 コンビニ交付（マイナンバーカード対応）</h2>
+            <h2 className="section-title" style={{ color: "#e65100" }}><Glyph name="store" /> コンビニ交付（マイナンバーカード対応）</h2>
             <p style={{ fontSize: 13, lineHeight: 1.8, marginBottom: 10 }}>
               マイナンバーカードをお持ちの方は、全国のコンビニ（セブン-イレブン・ローソン・ファミリーマートなど）の
               マルチコピー機から各種証明書を取得できます。<strong>市役所の窓口より50円安く</strong>取得できます。
@@ -219,7 +220,7 @@ export default function ShinseiPage() {
           </div>
 
           {/* 申請書ダウンロード */}
-          <h2 className="section-title" style={{ marginTop: 24 }}>📄 申請書類ダウンロード</h2>
+          <h2 className="section-title" style={{ marginTop: 24 }}><Glyph name="doc" /> 申請書類ダウンロード</h2>
           <div className="content-box" style={{ borderTop: "none", marginBottom: 8 }}>
             <p style={{ fontSize: 13, lineHeight: 1.8, margin: 0 }}>
               PDFの閲覧には<a href="https://get.adobe.com/jp/reader/" target="_blank" rel="noopener noreferrer">Adobe Acrobat Reader</a>（無料）が必要です。
@@ -231,7 +232,7 @@ export default function ShinseiPage() {
             <div key={dept.name} style={{ marginBottom: 20 }}>
               <div className="section-title" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span>{dept.name}</span>
-                <span style={{ fontSize: 11.5, fontWeight: "normal", color: "#cde" }}>☎ {dept.tel}</span>
+                <span style={{ fontSize: 11.5, fontWeight: "normal", color: "#cde" }}><Glyph name="phone" /> {dept.tel}</span>
               </div>
               <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>

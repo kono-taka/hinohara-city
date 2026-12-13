@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市老人福祉センター（長寿の家）" };
 
 export default function Page() {
@@ -63,8 +64,8 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ</strong>　日野原市老人福祉センター「長寿の家」　☎ 0100-88-6100<br />
-            高齢者支援課（☎ 0100-88-1121）でも施設についての相談を受け付けています。
+            <strong>お問い合わせ</strong>　日野原市老人福祉センター「長寿の家」　<Glyph name="phone" /> 0100-88-6100<br />
+            高齢者支援課（<Glyph name="phone" /> 0100-88-1121）でも施設についての相談を受け付けています。
           </div>
           <PageInfo department="介護保険課" division="高齢支援係" tel="0100-88-1162（内線 162）" updated="令和5年4月1日" />
         </main>

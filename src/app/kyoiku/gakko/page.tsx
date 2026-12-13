@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "小学校・中学校のご案内" };
 
 export default function GakkoPage() {
@@ -93,7 +94,7 @@ export default function GakkoPage() {
                 <tr>
                   <td>学校教育課 教育相談</td>
                   <td>不登校・いじめ・学校生活全般の相談</td>
-                  <td>☎ 0100-88-1142（平日 8:30〜17:15）</td>
+                  <td><Glyph name="phone" /> 0100-88-1142（平日 8:30〜17:15）</td>
                 </tr>
                 <tr>
                   <td>スクールカウンセラー</td>
@@ -108,7 +109,7 @@ export default function GakkoPage() {
                 <tr>
                   <td>教育支援センター（ひのはらルーム）</td>
                   <td>不登校児童・生徒への学習支援・居場所提供</td>
-                  <td>☎ 0100-88-1142（事前申込制）</td>
+                  <td><Glyph name="phone" /> 0100-88-1142（事前申込制）</td>
                 </tr>
               </tbody>
             </table>
@@ -143,7 +144,7 @@ export default function GakkoPage() {
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
             学校教育課（市役所2階）<br />
-            ☎ 0100-88-1140　受付時間：平日 8:30〜17:15
+            <Glyph name="phone" /> 0100-88-1140　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>市立学校一覧</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>

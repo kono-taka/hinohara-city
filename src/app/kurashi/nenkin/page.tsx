@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "国民年金",
   description: "日野原市の国民年金に関するご案内。加入・脱退手続き、令和8年度の保険料、免除・猶予制度、各種給付（老齢・障害・遺族）について。",
@@ -175,7 +176,7 @@ export default function NenkinPage() {
               </tbody>
             </table>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>
-              ※給付の請求・相談は君津年金事務所（☎ 0439-57-6511）または市役所市民課へ。
+              ※給付の請求・相談は君津年金事務所（<Glyph name="phone" /> 0439-57-6511）または市役所市民課へ。
             </p>
           </div>
 
@@ -192,10 +193,10 @@ export default function NenkinPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>日野原市役所 市民課</th><td>☎ 0100-88-1102（内線 102）　市役所1階</td></tr>
+                <tr><th>日野原市役所 市民課</th><td><Glyph name="phone" /> 0100-88-1102（内線 102）　市役所1階</td></tr>
                 <tr><th>受付時間</th><td>平日 8:30〜17:15</td></tr>
-                <tr><th>君津年金事務所</th><td>☎ 0439-57-6511　〒299-1151 千葉県君津市君津1丁目11番地</td></tr>
-                <tr><th>年金ナビダイヤル</th><td>☎ 0570-05-1165（平日 8:30〜17:15）</td></tr>
+                <tr><th>君津年金事務所</th><td><Glyph name="phone" /> 0439-57-6511　〒299-1151 千葉県君津市君津1丁目11番地</td></tr>
+                <tr><th>年金ナビダイヤル</th><td><Glyph name="phone" /> 0570-05-1165（平日 8:30〜17:15）</td></tr>
               </tbody>
             </table>
           </div>

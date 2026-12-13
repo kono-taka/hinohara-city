@@ -153,7 +153,7 @@ export default async function UnitPage({ params }: { params: Params }) {
       <div className="mx-wrap">
         {u.game && gameFirst && (
           <section className="mx-sec mx-kids">
-            <SecHead id="game" icon="play" title={`まずは やって みよう: ${u.game.title}`} />
+            <SecHead id="game" icon="play" title={`まずは やって みよう「${u.game.title}」`} />
             <GameBox game={u.game.game} />
           </section>
         )}
@@ -184,7 +184,7 @@ export default async function UnitPage({ params }: { params: Params }) {
 
         {u.game && !gameFirst && (
           <section className="mx-sec mx-kids">
-            <SecHead id="game" icon="play" title={`あそんで まなぶ: ${u.game.title}`} />
+            <SecHead id="game" icon="play" title={`あそんで まなぶ「${u.game.title}」`} />
             <GameBox game={u.game.game} />
           </section>
         )}
@@ -218,9 +218,9 @@ export default async function UnitPage({ params }: { params: Params }) {
 
         {u.teach && (
           <section className="mx-sec">
-            <SecHead id="teach" icon="parent" title="教える人へ(先生・おうちのかた)" />
+            <SecHead id="teach" icon="parent" title="おうちのかた・先生へ: 教え方" />
             <div className="mx-adult mn-teach">
-              <p>この順番で進めれば、教え方に慣れていなくても同じ流れで学べます。子どもが止まったら、ひとつ前のステップに戻ってください。画面でも、まちがえるとヒントと図が出て、2回まちがえると答えと考え方を見られます。</p>
+              <p>この順番で進めれば、教え方に慣れていなくても同じ流れで学べます。子どもが止まったら、ひとつ前のステップに戻ってください。画面でも、まちがえるとヒントと図が出ます。2回まちがえると、答えと考え方を見られます。</p>
               <h3>すすめかた</h3>
               <ol>
                 {u.teach.flow.map((t, i) => <li key={i}>{t}</li>)}

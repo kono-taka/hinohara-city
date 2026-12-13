@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "白嶺温泉郷",
   description: "日野原市・白嶺地区に湧くナトリウム-カルシウム塩化物泉の温泉郷。旅館6軒・日帰り入浴施設2か所。泉質・料金・アクセス情報。",
@@ -192,7 +193,7 @@ export default function OnsenPage() {
                 </tr>
                 <tr>
                   <th>バス</th>
-                  <td>市営ひのはらバス「白嶺高原線」（7〜9月 土日祝のみ）→「白嶺温泉郷」バス停下車すぐ<br />平日は「中央線」で市役所前下車後、デマンドタクシー利用（要予約：☎ 0100-88-1181）</td>
+                  <td>市営ひのはらバス「白嶺高原線」（7〜9月 土日祝のみ）→「白嶺温泉郷」バス停下車すぐ<br />平日は「中央線」で市役所前下車後、デマンドタクシー利用（要予約：<Glyph name="phone" /> 0100-88-1181）</td>
                 </tr>
               </tbody>
             </table>

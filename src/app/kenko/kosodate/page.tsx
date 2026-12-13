@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "子育て・保育" };
 
 export default function KosodatePage() {
@@ -144,7 +145,7 @@ export default function KosodatePage() {
               <thead><tr><th>項目</th><th>内容</th></tr></thead>
               <tbody>
                 <tr><td>所在地</td><td>中央3丁目2番地</td></tr>
-                <tr><td>電話</td><td>☎ 0100-88-5100</td></tr>
+                <tr><td>電話</td><td><Glyph name="phone" /> 0100-88-5100</td></tr>
                 <tr><td>開館時間</td><td>月曜〜土曜 9:00〜17:00</td></tr>
                 <tr><td>休館日</td><td>日曜・祝日・年末年始</td></tr>
                 <tr><td>利用料</td><td>無料</td></tr>
@@ -173,7 +174,7 @@ export default function KosodatePage() {
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
             子育て支援課（市役所1階）<br />
-            ☎ 0100-88-1123　受付時間：平日 8:30〜17:15
+            <Glyph name="phone" /> 0100-88-1123　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>子育て・保育 関連情報</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
