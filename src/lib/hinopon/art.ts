@@ -102,31 +102,31 @@ function noppy(face: Face, { ink }: Opt) {
   const s = stroke(ink);
   return [
     // くつ
-    `<ellipse cx="18.8" cy="43.5" rx="3.4" ry="2.1" fill="${c.shoe}" ${s}/>`,
-    `<ellipse cx="29.2" cy="43.5" rx="3.4" ry="2.1" fill="${c.shoe}" ${s}/>`,
-    // うで
-    `<path class="hp-arm-l" d="M13 31.4C10 30.4 7.8 32.6 8.8 35.2C9.6 37 12 37 13.2 35.6Z" fill="${c.body}" ${s}/>`,
-    `<path class="hp-arm-r" d="M35 31.4C38 30.4 40.2 32.6 39.2 35.2C38.4 37 36 37 34.8 35.6Z" fill="${c.body}" ${s}/>`,
+    `<ellipse cx="19" cy="43.6" rx="3.2" ry="2" fill="${c.shoe}" ${s}/>`,
+    `<ellipse cx="29" cy="43.6" rx="3.2" ry="2" fill="${c.shoe}" ${s}/>`,
+    // うで(からだの横に下ろす)
+    `<ellipse class="hp-arm-l" cx="12" cy="34.6" rx="2.4" ry="3.4" transform="rotate(18 12 34.6)" fill="${c.body}" ${s}/>`,
+    `<ellipse class="hp-arm-r" cx="36" cy="34.6" rx="2.4" ry="3.4" transform="rotate(-18 36 34.6)" fill="${c.body}" ${s}/>`,
     // からだ
-    `<path d="M24 27C31 27 35 29.6 35.4 33.4C35.8 36 35.8 37.6 35.4 39C34.6 41.8 30.6 42.8 24 42.8S13.4 41.8 12.6 39C12.2 37.6 12.2 36 12.6 33.4C13 29.6 17 27 24 27Z" fill="${c.body}" ${s}/>`,
+    `<path d="M24 27.4C30.6 27.4 34.6 30.2 35 34C35.3 36.4 35.2 38 34.8 39.2C34 41.8 30.2 42.8 24 42.8S14 41.8 13.2 39.2C12.8 38 12.7 36.4 13 34C13.4 30.2 17.4 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
     // サロペット(つりひも・ボタン・ポケット)
-    `<path d="M17.2 32.4L14.6 28.8M30.8 32.4L33.4 28.8" fill="none" ${stroke(ink, 4.4)}/>`,
-    `<path d="M17.2 32.4L14.6 28.8M30.8 32.4L33.4 28.8" fill="none" stroke="${c.overall}" stroke-width="2" stroke-linecap="round"/>`,
-    `<path d="M17 31.4H31V34.8C33.2 34.8 34.9 34.6 35.6 34.2C35.9 35.9 35.8 37.7 35.4 39C34.6 41.8 30.6 42.8 24 42.8S13.4 41.8 12.6 39C12.2 37.7 12.1 35.9 12.4 34.2C13.1 34.6 14.8 34.8 17 34.8Z" fill="${c.overall}" ${s}/>`,
-    `<path d="M21.2 34.4H26.8V36.4C26.8 37.6 25.6 38.2 24 38.2S21.2 37.6 21.2 36.4Z" fill="none" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round" opacity="0.7"/>`,
-    `<circle cx="18.8" cy="33" r="1.1" fill="${c.button}" stroke="${ink}" stroke-width="1"/>`,
-    `<circle cx="29.2" cy="33" r="1.1" fill="${c.button}" stroke="${ink}" stroke-width="1"/>`,
-    // くきと ふたば
-    `<path d="M24 7.2C24 5.4 24.3 4.2 24.9 3.2" fill="none" ${stroke(ink, 4.4)}/>`,
-    `<path d="M24 7.2C24 5.4 24.3 4.2 24.9 3.2" fill="none" stroke="${c.stem}" stroke-width="2" stroke-linecap="round"/>`,
-    `<g class="hp-leaf"><path d="M24.6 3.6C22 -0.4 15.6 -0.6 13.4 2.6C16 6.4 21.8 6.6 24.6 3.6Z" fill="${c.leaf}" ${stroke(ink, 2)}/><path d="M25 3.4C27.6 0.2 33 0.2 35 3C32.8 6.2 27.6 6.2 25 3.4Z" fill="${c.leaf}" ${stroke(ink, 2)}/>` +
-      `<path d="M23.2 3.4C20.6 2.6 18 2.4 15.6 2.8M26.4 3.2C28.6 2.6 30.8 2.5 33 2.9" fill="none" stroke="${c.stem}" stroke-width="1" stroke-linecap="round"/></g>`,
+    `<path d="M18.4 33L16.4 28.6M29.6 33L31.6 28.6" fill="none" ${stroke(ink, 4.2)}/>`,
+    `<path d="M18.4 33L16.4 28.6M29.6 33L31.6 28.6" fill="none" stroke="${c.overall}" stroke-width="1.9" stroke-linecap="round"/>`,
+    `<path d="M18.2 32.6H29.8V36C32 36 34.2 35.7 35.1 35.2C35.3 36.6 35.2 38.1 34.8 39.2C34 41.8 30.2 42.8 24 42.8S14 41.8 13.2 39.2C12.8 38.1 12.7 36.6 12.9 35.2C13.8 35.7 16 36 18.2 36Z" fill="${c.overall}" ${s}/>`,
+    `<path d="M21.6 35.2H26.4V36.9C26.4 37.9 25.4 38.5 24 38.5S21.6 37.9 21.6 36.9Z" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round" opacity="0.6"/>`,
+    `<circle cx="19.8" cy="34.1" r="1" fill="${c.button}" stroke="${ink}" stroke-width="1"/>`,
+    `<circle cx="28.2" cy="34.1" r="1" fill="${c.button}" stroke="${ink}" stroke-width="1"/>`,
+    // くきと ふたば(上向きに開く)
+    `<path d="M24 8.6C24 7 24 5.8 24 4.6" fill="none" ${stroke(ink, 4.2)}/>`,
+    `<path d="M24 8.6C24 7 24 5.8 24 4.6" fill="none" stroke="${c.stem}" stroke-width="1.9" stroke-linecap="round"/>`,
+    `<g class="hp-leaf"><path d="M24 4.6C21 0.8 16.4 -0.4 14 1.2C15.4 5 20.4 6.6 24 4.6Z" fill="${c.leaf}" ${stroke(ink, 2)}/><path d="M24 4.6C27 0.8 31.6 -0.4 34 1.2C32.6 5 27.6 6.6 24 4.6Z" fill="${c.leaf}" ${stroke(ink, 2)}/>` +
+      `<path d="M22.4 3.8C20.4 2.4 18.2 1.8 16.2 1.8M25.6 3.8C27.6 2.4 29.8 1.8 31.8 1.8" fill="none" stroke="${c.stem}" stroke-width="1" stroke-linecap="round"/></g>`,
     // あたま
-    `<ellipse cx="24" cy="18.4" rx="13.8" ry="11.8" fill="${c.body}" ${s}/>`,
-    shine("M13.6 15.6C14.6 12 17.2 9.4 20.6 8.8"),
-    cheeks(14.6, 33.4, 22.6),
-    eyes(face, ink, 19, 29, 18.8),
-    mouth(face, ink, 24, 22.4),
+    `<ellipse cx="24" cy="18.6" rx="12.6" ry="10.8" fill="${c.body}" ${s}/>`,
+    shine("M14.4 16C15.4 12.6 17.8 10.2 21 9.6"),
+    cheeks(15.2, 32.8, 22.4),
+    eyes(face, ink, 19.4, 28.6, 18.8),
+    mouth(face, ink, 24, 22.2),
   ].join("");
 }
 
