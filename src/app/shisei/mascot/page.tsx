@@ -80,6 +80,13 @@ export default function MascotPage() {
             </div>
           </div>
 
+          {/* なかまたち */}
+          <div className="section-title">ひのぽんと なかまたち</div>
+          <p style={{ fontSize: 14, lineHeight: 1.9, margin: "0 0 20px" }}>
+            Web教科書「ひのはら まなび」と、市の無料ツール集「ひのはらコモンズ」では、ひのぽんが なかまたち(のっぴー・はら先生・くるみ先生)といっしょに登場します。
+            設定や描き方のきまりは <a href="/hinopon">ひのぽんと なかまたち</a> にまとめています。
+          </p>
+
           {/* グッズ・素材 */}
           <div className="section-title">ひのぽんグッズ・素材利用</div>
           <div className="content-box" style={{ borderTop: "none" }}>

@@ -9,7 +9,13 @@
  *  - 顔は「点の目+小さな口」だけ。表情はつけすぎない
  */
 
+import { characterInner, type CharacterId } from "@/lib/hinopon/art";
+
 const INK = "#1e2246";
+/** なかまたちの絵は -1〜49 の範囲に描かれているので、48の枠に縮めて入れる */
+const chara = (id: CharacterId) => (
+  <g transform="translate(0.96 0.96) scale(0.96)" dangerouslySetInnerHTML={{ __html: characterInner(id, "normal", INK) }} />
+);
 const st = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 const eyes = (y = 25, dx = 6, cx = 24) => (
@@ -119,53 +125,12 @@ export const illusts = {
     </g>
   ),
 
-  /* ---------- マスコット(日・野・原 から ひのぽん・のっぱ・はら先生) ---------- */
-  hinopon: (
-    <g>
-      <path d="M15 15c-3-5-1-9 2-10 1 4 3 6 5 7M24 12c-2-5 0-9 3-10 2 4 1 7 0 10M33 15c3-5 1-9-2-10-1 4-3 6-5 7" fill="#ff8a1f" {...st} />
-      <path d="M9 34c-3 1-4 4-2 6M39 34c3 1 4 4 2 6" fill="none" {...st} />
-      <circle cx={24} cy={28} r={16} fill="#ffc23d" {...st} />
-      <path d="M13 22c1-4 4-7 8-8" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" opacity={0.75} />
-      <circle cx={18.5} cy={27} r={2.6} fill={INK} />
-      <circle cx={29.5} cy={27} r={2.6} fill={INK} />
-      <circle cx={19.4} cy={26} r={0.9} fill="#fff" />
-      <circle cx={30.4} cy={26} r={0.9} fill="#fff" />
-      <ellipse cx={14} cy={32} rx={3} ry={1.9} fill="#ff7a5c" opacity={0.6} />
-      <ellipse cx={34} cy={32} rx={3} ry={1.9} fill="#ff7a5c" opacity={0.6} />
-      <path d="M21 31.5c1.6 2.4 4.4 2.4 6 0" fill="#ff5a4e" stroke={INK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-    </g>
-  ),
-  noppa: (
-    <g>
-      <path d="M24 15V9" {...st} fill="none" stroke="#16a34a" />
-      <path d="M24 10c-2-5-8-6-11-3 2 4 7 5 11 3zM24 10c2-5 8-6 11-3-2 4-7 5-11 3z" fill="#4ade80" {...st} strokeWidth={2} />
-      <path d="M24 15c9 0 15 6 15 15 0 7-6 12-15 12S9 37 9 30c0-9 6-15 15-15z" fill="#8fe0b0" {...st} />
-      <path d="M14 25c1-3 3-5 6-6" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" opacity={0.75} />
-      <circle cx={19} cy={29} r={2.3} fill={INK} />
-      <circle cx={29} cy={29} r={2.3} fill={INK} />
-      <circle cx={19.8} cy={28.1} r={0.8} fill="#fff" />
-      <circle cx={29.8} cy={28.1} r={0.8} fill="#fff" />
-      <ellipse cx={14.5} cy={33} rx={2.8} ry={1.7} fill="#ff8fa8" opacity={0.7} />
-      <ellipse cx={33.5} cy={33} rx={2.8} ry={1.7} fill="#ff8fa8" opacity={0.7} />
-      <path d="M22 33c1.2 1.2 2.8 1.2 4 0" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
-    </g>
-  ),
-  harasensei: (
-    <g>
-      <path d="M13 15l-3-8 8 4M35 15l3-8-8 4" fill="#9a6a44" {...st} />
-      <path d="M10 24c0-10 6-15 14-15s14 5 14 15v8c0 7-6 11-14 11S10 39 10 32z" fill="#b98559" {...st} />
-      <ellipse cx={24} cy={35} rx={7.5} ry={6} fill="#ffe9c7" />
-      <path d="M20 33l2 2 2-2 2 2 2-2" fill="none" stroke="#c99a6a" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
-      <ellipse cx={24} cy={22} rx={12} ry={8.5} fill="#ffe9c7" />
-      <circle cx={18.5} cy={22} r={5} fill="#fff" stroke={INK} strokeWidth={2} />
-      <circle cx={29.5} cy={22} r={5} fill="#fff" stroke={INK} strokeWidth={2} />
-      <path d="M23.5 21.5h1" stroke={INK} strokeWidth={2} strokeLinecap="round" />
-      <circle cx={18.5} cy={22.5} r={2.1} fill={INK} />
-      <circle cx={29.5} cy={22.5} r={2.1} fill={INK} />
-      <path d="M22 27h4l-2 3z" fill="#ff9f1c" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
-      <path d="M10 30c-2 2-2 6 1 8M38 30c2 2 2 6-1 8" fill="none" {...st} />
-    </g>
-  ),
+  /* ---------- マスコット(日・野・原 から ひのぽん・のっぴー・はら先生) ---------- */
+  // ひのぽんと なかまたち は共通の原本(src/lib/hinopon/art.ts)から描く。きまりは /hinopon
+  hinopon: chara("hinopon"),
+  noppy: chara("noppy"),
+  harasensei: chara("harasensei"),
+  kurumisensei: chara("kurumisensei"),
   /* ---------- きせつ・しぜん ---------- */
   sun: (
     <g>

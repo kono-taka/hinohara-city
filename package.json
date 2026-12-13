@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --no-warnings --test tests/invoice.test.mjs tests/kakei.test.mjs tests/tax.test.mjs"
+    "test": "node --experimental-strip-types --no-warnings --test tests/invoice.test.mjs tests/kakei.test.mjs tests/tax.test.mjs",
+    "hinopon:export": "node --experimental-strip-types --no-warnings scripts/export-hinopon.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
