@@ -84,3 +84,19 @@ test("相続税の目安（1億円・配偶者と子2人 → 総額630万円、�
   const sib = computeSouzoku(100_000_000, 0, 0, { spouse: false, children: 0, parents: 0, siblings: 1 });
   assert.equal(sib.perHeir[0].tax, Math.floor(quickTax(100_000_000 - 36_000_000) * 1.2 / 100) * 100);
 });
+
+test("自営業: 売上600万・経費200万・青色65万・単身・40歳未満", async () => {
+  const { computeTaxBusiness, furusatoLimit } = await import("../src/lib/tax.ts");
+  const r = computeTaxBusiness(6_000_000, 2_000_000, "blue65");
+  assert.equal(r.totalIncome, 3_350_000);
+  // 国保 (335万−43万)×10%+5万 = 34.2万、国民年金 17,920×12 = 215,040
+  assert.equal(r.social, 342_000 + 215_040);
+  assert.ok(furusatoLimit(r) > 0);
+});
+
+test("自営業: もうけがなければ税金も上限も0", async () => {
+  const { computeTaxBusiness, furusatoLimit } = await import("../src/lib/tax.ts");
+  const r = computeTaxBusiness(1_000_000, 1_200_000, "white");
+  assert.equal(r.incomeTax, 0);
+  assert.equal(furusatoLimit(r), 0);
+});

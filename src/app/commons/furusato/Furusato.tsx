@@ -5,21 +5,21 @@ import { man } from "@/components/commons/Fields";
 import { furusatoLimit } from "@/lib/tax";
 
 export default function Furusato() {
-  const { v, setV, result: r } = useTaxInput();
+  const { v, setV, result: r, work } = useTaxInput(true);
   const limit = r ? furusatoLimit(r) : 0;
   return (
     <div className="cm-app"><div className="cm-tool">
-      <div className="cm-tool__form"><TaxForm v={v} setV={setV} /></div>
+      <div className="cm-tool__form"><TaxForm v={v} setV={setV} allowBusiness /></div>
       <div className="cm-tool__preview">
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">ふるさと納税の上限の目安</h2></div>
           <div className="cm-card__body">
             {!r ? (
-              <p className="cm-note">年収を入れると、ここに上限額の目安が出ます。たとえば「450」と入れてみてください。</p>
+              <p className="cm-note">{work === "salary" ? "年収を入れると、ここに上限額の目安が出ます。たとえば「450」と入れてみてください。" : "売上と経費を入れると、ここに上限額の目安が出ます。"}</p>
             ) : limit === 0 ? (
               <div className="cm-callout cm-callout--warn">
                 <div className="cm-callout__title"><Icon name="info" />ふるさと納税の得はほとんどありません</div>
-                この年収と家族構成では住民税の所得割がかからない見込みなので、寄付しても税金がほとんど戻りません。
+                この収入と家族構成では住民税の所得割がかからない見込みなので、寄付しても税金がほとんど戻りません。
               </div>
             ) : (
               <>
@@ -35,14 +35,20 @@ export default function Furusato() {
                 </div>
                 <h3 className="cm-kakei-h3">税金が戻るしくみ</h3>
                 <p className="cm-note" style={{ color: "var(--cm-ink)" }}>
-                  寄付した額から2,000円を引いた分が、所得税と翌年の住民税から差し引かれます。会社員で寄付先が5つまでなら、確定申告のかわりに「ワンストップ特例」の申請書を寄付先に出すだけで済みます。
+                  寄付した額から2,000円を引いた分が、所得税と翌年の住民税から差し引かれます。
+                  {work === "salary"
+                    ? "会社員で確定申告をしない方は、寄付先が5つまでなら、寄付先に「ワンストップ特例」の申請書を出すだけで済みます。"
+                    : "自営業の方は確定申告をするので、ワンストップ特例は使えません。確定申告で「寄附金控除」として申告してください。寄付先から届く受領証明書を保管しておきます。"}
                 </p>
               </>
             )}
           </div>
         </section>
         <p className="cm-note" style={{ marginTop: 12 }}>
-          令和8年（2026年）分の所得税と、それにもとづく住民税で計算した目安です（会社員・給与収入だけの場合）。社会保険料は平均的な料率で見積もっています。正確な上限は、お住まいの市区町村の住民税の決定通知書や、源泉徴収票をもとに確かめてください。
+          {work === "salary"
+            ? "令和8年（2026年）分の所得税と、それにもとづく住民税で計算した目安です（会社員・給与収入だけの場合）。社会保険料は平均的な料率で見積もっています。"
+            : "令和8年（2026年）分の所得税と、それにもとづく住民税で計算した目安です（事業所得だけの場合）。国民健康保険料は市区町村で料率がちがうため、平均的な料率で見積もっています。国民年金保険料は月17,920円（令和8年度）で計算しています。"}
+          正確な上限は、住民税の決定通知書や確定申告書の控えをもとに確かめてください。
         </p>
       </div>
     </div></div>

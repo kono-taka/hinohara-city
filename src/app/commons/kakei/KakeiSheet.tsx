@@ -214,7 +214,7 @@ function YenField({ label, note, value, onChange }: { label: string; note: strin
 const VERDICT = {
   deficit: { cls: "cm-verdict--danger", title: (r: KakeiResult) => `毎月 ${formatYen(-r.now.balance)} の赤字です`,
     desc: "まずは毎月かならずかかる固定費（住まい・通信・保険・車）から見直すと、効果が毎月続きます。ボーナスで埋めている場合も、毎月の収支を黒字にしておくと安心です。" },
-  thin: { cls: "cm-verdict--warn", title: () => "黒字ですが、たまる力は弱めです",
+  thin: { cls: "cm-verdict--warn", title: () => "黒字ですが、貯蓄に回る額は少なめです",
     desc: "手取りの1割をたまるお金にするのがひとつの目安です。固定費をひとつ見直して、その分を先取り貯蓄に回してみましょう。" },
   ok: { cls: "cm-verdict--good", title: () => "毎月お金がたまる家計です",
     desc: "このまま続けましょう。急な出費に備える預貯金（生活防衛資金）があるかも確かめておくと安心です。" },

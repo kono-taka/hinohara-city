@@ -79,8 +79,8 @@ export const TOOLS: CommonsTool[] = [
   },
   {
     slug: "furusato", title: "ふるさと納税の上限", catch: "自己負担2,000円で済む寄付額の目安がわかります。",
-    desc: "年収と家族構成から、自己負担2,000円で済むふるさと納税の上限額の目安を計算します。",
-    who: "ふるさと納税をしたい会社員の方", icon: "gift", tone: "money", category: "zeikin",
+    desc: "年収（自営業の方は売上と経費）と家族構成から、自己負担2,000円で済むふるさと納税の上限額の目安を計算します。",
+    who: "ふるさと納税をしたい会社員・自営業の方", icon: "gift", tone: "money", category: "zeikin",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["ふるさと納税", "上限額", "控除", "限度額", "シミュレーション"],
   },

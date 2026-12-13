@@ -11,7 +11,7 @@ const src = advisorTool("lifeplan");
 export const metadata: Metadata = {
   title: "ライフプラン試算（無料・登録不要）",
   description:
-    "収入・住まい・子育て・老後までのお金の見通しを、無料・登録不要で試算できるシミュレーターのご案内です。日野原市 公共SaaS推進顧問 HINOHARAHIRO が公開しているものを、ひのはらコモンズの第一弾としてご案内しています。",
+    "収入・住まい・子育て・老後までのお金の見通しを、無料・登録不要で試算できるシミュレーターのご案内です。日野原市 公共SaaS推進顧問の HINOHARAHIRO が公開しているシミュレーターを、市の無料ウェブツールとしてご案内しています。",
   alternates: { canonical: "/commons/lifeplan" },
 };
 
@@ -21,7 +21,7 @@ const features = [
   { title: "年ごとの資産の推移", body: "年齢ごとの収入・支出・貯金と投資の残高を、グラフと年表で確かめられます。" },
   { title: "住宅ローン・教育費", body: "変動金利・固定金利の比較や、公立・私立の進路ごとの教育費の目安を入れられます。" },
   { title: "プランをくらべる", body: "「車を手放したら」「住み替えたら」など、複数のプランを重ねてくらべられます。" },
-  { title: "Excelに書き出し", body: "結果は Excel ファイルで保存でき、家族やFPとの相談にも使えます。" },
+  { title: "Excelに書き出し", body: "結果は Excel ファイルで保存でき、ご家族やファイナンシャルプランナーへの相談にも使えます。" },
 ];
 
 const FEATURE_ICONS: IconName[] = ["chat", "bolt", "growth", "book", "layers", "print"];
@@ -64,7 +64,7 @@ export default function LifeplanPage() {
           <div className="cm-card__head"><h2 className="cm-card__title">このツールについて</h2></div>
           <div className="cm-card__body">
             <p className="cm-muted" style={{ fontSize: 15.5 }}>
-              ひのはらコモンズの第一弾として、{ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターをご案内しています。市では複製を作らず、顧問のサイトで公開されているものをそのままご案内しているので、どちらから開いても計算も機能も同じです。
+              市の無料ウェブツールのひとつとして、{ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターをご案内しています。市では複製を作らず、顧問のサイトで公開されているものをそのままご案内しているので、どちらから開いても計算も機能も同じです。
             </p>
             <dl className="cm-kv">
               <dt>公開している人</dt><dd>{ADVISOR.name}（{ADVISOR.title}）</dd>

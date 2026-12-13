@@ -66,8 +66,8 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <section className="cm-section" style={{ paddingTop: 72 }}>
       <div className="cm-section__head" data-reveal>
-        <span className="cm-eyebrow">FAQ</span>
-        <h2 className="cm-h2">よくある質問</h2>
+        <span className="cm-eyebrow">お問い合わせの前に</span>
+        <h2 className="cm-h2">よくあるご質問</h2>
       </div>
       <div className="cm-faq" data-reveal>
         {items.map(({ q, a }) => (
