@@ -52,6 +52,12 @@ export type Exercise = {
   choices?: string[];
 };
 
+/** あそんで まなぶ(ミニゲーム) */
+export type Game =
+  | { kind: "make10" }
+  | { kind: "clock"; minutes: boolean }
+  | { kind: "shop"; max: number };
+
 export type Unit = {
   slug: string;
   no: number;
@@ -72,8 +78,12 @@ export type Unit = {
   practice: Exercise[];
   /** おうちのかたへ */
   home: string;
-  /** くらしとつながる(くらしデザイン) */
+  /** くらしとつながる(実生活・社会とのつながり) */
   kurashi?: string;
+  /** なぜ?を かんがえよう(答えが一つでない問い。丸暗記にしないため) */
+  think?: string[];
+  /** あそんで まなぶ */
+  game?: { title: string; game: Game };
 };
 
 export type Course = {

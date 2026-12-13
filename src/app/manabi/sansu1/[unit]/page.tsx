@@ -7,6 +7,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
+import GameBox from "@/components/manabi/Games";
 import { sansu1, findUnit } from "@/lib/manabi/sansu1";
 import type { Block } from "@/lib/manabi/types";
 import "../../manabi.css";
@@ -82,10 +83,27 @@ export default async function UnitPage({ params }: { params: Promise<{ unit: str
             <Blocks blocks={u.learn} />
           </section>
 
+          {u.game && (
+            <section className="mn-sec mn-kids">
+              <h2>あそんで まなぶ: {u.game.title}</h2>
+              <GameBox game={u.game.game} />
+            </section>
+          )}
+
           <section className="mn-sec mn-kids">
             <h2>れんしゅう</h2>
             <Practice items={u.practice} figs={u.practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
           </section>
+
+          {u.think && (
+            <section className="mn-sec mn-kids">
+              <h2>なぜ? を かんがえよう</h2>
+              <ul className="mn-think">
+                {u.think.map((q, i) => <li key={i}>{q}</li>)}
+              </ul>
+              <p className="mn-cap">こたえは 1つじゃ ないよ。おうちの ひとや ともだちと はなして みよう。</p>
+            </section>
+          )}
 
           {u.kurashi && (
             <section className="mn-sec">
