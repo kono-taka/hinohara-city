@@ -291,3 +291,5 @@
 .mx .pl-step.col { display: grid; justify-items: center; gap: 4px; }
 .mx .pl-step.col .row { display: inline-flex; align-items: center; gap: 8px; }
 .mx .pl-step.col b { min-width: 76px; white-space: nowrap; }
+.mx .pl-flow { max-width: 560px; }
+.mx .pl-flow .pl-flow-item { display: grid; place-items: center; min-width: 30px; min-height: 30px; }

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
 import { Illust } from "@/components/manabi/Illust";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 import type { PlayW } from "@/lib/manabi/types";
 import { bun } from "./bun";
+import "./diagram.css";
 import { IllustAt, type IllustName } from "./Illust";
 import { ICON_NAME } from "./Figure";
 
@@ -695,25 +696,37 @@ function ShiirePlay({ buy, sell, item }: { buy: number; sell: number; item: stri
   const at = step === 0 ? 0 : step === 1 ? 1 : 2; // りんごのいる場所
   return (
     <div className="pl">
-      <div className="pl-shop" role="img" aria-label={step === 0 ? `${item}は農家にある` : step === 1 ? `お店が ${buy}円はらって ${item}をしいれた` : `買う人が ${sell}円はらって ${item}を買った`}>
+      <div className="dg-flow pl-flow" role="img" aria-label={step === 0 ? `${item}は農家にある` : step === 1 ? `農家からお店へ${item}、お店から農家へ${buy}円` : `お店から買う人へ${item}、買う人からお店へ${sell}円`}>
         {who.map((w, i) => (
-          <div key={w.name} className={`pl-shop-who${i === 1 ? " shop" : ""}`}>
-            <span className="pl-shop-ic"><Illust name={w.icon} size={44} /></span>
-            <b>{w.name}</b>
-            <span className="pl-shop-item">{at === i && <span className="pl-pop"><Illust name="apple" size={34} /></span>}</span>
-          </div>
+          <Fragment key={w.name}>
+            <div className={`dg-flow-node seen${at === i ? " on" : ""}`}>
+              <span className="ic"><Illust name={w.icon} size={44} /></span>
+              <span className="tx">{w.name}</span>
+              <span className="pl-flow-item">{at === i && <span className="pl-pop"><Illust name="apple" size={30} /></span>}</span>
+            </div>
+            {i < 2 && (
+              <div className={`dg-flow-arrow${step > i ? " seen" : ""}${step === i + 1 ? " on" : ""}`} aria-hidden="true">
+                <span className="go">
+                  <small>{step > i ? item : "\u00a0"}</small>
+                  <i className="line"><b className="dot" /></i>
+                </span>
+                <span className="back">
+                  <i className="line" />
+                  <small>{step > i ? `${i === 0 ? buy : sell}円` : "\u00a0"}</small>
+                </span>
+              </div>
+            )}
+          </Fragment>
         ))}
-        <div className={`pl-shop-lane a${step >= 1 ? " on" : ""}`}><span className="goods">{item} →</span><span className="money">← {buy}円</span></div>
-        <div className={`pl-shop-lane b${step >= 2 ? " on" : ""}`}><span className="goods">{item} →</span><span className="money">← {sell}円</span></div>
       </div>
       <div className="pl-ctrl">
-        {step === 0 && <button type="button" className="pl-btn wide" onClick={() => setStep(1)}>しいれる</button>}
+        {step === 0 && <button type="button" className="pl-btn wide" onClick={() => setStep(1)}>仕入れる</button>}
         {step === 1 && <button type="button" className="pl-btn wide" onClick={() => setStep(2)}>売る</button>}
         {step === 2 && <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)}>はじめから</button>}
       </div>
-      {step === 0 && <Line who="harasensei">お店のたなはからっぽ。売る{item}がないね。「しいれる」をおしてみよう。</Line>}
-      {step === 1 && <Line who="harasensei">お店は農家に{buy}円はらって、{item}を先に買ってきた。これを「しいれる」というよ。</Line>}
-      {step === 2 && <Line who="noppy" face="surprise">お店は{buy}円はらって、{sell}円もらった! もらったお金のほうが多いね。</Line>}
+      {step === 0 && <Line who="harasensei">{`お店{みせ}の棚{たな}は空{から}っぽ。売{う}る${item}がないね。「仕入{しい}れる」を押{お}してみよう。`}</Line>}
+      {step === 1 && <Line who="harasensei">{`お店{みせ}は農家{のうか}に${buy}円{えん}払{はら}って、${item}を先{さき}に買{か}ってきた。これを「仕入{しい}れる」というよ。`}</Line>}
+      {step === 2 && <Line who="noppy" face="surprise">{`お店{みせ}は${buy}円{えん}払{はら}って、${sell}円{えん}もらった! もらったお金{かね}の方{ほう}が多{おお}いね。`}</Line>}
     </div>
   );
 }
@@ -728,7 +741,7 @@ function MoukePlay({ buy: b0, sell: s0, item }: { buy: number; sell: number; ite
   const pct = (n: number) => `${(n / max) * 100}%`;
   return (
     <div className="pl">
-      <div className="pl-tape" role="img" aria-label={`売るねだん ${sell}円のうち、しいれたぶん ${buy}円、もうけ ${mouke}円`}>
+      <div className="pl-tape" role="img" aria-label={`売るねだん ${sell}円のうち、仕入れたぶん ${buy}円、もうけ ${mouke}円`}>
         <div className="pl-tape-row">
           <small>売るねだん</small>
           <div className="pl-tape-bar">
@@ -736,18 +749,18 @@ function MoukePlay({ buy: b0, sell: s0, item }: { buy: number; sell: number; ite
             <span className="gain" style={{ width: pct(mouke) }}>{mouke >= 30 && `${mouke}円`}</span>
           </div>
         </div>
-        <div className="pl-tape-key"><span className="buy" />しいれたぶん<span className="gain" />もうけ</div>
+        <div className="pl-tape-key"><span className="buy" />仕入れたぶん<span className="gain" />もうけ</div>
       </div>
       <p className="pl-eq"><b>{sell} − {buy} = {mouke}</b></p>
       <p className="pl-sub">{item}1このもうけは{mouke}円</p>
       <div className="pl-ctrl">
-        <Stepper10 label="しいれたねだん" value={buy} set={setBuy} min={10} max={max - 10} />
+        <Stepper10 label="仕入れたねだん" value={buy} set={setBuy} min={10} max={max - 10} />
         <Stepper10 label="売るねだん" value={sell} set={setSell} min={buy} max={max} />
       </div>
       {mouke === 0 ? (
-        <Line who="noppy" face="worried">しいれたねだんとおなじで売ると、もうけは0円。お店の人はこまるね。</Line>
+        <Line who="noppy" face="worried">{"仕入{しい}れた値段{ねだん}と同{おな}じで売{う}ると、もうけは0円{えん}。お店{みせ}の人{ひと}は困{こま}るね。"}</Line>
       ) : (
-        <Line who="harasensei">売るねだんからしいれたねだんをひいたのこりが、もうけだよ。</Line>
+        <Line who="harasensei">{"売{う}る値段{ねだん}から仕入{しい}れた値段{ねだん}を引{ひ}いた残{のこ}りが、もうけだよ。"}</Line>
       )}
     </div>
   );

@@ -97,3 +97,36 @@
   .mx .dg-arrow svg { transform: rotate(90deg); width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .mx .dg-arrow .shaft, .mx .dg-arrow .head { animation: none !important; } }
+/* ながれ(矢印で つなぐ) */
+.mx .dg-flow { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+.mx .dg-flow-node { flex: 1 1 0; max-width: 180px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 14px 8px 12px; border-radius: var(--mx-r-m); background: var(--mx-sunken); border: 3px solid transparent; opacity: 0.45; transition: opacity var(--mx-dur-3), border-color var(--mx-dur-3), background var(--mx-dur-3); font-size: 17px; font-weight: 700; line-height: 1.6; }
+.mx .dg-flow-node.seen { opacity: 1; }
+.mx .dg-flow-node.on { border-color: var(--mx-subj); background: var(--mx-subj-soft); }
+.mx .dg-flow-node.on .ic { animation: mx-pop var(--mx-dur-4) var(--mx-ease-spring); }
+.mx .dg-flow-arrow { flex: 0 1 120px; min-width: 64px; display: grid; gap: 10px; opacity: 0.3; transition: opacity var(--mx-dur-3); }
+.mx .dg-flow-arrow.seen { opacity: 1; }
+.mx .dg-flow-arrow > span { display: grid; gap: 2px; justify-items: center; }
+.mx .dg-flow-arrow small { font-size: 14px; font-weight: 900; line-height: 1.4; text-align: center; }
+.mx .dg-flow-arrow .back small { color: var(--mx-subj-deep); }
+.mx .dg-flow-arrow .line { position: relative; display: block; width: 100%; height: 4px; border-radius: 2px; background: var(--mx-ink); }
+.mx .dg-flow-arrow .line::after { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; border-top: 4px solid var(--mx-ink); border-right: 4px solid var(--mx-ink); }
+.mx .dg-flow-arrow .go .line::after { right: 0; transform: translateY(-50%) rotate(45deg); }
+.mx .dg-flow-arrow .back .line { background: var(--mx-subj-deep); }
+.mx .dg-flow-arrow .back .line::after { left: 0; border-color: var(--mx-subj-deep); transform: translateY(-50%) rotate(-135deg); }
+.mx .dg-flow-arrow .dot { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--mx-subj); opacity: 0; }
+.mx .dg-flow-arrow.on .dot { animation: dg-flow-go 1.2s var(--mx-ease-out) both; }
+@keyframes dg-flow-go { from { left: 0; opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 14px); opacity: 0; } }
+@media (max-width: 560px) {
+  .mx .dg-flow { flex-direction: column; gap: 6px; }
+  .mx .dg-flow-node { flex: none; width: 100%; max-width: 280px; flex-direction: row; justify-content: center; text-align: left; padding: 10px 14px; }
+  .mx .dg-flow-arrow { flex: none; min-width: 0; grid-auto-flow: column; gap: 22px; }
+  .mx .dg-flow-arrow > span { grid-auto-flow: column; align-items: center; gap: 8px; }
+  .mx .dg-flow-arrow .line { width: 4px; height: 40px; }
+  .mx .dg-flow-arrow .go .line::after { right: auto; top: auto; bottom: 0; left: 50%; transform: translateX(-50%) rotate(135deg); }
+  .mx .dg-flow-arrow .back .line::after { left: 50%; top: 0; transform: translateX(-50%) rotate(-45deg); }
+  .mx .dg-flow-arrow .go small { order: -1; }
+  .mx .dg-flow-arrow .dot { left: 50%; top: 0; margin: 0 0 0 -6px; }
+  .mx .dg-flow-arrow.on .dot { animation-name: dg-flow-down; }
+  @keyframes dg-flow-down { from { top: 0; opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 12px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .mx .dg-flow-arrow .dot, .mx .dg-flow-node .ic { animation: none !important; } }

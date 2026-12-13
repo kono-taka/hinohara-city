@@ -151,6 +151,44 @@ function Steps({ items, caption }: { items: DItem[]; caption?: string }) {
   );
 }
 
+function Flow({ items, arrows = [], caption }: { items: DItem[]; arrows?: { go?: string; back?: string }[]; caption?: string }) {
+  const clock = useClock(items.length * STEP);
+  const total = items.length * STEP + 1.2;
+  const now = clock.reduced ? -1 : Math.floor((clock.t % total) / STEP);
+  const seen = (i: number) => clock.reduced || now < 0 || i <= now;
+  const label = items
+    .map((x, i) => (i < items.length - 1 ? `${x.text} → ${[arrows[i]?.go, arrows[i]?.back && `(反対向きに ${arrows[i]?.back})`].filter(Boolean).join(" ")} → ` : x.text))
+    .join("");
+  return (
+    <Frame clock={clock} label={plain(label)} caption={caption} wide>
+      <div className="dg-flow">
+        {items.map((x, i) => (
+          <Fragment key={i}>
+            <div className={`dg-flow-node${i === now ? " on" : ""}${seen(i) ? " seen" : ""}`}>
+              {x.icon && <span className="ic"><Illust name={x.icon} size={52} /></span>}
+              <span className="tx">{bun(x.text)}</span>
+            </div>
+            {i < items.length - 1 && (
+              <div className={`dg-flow-arrow${seen(i + 1) ? " seen" : ""}${i + 1 === now ? " on" : ""}`} aria-hidden="true">
+                <span className="go">
+                  {arrows[i]?.go && <small>{bun(arrows[i].go!)}</small>}
+                  <i className="line"><b className="dot" /></i>
+                </span>
+                {arrows[i]?.back && (
+                  <span className="back">
+                    <i className="line" />
+                    <small>{bun(arrows[i].back!)}</small>
+                  </span>
+                )}
+              </div>
+            )}
+          </Fragment>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
 function Cycle({ items, center, caption }: { items: DItem[]; center?: string; caption?: string }) {
   const n = items.length;
   const per = 1.6;
@@ -1026,6 +1064,7 @@ function Frame0({ caption, points, children }: { caption?: string; points?: stri
 export default function Diagram({ d, caption }: { d: D; caption?: string }) {
   switch (d.k) {
     case "steps": return <Steps items={d.items} caption={caption} />;
+    case "flow": return <Flow items={d.items} arrows={d.arrows} caption={caption} />;
     case "cycle": return <Cycle items={d.items} center={d.center} caption={caption} />;
     case "timeline": return <Timeline items={d.items} caption={caption} />;
     case "compare": return <Compare a={d.a} b={d.b} good={d.good} caption={caption} />;

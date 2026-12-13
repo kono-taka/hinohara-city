@@ -27,6 +27,11 @@ export type DItem = { icon?: IllustName; text: string };
 export type Diagram =
   /** じゅんばん(①→②→③)。いまの手順が光る */
   | { k: "steps"; items: DItem[] }
+  /**
+   * ながれ(人から人へ、ものや お金が うごく)。矢印で つなぐ。①②③の カードに しない。
+   * arrows[i] は items[i] → items[i+1] の あいだ。go=矢印の 向きに 動く もの、back=反対向きに 動く もの
+   */
+  | { k: "flow"; items: DItem[]; arrows?: { go?: string; back?: string }[] }
   /** めぐる もの(きせつ・いのち)。まるく つながる */
   | { k: "cycle"; items: DItem[]; center?: string }
   /** 大きくなる・ふえる(じぶんの せいちょう など) */
