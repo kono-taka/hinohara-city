@@ -74,8 +74,16 @@ function afterObject(node: Node, block: Element): boolean {
   }
   if (prev?.nodeType !== 1) return false;
   const el = prev as Element;
-  // アイコンや、行の中に置いた部品（inline-block など）の後
-  return el.matches("svg,img,picture,[role='img']") || !/^(inline|contents)$/.test(getComputedStyle(el).display) && !getComputedStyle(el).display.startsWith("ruby");
+  // アイコンや、行の中に置いた部品（inline-block など）の後。外部リンクの印など ::after で絵を足した要素の後も同じ
+  return el.matches("svg,img,picture,[role='img']") || !/^(inline|contents)$/.test(getComputedStyle(el).display) && !getComputedStyle(el).display.startsWith("ruby") || hasAfterMark(el);
+}
+
+/** ::after で、文字でない印（アイコンなど）を足しているか */
+export function hasAfterMark(el: Element): boolean {
+  const a = getComputedStyle(el, "::after");
+  const c = a.content;
+  if (!c || c === "none" || c === "normal") return false;
+  return c === '""' || /url\(/.test(c) || a.display !== "inline" || parseFloat(a.width) > 0;
 }
 
 const rubyOf = (n: Node) => n.parentElement?.closest("ruby") ?? null;
@@ -130,10 +138,15 @@ function applyTo(root: Element, p: Parser) {
         if (k > 0) out += mark(start + k);
         out += s[k];
       }
-      // 次のノードとの間の印は、このノードの終わりに入れる。ふりがな（ruby）の出入りは、境目でなければ WJ で折らない
+      // 次のノードとの間の印は、このノードの終わりに入れる。要素の境目（リンク・ふりがな・強調など）は、
+      // 文字の組み合わせが CJK どうしでもブラウザが折ることがあるので、境目でなければ WJ で折らない
+      // （例「…情報提供サービス</a>で」）
       if (i < nodes.length - 1) {
-        const m = mark(start + s.length);
-        out += m || (rubyOf(node) !== rubyOf(nodes[i + 1]) && !cuts.has(start + s.length) ? WJ : "");
+        const e = start + s.length;
+        const m = mark(e);
+        const a = whole[e - 1] ?? "", b = whole[e] ?? "";
+        const keep = !cuts.has(e) && !/\s/.test(a) && !/\s/.test(b) && !OPENS.test(b) && !CLOSES.test(a);
+        out += m || (keep && (rubyOf(node) !== rubyOf(nodes[i + 1]) || node.parentElement !== nodes[i + 1].parentElement) ? WJ : "");
       }
       if (out !== node.nodeValue) node.nodeValue = out;
       start += s.length;

@@ -123,10 +123,22 @@ function inspect() {
         }
         if (prev?.nodeType === 1) {
           const d = getComputedStyle(prev).display;
-          if (prev.matches("svg,img,picture,[role='img']") || (!/^(inline|contents)$/.test(d) && !d.startsWith("ruby"))) { boundary = true; obj = true; }
+          const af = getComputedStyle(prev, "::after");
+          const mark = af.content && !/^(none|normal)$/.test(af.content) && (af.content === '""' || /url\(/.test(af.content) || af.display !== "inline" || parseFloat(af.width) > 0);
+          if (prev.matches("svg,img,picture,[role='img'],code,kbd,samp") || (!/^(inline|contents)$/.test(d) && !d.startsWith("ruby")) || mark) { boundary = true; obj = true; }
         }
       }
       const t = node.nodeValue;
+      // インライン要素（バッジなど）の左右の余白・枠も、文節の幅に入れる（字の幅だけだと、入るはずと誤って判定する）
+      let padL = 0, padR = 0;
+      for (let el = node.parentElement; el && el !== block; el = el.parentElement) {
+        const es = getComputedStyle(el);
+        if (!/^inline/.test(es.display)) break;
+        padL += parseFloat(es.paddingLeft) + parseFloat(es.borderLeftWidth) + parseFloat(es.marginLeft);
+        padR += parseFloat(es.paddingRight) + parseFloat(es.borderRightWidth) + parseFloat(es.marginRight);
+      }
+      // すぐ後に、点検しない要素（コードの表記など）が続くときは、その幅も文節に入れる
+      { const nx = node.nextSibling; if (nx?.nodeType === 1 && nx.matches("code,kbd,samp") && nx.getClientRects().length === 1) padR += nx.getBoundingClientRect().width; }
       const nowrapEl = node.parentElement.closest("*") && getComputedStyle(node.parentElement).whiteSpace.startsWith("nowrap") ? node.parentElement : null;
       for (let i = 0; i < t.length; i++) {
         const c = t[i];
@@ -137,7 +149,7 @@ function inspect() {
         const rects = range.getClientRects();
         if (!rects.length) continue;
         const r = rects[rects.length - 1];
-        chars.push({ c, top: rects[0].top, left: rects[0].left, right: r.right, h: r.height, before: boundary, forced, obj, nw: nowrapEl });
+        chars.push({ c, top: rects[0].top, left: rects[0].left, right: r.right, h: r.height, before: boundary, forced, obj, nw: nowrapEl, padL: i === 0 ? padL : 0, padR: i === t.length - 1 ? padR : 0 });
         boundary = false; forced = false; obj = false;
       }
       // テキストノードの切れ目（<br> や別の要素）も、ここでは境目として扱わない
@@ -160,7 +172,7 @@ function inspect() {
     const words = (i) => { // i 文字目から始まる文節の幅
       let j = i + 1;
       while (j < chars.length && (!chars[j].before || (chars[j].nw && chars[j].nw === chars[j - 1].nw)) && chars[j].top < chars[i].top + chars[i].h - 2) j++;
-      return chars[j - 1].right - chars[i].left;
+      return chars[j - 1].right - chars[i].left + chars[i].padL + chars[j - 1].padR;
     };
     const snip = (i) => {
       const a = chars.slice(Math.max(0, i - 6), i + 1).map((x) => x.c).join("");
