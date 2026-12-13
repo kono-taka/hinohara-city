@@ -1,5 +1,6 @@
 "use client";
 
+import { bun } from "./bun";
 import { useRef, useState } from "react";
 import { Illust, type IllustName } from "./Illust";
 import Burst from "./Burst";
@@ -369,7 +370,7 @@ export function Moves({ cards }: { cards: { icon: IllustName; text: string; sec:
       <p>カードの うごきを やって みよう。まわりに ぶつかる ものが ないか たしかめてから はじめてね。</p>
       <div className="mn-move" key={ci}>
         <span className="mx-pop-in"><Illust name={card.icon} size={84} /></span>
-        <b>{card.text}</b>
+        <b>{bun(card.text)}</b>
         <span className="mn-ring" style={{ ["--p" as string]: left === null ? 0 : 1 - left / card.sec }}>
           <span>{left === null ? card.sec : left}</span><small>びょう</small>
         </span>
