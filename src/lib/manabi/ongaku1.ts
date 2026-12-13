@@ -40,7 +40,17 @@ const units: Unit[] = [
       { t: "try", steps: ["おんがくに あわせて、その ばで あしぶみ", "はくに あわせて てを たたく", "はやい きょく・ゆっくりな きょくで、あるく はやさを かえる"] },
       { t: "key", text: "はやい・おそいを「はやさ(そくど)」と いう。" },
     ],
-    game: { title: "はくに あわせて たたこう", game: { kind: "rhythm", patterns: ["ta ta ta ta", "ta ta ta un", "ta un ta un"] } },
+    game: {
+      title: "はくに あわせて たたこう(リズムゲーム)",
+      game: {
+        kind: "beatgame",
+        songs: [
+          { title: "ゆっくり あるこう", bpm: 76, bars: ["ta ta ta ta", "ta ta ta ta", "ta ta ta ta", "ta ta ta un"] },
+          { title: "とまって また あるく", bpm: 84, bars: ["ta ta ta un", "ta ta ta un", "ta un ta un", "ta ta ta un"] },
+          { title: "すこし はやく", bpm: 96, bars: ["ta ta ta ta", "ta un ta un", "ta ta ta ta", "ta ta ta un"] },
+        ],
+      },
+    },
     practice: [
       { q: "おなじ はやさで くりかえす おんがくの きざみを なんと いう?", a: "はく", choices: ["はく", "うた", "がっき"] },
       { q: "ゆっくりな きょくでは、あるく はやさは?", a: "ゆっくり", choices: ["はやく", "ゆっくり", "とまる"] },
@@ -68,7 +78,17 @@ const units: Unit[] = [
       { t: "key", text: "おんぷ(♩)や やすみの きごうを みると、リズムが わかる。これを「がくふ」と いう。" },
       { t: "try", steps: ["「たん たん たん うん」を くちで いう", "いいながら てを たたく(うんは てを ひらく)", "ともだちと まねっこ リズムを する"] },
     ],
-    game: { title: "リズムを きいて たたこう", game: { kind: "rhythm", patterns: ["ta ta tt ta", "tt tt ta un", "ta tt ta un", "tt ta tt ta"] } },
+    game: {
+      title: "ながれて くる リズムを たたこう",
+      game: {
+        kind: "beatgame",
+        songs: [
+          { title: "たん たん たた たん", bpm: 80, bars: ["ta ta tt ta", "ta ta tt ta", "ta ta tt ta", "ta ta ta un"] },
+          { title: "たた が いっぱい", bpm: 80, bars: ["tt tt ta un", "ta tt ta un", "tt tt ta un", "ta tt ta un"] },
+          { title: "うんで ひとやすみ", bpm: 88, bars: ["ta un tt ta", "tt ta ta un", "ta un tt ta", "tt tt ta un"] },
+        ],
+      },
+    },
     practice: [
       { q: "1はくに 2つ おとが あるのは?", a: "たた", choices: ["たん", "たた", "うん"] },
       { q: "おやすみ(おとを ださない)は?", a: "うん", choices: ["たん", "たた", "うん"] },
@@ -276,7 +296,16 @@ const units: Unit[] = [
       { t: "key", text: "はじめと おわりを そろえると、きもちよく おわれる。" },
       { t: "try", steps: ["リズムの ひと: 「たん たん たた たん」を くりかえす", "けんばんの ひと: ドレミを ひく", "うたの ひと: すきな わらべうたを うたう", "さいごに みんなで おじぎ"] },
     ],
-    game: { title: "リズムを そろえよう", game: { kind: "rhythm", patterns: ["ta ta tt ta", "tt tt tt ta", "ta tt tt un"] } },
+    game: {
+      title: "みんなで リズムを そろえよう",
+      game: {
+        kind: "beatgame",
+        songs: [
+          { title: "おなじ リズムを 2かい", bpm: 84, bars: ["ta ta tt ta", "ta ta tt ta", "tt tt tt ta", "tt tt tt ta"] },
+          { title: "こたえて あそぼう", bpm: 88, bars: ["ta tt tt un", "ta tt tt un", "tt ta tt ta", "ta ta ta un"] },
+        ],
+      },
+    },
     practice: [
       { q: "みんなで えんそう する ときに たいせつな ことは?", a: "ほかの ひとの おとを きく", choices: ["ほかの ひとの おとを きく", "じぶんだけ めだつ", "すきな ときに やめる"] },
     ],

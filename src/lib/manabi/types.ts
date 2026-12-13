@@ -1,4 +1,4 @@
-import type { Diagram } from "./diagram";
+import type { Diagram, Motion } from "./diagram";
 import type { IllustName } from "@/components/manabi/Illust";
 
 /*
@@ -114,7 +114,11 @@ export type Game =
   /** もようを つくる(こたえは ない) */
   | { kind: "pattern" }
   /** うごきカード(タイマーつき) */
-  | { kind: "moves"; cards: { icon: IllustName; text: string; sec: number }[] };
+  | { kind: "moves"; cards: { icon: IllustName; text: string; sec: number }[] }
+  /** ながれて くる おんぷを たたく リズムゲーム(1しょうせつ = "ta tt ta un" のように 4つ) */
+  | { kind: "beatgame"; songs: { title: string; bpm: number; bars: string[] }[] }
+  /** うごきの コーチ(みる → コツ → やってみよう → ふりかえり) */
+  | { kind: "coach"; motion: Motion; title: string; tips: { text: string; why?: string }[]; sec: number; safety?: string };
 
 export type Unit = {
   slug: string;

@@ -118,11 +118,15 @@ export default async function UnitPage({ params }: { params: Params }) {
   // さんすうは かんたんな じゅんに、図 → かずの せん → かずだけ と だんかいを つける
   const practice = c.key === "sansu" ? scaffoldList(u.practice) : u.practice;
 
+  // うごき・おとの 教科は 読むより さきに やって みる(アニメで しめす コーチ・リズムゲーム)
+  const gameFirst = !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
+
   const steps: [string, string][] = [
+    ...(gameFirst ? ([["game", u.game!.game.kind === "coach" ? "アニメで みる" : "リズムゲーム"]] as [string, string][]) : []),
     ["intro", L.intro],
     ...(u.steps?.length ? ([["steps", "ステップ"]] as [string, string][]) : []),
     ["learn", L.learn],
-    ...(u.game ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
+    ...(u.game && !gameFirst ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
     ...(u.practice.length ? ([["practice", L.practice]] as [string, string][]) : []),
     ...(u.think ? ([["think", "なぜ?"]] as [string, string][]) : []),
   ];
@@ -147,6 +151,13 @@ export default async function UnitPage({ params }: { params: Params }) {
       </section>
 
       <div className="mx-wrap">
+        {u.game && gameFirst && (
+          <section className="mx-sec mx-kids">
+            <SecHead id="game" icon="play" title={`まずは やって みよう: ${u.game.title}`} />
+            <GameBox game={u.game.game} />
+          </section>
+        )}
+
         <section className="mx-sec mx-kids">
           <SecHead id="intro" icon="idea" title={L.intro} />
           {u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
@@ -171,7 +182,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           <Blocks blocks={u.learn} />
         </section>
 
-        {u.game && (
+        {u.game && !gameFirst && (
           <section className="mx-sec mx-kids">
             <SecHead id="game" icon="play" title={`あそんで まなぶ: ${u.game.title}`} />
             <GameBox game={u.game.game} />
