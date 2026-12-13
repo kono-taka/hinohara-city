@@ -10,6 +10,8 @@ import {
 
 const STORAGE_KEY = "hinohara-kakei-v1";
 const GROUPS: Group[] = ["fixed", "variable", "saving"];
+// はじめに見せるのは、多くの家計に共通する大きな費目だけ。ほかは「くわしく分けて入れる」で出す
+const BASIC = new Set(["housing", "utilities", "telecom", "insurance", "car", "food", "other", "saving"]);
 const COLORS: Record<Group, string> = { fixed: "var(--cm-c-2)", variable: "var(--cm-c-1)", saving: "var(--cm-c-3)" };
 
 // 見本: 夫婦と子ども1人、手取り月30万円の家計（架空）
@@ -44,6 +46,8 @@ export default function KakeiSheet() {
   const [doc, setDoc] = useState<KakeiDoc>(emptyKakei);
   const [loaded, setLoaded] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [detail, setDetail] = useState(false); // 費目をくわしく分けるか
+  const [review, setReview] = useState(false); // 「見直し後」の列を出すか
 
   // 保存データの読み込み（この端末のブラウザだけ。どこにも送らない）
   useEffect(() => {
@@ -57,6 +61,9 @@ export default function KakeiSheet() {
     // 保存データの読み込みはマウント後に一度だけ行う（サーバー描画とずれないように）
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDoc(next);
+    // 前にくわしく入れた人・見直しを試した人には、その画面のまま出す
+    setDetail(CATEGORIES.some((c) => !BASIC.has(c.key) && next.entries[c.key].now.trim() !== ""));
+    setReview(CATEGORIES.some((c) => next.entries[c.key].after.trim() !== ""));
     setLoaded(true);
   }, []);
 
@@ -80,12 +87,12 @@ export default function KakeiSheet() {
       <div className="cm-tool">
         <div className="cm-tool__form">
           <div className="cm-tool__bar" style={{ marginTop: 0, marginBottom: 12 }}>
-            <button type="button" className="cm-btn cm-btn--sm" onClick={() => setDoc(sampleDoc())}><Icon name="sparkle" />見本を入れる</button>
+            <button type="button" className="cm-btn cm-btn--sm" onClick={() => { setDoc(sampleDoc()); setDetail(true); setReview(true); }}><Icon name="sparkle" />見本を入れる</button>
             {!confirmReset ? (
               <button type="button" className="cm-btn cm-btn--sm" onClick={() => setConfirmReset(true)}><Icon name="reset" />はじめから入れ直す</button>
             ) : (
               <>
-                <button type="button" className="cm-btn cm-btn--sm cm-btn--danger" onClick={() => { setDoc(emptyKakei()); setConfirmReset(false); }}>
+                <button type="button" className="cm-btn cm-btn--sm cm-btn--danger" onClick={() => { setDoc(emptyKakei()); setConfirmReset(false); setDetail(false); setReview(false); }}>
                   すべて消す
                 </button>
                 <button type="button" className="cm-btn cm-btn--sm cm-btn--ghost" onClick={() => setConfirmReset(false)}>やめる</button>
@@ -94,37 +101,41 @@ export default function KakeiSheet() {
           </div>
 
           <section className="cm-card">
-            <div className="cm-card__head"><h2 className="cm-card__title">収入と預貯金</h2></div>
+            <div className="cm-card__head"><h2 className="cm-card__title">収入</h2></div>
             <div className="cm-card__body">
-              <div className="cm-grid">
-                <YenField label="毎月の手取り" note="家族の分を合わせた、口座に入る金額" value={doc.income} onChange={(v) => setTop("income", v)} />
-                <YenField label="ボーナスの手取り（1年分）" note="なければ空欄" value={doc.bonus} onChange={(v) => setTop("bonus", v)} />
-                <YenField label="今の預貯金" note="すぐ引き出せるお金の合計" value={doc.deposits} onChange={(v) => setTop("deposits", v)} />
-              </div>
+              <YenField label="毎月の手取り" note="家族の分を合わせた、口座に入る金額" value={doc.income} onChange={(v) => setTop("income", v)} />
+              <details className="cm-collapse" open={doc.bonus.trim() !== "" || doc.deposits.trim() !== "" || undefined}>
+                <summary>ボーナスと預貯金も入れる</summary>
+                <div className="cm-collapse__body cm-grid">
+                  <YenField label="ボーナスの手取り（1年分）" note="なければ空欄" value={doc.bonus} onChange={(v) => setTop("bonus", v)} />
+                  <YenField label="今の預貯金" note="すぐ引き出せるお金の合計" value={doc.deposits} onChange={(v) => setTop("deposits", v)} />
+                </div>
+              </details>
             </div>
           </section>
 
-          {GROUPS.map((g) => (
+          {(detail ? GROUPS : (["all"] as const)).map((g, gi, list) => (
             <section className="cm-card" key={g}>
               <div className="cm-card__head">
-                <h2 className="cm-card__title">{GROUP_LABEL[g]}</h2>
+                <h2 className="cm-card__title">{g === "all" ? "毎月の支出と貯蓄" : GROUP_LABEL[g]}</h2>
               </div>
               <div className="cm-card__body">
-                {g === "fixed" && (
+                {gi === 0 && (
                   <p className="cm-note" style={{ marginBottom: 12 }}>
-                    1か月あたりの金額を入れます。年払いのものは12で割ってください。「見直し後」は、変えられそうな費目だけ入れれば大丈夫です（空欄は今と同じとみなします）。
+                    1か月あたりのだいたいの金額で大丈夫です。年払いのものは12で割ってください。
+                    {review && "「見直し後」は、変えられそうな費目だけ入れれば大丈夫です（空欄は今と同じとみなします）。"}
                   </p>
                 )}
-                <div className="cm-entries cm-kakei-entries">
-                  <div className="cm-entries__head"><span>費目</span><span>今（月）</span><span>見直し後</span></div>
-                  {CATEGORIES.filter((c) => c.group === g).map((c) => {
+                <div className={`cm-entries cm-kakei-entries${review ? "" : " cm-kakei-entries--single"}`}>
+                  <div className="cm-entries__head"><span>費目</span><span>今（月）</span>{review && <span>見直し後</span>}</div>
+                  {CATEGORIES.filter((c) => (g === "all" ? BASIC.has(c.key) : c.group === g)).map((c) => {
                     const e = doc.entries[c.key];
                     const line = r.lines.find((l) => l.key === c.key)!;
                     return (
                       <div className="cm-entry" key={c.key}>
                         <div className="cm-kakei-name">
                           <span>{c.label}</span>
-                          <small>{c.example}</small>
+                          <small>{!detail && c.key === "other" ? "日用品・こづかい・服・医療・趣味など" : c.example}</small>
                         </div>
                         <label className="cm-field">
                           <span className="cm-visually-hidden">{c.label}（今）</span>
@@ -133,13 +144,13 @@ export default function KakeiSheet() {
                             <span className="cm-input-wrap__unit">円</span>
                           </span>
                         </label>
-                        <label className="cm-field">
+                        {review && <label className="cm-field">
                           <span className="cm-visually-hidden">{c.label}（見直し後）</span>
                           <span className="cm-input-wrap">
                             <input className="cm-input cm-input--num" inputMode="numeric" value={e.after} placeholder={e.now ? tidy(e.now) : "0"} onChange={(ev) => setEntry(c.key, { after: ev.target.value })} onBlur={() => setEntry(c.key, { after: tidy(e.after) })} />
                             <span className="cm-input-wrap__unit">円</span>
                           </span>
-                        </label>
+                        </label>}
                         {line.overGuide && (
                           <details className="cm-entry__sub cm-kakei-guide">
                             <summary>
@@ -155,6 +166,12 @@ export default function KakeiSheet() {
                     );
                   })}
                 </div>
+                {gi === list.length - 1 && (!detail || !review) && (
+                  <div className="cm-kakei-more">
+                    {!detail && <button type="button" className="cm-btn cm-btn--sm" onClick={() => setDetail(true)}><Icon name="plus" />くわしく分けて入れる</button>}
+                    {!review && <button type="button" className="cm-btn cm-btn--sm" onClick={() => setReview(true)}><Icon name="sparkle" />見直しを試す</button>}
+                  </div>
+                )}
               </div>
             </section>
           ))}
