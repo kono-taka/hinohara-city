@@ -37,6 +37,11 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、毎月かならず出ていくお金をならべてみましょう。家賃や通信費などです。どこを減らすかは、ご家庭ごとにちがいます。ならべてから決めれば大丈夫です。" },
     { who: "hinopon", face: "happy", text: "ならべるだけなら、できそうだぽん!" },
   ],
+  shashin: [
+    { who: "hinopon", face: "think", text: "申請に写真を出したら、大きすぎるって言われたぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、申請先が決めている容量の上限を確かめましょう。つぎに、このツールで使いみちを選んで写真を入れます。スマートフォンの写真は数MBあることが多いので、たいていは1MB以下に収まります。" },
+    { who: "hinopon", face: "happy", text: "撮った場所の情報も消えるなら、安心だぽん!" },
+  ],
   invoice: [
     { who: "hinopon", face: "think", text: "請求書って、なにを書けばいいぽん?" },
     { who: "kurumisensei", face: "normal", text: "まず、だれに・なにを・いくらで、を書きます。つぎに、インボイスの登録をしている方は、登録番号と税率ごとの消費税も書きます。「見本を入れる」を押すと、全体の形がつかめます。" },

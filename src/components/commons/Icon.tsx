@@ -125,6 +125,19 @@ const PATHS = {
       <path d="M9.5 8l2.5 3.2L14.5 8M12 11.2V16.5M10 12.5h4M10 14.5h4" />
     </>
   ),
+  photo: (
+    <>
+      <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+      <circle cx="9" cy="10" r="1.6" />
+      <path d="M4 17l4.5-4.5 3.5 3.5 2.5-2.5L20 18" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" />
+      <path d="M5 19.5h14" />
+    </>
+  ),
   gift: (
     <>
       <rect x="4" y="9" width="16" height="4" rx="1" />

@@ -41,6 +41,8 @@ export const CATEGORIES: Category[] = [
     lead: "つみたて投資やNISA・iDeCoの増え方や節税額の目安を確かめるためのツールです。" },
   { slug: "shigoto", title: "仕事と事業", short: "事業", icon: "briefcase", tone: "work",
     lead: "個人事業主・フリーランス・小さなお店のための、書類づくりと税金のツールです。" },
+  { slug: "shorui", title: "書類と写真", short: "書類", icon: "photo", tone: "work",
+    lead: "オンライン申請や手続きに出す写真・書類を、ととのえるためのツールです。処理はすべてお使いの端末の中で行います。" },
   { slug: "anshin", title: "くらしの安心", short: "安心", icon: "shield", tone: "safe",
     lead: "詐欺やネットのトラブルを防ぎ、スマートフォンを安心して使うためのツールです。" },
 ];
@@ -99,6 +101,13 @@ export const TOOLS: CommonsTool[] = [
     keywords: ["家計", "家計簿", "固定費", "節約", "貯金"],
   },
   {
+    slug: "shashin", title: "写真の容量を小さくする", catch: "申請やメールに合わせて、写真を軽くします。",
+    desc: "スマートフォンの写真を、オンライン申請やメールに出せる大きさ・容量にします。撮影した場所などの位置情報も消えます。",
+    who: "オンライン申請やメールで写真を送る方", icon: "photo", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["写真", "画像", "容量", "圧縮", "リサイズ", "位置情報", "オンライン申請"],
+  },
+  {
     slug: "invoice", title: "請求書・見積書メーカー", catch: "インボイス対応の請求書・見積書をつくれます。",
     desc: "インボイス（適格請求書）の記載事項に対応した請求書・見積書をつくり、印刷やPDF保存ができます。",
     who: "個人事業主・小さなお店・フリーランス", icon: "invoice", tone: "work", category: "shigoto",
@@ -119,6 +128,8 @@ export const UPCOMING: { title: string; desc: string; category: string; audience
   { title: "つみたて投資の計算", desc: "毎月の積立額と年数から、増え方の目安（複利）。", category: "shisan", audience: ["personal"] },
   { title: "iDeCoの節税額", desc: "掛金でいくら税金が安くなるかの目安。", category: "shisan", audience: ["personal"] },
   { title: "消費税の計算（2割特例）", desc: "インボイス登録した小さな事業者の消費税の目安。", category: "shigoto", audience: ["business"] },
+  { title: "写真をPDFにまとめる", desc: "書類を撮った写真を、1つのPDFファイルにまとめる。", category: "shorui", audience: ["personal", "business"] },
+  { title: "PDFをまとめる・分ける", desc: "複数のPDFを1つにまとめたり、必要なページだけを取り出したりする。", category: "shorui", audience: ["personal", "business"] },
   { title: "あやしい連絡チェッカー", desc: "届いたメールやSMSが詐欺の手口に似ていないか、落ち着いて確かめる。", category: "anshin", audience: ["personal"] },
   { title: "スマホ安心ガイド", desc: "設定・パスワード・家族の見守りなど、スマホを安心して使う基本。", category: "anshin", audience: ["personal"] },
 ];
