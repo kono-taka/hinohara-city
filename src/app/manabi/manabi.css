@@ -118,6 +118,10 @@
 .mx-s-zuko { --mx-subj: #ff9f1c; --mx-subj-deep: #d97f00; --mx-subj-soft: #fff3e0; }
 .mx-s-taiiku { --mx-subj: #16a34a; --mx-subj-deep: #0f7f38; --mx-subj-soft: #e5f6eb; }
 .mx-s-doutoku { --mx-subj: #ec4899; --mx-subj-deep: #c72a79; --mx-subj-soft: #fdebf4; }
+.mx-s-shakai { --mx-subj: #0e7490; --mx-subj-deep: #0b5a70; --mx-subj-soft: #e0f2f7; }
+.mx-s-rika { --mx-subj: #65a30d; --mx-subj-deep: #4d7c0f; --mx-subj-soft: #eef7e0; }
+.mx-s-gaikoku { --mx-subj: #0284c7; --mx-subj-deep: #0369a1; --mx-subj-soft: #e2f2fb; }
+.mx-s-katei { --mx-subj: #e05d3a; --mx-subj-deep: #b8432a; --mx-subj-soft: #fdeee8; }
 /* 3つの力 */
 .mx-s-okane { --mx-subj: #d99a00; --mx-subj-deep: #9a6b00; --mx-subj-soft: #fff5d9; }
 

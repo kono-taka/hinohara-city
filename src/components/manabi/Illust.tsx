@@ -585,6 +585,32 @@ export const illusts = {
     </g>
   ),
   /* ---------- 3つの ちから ---------- */
+  "s-shakai": (
+    <g>
+      <path d="M24 42s-13-13-13-23a13 13 0 0 1 26 0c0 10-13 23-13 23z" fill="#fff" {...st} />
+      <circle cx={24} cy={19} r={5} fill="#fff" {...st} />
+    </g>
+  ),
+  "s-rika": (
+    <g>
+      <path d="M19 7h10M21 7v12L10 37c-1 2 0 4 3 4h22c3 0 4-2 3-4L27 19V7" fill="#fff" {...st} />
+      <path d="M14 31h20" fill="none" {...st} />
+      <circle cx={21} cy={35} r={1.8} fill={INK} />
+      <circle cx={28} cy={34} r={1.4} fill={INK} />
+    </g>
+  ),
+  "s-gaikoku": (
+    <g>
+      <path d="M8 10h32v20H22l-8 8v-8H8z" fill="#fff" {...st} />
+      <path d="M14 25l4-10 4 10M15.5 21.5h5M27 15v10h3.5a2.5 2.5 0 0 0 0-5H27m0 0h3a2.5 2.5 0 0 0 0-5h-3" fill="none" {...st} strokeWidth={2} />
+    </g>
+  ),
+  "s-katei": (
+    <g>
+      <path d="M9 20h30v10a10 10 0 0 1-10 10H19A10 10 0 0 1 9 30z" fill="#fff" {...st} />
+      <path d="M4 22h5M39 22h5M17 20v-3h14v3M18 13c0-3 3-3 3-6M27 13c0-3 3-3 3-6" fill="none" {...st} />
+    </g>
+  ),
   "s-okane": (
     <g>
       <circle cx={24} cy={24} r={16} fill="#fff" {...st} />

@@ -85,7 +85,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
     else if (b.t === "try")
       out.push(
         <ol key={i} className="mn-try mx-reveal">
-          {b.steps.map((st, j) => <li key={j}>{st}</li>)}
+          {b.steps.map((st, j) => <li key={j}>{bun(st)}</li>)}
         </ol>,
       );
   }

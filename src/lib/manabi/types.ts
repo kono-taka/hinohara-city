@@ -267,7 +267,7 @@ export type Unit = {
 export type Course = {
   slug: string;
   /** 教科の色・アイコンの名前(sansu, kokugo …) */
-  key: "sansu" | "kokugo" | "seikatsu" | "ongaku" | "zuko" | "taiiku" | "doutoku" | "okane";
+  key: "sansu" | "kokugo" | "seikatsu" | "ongaku" | "zuko" | "taiiku" | "doutoku" | "shakai" | "rika" | "gaikoku" | "katei" | "okane";
   /**
    * 市独自の 上乗せ(3つの力)の 教科。学年ページでは 教科の 下の「3つの ちから」に 出す。
    * cs には 指導要領の 内容ではなく「単元表の 概念」と「土台の 教科の 内容」を 書く(docs/manabi-3chikara.md)。

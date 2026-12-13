@@ -64,7 +64,7 @@ export function Order({ rounds }: { rounds: { prompt: string; items: string[]; i
     <div className="mn-game">
       <div className="mn-order-head">
         {r.icon && <span className="mx-pop-in" key={round}><Illust name={r.icon} size={72} /></span>}
-        <p>{r.prompt}</p>
+        <p>{bun(r.prompt)}</p>
       </div>
       <div className="mn-slots" aria-label="ならべた もの">
         {r.items.map((_, i) => (
@@ -107,7 +107,7 @@ export function Sort({ prompt, groups, items }: { prompt: string; groups: string
   };
   return (
     <div className="mn-game">
-      <p>{prompt}</p>
+      <p>{bun(prompt)}</p>
       {cur ? (
         <div className="mn-sort-card" key={`${at}-${miss}`} data-miss={miss > 0 ? "1" : undefined}>
           {cur.icon && <Illust name={cur.icon} size={64} />}
