@@ -8,3 +8,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - 市のサイトの文章は `docs/hasshin-tebiki.md` に従う。
 - ひのはらコモンズ（`/commons`）の文章は、加えて `docs/commons-kakikata.md` に従い、公開の前に点検表を通す。
+
+- ひのはら まなび（`/manabi`）の教材は `docs/manabi-hensan.md`（編纂方針）に従う。

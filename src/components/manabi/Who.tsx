@@ -3,6 +3,9 @@ import type { CharacterId, Face } from "@/lib/hinopon/art";
 import { Illust, type IllustName } from "./Illust";
 
 const CHARS = ["hinopon", "noppy", "harasensei", "kurumisensei"] as const;
+const NAMES: Record<string, string> = { hinopon: "ひのぽん", noppy: "のっぴー", harasensei: "はら先生", kurumisensei: "くるみ先生" };
+/** なかまなら その なまえ(ふきだしの 下に 出す) */
+export const charName = (name: string) => NAMES[name];
 
 /** ふきだしの 話し手。なかまは 顔アップの会話アイコン(表情つき)、それ以外は ふつうの絵 */
 export default function Who({ name, face = "normal", size = 56 }: { name: IllustName | CharacterId; face?: Face; size?: number }) {

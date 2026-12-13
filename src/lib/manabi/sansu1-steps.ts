@@ -125,7 +125,8 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "5を 2つに わける",
         body: [
-          { t: "p", text: "こんどは ぎゃく。5この ●を、いろで 2つに わけて みよう。" },
+          { t: "p", text: "こんどは ぎゃく。5この ●を、2つに わけて みよう。わけた ところから 色を かえるよ。" },
+          { t: "fig", fig: { k: "dots", n: 5 }, caption: "ぜんぶで 5こ" },
           { t: "fig", fig: { k: "groups", parts: [1, 4] }, caption: "1と 4" },
           { t: "fig", fig: { k: "groups", parts: [2, 3] }, caption: "2と 3" },
           { t: "fig", fig: { k: "groups", parts: [3, 2] }, caption: "3と 2" },

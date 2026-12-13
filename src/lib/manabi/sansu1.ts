@@ -137,9 +137,8 @@ const units: Unit[] = [
     cs: ["A1d"],
     aim: "10までの数を「いくつといくつ」に分けたり合わせたりして、数を他の数と関係付けてみる。特に10の合成・分解を確実にし、繰り上がり・繰り下がりの計算に備える。",
     intro: [
-      { t: "p", text: "5この ●が あります。いろで 2つに わけると、どんな わけかたが あるかな。" },
-      { t: "fig", fig: { k: "groups", parts: [1, 4] }, caption: "1と 4" },
-      { t: "fig", fig: { k: "groups", parts: [2, 3] }, caption: "2と 3" },
+      { t: "say", who: "noppy", face: "think", text: "あおい ●が 5こ あるよ。2つに わけると、どんな わけかたが あるかな?" },
+      { t: "play", w: { k: "split", n: 5 } },
     ],
     learn: [
       { t: "key", text: "5は 1と4、2と3、3と2、4と1。" },

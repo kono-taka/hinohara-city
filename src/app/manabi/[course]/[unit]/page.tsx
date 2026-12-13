@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Who from "@/components/manabi/Who";
+import Who, { charName } from "@/components/manabi/Who";
+import Play from "@/components/manabi/Play";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
 import Diagram from "@/components/manabi/Diagram";
@@ -38,6 +39,21 @@ function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
   );
 }
 
+/**
+ * 文の 中の「あおい ●」「あかい ●」は、図と おなじ 色で 出す(文は 黒い ●、図は 青い ●、と ずれないように)。
+ */
+function Dot({ text }: { text: string }) {
+  const parts = text.split(/(あおい ●|あかい ●)/);
+  if (parts.length === 1) return <>{text}</>;
+  return (
+    <>
+      {parts.map((t, i) =>
+        t === "あおい ●" ? <span key={i}>あおい <span className="mn-dot b">●</span></span> : t === "あかい ●" ? <span key={i}>あかい <span className="mn-dot r">●</span></span> : t,
+      )}
+    </>
+  );
+}
+
 /* となりあう 図は よこに ならべて、くらべやすく する */
 function Blocks({ blocks }: { blocks: Block[] }) {
   const out: ReactNode[] = [];
@@ -52,16 +68,23 @@ function Blocks({ blocks }: { blocks: Block[] }) {
           {run.map((f, j) => <FigItem key={j} b={f} />)}
         </div>,
       );
-    } else if (b.t === "p") out.push(<p key={i}>{b.text}</p>);
+    } else if (b.t === "p") out.push(<p key={i}><Dot text={b.text} /></p>);
     else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
-    else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal">{b.text}</div>);
+    else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal"><Dot text={b.text} /></div>);
     else if (b.t === "eq") out.push(<div key={i}><span className="mn-eq">{b.text}</span></div>);
     else if (b.t === "say")
       out.push(
         <div key={i} className="mn-say mx-reveal">
-          <span className="who"><Who name={b.who} />{b.name && <small>{b.name}</small>}</span>
-          <p>{b.text}</p>
+          <span className="who"><Who name={b.who} face={b.face} />{(b.name ?? charName(b.who)) && <small>{b.name ?? charName(b.who)}</small>}</span>
+          <p><Dot text={b.text} /></p>
         </div>,
+      );
+    else if (b.t === "play")
+      out.push(
+        <figure key={i} className="mn-play mx-reveal">
+          <Play w={b.w} />
+          {b.caption && <figcaption className="mn-cap">{b.caption}</figcaption>}
+        </figure>,
       );
     else if (b.t === "story")
       out.push(
