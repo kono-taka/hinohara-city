@@ -4,7 +4,16 @@
  * なかまごとに わけて、ぜんたいを 見わたせるように している。
  */
 
-export type Kanji = { c: string; on: string; kun: string; ex: string; n: number };
+export type Kanji = {
+  c: string;
+  on: string;
+  kun: string;
+  /** つかいかた(1年は かなまじりの 1行) */
+  ex: string;
+  n: number;
+  /** ことばの例と よみ(2年から) */
+  words?: [string, string][];
+};
 export type KanjiGroup = { name: string; lead: string; list: Kanji[] };
 
 const K = (c: string, n: number, on: string, kun: string, ex: string): Kanji => ({ c, n, on, kun, ex });
