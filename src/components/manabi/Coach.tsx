@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Motion } from "@/lib/manabi/diagram";
 import Burst from "./Burst";
 import Diagram from "./Diagram";
+import Runner, { type RunFocus } from "./Runner";
 
 /*
  * うごきの コーチ(たいいく)
@@ -12,7 +13,7 @@ import Diagram from "./Diagram";
  * コツは 3つまで。1がめんに 1つだけ 大きく 見せて、こえでも よみあげる。
  */
 
-export type CoachTip = { text: string; why?: string };
+export type CoachTip = { text: string; why?: string; focus?: RunFocus };
 
 function say(text: string, on: boolean) {
   if (!on || typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -33,6 +34,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
   const [done, setDone] = useState<boolean[]>(() => tips.map(() => false));
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  const tip = i >= 1 && i <= n ? tips[i - 1] : null;
   const labels = ["みる", ...tips.map((_, k) => `コツ ${k + 1}`), "やってみよう", "ふりかえり"];
   const go = (k: number) => {
     const next = Math.max(0, Math.min(labels.length - 1, k));
@@ -64,7 +66,6 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
     }, 200);
   };
 
-  const tip = i >= 1 && i <= n ? tips[i - 1] : null;
   const allDone = done.every(Boolean);
 
   return (
@@ -82,7 +83,11 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
       <div className="co-stage">
         {i <= n && (
           <div className="co-anim" key={i}>
-            <Diagram d={{ k: "move", motion }} />
+            {motion === "run" ? (
+              <Runner focus={tip?.focus} label={tip ? tip.text : title} />
+            ) : (
+              <Diagram d={{ k: "move", motion }} />
+            )}
           </div>
         )}
         {i === 0 && (

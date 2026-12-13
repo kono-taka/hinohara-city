@@ -153,3 +153,18 @@
   .co-voice { grid-column: 1 / -1; order: -1; }
   .co-ctrl .mn-btn { width: 100%; }
 }
+
+/* ---------- はしる フォーム ---------- */
+.rn { margin: 0; background: #fff; border-radius: var(--mx-r-m); padding: 12px 12px 10px; box-shadow: var(--mx-sh-1); }
+.rn svg { display: block; background: none !important; }
+.rn-limb { fill: none; stroke: var(--mx-subj); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.rn-limb.body { stroke: var(--mx-ink); stroke-width: 8; }
+.rn-limb.far { stroke: color-mix(in srgb, var(--mx-subj) 40%, #fff); }
+.rn-limb.hi { stroke: #ff5a4e; }
+.rn-limb.far.hi { stroke: #ffb3ac; }
+.rn-hand { fill: var(--mx-subj); stroke: none; }
+.rn-hand.hi { fill: #ff5a4e; }
+.rn-ctrl { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+.rn-ctrl button { font: inherit; font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 10px; border: 2px solid var(--mx-ink); background: #fff; box-shadow: 0 3px 0 var(--mx-ink); cursor: pointer; }
+.rn-ctrl button.on { background: var(--mx-subj-soft); }
+.rn-ctrl button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mx-ink); }
