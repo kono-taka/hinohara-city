@@ -124,3 +124,8 @@
 .mx .dr-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--mx-sp-5) 0 0; }
 .mx .dr-tabs a { text-decoration: none; font-weight: 900; font-size: 15px; border: 2px solid rgba(255, 255, 255, 0.6); color: #fff; border-radius: 20px; padding: 6px 14px; }
 .mx .dr-tabs a.on { background: #fff; color: var(--mx-subj-deep); border-color: #fff; }
+
+/* おうちのかたへ: くわしい説明は たたんでおく */
+.mx .dr-more { margin-top: 8px; }
+.mx .dr-more summary { cursor: pointer; font-weight: 700; color: var(--mx-ink-2); padding: 6px 0; }
+.mx .dr-more[open] summary { margin-bottom: 8px; }
