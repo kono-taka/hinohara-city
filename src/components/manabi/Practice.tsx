@@ -97,7 +97,7 @@ export default function Practice({ items, figs }: { items: Exercise[]; figs: Rea
       {!allOpen && okCount === items.length && (
         <div className="mn-say mn-cheer">
           <span className="who"><Illust name="hinopon" size={64} /><small>ひのぽん</small></span>
-          <p>ぜんぶ できたね! やったー!</p>
+          <p>ぜんぶ できたぽん! やったー!</p>
         </div>
       )}
     </div>

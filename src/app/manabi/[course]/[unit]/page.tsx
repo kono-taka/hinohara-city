@@ -144,7 +144,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           {u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
             <div className="mn-say mn-guide">
               <span className="who"><Illust name={u.no % 2 ? "hinopon" : "noppa"} size={56} /><small>{u.no % 2 ? "ひのぽん" : "のっぱ"}</small></span>
-              <p>{u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえよう!" : "「" + u.title + "」だって。どんな ことかな?"}</p>
+              <p>{u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえるぽん!" : "「" + u.title + "」だって。どんな ことかな?"}</p>
             </div>
           )}
           <Blocks blocks={u.intro} />

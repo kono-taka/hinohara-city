@@ -125,6 +125,7 @@ const pages: PageDef[] = [
   { path: "/commons/invoice",               freq: "monthly", priority: 0.7 },
   { path: "/commons/lifeplan",              freq: "monthly", priority: 0.7 },
   { path: "/commons/design",                freq: "monthly", priority: 0.4 },
+  { path: "/hinopon",                       freq: "monthly", priority: 0.5 },
   { path: "/sangyo/kanko",                  freq: "monthly", priority: 0.7 },
   { path: "/sangyo/shigoto",                freq: "monthly", priority: 0.7 },
   { path: "/sangyo/kigyoyuchi",             freq: "monthly", priority: 0.6 },
