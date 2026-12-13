@@ -39,11 +39,10 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
           <Brand />
           <nav className="cm-header__nav" aria-label="ひのはらコモンズ">
             <Link href="/commons#tools">ツール</Link>
-            <Link href="/commons#categories" className="cm-hide-sm">さがす</Link>
-            <Link href="/commons/shikumi" className="cm-hide-sm">制度のしくみ</Link>
+            <Link href="/commons/shikumi"><span className="cm-hide-sm">制度の</span>しくみ</Link>
             <Link href="/commons#about" className="cm-hide-sm">このページについて</Link>
             <Link href="/commons/design" className="cm-hide-sm">デザイン</Link>
-            <Link href="/">日野原市</Link>
+            <Link href="/" className="cm-hide-sm">日野原市</Link>
           </nav>
         </div>
       </header>
@@ -64,7 +63,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
               </ul>
             </div>
             <div>
-              <div className="cm-footer__title">困りごとからさがす</div>
+              <div className="cm-footer__title">分野からさがす</div>
               <ul>
                 {visibleCategories().map((c) => <li key={c.slug}><Link href={categoryPath(c.slug)}>{c.title}</Link></li>)}
               </ul>

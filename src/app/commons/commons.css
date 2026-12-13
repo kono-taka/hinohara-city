@@ -417,7 +417,7 @@
  * ========================================================= */
 .cm-header {
   position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--cm-bg) 78%, transparent);
+  background: color-mix(in srgb, var(--cm-bg) 98%, transparent);
   backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
   border-bottom: 1px solid color-mix(in srgb, var(--cm-line) 70%, transparent);
 }
@@ -841,3 +841,15 @@ a.cm-toolcard:hover .cm-toolcard__go .cm-icon { transform: translateX(4px); }
 }
 .cm .cm-prose .cm-flow { flex-wrap: nowrap; gap: 10px 24px; }
 .cm .cm-prose .cm-flow__item { min-width: 0; flex: 1; padding: 10px 12px; text-align: center; }
+.cm-toolgroup + .cm-toolgroup { margin-top: 40px; }
+.cm-toolgroup__head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.cm-toolgroup__head h3 { font-size: 19px; letter-spacing: 0.03em; }
+.cm-toolgroup__more { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; color: var(--cm-ink-2); text-decoration: none; }
+.cm-toolgroup__more .cm-icon { width: 14px; height: 14px; }
+.cm-toolgroup__more:hover { color: var(--cm-accent); }
+.cm-guide-more { margin-top: 18px; }
+.cm-guide-more summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--cm-accent); list-style: none; }
+.cm-guide-more summary::-webkit-details-marker { display: none; }
+.cm-guide-more summary::before { content: "+ "; }
+.cm-guide-more[open] summary::before { content: "− "; }
+.cm-brand__name, .cm-brand__sub { white-space: nowrap; }

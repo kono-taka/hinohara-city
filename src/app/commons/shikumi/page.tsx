@@ -8,7 +8,7 @@ import { GUIDES, guidePath } from "@/lib/commons-guides";
 const desc = "手取り・ふるさと納税・相続税など、暮らしのお金にかかわる制度のしくみを、日野原市が順を追って説明します。年収や遺産額ごとの早見表と、計算できる無料ツールもあります。";
 
 export const metadata: Metadata = {
-  title: "制度のしくみ（手取り・ふるさと納税・相続税をやさしく説明）",
+  title: "制度のしくみ（手取り・ふるさと納税・相続税）",
   description: desc,
   alternates: { canonical: "/commons/shikumi" },
   openGraph: { title: `制度のしくみ｜${COMMONS.name}`, description: desc, url: "/commons/shikumi" },

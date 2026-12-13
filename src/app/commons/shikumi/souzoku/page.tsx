@@ -87,15 +87,17 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection id="keisan" title="税額の出し方">
-        <p>財産の合計が基礎控除をこえたときは、こえた分（課税遺産総額）に税金がかかります。計算は次の順番です。</p>
+        <p>財産の合計が基礎控除をこえたときは、こえた分に税金がかかります。計算は次の順番です。</p>
         <ol>
           <li>こえた分を、法定相続分どおりに分けたと仮にして、1人ずつの額を出します。</li>
-          <li>1人ずつの額に、下の表の税率をかけ、控除額を引きます。</li>
+          <li>1人ずつの額に、額に応じた税率（10%〜55%）をかけます。</li>
           <li>全員の分を足したものが、家族全体の相続税の総額です。</li>
           <li>総額を、実際に受け継いだ割合で分けて、1人ずつの税額にします。</li>
         </ol>
-        <GuideTable caption="相続税の速算表（法定相続分に応じた取得金額ごと）" head={["取得金額", "税率", "控除額"]} rows={rateRows} />
-        <p>配偶者・子・親以外の人（兄弟姉妹など）が受け継ぐ場合は、税額が2割増しになります。</p>
+        <details className="cm-guide-more">
+          <summary>くわしい税率の表を見る</summary>
+          <GuideTable caption="相続税の速算表（1人ずつの額 × 税率 − 差し引く額）" head={["1人ずつの額", "税率", "差し引く額"]} rows={rateRows} />
+        </details>
       </GuideSection>
 
       <GuideSection id="haigusha" title="配偶者の特例">
