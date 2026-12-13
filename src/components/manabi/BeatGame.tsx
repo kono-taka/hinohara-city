@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CharacterAnim } from "@/components/hinopon/Character";
 import Burst from "./Burst";
 import { Illust } from "./Illust";
 
@@ -234,7 +235,7 @@ export default function BeatGame({ songs }: { songs: Song[] }) {
           <p>
             ぴったり {great}・おしい {good}・とどかない {notes.length - great - good}
           </p>
-          {stars === 3 && <div className="mn-res ok"><Burst />すごい! リズム マスター!</div>}
+          {stars === 3 && <div className="mn-res ok"><Burst /><CharacterAnim id="hinopon" anim="joy" size={56} label="" />すごい! リズム マスター!</div>}
           {stars > 0 && stars < 3 && <p className="mn-cap">あと すこし! おてほんを もういちど きくと コツが わかるよ。</p>}
           {stars === 0 && <p className="mn-cap">はじめは「おてほん」に あわせて、くちで「たん たん」と いって みよう。</p>}
           {songs.length > 1 && (
