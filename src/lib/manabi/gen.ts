@@ -477,7 +477,7 @@ const kasa: Maker[] = [
       [`${cups}はいより すくない`, `${cups}はい`, `${cups}はいより おおい`],
     );
   },
-  (r) => {
+  () => {
     // おなじ いれものを つかわないと くらべられない、を考える
     return choose(
       "おおきさの ちがう コップで かぞえました。どちらも 5はいぶん。おなじ かさと いえる?",
@@ -600,6 +600,22 @@ const tokei2: Maker[] = [
   (r) => {
     const k = int(r, 1, 11);
     return eq(`ながい はりが ${k}を さして いる。なんぷん?`, 5 * k);
+  },
+  (r) => {
+    // みじかい はりは 2つの すうじの あいだ: ちいさい ほうを よむ
+    const h = int(r, 1, 11);
+    const k = int(r, 1, 11);
+    return choose(
+      `みじかい はりが ${h}と ${h + 1}の あいだ、ながい はりが ${k}を さして います。なんじ なんぷん?`,
+      clockLabel(h, 5 * k),
+      clockChoices(h, 5 * k),
+      { k: "clock", h, m: 5 * k },
+    );
+  },
+  (r) => {
+    const [what, h] = pick(r, [["おきる", int(r, 6, 7)], ["きゅうしょく", 12], ["おやつ", 3], ["ねる", int(r, 8, 9)]] as const);
+    const m = 5 * int(r, 1, 11);
+    return choose(`${what} じかんです。とけいは なんじ なんぷん?`, clockLabel(h, m), clockChoices(h, m), { k: "clock", h, m });
   },
 ];
 

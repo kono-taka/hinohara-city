@@ -165,7 +165,7 @@ export default async function UnitPage({ params }: { params: Params }) {
         {u.practice.length > 0 && (
           <section className="mx-sec mx-kids">
             <SecHead id="practice" icon="practice" title={L.practice} />
-            <Practice items={u.practice} figs={u.practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
+            <Practice course={course} unit={unit} items={u.practice} figs={u.practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
           </section>
         )}
 
