@@ -6,6 +6,7 @@ import HeroSlider from "@/components/HeroSlider";
 import TimedNotice from "@/components/TimedNotice";
 import WebTantoAvatar from "@/components/WebTantoAvatar";
 import { posts, formatDate } from "@/app/blog/posts";
+import { Illust } from "@/components/manabi/Illust";
 import {
   IconJumin, IconZei, IconGomi, IconKosodate, IconKaigo,
   IconGakko, IconDoro, IconJutaku, IconBousai, IconShomeisho,
@@ -24,6 +25,7 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2026.12.13", tag: "info",      label: "お知らせ",   text: "Web学習教材「ひのはら まなび」（試作版）を公開しました",                                   href: "/manabi" },
   { date: "2026.12.13", tag: "info",      label: "お知らせ",   text: "市の無料ツールの特設サイト「ひのはらコモンズ」を開設し、家計の見直しシートを公開しました", href: "/commons" },
   { date: "2026.12.13", tag: "info",      label: "お知らせ",   text: "公共SaaS推進顧問に HINOHARAHIRO を招きました",                                         href: "/news/r8-suishin-komon" },
   { date: "2026.12.11", tag: "info",      label: "お知らせ",   text: "年末年始の救急・在宅当番医のご案内（令和8〜9年）",                                       href: "/news/r8-nenmatsu-iryo" },
@@ -253,6 +255,19 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Web学習教材「ひのはら まなび」への入口（保護者・先生向け） */}
+          <a
+            href="/manabi"
+            style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", margin: "16px 0 0", padding: "10px 14px", textDecoration: "none", color: "inherit", background: "#fffdf3", border: "1px solid #e8d890", borderLeft: "4px solid #c89a00", borderRadius: 3 }}
+          >
+            <Illust name="hinopon" size={48} />
+            <span style={{ flex: "1 1 240px", minWidth: 0, fontSize: 13, lineHeight: 1.7 }}>
+              <small style={{ display: "block", color: "#8a6a00", fontWeight: "bold" }}>ご家庭での学習に（無料・登録不要・試作版）</small>
+              <strong style={{ color: "var(--link-color)" }}>Web学習教材「ひのはら まなび」　小学1年 算数の全20単元を公開しています</strong>
+            </span>
+            <span style={{ fontSize: 12, color: "var(--link-color)", whiteSpace: "nowrap" }}>教材を開く &gt;&gt;</span>
+          </a>
+
           {/* Web担当者の奮闘ブログ（最新記事） */}
           <a
             href="/blog"
@@ -340,6 +355,7 @@ export default function Home() {
               <div style={{ fontSize: 12, fontWeight: "bold", color: "#a07000", marginBottom: 2 }}>日野原市マスコットキャラクター</div>
               <div style={{ fontSize: 15, fontWeight: "bold", color: "#333", marginBottom: 2 }}>ひのぽん</div>
               <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6 }}>ぽんなわびわの妖精だぽん！日野原市の魅力をみんなに届けるぽん！</div>
+              <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6, marginTop: 2 }}>Web学習教材「<a href="/manabi" style={{ color: "var(--link-color)" }}>ひのはら まなび</a>」では、ひのぽんが学習の案内役をしています。</div>
             </div>
             <a href="/shisei/mascot" style={{ flexShrink: 0, fontSize: 12, color: "var(--city-primary)", fontWeight: "bold", border: "1px solid var(--city-primary)", padding: "5px 12px", borderRadius: 2, whiteSpace: "nowrap" }}>
               ひのぽんを知る ▶
