@@ -115,6 +115,13 @@ export const TOOLS: CommonsTool[] = [
     keywords: ["HEIC", "JPEG 変換", "PNG JPG 変換", "WebP", "画像 形式", "拡張子"],
   },
   {
+    slug: "haikei", title: "写真の背景を消す", catch: "人や物だけを残して、背景を透明にします。",
+    desc: "写真の背景を消して、人や物だけを残します。白い紙に押したはんこやサインの白い部分も消せます。AIも端末の中で動きます。",
+    who: "商品写真やチラシ、資料をつくる方", icon: "eraser", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["背景 透過", "背景 削除", "切り抜き", "はんこ 画像", "透明 PNG"],
+  },
+  {
     slug: "kirinuki", title: "写真を切り抜く・回す", catch: "必要な部分だけを切り抜き、写真の向きを直します。",
     desc: "写真の必要な部分だけを切り抜き、横向きの写真を回して保存します。正方形や証明写真（縦4×横3cm）の比率にもできます。",
     who: "申請や人に見せるために写真をととのえる方", icon: "crop", tone: "work", category: "shorui",

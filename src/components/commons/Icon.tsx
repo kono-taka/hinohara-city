@@ -164,6 +164,12 @@ const PATHS = {
       <path d="M3.5 7H17v13.5" />
     </>
   ),
+  eraser: (
+    <>
+      <path d="M14.5 4.5l5 5-8.5 8.5H6.5l-2-2a1.5 1.5 0 0 1 0-2.1z" />
+      <path d="M9.5 9.5l5 5M11 19.5h8.5" />
+    </>
+  ),
   gift: (
     <>
       <rect x="4" y="9" width="16" height="4" rx="1" />
