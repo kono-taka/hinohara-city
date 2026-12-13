@@ -1,6 +1,6 @@
 "use client";
 
-import { bun } from "./bun";
+import { bun, plain } from "./bun";
 import { Fragment, useEffect, useState } from "react";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
@@ -8,6 +8,8 @@ import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
 import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
 import Burst from "./Burst";
 import Figure, { pickValues } from "./Figure";
+import { Speak } from "./Speak";
+import { markDone, useShowAll } from "@/lib/manabi/progress";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
@@ -46,6 +48,7 @@ function visibleOpen(): HTMLElement | null {
   let bestD = Infinity;
   document.querySelectorAll<HTMLElement>(".mx li.mn-ex:not(.ok):not(.open)").forEach((li) => {
     const r = li.getBoundingClientRect();
+    if (r.height === 0) return; // たたんで ある 問題
     if (r.bottom < 0 || r.top > window.innerHeight) return;
     const d = Math.abs((r.top + r.bottom) / 2 - mid);
     if (d < bestD) {
@@ -103,7 +106,10 @@ function useKeyboard() {
 function focusNext(from: HTMLElement | null) {
   if (!from) return;
   const all = Array.from(document.querySelectorAll<HTMLElement>(".mx li.mn-ex"));
-  const next = all.slice(all.indexOf(from) + 1).find((li) => !li.classList.contains("ok") && !li.classList.contains("open"));
+  // 1もんずつ 見せて いる ときは、「つぎの もんだい」ボタンへ カーソルを うつす(Enter で すすめる)
+  const pager = from.closest(".mn-practice-wrap")?.querySelector<HTMLElement>(".mn-pager-next");
+  if (pager) return pager.focus({ preventScroll: true });
+  const next = all.slice(all.indexOf(from) + 1).find((li) => !li.classList.contains("ok") && !li.classList.contains("open") && li.getBoundingClientRect().height > 0);
   if (!next) return;
   const target = next.querySelector<HTMLElement>(".mn-answer input") ?? pickables(next)[0];
   if (!target) return;
@@ -136,6 +142,36 @@ const LV: Record<1 | 2 | 3, [string, string]> = {
 };
 
 /**
+ * まちがえた ときの ひとこと。なにを こたえたかに あわせて かえる(いつも おなじ 文に しない)。
+ * せめない。つぎに する ことを 言う。
+ */
+export function retryLine(ex: Exercise, value: string, miss: number): string {
+  const a = Number(normalize(ex.a));
+  const v = Number(normalize(value));
+  const num = /^[0-9]+$/.test(normalize(ex.a)) && /^[0-9]+$/.test(normalize(value));
+  if (miss >= 2) return "だいじょうぶ。下の ヒントを 見て、いっしょに たしかめよう。";
+  if (num && Math.abs(a - v) === 1) return "おしい! 1つだけ ちがうよ。もういちど かぞえて みよう。";
+  if (num && ex.fig) return "ずを ゆびで さして、もういちど かぞえて みよう。";
+  return "おしい! もういちど やって みよう。";
+}
+
+/** かずの こたえは、がめんの すうじボタンで 入れる(キーボードが 図を かくさない) */
+function NumPad({ onDigit, onBack, disabled }: { onDigit: (d: string) => void; onBack: () => void; disabled?: boolean }) {
+  return (
+    <div className="mn-pad" role="group" aria-label="すうじの ボタン">
+      {["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((d) => (
+        <button key={d} type="button" className="mn-pad-k" disabled={disabled} onClick={() => onDigit(d)}>
+          {d}
+        </button>
+      ))}
+      <button type="button" className="mn-pad-k back" disabled={disabled} onClick={onBack} aria-label="1もじ けす">
+        けす
+      </button>
+    </div>
+  );
+}
+
+/**
  * 1もんぶん。まちがえると ヒントと たすけの図が出て、2かい まちがえると
  * 「こたえと かんがえかた」を見られる(教える人が そばに いなくても 先に すすめる)。
  */
@@ -146,6 +182,7 @@ export function ExItem({
   onChange,
   label,
   className = "",
+  hidden,
 }: {
   ex: Exercise;
   fig: React.ReactNode;
@@ -153,6 +190,7 @@ export function ExItem({
   onChange: (patch: Partial<State>) => void;
   label: string;
   className?: string;
+  hidden?: boolean;
 }) {
   useKeyboard();
   const check = (value: string, el?: Element | null) => {
@@ -164,18 +202,20 @@ export function ExItem({
     if (ok && li && byKeyboard) setTimeout(() => focusNext(li), 700);
   };
   const tap = tapFig(ex);
+  const numeric = /^[0-9]+$/.test(ex.a);
   const help = s.miss > 0 && s.result !== "ok" ? helpFigure(ex) : undefined;
   const showHelpFig = help && !(ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help));
   return (
     <li
-      className={`mn-ex mx-reveal ${s.result ?? ""} ${className}`}
+      className={`mn-ex ${s.result ?? ""} ${className}`}
+      hidden={hidden}
       onClick={(e) => {
         // カードの あいて いる ところを クリックしても 入力らんに カーソルが うつる
         if ((e.target as HTMLElement).closest("button, input, a, [role=button]")) return;
         e.currentTarget.querySelector<HTMLInputElement>(".mn-answer input")?.focus();
       }}
     >
-      <div className="mn-ex-q">{bun(ex.q)}</div>
+      <div className="mn-ex-q"><span>{bun(ex.q)}</span><Speak text={plain(ex.q)} mini /></div>
       {tap ? (
         <div className="mn-fig mn-tap">
           <Figure fig={tap} pick={{ value: s.value || null, on: check, result: s.result === "ok" || s.result === "ng" ? s.result : null }} />
@@ -199,7 +239,7 @@ export function ExItem({
         </div>
       ) : (
         <form
-          className="mn-answer"
+          className={`mn-answer ${numeric ? "num" : ""}`}
           onSubmit={(e) => {
             e.preventDefault();
             check(s.value, e.currentTarget);
@@ -207,17 +247,25 @@ export function ExItem({
         >
           <input
             key={s.miss}
-            inputMode={/^[0-9]+$/.test(ex.a) ? "numeric" : "text"}
+            inputMode={numeric ? "none" : "text"}
+            maxLength={numeric ? 5 : undefined}
             aria-label={`${label}の こたえ`}
             value={s.value}
             onChange={(e) => onChange({ value: e.target.value, result: null })}
           />
-          <button type="submit">こたえあわせ</button>
+          {numeric && (
+            <NumPad
+              disabled={s.result === "ok"}
+              onDigit={(d) => onChange({ value: (s.result === "ng" ? "" : s.value).slice(0, 4) + d, result: null })}
+              onBack={() => onChange({ value: s.result === "ng" ? "" : s.value.slice(0, -1), result: null })}
+            />
+          )}
+          <button type="submit" disabled={numeric && !s.value}>こたえあわせ</button>
           <span className="mn-kbd" aria-hidden="true">Enterで こたえあわせ</span>
         </form>
       )}
       {s.result === "ok" && <div className="mn-res ok"><Burst /><CharacterAnim id="hinopon" anim="laugh" size={52} label="" />せいかい!</div>}
-      {s.result === "ng" && <div className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" />だいじょうぶ、もう いっかい!</div>}
+      {s.result === "ng" && <div className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" /><span>{bun(retryLine(ex, s.value, s.miss))}</span></div>}
       {s.result === "open" && (
         <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
       )}
@@ -250,18 +298,52 @@ function TapIcon() {
   );
 }
 
-function PracticeList({ items, figs }: { items: Exercise[]; figs: React.ReactNode[] }) {
+function PracticeList({ items, figs, onAllDone }: { items: Exercise[]; figs: React.ReactNode[]; onAllDone?: () => void }) {
   const [state, setState] = useState<State[]>(() => items.map(blank));
-  const okCount = state.filter((s) => s.result === "ok" || s.result === "open").length;
+  const [cur, setCur] = useState(0);
+  const all = useShowAll();
+  const solved = (s: State) => s.result === "ok" || s.result === "open";
+  const okCount = state.filter(solved).length;
   const allOpen = items.every((x) => x.open);
-  const set = (i: number, patch: Partial<State>) => setState((prev) => prev.map((s, k) => (k === i ? { ...s, ...patch } : s)));
+  const finished = okCount === items.length;
+  const set = (i: number, patch: Partial<State>) => {
+    const next = state.map((s, k) => (k === i ? { ...s, ...patch } : s));
+    if (!state.every(solved) && next.every(solved)) onAllDone?.();
+    setState(next);
+  };
+  // つぎ = この あとの まだの 問題。なければ はじめから さがす
+  const order = [...items.keys()].slice(cur + 1).concat([...items.keys()].slice(0, cur));
+  const nextOpen = order.find((i) => !solved(state[i]));
+  const here = state[cur];
+  // こたえを 見た あとも さきへ すすめる(1もんで 止まったままに しない)
+  const ready = solved(here) || here.shown;
+  const lvNow = items[cur]?.lv;
 
   return (
-    <div>
-      <ol className="mn-practice">
+    <div className="mn-practice-wrap">
+      {!all && items.length > 1 && (
+        <div className="mn-q-bar">
+          <ol>
+            {items.map((_, i) => (
+              <li key={i} className={`${solved(state[i]) ? "done" : ""} ${i === cur ? "cur" : ""}`}>
+                <button type="button" onClick={() => setCur(i)} aria-current={i === cur ? "step" : undefined} aria-label={`${i + 1}もんめ${solved(state[i]) ? "(できた)" : ""}`}>
+                  <span>{i + 1}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {!all && lvNow && (
+        <p className="mn-lv solo">
+          <span className={`mn-lv-n lv${lvNow}`}>{"だんかい " + lvNow}</span>
+          <b>{LV[lvNow][0]}</b>
+        </p>
+      )}
+      <ol className={`mn-practice ${all ? "" : "paged"}`}>
         {items.map((ex, i) => {
           const lv = ex.lv;
-          const head = lv && lv !== items[i - 1]?.lv ? LV[lv] : null;
+          const head = all && lv && lv !== items[i - 1]?.lv ? LV[lv] : null;
           return (
             <Fragment key={i}>
               {head && (
@@ -271,19 +353,28 @@ function PracticeList({ items, figs }: { items: Exercise[]; figs: React.ReactNod
                   <span>{head[1]}</span>
                 </li>
               )}
-              <ExItem ex={ex} fig={figs[i]} s={state[i]} onChange={(p) => set(i, p)} label={`${i + 1}もんめ`} />
+              <ExItem ex={ex} fig={figs[i]} s={state[i]} onChange={(p) => set(i, p)} label={`${i + 1}もんめ`} hidden={!all && i !== cur} />
             </Fragment>
           );
         })}
       </ol>
+      {!all && items.length > 1 && !finished && nextOpen !== undefined && (
+        <div className="mn-pager">
+          <span />
+          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => setCur(nextOpen)}>
+            {ready ? "つぎの もんだい" : "あとで やる"}
+            <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        </div>
+      )}
       {allOpen ? (
         <p className="mn-cap" style={{ marginTop: 16 }}>どれを えらんでも まちがいでは ないよ。えらんだ わけを ことばに することが たいせつ。</p>
       ) : (
-        <p className={`mn-score ${okCount === items.length ? "all" : ""}`} aria-live="polite">
+        <p className={`mn-score ${finished ? "all" : ""}`} aria-live="polite">
           {items.length}もん ちゅう {okCount}もん せいかい
         </p>
       )}
-      {!allOpen && okCount === items.length && (
+      {!allOpen && finished && (
         <div className="mn-say mn-cheer">
           <span className="who"><CharacterAnim id="hinopon" anim="joy" size={72} label="" /><small>ひのぽん</small></span>
           <p>ぜんぶ できたぽん! やったー!</p>
@@ -342,7 +433,7 @@ export default function Practice({
   return (
     <div>
       {round && <p className="mn-cap">べつの もんだい {round.n}かいめ</p>}
-      <PracticeList key={round?.n ?? 0} items={list} figs={listFigs} />
+      <PracticeList key={round?.n ?? 0} items={list} figs={listFigs} onAllDone={course && unit ? () => markDone(`${course}/${unit}`) : undefined} />
       {can && (
         <div className="mn-more">
           <button type="button" className="mn-more-btn" onClick={next}>

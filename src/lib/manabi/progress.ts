@@ -1,0 +1,85 @@
+/*
+ * どこまで やったかの きろく。端末の 中(localStorage)だけに のこし、どこにも 送らない。
+ * 名前などは 入れない。入るのは「どの 単元の どの ステップが できたか」と「さいごに ひらいた 単元」だけ。
+ * きろくが 使えない 端末(プライベートブラウズなど)では、なにも のこさずに そのまま 動く。
+ */
+import { useMemo, useSyncExternalStore } from "react";
+
+const KEY = "manabi:shinchoku:v1";
+const EVENT = "manabi:shinchoku";
+
+export type UnitRecord = { /** できた ステップ(0はじまり) */ steps?: number[]; /** さいごまで できた とき(ミリ秒) */ done?: number };
+export type Last = { path: string; label: string; at: number };
+export type Store = { units: Record<string, UnitRecord>; last?: Last };
+
+const EMPTY: Store = { units: {} };
+
+function raw(): string {
+  try {
+    return window.localStorage.getItem(KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function parse(s: string): Store {
+  if (!s) return EMPTY;
+  try {
+    const v = JSON.parse(s) as Store;
+    return v && typeof v === "object" && v.units && typeof v.units === "object" ? v : EMPTY;
+  } catch {
+    return EMPTY;
+  }
+}
+
+function update(fn: (s: Store) => Store) {
+  try {
+    const next = fn(parse(raw()));
+    window.localStorage.setItem(KEY, JSON.stringify(next));
+    window.dispatchEvent(new Event(EVENT));
+  } catch {
+    /* きろく できなくても 学習は つづけられる */
+  }
+}
+
+/** 単元の id は「sansu1/kazu-10」の 形 */
+export function markStep(id: string, i: number) {
+  update((s) => {
+    const u = s.units[id] ?? {};
+    if (u.steps?.includes(i)) return s;
+    return { ...s, units: { ...s.units, [id]: { ...u, steps: [...(u.steps ?? []), i].sort((a, b) => a - b) } } };
+  });
+}
+
+export function markDone(id: string) {
+  update((s) => (s.units[id]?.done ? s : { ...s, units: { ...s.units, [id]: { ...s.units[id], done: Date.now() } } }));
+}
+
+export function setLast(path: string, label: string) {
+  update((s) => ({ ...s, last: { path, label, at: Date.now() } }));
+}
+
+function subscribe(cb: () => void) {
+  window.addEventListener(EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
+}
+
+/** きろくを 読む。サーバーと さいしょの 描画では 空(あとから 入る) */
+export function useProgress(): Store {
+  const s = useSyncExternalStore(subscribe, raw, () => "");
+  return useMemo(() => parse(s), [s]);
+}
+
+const noop = () => () => {};
+/** ?all=1 を つけると、ステップも れんしゅうも ぜんぶ ならべて 見せる(大人の 下見・印刷・点検用) */
+export function useShowAll(): boolean {
+  return useSyncExternalStore(
+    noop,
+    () => new URLSearchParams(window.location.search).has("all"),
+    () => false,
+  );
+}

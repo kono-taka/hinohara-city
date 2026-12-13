@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import GradePicker from "@/components/manabi/GradePicker";
+import { Resume } from "@/components/manabi/Marks";
 import { characters } from "@/lib/manabi/characters";
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function ManabiHome() {
             </h1>
             <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい?</p>
             <GradePicker />
+            <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
               日野原市がつくる、だれでも無料で学べるWeb教科書です。さわって試し、「なぜ?」を考え、くらしとつなげて学びます。
             </p>

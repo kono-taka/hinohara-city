@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -10,6 +12,7 @@ import Practice from "@/components/manabi/Practice";
 import Diagram from "@/components/manabi/Diagram";
 import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
+import UnitEnd from "@/components/manabi/UnitEnd";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
@@ -44,19 +47,9 @@ function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
   );
 }
 
-/**
- * 文の 中の「あおい ●」「あかい ●」は、図と おなじ 色で 出す(文は 黒い ●、図は 青い ●、と ずれないように)。
- */
+/* 文の 中の ● の 色は bun() が 図に あわせる */
 function Dot({ text }: { text: string }) {
-  const parts = text.split(/(あおい ●|あかい ●)/);
-  if (parts.length === 1) return <>{bun(text)}</>;
-  return (
-    <>
-      {parts.map((t, i) =>
-        t === "あおい ●" ? <span key={i}>あおい <span className="mn-dot b">●</span></span> : t === "あかい ●" ? <span key={i}>あかい <span className="mn-dot r">●</span></span> : <span key={i}>{bun(t)}</span>,
-      )}
-    </>
-  );
+  return <>{bun(text)}</>;
 }
 
 /* となりあう 図は よこに ならべて、くらべやすく する */
@@ -176,7 +169,8 @@ export default async function UnitPage({ params }: { params: Params }) {
         <div className="mx-wrap">
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
-            <Link href={`/manabi/${c.slug}`}>{name}</Link><span>›</span>
+            {!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{c.grade}ねんせい</Link><span>›</span></>}
+            <Link href={`/manabi/${c.slug}`}>{c.subjectKana}</Link><span>›</span>
             <span>{c.extra ? u.title : u.no}</span>
           </nav>
           {michi ? (
@@ -226,7 +220,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             <SecHead id="steps" icon="practice" title="すこしずつ やって みよう" />
             {/* 進め方の 案内は、その 教科の さいしょの 単元だけ(毎回は いらない) */}
             {u.no === 1 && <p className="mn-lead">{bun("1つずつ すすもう。わからなく なったら、まえの ステップに もどって いいよ。")}</p>}
-            <Steps steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check }))} />
+            <Steps id={`${c.slug}/${u.slug}`} steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check }))} />
           </section>
         )}
 
@@ -287,12 +281,18 @@ export default async function UnitPage({ params }: { params: Params }) {
           </section>
         )}
 
+        <UnitEnd
+          id={`${c.slug}/${u.slug}`}
+          path={`/manabi/${c.slug}/${u.slug}`}
+          label={`${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`}
+          hasPractice={u.practice.length > 0}
+          toc={`/manabi/${c.slug}`}
+          prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
+          up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: `${c.grade}ねんせいの きょうかへ` }}
+          drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
+          next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
+        />
 
-        <nav className="mx-nav" aria-label="たんげんの いどう">
-          {prev ? <Link className="mx-card flat" href={`/manabi/${c.slug}/${prev.slug}`}><small>← まえ</small>{!c.extra && `${prev.no}. `}{bun(prev.title)}</Link> : <span />}
-          <Link className="mx-btn ghost mx-toc" href={`/manabi/${c.slug}`}>もくじ</Link>
-          {next ? <Link className="mx-card next" href={`/manabi/${c.slug}/${next.slug}`}><small>つぎ →</small>{!c.extra && `${next.no}. `}{bun(next.title)}</Link> : <span />}
-        </nav>
 
         <AdultZone>
           <AdultBlock title="この単元のポイント">

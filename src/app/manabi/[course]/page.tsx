@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
+import { Resume, UnitMark } from "@/components/manabi/Marks";
 import { HASHIRA } from "@/lib/manabi/michi";
 import MichiMap from "@/components/manabi/MichiMap";
 
@@ -51,6 +52,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
       </section>
 
       <div className="mx-wrap">
+        <Resume under={`/manabi/${c.slug}`} />
         {c.slug === "kokugo1" && (
           <section className="mx-overview">
             <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>ぜんたいを みる</h2>
@@ -87,6 +89,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                         <span className="s">
                           {u.practice.length > 0 && <span className="mx-chip subj">{u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} {u.practice.length}もん</span>}
                           {u.game && <span className="mx-chip sun">ゲーム</span>}
+                          <UnitMark course={c.slug} slug={u.slug} order={c.units.map((x) => x.slug)} />
                         </span>
                       </span>
                     </Link>
@@ -96,6 +99,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             </section>
           );
         })}
+
+        {!c.extra && (
+          <p className="mn-back-up">
+            <Link className="mx-btn ghost" href={`/manabi/nen/${c.grade}`}>← {c.grade}ねんせいの ほかの きょうか</Link>
+          </p>
+        )}
 
         <AdultZone>
           <AdultBlock title={c.extra ? "単元表と土台の教科とのつながり" : "学習指導要領との対応"}>
