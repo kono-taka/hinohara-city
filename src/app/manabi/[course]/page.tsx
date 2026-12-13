@@ -59,7 +59,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
               <li className="mx-in" style={{ ["--i" as string]: 1 }}>
                 <Link href="/manabi/kanji" className="mx-card mx-unit-card">
                   <span className="mx-unit-no">山</span>
-                  <span><span className="t">1ねんせいの かんじ 80じ</span><span className="s"><span className="mx-chip subj">なかまわけ・よみかた</span></span></span>
+                  <span><span className="t">1ねんせいの かんじ 80じ</span><span className="s"><span className="mx-chip subj">よみかた・かきじゅん</span><span className="mx-chip">6ねんぶん 1026じ</span></span></span>
                 </Link>
               </li>
             </ul>

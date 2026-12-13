@@ -8,7 +8,7 @@ export const COMMONS = {
   nameEn: "HINOHARA COMMONS",
   tagline: "日野原市の無料ウェブツール",
   description:
-    "日野原市が提供している無料のウェブツールです。手取り・ふるさと納税・相続税の計算、ライフプラン、家計の見直し、請求書づくりに使えます。登録は要りません。入力した内容は市に送られず、お使いの端末の中だけに保存されます。市外の方もお使いいただけます。",
+    "日野原市が提供している無料のウェブツールです。手取り・ふるさと納税・相続税の計算、ライフプラン、家計の見直し、請求書づくり、写真の整理やQRコードづくりに使えます。登録は要りません。入力した内容は市に送られず、お使いの端末の中だけに保存されます。市外の方もお使いいただけます。",
   base: "/commons",
   origin: "https://hinohara.city",
   department: "企画政策課",
@@ -42,7 +42,7 @@ export const CATEGORIES: Category[] = [
   { slug: "shigoto", title: "仕事と事業", short: "事業", icon: "briefcase", tone: "work",
     lead: "個人事業主・フリーランス・小さなお店のための、書類づくりと税金のツールです。" },
   { slug: "shorui", title: "書類と写真", short: "書類", icon: "photo", tone: "work",
-    lead: "オンライン申請や手続きに出す写真・書類を、ととのえるためのツールです。処理はすべてお使いの端末の中で行います。" },
+    lead: "オンライン申請や手続きに出す写真・書類をととのえたり、チラシや掲示に使うQRコードをつくったりするためのツールです。処理はすべてお使いの端末の中で行います。" },
   { slug: "anshin", title: "くらしの安心", short: "安心", icon: "shield", tone: "safe",
     lead: "詐欺やネットのトラブルを防ぎ、スマートフォンを安心して使うためのツールです。" },
 ];
@@ -106,6 +106,20 @@ export const TOOLS: CommonsTool[] = [
     who: "オンライン申請やメールで写真を送る方", icon: "photo", tone: "work", category: "shorui",
     audience: ["personal", "business"], maker: "city", isNew: true,
     keywords: ["写真", "画像", "容量", "圧縮", "リサイズ", "位置情報", "オンライン申請"],
+  },
+  {
+    slug: "keishiki", title: "写真の形式を変える", catch: "HEIC・PNG・WebPの写真を、JPEGなどに変えます。",
+    desc: "「JPEGで出してください」と言われたときに。iPhoneのHEIC写真やPNG・WebPの画像を、JPEG・PNG・WebPに変えます。何枚でもまとめて変えられます。",
+    who: "オンライン申請やメールで写真を送る方", icon: "convert", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["HEIC", "JPEG 変換", "PNG JPG 変換", "WebP", "画像 形式", "拡張子"],
+  },
+  {
+    slug: "qr", title: "QRコードをつくる", catch: "アドレスやWi-Fiの接続を、QRコードにします。",
+    desc: "ホームページのアドレス、文章、Wi-Fiの接続、電話番号をQRコードにします。PNGとSVGで保存でき、チラシや店頭の掲示に使えます。",
+    who: "お店・自治会・イベントでチラシや掲示物をつくる方", icon: "qr", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["QRコード", "作成", "無料", "Wi-Fi", "チラシ"],
   },
   {
     slug: "invoice", title: "請求書・見積書メーカー", catch: "インボイス対応の請求書・見積書をつくれます。",
