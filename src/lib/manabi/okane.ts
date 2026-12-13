@@ -2,7 +2,7 @@ import type { Course, Exercise, Figure, Unit } from "./types";
 import { ref } from "./refs";
 
 /*
- * ひのはら まなび 3年 おかね(3つの力: お金 = 世の中の しくみ)
+ * まなびのはらっぱ おかね・しゃかい(3つの力: お金 = 世の中の しくみ)。学年で 区切らず、道すじ(src/lib/manabi/michi.ts)で 並べる。
  * 市独自の 上乗せ。単元の ならびと 根拠は docs/manabi-3chikara.md(お3-1〜お3-5)。
  * 1単元で 教える 新しい 概念は 1つだけ。前の 単元(2年 お2-5「お金は まわる」まで)と、
  * 土台の 教科(社会3年(2)・算数3年の ひき算)で 習った ことだけを つかう。
@@ -49,6 +49,7 @@ const mouke = (item: string, buy: number, sell: number, lv: 1 | 2 | 3): Exercise
 const units: Unit[] = [
   {
     slug: "shiireru",
+    meyasu: 3,
     no: 1,
     title: "仕入れる",
     term: 2,
@@ -121,6 +122,7 @@ const units: Unit[] = [
   },
   {
     slug: "mouke",
+    meyasu: 3,
     no: 2,
     title: "もうけ",
     term: 2,
@@ -199,15 +201,16 @@ const units: Unit[] = [
   },
 ];
 
-export const okane3: Course = {
-  slug: "okane3",
+export const okane: Course = {
+  slug: "okane",
   key: "okane",
   extra: true,
   lead: "お店はどこから品物を持ってくるの? もうけって何? 世の中のしくみを、1つずつ。",
   csTitle: "3つの力お金第3学年",
+  // 学年で 区切らない(道すじで 並べる)。型の ために、最初に できた 単元の めやすを 入れて おく
   grade: 3,
-  subject: "お金(世の中のしくみ)",
-  subjectKana: "おかね",
+  subject: "お金・社会のしくみ",
+  subjectKana: "おかね・しゃかい",
   standardHours: 0,
   cs,
   units,

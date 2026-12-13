@@ -204,6 +204,8 @@ export type Game =
 
 export type Unit = {
   slug: string;
+  /** 3つの力: 何年生ごろから(目安。文の書き方=分かち書きや ふりがなの 出し方も これに 合わせる) */
+  meyasu?: number;
   no: number;
   title: string;
   /** 1学期・2学期・3学期 */
