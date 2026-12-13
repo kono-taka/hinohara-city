@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon, { type IconName } from "@/components/commons/Icon";
+import Talk from "@/components/commons/Talk";
 import ToolCard from "@/components/commons/ToolCard";
 import { CATEGORIES, COMMONS, TOOLS, UPCOMING, categoryPath, toolsIn } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
@@ -93,6 +94,8 @@ export default function CommonsHome() {
             </div>
           ))}
         </section>
+
+        <Talk id="home" title="はじめての方へ" />
 
         <section className="cm-section" id="tools" style={{ scrollMarginTop: 64 }}>
           <div className="cm-section__head" data-reveal>

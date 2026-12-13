@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
 import Souzoku from "./Souzoku";
 
@@ -28,6 +29,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>財産のだいたいの合計と家族を入れるだけで、相続税がかかるかどうか、かかるならいくらかの目安がわかります。</>} />
       <Souzoku />
+      <Talk id="souzoku" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>

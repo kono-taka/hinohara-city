@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
 import Furusato from "./Furusato";
 
@@ -28,6 +29,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>年収と家族のことを入れるだけで、自己負担2,000円で済むふるさと納税の上限の目安がわかります。会社員の方向けです。</>} />
       <Furusato />
+      <Talk id="furusato" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>
