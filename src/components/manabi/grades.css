@@ -66,3 +66,4 @@
 @media (prefers-reduced-motion: reduce) {
   .mx .gr-tile { transition: none; }
 }
+.mx .gr-lead { word-break: auto-phrase; }
