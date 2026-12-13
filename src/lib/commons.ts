@@ -101,7 +101,7 @@ export const TOOLS: CommonsTool[] = [
     keywords: ["家計", "家計簿", "固定費", "節約", "貯金"],
   },
   {
-    slug: "shashin", title: "写真の容量を小さくする", catch: "申請やメールに合わせて、写真を軽くします。",
+    slug: "shashin", title: "写真の容量を小さくする", catch: "「1MB以下」など、指定した容量に収まるように写真を軽くします。",
     desc: "スマートフォンの写真を、オンライン申請やメールに出せる大きさ・容量にします。撮影した場所などの位置情報も消えます。",
     who: "オンライン申請やメールで写真を送る方", icon: "photo", tone: "work", category: "shorui",
     audience: ["personal", "business"], maker: "city", isNew: true,
