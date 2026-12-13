@@ -51,7 +51,7 @@ export default function ToolsPage() {
             <ul style={{ fontSize: 13, lineHeight: 1.9, margin: "8px 0 0", paddingLeft: 20 }}>
               <li>無料・登録不要です。市民でなくても使えます。</li>
               <li>入力した内容は市に送られず、お使いの端末のブラウザの中だけに保存されます。</li>
-              <li>市と推進顧問が内容と使いやすさを確かめてから公開しています。</li>
+              <li>市が作り、推進顧問の監修を経て公開しています。</li>
             </ul>
           </div>
 
@@ -75,11 +75,11 @@ export default function ToolsPage() {
             <h2 className="section-title">公共SaaS推進顧問</h2>
             <p style={{ fontSize: 13, lineHeight: 1.9, marginTop: 0 }}>
               日野原市は、{ADVISOR.appointedJa}、<a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> を{ADVISOR.shortTitle}に招きました。
-              顧問は、だれでも無料で使える「ジェネリックSaaS」を自ら作り公開してきた作り手です。市の無料ツールの企画と品質の監修を担います。
+              市の無料ツールは市が主導して作り、顧問は公開前の監修を担います。顧問は、だれでも無料で使えるツールを自ら作り公開してきた作り手です。
             </p>
             <ul style={{ fontSize: 13, lineHeight: 1.9, margin: 0, paddingLeft: 20 }}>
-              <li>顧問が公開しているツールは、市で複製を作らず、顧問のサイトのものをそのままご案内します（市版と顧問版で中身がずれないように）。</li>
-              <li>市が作るツールは、顧問のツールと同じ共通デザインで作り、顧問が確かめてから公開します。</li>
+              <li>第一弾のライフプラン試算は、顧問が公開しているものをそのままご案内しています（市版と顧問版で中身がずれないよう、複製は作りません）。</li>
+              <li>これからのツールは市が主導して作り、顧問の監修を経て公開します。</li>
             </ul>
           </div>
 

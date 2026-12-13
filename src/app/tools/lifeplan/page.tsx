@@ -12,7 +12,7 @@ const tool = advisorTool("lifeplan");
 export const metadata: Metadata = {
   title: "ライフプラン試算（無料・登録不要）",
   description:
-    "収入・住まい・子育て・老後までのお金の見通しを、無料・登録不要で試算できるツールのご案内です。日野原市 公共SaaS推進顧問 HINOHARAHIRO が公開しているシミュレーターを、市の無料ツールとしてご案内しています。",
+    "収入・住まい・子育て・老後までのお金の見通しを、無料・登録不要で試算できるツールのご案内です。日野原市 公共SaaS推進顧問 HINOHARAHIRO が公開しているシミュレーターを、市の無料ツールの第一弾としてご案内しています。",
 };
 
 const features = [
@@ -72,7 +72,7 @@ export default function LifeplanPage() {
           <div className="content-box">
             <h2 className="section-title">このツールについて</h2>
             <p style={{ fontSize: 13, lineHeight: 1.9, marginTop: 0 }}>
-              このツールは、{ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターです。
+              このツールは、市の無料ツールの第一弾としてご案内している、{ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターです。
               市では同じものの複製を作らず、顧問のサイトで公開されているものをそのままご案内しています。
               市のページから開いても、顧問のサイトから開いても、計算も機能もまったく同じです。
             </p>
