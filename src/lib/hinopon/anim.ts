@@ -7,7 +7,7 @@ import type { Face } from "./art";
  * 1つずつ足していく。見本: /hinopon
  */
 
-export type AnimId = "laugh";
+export type AnimId = "laugh" | "cry";
 
 export type Anim = {
   name: string;
@@ -25,6 +25,12 @@ export const ANIMS: Record<AnimId, Anim> = {
     use: "ぜんぶ正解・おもしろい・たのしい",
     duration: 1.6,
     faces: ["happy", "laugh"],
+  },
+  cry: {
+    name: "なく",
+    use: "まちがえた・くやしい・かなしい(はげます場面の前に)",
+    duration: 2.4,
+    faces: ["worried", "sad"],
   },
 };
 export const ANIM_IDS = Object.keys(ANIMS) as AnimId[];
