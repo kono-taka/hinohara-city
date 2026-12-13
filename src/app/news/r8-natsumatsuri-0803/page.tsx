@@ -80,8 +80,8 @@ export default function Page() {
               </thead>
               <tbody>
                 {[
-                  ["市役所西側臨時駐車場", "中央二丁目（市役所敷地内）", "約100台", "無料・シャトルバス乗降場あり"],
-                  ["中央小学校グラウンド", "中央三丁目（中央小学校）", "約80台", "無料・シャトルバス乗降場あり"],
+                  ["市役所西側臨時駐車場", "中央一丁目（市役所敷地内）", "約100台", "無料・シャトルバス乗降場あり"],
+                  ["中央小学校グラウンド", "中央二丁目（中央小学校）", "約80台", "無料・シャトルバス乗降場あり"],
                   ["農業公園臨時駐車場", "下原地区（農業公園前広場）", "約60台", "無料・シャトルバス乗降場あり"],
                 ].map(([name, place, cap, note]) => (
                   <tr key={name}>
@@ -137,14 +137,14 @@ export default function Page() {
             <div style={{ background: "#f0f4ff", border: "1px solid #b0c4e8", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>お問い合わせ先</strong>
               <p style={{ margin: "6px 0 0" }}>
-                ・観光振興課（<Glyph name="phone" /> 0439-88-1283　内線 283）平日 8:30〜17:15<br />
+                ・観光振興課（<Glyph name="phone" /> 0100-88-1283　内線 283）平日 8:30〜17:15<br />
                 ・当日のお問い合わせ：会場案内所（開場時間中 随時対応）<br />
-                ・交通規制に関するお問い合わせ：建設課（<Glyph name="phone" /> 0439-88-1261　内線 261）
+                ・交通規制に関するお問い合わせ：建設課（<Glyph name="phone" /> 0100-88-1261　内線 261）
               </p>
             </div>
           </div>
 
-          <PageInfo department="観光振興課" tel="0439-88-1283（内線 283）" updated="令和8年7月24日" />
+          <PageInfo department="観光振興課" tel="0100-88-1283（内線 283）" updated="令和8年7月24日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

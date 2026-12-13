@@ -42,7 +42,7 @@ export default function HoikuPage() {
                     <td>市立ひのはら保育所</td>
                     <td>認定こども園</td>
                     <td>中央1丁目</td>
-                    <td>0100-88-5200</td>
+                    <td>0100-88-4100</td>
                     <td>120名</td>
                     <td>0〜5歳</td>
                     <td>7:00〜19:00</td>
@@ -51,7 +51,7 @@ export default function HoikuPage() {
                     <td>市立北部保育所</td>
                     <td>保育所</td>
                     <td>北部4丁目</td>
-                    <td>0100-53-2100</td>
+                    <td>0100-88-4200</td>
                     <td>60名</td>
                     <td>0〜5歳</td>
                     <td>7:30〜18:30</td>
@@ -60,7 +60,7 @@ export default function HoikuPage() {
                     <td>市立原野保育所</td>
                     <td>保育所</td>
                     <td>原野地区</td>
-                    <td>0100-54-1200</td>
+                    <td>0100-55-2100</td>
                     <td>40名</td>
                     <td>0〜5歳</td>
                     <td>7:30〜18:00</td>
@@ -69,7 +69,7 @@ export default function HoikuPage() {
                     <td>白嶺保育園</td>
                     <td>私立保育所</td>
                     <td>白嶺地区</td>
-                    <td>0100-55-0300</td>
+                    <td>0100-58-2300</td>
                     <td>30名</td>
                     <td>0〜5歳</td>
                     <td>7:30〜18:30</td>
@@ -78,7 +78,7 @@ export default function HoikuPage() {
                     <td>日野原幼稚園</td>
                     <td>私立幼稚園</td>
                     <td>中央5丁目</td>
-                    <td>0100-88-5500</td>
+                    <td>0100-88-4400</td>
                     <td>80名</td>
                     <td>3〜5歳</td>
                     <td>9:00〜14:00</td>
@@ -162,7 +162,7 @@ export default function HoikuPage() {
                 </tr>
                 <tr>
                   <td>第2子</td>
-                  <td>第1子の保育料から50%減額（第1子が小学3年生以下で在所中の場合）</td>
+                  <td>保育料を50%減額（上の子が保育所・幼稚園等に在所中の場合）</td>
                 </tr>
                 <tr>
                   <td>第3子以降</td>

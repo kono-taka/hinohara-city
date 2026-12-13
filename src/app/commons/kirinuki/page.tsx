@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <main className="cm-container">
       <FaqJsonLd items={faqs} />
-      <ToolHead tool={tool} lead={<>写真に余計なものが写り込んでいる、横向きのまま保存されてしまった。そんなときに、必要な部分だけを切り抜き、向きを直します。写真は端末の中で処理し、どこにも送りません。</>} />
+      <ToolHead tool={tool} lead={<>写真に余計なものが写り込んでいる、横向きのまま保存されてしまった。そんなときに、必要な部分だけを切り抜き、向きを直します。</>} />
       <Kirinuki />
       <Related tool={tool} />
       <Basics
@@ -37,7 +37,7 @@ export default function Page() {
         steps={[
           { icon: "photo", title: "縦横の比率", body: "証明写真は縦4cm×横3cmが多く、比率は縦4：横3です。「枠の形」で選ぶと、その比率のまま枠を動かせます。" },
           { icon: "eye", title: "写り込み", body: "人に見せる写真では、ほかの人の顔や住所、車のナンバーなどが写っていないかを確かめ、切り抜いておきましょう。" },
-          { icon: "lock", title: "位置情報", body: "書き出した写真には、撮影した場所などの付帯情報は含まれません。" },
+          { icon: "reset", title: "写真の向き", body: "横向きのまま保存された写真は、「左に回す」「右に回す」で向きを直してから切り抜きます。" },
         ]}
       />
       <Talk id="kirinuki" />

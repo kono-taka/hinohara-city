@@ -69,7 +69,7 @@ export default function AlpsPage() {
           <div className="content-box" style={{ borderLeft: "4px solid #2e7d32", background: "#e8f5e9" }}>
             <h2 className="section-title">概要</h2>
             <p style={{ fontSize: 13, lineHeight: 1.8 }}>
-              「日野原アルプス」は、市内北部に広がる標高382mの山系を縦走するハイキングコースです。
+              「日野原アルプス」は、白嶺地区と原野地区にまたがる、最高峰382mの山系を縦走するハイキングコースです。
               房総半島屈指の全長約14km・累積標高差約600mのダイナミックなルートが楽しめるほか、
               初心者・ファミリー向けの短縮コースも整備されています。山頂からは東京湾・富士山を望める日もあり、
               都市部からのデイハイク先として人気が高まっています。
@@ -94,7 +94,7 @@ export default function AlpsPage() {
             <h2 className="section-title">基本情報</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>所在地</th><td>日野原市北部一帯（登山口：日野原市白嶺地区・原野地区）</td></tr>
+                <tr><th>所在地</th><td>日野原市白嶺地区・原野地区（登山口も両地区にあります）</td></tr>
                 <tr><th>標高</th><td>最高峰 382m</td></tr>
                 <tr><th>ハイキングシーズン</th><td>通年（春・秋が最適。夏は熱中症対策必須）</td></tr>
                 <tr><th>春の見どころ</th><td>ツツジ（4月中旬〜5月上旬）、山桜（3月下旬〜4月上旬）</td></tr>
@@ -147,7 +147,7 @@ export default function AlpsPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>産業振興課 観光係</th><td><Glyph name="phone" /> <strong>0100-88-1144</strong>（内線 144）</td></tr>
-                <tr><th>日野原市ビジターセンター</th><td><Glyph name="phone" /> <strong>0100-88-1155</strong>（登山情報・道路状況）</td></tr>
+                <tr><th>白嶺ビジターセンター</th><td><Glyph name="phone" /> <strong>0100-88-1155</strong>（登山情報・道路状況）</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15　ビジターセンター：9:00〜16:30（水曜休館）</td></tr>
               </tbody>
             </table>

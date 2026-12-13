@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/*
+ * サイト全体の文章の機械点検(npm run tenken)。
+ * 2026-12 の全ページ点検(10の観点)で見つかった「くり返し起きる間違い」を、ここで止める。
+ * 新しく見つかった型は、ルール表(RULES)に1行足す。
+ *
+ * - error: 公開してはいけないもの(暦とちがう曜日、仮置き、空のリンク、読みの誤り など)。1件でもあれば終了コード1。
+ * - warn : 目で確かめるもの(数だけ表示)。--verbose で場所も出す。
+ */
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const verbose = process.argv.includes("--verbose");
+
+function walk(dir, out = []) {
+  for (const n of readdirSync(dir)) {
+    const p = join(dir, n);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (/\.(tsx?|mjs)$/.test(n)) out.push(p);
+  }
+  return out;
+}
+const files = ["src/app", "src/components", "src/lib"].flatMap((d) => walk(join(ROOT, d)));
+const rel = (p) => relative(ROOT, p);
+const isManabi = (p) => /manabi/.test(p);
+const isCommons = (p) => /commons/.test(p);
+const isCity = (p) => !isManabi(p) && !isCommons(p) && !/hinopon/.test(p);
+
+/* ---------- 1. 曜日を暦で確かめる ---------- */
+const W = "月火水木金土日";
+function checkDow(path, text, push) {
+  text.split("\n").forEach((line, i) => {
+    let reiwa = null;
+    const re = /(令和(\d+|元)年|(20\d\d)年)?(\d{1,2})月(\d{1,2})日[（(]([月火水木金土日])|令和(\d+|元)年|(20\d\d)年/g;
+    let m;
+    while ((m = re.exec(line))) {
+      const yr = (r, a) => (r ? (r === "元" ? 2019 : 2018 + Number(r)) : Number(a));
+      if (m[7] || m[8]) { reiwa = yr(m[7], m[8]); continue; }
+      const mo = Number(m[4]), d = Number(m[5]), w = m[6];
+      // 年が日付の前に付いていれば、その年だけ。付いていなければ、同じ行の前の年・令和8〜9年(2026〜2027)のどれかに合えばよい
+      const years = m[1] ? [yr(m[2], m[3])] : [...(reiwa ? [reiwa] : []), 2026, 2027];
+      const ok = years.some((y) => {
+        const dt = new Date(Date.UTC(y, mo - 1, d));
+        return dt.getUTCMonth() === mo - 1 && W[(dt.getUTCDay() + 6) % 7] === w;
+      });
+      if (!ok) push("error", "曜日が暦とちがう", path, i + 1, m[0]);
+    }
+  });
+}
+
+/* ---------- 2. ルール表 ---------- */
+// [重さ, 名前, 対象ファイルの条件, 正規表現, (任意)除外する正規表現]
+const RULES = [
+  ["error", "市の名前は「日野原市」", () => true, /檜原市/],
+  ["error", "仮置きのまま公開しない", isCity, /0XXX|XXXX|000-0000|要確認|画像準備中/, /placeholder/],
+  ["error", "中身のないリンク(資料がないなら文字だけにする)", (p) => !/manabi\/design/.test(p), /href(=|: )["']#["']/],
+  ["error", "タイトルに市の名前を二重に付けない", (p) => /src\/app/.test(p), /title: "[^"]*\| 日野原市"/],
+  ["error", "千葉県の市に、ほかの県の地名・動物を書かない", isCity, /ライチョウ|佐久市|小諸|ハローワーク松本|〒384-|0439-/],
+  ["error", "終わったサービス・古い制度の名前", isCity, /LINE ?Pay|4種混合|日本工業規格/],
+  // まなび: ふりがなの読みちがい
+  ["error", "ふりがなの読みちがい", isManabi, /野\{の\}さい|体\{からだ\}いく|野\{の\}きゅう|住\{す\}もう|(わる|かける|ひく)数\{すう\}|何\{なん\}を|表\{ひょう\}と裏/],
+  ["error", "図形の角は「かく」と読む", (p) => /sansu[3-6]/.test(p), /角\{かど\}/],
+  ["error", "「1日{ついたち}」は日付だけ(平均などは「にち」)", isManabi, /(?<!月)1日\{ついたち\}/],
+  ["error", "「゜」は はねる音ではない(はねる音は「ん」)", isManabi, /゜[^\n]{0,8}はねる/],
+  // コモンズ: docs/commons-kakikata.md の点検表
+  ["error", "コモンズで使わない言葉", isCommons, /あなた|3分で|責任を持|保証します|ずっと(〜|続)/, /公共SaaS推進顧問/],
+  // 目で確かめるもの
+  ["warn", "ひのぽんの語尾「ぽん」は1つのふきだしに1回まで", () => true, /who: "hinopon"[^\n]*text: "[^"]*(?<!ひの)ぽん[^"]*(?<!ひの)ぽん/],
+  ["warn", "子ども向けの文に「〜」を置かず、具体的な例文を書く(数のはんい 0〜4 はよい)", isManabi, /(text|q|say): "[^"]*(?<![0-9０-９])〜/, /「〜」の(しるし|記号)/],
+  ["error", "えらぶ問題は「どれ?/どっち?/だれ?」でなく動作(〜を 選ぼう/タッチしよう)で終える", isManabi, /ch\("[^"]*(どっち|どれ|だれ|どちら)[?？]"/],
+  ["warn", "大人向けの文は「子ども」に統一(お子さん・お子様は使わない)", isManabi, /お子(さん|様)/],
+  ["warn", "日付の「予定」「現在」「発令中」は期日が過ぎたら書き直す", isCity, /発令中/],
+];
+
+/* ---------- 3. 実行 ---------- */
+const found = [];
+const push = (level, name, path, line, hit) => found.push({ level, name, path: rel(path), line, hit });
+for (const f of files) {
+  const text = readFileSync(f, "utf8");
+  if (/scripts\/tenken|manabi\/design\.ts/.test(f)) continue; // design.ts は「よくまちがえる言いかた」の見本を持つ
+  checkDow(f, text, push);
+  for (const [level, name, when, re, skip] of RULES) {
+    if (!when(f)) continue;
+    text.split("\n").forEach((line, i) => {
+      const m = line.match(re);
+      if (m && !(skip && skip.test(line))) push(level, name, f, i + 1, m[0]);
+    });
+  }
+}
+
+const groups = new Map();
+for (const x of found) {
+  const k = `${x.level}\t${x.name}`;
+  if (!groups.has(k)) groups.set(k, []);
+  groups.get(k).push(x);
+}
+let errors = 0;
+for (const [k, xs] of groups) {
+  const [level, name] = k.split("\t");
+  if (level === "error") errors += xs.length;
+  console.log(`${level === "error" ? "✗" : "△"} ${name}: ${xs.length}件`);
+  if (level === "error" || verbose) for (const x of xs.slice(0, 40)) console.log(`    ${x.path}:${x.line}  ${x.hit}`);
+}
+if (!groups.size) console.log("点検: 問題は見つかりませんでした");
+process.exit(errors ? 1 : 0);

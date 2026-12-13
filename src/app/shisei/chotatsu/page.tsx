@@ -10,10 +10,10 @@ export const metadata: Metadata = { title: "入札・契約情報" };
 const currentBids = [
   {
     id: "R8-建設-0047",
-    title: "市道　原野幹線（下三区間内）路面補修工事",
+    title: "市道　原野幹線（下三区地内）路面補修工事",
     type: "工事",
     method: "指名競争入札",
-    deadline: "令和8年6月16日（月）17:00",
+    deadline: "令和8年6月16日（火）17:00",
     budget: "約850万円",
     dept: "建設課",
   },
@@ -22,7 +22,7 @@ const currentBids = [
     title: "白嶺ビジターセンター外壁塗装工事",
     type: "工事",
     method: "一般競争入札",
-    deadline: "令和8年6月20日（金）17:00",
+    deadline: "令和8年6月19日（金）17:00",
     budget: "約1,200万円",
     dept: "施設管理課",
   },
@@ -31,7 +31,7 @@ const currentBids = [
     title: "令和8年度　市立小中学校給食用食材（米・野菜類）調達",
     type: "物品",
     method: "見積合わせ",
-    deadline: "令和8年6月18日（水）12:00",
+    deadline: "令和8年6月18日（木）12:00",
     budget: "約420万円",
     dept: "教育総務課",
   },
@@ -40,7 +40,7 @@ const currentBids = [
     title: "ハザードマップ（改訂版）印刷・配布業務委託",
     type: "委託",
     method: "指名競争入札",
-    deadline: "令和8年6月24日（火）17:00",
+    deadline: "令和8年6月24日（水）17:00",
     budget: "約180万円",
     dept: "総務課",
   },
@@ -49,7 +49,7 @@ const currentBids = [
     title: "南部保育所空調設備更新工事（設計・施工）",
     type: "工事",
     method: "一般競争入札",
-    deadline: "令和8年7月4日（金）17:00",
+    deadline: "令和8年7月3日（金）17:00",
     budget: "約2,300万円",
     dept: "子育て支援課",
   },
@@ -58,7 +58,7 @@ const currentBids = [
 const recentResults = [
   {
     id: "R8-建設-0038",
-    title: "市道　中央幹線（下三区間内）路面補修工事",
+    title: "市道　中央幹線（下三区地内）路面補修工事",
     result: "落札",
     winner: "日野建設株式会社",
     amount: "7,810,000円",
@@ -140,7 +140,7 @@ export default function ChotatsuPage() {
                   <tr key={i}>
                     <td style={{ fontSize: 11.5, color: "#666" }}>{b.id}</td>
                     <td>
-                      <a href="#" style={{ fontSize: 13 }}>{b.title}</a>
+                      <span style={{ fontSize: 13 }}>{b.title}</span>
                       <span style={{ fontSize: 11, color: "#888", marginLeft: 6 }}>（{b.dept}）</span>
                     </td>
                     <td style={{ textAlign: "center" }}>
@@ -182,7 +182,7 @@ export default function ChotatsuPage() {
                 {recentResults.map((r, i) => (
                   <tr key={i}>
                     <td style={{ fontSize: 11.5, color: "#666" }}>{r.id}</td>
-                    <td><a href="#" style={{ fontSize: 12.5 }}>{r.title}</a></td>
+                    <td style={{ fontSize: 12.5 }}>{r.title}</td>
                     <td style={{ textAlign: "center" }}>
                       <span style={{
                         fontSize: 11, padding: "1px 6px", borderRadius: 2, fontWeight: "bold",
@@ -199,7 +199,6 @@ export default function ChotatsuPage() {
               </tbody>
             </table>
             <div style={{ padding: "8px 14px", fontSize: 11.5, borderTop: "1px solid #e8edf4" }}>
-              <a href="#" style={{ color: "var(--link-color)" }}>過去の落札結果一覧（年度別）→</a>
             </div>
           </div>
 

@@ -69,7 +69,7 @@ export default function Page() {
             </p>
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>助成期間</h3>
-            <p>令和8年4月1日（水）〜令和9年3月31日（火）</p>
+            <p>令和8年4月1日（水）〜令和9年3月31日（水）</p>
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>接種場所・申請方法</h3>
             <p>
@@ -81,7 +81,7 @@ export default function Page() {
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>市内指定医療機関（一部）</h3>
             <ul style={{ paddingLeft: 20, marginBottom: 12 }}>
-              <li>日野原市立病院　内科・皮膚科（中央地区 市役所通り）</li>
+              <li>日野原市民病院　内科・皮膚科（中央地区 市役所通り）</li>
               <li>みやもと内科クリニック（北部地区 北部センター前）</li>
               <li>原野診療所（原野地区 下原）</li>
               <li>白嶺地区診療センター（白嶺地区）</li>
@@ -96,7 +96,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="健康づくり係" tel="0439-88-1161（内線 161）" updated="令和8年7月17日" />
+          <PageInfo department="健康推進課" division="健康づくり係" tel="0100-88-1161（内線 161）" updated="令和8年7月17日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

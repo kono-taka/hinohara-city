@@ -20,7 +20,6 @@ const categories = [
       { label: "転入（他の市区町村から引越してきたとき）", href: "/kurashi/jumin" },
       { label: "転出（市外へ引越すとき）", href: "/kurashi/jumin" },
       { label: "転居（市内で引越しをしたとき）", href: "/kurashi/jumin" },
-      { label: "住民票の写しの請求", href: "/kurashi/jumin" },
       { label: "マイナンバーカードの申請・更新", href: "/kurashi/jumin" },
       { label: "出生届・死亡届・婚姻届", href: "/kurashi/jumin" },
     ],

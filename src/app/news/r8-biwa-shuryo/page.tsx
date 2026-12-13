@@ -47,8 +47,8 @@ export default function Page() {
               </thead>
               <tbody>
                 {[
-                  ["白嶺農園直売所", "白嶺地区 白嶺1丁目地内（白嶺高原入口交差点そば）", "7月20日（日）※売切次第終了"],
-                  ["原野農産物直売所（あぐりひのはら）", "原野地区 下原345番地先（県道沿い）", "7月22日（火）"],
+                  ["白嶺農園直売所", "白嶺地区 白嶺1丁目地内（白嶺高原入口交差点そば）", "7月20日（月・祝）※売切次第終了"],
+                  ["原野農産物直売所（あぐりひのはら）", "原野地区 下原345番地先（県道沿い）", "7月22日（水）"],
                   ["北部地区農家直売（北の恵み）", "北部地区 市道北部線沿い（北部公民館前）", "既に閉所（7月13日終了）"],
                 ].map(([name, addr, closeDate]) => (
                   <tr key={name}>
@@ -77,7 +77,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="農林振興課" division="農業振興係" tel="0439-88-1271（内線 271）" updated="令和8年7月17日" />
+          <PageInfo department="農林振興課" division="農業振興係" tel="0100-88-1271（内線 271）" updated="令和8年7月17日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

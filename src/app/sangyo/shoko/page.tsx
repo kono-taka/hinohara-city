@@ -43,7 +43,7 @@ export default function ShokoPage() {
                 <tr><th>資金の種類</th><td>運転資金・設備資金</td></tr>
                 <tr><th>融資限度額</th><td>運転資金: <strong>500万円</strong>　設備資金: <strong>1,000万円</strong></td></tr>
                 <tr><th>利子補給</th><td>金融機関への支払利息の<strong>1/2</strong>（最長3年間）</td></tr>
-                <tr><th>申請窓口</th><td>農林振興課商工係（市役所2階）</td></tr>
+                <tr><th>申請窓口</th><td>産業振興課 商工係</td></tr>
               </tbody>
             </table>
           </div>
@@ -63,7 +63,7 @@ export default function ShokoPage() {
             </ul>
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "10px 0 6px" }}>インキュベート施設「ひのはらビジネスラボ」</h3>
             <ul style={{ paddingLeft: 18, fontSize: 13, lineHeight: 1.8 }}>
-              <li>所在地: 日野原市中央1丁目5-8（市中心部・駅徒歩5分）</li>
+              <li>所在地: 日野原市中央1丁目5-8（市中心部・日野原中央バスターミナルから徒歩5分）</li>
               <li>室数: 個室6室・オープンスペース（シェアオフィス）</li>
               <li>賃料: 月額2〜4万円（光熱費込）　最長2年間利用可能</li>
             </ul>
@@ -111,8 +111,8 @@ export default function ShokoPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>担当課</th><td>農林振興課 商工係</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1136</strong></td></tr>
+                <tr><th>担当課</th><td>産業振興課 商工係</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1141</strong></td></tr>
                 <tr><th>メール</th><td>shoko@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>

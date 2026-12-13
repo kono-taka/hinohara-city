@@ -133,7 +133,7 @@ export default function ReikiPage() {
                     display: "flex", justifyContent: "space-between", alignItems: "center",
                     padding: "8px 14px", borderBottom: j < cat.items.length - 1 ? "1px solid #e8edf4" : "none",
                   }}>
-                    <a href="#" style={{ fontSize: 13 }}>▶ {item.title}</a>
+                    <span style={{ fontSize: 13 }}>{item.title}</span>
                     <span style={{ fontSize: 11, color: "#999", whiteSpace: "nowrap", marginLeft: 10 }}>
                       最終改正：{item.updated}
                     </span>

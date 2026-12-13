@@ -42,13 +42,13 @@ export default function Page() {
               <tbody>
                 <tr><th>中央歯科クリニック</th><td>中央3-5-2　<Glyph name="phone" /> 0100-88-5000</td></tr>
                 <tr><th>みなみ歯科医院</th><td>南部2-4-1　<Glyph name="phone" /> 0100-88-5100</td></tr>
-                <tr><th>調剤薬局（市内5店舗）</th><td>ドラッグストア内含む（詳細は市HPで確認）</td></tr>
-                <tr><th>休日急病診療センター</th><td>市中央病院内　日曜・祝日 午前9時〜午後5時（<Glyph name="phone" /> 0100-88-2020）</td></tr>
+                <tr><th>調剤薬局（市内5店舗）</th><td>ドラッグストア内の薬局を含みます</td></tr>
+                <tr><th>休日急病診療センター</th><td>日野原市民病院内　日曜・祝日 午前9時〜午後5時（<Glyph name="phone" /> 0100-88-2020）</td></tr>
               </tbody>
             </table>
           </div>
           <div style={{ padding: 12, background: "#fff8e6", border: "1px solid #f39c12", fontSize: 13, lineHeight: 1.8, borderRadius: "var(--radius-sm)", marginBottom: 16 }}>
-            市内医療機関の最新情報・専門科目は、千葉県医療機関情報システム（外部リンク）でもご確認いただけます。
+            診療科目や診療時間の最新情報は、厚生労働省の「<a href="https://www.iryou.teikyouseido.mhlw.go.jp/" target="_blank" rel="noopener noreferrer">医療情報ネット（ナビイ）</a>」でも調べられます。
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
             <strong>お問い合わせ</strong>　健康推進課　<Glyph name="phone" /> 0100-88-1122

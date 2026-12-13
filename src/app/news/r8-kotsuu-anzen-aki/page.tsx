@@ -30,14 +30,14 @@ export default function Page() {
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
-              令和8年度 秋の全国交通安全運動が、9月21日（日）から9月30日（火）までの10日間、全国一斉に実施されます。
+              令和8年度 秋の全国交通安全運動が、9月21日（月・祝）から9月30日（水）までの10日間、全国一斉に実施されます。
               日野原市では、千葉県交通安全運動推進委員会および日野原警察署と連携し、市内各地で街頭啓発活動等を行います。
               市民の皆様のご理解とご協力をお願いいたします。
             </p>
 
             <div style={{ background: "#f0f4fa", border: "1px solid #b8c8e0", padding: "12px 16px", borderRadius: 3, marginBottom: 16 }}>
               <strong style={{ fontSize: 13 }}>令和8年度 運動期間</strong><br />
-              <span style={{ fontSize: 15, fontWeight: "bold" }}>令和8年9月21日（日）〜 9月30日（火）</span>
+              <span style={{ fontSize: 15, fontWeight: "bold" }}>令和8年9月21日（月・祝）〜 9月30日（水）</span>
             </div>
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 8 }}>令和8年度の重点目標</h3>
@@ -58,10 +58,10 @@ export default function Page() {
               </thead>
               <tbody>
                 {[
-                  ["9月21日（日）7:00〜", "街頭啓発・交通安全キャンペーン（市役所前 国道沿い）"],
-                  ["9月22日（月）〜30日（火）朝", "通学路等における交通安全指導（各小・中学校 通学路）"],
-                  ["9月25日（木）18:00〜", "夕暮れ時の一斉街頭指導（中央地区・北部地区 主要交差点）"],
-                  ["9月30日（火）", "交通安全運動最終日 広報活動（市内巡回 広報車）"],
+                  ["9月21日（月・祝）7:00〜", "街頭啓発・交通安全キャンペーン（市役所前 国道沿い）"],
+                  ["9月24日（木）〜30日（水）朝", "通学路等における交通安全指導（各小・中学校 通学路）"],
+                  ["9月25日（金）18:00〜", "夕暮れ時の一斉街頭指導（中央地区・北部地区 主要交差点）"],
+                  ["9月30日（水）", "交通安全運動最終日 広報活動（市内巡回 広報車）"],
                 ].map(([time, content], i) => (
                   <tr key={i}>
                     <td style={{ border: "1px solid #ccc", padding: "6px 10px", whiteSpace: "nowrap" }}>{time}</td>
@@ -90,7 +90,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="総務課" division="生活安全係" tel="0439-88-1121（内線 121）" updated="令和8年8月21日" />
+          <PageInfo department="総務課" division="生活安全係" tel="0100-88-1121（内線 121）" updated="令和8年8月21日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
-  title: "第19回 日野原やまびこ祭り 開催のお知らせ（6月14日・15日）",
+  title: "第19回 日野原やまびこ祭り 開催のお知らせ（6月13日・14日）",
 };
 
 export default function Page() {
@@ -26,7 +26,7 @@ export default function Page() {
             <span className="news-tag event" style={{ fontSize: 11 }}>イベント</span>
           </div>
 
-          <h1 className="page-title">第19回 日野原やまびこ祭り 開催のお知らせ（6月14日・15日）</h1>
+          <h1 className="page-title">第19回 日野原やまびこ祭り 開催のお知らせ（6月13日・14日）</h1>
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
@@ -36,9 +36,9 @@ export default function Page() {
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <tbody>
                 {[
-                  ["日時", "6月14日（土）12:00〜21:00 ／ 6月15日（日）10:00〜20:00"],
+                  ["日時", "6月13日（土）12:00〜21:00 ／ 6月14日（日）10:00〜20:00"],
                   ["会場", "中央公園特設会場（日野原市中央1丁目）"],
-                  ["花火大会", "6月14日（土）20:00〜（約2,000発）"],
+                  ["花火大会", "6月13日（土）20:00〜（約2,000発）"],
                   ["屋台・出店", "約80店（地元グルメ・物産・クラフト等）"],
                   ["入場料", "無料"],
                 ].map(([k, v]) => (
@@ -51,7 +51,7 @@ export default function Page() {
             </table>
             <h3 style={{ fontSize: 13, marginTop: 16, marginBottom: 4 }}>駐車場・シャトルバス</h3>
             <p>
-              会場周辺の駐車場は大変混雑が予想されます。市総合体育館駐車場（約500台）をご利用のうえ、シャトルバスをご活用ください。シャトルバスは両日とも9:30〜22:00の間、約15分間隔で運行します。
+              会場周辺の駐車場は大変混雑が予想されます。市役所西側・農業公園の臨時駐車場（無料）をご利用のうえ、シャトルバスをご活用ください。シャトルバスは約20分間隔で運行します。交通規制と駐車場の場所は<a href="/news/r8-yamabiko-koutsuu">交通規制・臨時駐車場のご案内</a>をご覧ください。
             </p>
             <h3 style={{ fontSize: 13, marginTop: 16, marginBottom: 4 }}>荒天時の対応</h3>
             <p>

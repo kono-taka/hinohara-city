@@ -26,7 +26,7 @@ export default function SangyoKankoPage() {
                 <tr><th>観光消費額（経済効果）</th><td>約<strong>68億円</strong></td></tr>
                 <tr><th>宿泊者数</th><td>約22万人泊</td></tr>
                 <tr><th>外国人宿泊者数</th><td>約8,500人泊（台湾・中国・オーストラリア等）</td></tr>
-                <tr><th>主なピーク期</th><td>5〜6月（びわ狩り）・8〜9月（落花生掘り）・10〜11月（紅葉・山菜）</td></tr>
+                <tr><th>主なピーク期</th><td>5〜6月（びわ狩り）・8〜9月（落花生掘り）・10〜11月（紅葉・きのこ）</td></tr>
               </tbody>
             </table>
           </div>
@@ -72,7 +72,7 @@ export default function SangyoKankoPage() {
 
           <div className="content-box">
             <h2 className="section-title">ひのはら旅する農業体験</h2>
-            <p>市内農家・事業者が提供する着地型体験プログラムです。観光と農業を融合させた「グリーンツーリズム」として全国から注目を集めています。</p>
+            <p>市内農家・事業者が提供する着地型体験プログラムです。農家の暮らしや農作業を体験できる「グリーンツーリズム」の取り組みです。</p>
             <table className="content-table">
               <thead>
                 <tr><th>プログラム名</th><th>時期</th><th>料金（目安）</th><th>定員</th></tr>

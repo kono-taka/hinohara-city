@@ -24,9 +24,9 @@ const examTypes = [
   {
     type: "一般事務（大卒程度）",
     quota: "若干名",
-    age: "22〜29歳（学卒含む）",
+    age: "22〜29歳（卒業見込みの方を含む）",
     exam: "一次：教養・専門筆記　二次：適性検査・論文　三次：個別面接",
-    note: "令和8年度採用　一次試験：9月予定",
+    note: "令和9年4月採用　一次試験：9月予定",
     color: "#1565c0",
   },
   {
@@ -34,7 +34,7 @@ const examTypes = [
     quota: "若干名",
     age: "30〜45歳（職務経験5年以上）",
     exam: "一次：経験論文・適性検査　二次：個別面接・プレゼン",
-    note: "令和8年度採用　一次試験：10月予定",
+    note: "令和9年4月採用　一次試験：10月予定",
     color: "#1565c0",
   },
   {
@@ -42,7 +42,7 @@ const examTypes = [
     quota: "若干名",
     age: "22〜35歳",
     exam: "一次：教養・専門筆記　二次：面接",
-    note: "令和8年度採用　随時受付",
+    note: "令和9年4月採用　随時受付",
     color: "#2e7d32",
   },
   {
@@ -72,12 +72,12 @@ const examTypes = [
 ];
 
 const partTimeJobs = [
-  { title: "保育補助員（保育所）",         type: "パートタイム", hours: "週4日・6時間", pay: "時給1,050円", req: "保育士資格または幼稚園教諭免許", status: "募集中" },
-  { title: "図書館司書補（市立図書館）",   type: "パートタイム", hours: "週3〜5日",    pay: "時給1,020円", req: "司書資格（司書補でも可）",          status: "募集中" },
-  { title: "一般事務補助（市民課）",       type: "パートタイム", hours: "週5日・6時間", pay: "時給970円",   req: "不問",                               status: "随時募集" },
-  { title: "介護予防指導員（保健センター）", type: "パートタイム", hours: "週2〜3日",   pay: "時給1,200円", req: "理学療法士・作業療法士資格",          status: "次回10月募集" },
-  { title: "給食調理員（学校給食センター）", type: "フルタイム",  hours: "週5日・8時間", pay: "月額182,000円", req: "調理師免許（有利）",               status: "随時募集" },
-  { title: "農業振興員（農林振興課）",     type: "パートタイム", hours: "週3日",       pay: "時給1,050円", req: "農業経験者優遇",                      status: "次回4月募集" },
+  { title: "保育補助員（保育所）",         type: "パートタイム", hours: "週4日・6時間", pay: "時給1,300円", req: "保育士資格または幼稚園教諭免許", status: "募集中" },
+  { title: "図書館司書補（市立図書館）",   type: "パートタイム", hours: "週3〜5日",    pay: "時給1,250円", req: "司書資格（司書補でも可）",          status: "募集中" },
+  { title: "一般事務補助（市民課）",       type: "パートタイム", hours: "週5日・6時間", pay: "時給1,230円",   req: "不問",                               status: "随時募集" },
+  { title: "介護予防指導員（保健センター）", type: "パートタイム", hours: "週2〜3日",   pay: "時給1,800円", req: "理学療法士・作業療法士資格",          status: "次回10月募集" },
+  { title: "給食調理員（学校給食センター）", type: "フルタイム",  hours: "週5日・8時間", pay: "月額215,000円", req: "調理師免許（有利）",               status: "随時募集" },
+  { title: "農業振興員（農林振興課）",     type: "パートタイム", hours: "週3日",       pay: "時給1,250円", req: "農業経験者優遇",                      status: "次回4月募集" },
 ];
 
 export default function SaiyoPage() {
@@ -145,7 +145,7 @@ export default function SaiyoPage() {
                         <span>{e.exam}</span>
                       </div>
                     </div>
-                    <div style={{ flexShrink: 0, background: `${e.color}18`, color: e.color, padding: "4px 10px", borderRadius: 12, fontSize: 11, fontWeight: "bold", whiteSpace: "nowrap" }}>
+                    <div style={{ flexShrink: 1, minWidth: 0, background: `${e.color}18`, color: e.color, padding: "4px 10px", borderRadius: 12, fontSize: 11, fontWeight: "bold", whiteSpace: "normal" }}>
                       {e.note}
                     </div>
                   </div>

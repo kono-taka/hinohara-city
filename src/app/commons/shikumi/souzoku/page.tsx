@@ -75,12 +75,12 @@ export default function Page() {
       <GuideHead
         guide={guide}
         sections={sections}
-        lead={<>家族が亡くなったあと、相続税がかかるかどうかは多くの方が気にされることです。実際には、かからない家庭のほうが多い税金です。かかるかどうかの分かれ目と、かかる場合の計算の流れを、1つずつ説明します。</>}
+        lead={<>家族が亡くなったとき、相続税がかかるのかを気にされる方は多くいます。実際には、かからない家庭のほうが多い税金です。かかるかどうかの分かれ目と、かかる場合の計算の流れを、1つずつ説明します。</>}
       />
 
       <GuideSection id="nani" title="相続税とは">
         <p>相続税は、亡くなった方の財産を受け継いだときにかかる国の税金です。財産には、預貯金・土地・建物・株式などのほか、亡くなった方が保険料を払っていた生命保険金も含まれます。</p>
-        <p>借金や葬式の費用は、財産から差し引けます。</p>
+        <p>借金やお葬式の費用は、財産から差し引けます。</p>
       </GuideSection>
 
       <GuideSection id="sozokunin" title="だれが相続人になるか">
@@ -155,12 +155,13 @@ export default function Page() {
 
       <GuideSection id="kigen" title="申告と納める期限">
         <p>相続税がかかる場合は、亡くなったことを知った日の翌日から<b>10か月以内</b>に、亡くなった方の住所地の税務署に申告し、納めます。</p>
-        <p>財産の調べや分け方の話し合いには時間がかかります。かかりそうだとわかったら、早めに税務署や税理士に相談してください。</p>
+        <p>財産の調べや分け方の話し合いには時間がかかります。かかりそうだとわかったら、早めに税務署や税理士にご相談ください。</p>
       </GuideSection>
 
       <GuideFoot
         guide={guide}
         faqs={faqs}
+        consult="税務署や、税理士などの専門家"
         sources={[
           { label: "国税庁 タックスアンサー No.4102 相続税がかかる場合", url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm" },
           { label: "国税庁 タックスアンサー No.4152 相続税の計算", url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm" },

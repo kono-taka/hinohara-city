@@ -75,7 +75,7 @@ export default function ShogaigakushuPage() {
           <h2 className="section-title">令和8年度 前期 市民大学（ひのはら学）</h2>
           <div className="content-box">
             <p style={{ lineHeight: 1.8, marginBottom: 10 }}>様々な分野の講座を通じて、地域への理解を深め、豊かな市民生活を送ることを目的とした市民向け公開講座です。</p>
-            <p><strong>開講期間：</strong>令和8年6月10日（火）〜9月末日（全20講座）</p>
+            <p><strong>開講期間：</strong>令和8年6月10日（水）〜9月末日（全20講座）</p>
             <div style={{ overflowX: "auto", marginTop: 10 }}>
               <table className="content-table">
                 <thead>
@@ -89,7 +89,7 @@ export default function ShogaigakushuPage() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td>佐久・日野原の歴史と文化</td>
+                    <td>房総・日野原の歴史と文化</td>
                     <td>地域史研究家による郷土の歴史講義</td>
                     <td>全4回</td>
                     <td>1,000円</td>
@@ -134,7 +134,7 @@ export default function ShogaigakushuPage() {
               </table>
             </div>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8, lineHeight: 1.8 }}>
-              ※申込は5月15日（木）から生涯学習センター「まなびの館」（<Glyph name="phone" /> 0100-53-1200）または市役所生涯学習課窓口で受け付けます。<br />
+              ※申込は5月15日（金）から生涯学習センター「まなびの館」（<Glyph name="phone" /> 0100-53-1200）または市役所生涯学習課窓口で受け付けます。<br />
               ※定員になり次第締め切り。キャンセル待ち制度あり。
             </p>
           </div>
@@ -149,20 +149,20 @@ export default function ShogaigakushuPage() {
                 <tr>
                   <td>下原遺跡</td>
                   <td>国史跡（縄文遺跡）</td>
-                  <td>東部地区</td>
-                  <td>縄文中期の大規模集落跡。土器・石器・装飾品が多数出土。隣接する「下原縄文ミュージアム」で展示中。</td>
+                  <td>下原地区</td>
+                  <td>縄文中期の大規模集落跡。土器・石器・装飾品が多数出土。出土品は隣接する市立歴史民俗資料館で展示中。</td>
                 </tr>
                 <tr>
                   <td>旧日野村庄屋屋敷</td>
                   <td>市指定有形文化財</td>
-                  <td>中央3丁目</td>
-                  <td>江戸時代中期建築の庄屋屋敷。主屋・土蔵・表門が現存。毎年4月・10月に特別公開。</td>
+                  <td>下原地区</td>
+                  <td>江戸時代末期建築の庄屋屋敷。主屋・土蔵・表門が現存。毎年4月・10月に特別公開。</td>
                 </tr>
                 <tr>
                   <td>白嶺の棚田</td>
                   <td>千葉県農業遺産</td>
                   <td>白嶺地区</td>
-                  <td>江戸時代から続く急斜面の棚田群（約200枚）。毎年9月に「棚田の夕べ」（ライトアップイベント）を開催。</td>
+                  <td>江戸時代から続く急斜面の棚田群（約1,500枚）。毎年9月に「棚田の夕べ」（ライトアップイベント）を開催。</td>
                 </tr>
                 <tr>
                   <td>熊野神社本殿・拝殿</td>

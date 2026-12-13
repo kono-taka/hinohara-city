@@ -52,10 +52,10 @@ export default function Page() {
               </thead>
               <tbody>
                 {[
-                  ["第1期", "令和8年6月30日（火）", "納付済"],
-                  ["第2期", "令和8年9月1日（月）", "納付済"],
+                  ["第1期", "令和8年6月30日（火）", "納期限経過"],
+                  ["第2期", "令和8年8月31日（月）", "納期限経過"],
                   ["第3期", "令和8年10月31日（土）→ 11月2日（月）", "★ 今期の納期限"],
-                  ["第4期", "令和9年2月2日（月）", "—"],
+                  ["第4期", "令和9年2月1日（月）", "—"],
                 ].map(([k, v, s], i) => (
                   <tr key={i} style={i === 2 ? { background: "#fff8f0", fontWeight: "bold" } : {}}>
                     <td style={{ border: "1px solid #ccc", padding: "6px 10px" }}>{k}</td>
@@ -70,7 +70,7 @@ export default function Page() {
             <ul style={{ paddingLeft: 20, marginBottom: 8 }}>
               <li><strong>金融機関窓口</strong>：千葉銀行・千葉興業銀行・京葉銀行・日野原市農協ほか各指定金融機関</li>
               <li><strong>コンビニエンスストア</strong>：バーコード付き納付書（30万円以下）に限る</li>
-              <li><strong>スマートフォン決済</strong>：PayPay・LINE Pay・au PAY・d払い（納付書のバーコードを読み取り）</li>
+              <li><strong>スマートフォン決済</strong>：PayPay・au PAY・d払い（納付書のバーコードを読み取り）</li>
               <li><strong>口座振替</strong>：登録済みの方は期限日に自動引き落としとなります。残高不足にご注意ください。</li>
               <li><strong>市役所窓口</strong>：平日8:30〜17:15（税務課）</li>
             </ul>
@@ -88,7 +88,7 @@ export default function Page() {
             </p>
           </div>
 
-          <PageInfo department="税務課" division="固定資産税係" tel="0439-88-1211（内線 211）" updated="令和8年10月13日" />
+          <PageInfo department="税務課" division="固定資産税係" tel="0100-88-1211（内線 211）" updated="令和8年10月13日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

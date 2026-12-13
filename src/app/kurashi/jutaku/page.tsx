@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
-  title: "住宅・建築のご案内 | 日野原市",
+  title: "住宅・建築のご案内",
 };
 
 export default function JutakuPage() {

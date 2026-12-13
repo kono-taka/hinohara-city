@@ -57,7 +57,7 @@ export default function ToshokanPage() {
               <tbody>
                 <tr><td>総蔵書数</td><td>約14万冊（図書・雑誌・視聴覚資料）</td></tr>
                 <tr><td>視聴覚資料</td><td>CD約2,800点・DVD約1,200点</td></tr>
-                <tr><td>郷土資料室</td><td>日野原市および佐久地域に関する資料・地域の古文書・絵図・写真</td></tr>
+                <tr><td>郷土資料室</td><td>日野原市および房総地域に関する資料・地域の古文書・絵図・写真</td></tr>
                 <tr><td>こどもの読書室</td><td>絵本・児童書コーナー、読み聞かせスペース完備</td></tr>
                 <tr><td>インターネット端末</td><td>2台（1回1時間・無料、図書館カード必要）</td></tr>
                 <tr><td>複写サービス</td><td>所蔵資料のコピー可（A4・B4：1枚10円）</td></tr>
@@ -73,7 +73,7 @@ export default function ToshokanPage() {
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "12px 0 6px" }}>申請できる方</h3>
             <ul style={{ paddingLeft: 20, lineHeight: 2 }}>
               <li>日野原市内に在住・在勤・在学している方</li>
-              <li>隣接市町村（佐久市・小諸市・南牧村・川上村・北相木村・南相木村）に在住の方</li>
+              <li>隣接市町（君津市・市原市・南房総市・鴨川市・鋸南町・富津市・木更津市）に在住の方</li>
             </ul>
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "12px 0 6px" }}>申請に必要なもの</h3>
             <ul style={{ paddingLeft: 20, lineHeight: 2 }}>
@@ -131,13 +131,13 @@ export default function ToshokanPage() {
           {/* 図書館まつり */}
           <h2 className="section-title">令和8年度 図書館まつり</h2>
           <div className="content-box">
-            <p style={{ lineHeight: 1.8 }}>今年で第15回を迎える図書館まつりを開催します。本の雑誌市・著者トークショー・工作ワークショップなど、本に親しめる催しが盛りだくさんです。</p>
+            <p style={{ lineHeight: 1.8 }}>今年で第15回を迎える図書館まつりを開催します。本と雑誌のリサイクル市・著者トークショー・工作ワークショップなど、本に親しめる催しが盛りだくさんです。</p>
             <table className="content-table" style={{ marginTop: 10 }}>
               <thead><tr><th>日程</th><th>主な内容</th></tr></thead>
               <tbody>
                 <tr>
                   <td>第1日：令和8年6月28日（日）</td>
-                  <td>開幕式・本の雑誌市（除籍本の無料配布・古本市）・読み聞かせスペシャル</td>
+                  <td>開幕式・本と雑誌のリサイクル市（除籍本の無料配布・古本市）・読み聞かせスペシャル</td>
                 </tr>
                 <tr>
                   <td>第2日：令和8年7月5日（日）</td>

@@ -65,7 +65,7 @@ export default function Page() {
             <table className="content-table">
               <tbody>
                 <tr><th>対象</th><td>日野原市在住・在勤・在学の方、および近隣市町村（君津市・市原市・南房総市等）在住の方</td></tr>
-                <tr><th>持参物</th><td>住所・氏名を確認できるもの（運転免許証・マイナンバーカード・保険証等）</td></tr>
+                <tr><th>持参物</th><td>住所・氏名を確認できるもの（運転免許証・マイナンバーカード・資格確認書など）</td></tr>
                 <tr><th>有効期限</th><td>3年間（更新無料）</td></tr>
               </tbody>
             </table>
