@@ -119,6 +119,223 @@ export const illusts = {
     </g>
   ),
 
+  /* ---------- マスコット(日・野・原 から ひのぽん・のっぱ・はら先生) ---------- */
+  hinopon: (
+    <g>
+      <path d="M15 15c-3-5-1-9 2-10 1 4 3 6 5 7M24 12c-2-5 0-9 3-10 2 4 1 7 0 10M33 15c3-5 1-9-2-10-1 4-3 6-5 7" fill="#ff8a1f" {...st} />
+      <path d="M9 34c-3 1-4 4-2 6M39 34c3 1 4 4 2 6" fill="none" {...st} />
+      <circle cx={24} cy={28} r={16} fill="#ffc23d" {...st} />
+      <path d="M13 22c1-4 4-7 8-8" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" opacity={0.75} />
+      <circle cx={18.5} cy={27} r={2.6} fill={INK} />
+      <circle cx={29.5} cy={27} r={2.6} fill={INK} />
+      <circle cx={19.4} cy={26} r={0.9} fill="#fff" />
+      <circle cx={30.4} cy={26} r={0.9} fill="#fff" />
+      <ellipse cx={14} cy={32} rx={3} ry={1.9} fill="#ff7a5c" opacity={0.6} />
+      <ellipse cx={34} cy={32} rx={3} ry={1.9} fill="#ff7a5c" opacity={0.6} />
+      <path d="M21 31.5c1.6 2.4 4.4 2.4 6 0" fill="#ff5a4e" stroke={INK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  noppa: (
+    <g>
+      <path d="M24 15V9" {...st} fill="none" stroke="#16a34a" />
+      <path d="M24 10c-2-5-8-6-11-3 2 4 7 5 11 3zM24 10c2-5 8-6 11-3-2 4-7 5-11 3z" fill="#4ade80" {...st} strokeWidth={2} />
+      <path d="M24 15c9 0 15 6 15 15 0 7-6 12-15 12S9 37 9 30c0-9 6-15 15-15z" fill="#8fe0b0" {...st} />
+      <path d="M14 25c1-3 3-5 6-6" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" opacity={0.75} />
+      <circle cx={19} cy={29} r={2.3} fill={INK} />
+      <circle cx={29} cy={29} r={2.3} fill={INK} />
+      <circle cx={19.8} cy={28.1} r={0.8} fill="#fff" />
+      <circle cx={29.8} cy={28.1} r={0.8} fill="#fff" />
+      <ellipse cx={14.5} cy={33} rx={2.8} ry={1.7} fill="#ff8fa8" opacity={0.7} />
+      <ellipse cx={33.5} cy={33} rx={2.8} ry={1.7} fill="#ff8fa8" opacity={0.7} />
+      <path d="M22 33c1.2 1.2 2.8 1.2 4 0" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+    </g>
+  ),
+  harasensei: (
+    <g>
+      <path d="M13 15l-3-8 8 4M35 15l3-8-8 4" fill="#9a6a44" {...st} />
+      <path d="M10 24c0-10 6-15 14-15s14 5 14 15v8c0 7-6 11-14 11S10 39 10 32z" fill="#b98559" {...st} />
+      <ellipse cx={24} cy={35} rx={7.5} ry={6} fill="#ffe9c7" />
+      <path d="M20 33l2 2 2-2 2 2 2-2" fill="none" stroke="#c99a6a" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx={24} cy={22} rx={12} ry={8.5} fill="#ffe9c7" />
+      <circle cx={18.5} cy={22} r={5} fill="#fff" stroke={INK} strokeWidth={2} />
+      <circle cx={29.5} cy={22} r={5} fill="#fff" stroke={INK} strokeWidth={2} />
+      <path d="M23.5 21.5h1" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+      <circle cx={18.5} cy={22.5} r={2.1} fill={INK} />
+      <circle cx={29.5} cy={22.5} r={2.1} fill={INK} />
+      <path d="M22 27h4l-2 3z" fill="#ff9f1c" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d="M10 30c-2 2-2 6 1 8M38 30c2 2 2 6-1 8" fill="none" {...st} />
+    </g>
+  ),
+  /* ---------- きせつ・しぜん ---------- */
+  sun: (
+    <g>
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+        <path key={a} d="M24 4v6" {...st} fill="none" stroke="#f59e0b" transform={`rotate(${a} 24 24)`} />
+      ))}
+      <circle cx={24} cy={24} r={11} fill="#ffd23f" {...st} />
+      <circle cx={20} cy={23} r={1.6} fill={INK} />
+      <circle cx={28} cy={23} r={1.6} fill={INK} />
+      <path d="M21 27c2 2 4 2 6 0" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+    </g>
+  ),
+  leaf: (
+    <g>
+      <path d="M9 39C8 22 18 9 40 8c1 21-10 32-31 31z" fill="#ff9f1c" {...st} />
+      <path d="M9 39L32 16M18 30h7M23 25v-7" fill="none" {...st} strokeWidth={2} />
+    </g>
+  ),
+  tree: (
+    <g>
+      <path d="M21 30h6v12h-6z" fill="#9c6136" {...st} />
+      <path d="M24 5c9 0 15 6 15 14 0 7-5 12-15 12S9 26 9 19C9 11 15 5 24 5z" fill="#22a04b" {...st} />
+      <circle cx={18} cy={17} r={2.2} fill="#ff5a4e" />
+      <circle cx={29} cy={13} r={2.2} fill="#ff5a4e" />
+      <circle cx={30} cy={23} r={2.2} fill="#ff5a4e" />
+    </g>
+  ),
+  asagao: (
+    <g>
+      <path d="M24 30c0 6-2 10-6 12M24 34c4 0 8 2 9 6" fill="none" stroke="#16a34a" strokeWidth={2.5} strokeLinecap="round" />
+      <path d="M8 16c3-8 29-8 32 0-2 8-9 13-16 13S10 24 8 16z" fill="#8b5cf6" {...st} />
+      <ellipse cx={24} cy={15} rx={9} ry={4} fill="#fff" {...st} strokeWidth={2} />
+      <circle cx={24} cy={15} r={2} fill="#ffd23f" />
+    </g>
+  ),
+  bug: (
+    <g>
+      <path d="M18 12l-4-5M30 12l4-5" fill="none" {...st} />
+      <circle cx={24} cy={14} r={6} fill={INK} />
+      <path d="M8 28c0-9 7-15 16-15s16 6 16 15-7 14-16 14S8 37 8 28z" fill="#ff5a4e" {...st} />
+      <path d="M24 14v28" {...st} />
+      <circle cx={16} cy={26} r={2.6} fill={INK} />
+      <circle cx={31} cy={24} r={2.6} fill={INK} />
+      <circle cx={18} cy={35} r={2.2} fill={INK} />
+      <circle cx={31} cy={34} r={2.2} fill={INK} />
+    </g>
+  ),
+  umbrella: (
+    <g>
+      <path d="M5 24C6 13 14 7 24 7s18 6 19 17c-3-2-6-2-8 0-2-2-6-2-8 0-2-2-5-2-7 0-2-2-6-2-8 0-2-2-5-2-7 0z" fill="#14b8a6" {...st} />
+      <path d="M24 24v13c0 3-2 5-5 5s-4-2-4-4" fill="none" {...st} />
+      <path d="M24 7v-2" {...st} />
+    </g>
+  ),
+  snowman: (
+    <g>
+      <circle cx={24} cy={32} r={11} fill="#fff" {...st} />
+      <circle cx={24} cy={15} r={8} fill="#fff" {...st} />
+      <path d="M16 9h16M19 9V3h10v6" fill="#ff5a4e" {...st} />
+      <circle cx={21} cy={14} r={1.5} fill={INK} />
+      <circle cx={27} cy={14} r={1.5} fill={INK} />
+      <path d="M24 16l4 1.5-4 1z" fill="#ff9f1c" />
+      <circle cx={24} cy={29} r={1.5} fill={INK} />
+      <circle cx={24} cy={35} r={1.5} fill={INK} />
+    </g>
+  ),
+  water: (
+    <g>
+      <path d="M24 5C18 15 11 22 11 30a13 13 0 0 0 26 0c0-8-7-15-13-25z" fill="#5cc8ff" {...st} />
+      <path d="M17 30c0 4 3 7 6 7" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" />
+    </g>
+  ),
+  /* ---------- がっこう・くらし ---------- */
+  school: (
+    <g>
+      <path d="M6 20h36v20H6z" fill="#fff4d6" {...st} />
+      <path d="M17 20V12h14v8" fill="#fff4d6" {...st} />
+      <circle cx={24} cy={15} r={3} fill="#fff" {...st} strokeWidth={2} />
+      <path d="M4 20l20-4 20 4" fill="none" {...st} />
+      <path d="M20 40v-9h8v9" fill="#ff5a4e" {...st} />
+      <rect x={10} y={25} width={6} height={5} fill="#cfe0ff" {...st} strokeWidth={2} />
+      <rect x={32} y={25} width={6} height={5} fill="#cfe0ff" {...st} strokeWidth={2} />
+    </g>
+  ),
+  bag: (
+    <g>
+      <path d="M12 14c0-5 5-8 12-8s12 3 12 8v24c0 2-1 3-3 3H15c-2 0-3-1-3-3z" fill="#ff5a4e" {...st} />
+      <path d="M12 20c4 3 20 3 24 0" fill="none" {...st} />
+      <rect x={21} y={22} width={6} height={4} rx={1} fill="#ffd23f" {...st} strokeWidth={2} />
+    </g>
+  ),
+  heart: (
+    <g>
+      <path d="M24 41C10 32 6 25 6 18c0-6 5-10 10-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 10 4 10 10 0 7-4 14-18 23z" fill="#ff7aa8" {...st} />
+      <path d="M13 17c0-2 1-4 3-4" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" />
+    </g>
+  ),
+  hands: (
+    <g>
+      <path d="M6 30c3-1 6 0 8 2l5 4c2 2 5 2 7 0l2-2" fill="none" {...st} />
+      <path d="M4 26l8-2 10 6c2 1 2 4 0 5l-3 1M44 26l-8-2-8 5" fill="#f4c690" {...st} />
+      <path d="M17 22l7-5 7 4" fill="none" {...st} />
+      <path d="M24 13c-2-3-6-2-6 1 0 3 6 6 6 6s6-3 6-6c0-3-4-4-6-1z" fill="#ff7aa8" {...st} strokeWidth={2} />
+    </g>
+  ),
+  /* ---------- おんがく・ずこう・たいいく ---------- */
+  drum: (
+    <g>
+      <ellipse cx={24} cy={17} rx={16} ry={6} fill="#fff4d6" {...st} />
+      <path d="M8 17v15c0 4 7 7 16 7s16-3 16-7V17" fill="#ff5a4e" {...st} />
+      <path d="M8 22l8 14M24 23v16M40 22l-8 14" fill="none" stroke="#ffd23f" strokeWidth={2.5} strokeLinecap="round" />
+      <path d="M31 3l-6 12M38 5l-9 11" fill="none" stroke="#9c6136" strokeWidth={3} strokeLinecap="round" />
+    </g>
+  ),
+  note: (
+    <g>
+      <ellipse cx={15} cy={36} rx={7} ry={5.5} fill="#8b5cf6" {...st} transform="rotate(-20 15 36)" />
+      <ellipse cx={35} cy={32} rx={7} ry={5.5} fill="#8b5cf6" {...st} transform="rotate(-20 35 32)" />
+      <path d="M21 34V10l20-4v26" fill="none" {...st} />
+      <path d="M21 14l20-4" {...st} strokeWidth={5} />
+    </g>
+  ),
+  crayon: (
+    <g>
+      <path d="M10 38l4-4 20-20 4 4-20 20-4 4z" fill="#3a5bff" {...st} />
+      <path d="M34 14l4-4 4 4-4 4" fill="#ffd23f" {...st} />
+      <path d="M18 26l4 4M24 20l4 4" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" />
+      <path d="M10 38l-4 4 2-6" fill="#3a5bff" {...st} strokeWidth={2} />
+    </g>
+  ),
+  scissors: (
+    <g>
+      <circle cx={13} cy={35} r={6} fill="#ff9f1c" {...st} />
+      <circle cx={35} cy={35} r={6} fill="#ff9f1c" {...st} />
+      <circle cx={13} cy={35} r={2} fill="#fff" />
+      <circle cx={35} cy={35} r={2} fill="#fff" />
+      <path d="M17 30L33 6M31 30L15 6" fill="none" stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+      <circle cx={24} cy={18} r={1.8} fill="#fff" stroke={INK} strokeWidth={1.5} />
+    </g>
+  ),
+  clay: (
+    <g>
+      <path d="M8 34c0-8 7-12 16-12s16 4 16 12c0 5-7 7-16 7S8 39 8 34z" fill="#14b8a6" {...st} />
+      <path d="M17 22c0-6 3-11 7-11s7 5 7 11" fill="#8b5cf6" {...st} />
+      <circle cx={20} cy={31} r={1.6} fill={INK} />
+      <circle cx={28} cy={31} r={1.6} fill={INK} />
+      <path d="M22 34c1 1.2 3 1.2 4 0" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+    </g>
+  ),
+  ball: (
+    <g>
+      <circle cx={24} cy={24} r={17} fill="#fff" {...st} />
+      <path d="M24 16l7 5-3 8h-8l-3-8z" fill={INK} />
+      <path d="M24 16V7M31 21l8-3M28 29l5 7M20 29l-5 7M17 21l-8-3" fill="none" {...st} strokeWidth={2} />
+    </g>
+  ),
+  rope: (
+    <g>
+      <path d="M10 14c0 20 6 28 14 28s14-8 14-28" fill="none" stroke="#ff5a4e" strokeWidth={3} strokeLinecap="round" />
+      <rect x={6} y={5} width={8} height={12} rx={3} fill="#ffd23f" {...st} />
+      <rect x={34} y={5} width={8} height={12} rx={3} fill="#ffd23f" {...st} />
+    </g>
+  ),
+  run: (
+    <g>
+      <circle cx={30} cy={9} r={5} fill="#f4c690" {...st} />
+      <path d="M27 15l-6 11 8 5-3 11M21 26l-9 5M27 17l8 6 6-2M25 21l-8-3-5 4" fill="none" {...st} strokeWidth={3} />
+      <path d="M22 27l-4 10" fill="none" stroke="#3a5bff" strokeWidth={0} />
+    </g>
+  ),
   /* ---------- たべもの ---------- */
   apple: (
     <g>

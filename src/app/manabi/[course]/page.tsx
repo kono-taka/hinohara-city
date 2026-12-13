@@ -1,0 +1,102 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { Illust, type IllustName } from "@/components/manabi/Illust";
+import { courses, findCourse } from "@/lib/manabi/courses";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return courses.map((c) => ({ course: c.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ course: string }> }): Promise<Metadata> {
+  const { course } = await params;
+  const c = findCourse(course);
+  if (!c) return {};
+  return {
+    title: `${c.grade}ねん ${c.subjectKana}`,
+    description: `小学${c.grade}年生の${c.subject}を、だれでも無料で学べるWeb教科書。学習指導要領にそった全${c.units.length}単元。`,
+  };
+}
+
+const termName = { 1: "1がっき", 2: "2がっき", 3: "3がっき" } as const;
+
+export default async function CoursePage({ params }: { params: Promise<{ course: string }> }) {
+  const { course } = await params;
+  const c = findCourse(course);
+  if (!c) notFound();
+  const total = c.units.reduce((a, u) => a + u.hours, 0);
+  const name = `${c.grade}ねん ${c.subjectKana}`;
+  return (
+    <main className={`mx-s-${c.key}`}>
+      <section className="mx-hero">
+        <div className="mx-hero-shape a" />
+        <div className="mx-hero-shape b" />
+        <div className="mx-hero-shape c" />
+        <div className="mx-wrap">
+          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{name}</span></nav>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>
+            <h1 className="mx-in">{name}</h1>
+          </div>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{c.lead}ぜんぶで {c.units.length}たんげん。</p>
+          <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>
+        </div>
+      </section>
+
+      <div className="mx-wrap">
+        {([1, 2, 3] as const).map((t) => {
+          const list = c.units.filter((u) => u.term === t);
+          if (!list.length) return null;
+          return (
+            <section key={t}>
+              <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>{termName[t]}</h2>
+              <ul className="mx-units">
+                {list.map((u, i) => (
+                  <li key={u.slug} className="mx-in" style={{ ["--i" as string]: i }}>
+                    <Link href={`/manabi/${c.slug}/${u.slug}`} className="mx-card mx-unit-card">
+                      <span className="mx-unit-no">{u.no}</span>
+                      <span>
+                        <span className="t">{u.title}</span>
+                        <span className="s">
+                          {u.practice.length > 0 && <span className="mx-chip subj">{u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} {u.practice.length}もん</span>}
+                          {u.game && <span className="mx-chip sun">ゲーム</span>}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+
+        <section className="mx-sec mx-reveal">
+          <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={32} /></span><h2 style={{ fontSize: 22 }}>保護者・先生の方へ: 学習指導要領との対応</h2></div>
+          <div className="mx-adult">
+            <p>
+              小学校学習指導要領(平成29年告示){c.csTitle}の内容に対応させています(内容は要約です。正式な文言は文部科学省の原文をご確認ください)。単元の時数は市のめやすで、合計{total}単位時間(標準授業時数{c.standardHours}単位時間)です。
+            </p>
+            <div style={{ overflowX: "auto" }}>
+              <table className="mx-table">
+                <thead><tr><th>指導要領の内容(要約)</th><th>扱う単元</th></tr></thead>
+                <tbody>
+                  {Object.entries(c.cs).map(([code, text]) => {
+                    const us = c.units.filter((u) => u.cs.includes(code));
+                    return (
+                      <tr key={code}>
+                        <td>{text}</td>
+                        <td style={{ whiteSpace: "nowrap" }}>{us.length ? us.map((u) => u.no).join("、") : <strong style={{ color: "var(--mx-retry)" }}>未対応</strong>}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

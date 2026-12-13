@@ -690,6 +690,9 @@ for (const u of units) {
 
 export const sansu1: Course = {
   slug: "sansu1",
+  key: "sansu",
+  lead: "かずの かぞえかた から、たしざん・ひきざん、とけい、かたち まで。",
+  csTitle: "算数 第1学年",
   grade: 1,
   subject: "算数",
   subjectKana: "さんすう",

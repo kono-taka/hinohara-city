@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
-import { sansu1 } from "@/lib/manabi/sansu1";
+import { courses } from "@/lib/manabi/courses";
+import { characters } from "@/lib/manabi/characters";
 
 export const metadata: Metadata = {
   title: { absolute: "ひのはら まなび｜だれでも学べるWeb教科書" },
@@ -9,24 +10,24 @@ export const metadata: Metadata = {
     "日野原市が無料で公開するWeb教科書。学習指導要領にそった単元を、さわって試せる図やミニゲームで楽しく学べます。登録不要・広告なし。",
 };
 
-const subjects: { key: string; name: string; href?: string; count?: number }[] = [
-  { key: "sansu", name: "さんすう", href: "/manabi/sansu1", count: sansu1.units.length },
-  { key: "kokugo", name: "こくご" },
-  { key: "seikatsu", name: "せいかつ" },
-  { key: "ongaku", name: "おんがく" },
-  { key: "zuko", name: "ずがこうさく" },
-  { key: "taiiku", name: "たいいく" },
-  { key: "doutoku", name: "どうとく" },
-];
+/* 教科カードの大きさと、カードに のせる イラスト(bento の ならび) */
+const look: Record<string, { size: "main" | "wide" | "std"; art: IllustName[] }> = {
+  kokugo: { size: "main", art: ["book", "pencil", "notebook"] },
+  sansu: { size: "main", art: ["apple", "orange", "candy"] },
+  seikatsu: { size: "std", art: [] },
+  ongaku: { size: "std", art: [] },
+  zuko: { size: "std", art: [] },
+  taiiku: { size: "wide", art: ["ball", "rope"] },
+  doutoku: { size: "wide", art: ["heart", "hands"] },
+};
 
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
-  { name: "rabbit", left: "6%", top: "10%" },
-  { name: "bear", left: "62%", top: "4%" },
-  { name: "apple", left: "38%", top: "30%", size: "26%" },
-  { name: "pencil", left: "70%", top: "42%", size: "24%" },
-  { name: "cat", left: "10%", top: "56%" },
-  { name: "star", left: "44%", top: "66%", size: "22%" },
-  { name: "fish", left: "66%", top: "72%", size: "26%" },
+  { name: "hinopon", left: "26%", top: "26%", size: "44%" },
+  { name: "noppa", left: "64%", top: "50%", size: "30%" },
+  { name: "harasensei", left: "4%", top: "54%", size: "32%" },
+  { name: "star", left: "66%", top: "10%", size: "18%" },
+  { name: "pencil", left: "8%", top: "12%", size: "18%" },
+  { name: "note", left: "44%", top: "76%", size: "16%" },
 ];
 
 export default function ManabiHome() {
@@ -45,7 +46,7 @@ export default function ManabiHome() {
               日野原市がつくる、だれでも無料で学べるWeb教科書。さわって ためして、「なぜ?」を かんがえて、くらしと つなげて学びます。
             </p>
             <div className="mx-in" style={{ ["--i" as string]: 3, display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-              <Link href="/manabi/sansu1" className="mx-btn mx-s-sansu">1ねん さんすうを はじめる</Link>
+              <Link href="#subjects" className="mx-btn mx-s-sansu">1ねんせいを はじめる</Link>
               <Link href="/manabi/about" className="mx-btn ghost">おうちのかたへ</Link>
             </div>
           </div>
@@ -61,34 +62,43 @@ export default function ManabiHome() {
       </section>
 
       <div className="mx-wrap">
-        <h2 className="mx-sec-title mx-reveal">1ねんせい</h2>
-        <p className="mx-sec-lead mx-reveal">きょうかを えらんでね。2ねんせい から 6ねんせい も じゅんばんに ふやして いきます。</p>
+        <h2 className="mx-sec-title mx-reveal" id="subjects">1ねんせい</h2>
+        <p className="mx-sec-lead mx-reveal">7つの きょうか が ぜんぶ そろったよ。2ねんせい から 6ねんせい も じゅんばんに ふやして いきます。</p>
         <div className="mx-grid subjects">
-          {subjects.map((s, i) =>
-            s.href ? (
-              <Link key={s.key} href={s.href} className={`mx-card mx-subject main mx-s-${s.key} mx-in`} style={{ ["--i" as string]: i }}>
-                <span className="icon mx-wiggle"><Illust name={`s-${s.key}` as IllustName} size={36} /></span>
+          {courses.map((c, i) => {
+            const lk = look[c.key];
+            return (
+              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject ${lk.size} mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
+                <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
                 <span>
-                  <h3>{s.name}</h3>
-                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{s.count}たんげん</span>
+                  <h3>{c.subjectKana}</h3>
+                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length}たんげん</span>
                 </span>
-                <span className="mx-subject-art" aria-hidden="true">
-                  {(["apple", "orange", "candy"] as IllustName[]).map((n, j) => (
-                    <span key={n} className="mx-float" style={{ ["--i" as string]: j }}><Illust name={n} size={64} /></span>
-                  ))}
-                </span>
+                {lk.art.length > 0 && (
+                  <span className="mx-subject-art" aria-hidden="true">
+                    {lk.art.map((n, j) => (
+                      <span key={n} className="mx-float" style={{ ["--i" as string]: j }}><Illust name={n} size={lk.size === "main" ? 64 : 52} /></span>
+                    ))}
+                  </span>
+                )}
                 <span className="arrow" aria-hidden="true">→</span>
               </Link>
-            ) : (
-              <div key={s.key} className={`mx-card mx-subject soon mx-s-${s.key} mx-in`} style={{ ["--i" as string]: i }} aria-disabled="true">
-                <span className="icon"><Illust name={`s-${s.key}` as IllustName} size={36} /></span>
-                <span>
-                  <h3>{s.name}</h3>
-                  <span className="mx-chip" style={{ marginTop: 8 }}>じゅんびちゅう</span>
-                </span>
-              </div>
-            ),
-          )}
+            );
+          })}
+        </div>
+
+        <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
+        <p className="mx-sec-lead mx-reveal">「日」「野」「原」から うまれた 3にん。どの きょうかにも でて くるよ。</p>
+        <div className="mx-grid mx-chars-grid">
+          {characters.map((c, i) => (
+            <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
+              <span className="pic mx-wiggle"><Illust name={c.icon} size={112} /></span>
+              <span className="kanji" aria-hidden="true">{c.kanji}</span>
+              <h3>{c.name}</h3>
+              <span className="mx-chip">{c.role}</span>
+              <p>{c.text}</p>
+            </div>
+          ))}
         </div>
 
         <h2 className="mx-sec-title mx-reveal">まなびの すすめかた</h2>

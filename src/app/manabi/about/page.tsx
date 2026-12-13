@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust } from "@/components/manabi/Illust";
+import { characters } from "@/lib/manabi/characters";
 
 export const metadata: Metadata = {
   title: "おうちのかた・先生へ",
@@ -31,6 +32,15 @@ export default function AboutPage() {
             <p>Webだからできる、動かせる図やミニゲームで、自分の手で確かめながら学べるようにしています。</p>
             <h3>くらしや社会とつなげる</h3>
             <p>買い物、時間、地域の仕事など、学んだことが暮らしのどこで使われるかを、各単元で示しています。</p>
+          </div>
+        </section>
+        <section className="mx-sec">
+          <div className="mx-sec-h"><span className="ic"><Illust name="hinopon" size={34} /></span><h2>登場するなかま</h2></div>
+          <div className="mx-adult">
+            <p>市名の「日・野・原」から1字ずつとった3人が、全教科に案内役として登場します。子どもと同じ目線で問いかける「ひのぽん」と「のっぱ」、答えを教えるかわりにヒントをくれる「はら先生」です。</p>
+            <ul>
+              {characters.map((c) => <li key={c.name}><strong>{c.name}({c.kanji})</strong>: {c.role}。{c.text}</li>)}
+            </ul>
           </div>
         </section>
         <section className="mx-sec">
