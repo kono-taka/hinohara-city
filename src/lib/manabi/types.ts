@@ -116,7 +116,7 @@ export type PlayW =
   /** かけ算の ひっ算を 1つずつ(b は 1けた か 2けた) */
   | { k: "mul"; a: number; b: number }
   /** わり算: n こを d 人に 1こずつ くばる(あまりも 見える) */
-  | { k: "share"; n: number; d: number }
+  | { k: "share"; n: number; d: number; /** くばる ものの 絵(題材が ある とき) */ icon?: IllustName }
   /** 小数: 0.1Lを ふやして、1Lの ますに ためる */
   | { k: "deci"; max?: number }
   /** 円: コンパスの 開きを かえて かく。半径・直径を 見る */

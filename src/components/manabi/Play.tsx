@@ -332,7 +332,7 @@ function MulPlay({ a, b }: { a: number; b: number }) {
 }
 
 /* ---------- わり算: 同じ数ずつ くばる ---------- */
-function SharePlay({ n: n0, d }: { n: number; d: number }) {
+function SharePlay({ n: n0, d, icon }: { n: number; d: number; icon?: IllustName }) {
   const [n, setN] = useState(n0);
   const [k, setK] = useState(0);
   const left = n - k * d;
@@ -350,7 +350,11 @@ function SharePlay({ n: n0, d }: { n: number; d: number }) {
     <div className="pl">
       <svg viewBox={`0 0 ${W} ${H}`} width={W} style={{ maxWidth: "100%", height: "auto" }} role="img" aria-label={`${n}こを ${d}人に くばる。1人 ${k}こ、のこり ${left}こ`}>
         {Array.from({ length: left }, (_, i) => (
-          <circle key={`p${i}`} cx={W / 2 - (pileCols * 20) / 2 + 10 + (i % pileCols) * 20} cy={14 + Math.floor(i / pileCols) * 20} r={8} fill={SUN} stroke={INK} strokeWidth={2} />
+          icon ? (
+            <IllustAt key={`p${i}`} name={icon} x={W / 2 - (pileCols * 20) / 2 + (i % pileCols) * 20} y={4 + Math.floor(i / pileCols) * 20} size={20} />
+          ) : (
+            <circle key={`p${i}`} cx={W / 2 - (pileCols * 20) / 2 + 10 + (i % pileCols) * 20} cy={14 + Math.floor(i / pileCols) * 20} r={8} fill={SUN} stroke={INK} strokeWidth={2} />
+          )
         ))}
         {Array.from({ length: d }, (_, p) => {
           const px = (W - d * (plateW + 8)) / 2 + 4 + p * (plateW + 8);
@@ -359,7 +363,11 @@ function SharePlay({ n: n0, d }: { n: number; d: number }) {
             <g key={p}>
               <rect x={px} y={py} width={plateW} height={plateRows * 24 + 16} rx={16} fill={C1S} stroke={INK} strokeWidth={2} />
               {Array.from({ length: k }, (_, i) => (
-                <circle key={i} className="pl-pop" cx={px + 18 + (i % 3) * 24} cy={py + 20 + Math.floor(i / 3) * 24} r={9} fill={SUN} stroke={INK} strokeWidth={2} />
+                icon ? (
+                  <g key={i} className="pl-pop"><IllustAt name={icon} x={px + 7 + (i % 3) * 24} y={py + 9 + Math.floor(i / 3) * 24} size={22} /></g>
+                ) : (
+                  <circle key={i} className="pl-pop" cx={px + 18 + (i % 3) * 24} cy={py + 20 + Math.floor(i / 3) * 24} r={9} fill={SUN} stroke={INK} strokeWidth={2} />
+                )
               ))}
             </g>
           );
@@ -902,7 +910,7 @@ export default function Play({ w }: { w: PlayW }) {
     case "hide": return <HidePlay n={w.n} show={w.show} />;
     case "fill": return <FillPlay n={w.n} />;
     case "mul": return <MulPlay a={w.a} b={w.b} />;
-    case "share": return <SharePlay n={w.n} d={w.d} />;
+    case "share": return <SharePlay n={w.n} d={w.d} icon={w.icon} />;
     case "deci": return <DeciPlay max={w.max} />;
     case "circle": return <CirclePlay />;
     case "make10": return <Make10Play a={w.a} b={w.b} />;
