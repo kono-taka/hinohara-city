@@ -100,3 +100,11 @@ test("自営業: もうけがなければ税金も上限も0", async () => {
   assert.equal(r.incomeTax, 0);
   assert.equal(furusatoLimit(r), 0);
 });
+
+test("自営業の手取り: 個人事業税は（もうけ−290万）×5%、会社員は0", async () => {
+  const { computeTaxBusiness, computeTax } = await import("../src/lib/tax.ts");
+  const r = computeTaxBusiness(6_000_000, 2_000_000, "blue65");
+  assert.equal(r.businessTax, 55_000);
+  assert.equal(r.takeHome, 4_000_000 - r.social - r.incomeTax - r.residentTax - 55_000);
+  assert.equal(computeTax(5_000_000).businessTax, 0);
+});

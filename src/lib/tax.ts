@@ -108,6 +108,7 @@ export type TaxResult = {
   residentTax: number; // 住民税（所得割＋均等割5,000円＋森林環境税1,000円）
   takeHome: number; // 手取り（年）
   rate: number; // 所得税率（ふるさと納税用）
+  businessTax: number; // 個人事業税（自営業のみ。会社員は0）
 };
 
 export function computeTax(income: number, family: Family = NO_FAMILY, age40to64 = false): TaxResult {
@@ -118,7 +119,7 @@ export function computeTax(income: number, family: Family = NO_FAMILY, age40to64
 }
 
 /** 所得（合計所得）と社会保険料から、所得税・住民税を出す（会社員・自営業で共通） */
-function finish(income: number, sd: number, totalIncome: number, social: number, family: Family): TaxResult {
+function finish(income: number, sd: number, totalIncome: number, social: number, family: Family, businessTax = 0): TaxResult {
   const fam = familyDeductions(family, totalIncome);
   const taxableIT = Math.max(0, Math.floor((totalIncome - social - basicDeductionIncomeTax(totalIncome) - fam.incomeTax) / 1000) * 1000);
   const taxableRT = Math.max(0, Math.floor((totalIncome - social - basicDeductionResident(totalIncome) - fam.resident) / 1000) * 1000);
@@ -136,8 +137,9 @@ function finish(income: number, sd: number, totalIncome: number, social: number,
   return {
     income, salaryDeduction: sd, totalIncome, social, taxableIT, taxableRT,
     incomeTax: it, residentShotokuwari: shotokuwari, residentTax,
-    takeHome: income - social - it - residentTax,
+    takeHome: income - social - it - residentTax - businessTax,
     rate: incomeTaxRate(taxableIT),
+    businessTax,
   };
 }
 
@@ -163,8 +165,10 @@ export function computeTaxBusiness(sales: number, expenses: number, blue: Blue, 
   const blueDed = Math.min(profit, BLUE_DEDUCTION[blue]);
   const totalIncome = profit - blueDed;
   const social = profit > 0 ? kokuhoEstimate(totalIncome, age) + (age === "o65" ? 0 : KOKUMIN_NENKIN_MONTH * 12) : 0;
+  // 個人事業税: （青色申告特別控除の前の所得−事業主控除290万円）×5%（多くの業種の税率。業種により3〜5%、かからない業種もある）
+  const businessTax = Math.floor(Math.max(0, profit - 2_900_000) * 0.05 / 100) * 100;
   // 手取りは、売上から経費を引いた「もうけ」から税金と保険料を引いたもの
-  return finish(profit, blueDed, totalIncome, social, family);
+  return finish(profit, blueDed, totalIncome, social, family, businessTax);
 }
 
 /**
