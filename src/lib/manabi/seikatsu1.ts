@@ -72,7 +72,7 @@ const units: Unit[] = [
     cs: ["S1", "S4"],
     aim: "通学路の様子や危ない場所を知り、安全を守ってくれる人々に気付く。交通のきまりを守って登下校する。",
     intro: [
-      { t: "p", text: "学校{がっこう}までの 道{みち}で、気{き}を 付{つ}ける ところは どこかな?" },
+      { t: "p", text: "学校{がっこう}までの 道{みち}で、気{き}を つける ところは どこかな?" },
       { t: "fig", fig: { k: "row", items: ["bag", "car", "school"] } },
     ],
     learn: [
@@ -160,7 +160,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["sun", "water", "bug"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "ぼうしを かぶる" }, { icon: "water", text: "こまめに みずを のむ" }, { icon: "tree", text: "ひかげで やすむ" }] }, caption: "あつい ひは ねっちゅうしょうに 気{き}を 付{つ}ける" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "ぼうしを かぶる" }, { icon: "water", text: "こまめに みずを のむ" }, { icon: "tree", text: "ひかげで やすむ" }] }, caption: "あつい ひは ねっちゅうしょうに 気{き}を つける" },
       { t: "key", text: "夏{なつ}の しるし: あつい、せみが なく、草{くさ}が よく のびる、かが 出{で}る。" },
       { t: "key", text: "水{みず}で 遊{あそ}ぶ: みずでっぽう、いろみず、しゃぼんだま。ためして、くふうする。" },
       { t: "key", text: "しゃぼんだまは、ゆっくり ふくと 大{おお}きく なる。" },
