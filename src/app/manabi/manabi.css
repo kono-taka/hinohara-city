@@ -616,6 +616,14 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mn-story { box-shadow: none; border: 1.5px solid var(--mx-line-soft); border-top: 6px solid var(--mx-subj); }
 .mx-kids .mn-say p, .mn-say p { box-shadow: none; background: #fff; border: 1.5px solid var(--mx-line-soft); }
 .mn-say p::before { border-left: 1.5px solid var(--mx-line-soft); border-bottom: 1.5px solid var(--mx-line-soft); left: -9px; }
+/* スマホでは 名前を 上に のせ、吹き出しを 横いっぱいに(文が こまかく 折れないように。2026-12 iPhone で「1ねんの / まとめ」と 切れていた) */
+@media (max-width: 480px) {
+  .mn-say { flex-direction: column; gap: 6px; }
+  .mn-say .who { flex-direction: row; gap: 8px; }
+  .mn-say .who svg { width: 40px; height: 40px; }
+  .mx-kids .mn-say p { margin: 0; width: 100%; padding: 12px 16px; }
+  .mn-say p::before { left: 14px; top: -9px; border-left: 1.5px solid var(--mx-line-soft); border-top: 1.5px solid var(--mx-line-soft); border-bottom: 0; }
+}
 .mn-try li { border-radius: 6px var(--mx-r-m) var(--mx-r-m) 6px; }
 .mn-game-eq { box-shadow: none; border-radius: 12px; background: rgba(255,255,255,0.75); }
 .mn-sort-card, .mn-move { box-shadow: none; border: 1.5px solid var(--mx-line-soft); }
@@ -642,5 +650,9 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-bun { white-space: nowrap; }
 .mx-kanji .mx-bun, .mx-adult .mx-bun { white-space: normal; }
 .mx-bun.long { white-space: normal; word-break: normal; }
-/* ふりがな(bun.tsx の 位{くらい})。サイト全体の CSS は rt を かくすので、まなびでは 出す */
-.mx ruby rt { display: ruby-text; font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
+/* かっこの かたまり(bun.tsx)。入りきらないと まるごと 次の 行へ。1行より ながい ときだけ 中の 空白で 折れる */
+.mx-q { display: inline-block; max-width: 100%; text-indent: 0; }
+.mx-kanji .mx-q, .mx-adult .mx-q { display: inline; }
+/* ふりがな(bun.tsx の 位{くらい})。サイト全体の CSS は rt を かくすので、まなびでは 出す。
+   Safari の 古い 版は ruby-text を しらず その行を すてるので、先に revert(ブラウザ本来の ruby)を おく(2026-12 iPhone で 見えなかった) */
+.mx ruby rt { display: revert; display: ruby-text; font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
