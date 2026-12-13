@@ -6,7 +6,7 @@ import { ANIMS, type AnimId } from "@/lib/hinopon/anim";
 
 /** 同時に動くのは1人まで: 見えた順に、前の動きが終わってから動く */
 let busyUntil = 0;
-function reserve(sec: number): number {
+export function reserve(sec: number): number {
   const now = Date.now();
   const start = Math.max(now, busyUntil);
   busyUntil = start + sec * 1000;

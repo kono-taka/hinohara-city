@@ -6,6 +6,15 @@ import GradePicker from "@/components/manabi/GradePicker";
 import Diagram from "@/components/manabi/Diagram";
 import { Resume } from "@/components/manabi/Marks";
 import { characters } from "@/lib/manabi/characters";
+import Cast from "@/components/manabi/Cast";
+import type { AnimId } from "@/lib/hinopon/anim";
+
+/** なかまごとの うごき(1つめは 見えた ときに 1回。あとは じゅんばんに) */
+const CAST: Record<string, AnimId[]> = {
+  hinopon: ["joy", "laugh", "surprise"],
+  noppy: ["think", "surprise", "laugh"],
+  harasensei: ["think", "joy", "surprise"],
+};
 
 export const metadata: Metadata = {
   title: { absolute: "まなびのはらっぱ｜だれでも学べるWeb教科書" },
@@ -46,7 +55,7 @@ export default function ManabiHome() {
             <div className="mx-stage-bg" />
             {stage.map((it, i) => (
               <div key={it.name} className="mx-stage-item mx-pop-in" style={{ left: it.left, top: it.top, width: it.size, ["--i" as string]: i + 2 }}>
-                <Illust name={it.name} size={160} />
+                {CAST[it.name] ? <Cast id={it.name as "hinopon"} anims={CAST[it.name]} every={9} /> : <Illust name={it.name} size={160} />}
               </div>
             ))}
           </div>
@@ -59,7 +68,7 @@ export default function ManabiHome() {
         <div className="mx-grid mx-chars-grid">
           {characters.map((c, i) => (
             <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
-              <span className="pic mx-wiggle"><Illust name={c.icon} size={112} /></span>
+              <span className="pic">{CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}</span>
               <span className="kanji" aria-hidden="true">{c.kanji}</span>
               <h3>{bun(c.name.replace("先生", "先生{せんせい}"))}</h3>
               <span className="mx-chip">{c.role}</span>

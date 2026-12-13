@@ -258,7 +258,7 @@ export default function DesignPage() {
           <p className="mx-spec" style={{ marginTop: 12 }}>
             ばめんと 動き: 問いかけ・ヒント=かんがえる(のっぴー・はら先生)/意外な事実=おどろく/せいかい・たのしい=わらう/単元のおしまい・できた=よろこぶ(大きく)/うっかりミス=ころぶ(すぐ「もう1回」)/くやしい=なく(はげましの前だけ)。1画面で同時に動くのは1人まで。新しい動きは1つずつ足し、/hinopon で見本を見せてから使います。
           </p>
-          <p className="mx-spec">つかい方: ふきだし(say・hooks・wake)は表情 face を書けば自動で動きます(src/components/manabi/TalkIcon.tsx の FACE_ANIM)。結果の表示は CharacterAnim(全身)。動きの正本は src/lib/hinopon/anim.ts。</p>
+          <p className="mx-spec">つかい方: ふきだし(say・hooks・wake)は表情 face を書けば自動で動きます(src/components/manabi/TalkIcon.tsx の FACE_ANIM)。結果の表示は CharacterAnim(全身)。トップのステージや なかまの しょうかいのような全身の絵は Cast(src/components/manabi/Cast.tsx): ふだんはゆっくりゆれ、見えたら1回、タップでつぎの動き。ステージだけは9秒ごとに1人ずつ動く。動きの正本は src/lib/hinopon/anim.ts。</p>
         </div>
 
         <H>ボタン</H>
