@@ -16,7 +16,7 @@ export default function KotobaPage() {
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
         <div className="mx-wrap">
-          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href="/manabi/kokugo1">1ねん こくご</Link><span>›</span><span>50おんひょう</span></nav>
+          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href="/manabi/nen/1">1ねんせい</Link><span>›</span><span>50おんひょう</span></nav>
           <h1 className="mx-in">50おんひょう・ことばずかん</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>もじを タッチすると、その おとで はじまる ことばが でて くるよ。ことばを タッチすると よみあげるよ。</p>
         </div>
