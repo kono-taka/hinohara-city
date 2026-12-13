@@ -3,7 +3,7 @@ import type { IllustName } from "@/components/manabi/Illust";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 
 /*
- * ひのはら まなび(Web教科書)の共通の型
+ * まなびのはらっぱ(Web教科書)の共通の型
  * 単元の中身はデータとして書き、見た目は components/manabi の部品がそろえて描く。
  */
 
@@ -122,7 +122,13 @@ export type PlayW =
   /** 円: コンパスの 開きを かえて かく。半径・直径を 見る */
   | { k: "circle" }
   /** なかまに わけて ならべる: ばらばら → ならべる →(dots)○に かえる →(table)ひょうに する。who=1人1まいの こたえカード */
-  | { k: "graph"; items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean };
+  | { k: "graph"; items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean }
+  /* ---- 3つの力: お金 ---- */
+  /**
+   * お店の 図。shiire=しいれて うる 流れを 1つずつ 見る(品物と お金の 向き)、
+   * mouke=しいれた ねだんと 売る ねだんを かえると、もうけが 見える
+   */
+  | { k: "shop"; mode: "shiire" | "mouke"; buy: number; sell: number; item?: string };
 
 export type Exercise = {
   q: string;
@@ -229,7 +235,12 @@ export type Unit = {
 export type Course = {
   slug: string;
   /** 教科の色・アイコンの名前(sansu, kokugo …) */
-  key: "sansu" | "kokugo" | "seikatsu" | "ongaku" | "zuko" | "taiiku" | "doutoku";
+  key: "sansu" | "kokugo" | "seikatsu" | "ongaku" | "zuko" | "taiiku" | "doutoku" | "okane";
+  /**
+   * 市独自の 上乗せ(3つの力)の 教科。学年ページでは 教科の 下の「3つの ちから」に 出す。
+   * cs には 指導要領の 内容ではなく「単元表の 概念」と「土台の 教科の 内容」を 書く(docs/manabi-3chikara.md)。
+   */
+  extra?: true;
   /** トップの ひとこと(子ども向け) */
   lead: string;
   /** 指導要領の どこに対応するか(大人向け。例: 算数 第1学年) */

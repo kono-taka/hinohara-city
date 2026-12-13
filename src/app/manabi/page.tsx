@@ -5,7 +5,7 @@ import GradePicker from "@/components/manabi/GradePicker";
 import { characters } from "@/lib/manabi/characters";
 
 export const metadata: Metadata = {
-  title: { absolute: "ひのはら まなび｜だれでも学べるWeb教科書" },
+  title: { absolute: "まなびのはらっぱ｜だれでも学べるWeb教科書" },
   description:
     "日野原市が無料で公開するWeb教科書。学習指導要領にそった単元を、さわって試せる図やミニゲームで楽しく学べます。登録不要・広告なし。",
 };

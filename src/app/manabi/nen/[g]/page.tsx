@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import GradePicker from "@/components/manabi/GradePicker";
-import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
+import { GRADES, SUBJECTS, chikaraCourses, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
 
 export const dynamicParams = false;
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!isGrade(g)) return {};
   return {
     title: `${g}ねんせい`,
-    description: `小学${g}年生の教科と漢字の一覧。日野原市が無料で公開するWeb教科書「ひのはら まなび」の${g}年生の入口です。`,
+    description: `小学${g}年生の教科と漢字の一覧。日野原市が無料で公開するWeb教科書「まなびのはらっぱ」の${g}年生の入口です。`,
   };
 }
 
@@ -35,6 +35,7 @@ export default async function GradePage({ params }: { params: Params }) {
   if (!isGrade(n)) notFound();
   const g: Grade = n;
   const open = gradeCourses(g);
+  const extra = chikaraCourses(g);
   const full = open.length >= 5;
   const soon = SUBJECTS[g].filter((s) => !open.some((c) => c.key === s.key)).length;
 
@@ -114,6 +115,25 @@ export default async function GradePage({ params }: { params: Params }) {
             );
           })}
         </div>
+
+        {extra.length > 0 && (
+          <>
+            <h2 className="mx-sec-title mx-reveal">ひのはらの 3つの ちから</h2>
+            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>きょうかに プラスする、日野原市の まなび。おかね・かんがえる ちから・つくる ちから。</p>
+            <div className="mx-grid subjects">
+              {extra.map((c, i) => (
+                <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject std mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
+                  <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
+                  <span>
+                    <h3>{c.subjectKana}</h3>
+                    <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length}たんげん</span>
+                  </span>
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
 
         {open.length >= 3 && wordsBlock}
       </div>

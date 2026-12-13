@@ -9,7 +9,7 @@ export type Place = "city" | "manabi" | "commons";
 
 export const PLACES: Record<Place, { name: string; href: string }> = {
   city: { name: "日野原市公式サイト", href: "/" },
-  manabi: { name: "ひのはら まなび", href: "/manabi" },
+  manabi: { name: "まなびのはらっぱ", href: "/manabi" },
   commons: { name: "ひのはらコモンズ", href: "/commons" },
 };
 
