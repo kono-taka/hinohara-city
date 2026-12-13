@@ -8,7 +8,7 @@ import TapDemo from "./TapDemo";
 
 export const metadata: Metadata = {
   title: "デザインシステム",
-  description: "ひのはら まなび のデザインシステム。色・文字・余白・かたち・うごき・イラスト・部品の決まり。",
+  description: "まなびのはらっぱ のデザインシステム。色・文字・余白・かたち・うごき・イラスト・部品の決まり。",
   robots: { index: false },
 };
 
@@ -27,7 +27,7 @@ export default function DesignPage() {
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>デザインシステム</span></nav>
           <h1 className="mx-in">Manabi Design System</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
-            ひのはら まなび の見た目・動き・ことばの決まりです。市サイトとは別の、子ども向けWeb教材のためのデザインです。部品はすべてここの値だけを使って作ります。
+            まなびのはらっぱ の見た目・動き・ことばの決まりです。市サイトとは別の、子ども向けWeb教材のためのデザインです。部品はすべてここの値だけを使って作ります。
           </p>
         </div>
       </section>

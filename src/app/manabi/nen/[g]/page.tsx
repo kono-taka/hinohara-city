@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!isGrade(g)) return {};
   return {
     title: `${g}ねんせい`,
-    description: `小学${g}年生の教科と漢字の一覧。日野原市が無料で公開するWeb教科書「ひのはら まなび」の${g}年生の入口です。`,
+    description: `小学${g}年生の教科と漢字の一覧。日野原市が無料で公開するWeb教科書「まなびのはらっぱ」の${g}年生の入口です。`,
   };
 }
 

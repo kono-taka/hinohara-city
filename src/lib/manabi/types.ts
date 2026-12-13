@@ -3,7 +3,7 @@ import type { IllustName } from "@/components/manabi/Illust";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 
 /*
- * ひのはら まなび(Web教科書)の共通の型
+ * まなびのはらっぱ(Web教科書)の共通の型
  * 単元の中身はデータとして書き、見た目は components/manabi の部品がそろえて描く。
  */
 
