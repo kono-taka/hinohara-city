@@ -125,7 +125,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "5を 2つに わける",
         body: [
-          { t: "p", text: "こんどは ぎゃく。5この ●を、2つに 分{わ}けて みよう。分{わ}けた ところから 色を かえるよ。" },
+          { t: "p", text: "こんどは ぎゃく。5この ●を、2つに 分{わ}けて みよう。分{わ}けた ところから 色{いろ}を かえるよ。" },
           { t: "fig", fig: { k: "dots", n: 5 }, caption: "ぜんぶで 5こ" },
           { t: "fig", fig: { k: "groups", parts: [1, 4] }, caption: "1と 4" },
           { t: "fig", fig: { k: "groups", parts: [2, 3] }, caption: "2と 3" },
@@ -137,9 +137,9 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かくれた ●を かぞえる",
         body: [
-          { t: "say", who: "noppy", face: "think", text: "ぜんぶで 6こ。でも 4こしか 見えないよ。のこりは どこ?" },
+          { t: "say", who: "noppy", face: "think", text: "ぜんぶで 6こ。でも 4こしか 見{み}えないよ。のこりは どこ?" },
           { t: "play", w: { k: "hide", n: 6, show: 4 } },
-          { t: "p", text: "これからは、はこの 中の 文{ぶん}を てんてんの ○で 書{か}くよ。" },
+          { t: "p", text: "これからは、はこの 中{なか}の 文{ぶん}を てんてんの ○で 書{か}くよ。" },
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "6は 4と 2" },
           { t: "say", who: "harasensei", text: "てんてんの ○を ゆびで さして 数{かぞ}えよう。" },
         ],
@@ -685,9 +685,9 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         check: q("ストローは なんぼん?", 27, { fig: { k: "tens", tens: 2, ones: 7 } }),
       },
       {
-        title: "十のくらいと 一のくらい",
-        body: [{ t: "key", text: "46の 4は たばの 数{かず}(十のくらい)、6は ばらの 数{かず}(一のくらい)。" }],
-        check: q("58の 十のくらいの すうじは?", 5, { fig: { k: "tens", tens: 5, ones: 8 }, hint: "たばは いくつ あるかな。" }),
+        title: "十{じゅう}のくらいと 一{いち}のくらい",
+        body: [{ t: "key", text: "46の 4は たばの 数{かず}(十{じゅう}のくらい)、6は ばらの 数{かず}(一{いち}のくらい)。" }],
+        check: q("58の 十{じゅう}のくらいの すうじは?", 5, { fig: { k: "tens", tens: 5, ones: 8 }, hint: "たばは いくつ あるかな。" }),
       },
       {
         title: "100",

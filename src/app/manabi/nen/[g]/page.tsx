@@ -64,7 +64,7 @@ export default async function GradePage({ params }: { params: Params }) {
   );
 
   return (
-    <main className={`gr-${g}`}>
+    <main className={`gr-${g}`} data-g={g}>
       <section className="mx-hero gr-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />

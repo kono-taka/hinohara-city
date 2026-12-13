@@ -5,6 +5,9 @@ import Figure from "@/components/manabi/Figure";
 import { colors, subjectColors, type as typeScale, motion, principles, voices, wording } from "@/lib/manabi/design";
 import MotionDemo from "./MotionDemo";
 import TapDemo from "./TapDemo";
+import NavDemo from "./NavDemo";
+import Diagram from "@/components/manabi/Diagram";
+import { bun } from "@/components/manabi/bun";
 
 export const metadata: Metadata = {
   title: "デザインシステム",
@@ -33,7 +36,7 @@ export default function DesignPage() {
       </section>
 
       <div className="mx-wrap">
-        <H>3つの考え方</H>
+        <H>考え方</H>
         <div className="mx-grid">
           {principles.map((p, i) => (
             <div key={p.title} className="mx-card mx-in" style={{ ["--i" as string]: i }}>
@@ -166,6 +169,40 @@ export default function DesignPage() {
         <p className="mx-spec" style={{ marginTop: 12 }}>
           つかい方: Exercise に choices と fig を入れるだけ。choices がすべて図の中の名前(match: うえ/した、bars・cups・grid: ラベル、graph・row: 絵の名前、solids: 「はこの かたち」など)なら、自動でタッチ式になります。かたちの問題で fig がないときは、かたちの図を自動でつけます。
         </p>
+
+        <span id="furigana" />
+        <H>ふりがな: 習った漢字は、タップで読む</H>
+        <p className="mx-sec-lead">漢字は、大人がふつう漢字で書く言葉なら1026字の中から使い、ふりがなをつけます。そのページの学年より前に習う字だけでできた言葉は、ふりがなをかくし、タップ(クリック)すると漢字の上に読みが出ます。読みながら、自分で読めるかためせます。1字でもまだ習っていない字があれば、ふりがなはいつも出します。</p>
+        <div className="mx-card" data-g="3" style={{ fontSize: 22, fontWeight: 700, lineHeight: 2.2 }}>
+          {bun("3年{ねん}の ページの 見本{みほん}: 学校{がっこう}で 先生{せんせい}に 漢字{かんじ}の 書{か}き方{かた}を 教{おそ}わったよ。")}
+        </div>
+        <p className="mx-spec" style={{ marginTop: 12 }}>
+          つかい方: 文は「学校{"{がっこう}"}」の書き方で書くだけ。bun() が字ごとの学年(src/lib/manabi/kanji-grade-map.ts、配当表)から言葉の学年を data-k につけ、ページの main の data-g(単元・教科・学年・漢字一覧で自動)とくらべて CSS がかくします。かくれた言葉には点線の下線が出ます。ボタン・リンクの中では、いつもふりがなを出します。学年のないページ(トップ・50音表など)はぜんぶ出します。
+        </p>
+
+        <span id="flow" />
+        <H>ながれは、矢印の図で</H>
+        <p className="mx-sec-lead">じゅんばんに進むもの(ものが届くまで、作り方、1日の流れ)は、①②③の番号カードではなく、矢印でつないだフロー図で見せます。番号は「何番目か」しか伝えませんが、矢印は「つぎにどうなるか」を目で伝えます。4つまでは横、5つ以上とスマホではたてにならべます。</p>
+        <div className="mn-fig-item">
+          <Diagram d={{ k: "steps", items: [{ icon: "tree", text: "りんごを そだてる" }, { icon: "apple", text: "お店{みせ}に とどく" }, { icon: "girl", text: "買{か}う" }] }} caption="ながれの 図(k: steps)" />
+        </div>
+        <p className="mx-spec" style={{ marginTop: 12 }}>
+          つかい方: {"{ t: \"diagram\", d: { k: \"steps\", items: [{ icon, text }, …] } }"}。くりかえすものは k: cycle(わ)、時間の長さがあるものは k: timeline を使います。
+        </p>
+
+        <span id="nav" />
+        <H>まえ・つぎ</H>
+        <p className="mx-sec-lead">1つずつ見ていくもの(50音表の字、漢字一覧の字)は、くわしく見るまどの下に「まえ・つぎ」をおきます。ボタンには前と後の字も見せ、まん中に「いま何番目か」を出します。スマホではまどの下にとめ、PCは ← → キーでも動けます。</p>
+        <NavDemo />
+        <p className="mx-spec" style={{ marginTop: 12 }}>つかい方: src/components/manabi/StepNav.tsx に list・cur・onGo をわたします。</p>
+
+        <span id="adult" />
+        <H>大人向けの説明は、子どもの動線の外に</H>
+        <p className="mx-sec-lead">「おうちのかた・先生へ」の欄(AdultZone)は、子どもの「つぎへ・もくじ」より後ろに置き、最初はたたんでおきます。学習者が毎回、大人向けの説明をスクロールしなくてすむようにします。色は青灰色、文字はふつうのゴシック。#teach などのリンクで来たときは自動でひらきます。</p>
+
+        <span id="hook" />
+        <H>なかまの ひとことは、単元ごとに</H>
+        <p className="mx-sec-lead">単元のはじめのひとことは、決まった文をくりかえさず、その場面の身近な疑問や思いちがいから入ります。のっぴーは疑問・思いちがい、ひのぽんはさそう役(〜ぽん)。すぐ下の「かんがえよう」の問いと同じことは言いません。正本は src/lib/manabi/hooks.ts。</p>
 
         <H>ボタン</H>
         <div className="mx-card">

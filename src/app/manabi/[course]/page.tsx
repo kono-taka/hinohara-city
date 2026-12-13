@@ -31,7 +31,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const total = c.units.reduce((a, u) => a + u.hours, 0);
   const name = `${c.grade}ねん ${c.subjectKana}`;
   return (
-    <main className={`mx-s-${c.key}`}>
+    <main className={`mx-s-${c.key}`} data-g={c.grade}>
       <section className="mx-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />

@@ -12,6 +12,7 @@ import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
+import { HOOKS } from "@/lib/manabi/hooks";
 import { Speak, Chars } from "@/components/manabi/Speak";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { scaffoldList } from "@/lib/manabi/gen";
@@ -77,7 +78,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
     else if (b.t === "say")
       out.push(
         <div key={i} className="mn-say mx-reveal">
-          <span className="who"><Who name={b.who} face={b.face} />{(b.name ?? charName(b.who)) && <small>{b.name ?? charName(b.who)}</small>}</span>
+          <span className="who"><Who name={b.who} face={b.face} />{(b.name ?? charName(b.who)) && <small>{bun(b.name ?? charName(b.who))}</small>}</span>
           <p><Dot text={b.text} /></p>
         </div>,
       );
@@ -96,7 +97,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             <Speak text={plain([b.title, ...b.lines].filter(Boolean).join("。"))} />
           </header>
           {b.lines.map((l, j) => <p key={j}>{bun(l)}</p>)}
-          {b.by && <p className="by">{b.by}</p>}
+          {b.by && <p className="by">{bun(b.by)}</p>}
         </article>,
       );
     else if (b.t === "chars")
@@ -157,8 +158,10 @@ export default async function UnitPage({ params }: { params: Params }) {
     ...(u.think ? ([["think", "なぜ?"]] as [string, string][]) : []),
   ];
 
+  const hook = HOOKS[`${c.slug}/${u.slug}`];
+
   return (
-    <main className={`mx-s-${c.key}${c.grade >= 3 ? " mx-kanji" : ""}`}>
+    <main className={`mx-s-${c.key}${c.grade >= 3 ? " mx-kanji" : ""}`} data-g={c.grade}>
       <section className="mx-hero mx-unit-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
@@ -186,10 +189,10 @@ export default async function UnitPage({ params }: { params: Params }) {
 
         <section className="mx-sec mx-kids">
           <SecHead id="intro" icon="idea" title={L.intro} />
-          {u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
+          {hook && u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
             <div className="mn-say mn-guide">
-              <span className="who"><Who name={u.no % 2 ? "hinopon" : "noppy"} face={u.no % 2 ? "happy" : "think"} /><small>{u.no % 2 ? "ひのぽん" : "のっぴー"}</small></span>
-              <p>{bun(u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえるぽん!" : "「" + u.title + "」だって。どんな ことかな?")}</p>
+              <span className="who"><Who name={hook.who} face={hook.face} /><small>{hook.who === "hinopon" ? "ひのぽん" : "のっぴー"}</small></span>
+              <p>{bun(hook.text)}</p>
             </div>
           )}
           <Blocks blocks={u.intro} />
@@ -230,7 +233,7 @@ export default async function UnitPage({ params }: { params: Params }) {
               {u.think.map((q, i) => <li key={i}>{bun(q)}</li>)}
             </ul>
             <div className="mn-say">
-              <span className="who"><Who name="harasensei" face="think" size={64} /><small>はら先生</small></span>
+              <span className="who"><Who name="harasensei" face="think" size={64} /><small>{bun("はら先生{せんせい}")}</small></span>
               <p>こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの ひとや ともだちと はなして みよう。</p>
             </div>
           </section>
@@ -242,6 +245,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             <div className="mn-kurashi">{bun(u.kurashi)}</div>
           </section>
         )}
+
 
         <AdultZone>
         {u.teach && (

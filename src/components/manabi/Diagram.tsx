@@ -1,7 +1,7 @@
 "use client";
 
 import { bun, plain } from "./bun";
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Diagram as D, DItem, Motion } from "@/lib/manabi/diagram";
 import { Illust, IllustAt } from "./Illust";
 import "./diagram.css";
@@ -117,23 +117,34 @@ const svgBox = (w: number, h: number) => ({
    ========================================================= */
 const STEP = 1.7;
 
+/** ながれの 図(フロー図)。番号では なく 矢印で つなぐ。せまい 画面と 5つ いじょうは たてに ならべる。 */
 function Steps({ items, caption }: { items: DItem[]; caption?: string }) {
   const clock = useClock(items.length * STEP);
   const total = items.length * STEP + 1.2;
   const now = clock.reduced ? -1 : Math.floor((clock.t % total) / STEP);
+  const seen = (i: number) => clock.reduced || now < 0 || i <= now;
   return (
-    <Frame clock={clock} label={plain(items.map((x, i) => `${i + 1}. ${x.text}`).join(" "))} caption={caption} wide>
-      <ol className="dg-steps">
+    <Frame clock={clock} label={plain(items.map((x) => x.text).join(" → "))} caption={caption} wide>
+      <ol className={`dg-chain ${items.length > 4 ? "tall" : ""}`}>
         {items.map((x, i) => (
-          <li key={i} className={`${i === now ? "on" : ""} ${clock.reduced || i <= now || now < 0 ? "seen" : ""}`}>
-            <span className="no">{i + 1}</span>
-            {x.icon && (
-              <span className="ic">
-                <Illust name={x.icon} size={52} />
-              </span>
+          <Fragment key={i}>
+            {i > 0 && (
+              <li className={`dg-arrow ${seen(i) ? "seen" : ""} ${i === now ? "go" : ""}`} aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <path className="shaft" d="M8 24H36" />
+                  <path className="head" d="M28 14l12 10-12 10" />
+                </svg>
+              </li>
             )}
-            <span className="tx">{bun(x.text)}</span>
-          </li>
+            <li className={`dg-node ${i === now ? "on" : ""} ${seen(i) ? "seen" : ""}`}>
+              {x.icon && (
+                <span className="ic">
+                  <Illust name={x.icon} size={52} />
+                </span>
+              )}
+              <span className="tx">{bun(x.text)}</span>
+            </li>
+          </Fragment>
         ))}
       </ol>
     </Frame>

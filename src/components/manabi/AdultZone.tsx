@@ -5,22 +5,29 @@ import { Illust } from "./Illust";
  * おうちのかた・先生へ(大人向け)の くぎり。子ども向けの ところと 見た目で はっきり わける(2026-12 たか)。
  * - 上に「ここからは おうちのかた・先生へ」の 帯
  * - 色は 子ども向けの あたたかい 色と ちがう、しずかな 青灰色。文字は ふつうの ゴシック・ふつうの 太さ
- * 1ページに 1つだけ、ページの いちばん 下に おく。中は 見出し(h2)ごとに ブロックを ならべる。
+ * 1ページに 1つだけ、ページの いちばん 下(子どもの「つぎへ・もくじ」より 後ろ)に おく。
+ * はじめは たたんで おき、大人が ひらいて 読む(学習者に 毎回 スクロールさせない。12/13 たか)。
+ * 中は 見出し(h2)ごとに ブロックを ならべる。#teach などの リンクで 来たときは 自動で ひらく(RubyTap)。
  */
 export function AdultZone({ children, id = "adult" }: { children: ReactNode; id?: string }) {
   return (
-    <section className="mx-adult-zone" id={id} aria-labelledby={`${id}-tag`}>
-      <div className="mx-adult-tag" id={`${id}-tag`}>
+    <details className="mx-adult-zone" id={id}>
+      <summary className="mx-adult-tag" id={`${id}-tag`}>
         <span className="ic">
           <Illust name="parent" size={28} />
         </span>
         <span>
           <b>おうちのかた・先生へ</b>
-          <small>ここから下は、大人の方に向けた説明です。</small>
+          <small>教え方や単元のねらいなど、大人の方に向けた説明です。</small>
         </span>
-      </div>
-      {children}
-    </section>
+        <span className="mx-adult-open" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
+      </summary>
+      <div className="mx-adult-body">{children}</div>
+    </details>
   );
 }
 
