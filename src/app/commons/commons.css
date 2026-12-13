@@ -693,17 +693,21 @@ a.cm-toolcard:hover .cm-toolcard__go .cm-icon { transform: translateX(4px); }
 .cm .cm-talk__line--teacher { flex-direction: row-reverse; }
 .cm .cm-talk__avatar { flex: none; width: 64px; height: 64px; }
 .cm .cm-talk__bubble {
-  position: relative; max-width: min(560px, 100% - 76px); padding: 12px 18px 14px;
+  position: relative; max-width: min(560px, 100% - 84px); padding: 12px 18px 14px;
   background: var(--cm-surface, #fff); border: 1px solid var(--cm-line); border-radius: 20px;
   box-shadow: 0 1px 2px rgba(19, 33, 28, 0.04), 0 8px 24px -12px rgba(19, 33, 28, 0.12);
 }
 .cm .cm-talk__line--asker .cm-talk__bubble { border-bottom-left-radius: 6px; }
 .cm .cm-talk__line--teacher .cm-talk__bubble { border-bottom-right-radius: 6px; background: var(--cm-forest-50); border-color: transparent; }
-.cm .cm-talk__name { display: block; font-size: 12px; font-weight: 700; color: var(--cm-ink-3); letter-spacing: 0.04em; margin-bottom: 2px; }
+/* 名前はふきだしの外、キャラクターの下に小さく */
+.cm .cm-talk__who { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 72px; }
+.cm .cm-talk__name { font-size: 11px; font-weight: 700; color: var(--cm-ink-3); letter-spacing: 0.02em; white-space: nowrap; line-height: 1.3; }
 .cm .cm-talk__bubble p { margin: 0; font-size: 15.5px; line-height: 1.8; color: var(--cm-ink); }
 @media (max-width: 560px) {
   .cm .cm-talk { margin-top: 40px; }
   .cm .cm-talk__avatar { width: 48px; height: 48px; }
-  .cm .cm-talk__bubble { max-width: calc(100% - 60px); padding: 10px 14px 12px; }
+  .cm .cm-talk__who { width: 56px; }
+  .cm .cm-talk__name { font-size: 10.5px; }
+  .cm .cm-talk__bubble { max-width: calc(100% - 68px); padding: 10px 14px 12px; }
   .cm .cm-talk__bubble p { font-size: 15px; }
 }
