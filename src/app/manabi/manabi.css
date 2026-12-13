@@ -98,7 +98,10 @@
  * 大人向けと3年生から(分かち書きなし)は keep-all にすると、Safari では「(」や読点でしか折れず変な改行になる。
  * normal で文字の間でも折れるようにし、対応するブラウザでは文節で折る(auto-phrase)。
  */
-.mx-adult, .mx-adult *, .mx-kanji, .mx-kanji * { word-break: normal; word-break: auto-phrase; }
+.mx-kanji, .mx-kanji * { word-break: normal; word-break: auto-phrase; }
+/* 大人向けの長い文は、ふつうの文章と同じに行の端まで入れて折る。文節で折る(auto-phrase)と、スマホの幅では行の長さがばらばらになる。見出しだけ文節で折る。 */
+.mx-adult, .mx-adult *, .mx-otona, .mx-otona * { word-break: normal; text-wrap: wrap; }
+:is(.mx-adult, .mx-otona) :is(h1, h2, h3, h4, summary, th, dt) { word-break: auto-phrase; text-wrap: balance; }
 .mx *, .mx *::before, .mx *::after { box-sizing: border-box; }
 :where(.mx) a { color: inherit; }
 :where(.mx) :is(h1, h2, h3) { font-weight: var(--mx-font-d); line-height: var(--mx-lh-head); letter-spacing: var(--mx-ls-head); margin: 0; font-feature-settings: "palt"; text-wrap: balance; }
@@ -342,6 +345,8 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
 .mx-adult h2, .mx-adult h3 { font-size: 16px; margin: var(--mx-sp-5) 0 var(--mx-sp-1); }
 .mx-adult h2:first-child, .mx-adult h3:first-child { margin-top: 0; }
 .mx-adult ul { margin: 4px 0 0; padding-left: 20px; }
+.mx-adult ul { list-style: disc; }
+.mx-adult li + li { margin-top: 6px; }
 .mx-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .mx-table th, .mx-table td { border-bottom: 1px solid var(--mx-line); padding: 10px 12px; text-align: left; vertical-align: top; }
 .mx-table th { font-size: 12px; letter-spacing: 0.06em; color: var(--mx-ink-2); }

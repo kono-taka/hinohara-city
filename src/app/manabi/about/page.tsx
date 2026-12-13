@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main>
+    <main className="mx-otona">
       <section className="mx-hero mx-s-seikatsu">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
