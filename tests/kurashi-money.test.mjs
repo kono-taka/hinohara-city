@@ -101,3 +101,11 @@ test("消費税: 売上550万円（税込・10%）は売上の税50万円。令�
   assert.equal(shohizei(5_500_000, 0, 1, 2027).kani, 50_000); // 卸売業90%なら簡易課税のほうが少ない
   assert.equal(shohizei(0, 1_080_000, 2, 2026).uriageTax, 80_000); // 軽減税率8%
 });
+
+test("時給・月給から年収: 時給1,200円×5時間×週4日は年124万8千円。130万円の壁の手前は週20.8時間まで", async () => {
+  const { annualFromHourly, annualFromMonthly, weeklyHoursFor } = await import("../src/lib/kurashi-money.ts");
+  assert.equal(annualFromHourly(1200, 5, 4), 1_248_000);
+  assert.equal(annualFromMonthly(100_000, 50_000), 1_250_000);
+  assert.equal(weeklyHoursFor(1_299_999, 1200), 20.8); // 1,299,999 / (1,200×52) = 20.83
+  assert.equal(weeklyHoursFor(1_300_000, 0), 0);
+});
