@@ -26,7 +26,7 @@ export default function HarunoShoPage() {
             <table className="content-table">
               <tbody>
                 <tr><th style={{ width: 140 }}>学校名</th><td>日野原市立原野小学校</td></tr>
-                <tr><th>所在地</th><td>〒384-0101　千葉県日野原市原野字宮ノ下45番地</td></tr>
+                <tr><th>所在地</th><td>〒298-8812　千葉県日野原市原野字宮ノ下45番地</td></tr>
                 <tr><th>電話番号</th><td>0100-55-1100</td></tr>
                 <tr><th>FAX</th><td>0100-55-1101</td></tr>
                 <tr><th>校長名</th><td>北沢 茂雄（きたざわ しげお）</td></tr>
@@ -68,11 +68,11 @@ export default function HarunoShoPage() {
               <tbody>
                 <tr><td>4月</td><td>入学式・始業式・田植え体験（5・6年生）</td></tr>
                 <tr><td>5月</td><td>春の遠足・野菜の種まき・苗植え</td></tr>
-                <tr><td>6月</td><td>森林学習（全学年）・プール開き</td></tr>
-                <tr><td>9月</td><td>稲刈り体験・校外学習・運動会</td></tr>
+                <tr><td>6月</td><td>びわ狩り体験（全学年）・森林学習・プール開き</td></tr>
+                <tr><td>9月</td><td>落花生掘り体験（全学年）・稲刈り体験・運動会</td></tr>
                 <tr><td>10月</td><td>落花生加工体験（3年生以上）・収穫祭</td></tr>
                 <tr><td>11月</td><td>学習発表会・マラソン大会</td></tr>
-                <tr><td>2月</td><td>なわとび大会・スキー学習（全学年）</td></tr>
+                <tr><td>2月</td><td>なわとび大会・6年生を送る会</td></tr>
                 <tr><td>3月</td><td>卒業式・修了式</td></tr>
               </tbody>
             </table>
@@ -103,7 +103,7 @@ export default function HarunoShoPage() {
               受付時間：平日 8:00〜17:00
             </p>
             <p style={{ margin: "8px 0 0", fontSize: 12, color: "#666" }}>
-              ※学校へのご意見・ご要望は、日野原市教育委員会学校教育係（0100-88-1188）でも受け付けております。
+              ※学校へのご意見・ご要望は、日野原市教育委員会 学校教育課（0100-88-1140）でも受け付けております。
             </p>
           </div>
           <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和4年4月1日" />

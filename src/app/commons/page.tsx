@@ -20,9 +20,9 @@ const promises: { icon: IconName; tone: string; title: string; body: string }[] 
 ];
 
 const ideas = [
-  { title: "自分の場合がわかるように", body: "手取りや税金の計算のしかたは、国や市のページで公開されています。それでも、自分の年収や家族の場合にいくらになるかを出すのは手間がかかります。数字をいくつか入れるだけで、自分の場合の目安がわかるようにしました。" },
-  { title: "気兼ねなく使えるように", body: "インターネットには便利な計算サイトが数多くありますが、会員登録や広告、商品の案内がついてくるものもあります。市のツールには、そのどれもありません。図書館や公民館のように、どなたでも気兼ねなく使える場所をめざしています。" },
-  { title: "毎年くり返し使えるように", body: "年末調整、ふるさと納税、家計の見直し、確定申告の前の準備など、毎年の暮らしの中でくり返し必要になる計算から用意しています。計算は、その年の税制にもとづいています（年度はツールごとに書いています）。" },
+  { title: "自分の年収や家族の場合を知りたいときに", body: "計算のしかたを読んでも、自分の場合の額は出しにくいものです。年収や家族の人数を入れると、ご自身の場合の目安がわかります。" },
+  { title: "窓口に行く前の準備に", body: "税務署や市役所に相談に行く前に、おおよその額をつかんでおくと、聞きたいことがはっきりします。家計の見直しシートなどは、印刷して窓口に持っていけます。" },
+  { title: "年末調整や確定申告の前に", body: "年末調整、ふるさと納税、確定申告の前など、毎年の手続きの前にお使いください。計算は、その年の税制にもとづいています（年度はツールごとに書いています）。" },
 ];
 
 const steps: { icon: IconName; title: string; body: string }[] = [
@@ -43,7 +43,7 @@ export default function CommonsHome() {
               お金の計算を、<br />市がお手伝いします。
             </h1>
             <p className="cm-lead" data-enter style={{ "--i": 2 } as React.CSSProperties}>
-              手取りはいくらになるか、ふるさと納税はいくらまでできるか、相続税はかかるのか。ご自宅で目安を確かめられるよう、日野原市がウェブのツールを用意しました。登録は要りません。市外の方もお使いいただけます。
+              手取りはいくらになるか、ふるさと納税はいくらまでできるか、相続税はかかるのか。ご自宅で目安を確かめられるよう、日野原市がウェブのツールを用意しました。申請に出す写真やPDFをととのえるツールもあります。市外の方もお使いいただけます。
             </p>
             <div className="cm-actions" data-enter style={{ "--i": 3 } as React.CSSProperties}>
               <a className="cm-btn cm-btn--primary cm-btn--lg" href="#tools">ツールを選ぶ<Icon name="arrow" className="cm-btn__arrow" /></a>
@@ -143,7 +143,7 @@ export default function CommonsHome() {
         <section className="cm-section" id="about" style={{ scrollMarginTop: 64 }}>
           <div className="cm-band" data-reveal>
             <span className="cm-eyebrow">このページについて</span>
-            <h2 className="cm-h2" style={{ marginTop: 12, maxWidth: "18em" }}>市がこのツールを用意している理由</h2>
+            <h2 className="cm-h2" style={{ marginTop: 12, maxWidth: "18em" }}>こんなときにお使いください</h2>
             <div className="cm-band__cols">
               {ideas.map((d, i) => (
                 <div key={d.title}>

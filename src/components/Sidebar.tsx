@@ -90,10 +90,10 @@ export default function Sidebar() {
             <strong>献血にご協力ください</strong>
             <small>あなたの血液が命を救います</small>
           </a>
-          <a href="#" className="campaign-banner campaign-banner-traffic">
+          <div className="campaign-banner campaign-banner-traffic">
             <strong>年末の交通安全</strong>
             <small>師走の事故防止・飲酒運転は絶対にしない</small>
-          </a>
+          </div>
           <a href="/sangyo/kankyo" className="campaign-banner campaign-banner-carbon">
             <strong>ゼロカーボンシティ宣言</strong>
             <small>2050年 脱炭素社会の実現へ</small>

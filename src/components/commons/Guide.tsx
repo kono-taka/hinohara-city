@@ -110,7 +110,7 @@ export function ToolCta({ slug, text }: { slug: string; text: ReactNode }) {
 }
 
 /** 読みものの終わり: よくあるご質問・相談先・出どころ・制作 */
-export function GuideFoot({ guide, faqs, sources }: { guide: Guide; faqs: { q: string; a: string }[]; sources: { label: string; url: string }[] }) {
+export function GuideFoot({ guide, faqs, sources, consult = "税務署・年金事務所・市役所の窓口や、税理士などの専門家" }: { guide: Guide; faqs: { q: string; a: string }[]; sources: { label: string; url: string }[]; consult?: string }) {
   return (
     <>
       <FaqJsonLd items={faqs} />
@@ -118,7 +118,7 @@ export function GuideFoot({ guide, faqs, sources }: { guide: Guide; faqs: { q: s
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>
           <div className="cm-callout__title">このページについて</div>
-          制度の大まかなしくみを説明したものです。ご自身の場合にどうなるかは、税務署・年金事務所・市役所の窓口や、税理士などの専門家にご相談ください。
+          制度の大まかなしくみを説明したものです。ご自身の場合にどうなるかは、{consult}にご相談ください。
         </div>
         <div className="cm-guide-src" data-reveal>
           <div className="cm-guide-src__title">出どころ</div>

@@ -22,7 +22,7 @@ export default function ShigotoPage() {
             <h2 className="section-title">市内の雇用状況</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>有効求人倍率</th><td><strong>1.18倍</strong>（令和8年3月・松本公共職業安定所管内）</td></tr>
+                <tr><th>有効求人倍率</th><td><strong>1.18倍</strong>（令和8年3月・木更津公共職業安定所管内）</td></tr>
                 <tr><th>主要業種の求人</th><td>製造業・医療福祉・宿泊飲食・建設業</td></tr>
                 <tr><th>市内事業所数</th><td>約1,240事業所（令和6年経済センサス）</td></tr>
                 <tr><th>就業者数</th><td>約18,500人（令和2年国勢調査）</td></tr>
@@ -31,15 +31,15 @@ export default function ShigotoPage() {
           </div>
 
           <div className="content-box">
-            <h2 className="section-title">ハローワーク松本 出張相談</h2>
-            <p>松本公共職業安定所の職員が市役所に出張し、求職者・事業主双方への相談対応を行います。</p>
+            <h2 className="section-title">ハローワーク木更津 出張相談</h2>
+            <p>木更津公共職業安定所（ハローワーク木更津）の職員が市役所に出張し、求職者・事業主双方への相談対応を行います。</p>
             <table className="content-table">
               <tbody>
                 <tr><th>開催日</th><td><strong>毎月第3火曜日</strong></td></tr>
                 <tr><th>時間</th><td>10:00〜15:00</td></tr>
                 <tr><th>場所</th><td>日野原市役所 2階 第2会議室</td></tr>
                 <tr><th>内容</th><td>求職相談・求人紹介・雇用保険・助成金相談</td></tr>
-                <tr><th>予約・問合せ</th><td><Glyph name="phone" /><strong>0100-88-1114</strong>（農林振興課商工係）事前予約制</td></tr>
+                <tr><th>予約・問合せ</th><td><Glyph name="phone" /><strong>0100-88-1141</strong>（産業振興課 商工係）事前予約制</td></tr>
               </tbody>
             </table>
           </div>
@@ -51,7 +51,7 @@ export default function ShigotoPage() {
               <li><strong>移住支援金との併用可</strong>: テレワーカーも移住支援金（最大100万円）の対象。要件を満たせば同時申請可能</li>
               <li><strong>コワーキングスペース「ひのはらワーク」</strong>
                 <ul style={{ paddingLeft: 18, marginTop: 4 }}>
-                  <li>所在地: 日野原市中央3丁目2-10 ひのはらビジネスラボ1階</li>
+                  <li>所在地: 日野原市中央1丁目5-8 ひのはらビジネスラボ1階</li>
                   <li>設備: 高速Wi-Fi・個室ブース4席・会議室（要予約）・複合機</li>
                   <li>料金: 1日500円・月額5,000円（市民割引あり）</li>
                   <li>営業時間: 平日 8:00〜20:00、土日 9:00〜18:00</li>
@@ -91,7 +91,7 @@ export default function ShigotoPage() {
               <li>開催時期: <strong>毎年2月</strong>（令和7年度: 2月15日開催）</li>
               <li>参加企業: <strong>25社</strong>（令和7年度）</li>
               <li>参加者数: 令和7年度 約180人</li>
-              <li>会場: 日野原市文化センター 大ホール</li>
+              <li>会場: 日野原市民文化センター 大ホール</li>
             </ul>
           </div>
 
@@ -99,8 +99,8 @@ export default function ShigotoPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>担当課</th><td>農林振興課 商工係</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1136</strong></td></tr>
+                <tr><th>担当課</th><td>産業振興課 商工係</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1141</strong></td></tr>
                 <tr><th>メール</th><td>shoko@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>

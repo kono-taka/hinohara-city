@@ -32,6 +32,7 @@ export default function DisclaimerPage() {
           <div className="content-box">
             <h2 className="section-title">システム障害・サービス中断の免責</h2>
             <p>本サイトは、メンテナンス・障害・天災・通信障害・その他やむを得ない事由により、予告なくサービスを一時停止または終了する場合があります。これにより利用者に生じた損害について、<strong>本市は一切の責任を負いません</strong>。</p>
+            <p>次のような損害についても、同様に責任を負いません。</p>
             <ul style={{ paddingLeft: 18, fontSize: 13, lineHeight: 1.8 }}>
               <li>コンピューターウイルス等による損害</li>
               <li>通信回線の障害による損害</li>
@@ -49,13 +50,13 @@ export default function DisclaimerPage() {
             <h2 className="section-title">お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>担当課</th><td>総務課 広報情報係</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1113</td></tr>
-                <tr><th>メール</th><td>somu@city.hinohara.lg.jp</td></tr>
+                <tr><th>担当課</th><td>企画政策課 広報広聴係</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1115</td></tr>
+                <tr><th>メール</th><td>koho@city.hinohara.lg.jp</td></tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="総務課" tel="0100-88-1121（内線 121）" updated="令和元年5月1日" />
+          <PageInfo department="企画政策課" division="広報広聴係" tel="0100-88-1115" updated="令和元年5月1日" />
         </main>
         <Sidebar />
       </div>

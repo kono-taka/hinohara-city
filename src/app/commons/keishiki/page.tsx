@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <main className="cm-container">
       <FaqJsonLd items={faqs} />
-      <ToolHead tool={tool} lead={<>申請先から「JPEGで」と言われたのに、手もとの写真がHEICやPNGだった。そんなときに、写真の形式を変えます。何枚でもまとめて変えられます。写真は端末の中で処理し、どこにも送りません。</>} />
+      <ToolHead tool={tool} lead={<>申請先から「JPEGで」と言われたのに、手もとの写真がHEICやPNGだった。そんなときに、写真の形式を変えます。何枚でもまとめて変えられます。</>} />
       <Keishiki />
       <Related tool={tool} />
       <Basics

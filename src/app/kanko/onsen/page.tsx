@@ -115,7 +115,7 @@ export default function OnsenPage() {
           <div className="content-box" style={{ borderLeft: "4px solid #1a6e5a", background: "#f5faf7" }}>
             <h2 className="section-title">白嶺温泉郷について</h2>
             <p style={{ fontSize: 13, lineHeight: 1.9 }}>
-              白嶺温泉郷は、日野原市北部・白嶺地区の標高約280mの丘陵地に湧く温泉です。
+              白嶺温泉郷は、日野原市南部・白嶺地区の標高約280mの丘陵地に湧く温泉です。
               泉質はナトリウム・カルシウム－塩化物泉（いわゆる食塩泉）で、
               肌がつるつるになると評判です。周囲は照葉樹林に囲まれ、棚田の景色も望める静かな環境が広がります。
               旅館6軒・日帰り入浴施設2か所が集まり、日帰りから宿泊まで楽しめます。
@@ -193,7 +193,7 @@ export default function OnsenPage() {
                 </tr>
                 <tr>
                   <th>バス</th>
-                  <td>市営ひのはらバス「白嶺高原線」（7〜9月 土日祝のみ）→「白嶺温泉郷」バス停下車すぐ<br />平日は「中央線」で市役所前下車後、デマンドタクシー利用（要予約：<Glyph name="phone" /> 0100-88-1181）</td>
+                  <td>市営ひのはらバス「高原線」（7〜10月のみ・1日2往復）→「白嶺温泉郷」バス停下車すぐ<br />平日は「中央線」で市役所前下車後、デマンドタクシー利用（要予約：<Glyph name="phone" /> 0100-88-1181）</td>
                 </tr>
               </tbody>
             </table>

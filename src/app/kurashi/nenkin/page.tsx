@@ -176,7 +176,7 @@ export default function NenkinPage() {
               </tbody>
             </table>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>
-              ※給付の請求・相談は君津年金事務所（<Glyph name="phone" /> 0439-57-6511）または市役所市民課へ。
+              ※給付の請求・相談はお近くの年金事務所、または市役所市民課へ。
             </p>
           </div>
 
@@ -195,7 +195,7 @@ export default function NenkinPage() {
               <tbody>
                 <tr><th>日野原市役所 市民課</th><td><Glyph name="phone" /> 0100-88-1102（内線 102）　市役所1階</td></tr>
                 <tr><th>受付時間</th><td>平日 8:30〜17:15</td></tr>
-                <tr><th>君津年金事務所</th><td><Glyph name="phone" /> 0439-57-6511　〒299-1151 千葉県君津市君津1丁目11番地</td></tr>
+                <tr><th>年金事務所</th><td>お近くの年金事務所は、日本年金機構の「<a href="https://www.nenkin.go.jp/section/soudan/index.html" target="_blank" rel="noopener noreferrer">全国の相談・手続き窓口</a>」で確かめられます</td></tr>
                 <tr><th>年金ナビダイヤル</th><td><Glyph name="phone" /> 0570-05-1165（平日 8:30〜17:15）</td></tr>
               </tbody>
             </table>

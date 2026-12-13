@@ -186,14 +186,14 @@ export default function InvoiceMaker() {
                 <label className="cm-field">
                   <span className="cm-field__label">登録番号</span>
                   <input
-                    className="cm-input" value={doc.regNo} placeholder="T から始まる13桁"
+                    className="cm-input" value={doc.regNo} placeholder="例 T1234567890123"
                     aria-invalid={regNoTyped && !regNoOk}
                     onChange={(e) => set("regNo", e.target.value)}
                     onBlur={() => regNoOk && set("regNo", normalizeRegNo(doc.regNo))}
                   />
                   {regNoTyped && !regNoOk
                     ? <span className="cm-field__note cm-field__note--warn">T と数字13桁の形になっていません</span>
-                    : <span className="cm-field__note">インボイス登録をしていなければ空欄</span>}
+                    : <span className="cm-field__note">税務署に登録すると届く「T」と13桁の数字です。登録していなければ空欄</span>}
                 </label>
               </div>
               <p className="cm-note" style={{ marginTop: 12 }}>

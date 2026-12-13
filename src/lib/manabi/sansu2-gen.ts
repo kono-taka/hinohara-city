@@ -117,9 +117,9 @@ const kasa: Maker = (r) => {
 /* ---------- 時こくと 時間 ---------- */
 const jikan: Maker = (r) => {
   switch (int(r, 0, 3)) {
-    case 0: { const h = int(r, 1, 3), m = pick(r, [10, 20, 30, 40, 50]); return eq(`${h}時間${m}分{ふん}は 何分{なんぷん}?`, h * 60 + m); }
-    case 1: { const h = int(r, 7, 10), a = pick(r, [0, 10, 20]), b = pick(r, [30, 40, 50]); return eq(`${h}時${a === 0 ? "" : `${a}分`}から ${h}時${b}分{ふん}までは 何分{なんぷん}?`, b - a, { fig: { k: "clock", h, m: b } }); }
-    case 2: { const h = int(r, 1, 11), m = pick(r, [5, 15, 25, 35, 45, 55]); return ch("この とけいは どれ?", `${h}時${m}分`, shuffle(r, [`${h}時${m}分`, `${(h % 12) + 1}時${m}分`, `${h}時${(m + 30) % 60}分`]), { fig: { k: "clock", h, m } }); }
+    case 0: { const h = int(r, 1, 3), m = pick(r, [10, 20, 30, 40, 50]); return eq(`${h}時間{じかん}${m}分{ぷん}は 何分{なんぷん}?`, h * 60 + m); }
+    case 1: { const h = int(r, 7, 10), a = pick(r, [0, 10, 20]), b = pick(r, [30, 40, 50]); return eq(`${h}時{じ}${a === 0 ? "" : `${a}分{ぷん}`}から ${h}時{じ}${b}分{ぷん}までは 何分{なんぷん}?`, b - a, { fig: { k: "clock", h, m: b } }); }
+    case 2: { const h = int(r, 1, 11), m = pick(r, [5, 15, 25, 35, 45, 55]); return ch("この とけいの 時{じ}こくを 選{えら}ぼう", `${h}時${m}分`, shuffle(r, [`${h}時${m}分`, `${(h % 12) + 1}時${m}分`, `${h}時${(m + 30) % 60}分`]), { fig: { k: "clock", h, m } }); }
     default: return eq("1日{にち}は 何時間{なんじかん}?", 24);
   }
 };
@@ -128,13 +128,15 @@ const jikan: Maker = (r) => {
 const kufuu: Maker = (r) => {
   switch (int(r, 0, 3)) {
     case 0: { const a = int(r, 12, 59), b = int(r, 1, 9); return eq(`${a} + (${b} + ${10 - b}) =`, a + 10); }
-    case 1: { const a = int(r, 1, 9), b = int(r, 12, 48), x = 10 * int(r, 1, 3) + 10 - a; return eq(`${x} + ${b} + ${a} =`, x + b + a, { hint: `${x} + ${a} を 先に すると きりの よい 数に なるよ。` }); }
+    case 1: { const a = int(r, 1, 9), b = int(r, 12, 48), x = 10 * int(r, 1, 3) + 10 - a; return eq(`${x} + ${b} + ${a} =`, x + b + a, { hint: `${x} + ${a} を 先{さき}に すると、きりの よい 数{かず}に なるよ。` }); }
     case 2: { const a = int(r, 5, 9) * 10, b = int(r, 5, 9) * 10; return eq(`${a} + ${b} =`, a + b); }
     default: { const a = int(r, 11, 18) * 10, b = int(r, 3, 9) * 10; return eq(`${a} - ${b} =`, a - b); }
   }
 };
 
 /* ---------- かけ算 ---------- */
+/** 人数の 読み(1人=ひとり、2人=ふたり) */
+const nin = (n: number) => (n === 1 ? "1人{ひとり}" : n === 2 ? "2人{ふたり}" : `${n}人{にん}`);
 const kuku = (dans: number[]): Maker => (r, lv) => {
   const a = pick(r, dans);
   const b = int(r, 1, 9);
@@ -143,12 +145,12 @@ const kuku = (dans: number[]): Maker => (r, lv) => {
     case 1:
       return eq(`${a} × ${b} =`, a * b, lv === 1 ? { fig: { k: "array", rows: b, cols: a } } : {});
     case 2: {
-      const things = pick(r, [["さら", "いちご", "こ"], ["はこ", "ケーキ", "こ"], ["ふくろ", "あめ", "こ"], ["はちうえ", "花", "本"]] as const);
-      return eq(`1${things[0]}に ${things[1]}が ${a}${things[2]}ずつ。${b}${things[0]}では 何${things[2]}?`, a * b, { help: { k: "array", rows: b, cols: a } });
+      const things = pick(r, [["さら", "いちご", "こ"], ["はこ", "ケーキ", "こ"], ["ふくろ", "あめ", "こ"], ["かご", "みかん", "こ"]] as const);
+      return eq(`1${things[0]}に ${things[1]}が ${a}${things[2]}ずつ。${b}${things[0]}では 何{なん}${things[2]}?`, a * b, { help: { k: "array", rows: b, cols: a } });
     }
     default:
-      return ch(`「${b}人に ${a}こずつ」の しきは どれ?`, `${a} × ${b}`, shuffle(r, [`${a} × ${b}`, `${b} × ${a}`, `${a} + ${b}`]), {
-        why: `1人ぶんが ${a}こ、${b}人ぶん なので ${a} × ${b}。`,
+      return ch(`「${nin(b)}に ${a}こずつ」の しきは どれ?`, `${a} × ${b}`, shuffle(r, [`${a} × ${b}`, `${b} × ${a}`, `${a} + ${b}`]), {
+        why: `1人{ひとり}ぶんが ${a}こ、${nin(b)}ぶん なので ${a} × ${b}。`,
       });
   }
 };
@@ -210,7 +212,7 @@ const graph: Maker = (r) => {
   switch (int(r, 0, 3)) {
     case 0: return ch("いちばん 多{おお}いのを タッチしよう", names[ns.indexOf(Math.max(...ns))], names, { fig });
     case 1: return ch("いちばん 少{すく}ないのを タッチしよう", names[ns.indexOf(Math.min(...ns))], names, { fig });
-    case 2: return eq(`${names[0]}は ${names[1]}より いくつ ${ns[0] >= ns[1] ? "多い" : "少ない"}?`, Math.abs(ns[0] - ns[1]), { fig });
+    case 2: return eq(`${names[0]}は ${names[1]}より いくつ ${ns[0] >= ns[1] ? "多{おお}い" : "少{すく}ない"}?`, Math.abs(ns[0] - ns[1]), { fig });
     default: return eq("ぜんぶで いくつ?", ns[0] + ns[1] + ns[2], { fig });
   }
 };
@@ -220,7 +222,7 @@ const SH: ShapeKind[] = ["sankaku", "shikaku", "chouhoukei", "seihoukei", "choka
 const NAME: Partial<Record<ShapeKind, string>> = { sankaku: "三角形", shikaku: "四角形", chouhoukei: "長方形", seihoukei: "正方形", "chokaku-sankaku": "直角三角形", en: "円" };
 const shapes: Maker = (r) => {
   if (chance(r, 0.3)) {
-    return pick(r, [eq("三角形の ちょう点は いくつ?", 3), eq("四角形の へんは 何本?", 4), eq("長方形の 直角は いくつ?", 4), eq("はこの 形の 面は いくつ?", 6)]);
+    return pick(r, [eq("三角形{さんかくけい}の ちょう点{てん}は いくつ?", 3), eq("四角形{しかくけい}の へんは 何本{なんぼん}?", 4), eq("長方形{ちょうほうけい}の 直角{ちょっかく}は いくつ?", 4), eq("三角形{さんかくけい}の へんは 何本{なんぼん}?", 3)]);
   }
   const items = shuffle(r, SH).slice(0, 3);
   const target = pick(r, items);

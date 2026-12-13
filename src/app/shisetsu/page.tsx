@@ -113,7 +113,7 @@ export default function ShisetsuPage() {
           <h1 className="page-title">施設案内</h1>
 
           <p style={{ fontSize: 13, color: "#555", marginBottom: 14, lineHeight: 1.7 }}>
-            日野原市の主な公共施設をご案内します。各施設の詳細情報（アクセス・利用料金・予約方法）については、施設名をクリックしてください。
+            日野原市の主な公共施設をご案内します。各施設の詳細情報（アクセス・利用料金・予約方法）については、施設名のリンクからご覧ください。
           </p>
 
           <div className="section-title">主要公共施設一覧</div>

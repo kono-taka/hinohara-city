@@ -64,7 +64,7 @@ export default function LifeplanPage() {
           <div className="cm-card__head"><h2 className="cm-card__title">このツールについて</h2></div>
           <div className="cm-card__body">
             <p className="cm-muted" style={{ fontSize: 15.5 }}>
-              市の無料ウェブツールのひとつとして、{ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターをご案内しています。市では複製を作らず、HINOHARAHIRO のサイトで公開されているものをそのままご案内しています。
+              {ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターです。市のサイトではなく、{ADVISOR.name} のサイトで開いて使います。
             </p>
             <dl className="cm-kv">
               <dt>公開している人</dt><dd>{ADVISOR.name}（{ADVISOR.title}）</dd>
@@ -73,7 +73,7 @@ export default function LifeplanPage() {
               <dt>入力した内容</dt><dd>お使いの端末のブラウザの中だけに保存され、市にも HINOHARAHIRO にも送られません。送られるのは、使った人数を数えるための「1人ふえた」という合図だけです。</dd>
             </dl>
             <p className="cm-note" style={{ marginTop: 16 }}>
-              試算の結果は一般的な目安にもとづく概算で、将来を保証するものではありません。保険や投資の判断に迷うときは、専門家にご相談ください。
+              試算の結果は、一般的な目安にもとづく概算です。保険や投資の判断に迷うときは、専門家にご相談ください。
             </p>
           </div>
         </div>

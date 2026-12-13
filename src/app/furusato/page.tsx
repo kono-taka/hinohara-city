@@ -12,7 +12,7 @@ const gifts = [
     name: "ぽんなわびわ 1kg詰め【令和4年 千葉県地理的表示推奨産品認定】",
     amount: "10,000円以上",
     producer: "ぽんなわびわ生産組合",
-    desc: "日野原市旧本縄地区に江戸時代末期から伝わる幻の在来種。糖度15〜17度・大玉・皮薄。年産3.8tの希少品。5月上旬〜下旬限定発送。",
+    desc: "日野原市旧本縄地区に江戸時代末期から伝わる幻の在来種。糖度15〜17度・皮薄。年産3.8tの希少品。5月上旬〜下旬限定発送。",
     season: "5月上旬〜5月下旬発送（抽選あり）",
     color: "#d4820a",
   },
@@ -21,24 +21,24 @@ const gifts = [
     name: "白嶺温泉郷 旅館宿泊ペアご招待券（1泊2食）",
     amount: "50,000円以上",
     producer: "白嶺温泉旅館組合",
-    desc: "ナトリウム塩化物泉の名湯・白嶺温泉郷の宿泊券。組合加盟6旅館の中からお選びいただけます。",
+    desc: "白嶺温泉郷（ナトリウム・カルシウム－塩化物泉）の宿泊券。組合加盟の6施設からお選びいただけます。",
     season: "通年利用可（要予約・有効期限1年）",
     color: "#1a4494",
   },
   {
     id: "H003",
-    name: "日野原高原そば 乾麺セット（200g×6束）",
-    amount: "10,000円以上",
-    producer: "有限会社 ひのはら製粉",
-    desc: "温暖な気候の中で育った在来種そばを石臼挽きで粉にし、職人が打った香り豊かな二八そば。つゆ付き。",
-    season: "通年発送",
+    name: "日野原産 落花生 煎り・ゆでセット（500g×2種）",
+    amount: "5,000円以上",
+    producer: "日野原落花生生産組合",
+    desc: "香ばしい煎り落花生（殻付き）と、やわらかいゆで落花生（真空パック）を500gずつ。食べ方の違いを楽しめます。",
+    season: "10月上旬〜11月末発送",
     color: "#5a3a1a",
   },
   {
     id: "H004",
     name: "ひのはら味噌 熟成蔵出し2種セット（計2kg）",
     amount: "12,000円以上",
-    producer: "日野原市味噌工房",
+    producer: "ひのはら味噌工房",
     desc: "国産大豆・米麹・天然塩のみを使い、杉の木桶で1年以上熟成。麦味噌・米味噌の食べ比べセット。",
     season: "通年発送",
     color: "#7a4000",
@@ -54,20 +54,20 @@ const gifts = [
   },
   {
     id: "H006",
-    name: "日野原産 里芋 1kg（洗い芋）",
-    amount: "5,000円以上",
+    name: "日野原市産 旬の野菜詰め合わせ（8〜10種）",
+    amount: "8,000円以上",
     producer: "JAひのはら野菜部会",
-    desc: "房総丘陵の粘土質土壌と清らかな水で育てた里芋。ぬめりが強く、煮崩れしにくい。煮物・汁物・ころり揚げに最適。収穫後すぐ発送。",
-    season: "10月〜12月発送",
+    desc: "とうもろこし・ミニトマト・えだまめ・かぼちゃなど、その月にとれた野菜を8〜10種（約3kg）お届けします。",
+    season: "6月〜10月（月1回発送）",
     color: "#5a3a1a",
   },
   {
     id: "H007",
-    name: "ひのぽんグッズセット（ぬいぐるみ・缶バッジ・クリアファイル）",
-    amount: "10,000円以上",
-    producer: "日野原市企画政策課（公式グッズ）",
-    desc: "日野原市マスコットキャラクター「ひのぽん」の公式グッズ3点セット。ぽんなわびわの妖精をおうちに連れて帰ってぽん！",
-    season: "通年発送（在庫限り）",
+    name: "原野川天然水 2Lボトル 24本セット",
+    amount: "12,000円以上",
+    producer: "株式会社 ひのはら天然水",
+    desc: "原野川源流で採水した、硬度16mg/Lの軟らかい天然水。2Lペットボトル24本（2ケース）。",
+    season: "通年発送",
     color: "#d4820a",
   },
   {
@@ -135,9 +135,6 @@ export default function FurusatoPage() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, borderTop: "none", marginBottom: 16 }}>
             {gifts.map((g) => (
               <div key={g.id} style={{ border: "1px solid var(--border-light)", background: "#fff" }}>
-                <div style={{ height: 120, background: "#f0f4f0", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ fontSize: 11, color: "#aaa" }}>画像準備中</span>
-                </div>
                 <div style={{ padding: "10px 12px" }}>
                   <div style={{ fontSize: 11, color: "#888", marginBottom: 2 }}>品番：{g.id}　提供：{g.producer}</div>
                   <div style={{ fontSize: 13, fontWeight: "bold", color: "var(--link-color)", marginBottom: 4 }}>

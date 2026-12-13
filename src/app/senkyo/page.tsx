@@ -122,7 +122,7 @@ export default function SenkyoPage() {
               </tbody>
             </table>
             <div style={{ padding: "8px 14px", fontSize: 11.5, color: "#888", borderTop: "1px solid #eef1f6" }}>
-              ※投票時間は7:00〜20:00です（最終投票所の閉鎖時刻は変更になる場合があります）。
+              ※投票時間は7:00〜20:00です（一部の投票所では、閉じる時刻を早めることがあります）。
             </div>
           </div>
 
@@ -142,7 +142,7 @@ export default function SenkyoPage() {
               <tbody>
                 {pastElections.map((e, i) => (
                   <tr key={i}>
-                    <td><a href="#">{e.name}</a></td>
+                    <td>{e.name}</td>
                     <td>{e.date}</td>
                     <td style={{ textAlign: "right" }}>{e.eligible}</td>
                     <td style={{ textAlign: "center", fontWeight: "bold", color: "var(--city-primary)" }}>{e.turnout}</td>

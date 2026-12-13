@@ -45,7 +45,7 @@ export default function MichiNoEkiPage() {
             <table className="content-table">
               <tbody>
                 <tr><th style={{ width: 130 }}>名称</th><td>道の駅ひのはら（愛称：原野の里）</td></tr>
-                <tr><th>所在地</th><td>〒298-0XXX　千葉県日野原市原野字宮前246番地</td></tr>
+                <tr><th>所在地</th><td>千葉県日野原市原野字宮前246番地</td></tr>
                 <tr><th>電話番号</th><td><Glyph name="phone" /> 0100-55-8000</td></tr>
                 <tr><th>営業時間</th><td>
                   農産物直売所・売店：9:00〜17:00（年中無休）<br />
@@ -67,7 +67,7 @@ export default function MichiNoEkiPage() {
                 {
                   icon: "vegetable" as GlyphName,
                   name: "農産物直売所（産直コーナー）",
-                  desc: "市内農家約120戸が出荷する新鮮な農産物を毎朝入荷。ぽんなわびわ（5月・要確認）・房州びわ（6月）・落花生（9〜10月）・里芋・棚田米・菜の花・山菜・きのこなど、季節の旬の品が揃います。加工品（びわゼリー・落花生バター・ひのはら味噌・棚田米）も充実。",
+                  desc: "市内農家約120戸が出荷する新鮮な農産物を毎朝入荷。ぽんなわびわ（5月）・房州びわ（6月）・落花生（9〜10月）・里芋・棚田米・菜の花・山菜・きのこなど、季節の旬の品が揃います。加工品（びわゼリー・落花生バター・ひのはら味噌・棚田米）も充実。",
                 },
                 {
                   icon: "bento" as GlyphName,
