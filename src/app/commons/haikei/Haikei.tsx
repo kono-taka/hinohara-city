@@ -1,4 +1,5 @@
 "use client";
+import { useRevealOnNarrow } from "@/components/commons/useRevealOnNarrow";
 // 写真の背景を消す。AIも写真の処理も、すべてこの端末のブラウザの中で動かす（市には送らない）
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/commons/Icon";
@@ -154,8 +155,10 @@ export default function Haikei() {
 
   const busy = status.kind === "model" || status.kind === "work";
 
+  const previewRef = useRevealOnNarrow<HTMLDivElement>(file);
+
   return (
-    <div className="cm-app"><div className="cm-tool">
+    <div className="cm-app"><div className="cm-tool" data-steps>
       <div className="cm-tool__form">
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">消しかた</h2></div>
@@ -184,13 +187,13 @@ export default function Haikei() {
               <input type="file" accept="image/*" className="cm-visually-hidden" disabled={busy} onChange={(e) => { if (e.target.files) open(e.target.files); e.target.value = ""; }} />
               <Icon name="photo" />
               <b>{file ? "別の写真をえらぶ" : "写真をえらぶ"}</b>
-              <span>ここにドラッグしても入れられます。1枚ずつ処理します。</span>
+              <span><i className="cm-drop__drag">ここにドラッグしても入れられます。</i>1枚ずつ処理します。</span>
             </label>
             <p className="cm-note" style={{ marginTop: 12 }}>写真はこの端末の中で処理し、市やほかの場所には送りません。AIもこの端末の中で動きます。</p>
           </div>
         </section>
       </div>
-      <div className="cm-tool__preview">
+      <div className="cm-tool__preview" ref={previewRef}>
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">できあがり</h2></div>
           <div className="cm-card__body">

@@ -1,4 +1,5 @@
 "use client";
+import { useRevealOnNarrow } from "@/components/commons/useRevealOnNarrow";
 // 写真をPDFにまとめる。読み込み・PDFづくりは、すべてこの端末のブラウザの中で行う（市には送らない）
 import { useEffect, useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -73,8 +74,10 @@ export default function PhotoPdf() {
   const ok = photos.filter((x) => !x.error).length;
   const file = `${name.trim().replace(/[\\/:*?"<>|]+/g, "_") || "まとめた写真"}.pdf`;
 
+  const previewRef = useRevealOnNarrow<HTMLDivElement>(photos.length);
+
   return (
-    <div className="cm-app"><div className="cm-tool">
+    <div className="cm-app"><div className="cm-tool" data-steps>
       <div className="cm-tool__form">
         <PhotoDrop onFiles={add} />
         <section className="cm-card">
@@ -86,7 +89,7 @@ export default function PhotoPdf() {
           </div>
         </section>
       </div>
-      <div className="cm-tool__preview">
+      <div className="cm-tool__preview" ref={previewRef}>
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">ページの順番</h2></div>
           <div className="cm-card__body">

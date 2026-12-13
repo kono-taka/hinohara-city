@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics, { Flow } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -31,6 +31,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>年収を入れるだけで、税金と社会保険料を引いたあとに残る「手取り」の目安がわかります。会社員・パートの方も、自営業・フリーランスの方も使えます。</>} />
       <Tedori />
+      <Related tool={tool} />
       <Basics
         title="収入から引かれるもの"
         lead={<>給料や売上が、そのまま手もとに残るわけではありません。まず社会保険料が、つぎに所得税と住民税が引かれます。残った額が「手取り」です。</>}

@@ -1,7 +1,7 @@
 // ツールのページで使う共通の部品（頭・よくある質問・制作の表記）
 import Link from "next/link";
 import Icon from "@/components/commons/Icon";
-import { COMMONS, categoryPath, commonsCategory, makerLabel, toolUrl, type CommonsTool } from "@/lib/commons";
+import { COMMONS, categoryPath, commonsCategory, makerLabel, toolUrl, toolsIn, type CommonsTool } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 
 /** 検索エンジン向けの説明（無料のウェブアプリであること・パンくず） */
@@ -38,6 +38,10 @@ export function ToolHead({ tool, lead }: { tool: CommonsTool; lead: React.ReactN
   return (
     <div className="cm-toolhead">
       <ToolJsonLd tool={tool} />
+      {/* スマートフォンでは、戻り先だけを短く出す */}
+      <Link href={categoryPath(cat.slug)} className="cm-crumb-back" data-enter style={{ "--i": 0 } as React.CSSProperties}>
+        <Icon name="arrow" />{cat.title}のツール
+      </Link>
       <nav className="cm-crumb" aria-label="現在の場所" data-enter style={{ "--i": 0 } as React.CSSProperties}>
         <Link href="/commons">ひのはらコモンズ</Link>
         <span aria-hidden="true">/</span>
@@ -87,5 +91,34 @@ export function Credit({ tool, updated }: { tool: CommonsTool; updated: string }
       <span>{tool.maker === "city" ? <>制作：日野原市　監修：<a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a></> : makerLabel(tool)}</span>
       <span>更新：{updated}</span>
     </div>
+  );
+}
+
+/** 同じカテゴリーのほかのツール（使い終わったあとに、つぎのツールへ移れるように） */
+export function Related({ tool }: { tool: CommonsTool }) {
+  const cat = commonsCategory(tool.category);
+  const others = toolsIn(cat.slug).filter((t) => t.slug !== tool.slug);
+  if (others.length === 0) return null;
+  return (
+    <section className="cm-section cm-related" style={{ paddingTop: 56 }} aria-labelledby="related-title">
+      <div className="cm-section__head" data-reveal>
+        <span className="cm-eyebrow">つづけて使えるツール</span>
+        <h2 className="cm-h2" id="related-title">{cat.title}のほかのツール</h2>
+      </div>
+      <ul className="cm-related__list" data-reveal>
+        {others.map((t) => (
+          <li key={t.slug}>
+            <Link href={`/commons/${t.slug}`}>
+              <span className={`cm-icon-tile cm-tone-${t.tone}`}><Icon name={t.icon} /></span>
+              <span className="cm-related__text"><b>{t.title}</b><small>{t.catch}</small></span>
+              <Icon name="arrow" className="cm-related__go" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="cm-related__more" data-reveal>
+        <Link href="/commons">ほかのお困りごとのツールを見る<Icon name="arrow" /></Link>
+      </p>
+    </section>
   );
 }

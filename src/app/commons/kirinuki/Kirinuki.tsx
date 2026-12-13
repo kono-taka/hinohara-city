@@ -1,4 +1,5 @@
 "use client";
+import { useRevealOnNarrow } from "@/components/commons/useRevealOnNarrow";
 // 写真を切り抜く・回す。読み込み・書き出しは、すべてこの端末のブラウザの中で行う（市には送らない）
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/commons/Icon";
@@ -125,8 +126,10 @@ export default function Kirinuki() {
 
   const px = toPixels(box, size.w, size.h);
 
+  const previewRef = useRevealOnNarrow<HTMLDivElement>(file);
+
   return (
-    <div className="cm-app"><div className="cm-tool">
+    <div className="cm-app"><div className="cm-tool" data-steps>
       <div className="cm-tool__form">
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">写真をえらぶ</h2></div>
@@ -140,7 +143,7 @@ export default function Kirinuki() {
               <input type="file" accept="image/*" className="cm-visually-hidden" onChange={(e) => { if (e.target.files) open(e.target.files); e.target.value = ""; }} />
               <Icon name="photo" />
               <b>{file ? "別の写真をえらぶ" : "写真をえらぶ"}</b>
-              <span>ここにドラッグしても入れられます。1枚ずつ切り抜きます。</span>
+              <span><i className="cm-drop__drag">ここにドラッグしても入れられます。</i>1枚ずつ切り抜きます。</span>
             </label>
             {error && <p className="cm-note is-error" style={{ marginTop: 12 }}>{error}</p>}
             <p className="cm-note" style={{ marginTop: 12 }}>写真はこの端末の中で処理し、市やほかの場所には送りません。</p>
@@ -155,7 +158,7 @@ export default function Kirinuki() {
           </div>
         </section>
       </div>
-      <div className="cm-tool__preview">
+      <div className="cm-tool__preview" ref={previewRef}>
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">切り抜く範囲</h2></div>
           <div className="cm-card__body">
