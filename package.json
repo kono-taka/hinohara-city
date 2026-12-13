@@ -7,18 +7,21 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --no-warnings --test tests/invoice.test.mjs tests/kakei.test.mjs tests/tax.test.mjs tests/shashin.test.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/invoice.test.mjs tests/kakei.test.mjs tests/tax.test.mjs tests/shashin.test.mjs tests/qr.test.mjs",
     "hinopon:export": "node --experimental-strip-types --no-warnings scripts/export-hinopon.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "next": "16.2.6",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

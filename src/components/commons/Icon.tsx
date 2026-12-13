@@ -138,6 +138,20 @@ const PATHS = {
       <path d="M5 19.5h14" />
     </>
   ),
+  qr: (
+    <>
+      <rect x="4" y="4" width="6" height="6" rx="1.2" />
+      <rect x="14" y="4" width="6" height="6" rx="1.2" />
+      <rect x="4" y="14" width="6" height="6" rx="1.2" />
+      <path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h1M20 14v1" />
+    </>
+  ),
+  convert: (
+    <>
+      <path d="M5 9h12.5M14 5.5 17.5 9 14 12.5" />
+      <path d="M19 15H6.5M10 11.5 6.5 15l3.5 3.5" />
+    </>
+  ),
   gift: (
     <>
       <rect x="4" y="9" width="16" height="4" rx="1" />
