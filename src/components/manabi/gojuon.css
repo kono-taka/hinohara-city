@@ -165,3 +165,30 @@
   .mx .kj-q-word div { font-size: 44px; }
   .mx .kj-q-choices button { width: 76px; height: 76px; font-size: 40px; }
 }
+
+/* ===== 50おんひょう(作り直し) ===== */
+.mx .gj-how { font-size: 15px; font-weight: 700; color: var(--mx-ink-2); margin: 0 0 10px; }
+.mx .gj-table .gj-row { grid-template-columns: 52px repeat(5, minmax(0, 1fr)); }
+.mx .gj-colhead button { font: inherit; font-weight: 900; font-size: 15px; border: 0; border-radius: 999px; background: var(--mx-sunken); color: var(--mx-ink-2); padding: 6px 0; cursor: pointer; }
+.mx .gj-colhead button.on { background: var(--mx-subj); color: #fff; }
+.mx .gj-rowhead { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit; font-weight: 900; font-size: 15px; border: 0; border-radius: 14px; background: var(--mx-subj-soft); color: var(--mx-subj-deep); cursor: pointer; }
+.mx .gj-rowhead svg { width: 14px; height: 14px; }
+.mx .gj-rowhead.empty { background: transparent; }
+.mx .gj-c.col { background: var(--mx-subj-soft); border-color: var(--mx-subj); }
+.mx .gj-c.sing { animation: gj-sing 0.6s var(--mx-ease-spring); background: var(--mx-subj); color: #fff; border-color: var(--mx-subj); }
+@keyframes gj-sing { 40% { transform: translateY(-6px) scale(1.08); } }
+.mx .gj-panel .gj-head { position: relative; }
+.mx .gj-head .lead { font-size: 15px; color: var(--mx-ink-2); }
+.mx .gj-alike { margin-top: 14px; background: var(--mx-sunken); border-radius: 16px; padding: 12px 14px; }
+.mx .gj-alike p { margin: 0 0 8px; font-weight: 800; font-size: 15px; }
+.mx .gj-alike div { display: flex; gap: 8px; }
+.mx .gj-alike span { width: 56px; height: 56px; display: grid; place-items: center; font-size: 36px; font-weight: 900; background: #fff; border-radius: 14px; border: 2px solid var(--mx-line); }
+.mx .gj-alike span.me { border-color: var(--mx-subj); color: var(--mx-subj-deep); }
+.mx .gj-q-art { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 14px; }
+.mx .gj-q-art .kj-q-word { margin: 0; }
+.mx .gj-q-art .kj-q-word div { font-family: inherit; font-weight: 900; }
+.mx .gj .kj-recall, .mx .gj .kj-quiz { margin: var(--mx-sp-6) 0 0; }
+@media (max-width: 860px) {
+  .mx .gj-wrap { grid-template-columns: 1fr; }
+  .mx .gj-table .gj-row { grid-template-columns: 44px repeat(5, minmax(0, 1fr)); }
+}
