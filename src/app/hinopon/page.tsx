@@ -223,7 +223,7 @@ export default function HinoponPage() {
           <h2><small>07</small>素材(SVG・PNG)</h2>
           <p className="hpx-sub">
             12の表情すべてを、全身(SVG)と顔アップのアイコン(public/hinopon/icons/)で用意しています。ふつう の顔は PNG(512px)もあります。
-            サイトの中では、部品 <code>Character</code>(src/components/hinopon/Character.tsx)を使ってください。絵の原本は src/lib/hinopon/art.ts の1か所だけです。
+            サイトの中では、部品 <code>Character</code>（<code>src/components/hinopon/Character.tsx</code>）を使ってください。絵の原本は src/lib/hinopon/art.ts の1か所だけです。
             ひのぽんの画像の利用条件は <a href="/shisei/mascot">公式プロフィール</a> のガイドラインに従います。
           </p>
           <div className="hpx-downloads">

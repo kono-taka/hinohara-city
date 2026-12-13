@@ -1,0 +1,25 @@
+{
+ "note": "まだ直していない既知の改行（担当スレッドが直したら消す）。ここにない新しい問題が出たら check:wrap は失敗する。",
+ "items": [
+  {
+   "path": "/manabi/okane",
+   "kind": "早すぎる改行",
+   "text": "…年で分けずに、|道すじで並べ…"
+  },
+  {
+   "path": "/manabi/okane",
+   "kind": "早すぎる改行",
+   "text": "…並べているよ。|どこからでも…"
+  },
+  {
+   "path": "/manabi/sansu3/sankakkei-to-kado",
+   "kind": "語の途中",
+   "text": "…辺三角形や正三|角形の形をさ…"
+  },
+  {
+   "path": "/manabi/sansu5/sei-takakkei",
+   "kind": "語の途中",
+   "text": "…かける。正六角|形なら360…"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import PhraseWrap from "@/components/PhraseWrap";
 import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
@@ -115,6 +116,7 @@ export default function RootLayout({
       <body>
         {children}
         <BackToTop />
+        <PhraseWrap />
         <Analytics />
       </body>
     </html>

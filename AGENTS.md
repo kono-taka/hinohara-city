@@ -10,3 +10,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - ひのはらコモンズ（`/commons`）の文章は、加えて `docs/commons-kakikata.md` に従い、公開の前に点検表を通す。
 
 - まなびのはらっぱ（`/manabi`）の教材は `docs/manabi-hensan.md`（編纂方針）に従う。
+- 改行はサイト共通の `src/components/PhraseWrap.tsx` に任せる（text-wrap: pretty / balance は使わない）。画面や文を足したら `npm run check:wrap` を通す（`docs/hasshin-tebiki.md` の「改行」）。
