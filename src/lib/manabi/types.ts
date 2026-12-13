@@ -96,6 +96,17 @@ export type Teach = {
   stuck: [string, string][];
 };
 
+/** よりどころ(教材づくりで参考にした研究・公的資料)。大人向けに出典を示す */
+export type Ref = {
+  /** 著者・発行者 */
+  by: string;
+  /** 資料名(年) */
+  title: string;
+  url?: string;
+  /** この単元の どこに どう生かしたか */
+  use: string;
+};
+
 /** あそんで まなぶ(ミニゲーム) */
 export type Game =
   | { kind: "make10" }
@@ -150,6 +161,8 @@ export type Unit = {
   steps?: Step[];
   /** 教える人へ */
   teach?: Teach;
+  /** よりどころ(参考にした研究・資料) */
+  refs?: Ref[];
 };
 
 export type Course = {

@@ -1,4 +1,5 @@
 import type { Course, Unit } from "./types";
+import { ref } from "./refs";
 
 /*
  * ひのはら まなび 1ねん ずがこうさく
@@ -220,7 +221,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["star", "heart", "crayon"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "crayon", text: "いろ" }, { icon: "star", text: "かたち" }, { icon: "idea", text: "くふうした ところ" }, { icon: "heart", text: "「〜が すてき。なぜなら〜」と つたえる" }] }, caption: "さくひんを みる ポイント" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "think", text: "なにが かいて あるかな?" }, { icon: "idea", text: "どこを みて そう おもった?" }, { icon: "star", text: "ほかに みつけた ことは?" }, { icon: "heart", text: "「〜が すてき。なぜなら〜」と つたえる" }] }, caption: "3つの しつもんで じっくり みる" },
+      { t: "key", text: "じっくり みる 3つの しつもん:「なにが かいて ある?」「どこを みて そう おもった?」「ほかに みつけた ことは?」" },
       { t: "key", text: "みる ポイント: いろ、かたち、おおきさ、くふうした ところ。" },
       { t: "key", text: "「〜が すてき。なぜなら 〜」と、りゆうも いっしょに つたえる。" },
       { t: "key", text: "おなじ テーマでも、ひとりひとり ちがうから おもしろい。" },
@@ -231,7 +233,10 @@ const units: Unit[] = [
     ],
     think: ["「じょうず」と「すてき」は おなじ かな? ちがう かな?"],
     kurashi: "まちの びじゅつかんや、えきの ポスターを「いいな」を さがしながら みて みよう。",
-    home: "鑑賞では「上手・下手」ではなく「いいなと思ったところとその理由」を伝え合います。家庭でも作品を飾り、具体的に良いところを言葉にしてあげてください。",
+    home: "鑑賞では「上手・下手」ではなく「いいなと思ったところとその理由」を伝え合います。家庭でも作品を飾り、具体的に良いところを言葉にしてあげてください。見る順序は、美術館教育で広く使われる対話型鑑賞(VTS)の3つの問いを1年生の言葉にしたものです。大人は正解を教えず、「〜に見えたんだね」と子どもの言葉を言い換えて返し、「どこを見てそう思った?」と根拠をたずねるのがコツです。",
+    refs: [
+      ref("vts", "3つの問い What's going on in this picture? / What do you see that makes you say that? / What more can we find? を1年生の言葉にした"),
+    ],
   },
 ];
 

@@ -168,3 +168,9 @@
 .rn-ctrl button { font: inherit; font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 10px; border: 2px solid var(--mx-ink); background: #fff; box-shadow: 0 3px 0 var(--mx-ink); cursor: pointer; }
 .rn-ctrl button.on { background: var(--mx-subj-soft); }
 .rn-ctrl button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mx-ink); }
+
+/* よりどころ(出典) */
+.mn-refs { list-style: none; padding-left: 0 !important; display: grid; gap: 10px; font-size: 14px; }
+.mn-refs li { padding-left: 14px; border-left: 3px solid var(--mx-line-soft); }
+.mn-refs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.mn-refs span { display: block; color: var(--mx-ink-2); font-size: 13px; margin-top: 2px; }
