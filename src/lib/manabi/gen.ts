@@ -1,6 +1,7 @@
 import type { IllustName } from "@/components/manabi/Illust";
 import { helpFigure } from "./scaffold";
 import type { Exercise, Figure } from "./types";
+import { UPPER } from "./sansu-upper";
 
 /*
  * れんしゅう問題を その場で つくる(1ねん さんすう)
@@ -80,6 +81,9 @@ const GRAPH_ICONS: { k: IllustName; name: string }[] = [
   { k: "banana", name: "バナナ" },
   { k: "candy", name: "あめ" },
 ];
+
+/** むすんで くらべる 絵の くみあわせ(どうぶつと たべもの など、1つずつ くばる 場面) */
+const PAIRS: [IllustName, IllustName][] = [["dog", "apple"], ["cat", "fish"], ["rabbit", "flower"], ["bear", "onigiri"], ["panda", "banana"], ["pig", "candy"]];
 
 /* ---------- とけいの ことば ---------- */
 const fun = (m: number) => ([1, 3, 4, 6, 8, 0].includes(m % 10) ? `${m}ぷん` : `${m}ふん`);
@@ -227,7 +231,8 @@ const kazu10: Maker[] = [
       top = int(r, 2, 8);
       bottom = int(r, 2, 8);
     } while (top === bottom);
-    return choose("おおい ほうを タッチしよう", top > bottom ? "うえ" : "した", ["うえ", "した"], { k: "match", top, bottom });
+    const [ta, tb] = pick(r, PAIRS);
+    return choose("おおい ほうを タッチしよう", top > bottom ? "うえ" : "した", ["うえ", "した"], { k: "match", top, bottom, topIcons: [ta], bottomIcons: [tb] });
   },
   (r) => {
     const n = int(r, 1, 9);
@@ -733,8 +738,11 @@ const MAKERS: Record<string, Maker[]> = {
 /** つくれる問題の はばが せまい単元は、少なめに出す */
 const FEWER: Record<string, number> = { "katachi-asobi": 6 };
 
+/** 教科ごとの 問題の つくりかた(2年生からは 学年ごとの ファイル) */
+const BY_COURSE: Record<string, Record<string, Maker[]>> = { sansu1: MAKERS, ...UPPER };
+
 /** この単元で 問題を つくれるか */
-export const canGenerate = (course: string, unit: string) => course === "sansu1" && unit in MAKERS;
+export const canGenerate = (course: string, unit: string) => !!BY_COURSE[course]?.[unit];
 
 /**
  * 問題を count もん つくる。同じ問題は くりかえさない。
@@ -742,7 +750,7 @@ export const canGenerate = (course: string, unit: string) => course === "sansu1"
  */
 export function generate(course: string, unit: string, seed: number, count = 8): Exercise[] {
   if (!canGenerate(course, unit)) return [];
-  const makers = MAKERS[unit];
+  const makers = BY_COURSE[course][unit];
   count = Math.min(count, FEWER[unit] ?? count);
   const r = makeRng(seed);
   const order = shuffle(r, makers);

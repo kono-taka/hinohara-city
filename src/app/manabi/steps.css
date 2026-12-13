@@ -172,20 +172,23 @@
 .dg-frame0-pts { margin: 10px 0 0; padding-left: 22px; }
 .dg-frame0-pts li { margin: 2px 0; }
 
-/* ---------- タッチで こたえる(図の中を さわる) ---------- */
-.mx .mn-tap { position: relative; }
+/* ---------- タッチで こたえる(図の中を さわる) ----------
+ * DS の「押せる」ルールと おなじ見た目: 白い面 + 2pxの ふち + 下に 厚み。
+ * 指を のせると 浮き、押すと しずむ。えらぶと 教科色、正解は みどり、ちがうと さんご色。 */
+.mx .mn-tap { position: relative; padding: 16px; }
 .mx .mn-tap svg { overflow: visible; }
-.mx .fg-tap { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
-.mx .fg-tap .fg-hit { fill: var(--mx-subj-soft); fill-opacity: 0; stroke: var(--mx-subj); stroke-width: 2.5; stroke-opacity: 0; stroke-dasharray: 6 5; transition: fill-opacity var(--mx-dur-2), stroke-opacity var(--mx-dur-2); }
-.mx .mn-tap .fg-tap .fg-hit { stroke-opacity: 0.35; }
-.mx .fg-tap:hover .fg-hit, .mx .fg-tap:focus-visible .fg-hit { fill-opacity: 1; stroke-opacity: 1; }
-.mx .fg-tap:focus-visible .fg-hit { stroke-dasharray: none; stroke-width: 3.5; }
-.mx .fg-tap:active { transform-box: fill-box; transform-origin: center; transform: scale(0.97); }
-.mx .fg-tap.on .fg-hit { fill-opacity: 1; stroke-opacity: 1; stroke-dasharray: none; stroke-width: 3.5; }
-.mx .fg-tap.on.ok .fg-hit { fill: var(--mx-good-soft); stroke: var(--mx-good); }
-.mx .fg-tap.on.ng .fg-hit { fill: var(--mx-retry-soft); stroke: var(--mx-retry); }
-.mx .mn-tap-cap { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
-@media (prefers-reduced-motion: reduce) { .mx .fg-tap:active { transform: none; } }
+.mx .fg-tap { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .fg-tap .fg-hit { fill: #fff; stroke: #b9b3a5; stroke-width: 2; filter: drop-shadow(0 4px 0 #d9d3c4); transition: fill var(--mx-dur-2), stroke var(--mx-dur-2); }
+.mx .fg-tap:hover { transform: translateY(-2px); }
+.mx .fg-tap:hover .fg-hit, .mx .fg-tap:focus-visible .fg-hit { stroke: var(--mx-subj); fill: var(--mx-subj-soft); }
+.mx .fg-tap:focus-visible .fg-hit { stroke-width: 3.5; }
+.mx .fg-tap:active { transform: translateY(3px); }
+.mx .fg-tap:active .fg-hit { filter: none; }
+.mx .fg-tap.on .fg-hit { stroke: var(--mx-subj); fill: var(--mx-subj-soft); stroke-width: 3.5; filter: drop-shadow(0 4px 0 var(--mx-subj)); }
+.mx .fg-tap.on.ok .fg-hit { fill: var(--mx-good-soft); stroke: var(--mx-good); filter: drop-shadow(0 4px 0 var(--mx-good)); }
+.mx .fg-tap.on.ng .fg-hit { fill: var(--mx-retry-soft); stroke: var(--mx-retry); filter: drop-shadow(0 4px 0 var(--mx-retry)); }
+.mx .mn-tap-cap { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 15px; font-weight: 900; color: var(--mx-subj-deep); white-space: nowrap; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .mx .fg-tap, .mx .fg-tap:hover, .mx .fg-tap:active { transform: none; } }
 
 /* よりどころ(出典) */
 .mn-refs { list-style: none; padding-left: 0 !important; display: grid; gap: 10px; font-size: 14px; }
@@ -197,3 +200,8 @@
 .mx .mn-kbd { display: none; font-size: 13px; font-weight: 700; color: var(--mx-ink-3); align-self: center; }
 @media (hover: hover) and (pointer: fine) { .mx .mn-kbd { display: inline; } }
 .mx .mn-choice:focus-visible { outline: 3px solid var(--mx-subj); outline-offset: 3px; }
+
+/* 2年生からの 図: 表 */
+.mx .mn-ftable { border-collapse: collapse; font-size: 17px; background: #fff; }
+.mx .mn-ftable th, .mx .mn-ftable td { border: 2px solid var(--mx-ink); padding: 6px 14px; text-align: center; }
+.mx .mn-ftable th { background: var(--mx-subj-soft); font-weight: 900; }

@@ -41,6 +41,12 @@ export function helpFigure(ex: Exercise): Figure | undefined {
     if (a % 10 === 0 && b % 10 === 0) return { k: "tens", tens: (a + b) / 10, ones: 0 };
     if (b < 10 && a < 100) return { k: "tens", tens: Math.floor(a / 10), ones: (a % 10) + b };
   }
+  // a × b =(かけ算は アレイ。「b こずつ a れつ」ではなく「a こずつ b つぶん」なので a が 1つぶん)
+  if ((m = q.match(/^(\d+) × (\d+) =$/))) {
+    const a = num(m[1]);
+    const b = num(m[2]);
+    if (a <= 10 && b <= 10) return { k: "array", rows: b, cols: a };
+  }
   // a - b - c =
   if ((m = q.match(/^(\d+) - (\d+) - (\d+) =$/))) {
     const a = num(m[1]);
@@ -92,6 +98,26 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
       return "みずの たかさを よこに ならべて くらべて みよう。";
     case "graph":
       return "えを 1つずつ かぞえて、いちばん たかい ところを さがそう。";
+    case "array":
+      return "1れつに いくつ あるかを見て、れつの かずだけ たして いこう。";
+    case "frac":
+      return "ぜんたいを いくつに わけたか(下の かず)と、色の ついた ぶん(上の かず)を かぞえよう。";
+    case "place":
+      return "位ごとに 1つずつ 見て いこう。0の 位も わすれずに。";
+    case "scale":
+      return "1めもりが いくつかを、さいしょに たしかめよう。";
+    case "rect":
+      return "たての ながさと よこの ながさを たしかめよう。";
+    case "angle":
+      return "かどの ひらきぐあいを 見よう。直角(90°)より 大きいかな、小さいかな。";
+    case "tape":
+      return "テープ図で、わかって いる ところと もとめる ところ(きいろ)を たしかめよう。";
+    case "shapes":
+      return "へんの かずと、かどの かたちを 見て みよう。";
+    case "bargraph":
+      return "1めもりが いくつかを たしかめてから、ぼうの 高さを よもう。";
+    case "table":
+      return "表の たてと よこを ゆびで たどって よもう。";
     default:
       return "もんだいを もういちど ゆっくり よんで、ものを つかって やって みよう。";
   }

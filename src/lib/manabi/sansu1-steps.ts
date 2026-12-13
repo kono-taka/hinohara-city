@@ -21,9 +21,9 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         title: "1つずつ むすんで くらべる",
         body: [
           { t: "p", text: "かずを しらなくても、どちらが おおいか わかるよ。1つずつ せんで むすんで みよう。" },
-          { t: "fig", fig: { k: "match", top: 4, bottom: 3 }, caption: "あまった ほうが おおい" },
+          { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "いぬが 1ぴき あまった。いぬの ほうが おおい" },
         ],
-        check: ch("おおい ほうを タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5 }, hint: "せんで むすばれて いない ●が ある ほうが おおいよ。" }),
+        check: ch("おおい ほうを タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5, topIcons: ["cat"], bottomIcons: ["fish"] }, hint: "せんで むすばれずに あまって いる ほうが おおいよ。" }),
       },
       {
         title: "ゆびで さして かぞえる",
