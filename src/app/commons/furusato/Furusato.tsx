@@ -18,8 +18,8 @@ export default function Furusato() {
               <p className="cm-note">{work === "salary" ? "年収を入れると、ここに上限額の目安が出ます。たとえば「450」と入れてみてください。" : "売上と経費を入れると、ここに上限額の目安が出ます。"}</p>
             ) : limit === 0 ? (
               <div className="cm-callout cm-callout--warn">
-                <div className="cm-callout__title"><Icon name="info" />ふるさと納税の得はほとんどありません</div>
-                この収入と家族構成では住民税の所得割がかからない見込みなので、寄付しても税金がほとんど戻りません。
+                <div className="cm-callout__title"><Icon name="info" />寄付しても、税金はほとんど戻りません</div>
+                この収入と家族構成では、住民税のうち収入に応じてかかる部分（所得割）がかからない見込みです。ふるさと納税で差し引ける税金が、ほとんどありません。
               </div>
             ) : (
               <>
