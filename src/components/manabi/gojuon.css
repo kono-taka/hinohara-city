@@ -50,3 +50,30 @@
   .mx .gj-panel, .mx .kj-detail { position: static; }
   .mx .gj-head .big { font-size: 64px; width: 88px; height: 88px; }
 }
+
+/* がくねんの きりかえ(リンク) */
+.mx .kj-tabs a { display: inline-flex; align-items: baseline; gap: 6px; font-weight: 900; font-size: 16px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); border-radius: 999px; padding: 8px 16px; text-decoration: none; transition: transform var(--mx-dur-2) var(--mx-ease-spring), border-color var(--mx-dur-2); }
+.mx .kj-tabs a small { font-size: 12px; font-weight: 700; color: var(--mx-ink-3); }
+.mx .kj-tabs a:hover { transform: translateY(-2px); border-color: var(--mx-subj); }
+.mx .kj-tabs a.on { background: var(--mx-subj); border-color: var(--mx-subj); color: #fff; }
+.mx .kj-tabs a.on small { color: rgba(255, 255, 255, 0.85); }
+
+/* 字と かきじゅんを ならべる */
+.mx .kj-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+.mx .kj-top .big { margin-bottom: 0; font-size: 96px; display: grid; place-items: center; padding: 8px 0; }
+.mx .kj-strokes { margin: 0; background: #fff; border: 2px solid var(--mx-line-soft); border-radius: 24px; padding: 8px; display: grid; gap: 4px; }
+.mx .kj-strokes-wait { min-height: 160px; }
+.mx .kj-strokes svg { width: 100%; height: auto; display: block; }
+.mx .kj-guide { stroke: var(--mx-line); stroke-width: 0.6; stroke-dasharray: 2 2; }
+.mx .kj-ghost { fill: none; stroke: #e9e6de; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.mx .kj-stroke { fill: none; stroke: var(--mx-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: kj-draw; animation-timing-function: ease-in-out; animation-fill-mode: forwards; }
+.mx .kj-stroke.still { stroke-dashoffset: 0; animation: none; }
+.mx .kj-num { font-size: 8px; font-weight: 800; fill: var(--mx-subj); opacity: 0; animation: kj-show 0.2s forwards; }
+.mx .kj-num.still { opacity: 1; animation: none; }
+@keyframes kj-draw { to { stroke-dashoffset: 0; } }
+@keyframes kj-show { to { opacity: 1; } }
+.mx .kj-strokes figcaption { display: flex; gap: 6px; white-space: nowrap; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: var(--mx-ink-2); padding: 0 4px; }
+.mx .kj-strokes figcaption button { font: inherit; font-size: 12px; white-space: nowrap; font-weight: 800; border: 2px solid var(--mx-line); background: #fff; border-radius: 999px; padding: 2px 10px; cursor: pointer; color: var(--mx-ink); }
+.mx .kj-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.mx .kj-words li { font-size: 20px; font-weight: 700; }
+.mx .kj-words rt { display: ruby-text; font-size: 11px; font-weight: 700; color: var(--mx-ink-2); }
