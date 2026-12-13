@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/tools", destination: "/commons", permanent: true },
       { source: "/tools/:slug", destination: "/commons/:slug", permanent: true },
+      // まなび おかねは 学年で 区切らない 道すじに した(2026-12)
+      { source: "/manabi/okane3", destination: "/manabi/okane", permanent: true },
+      { source: "/manabi/okane3/:unit", destination: "/manabi/okane/:unit", permanent: true },
     ];
   },
   async headers() {

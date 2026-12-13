@@ -669,3 +669,23 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-adult-zone .mx-adult-h { font-size: 17px; font-weight: 700; margin: 0 0 var(--mx-sp-2); padding-left: 10px; border-left: 4px solid #8a96b0; letter-spacing: 0.02em; line-height: 1.4; }
 .mx-adult-zone .mx-adult h3 { font-size: 15px; }
 @media (max-width: 760px) { .mx-adult-zone { padding: var(--mx-sp-4); margin-left: calc(var(--mx-sp-2) * -1); margin-right: calc(var(--mx-sp-2) * -1); } }
+
+/* 3つの力の 道すじ(学年で 区切らない) */
+.mx-michi-lead { margin: 0 0 14px; color: var(--mx-ink-2); font-weight: 700; }
+.mx-michi { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 34px; }
+.mx-michi li { position: relative; display: flex; }
+.mx-michi li:not(:last-child)::after { content: ""; position: absolute; right: -25px; top: 50%; width: 16px; height: 3px; background: var(--mx-ink); border-radius: 2px; }
+.mx-michi li:not(:last-child)::before { content: ""; position: absolute; right: -26px; top: 50%; width: 9px; height: 9px; border-top: 3px solid var(--mx-ink); border-right: 3px solid var(--mx-ink); transform: translateY(-50%) rotate(45deg); margin-top: 1px; }
+.mx-michi-card { display: grid; gap: 8px; align-content: start; min-width: 132px; max-width: 200px; padding: 14px 14px 12px; border-radius: var(--mx-r-m); }
+.mx-michi-card .t { font-weight: 900; font-size: 17px; line-height: 1.5; }
+.mx-michi-card.soon { background: var(--mx-sunken); color: var(--mx-ink-2); border: 2px dashed var(--mx-line); }
+@media (max-width: 560px) {
+  .mx-michi { flex-direction: column; gap: 26px; }
+  .mx-michi-card { max-width: none; width: 100%; grid-template-columns: 1fr auto; align-items: center; }
+  .mx-michi li { width: 100%; }
+  .mx-michi li:not(:last-child)::after { right: auto; left: 28px; top: auto; bottom: -21px; width: 3px; height: 16px; }
+  .mx-michi li:not(:last-child)::before { right: auto; left: 25px; top: auto; bottom: -21px; transform: rotate(135deg); }
+}
+.mx-michi-card .mx-chip { justify-self: start; }
+.mx-mae { margin: 8px 0 0; font-weight: 700; font-size: 15px; opacity: 0.95; }
+.mx-mae a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
