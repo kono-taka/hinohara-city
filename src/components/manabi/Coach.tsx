@@ -119,7 +119,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
               <ul>
                 {tips.map((t) => <li key={t.text}>{bun(t.text)}</li>)}
               </ul>
-              {safety && <p className="co-safe">{safety}</p>}
+              {safety && <p className="co-safe">{bun(safety)}</p>}
               <button type="button" className="mn-btn" onClick={startTimer} disabled={running}>
                 {left === 0 ? "もういちど" : "スタート"}
               </button>

@@ -276,7 +276,7 @@ function Compare({ a, b, good, caption }: { a: DItem & { title: string }; b: DIt
   const card = (x: DItem & { title: string }, p: number, ok: boolean, side: string) => (
     <div className={`dg-cmp-card ${ok ? "good" : ""}`} style={{ opacity: 0.2 + 0.8 * p, transform: `translateY(${(1 - p) * 12}px)` }}>
       <div className="hd">
-        <b>{x.title}</b>
+        <b>{bun(x.title)}</b>
         {ok && <Check p={pc} />}
       </div>
       {x.icon && <Illust name={x.icon} size={64} label={side} />}
@@ -306,7 +306,7 @@ function Branch({ scene, options, caption }: { scene: string; options: { text: s
       <div className="dg-br">
         <div className="scene">
           <Illust name="think" size={40} />
-          <p>{scene}</p>
+          <p>{bun(scene)}</p>
         </div>
         <ul>
           {options.map((o, i) => {
@@ -316,7 +316,7 @@ function Branch({ scene, options, caption }: { scene: string; options: { text: s
               <li key={i}>
                 <span className="line" style={{ transform: `scaleX(${p1})` }} />
                 <span className="opt" style={{ opacity: 0.2 + 0.8 * p1 }}>{bun(o.text)}</span>
-                <span className="then" style={{ opacity: p2, transform: `translateX(${(1 - p2) * -8}px)` }}>{o.then}</span>
+                <span className="then" style={{ opacity: p2, transform: `translateX(${(1 - p2) * -8}px)` }}>{bun(o.then)}</span>
               </li>
             );
           })}
@@ -334,7 +334,7 @@ function Chips({ parts, caption }: { parts: { text: string; label?: string; read
   const clock = useClock(parts.length * 0.5 + 1);
   const tt = clock.t % (parts.length * 0.5 + 3.5);
   return (
-    <Frame clock={clock} label={parts.map((p) => p.text + (p.read ? `(${p.read}と よむ)` : "") + (p.label ? `(${p.label})` : "")).join(" ")} caption={caption} wide>
+    <Frame clock={clock} label={plain(parts.map((p) => p.text + (p.read ? `(${p.read}と よむ)` : "") + (p.label ? `(${p.label})` : "")).join(" "))} caption={caption} wide>
       <div className="dg-chips">
         {parts.map((x, i) => {
           const p = span(tt, i * 0.5, i * 0.5 + 0.45);
@@ -962,7 +962,7 @@ function Move({ motion, points, caption }: { motion: Motion; points?: string[]; 
   }
   const W = 300;
   return (
-    <Frame clock={clock} label={MOTION_LABEL[motion] + (points ? "。" + points.join("。") : "")} caption={caption} wide={!!points}>
+    <Frame clock={clock} label={plain(MOTION_LABEL[motion] + (points ? "。" + points.join("。") : ""))} caption={caption} wide={!!points}>
       <div className={points ? "dg-move" : undefined}>
         <svg {...svgBox(W, 200)}>
           {def.ground === "water" ? (
@@ -999,7 +999,7 @@ function Move({ motion, points, caption }: { motion: Motion; points?: string[]; 
           <ul className="dg-points">
             {points.map((x, i) => (
               <li key={i} className={!clock.reduced && Math.floor(clock.t / 2) % points.length === i ? "on" : ""}>
-                {x}
+                {bun(x)}
               </li>
             ))}
           </ul>
@@ -1022,7 +1022,7 @@ function Heart({ before, act, after, caption }: { before: string; act: string; a
   const up = span(tt, 2.4, 3.4);
   const bob = Math.sin(clock.t * 2.4) * 3;
   return (
-    <Frame clock={clock} label={`${before}。${act}と、${after}`} caption={caption} wide>
+    <Frame clock={clock} label={plain(`${before}。${act}と、${after}`)} caption={caption} wide>
       <svg {...svgBox(360, 200)}>
         <g>
           <HeartShape x={66} y={86 + Math.abs(bob)} s={1.25} fill="#9aa0bd" />
@@ -1053,7 +1053,7 @@ function Frame0({ caption, points, children }: { caption?: string; points?: stri
       {children}
       {points && (
         <ul className="dg-frame0-pts">
-          {points.map((x) => <li key={x}>{x}</li>)}
+          {points.map((x) => <li key={x}>{bun(x)}</li>)}
         </ul>
       )}
       {caption && <figcaption className="mn-cap">{bun(caption)}</figcaption>}
