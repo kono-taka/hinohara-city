@@ -11,6 +11,7 @@ import Practice from "@/components/manabi/Practice";
 import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
 import UnitEnd from "@/components/manabi/UnitEnd";
+import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
@@ -37,9 +38,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return { title: f.c.extra ? `${f.u.title}(${f.c.subjectKana})` : `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
 }
 
-function SecHead({ id, icon, title }: { id: string; icon: IllustName; title: ReactNode }) {
+function SecHead({ icon, title }: { icon: IllustName; title: ReactNode }) {
   return (
-    <div className="mx-sec-h mx-reveal" id={id}>
+    <div className="mx-sec-h mx-reveal">
       <span className="ic"><Illust name={icon} size={34} /></span>
       <h2>{title}</h2>
     </div>
@@ -73,19 +74,126 @@ export default async function UnitPage({ params }: { params: Params }) {
   const gameFirst = !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
 
   const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
-  const steps: [string, string][] = [
-    ...(gameFirst ? ([["game", u.game!.game.kind === "coach" ? "アニメで みる" : "リズムゲーム"]] as [string, string][]) : []),
-    ["intro", L.intro],
-    ...(u.steps?.length ? ([["steps", "ステップ"]] as [string, string][]) : []),
-    ["learn", L.learn],
-    ...(wake ? ([["wake", "どこで つかう?"]] as [string, string][]) : []),
-    ...(u.game && !gameFirst ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
-    ...(u.practice.length ? ([["practice", L.practice]] as [string, string][]) : []),
-    ...(u.think ? ([["think", "なぜ?"]] as [string, string][]) : []),
-  ];
 
   const hook = HOOKS[`${c.slug}/${u.slug}`];
   const scenes = bamenForUnit(`${c.slug}/${u.slug}`);
+
+  // 単元の 1本道。1ばめんずつ 見せて、「つぎへ」で すすむ(UnitFlow)
+  const stages: Stage[] = [];
+  if (u.game && gameFirst) stages.push({ id: "game", label: "やって みる", node: (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="play" title={bun(`まずは やって みよう「${u.game.title}」`)} />
+            <GameBox game={u.game.game} />
+          </section>
+  ) });
+  stages.push({ id: "intro", label: L.intro, node: (
+        <section className="mx-sec mx-kids">
+          <SecHead icon="idea" title={L.intro} />
+          {hook && u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
+            <div className="mn-say mn-guide">
+              <span className="who"><Who name={hook.who} face={hook.face} /><small>{hook.who === "hinopon" ? "ひのぽん" : "のっぴー"}</small></span>
+              <p>{bun(hook.text)}</p>
+            </div>
+          )}
+          <Blocks blocks={u.intro} />
+        </section>
+  ) });
+  if (u.steps && u.steps.length > 0) stages.push({ id: "steps", label: "やって みよう", own: true, node: (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="practice" title="すこしずつ やって みよう" />
+            {/* 進め方の 案内は、その 教科の さいしょの 単元だけ(毎回は いらない) */}
+            {u.no === 1 && <p className="mn-lead">{bun("1つずつ すすもう。わからなく なったら、まえの ステップに もどって いいよ。")}</p>}
+            <Steps id={`${c.slug}/${u.slug}`} steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check }))} />
+          </section>
+  ) });
+  stages.push({ id: "learn", label: u.steps?.length ? "まとめ" : L.learn, node: (
+        <section className="mx-sec mx-kids">
+          <SecHead icon="book" title={u.steps?.length ? "まとめ" : L.learn} />
+          <Blocks blocks={u.learn} />
+        </section>
+  ) });
+  if (wake || u.kurashi) stages.push({ id: wake ? "wake" : "kurashi", label: wake ? "どこで つかう?" : "くらし", node: (
+    <>
+      {wake && (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="idea" title="どこで つかう?" />
+            <ul className="mn-wake">
+              {wake.scenes.map((s, i) => (
+                <li key={i} className="mx-reveal" style={{ ["--i" as string]: i }}>
+                  <span className="ic"><Illust name={s.icon} size={56} /></span>
+                  <span>{bun(s.text)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mn-say mn-wow">
+              <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
+              <p>{bun(wake.wow)}</p>
+            </div>
+          </section>
+      )}
+      {u.kurashi && (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="home" title="くらしと つながる" />
+            <div className="mn-kurashi">{bun(u.kurashi)}</div>
+          </section>
+      )}
+    </>
+  ) });
+  if (u.game && !gameFirst) stages.push({ id: "game", label: "あそぶ", node: (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="play" title={bun(`あそんで まなぶ「${u.game.title}」`)} />
+            <GameBox game={u.game.game} />
+          </section>
+  ) });
+  if (u.practice.length > 0) stages.push({ id: "practice", label: L.practice, own: true, node: (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="practice" title={L.practice} />
+            <Practice course={course} unit={unit} items={practice} figs={practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
+          </section>
+  ) });
+  if (u.think) stages.push({ id: "think", label: "なぜ?", node: (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="think" title="なぜ? を かんがえよう" />
+            <ul className="mn-think">
+              {u.think.map((q, i) => <li key={i}>{bun(q)}</li>)}
+            </ul>
+            <div className="mn-say">
+              <span className="who"><Who name="harasensei" face="think" size={64} /><small>{bun("はら先生{せんせい}")}</small></span>
+              <p>こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの ひとや ともだちと はなして みよう。</p>
+            </div>
+          </section>
+  ) });
+  stages.push({ id: "owari", label: "おしまい", end: true, node: (
+    <>
+        <UnitEnd
+          id={`${c.slug}/${u.slug}`}
+          path={`/manabi/${c.slug}/${u.slug}`}
+          label={`${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`}
+          hasPractice={u.practice.length > 0}
+          toc={`/manabi/${c.slug}`}
+          prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
+          up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: `${c.grade}ねんせいの きょうかへ` }}
+          drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
+          next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
+        />
+      {scenes.length > 0 && (
+          <section className="mx-sec mx-kids mx-s-seikatsu">
+            <SecHead icon="home" title="ものがたりで つかって みる" />
+            <div className="bm-list">
+              {scenes.map((b) => (
+                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
+                  <span className="ic"><Illust name={b.icon} size={44} /></span>
+                  <span>
+                    <small>{b.kisetsu}</small>
+                    <span className="t">{b.title}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+      )}
+    </>
+  ) });
 
   return (
     <main className={`mx-s-${c.key}${level >= 3 ? " mx-kanji" : ""}`} data-g={level}>
@@ -116,126 +224,11 @@ export default async function UnitPage({ params }: { params: Params }) {
               ))}
             </p>
           )}
-          <nav className="mx-steps mx-in" style={{ ["--i" as string]: 2 }} aria-label="この ページの なかみ">
-            {steps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-          </nav>
         </div>
       </section>
 
       <div className="mx-wrap">
-        {u.game && gameFirst && (
-          <section className="mx-sec mx-kids">
-            <SecHead id="game" icon="play" title={bun(`まずは やって みよう「${u.game.title}」`)} />
-            <GameBox game={u.game.game} />
-          </section>
-        )}
-
-        <section className="mx-sec mx-kids">
-          <SecHead id="intro" icon="idea" title={L.intro} />
-          {hook && u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
-            <div className="mn-say mn-guide">
-              <span className="who"><Who name={hook.who} face={hook.face} /><small>{hook.who === "hinopon" ? "ひのぽん" : "のっぴー"}</small></span>
-              <p>{bun(hook.text)}</p>
-            </div>
-          )}
-          <Blocks blocks={u.intro} />
-        </section>
-
-        {u.steps && u.steps.length > 0 && (
-          <section className="mx-sec mx-kids">
-            <SecHead id="steps" icon="practice" title="すこしずつ やって みよう" />
-            {/* 進め方の 案内は、その 教科の さいしょの 単元だけ(毎回は いらない) */}
-            {u.no === 1 && <p className="mn-lead">{bun("1つずつ すすもう。わからなく なったら、まえの ステップに もどって いいよ。")}</p>}
-            <Steps id={`${c.slug}/${u.slug}`} steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check }))} />
-          </section>
-        )}
-
-        <section className="mx-sec mx-kids">
-          <SecHead id="learn" icon="book" title={u.steps?.length ? "まとめ" : L.learn} />
-          <Blocks blocks={u.learn} />
-        </section>
-
-        {wake && (
-          <section className="mx-sec mx-kids">
-            <SecHead id="wake" icon="idea" title="どこで つかう?" />
-            <ul className="mn-wake">
-              {wake.scenes.map((s, i) => (
-                <li key={i} className="mx-reveal" style={{ ["--i" as string]: i }}>
-                  <span className="ic"><Illust name={s.icon} size={56} /></span>
-                  <span>{bun(s.text)}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mn-say mn-wow">
-              <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
-              <p>{bun(wake.wow)}</p>
-            </div>
-          </section>
-        )}
-
-        {scenes.length > 0 && (
-          <section className="mx-sec mx-kids mx-s-seikatsu">
-            <SecHead id="bamen" icon="home" title="この たんげんが でて くる ばめん" />
-            <div className="bm-list">
-              {scenes.map((b) => (
-                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
-                  <span className="ic"><Illust name={b.icon} size={44} /></span>
-                  <span>
-                    <small>{b.kisetsu}</small>
-                    <span className="t">{b.title}</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {u.game && !gameFirst && (
-          <section className="mx-sec mx-kids">
-            <SecHead id="game" icon="play" title={bun(`あそんで まなぶ「${u.game.title}」`)} />
-            <GameBox game={u.game.game} />
-          </section>
-        )}
-
-        {u.practice.length > 0 && (
-          <section className="mx-sec mx-kids">
-            <SecHead id="practice" icon="practice" title={L.practice} />
-            <Practice course={course} unit={unit} items={practice} figs={practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
-          </section>
-        )}
-
-        {u.think && (
-          <section className="mx-sec mx-kids">
-            <SecHead id="think" icon="think" title="なぜ? を かんがえよう" />
-            <ul className="mn-think">
-              {u.think.map((q, i) => <li key={i}>{bun(q)}</li>)}
-            </ul>
-            <div className="mn-say">
-              <span className="who"><Who name="harasensei" face="think" size={64} /><small>{bun("はら先生{せんせい}")}</small></span>
-              <p>こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの ひとや ともだちと はなして みよう。</p>
-            </div>
-          </section>
-        )}
-
-        {u.kurashi && (
-          <section className="mx-sec mx-kids">
-            <SecHead id="kurashi" icon="home" title="くらしと つながる" />
-            <div className="mn-kurashi">{bun(u.kurashi)}</div>
-          </section>
-        )}
-
-        <UnitEnd
-          id={`${c.slug}/${u.slug}`}
-          path={`/manabi/${c.slug}/${u.slug}`}
-          label={`${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`}
-          hasPractice={u.practice.length > 0}
-          toc={`/manabi/${c.slug}`}
-          prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
-          up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: `${c.grade}ねんせいの きょうかへ` }}
-          drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
-          next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
-        />
-
+        <UnitFlow stages={stages} />
 
         <AdultZone>
           <AdultBlock title="この単元のポイント">
