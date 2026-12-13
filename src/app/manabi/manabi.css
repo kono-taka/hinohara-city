@@ -770,3 +770,6 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-adult-more > div { margin-top: 10px; }
 .mx-adult-zone .mn-teach .mx-adult-more { padding: 0; margin-top: 12px; background: transparent; }
 .mx .mx-talk-icon { display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* 全身の なかま(Cast)。タップで うごく */
+.mx .mx-cast { display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mx .mx-stage-item .mx-cast svg { width: 100%; height: auto; overflow: visible; }
