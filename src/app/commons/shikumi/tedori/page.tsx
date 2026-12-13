@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GuideFoot, GuideHead, GuideSection, GuideTable, ToolCta } from "@/components/commons/Guide";
 import { Flow } from "@/components/commons/Basics";
+import { FlowDown, Timeline, Waterfall } from "@/components/commons/Zukai";
 import { commonsGuide, guidePath, man } from "@/lib/commons-guides";
 import { computeTax } from "@/lib/tax";
 
@@ -29,12 +30,17 @@ const rows = [150, 200, 300, 400, 500, 600, 700, 800, 1000].map((m) => {
   return [`${m}万円`, man(t.takeHome), `${Math.round((t.takeHome / t.income) * 100)}%`, man(t.social), man(t.incomeTax), man(t.residentTax)];
 });
 
+const ex = computeTax(4_000_000);
+const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
+const afterSd = ex.income - ex.salaryDeduction;
+
 const faqs = [
   { q: "手取りは年収の何割くらいですか？", a: "会社員で独身の場合、年収300万円で約8割、500万円で約8割弱、1,000万円で約7割強が目安です。年収が上がるほど所得税の税率が上がるので、手取りの割合は下がります。" },
   { q: "1年目と2年目で手取りが変わるのはなぜですか？", a: "住民税は前の年の所得をもとに、翌年の6月から払います。働きはじめた年は前の年の所得がないので住民税がかからず、2年目の6月から住民税が引かれはじめます。" },
   { q: "40歳になると手取りが減るのはなぜですか？", a: "40歳から64歳までの人は、健康保険料に介護保険料が加わるためです。年収の1%弱が目安です。" },
   { q: "令和8年から何が変わりましたか？", a: "所得税の基礎控除と給与所得控除が引き上げられました。会社員で独身の場合、所得税がかかりはじめる年収は、令和6年までの103万円から、令和8年は178万円になっています（基礎控除が最大の額になる人の場合）。" },
   { q: "所得税の税率は何%ですか？", a: "課税される所得に応じて5%から45%の7段階です。所得が多いほど、多い部分に高い税率がかかります（累進課税）。さらに、所得税の2.1%の復興特別所得税が加わります。" },
+  { q: "年収400万円の住民税177,900円は、どう計算していますか？", a: "給与所得控除を引いた残りから、社会保険料と住民税の基礎控除（43万円。所得税の基礎控除とは額が違います）を引き、その10%から調整控除という少しの額（この例では2,500円）を差し引きます。これに、均等割など1人あたり定額の6,000円を足しています。" },
   { q: "住民税の10%の内訳は？", a: "市区町村民税6%と都道府県民税4%です。これに、所得にかかわらずかかる均等割など（年6,000円程度）が加わります。" },
   { q: "ボーナスからも引かれますか？", a: "はい。ボーナスからも社会保険料と所得税が引かれます。住民税は毎月の給料からまとめて引かれる（特別徴収）ため、ボーナスからは引かれません。" },
   { q: "自営業の手取りはどう考えればよいですか？", a: "売上から経費を引いた「もうけ」から、国民健康保険料・国民年金保険料・所得税・住民税（事業によっては個人事業税）を引いた残りが、手元に残るお金です。会社員と違って自分で確定申告をして納めます。青色申告をしている方は最大65万円の控除があり、国民年金保険料は月17,920円（令和8年度）です。もうけが多い場合は個人事業税もかかります。" },
@@ -72,6 +78,18 @@ export default function Page() {
         <p>額面から給与所得控除を引いた残りを「所得」といいます。税金は、この所得をもとに計算します。</p>
         <p>つぎに、払った社会保険料と、だれにでもある「基礎控除」が差し引かれます。基礎控除は、令和8年分は所得に応じて最大104万円です。扶養する家族がいれば、その分も差し引かれます。</p>
         <p>残った額に税率をかけます。額が大きいほど、税率は高くなります。</p>
+        <FlowDown
+          caption="年収400万円の会社員（独身）の所得税の出し方"
+          items={[
+            { label: "額面", value: yen(ex.income) },
+            { label: "給与所得控除", value: yen(ex.salaryDeduction), op: "minus" },
+            { label: "残り", value: yen(afterSd) },
+            { label: "社会保険料と基礎控除", value: yen(afterSd - ex.taxableIT), op: "minus", note: <>社会保険料 {yen(ex.social)}、基礎控除 {yen(afterSd - ex.taxableIT - ex.social)}</> },
+            { label: "税がかかる額", value: yen(ex.taxableIT) },
+            { label: `税率 ${Math.round(ex.rate * 100)}%`, op: "times", note: "東日本大震災の復興のための税（税額の2.1%）も合わせ、100円未満は切り捨てます" },
+            { label: "所得税（1年分）", value: yen(ex.incomeTax), strong: true },
+          ]}
+        />
         <p>所得税は、毎月の給料から少しずつ引かれます。これを「源泉徴収」といいます。</p>
         <p>毎月引かれた額は見込みの額なので、12月に1年分の正しい額に合わせます。これを「年末調整」といいます。</p>
       </GuideSection>
@@ -79,10 +97,32 @@ export default function Page() {
       <GuideSection id="jumin" title="住民税">
         <p>住民税は、住んでいる都道府県と市区町村の税金です。控除を差し引いた残りに、一律で10%がかかります。</p>
         <p>住民税の大きな特徴は、<b>前の年の所得</b>をもとに決まり、6月から翌年5月まで12回に分けて給料から引かれることです。そのため、働きはじめた年は住民税が引かれず、2年目の6月から手取りが減ったように感じます。</p>
+        <Timeline
+          caption="令和8年に働いた分の住民税が引かれるまで"
+          items={[
+            { when: "令和8年1〜12月", label: "働いて、1年分の給料が決まる" },
+            { when: "令和9年1月", label: "会社が、給料の額を住んでいる市区町村に届ける" },
+            { when: "令和9年5月", label: "市区町村が住民税の額を決め、会社に知らせる" },
+            { when: "令和9年6月から", label: "令和10年5月まで、12回に分けて給料から引かれる", strong: true },
+          ]}
+        />
       </GuideSection>
 
       <GuideSection id="hyou" title="年収ごとの手取りの目安">
-        <p>ここまでの決まりで計算した、年収ごとの手取りの目安です。会社員で独身、40歳未満の場合です。</p>
+        <p>はじめに、年収400万円の場合を図で見てみます。額面から、社会保険料・所得税・住民税の3つが引かれて、残りが手取りです。</p>
+        <Waterfall
+          caption="年収400万円の会社員（独身・40歳未満）の場合"
+          total={ex.income}
+          parts={[
+            { label: "額面", value: ex.income, start: 0, color: "var(--cm-ink-3)" },
+            { label: "社会保険料", value: ex.social, start: ex.income - ex.social, color: "var(--cm-c-2)" },
+            { label: "所得税", value: ex.incomeTax, start: ex.income - ex.social - ex.incomeTax, color: "var(--cm-c-3)" },
+            { label: "住民税", value: ex.residentTax, start: ex.takeHome, color: "var(--cm-c-4)" },
+            { label: "手取り", value: ex.takeHome, start: 0, color: "var(--cm-c-1)", strong: true },
+          ]}
+        />
+        <p className="cm-guide-note">住民税は、この年の給料をもとに、翌年6月から引かれる額を並べています。</p>
+        <p>同じ決まりで計算した、年収ごとの手取りの目安です。会社員で独身、40歳未満の場合です。</p>
         <GuideTable
           caption="年収ごとの手取りの目安（令和8年分・会社員・独身・40歳未満）"
           head={["年収（額面）", "手取り", "手取りの割合", "社会保険料", "所得税", "住民税"]}

@@ -77,4 +77,44 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、だれに・なにを・いくらで、を書きます。つぎに、インボイスの登録をしている方は、登録番号と税率ごとの消費税も書きます。「見本を入れる」を押すと、全体の形がつかめます。" },
     { who: "hinopon", face: "happy", text: "見本から始めてみるぽん!" },
   ],
+  loan: [
+    { who: "hinopon", face: "think", text: "金利が少し違うだけで、そんなに変わるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、毎月の返済額を見てみましょう。つぎに、利息の合計を見てください。返す期間が長いので、金利の小さな違いが、合計では大きな差になります。" },
+    { who: "hinopon", face: "happy", text: "金利を変えて比べてみるぽん!" },
+  ],
+  karireru: [
+    { who: "hinopon", face: "think", text: "貸してもらえる額まで借りても大丈夫ぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、金融機関が貸してくれる額と、無理なく返せる額は違うことを知っておきましょう。つぎに、子どもの教育費など、これからの出費も思い浮かべてみてください。迷ったら、金融機関の窓口で相談できます。" },
+    { who: "hinopon", face: "happy", text: "ゆとりのある額から考えるぽん!" },
+  ],
+  tsumitate: [
+    { who: "hinopon", face: "think", text: "増えた分にも、また増える分がつくぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、毎月の積立額と年数を入れてみましょう。つぎに、増える割合を0%と3%で比べてみてください。実際の投資では、値下がりする年もあります。" },
+    { who: "hinopon", face: "happy", text: "いくつかの割合で比べてみるぽん!" },
+  ],
+  ideco: [
+    { who: "hinopon", face: "think", text: "老後のために積み立てると、税金も安くなるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、iDeCoの掛金は、全額が所得から差し引かれます。つぎに、そのお金は原則60歳まで引き出せません。それまでに使うお金は、別に分けておきましょう。" },
+    { who: "hinopon", face: "happy", text: "使う時期で分けて考えるぽん!" },
+  ],
+  iryouhi: [
+    { who: "hinopon", face: "think", text: "病院の領収書、取っておいたほうがいいぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、家族の分も合わせて、1年の医療費を足してみましょう。つぎに、10万円（所得が少ない方は所得の5%）をこえた分が控除になります。所得税を納めている方は、確定申告で戻ります。領収書は5年間、保管します。" },
+    { who: "hinopon", face: "happy", text: "家族の分もまとめるぽん!" },
+  ],
+  zouyo: [
+    { who: "hinopon", face: "think", text: "おじいちゃんからお祝いをもらったら、税金がかかるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、お祝いとして普通の額なら、贈与税はかかりません。つぎに、それ以外にもらったお金は1年で合計し、110万円以下なら贈与税はかかりません。家を買う資金などには別の特例もあり、税務署で相談できます。" },
+    { who: "hinopon", face: "happy", text: "1年の合計で考えるぽん!" },
+  ],
+  kabe: [
+    { who: "hinopon", face: "think", text: "パートをもう少し増やすと、損するぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、税金の壁は、こえた分にだけ税金がかかるので、手取りが逆に減ることはありません。つぎに、気をつけたいのは、家族の扶養から外れて保険料を払いはじめる130万円です。勤め先や家族の健康保険に確かめてみましょう。" },
+    { who: "hinopon", face: "happy", text: "どの壁が大事か、わかったぽん!" },
+  ],
+  shohizei: [
+    { who: "hinopon", face: "think", text: "インボイスに登録したら、消費税はいくら納めるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、売上に含まれる消費税を出します。つぎに、登録をきっかけに消費税を納めるようになった方は、令和8年分はその2割、令和9年分と令和10年分は3割が目安です。どの方法で申告するかは、税務署で相談できます。" },
+    { who: "hinopon", face: "happy", text: "売上を入れて確かめるぽん!" },
+  ],
 };

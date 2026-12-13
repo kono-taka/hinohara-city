@@ -94,18 +94,15 @@
   line-break: strict;
 }
 /*
- * 改行の決め方。子ども向け(1・2年)は分かち書きの空白で折る(keep-all)。
- * 大人向けと3年生から(分かち書きなし)は keep-all にすると、Safari では「(」や読点でしか折れず変な改行になる。
- * normal で文字の間でも折れるようにし、対応するブラウザでは文節で折る(auto-phrase)。
+ * 改行の決め方。子ども向け(1・2年)は分かち書きの空白で折る(keep-all と bun.tsx の .mx-bun)。
+ * 3年生からと大人向け(分かち書きなし)は、サイト共通の src/components/PhraseWrap.tsx が文節の境目に印を入れて折る
+ * (Safari でもことばの途中で折れない)。ここでは word-break を決めない。text-wrap: pretty / balance も使わない
+ * (行の右に大きな余白ができる)。点検: npm run check:wrap
  */
-.mx-kanji, .mx-kanji * { word-break: normal; word-break: auto-phrase; }
-/* 大人向けの長い文は、ふつうの文章と同じに行の端まで入れて折る。文節で折る(auto-phrase)と、スマホの幅では行の長さがばらばらになる。見出しだけ文節で折る。 */
-.mx-adult, .mx-adult *, .mx-otona, .mx-otona * { word-break: normal; text-wrap: wrap; }
-:is(.mx-adult, .mx-otona) :is(h1, h2, h3, h4, summary, th, dt) { word-break: auto-phrase; text-wrap: balance; }
 .mx *, .mx *::before, .mx *::after { box-sizing: border-box; }
 :where(.mx) a { color: inherit; }
-:where(.mx) :is(h1, h2, h3) { font-weight: var(--mx-font-d); line-height: var(--mx-lh-head); letter-spacing: var(--mx-ls-head); margin: 0; font-feature-settings: "palt"; text-wrap: balance; }
-:where(.mx) p { margin: 0 0 0.8em; text-wrap: pretty; }
+:where(.mx) :is(h1, h2, h3) { font-weight: var(--mx-font-d); line-height: var(--mx-lh-head); letter-spacing: var(--mx-ls-head); margin: 0; font-feature-settings: "palt"; }
+:where(.mx) p { margin: 0 0 0.8em; } /* text-wrap: pretty / balance は使わない（Safari で行の右に余白ができる。src/components/PhraseWrap.tsx） */
 .mx ::selection { background: var(--mx-sun); color: var(--mx-ink); }
 .mx :focus-visible { outline: 3px solid var(--mx-subj); outline-offset: 3px; border-radius: 8px; }
 .mx-wrap { max-width: var(--mx-wrap); margin: 0 auto; padding: 0 var(--mx-sp-5); }
@@ -658,7 +655,7 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 /* 分かち書きの 文節(bun.tsx)。空白でだけ 折り返す */
 .mx-bun { white-space: nowrap; }
 .mx-kanji .mx-bun, .mx-adult .mx-bun { white-space: normal; }
-.mx-bun.long { white-space: normal; word-break: normal; }
+.mx-bun.long { white-space: normal; } /* 長いかたまりは PhraseWrap の文節で折る */
 /* かっこの かたまり(bun.tsx)。入りきらないと まるごと 次の 行へ。1行より ながい ときだけ 中の 空白で 折れる */
 .mx-q { display: inline-block; max-width: 100%; text-indent: 0; }
 .mx-kanji .mx-q, .mx-adult .mx-q { display: inline; }

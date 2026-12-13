@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GuideFoot, GuideHead, GuideSection, GuideTable, ToolCta } from "@/components/commons/Guide";
 import { StackBar } from "@/components/commons/Basics";
+import { FlowDown } from "@/components/commons/Zukai";
 import { commonsGuide, guidePath } from "@/lib/commons-guides";
 import { NO_FAMILY, computeTax, furusatoLimit } from "@/lib/tax";
 
@@ -33,6 +34,11 @@ const rows = [300, 400, 500, 600, 700, 800, 1000].map((m) => {
     yen(furusatoLimit(computeTax(inc, { ...NO_FAMILY, spouse: true, general: 1 }))),
   ];
 });
+
+// 年収400万円の会社員（独身）が3万円寄付した場合の、28,000円の分かれ方（総務省の計算式）
+const ex = computeTax(4_000_000);
+const exIT = Math.round(28_000 * ex.rate * 1.021);
+const exRT = 28_000 - exIT;
 
 const faqs = [
   { q: "ふるさと納税はいつまでにすればよいですか？", a: "1月1日から12月31日までに寄付した分が、その年の分になります。年末はサイトや決済が混みあうので、早めに済ませると安心です。" },
@@ -67,7 +73,16 @@ export default function Page() {
             { label: "所得税と住民税から差し引かれる", value: "28,000円", ratio: 28 / 30, color: "var(--cm-c-1)" },
           ]}
         />
-        <p>差し引かれる28,000円は、所得税・住民税の2つに分かれます。所得税の分は寄付した年に戻り（確定申告をした場合）、住民税の分は翌年6月からの住民税が少なくなる形で返ってきます。</p>
+        <p>差し引かれる28,000円は、所得税・住民税の2つに分かれます。確定申告をした場合、寄付した年の所得税が、翌年の確定申告のあとに戻ります。住民税の分は、翌年6月からの住民税が少なくなる形で返ってきます。</p>
+        <StackBar
+          caption="28,000円の分かれ方（年収400万円の会社員・独身、確定申告をした場合）"
+          total="28,000円"
+          parts={[
+            { label: "所得税から", value: `約${(Math.round(exIT / 100) * 100).toLocaleString("ja-JP")}円`, ratio: exIT / 28_000, color: "var(--cm-c-3)" },
+            { label: "翌年度の住民税から", value: `約${(Math.round(exRT / 100) * 100).toLocaleString("ja-JP")}円`, ratio: exRT / 28_000, color: "var(--cm-c-2)" },
+          ]}
+        />
+        <p>多くの方は、ほとんどが住民税から差し引かれます。あとで説明するワンストップ特例を使うと、全額が住民税から差し引かれます。</p>
       </GuideSection>
 
       <GuideSection id="jougen" title="上限の決まり方">
@@ -91,6 +106,25 @@ export default function Page() {
         <p>税金を差し引いてもらうには、寄付のあとに手続きが要ります。方法は2つあります。</p>
         <p><b>ワンストップ特例</b>：確定申告をしなくてよい会社員などが使えます。1年の寄付先が5つまでなら、寄付先に申請書を出すだけで済みます。この場合、所得税の分も含めて、翌年度の住民税からまとめて差し引かれます。</p>
         <p><b>確定申告</b>：自営業の方、医療費控除などで確定申告をする方、寄付先が6つ以上の方は、確定申告で寄付を申告します。寄付先から届く「寄附金受領証明書」を使います。</p>
+        <div className="cm-zpair">
+          <FlowDown
+            caption="ワンストップ特例の流れ"
+            items={[
+              { label: "寄付をする", note: "12月31日まで・寄付先は5つまで" },
+              { label: "寄付先に申請書を出す", note: "翌年1月10日までに届くように" },
+              { label: "翌年6月からの住民税が少なくなる", strong: true },
+            ]}
+          />
+          <FlowDown
+            caption="確定申告の流れ"
+            items={[
+              { label: "寄付をする", note: "12月31日まで" },
+              { label: "寄附金受領証明書が届く", note: "寄付先から送られてきます" },
+              { label: "確定申告をする", note: "翌年3月15日まで" },
+              { label: "所得税が戻り、翌年6月からの住民税が少なくなる", strong: true },
+            ]}
+          />
+        </div>
       </GuideSection>
 
       <GuideSection id="chuui" title="気をつけること">

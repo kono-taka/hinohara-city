@@ -15,10 +15,13 @@ export function useTaxInput(allowBusiness = false) {
   const [v, setV] = useStored<TaxInput>("hinohara-tax-v1", INITIAL);
   const work: Work = allowBusiness ? v.work : "salary";
   const family = { spouse: v.spouse === "yes", general: v.general, specific: v.specific, elderly: 0 };
-  let result: TaxResult | null = null;
-  if (work === "salary" && parseMan(v.income) > 0) result = computeTax(parseMan(v.income), family, v.age === "40to64");
-  if (work === "business" && parseMan(v.sales) > 0) result = computeTaxBusiness(parseMan(v.sales), parseMan(v.expenses), v.blue, family, v.age);
-  return { v, setV, result, work };
+  /** extra: 医療費控除・iDeCoの掛金など、ほかに差し引く控除の額 */
+  const calc = (extra = 0): TaxResult | null => {
+    if (work === "salary" && parseMan(v.income) > 0) return computeTax(parseMan(v.income), family, v.age === "40to64", extra);
+    if (work === "business" && parseMan(v.sales) > 0) return computeTaxBusiness(parseMan(v.sales), parseMan(v.expenses), v.blue, family, v.age, extra);
+    return null;
+  };
+  return { v, setV, result: calc(0), calc, work };
 }
 
 export default function TaxForm({ v, setV, allowBusiness = false }: {
