@@ -18,7 +18,7 @@ export const DEFAULT_INK = "#3a2a20";
 /** キャラクターごとの色。ページの色見本と絵の両方がここを使う。 */
 export const PALETTE = {
   hinopon: { body: "#f6a532", leaf: "#5aa83a", leafVein: "#3e8a2a", stem: "#9b6436", pants: "#7a4a26", pattern: "#eab768", scarf: "#5aa83a" },
-  noppy: { body: "#9be6bb", leaf: "#4ade80", stem: "#16a34a", overall: "#6b9bd8", button: "#ffd23f", shoe: "#c76b4a" },
+  noppy: { body: "#9be6bb", leaf: "#4ade80", stem: "#16a34a", overall: "#6b9bd8", button: "#ffd23f", shoe: "#c76b4a", belly: "#effbe6" },
   harasensei: { body: "#b98559", ear: "#9a6a44", face: "#ffe9c7", feather: "#c99a6a", beak: "#ff9f1c" },
   kurumisensei: { body: "#8e9bb0", tail: "#7a879d", tailTip: "#c5cedb", belly: "#f3ebdd", innerEar: "#f2b8b0", bow: "#167060" },
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
@@ -101,32 +101,34 @@ function noppy(face: Face, { ink }: Opt) {
   const c = PALETTE.noppy;
   const s = stroke(ink);
   return [
-    // くつ
-    `<ellipse cx="19" cy="43.6" rx="3.2" ry="2" fill="${c.shoe}" ${s}/>`,
-    `<ellipse cx="29" cy="43.6" rx="3.2" ry="2" fill="${c.shoe}" ${s}/>`,
-    // うで(からだの横に下ろす)
-    `<ellipse class="hp-arm-l" cx="12" cy="34.6" rx="2.4" ry="3.4" transform="rotate(18 12 34.6)" fill="${c.body}" ${s}/>`,
-    `<ellipse class="hp-arm-r" cx="36" cy="34.6" rx="2.4" ry="3.4" transform="rotate(-18 36 34.6)" fill="${c.body}" ${s}/>`,
-    // からだ
-    `<path d="M24 27.4C30.6 27.4 34.6 30.2 35 34C35.3 36.4 35.2 38 34.8 39.2C34 41.8 30.2 42.8 24 42.8S14 41.8 13.2 39.2C12.8 38 12.7 36.4 13 34C13.4 30.2 17.4 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
-    // サロペット(つりひも・ボタン・ポケット)
-    `<path d="M18.4 33L16.4 28.6M29.6 33L31.6 28.6" fill="none" ${stroke(ink, 4.2)}/>`,
-    `<path d="M18.4 33L16.4 28.6M29.6 33L31.6 28.6" fill="none" stroke="${c.overall}" stroke-width="1.9" stroke-linecap="round"/>`,
-    `<path d="M18.2 32.6H29.8V36C32 36 34.2 35.7 35.1 35.2C35.3 36.6 35.2 38.1 34.8 39.2C34 41.8 30.2 42.8 24 42.8S14 41.8 13.2 39.2C12.8 38.1 12.7 36.6 12.9 35.2C13.8 35.7 16 36 18.2 36Z" fill="${c.overall}" ${s}/>`,
-    `<path d="M21.6 35.2H26.4V36.9C26.4 37.9 25.4 38.5 24 38.5S21.6 37.9 21.6 36.9Z" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round" opacity="0.6"/>`,
-    `<circle cx="19.8" cy="34.1" r="1" fill="${c.button}" stroke="${ink}" stroke-width="1"/>`,
-    `<circle cx="28.2" cy="34.1" r="1" fill="${c.button}" stroke="${ink}" stroke-width="1"/>`,
-    // くきと ふたば(上向きに開く)
-    `<path d="M24 8.6C24 7 24 5.8 24 4.6" fill="none" ${stroke(ink, 4.2)}/>`,
-    `<path d="M24 8.6C24 7 24 5.8 24 4.6" fill="none" stroke="${c.stem}" stroke-width="1.9" stroke-linecap="round"/>`,
-    `<g class="hp-leaf"><path d="M24 4.6C21 0.8 16.4 -0.4 14 1.2C15.4 5 20.4 6.6 24 4.6Z" fill="${c.leaf}" ${stroke(ink, 2)}/><path d="M24 4.6C27 0.8 31.6 -0.4 34 1.2C32.6 5 27.6 6.6 24 4.6Z" fill="${c.leaf}" ${stroke(ink, 2)}/>` +
-      `<path d="M22.4 3.8C20.4 2.4 18.2 1.8 16.2 1.8M25.6 3.8C27.6 2.4 29.8 1.8 31.8 1.8" fill="none" stroke="${c.stem}" stroke-width="1" stroke-linecap="round"/></g>`,
-    // あたま
-    `<ellipse cx="24" cy="18.6" rx="12.6" ry="10.8" fill="${c.body}" ${s}/>`,
-    shine("M14.4 16C15.4 12.6 17.8 10.2 21 9.6"),
-    cheeks(15.2, 32.8, 22.4),
-    eyes(face, ink, 19.4, 28.6, 18.8),
-    mouth(face, ink, 24, 22.2),
+    // あし(左右のあいだにすき間をあけて、軽く見せる)
+    `<path d="M18.6 37V41.4C18.6 42.8 21.2 42.8 21.2 41.4V37Z" fill="${c.body}" ${s}/>`,
+    `<path d="M26.8 37V41.4C26.8 42.8 29.4 42.8 29.4 41.4V37Z" fill="${c.body}" ${s}/>`,
+    `<ellipse cx="19.4" cy="43.2" rx="2.7" ry="1.7" fill="${c.shoe}" ${s}/>`,
+    `<ellipse cx="28.6" cy="43.2" rx="2.7" ry="1.7" fill="${c.shoe}" ${s}/>`,
+    // うで(左は手をふる)
+    `<ellipse class="hp-arm-l" cx="15" cy="29.8" rx="2" ry="3.4" transform="rotate(-38 15 29.8)" fill="${c.body}" ${s}/>`,
+    `<ellipse class="hp-arm-r" cx="32.6" cy="34.6" rx="2" ry="3.2" transform="rotate(-28 32.6 34.6)" fill="${c.body}" ${s}/>`,
+    // からだ(頭より ずっと小さい たまご形)
+    `<path d="M24 27.6C28.8 27.6 31.2 31 31.2 34.6C31.2 37.8 28.6 39.6 24 39.6S16.8 37.8 16.8 34.6C16.8 31 19.2 27.6 24 27.6Z" fill="${c.body}" ${s}/>`,
+    `<ellipse cx="24" cy="35.2" rx="3.6" ry="2.9" fill="${c.belly}"/>`,
+    // かたがけの かばん
+    `<path d="M29.6 30.2L19.4 36.2" fill="none" ${stroke(ink, 3.4)}/>`,
+    `<path d="M29.6 30.2L19.4 36.2" fill="none" stroke="${c.overall}" stroke-width="1.4" stroke-linecap="round"/>`,
+    `<path d="M15.2 35.6H20.6V38.6C20.6 39.6 19.8 40.2 18.8 40.2H17C16 40.2 15.2 39.6 15.2 38.6Z" fill="${c.overall}" ${stroke(ink, 1.8)}/>`,
+    `<path d="M15.2 35.6H20.6V37.2C20.6 37.8 19.4 38.2 17.9 38.2S15.2 37.8 15.2 37.2Z" fill="${c.overall}" ${stroke(ink, 1.4)}/>`,
+    `<circle cx="17.9" cy="38.2" r="0.8" fill="${c.button}" stroke="${ink}" stroke-width="0.8"/>`,
+    // くきと ふたば(右の葉を大きく。左右をそろえすぎない)
+    `<path d="M24 8.2C24 6.4 24.4 5 25.2 4" fill="none" ${stroke(ink, 4.2)}/>`,
+    `<path d="M24 8.2C24 6.4 24.4 5 25.2 4" fill="none" stroke="${c.stem}" stroke-width="1.9" stroke-linecap="round"/>`,
+    `<g class="hp-leaf"><path d="M25.2 4C28.2 -0.2 34.6 -0.6 37.2 2.4C34.6 6.6 28.4 6.8 25.2 4Z" fill="${c.leaf}" ${stroke(ink, 2)}/><path d="M24.8 4.4C22.8 1.6 18.6 0.8 16.6 2.6C18.2 5.6 22.2 6.4 24.8 4.4Z" fill="${c.leaf}" ${stroke(ink, 2)}/>` +
+      `<path d="M26.8 3.6C29.6 2.6 32.4 2.3 35.2 2.5M23.4 3.8C21.8 3 20.2 2.6 18.6 2.7" fill="none" stroke="${c.stem}" stroke-width="1" stroke-linecap="round"/></g>`,
+    // あたま(大きく まるく。目は顔の下のほうに、はなして置く)
+    `<ellipse cx="24" cy="18.8" rx="12.6" ry="11" fill="${c.body}" ${s}/>`,
+    shine("M14.2 16.2C15.2 12.8 17.6 10.4 20.8 9.8"),
+    cheeks(14.8, 33.2, 24.2),
+    eyes(face, ink, 18.8, 29.2, 20.8, 2.4),
+    mouth(face, ink, 24, 23.8),
   ].join("");
 }
 
