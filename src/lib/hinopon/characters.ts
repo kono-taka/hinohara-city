@@ -1,4 +1,4 @@
-import type { CharacterId, Face } from "./art";
+import type { CharacterId, Face, Mark } from "./art";
 
 /*
  * ひのぽんと なかまたち の設定。名前・紹介文・せりふのきまりは、ここだけで管理する。
@@ -104,11 +104,23 @@ export const CHARACTERS: Character[] = [
 
 export const byId = (id: CharacterId) => CHARACTERS.find((c) => c.id === id)!;
 
-export const FACE_INFO: Record<Face, { name: string; use: string }> = {
-  normal: { name: "ふつう", use: "あいさつ・説明・ふだん" },
-  happy: { name: "にっこり", use: "できた・正解・ありがとう" },
-  think: { name: "かんがえる", use: "質問・なぜ?・まよったとき" },
-  surprise: { name: "びっくり", use: "発見・意外な結果・注意してほしいとき" },
+export const MARK_INFO: Record<Mark, string> = {
+  question: "はてな", exclaim: "びっくり", sweat: "あせ", sparkle: "きらきら", heart: "ハート", anger: "ぷんぷん", zzz: "ねむい", note: "音符",
+};
+
+export const FACE_INFO: Record<Face, { name: string; group: string; use: string }> = {
+  normal: { name: "ふつう", group: "基本", use: "あいさつ・説明・ふだん" },
+  happy: { name: "にっこり", group: "喜", use: "できた・ありがとう・うれしい" },
+  laugh: { name: "大わらい", group: "楽", use: "おもしろい・たのしい・ぜんぶ正解" },
+  wink: { name: "ウインク", group: "楽", use: "ヒント・こっそり教える・まかせて" },
+  proud: { name: "じしん", group: "喜", use: "やったね・できるようになった" },
+  shy: { name: "てれ", group: "喜", use: "ほめられた・はずかしい" },
+  surprise: { name: "びっくり", group: "驚", use: "発見・意外な結果・気をつけて" },
+  think: { name: "かんがえる", group: "考", use: "質問・なぜ?・まよったとき" },
+  worried: { name: "こまった", group: "困", use: "むずかしい・わからない・あせる" },
+  sad: { name: "かなしい", group: "哀", use: "まちがえた・ざんねん(すぐ立ち直る場面とセットで)" },
+  angry: { name: "ぷんぷん", group: "怒", use: "それはダメ・注意(本気で怒らせない。かわいく)" },
+  sleepy: { name: "ねむい", group: "休", use: "おやすみ・休けい・夜のお知らせ" },
 };
 
 /** 会話の型(どの組み合わせで出すか) */

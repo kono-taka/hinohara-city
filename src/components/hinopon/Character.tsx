@@ -1,4 +1,4 @@
-import { characterInner, type CharacterId, type Face } from "@/lib/hinopon/art";
+import { characterIcon, characterInner, type CharacterId, type Face } from "@/lib/hinopon/art";
 import { byId } from "@/lib/hinopon/characters";
 import "./hinopon.css";
 
@@ -35,6 +35,24 @@ export default function Character({
       aria-label={name || undefined}
       aria-hidden={name ? undefined : true}
       dangerouslySetInnerHTML={{ __html: characterInner(id, face) }}
+    />
+  );
+}
+
+/** 顔アップの会話アイコン(RPGの会話ウインドウのような枠つき) */
+export function CharacterIcon({ id, face = "normal", size = 64, label, className = "" }: { id: CharacterId; face?: Face; size?: number; label?: string; className?: string }) {
+  const name = label ?? byId(id).name;
+  const { viewBox, inner } = characterIcon(id, face, `${id}-${face}-${size}`);
+  return (
+    <svg
+      viewBox={viewBox}
+      width={size}
+      height={size}
+      className={`hp-icon hp-char--${id} ${className}`}
+      role={name ? "img" : undefined}
+      aria-label={name || undefined}
+      aria-hidden={name ? undefined : true}
+      dangerouslySetInnerHTML={{ __html: inner }}
     />
   );
 }
