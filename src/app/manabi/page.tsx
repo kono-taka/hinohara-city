@@ -1,24 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
-import { courses } from "@/lib/manabi/courses";
+import GradePicker from "@/components/manabi/GradePicker";
 import { characters } from "@/lib/manabi/characters";
 
 export const metadata: Metadata = {
   title: { absolute: "ひのはら まなび｜だれでも学べるWeb教科書" },
   description:
     "日野原市が無料で公開するWeb教科書。学習指導要領にそった単元を、さわって試せる図やミニゲームで楽しく学べます。登録不要・広告なし。",
-};
-
-/* 教科カードの大きさと、カードに のせる イラスト(bento の ならび) */
-const look: Record<string, { size: "main" | "wide" | "std"; art: IllustName[] }> = {
-  kokugo: { size: "main", art: ["book", "pencil", "notebook"] },
-  sansu: { size: "main", art: ["apple", "orange", "candy"] },
-  seikatsu: { size: "std", art: [] },
-  ongaku: { size: "std", art: [] },
-  zuko: { size: "std", art: [] },
-  taiiku: { size: "wide", art: ["ball", "rope"] },
-  doutoku: { size: "wide", art: ["heart", "hands"] },
 };
 
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
@@ -31,7 +20,6 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
 ];
 
 export default function ManabiHome() {
-  const upper = courses.filter((c) => c.grade > 1).sort((a, b) => a.grade - b.grade);
   return (
     <main>
       <section className="mx-hero mx-home-hero">
@@ -43,13 +31,12 @@ export default function ManabiHome() {
               <br />
               <span><em>どこでも</em> ひらける。</span>
             </h1>
-            <p className="mx-in" style={{ ["--i" as string]: 2 }}>
+            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい?</p>
+            <GradePicker />
+            <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
               日野原市がつくる、だれでも無料で学べるWeb教科書です。さわって試し、「なぜ?」を考え、くらしとつなげて学びます。
             </p>
-            <div className="mx-in" style={{ ["--i" as string]: 3, display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-              <Link href="#subjects" className="mx-btn mx-s-sansu">1ねんせいを はじめる</Link>
-              <Link href="/manabi/about" className="mx-btn ghost">おうちのかたへ</Link>
-            </div>
+            <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかたへ</Link></p>
           </div>
           <div className="mx-stage" aria-hidden="true">
             <div className="mx-stage-bg" />
@@ -63,51 +50,6 @@ export default function ManabiHome() {
       </section>
 
       <div className="mx-wrap">
-        <h2 className="mx-sec-title mx-reveal" id="subjects">1ねんせい</h2>
-        <p className="mx-sec-lead mx-reveal">7つの きょうかが ぜんぶ そろったよ。2ねんせいから 6ねんせいも、じゅんばんに ふえるよ。</p>
-        <div className="mx-grid subjects">
-          {courses.filter((c) => c.grade === 1).map((c, i) => {
-            const lk = look[c.key];
-            return (
-              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject ${lk.size} mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
-                <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
-                <span>
-                  <h3>{c.subjectKana}</h3>
-                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length}たんげん</span>
-                </span>
-                {lk.art.length > 0 && (
-                  <span className="mx-subject-art" aria-hidden="true">
-                    {lk.art.map((n, j) => (
-                      <span key={n} className="mx-float" style={{ ["--i" as string]: j }}><Illust name={n} size={lk.size === "main" ? 64 : 52} /></span>
-                    ))}
-                  </span>
-                )}
-                <span className="arrow" aria-hidden="true">→</span>
-              </Link>
-            );
-          })}
-        </div>
-
-        {upper.length > 0 && (
-          <>
-            <h2 className="mx-sec-title mx-reveal" id="upper">2ねんせいから</h2>
-            <p className="mx-sec-lead mx-reveal">さんすうから じゅんばんに ふえて いくよ。</p>
-            <ul className="mx-units">
-              {upper.map((c, i) => (
-                <li key={c.slug} className="mx-in" style={{ ["--i" as string]: i }}>
-                  <Link href={`/manabi/${c.slug}`} className={`mx-card mx-unit-card mx-s-${c.key}`}>
-                    <span className="mx-unit-no">{c.grade}</span>
-                    <span>
-                      <span className="t">{c.grade}ねん {c.subjectKana}</span>
-                      <span className="s"><span className="mx-chip subj">{c.units.length}たんげん</span></span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-
         <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
         <p className="mx-sec-lead mx-reveal">「日」「野」「原」から うまれた 3にん。どの きょうかにも でて くるよ。</p>
         <div className="mx-grid mx-chars-grid">

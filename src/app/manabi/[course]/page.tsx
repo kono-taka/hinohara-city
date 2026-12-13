@@ -35,7 +35,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         <div className="mx-hero-shape b" />
         <div className="mx-hero-shape c" />
         <div className="mx-wrap">
-          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{name}</span></nav>
+          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href={`/manabi/nen/${c.grade}`}>{c.grade}ねんせい</Link><span>›</span><span>{c.subjectKana}</span></nav>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>
             <h1 className="mx-in">{name}</h1>

@@ -1,0 +1,69 @@
+/* 学年の 入口(GradePicker と /manabi/nen/[g])。.mx の 中だけ */
+.mx .gr-1 { --g: #ff5a4e; --g-deep: #d93a2f; }
+.mx .gr-2 { --g: #ff9f1c; --g-deep: #d97f00; }
+.mx .gr-3 { --g: #16a34a; --g-deep: #0f7f38; }
+.mx .gr-4 { --g: #14b8a6; --g-deep: #0b8f81; }
+.mx .gr-5 { --g: #3a5bff; --g-deep: #2440d4; }
+.mx .gr-6 { --g: #8b5cf6; --g-deep: #6a3be0; }
+
+.mx .gr-lead { margin-top: 24px !important; font-size: 16px !important; }
+.mx .gr-ask { font-weight: 900; font-size: 15px; color: var(--mx-ink-2); margin: 24px 0 10px; letter-spacing: 0.04em; }
+.mx .gr-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+.mx .gr-tile {
+  position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "n t" "s s"; align-items: baseline; column-gap: 4px;
+  padding: 12px 14px 12px; min-height: 84px; border-radius: 22px; text-decoration: none;
+  background: #fff; color: var(--mx-ink); box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--g) 30%, #e8e4da), 0 6px 16px -10px var(--g);
+  border: 2px solid color-mix(in srgb, var(--g) 28%, transparent);
+  transition: transform var(--mx-dur-2) var(--mx-ease-spring), background var(--mx-dur-2), box-shadow var(--mx-dur-2);
+  -webkit-tap-highlight-color: transparent;
+}
+.mx .gr-tile .n { grid-area: n; font-size: 46px; line-height: 0.9; font-weight: 900; color: var(--g); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.mx .gr-tile .t { grid-area: t; font-weight: 900; font-size: 15px; }
+.mx .gr-tile .s { grid-area: s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; font-weight: 700; color: var(--mx-ink-3); align-self: start; line-height: 1.4; margin-top: 2px; }
+.mx .gr-tile:hover { transform: translateY(-3px); }
+.mx .gr-tile:active { transform: translateY(2px) scale(0.97); box-shadow: inset 0 -1px 0 var(--g-deep); }
+.mx .gr-tile.on { background: var(--g); border-color: var(--g); box-shadow: inset 0 -4px 0 var(--g-deep); color: #fff; }
+.mx .gr-tile.on .n, .mx .gr-tile.on .s { color: #fff; }
+.mx .gr-tile:focus-visible { outline: 3px solid var(--g); outline-offset: 3px; }
+
+.mx .gr-pick.compact { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 640px; gap: 8px; }
+.mx .gr-pick.compact .gr-tile { min-height: 0; padding: 8px 6px; grid-template-columns: 1fr; grid-template-areas: "n" "t"; justify-items: center; text-align: center; border-radius: 16px; }
+.mx .gr-pick.compact .gr-tile .n { font-size: 28px; }
+.mx .gr-pick.compact .gr-tile .t { font-size: 11px; }
+
+.mx .gr-home-more { margin-top: 18px; font-weight: 900; font-size: 15px; }
+.mx .gr-home-more a { color: var(--mx-ink-2); text-underline-offset: 4px; }
+
+/* 学年ページ */
+.mx .gr-hero { background: var(--g); color: #fff; }
+.mx .gr-hero .mx-crumb a { color: #fff; }
+.mx .gr-hero h1 { display: flex; align-items: baseline; gap: 10px; }
+.mx .gr-hero h1 .n { font-size: 1.6em; line-height: 1; }
+.mx .gr-hero .gr-pick { margin-top: 20px; }
+.mx .gr-hero .gr-tile { background: rgba(255, 255, 255, 0.16); border-color: transparent; box-shadow: none; color: #fff; }
+.mx .gr-hero .gr-tile .n { color: #fff; }
+.mx .gr-hero .gr-tile.on { background: #fff; color: var(--mx-ink); }
+.mx .gr-hero .gr-tile.on .n { color: var(--g); }
+
+.mx .mx-subject.soon .icon { background: var(--mx-sunken); }
+.mx .gr-mark { font-weight: 900; font-size: 28px; color: var(--mx-ink-3); line-height: 1; }
+.mx .gr-soon { color: var(--mx-ink-3); }
+.mx .gr-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.mx .gr-word { display: flex; align-items: center; gap: 16px; }
+.mx .gr-word .big { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; font-size: 34px; font-weight: 900; color: #fff; background: var(--g); box-shadow: inset 0 -4px 0 var(--g-deep); flex: none; }
+.mx .gr-word h3 { font-size: 19px; }
+.mx .gr-word p { margin: 4px 0 0; font-size: 14px; color: var(--mx-ink-2); }
+
+@media (max-width: 720px) {
+  .mx .gr-pick { max-width: none; gap: 8px; }
+  .mx .gr-tile { min-height: 76px; padding: 10px 10px; border-radius: 18px; }
+  .mx .gr-tile .n { font-size: 38px; }
+  .mx .gr-tile .t { font-size: 13px; }
+  .mx .gr-pick.compact { gap: 6px; }
+  .mx .gr-pick.compact .gr-tile .n { font-size: 24px; }
+  .mx .gr-pick.compact .gr-tile .t { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx .gr-tile { transition: none; }
+}
+.mx .gr-lead { word-break: auto-phrase; }
