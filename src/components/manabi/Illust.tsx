@@ -14,7 +14,7 @@ import { characterInner, type CharacterId } from "@/lib/hinopon/art";
 const INK = "#1e2246";
 /** なかまたちの絵は -1〜49 の範囲に描かれているので、48の枠に縮めて入れる */
 const chara = (id: CharacterId) => (
-  <g transform="translate(0.96 0.96) scale(0.96)" dangerouslySetInnerHTML={{ __html: characterInner(id, "normal", INK) }} />
+  <g transform="translate(0.96 0.96) scale(0.96)" dangerouslySetInnerHTML={{ __html: characterInner(id, "normal") }} />
 );
 const st = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 

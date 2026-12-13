@@ -12,7 +12,7 @@ for (const id of CHARACTER_IDS) {
     const svg = characterSvgFile(id, face);
     await writeFile(new URL(`${id}-${face}.svg`, out), svg);
     if (face === "normal") {
-      await sharp(Buffer.from(characterSvgFile(id, face, undefined, 512))).png().toFile(new URL(`${id}-normal.png`, out).pathname);
+      await sharp(Buffer.from(characterSvgFile(id, face, 512))).png().toFile(new URL(`${id}-normal.png`, out).pathname);
     }
   }
 }

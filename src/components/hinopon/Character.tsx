@@ -1,4 +1,4 @@
-import { characterInner, DEFAULT_INK, type CharacterId, type Face } from "@/lib/hinopon/art";
+import { characterInner, type CharacterId, type Face } from "@/lib/hinopon/art";
 import { byId } from "@/lib/hinopon/characters";
 import "./hinopon.css";
 
@@ -6,13 +6,12 @@ export type Motion = "none" | "idle" | "hop" | "tilt";
 
 /**
  * ひのぽんと なかまたち。どのサイトでもこの部品で出す。
- * ink はそのサイトの文字色。motion は hinopon.css のきまり(動きを減らす設定では止まる)。
+ * 線の色はキャラクターごとに決まっている(art.ts の LINE)。motion は hinopon.css のきまり(動きを減らす設定では止まる)。
  */
 export default function Character({
   id,
   face = "normal",
   size = 96,
-  ink = DEFAULT_INK,
   motion = "idle",
   label,
   className = "",
@@ -20,7 +19,6 @@ export default function Character({
   id: CharacterId;
   face?: Face;
   size?: number;
-  ink?: string;
   motion?: Motion;
   /** 読み上げ用。飾りとして使うときは "" を渡す */
   label?: string;
@@ -36,7 +34,7 @@ export default function Character({
       role={name ? "img" : undefined}
       aria-label={name || undefined}
       aria-hidden={name ? undefined : true}
-      dangerouslySetInnerHTML={{ __html: characterInner(id, face, ink) }}
+      dangerouslySetInnerHTML={{ __html: characterInner(id, face) }}
     />
   );
 }

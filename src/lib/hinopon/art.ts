@@ -1,8 +1,8 @@
 /*
  * ひのぽんと なかまたち の絵(SVG)。ここが唯一の原本です。
  *
- * - 48×48 の格子に描く。線の太さ 2.5、角と線の端は丸。
- * - 線の色(ink)は、使うサイトの文字色に合わせて渡す(まなび #1e2246 / コモンズ #13211c)。既定はこげ茶。
+ * - 48×48 の格子に描く。線の太さ 2.2、角と線の端は丸。
+ * - 輪郭の線は黒にせず、キャラクターごとの色を深くした色(LINE)。目と口だけ EYE。どのサイトでも同じ色。
  * - React でも、静的な .svg ファイルでも同じ絵になるよう、文字列で組み立てる(依存なし)。
  * - 見本とルール: /hinopon
  */
@@ -13,7 +13,17 @@ export type Face = "normal" | "happy" | "think" | "surprise";
 export const CHARACTER_IDS: CharacterId[] = ["hinopon", "noppy", "harasensei", "kurumisensei"];
 export const FACES: Face[] = ["normal", "happy", "think", "surprise"];
 
-export const DEFAULT_INK = "#3a2a20";
+/**
+ * 線の色。黒は暗く重く見えるので使わない。
+ * 輪郭は、そのキャラクターの色を深くした色(色トレス)。目・口だけ やわらかい こげ茶でしめる。
+ */
+export const LINE: Record<CharacterId, string> = {
+  hinopon: "#a2581c",
+  noppy: "#2f7d58",
+  harasensei: "#71502f",
+  kurumisensei: "#56637c",
+};
+export const EYE = "#3d302b";
 
 /** キャラクターごとの色。ページの色見本と絵の両方がここを使う。 */
 export const PALETTE = {
@@ -24,9 +34,9 @@ export const PALETTE = {
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
 } as const;
 
-type Opt = { ink: string };
+type Opt = { ink: string; eye: string };
 
-const stroke = (ink: string, w = 2.5) => `stroke="${ink}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const stroke = (ink: string, w = 2.2) => `stroke="${ink}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 
 /* ---------- 顔のパーツ(全員で共通のきまり) ---------- */
 
@@ -67,7 +77,7 @@ const shine = (d: string) => `<path d="${d}" fill="none" stroke="#fff" stroke-wi
 
 /* ---------- 一人ずつ ---------- */
 
-function hinopon(face: Face, { ink }: Opt) {
+function hinopon(face: Face, { ink, eye }: Opt) {
   const c = PALETTE.hinopon;
   const s = stroke(ink);
   return [
@@ -92,12 +102,12 @@ function hinopon(face: Face, { ink }: Opt) {
     shine("M13.6 17C14.6 13.2 17.4 10.6 20.6 10"),
     // かお
     cheeks(14.4, 33.6, 23.2),
-    eyes(face, ink, 18.8, 29.2, 19.4),
-    mouth(face, ink, 24, 22.8),
+    eyes(face, eye, 18.8, 29.2, 19.4),
+    mouth(face, eye, 24, 22.8),
   ].join("");
 }
 
-function noppy(face: Face, { ink }: Opt) {
+function noppy(face: Face, { ink, eye }: Opt) {
   const c = PALETTE.noppy;
   const s = stroke(ink);
   return [
@@ -127,32 +137,32 @@ function noppy(face: Face, { ink }: Opt) {
     `<ellipse cx="24" cy="18.8" rx="12.6" ry="11" fill="${c.body}" ${s}/>`,
     shine("M14.2 16.2C15.2 12.8 17.6 10.4 20.8 9.8"),
     cheeks(14.8, 33.2, 24.2),
-    eyes(face, ink, 18.8, 29.2, 20.8, 2.4),
-    mouth(face, ink, 24, 23.8),
+    eyes(face, eye, 18.8, 29.2, 20.8, 2.4),
+    mouth(face, eye, 24, 23.8),
   ].join("");
 }
 
-function harasensei(face: Face, { ink }: Opt) {
+function harasensei(face: Face, { ink, eye }: Opt) {
   const c = PALETTE.harasensei;
   const s = stroke(ink);
   // ふくろうの目は白い円の中に黒目
   let pupils: string;
   if (face === "happy") {
-    const arc = (x: number) => `<path d="M${x - 2.4} 23Q${x} 20 ${x + 2.4} 23" fill="none" ${stroke(ink, 2.2)}/>`;
+    const arc = (x: number) => `<path d="M${x - 2.4} 23Q${x} 20 ${x + 2.4} 23" fill="none" ${stroke(eye, 2.2)}/>`;
     pupils = arc(18.5) + arc(29.5);
   } else {
     const r = face === "surprise" ? 1.6 : 2.1;
     const ox = face === "think" ? 0.9 : 0;
     const oy = face === "think" ? -1 : 0.5;
     const one = (x: number) =>
-      `<circle cx="${x + ox}" cy="${22 + oy}" r="${r}" fill="${ink}"/><circle cx="${x + ox + 0.7}" cy="${21.2 + oy}" r="0.7" fill="#fff"/>`;
+      `<circle cx="${x + ox}" cy="${22 + oy}" r="${r}" fill="${eye}"/><circle cx="${x + ox + 0.7}" cy="${21.2 + oy}" r="0.7" fill="#fff"/>`;
     pupils = `<g class="hp-eyes">${one(18.5)}${one(29.5)}</g>`;
   }
   const beak =
     face === "happy" || face === "surprise"
-      ? `<path d="M22 27h4l-2 3.4z" fill="${c.beak}" ${stroke(ink, 1.6)}/><path d="M22.6 27.2h2.8" stroke="${ink}" stroke-width="1.2" stroke-linecap="round"/>`
+      ? `<path d="M22 27h4l-2 3.4z" fill="${c.beak}" ${stroke(ink, 1.6)}/><path d="M22.6 27.2h2.8" stroke="${eye}" stroke-width="1.2" stroke-linecap="round"/>`
       : `<path d="M22 27h4l-2 3z" fill="${c.beak}" ${stroke(ink, 1.6)}/>`;
-  const brow = face === "think" ? `<path d="M26.6 15.6q3 -1.8 5.8 0" fill="none" ${stroke(ink, 1.8)}/>` : "";
+  const brow = face === "think" ? `<path d="M26.6 15.6q3 -1.8 5.8 0" fill="none" ${stroke(eye, 1.8)}/>` : "";
   return [
     `<ellipse cx="19" cy="43" rx="2.8" ry="1.7" fill="${c.beak}" ${stroke(ink, 2)}/>`,
     `<ellipse cx="29" cy="43" rx="2.8" ry="1.7" fill="${c.beak}" ${stroke(ink, 2)}/>`,
@@ -171,7 +181,7 @@ function harasensei(face: Face, { ink }: Opt) {
   ].join("");
 }
 
-function kurumisensei(face: Face, { ink }: Opt) {
+function kurumisensei(face: Face, { ink, eye }: Opt) {
   const c = PALETTE.kurumisensei;
   const s = stroke(ink);
   return [
@@ -202,22 +212,22 @@ function kurumisensei(face: Face, { ink }: Opt) {
     `<circle cx="22" cy="30.4" r="1.5" fill="${c.bow}" ${stroke(ink, 1.6)}/>`,
     // かお
     cheeks(13.6, 30.4, 23.4),
-    eyes(face, ink, 17.4, 26.6, 19.2, 2.2),
-    `<ellipse cx="22" cy="21.9" rx="1.4" ry="1" fill="${ink}"/>`,
+    eyes(face, eye, 17.4, 26.6, 19.2, 2.2),
+    `<ellipse cx="22" cy="21.9" rx="1.4" ry="1" fill="${eye}"/>`,
     face === "normal"
-      ? `<path d="M19.8 23.4q1.1 1.4 2.2 0q1.1 1.4 2.2 0" fill="none" ${stroke(ink, 1.6)}/>`
-      : mouth(face, ink, 22, 23.6),
+      ? `<path d="M19.8 23.4q1.1 1.4 2.2 0q1.1 1.4 2.2 0" fill="none" ${stroke(eye, 1.6)}/>`
+      : mouth(face, eye, 22, 23.6),
   ].join("");
 }
 
 const DRAW: Record<CharacterId, (face: Face, o: Opt) => string> = { hinopon, noppy, harasensei, kurumisensei };
 
 /** <svg> の中身だけ(viewBox 0 0 48 48 に入れて使う) */
-export function characterInner(id: CharacterId, face: Face = "normal", ink: string = DEFAULT_INK): string {
-  return DRAW[id](face, { ink });
+export function characterInner(id: CharacterId, face: Face = "normal"): string {
+  return DRAW[id](face, { ink: LINE[id], eye: EYE });
 }
 
 /** そのまま保存できる .svg ファイルの中身 */
-export function characterSvgFile(id: CharacterId, face: Face = "normal", ink: string = DEFAULT_INK, size = 480): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 50 50" width="${size}" height="${size}">${characterInner(id, face, ink)}</svg>\n`;
+export function characterSvgFile(id: CharacterId, face: Face = "normal", size = 480): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 50 50" width="${size}" height="${size}">${characterInner(id, face)}</svg>\n`;
 }
