@@ -156,3 +156,14 @@
 .cm-crop__box::after { top: 33.33%; bottom: 33.33%; border-left: 0; border-right: 0; }
 .cm-crop__box:focus-visible { outline: 3px solid var(--cm-forest-500); }
 .cm-crop__handle { position: absolute; right: -12px; bottom: -12px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); cursor: nwse-resize; z-index: 1; }
+
+/* 写真の背景を消す */
+.cm-cutout { position: relative; border-radius: 14px; overflow: hidden; background: var(--cm-surface-2); display: grid; place-items: center; min-height: 220px; }
+.cm-cutout img { display: block; max-width: 100%; max-height: 60vh; object-fit: contain; transition: opacity var(--cm-dur-move, 400ms), filter var(--cm-dur-move, 400ms); }
+.cm-cutout img.is-before { opacity: 0.55; filter: saturate(0.6); }
+.cm-cutout img.is-clear { background: repeating-conic-gradient(#e6e9e4 0% 25%, #ffffff 0% 50%) 0 0 / 20px 20px; animation: cm-pop var(--cm-dur-move, 400ms) var(--cm-ease-spring, ease); }
+.cm-cutout__busy { position: absolute; inset: auto 12px 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.92); font-size: 13.5px; color: var(--cm-ink-2); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+.cm-cutout__busy b { font-variant-numeric: tabular-nums; margin-left: auto; }
+.cm-spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--cm-forest-100, #d6e8e0); border-top-color: var(--cm-forest-500); animation: cm-spin 0.9s linear infinite; }
+@keyframes cm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cm-spinner { animation-duration: 2.5s; } }

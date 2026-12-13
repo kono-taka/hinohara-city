@@ -47,6 +47,11 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、「JPEG（.jpg）」を選びます。つぎに、写真を入れて「保存」を押します。名前の最後が「.jpg」になっていれば、そのまま出せます。" },
     { who: "hinopon", face: "happy", text: "何枚でもまとめてできるのが助かるぽん!" },
   ],
+  haikei: [
+    { who: "hinopon", face: "think", text: "直売所のびわの写真、うしろがごちゃごちゃしてるぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、「人や物（写真）」を選んで写真を入れます。つぎに、残ったびわのふちが欠けていないかを確かめてから保存します。背景がすっきりした場所で撮ると、きれいに消えやすくなります。" },
+    { who: "hinopon", face: "happy", text: "チラシに貼るのが楽しみだぽん!" },
+  ],
   kirinuki: [
     { who: "hinopon", face: "think", text: "写真のはしっこに、となりの人が写っちゃったぽん。" },
     { who: "kurumisensei", face: "normal", text: "まず、写真を入れて、残したい範囲に枠を動かします。つぎに、右下の丸で大きさを合わせて「この範囲で切り抜く」を押します。人に見せる写真は、ほかの人の顔が写っていないかも確かめましょう。" },
