@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
+import Diagram from "@/components/manabi/Diagram";
 import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
@@ -51,6 +52,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
         </div>,
       );
     } else if (b.t === "p") out.push(<p key={i}>{b.text}</p>);
+    else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
     else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal">{b.text}</div>);
     else if (b.t === "eq") out.push(<div key={i}><span className="mn-eq">{b.text}</span></div>);
     else if (b.t === "say")
