@@ -39,11 +39,11 @@ export function fitSize(w: number, h: number, longEdge: number): { w: number; h:
   return { w: Math.max(1, Math.round(w * r)), h: Math.max(1, Math.round(h * r)) };
 }
 
-/** 書き出したファイル名（もとの名前に「_小」を付け、拡張子を形式に合わせる） */
-export function outName(name: string, fmt: OutFormat): string {
+/** 書き出したファイル名（もとの名前に「_小」などを付け、拡張子を形式に合わせる） */
+export function outName(name: string, fmt: OutFormat, suffix = "_小"): string {
   const base = name.replace(/\.[^.]+$/, "") || "photo";
   const ext = fmt === "jpeg" ? "jpg" : fmt;
-  return `${base}_小.${ext}`;
+  return `${base}${suffix}.${ext}`;
 }
 
 /** 画質の候補（上限KBに収まるまで、高い順に試す） */

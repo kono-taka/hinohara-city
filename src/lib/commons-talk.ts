@@ -42,6 +42,16 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、申請先が決めている容量の上限を確かめましょう。つぎに、このツールでその数字を選んでから、写真を入れます。上限に収まるように、大きさと画質を少しずつ下げて書き出します。" },
     { who: "hinopon", face: "happy", text: "撮った場所の情報も消えるなら、安心だぽん!" },
   ],
+  keishiki: [
+    { who: "hinopon", face: "think", text: "「JPEGで出してください」って書いてあるけど、ぼくの写真はHEICだぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、「JPEG（.jpg）」を選びます。つぎに、写真を入れて「保存」を押します。名前の最後が「.jpg」になっていれば、そのまま出せます。" },
+    { who: "hinopon", face: "happy", text: "何枚でもまとめてできるのが助かるぽん!" },
+  ],
+  qr: [
+    { who: "hinopon", face: "think", text: "直売所のチラシに、お店のページを載せたいぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、ページのアドレスを入れます。つぎに、できたQRコードを保存してチラシに貼ります。印刷する前に、ご自分のスマートフォンで読み取れるかを確かめておきましょう。" },
+    { who: "hinopon", face: "happy", text: "来た人のWi-Fiも、これで案内できるぽん!" },
+  ],
   invoice: [
     { who: "hinopon", face: "think", text: "請求書って、なにを書けばいいぽん?" },
     { who: "kurumisensei", face: "normal", text: "まず、だれに・なにを・いくらで、を書きます。つぎに、インボイスの登録をしている方は、登録番号と税率ごとの消費税も書きます。「見本を入れる」を押すと、全体の形がつかめます。" },

@@ -120,3 +120,9 @@
 .cm-photos__info > b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cm-photos__info small { font-size: 13px; color: var(--cm-ink-2); font-variant-numeric: tabular-nums; }
 .cm-photos .is-error { color: var(--cm-berry-500, #c0392b); }
+
+/* QRコードをつくる */
+.cm-qr { width: min(100%, 280px); margin: 4px auto 0; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--cm-line); animation: cm-pop var(--cm-dur-move, 400ms) var(--cm-ease-spring, ease); }
+.cm-qr svg { display: block; width: 100%; height: 100%; }
+.cm-qr__payload { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: var(--cm-ink-2); overflow-wrap: anywhere; }
+.cm-note.is-error { color: var(--cm-berry-500, #c0392b); }
