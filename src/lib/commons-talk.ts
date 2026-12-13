@@ -39,7 +39,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   ],
   shashin: [
     { who: "hinopon", face: "think", text: "申請に写真を出したら、大きすぎるって言われたぽん。" },
-    { who: "kurumisensei", face: "normal", text: "まず、申請先が決めている容量の上限を確かめましょう。つぎに、このツールで使いみちを選んで写真を入れます。スマートフォンの写真は数MBあることが多いので、たいていは1MB以下に収まります。" },
+    { who: "kurumisensei", face: "normal", text: "まず、申請先が決めている容量の上限を確かめましょう。つぎに、このツールでその数字を選んでから、写真を入れます。上限に収まるように、大きさと画質を少しずつ下げて書き出します。" },
     { who: "hinopon", face: "happy", text: "撮った場所の情報も消えるなら、安心だぽん!" },
   ],
   invoice: [

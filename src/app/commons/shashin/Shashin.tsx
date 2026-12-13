@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/commons/Icon";
 import { Choice, useStored } from "@/components/commons/Fields";
-import { PRESETS, QUALITY_STEPS, fitSize, formatBytes, outName, type OutFormat, type Purpose } from "@/lib/shashin";
+import { SIZE_CHOICES, QUALITY_STEPS, autoEdge, fitSize, formatBytes, outName, toKB, type OutFormat } from "@/lib/shashin";
 
-type Settings = { purpose: Purpose; longEdge: number; maxKB: number; format: OutFormat };
-const INITIAL: Settings = { purpose: "shinsei", longEdge: 1600, maxKB: 1024, format: "jpeg" };
+/** size は SIZE_CHOICES の KB（文字列）か "other"。longEdge は0なら容量に合わせておまかせ */
+type Settings = { size: string; otherValue: string; otherUnit: "KB" | "MB"; longEdge: number; format: OutFormat };
+const INITIAL: Settings = { size: "1024", otherValue: "", otherUnit: "KB", longEdge: 0, format: "jpeg" };
 
 type Item = {
   id: string; name: string; before: number;
@@ -21,7 +22,7 @@ async function encode(file: File, s: { longEdge: number; maxKB: number; format: 
   const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
   let edge = s.longEdge;
   let last: { blob: Blob; w: number; h: number } | null = null;
-  for (let round = 0; round < 4; round++) {
+  for (let round = 0; round < 8; round++) {
     const { w, h } = fitSize(bmp.width, bmp.height, edge);
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
@@ -43,66 +44,96 @@ async function encode(file: File, s: { longEdge: number; maxKB: number; format: 
 }
 
 export default function Shashin() {
-  const [s, setS] = useStored<Settings>("hinohara-shashin-v1", INITIAL);
+  const [s, setS] = useStored<Settings>("hinohara-shashin-v2", INITIAL);
   const [items, setItems] = useState<Item[]>([]);
   const [drag, setDrag] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const urls = useRef<string[]>([]);
   useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
-  const eff = s.purpose === "custom" ? s : { ...s, ...PRESETS[s.purpose], format: "jpeg" as OutFormat };
+  const maxKB = s.size === "other" ? toKB(s.otherValue, s.otherUnit) : Number(s.size);
+  const eff = { maxKB, longEdge: s.longEdge || autoEdge(maxKB) || 1600, format: s.format };
 
-  async function add(files: FileList | File[]) {
-    const list = Array.from(files).filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
-    for (const f of list) {
-      const id = `${Date.now()}-${Math.random()}`;
-      setItems((p) => [{ id, name: f.name, before: f.size, status: "work" }, ...p]);
+  const files = useRef(new Map<string, File>());
+  const gen = useRef(0);
+
+  async function run(list: { id: string; f: File }[], g: number) {
+    for (const { id, f } of list) {
       try {
         const r = await encode(f, eff);
+        if (g !== gen.current) return; // 途中で容量を変えたら、古い結果は使わない
         const url = URL.createObjectURL(r.blob);
         urls.current.push(url);
         setItems((p) => p.map((it) => it.id === id ? { ...it, status: "done", after: r.blob.size, w: r.w, h: r.h, url, outName: outName(f.name, eff.format), over: r.over } : it));
       } catch {
+        if (g !== gen.current) return;
         setItems((p) => p.map((it) => it.id === id ? { ...it, status: "error" } : it));
       }
     }
   }
 
+  function add(input: FileList | File[]) {
+    const list = Array.from(input)
+      .filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name))
+      .map((f) => ({ id: `${Date.now()}-${Math.random()}`, f }));
+    list.forEach(({ id, f }) => files.current.set(id, f));
+    setItems((p) => [...list.map(({ id, f }) => ({ id, name: f.name, before: f.size, status: "work" as const })).reverse(), ...p]);
+    run(list, gen.current);
+  }
+
+  // 容量や大きさを変えたら、入れてある写真を作り直す
+  const key = `${eff.maxKB}-${eff.longEdge}-${eff.format}`;
+  const lastKey = useRef(key);
+  useEffect(() => {
+    if (lastKey.current === key) return;
+    lastKey.current = key;
+    const list = Array.from(files.current, ([id, f]) => ({ id, f }));
+    if (list.length === 0) return;
+    const g = ++gen.current;
+    setItems((p) => p.map((it) => ({ ...it, status: "work" as const })));
+    run(list.reverse(), g);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
   return (
     <div className="cm-app"><div className="cm-tool">
       <div className="cm-tool__form">
         <section className="cm-card">
-          <div className="cm-card__head"><h2 className="cm-card__title">使いみち</h2></div>
+          <div className="cm-card__head"><h2 className="cm-card__title">容量</h2></div>
           <div className="cm-card__body">
-            <Choice label="何に使いますか" value={s.purpose}
-              options={[["shinsei", PRESETS.shinsei.label], ["mail", PRESETS.mail.label], ["small", PRESETS.small.label], ["custom", "自分で決める"]]}
-              onChange={(x) => setS((p) => ({ ...p, purpose: x }))} />
-            <p className="cm-note" style={{ marginTop: 10 }}>
-              {s.purpose === "custom" ? "大きさと上限を自分で決めます。" : `${PRESETS[s.purpose].note}のJPEGにします。申請先に決まりがあるときは「自分で決める」を選んでください。`}
-            </p>
-            {s.purpose === "custom" && (
-              <div className="cm-collapse__body" style={{ display: "grid", gap: 20, paddingTop: 16 }}>
-                <div className="cm-grid">
-                  <label className="cm-field">
-                    <span className="cm-field__label">長い辺の大きさ</span>
-                    <span className="cm-input-wrap">
-                      <input className="cm-input cm-input--num" inputMode="numeric" value={s.longEdge || ""} placeholder="0" onChange={(e) => setS((p) => ({ ...p, longEdge: Number(e.target.value.replace(/\D/g, "")) || 0 }))} />
-                      <span className="cm-input-wrap__unit">ピクセル</span>
-                    </span>
-                    <span className="cm-field__note">0なら大きさは変えません</span>
-                  </label>
-                  <label className="cm-field">
-                    <span className="cm-field__label">ファイルの上限</span>
-                    <span className="cm-input-wrap">
-                      <input className="cm-input cm-input--num" inputMode="numeric" value={s.maxKB || ""} placeholder="0" onChange={(e) => setS((p) => ({ ...p, maxKB: Number(e.target.value.replace(/\D/g, "")) || 0 }))} />
-                      <span className="cm-input-wrap__unit">KB</span>
-                    </span>
-                    <span className="cm-field__note">1MB＝1024KB。0なら上限なし</span>
-                  </label>
-                </div>
-                <Choice label="保存する形式" value={s.format} options={[["jpeg", "JPEG（写真向け）"], ["png", "PNG（図や文字向け）"], ["webp", "WebP"]]} onChange={(x) => setS((p) => ({ ...p, format: x }))} />
+            <Choice label="何KB以下にしますか" value={s.size}
+              options={[...SIZE_CHOICES.map((c) => [String(c.kb), c.label] as [string, string]), ["other", "数字を入れる"]]}
+              onChange={(x) => setS((p) => ({ ...p, size: x }))} />
+            {s.size === "other" && (
+              <div className="cm-grid" style={{ marginTop: 16 }}>
+                <label className="cm-field">
+                  <span className="cm-field__label">ファイルの上限</span>
+                  <span className="cm-input-wrap">
+                    <input className="cm-input cm-input--num" inputMode="decimal" value={s.otherValue} placeholder="例：150" autoFocus onChange={(e) => setS((p) => ({ ...p, otherValue: e.target.value }))} />
+                    <span className="cm-input-wrap__unit">{s.otherUnit}</span>
+                  </span>
+                  <span className="cm-field__note">{maxKB ? `${formatBytes(maxKB * 1024)}以下にします` : "数字を入れてください"}</span>
+                </label>
+                <Choice label="単位" value={s.otherUnit} options={[["KB", "KB"], ["MB", "MB"]]} onChange={(x) => setS((p) => ({ ...p, otherUnit: x }))} />
               </div>
             )}
+            <p className="cm-note" style={{ marginTop: 12 }}>
+              申請先に「〇〇KB以下」などの決まりがあるときは、その数字を選んでください。目安は、オンライン申請の多くが1MB、メールやLINEで送るなら500KBです。1MBは1024KBです。
+            </p>
+            <details className="cm-collapse">
+              <summary>大きさと形式を変える</summary>
+              <div style={{ display: "grid", gap: 20, paddingTop: 16 }}>
+                <label className="cm-field">
+                  <span className="cm-field__label">長い辺の大きさ</span>
+                  <span className="cm-input-wrap">
+                    <input className="cm-input cm-input--num" inputMode="numeric" value={s.longEdge || ""} placeholder={String(autoEdge(maxKB) || 1600)} onChange={(e) => setS((p) => ({ ...p, longEdge: Number(e.target.value.normalize("NFKC").replace(/\D/g, "")) || 0 }))} />
+                    <span className="cm-input-wrap__unit">ピクセル</span>
+                  </span>
+                  <span className="cm-field__note">空欄なら、容量に合わせて決めます（いまは{autoEdge(maxKB) || 1600}ピクセル）。容量に収まらないときは、さらに小さくします</span>
+                </label>
+                <Choice label="保存する形式" value={s.format} options={[["jpeg", "JPEG（写真向け）"], ["png", "PNG（図や文字向け）"], ["webp", "WebP"]]} onChange={(x) => setS((p) => ({ ...p, format: x }))} />
+              </div>
+            </details>
           </div>
         </section>
         <section className="cm-card">
@@ -156,7 +187,7 @@ export default function Shashin() {
             )}
             {items.length > 0 && (
               <div className="cm-tool__bar">
-                <button type="button" className="cm-btn cm-btn--sm cm-btn--ghost" onClick={() => setItems([])}><Icon name="reset" />一覧を消す</button>
+                <button type="button" className="cm-btn cm-btn--sm cm-btn--ghost" onClick={() => { files.current.clear(); gen.current++; setItems([]); }}><Icon name="reset" />一覧を消す</button>
               </div>
             )}
           </div>
