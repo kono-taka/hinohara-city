@@ -141,7 +141,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "play", w: { k: "hide", n: 6, show: 4 } },
           { t: "p", text: "これからは、はこの 中{なか}に かくれた ●を、てんてんの ○で 書{か}くよ。" },
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "6は 4と 2" },
-          { t: "say", who: "harasensei", text: "てんてんの ○を ゆびで さして 数{かぞ}えよう。" },
+          { t: "say", who: "harasensei", text: "ほうほう、てんてんの ○を ゆびで さして 数{かぞ}えよう。" },
         ],
         check: q("7は 5と いくつ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
       },
