@@ -6,10 +6,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Who, { charName } from "@/components/manabi/Who";
 import { bun, plain } from "@/components/manabi/bun";
-import Play from "@/components/manabi/Play";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
-import Diagram from "@/components/manabi/Diagram";
 import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
 import UnitEnd from "@/components/manabi/UnitEnd";
@@ -17,11 +15,12 @@ import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
 import { WAKES } from "@/lib/manabi/wakes";
-import { Speak, Chars } from "@/components/manabi/Speak";
+import { bamenForUnit } from "@/lib/manabi/bamen";
+import "@/components/manabi/bamen.css";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
-import type { Block } from "@/lib/manabi/types";
+import Blocks from "@/components/manabi/Blocks";
 
 export const dynamicParams = false;
 
@@ -36,80 +35,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const f = findCourseUnit(course, unit);
   if (!f) return {};
   return { title: f.c.extra ? `${f.u.title}(${f.c.subjectKana})` : `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
-}
-
-function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
-  return (
-    <div className="mn-fig-item">
-      <div className="mn-fig"><Figure fig={b.fig} /></div>
-      {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
-    </div>
-  );
-}
-
-/* 文の 中の ● の 色は bun() が 図に あわせる */
-function Dot({ text }: { text: string }) {
-  return <>{bun(text)}</>;
-}
-
-/* となりあう 図は よこに ならべて、くらべやすく する */
-function Blocks({ blocks }: { blocks: Block[] }) {
-  const out: ReactNode[] = [];
-  for (let i = 0; i < blocks.length; i++) {
-    const b = blocks[i];
-    if (b.t === "fig") {
-      const run: Extract<Block, { t: "fig" }>[] = [];
-      while (i < blocks.length && blocks[i].t === "fig") run.push(blocks[i++] as Extract<Block, { t: "fig" }>);
-      i--;
-      out.push(
-        <div key={`f${i}`} className="mn-fig-row mx-reveal">
-          {run.map((f, j) => <FigItem key={j} b={f} />)}
-        </div>,
-      );
-    } else if (b.t === "p") out.push(<p key={i}><Dot text={b.text} /></p>);
-    else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
-    else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal"><Dot text={b.text} /></div>);
-    else if (b.t === "eq") out.push(<div key={i}><span className="mn-eq">{b.text}</span></div>);
-    else if (b.t === "say")
-      out.push(
-        <div key={i} className="mn-say mx-reveal">
-          <span className="who"><Who name={b.who} face={b.face} />{(b.name ?? charName(b.who)) && <small>{bun(b.name ?? charName(b.who))}</small>}</span>
-          <p><Dot text={b.text} /></p>
-        </div>,
-      );
-    else if (b.t === "play")
-      out.push(
-        <figure key={i} className="mn-play mx-reveal">
-          <Play w={b.w} />
-          {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
-        </figure>,
-      );
-    else if (b.t === "story")
-      out.push(
-        <article key={i} className="mn-story mx-reveal">
-          <header>
-            {b.title && <h3>{bun(b.title)}</h3>}
-            <Speak text={plain([b.title, ...b.lines].filter(Boolean).join("。"))} />
-          </header>
-          {b.lines.map((l, j) => <p key={j}>{bun(l)}</p>)}
-          {b.by && <p className="by">{bun(b.by)}</p>}
-        </article>,
-      );
-    else if (b.t === "chars")
-      out.push(
-        <div key={i} className="mx-reveal">
-          <Chars chars={b.chars} />
-          {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
-        </div>,
-      );
-    else if (b.t === "try")
-      out.push(
-        <ol key={i} className="mn-try mx-reveal">
-          {b.steps.map((st, j) => <li key={j}>{st}</li>)}
-        </ol>,
-      );
-  }
-  return <>{out}</>;
 }
 
 function SecHead({ id, icon, title }: { id: string; icon: IllustName; title: ReactNode }) {
@@ -160,6 +85,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   ];
 
   const hook = HOOKS[`${c.slug}/${u.slug}`];
+  const scenes = bamenForUnit(`${c.slug}/${u.slug}`);
 
   return (
     <main className={`mx-s-${c.key}${level >= 3 ? " mx-kanji" : ""}`} data-g={level}>
@@ -243,6 +169,23 @@ export default async function UnitPage({ params }: { params: Params }) {
             <div className="mn-say mn-wow">
               <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
               <p>{bun(wake.wow)}</p>
+            </div>
+          </section>
+        )}
+
+        {scenes.length > 0 && (
+          <section className="mx-sec mx-kids mx-s-seikatsu">
+            <SecHead id="bamen" icon="home" title="この たんげんが でて くる ばめん" />
+            <div className="bm-list">
+              {scenes.map((b) => (
+                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
+                  <span className="ic"><Illust name={b.icon} size={44} /></span>
+                  <span>
+                    <small>{b.kisetsu}</small>
+                    <span className="t">{b.title}</span>
+                  </span>
+                </Link>
+              ))}
             </div>
           </section>
         )}

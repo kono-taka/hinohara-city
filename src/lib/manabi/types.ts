@@ -103,7 +103,12 @@ export type Block =
   /** やってみよう(からだや 手を うごかす かつどう。じゅんばんに) */
   | { t: "try"; steps: string[] }
   /** 図解・説明アニメーション(lib/manabi/diagram.ts) */
-  | { t: "diagram"; d: Diagram; caption?: string };
+  | { t: "diagram"; d: Diagram; caption?: string }
+  /**
+   * 写真(public/manabi/photo/ に 置く)。数える 問題に 使う ときは、写って いる 数を 人が 数えて 確かめてから 載せる。
+   * alt は 写って いる ものを そのまま 書く(答えの 数は 書かない)。w・h は 元の 画像の 大きさ(px)。
+   */
+  | { t: "photo"; src: string; alt: string; w: number; h: number; caption?: string };
 
 /** さわって ためす 図の しゅるい */
 export type PlayW =
@@ -279,4 +284,49 @@ export type Course = {
   /** 学習指導要領のコード → 内容 */
   cs: Record<string, string>;
   units: Unit[];
+};
+
+/* ---- ばめん(生活の 場面。docs/manabi-hensan.md 4.7) ---- */
+
+/** コマの 役: であう=まだ 習って いない(単元へ 行く)/つかう=習った ことを 使う/えらぶ=答えが 1つで ない 判断 */
+export type Yaku = "deau" | "tsukau" | "erabu";
+
+/** えらぶ コマ。どれを えらんでも 先へ 進める。えらぶと、その あとの ようすが 出る */
+export type Erabu = { q: string; options: { label: string; after: Block[] }[] };
+
+export type Koma = {
+  title: string;
+  body: Block[];
+  yaku: Yaku;
+  /** 教科タグ。「教科の slug:指導要領コード」(例: sansu1:A2a) */
+  tags: string[];
+  /** 力の タグ(lib/manabi/bamen.ts の CHIKARA) */
+  chikara?: string[];
+  /** 深める 先の 単元(例: sansu1/hikizan-1)。つかう=その 単元で 習った、であう=ここから その 単元へ 行く */
+  units: string[];
+  /** たしかめ(つかう コマ) */
+  check?: Exercise;
+  /** えらぶ コマの 問い */
+  erabu?: Erabu;
+};
+
+export type Bamen = {
+  slug: string;
+  /** 題(ふりがなを 出せない 所にも 出すので ひらがな) */
+  title: string;
+  grade: number;
+  /** 物語の 中の 時期 */
+  term: 1 | 2 | 3;
+  /** きせつの ひとこと(カードに 出す) */
+  kisetsu: string;
+  /** この 場面の「どう する?」 */
+  toi: string;
+  icon: IllustName;
+  koma: Koma[];
+  /** ふりかえり(さいごに 1〜2文) */
+  matome: Block[];
+  /** おうちの かた・先生へ */
+  home: string;
+  aim: string;
+  refs?: Ref[];
 };

@@ -404,6 +404,23 @@ export const illusts = {
       <circle cx={24} cy={24} r={6} fill="#ffd23f" {...st} />
     </g>
   ),
+  /* かるたの ふだ */
+  fuda: (
+    <g>
+      <rect x={10} y={5} width={28} height={38} rx={4} fill="#fff" {...st} />
+      <circle cx={18} cy={14} r={5} fill="#ff5a4e" />
+      <text x={18} y={18} textAnchor="middle" fontSize={9} fontWeight={900} fill="#fff">い</text>
+      <path d="M16 28h16M16 34h11" fill="none" stroke="#c9c4b8" strokeWidth={2.5} strokeLinecap="round" />
+    </g>
+  ),
+  /* 10円玉(ばめんの おつりで つかう) */
+  coin10: (
+    <g>
+      <circle cx={24} cy={24} r={19} fill="#c98a4b" {...st} />
+      <circle cx={24} cy={24} r={14} fill="none" stroke="#8a5a2b" strokeWidth={1.5} />
+      <text x={24} y={30} textAnchor="middle" fontSize={16} fontWeight={900} fill="#5c3a17">10</text>
+    </g>
+  ),
   candy: (
     <g>
       <path d="M14 24 4 16v16zM34 24l10-8v16z" fill="#ffd23f" {...st} />

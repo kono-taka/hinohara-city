@@ -1,0 +1,94 @@
+import type { ReactNode } from "react";
+import Who, { charName } from "./Who";
+import { bun, plain } from "./bun";
+import Play from "./Play";
+import Figure from "./Figure";
+import Diagram from "./Diagram";
+import { Speak, Chars } from "./Speak";
+import Image from "next/image";
+import type { Block } from "@/lib/manabi/types";
+
+/*
+ * 本文の かたまり(Block)を 描く。単元の ページと ばめんの ページで 同じ ものを 使う。
+ */
+function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
+  return (
+    <div className="mn-fig-item">
+      <div className="mn-fig"><Figure fig={b.fig} /></div>
+      {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
+    </div>
+  );
+}
+
+/* 文の 中の ● の 色は bun() が 図に あわせる */
+function Dot({ text }: { text: string }) {
+  return <>{bun(text)}</>;
+}
+
+/* となりあう 図は よこに ならべて、くらべやすく する */
+export default function Blocks({ blocks }: { blocks: Block[] }) {
+  const out: ReactNode[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.t === "fig") {
+      const run: Extract<Block, { t: "fig" }>[] = [];
+      while (i < blocks.length && blocks[i].t === "fig") run.push(blocks[i++] as Extract<Block, { t: "fig" }>);
+      i--;
+      out.push(
+        <div key={`f${i}`} className="mn-fig-row mx-reveal">
+          {run.map((f, j) => <FigItem key={j} b={f} />)}
+        </div>,
+      );
+    } else if (b.t === "p") out.push(<p key={i}><Dot text={b.text} /></p>);
+    else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
+    else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal"><Dot text={b.text} /></div>);
+    else if (b.t === "eq") out.push(<div key={i}><span className="mn-eq">{b.text}</span></div>);
+    else if (b.t === "say")
+      out.push(
+        <div key={i} className="mn-say mx-reveal">
+          <span className="who"><Who name={b.who} face={b.face} />{(b.name ?? charName(b.who)) && <small>{bun(b.name ?? charName(b.who))}</small>}</span>
+          <p><Dot text={b.text} /></p>
+        </div>,
+      );
+    else if (b.t === "play")
+      out.push(
+        <figure key={i} className="mn-play mx-reveal">
+          <Play w={b.w} />
+          {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
+        </figure>,
+      );
+    else if (b.t === "story")
+      out.push(
+        <article key={i} className="mn-story mx-reveal">
+          <header>
+            {b.title && <h3>{bun(b.title)}</h3>}
+            <Speak text={plain([b.title, ...b.lines].filter(Boolean).join("。"))} />
+          </header>
+          {b.lines.map((l, j) => <p key={j}>{bun(l)}</p>)}
+          {b.by && <p className="by">{bun(b.by)}</p>}
+        </article>,
+      );
+    else if (b.t === "chars")
+      out.push(
+        <div key={i} className="mx-reveal">
+          <Chars chars={b.chars} />
+          {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
+        </div>,
+      );
+    else if (b.t === "photo")
+      out.push(
+        <figure key={i} className="mn-photo mx-reveal">
+          <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" />
+          {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
+        </figure>,
+      );
+    else if (b.t === "try")
+      out.push(
+        <ol key={i} className="mn-try mx-reveal">
+          {b.steps.map((st, j) => <li key={j}>{st}</li>)}
+        </ol>,
+      );
+  }
+  return <>{out}</>;
+}
+

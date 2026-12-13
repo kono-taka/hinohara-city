@@ -12,7 +12,7 @@ import { StepCheck } from "./Practice";
  * おわりの 1もんが できたら まるが つき、「つぎへ」が 光る。まるは 端末に のこり、つぎに ひらいた ときも ついて いる。
  * 上の ばんごうで、すきな ステップに もどれる。?all=1 では ぜんぶ ならべる。
  */
-export default function Steps({ steps, id, after = "まとめへ" }: { steps: { title: string; body: React.ReactNode; check?: Exercise }[]; id?: string; after?: string }) {
+export default function Steps({ steps, id, after = "まとめへ", label = "ステップ" }: { steps: { title: string; body: React.ReactNode; check?: Exercise }[]; id?: string; after?: string; /** ばんごうの 前の ことば(ばめんでは「その」) */ label?: string }) {
   const [now, setNow] = useState<boolean[]>(() => steps.map(() => false));
   const [cur, setCur] = useState(0);
   const all = useShowAll();
@@ -53,7 +53,7 @@ export default function Steps({ steps, id, after = "まとめへ" }: { steps: { 
         <ol>
           {steps.map((s, i) => (
             <li key={i} className={`${done[i] ? "done" : ""} ${!all && i === cur ? "cur" : ""}`}>
-              <button type="button" onClick={() => (all ? document.getElementById(`step-${i + 1}`)?.scrollIntoView({ block: "start" }) : go(i))} aria-current={!all && i === cur ? "step" : undefined} aria-label={`ステップ ${i + 1}: ${plain(s.title)}${done[i] ? "(できた)" : ""}`}>
+              <button type="button" onClick={() => (all ? document.getElementById(`step-${i + 1}`)?.scrollIntoView({ block: "start" }) : go(i))} aria-current={!all && i === cur ? "step" : undefined} aria-label={`${label} ${i + 1}: ${plain(s.title)}${done[i] ? "(できた)" : ""}`}>
                 <span>{i + 1}</span>
               </button>
             </li>
@@ -68,7 +68,7 @@ export default function Steps({ steps, id, after = "まとめへ" }: { steps: { 
       {steps.map((s, i) => (
         <section key={i} id={`step-${i + 1}`} className={`mn-step ${done[i] ? "done" : ""}`} hidden={!all && i !== cur}>
           <header>
-            <span className="mn-step-n">ステップ {i + 1}</span>
+            <span className="mn-step-n">{label} {i + 1}</span>
             <h3>{bun(s.title)}</h3>
           </header>
           <div className="mn-step-body">{s.body}</div>

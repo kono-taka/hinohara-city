@@ -6,6 +6,9 @@ import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses } from "@/lib/manabi/courses";
 import { HASHIRA, startHere } from "@/lib/manabi/michi";
+import Blocks from "@/components/manabi/Blocks";
+import { MONOGATARI, bamenOf } from "@/lib/manabi/bamen";
+import "@/components/manabi/bamen.css";
 import GradePicker from "@/components/manabi/GradePicker";
 import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
 
@@ -42,6 +45,8 @@ export default async function GradePage({ params }: { params: Params }) {
   // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
   const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
   const full = open.length >= 5;
+  const mono = MONOGATARI[g];
+  const scenes = bamenOf(g);
   const soon = SUBJECTS[g].filter((s) => !open.some((c) => c.key === s.key)).length;
 
   const wordsBlock = (
@@ -85,7 +90,26 @@ export default async function GradePage({ params }: { params: Params }) {
       </section>
 
       <div className="mx-wrap">
-        <Resume under={open.map((c) => `/manabi/${c.slug}`)} />
+        <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
+        {mono && scenes.length > 0 && (
+          <section className="gr-mono mx-kids mx-reveal" id="monogatari">
+            <h2>{mono.title}</h2>
+            <Blocks blocks={mono.intro} />
+            <p className="gr-mono-lead">{bun(mono.lead)}</p>
+            <div className="bm-list">
+              {scenes.map((b) => (
+                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
+                  <span className="ic"><Illust name={b.icon} size={44} /></span>
+                  <span>
+                    <small>{b.kisetsu}</small>
+                    <span className="t">{b.title}</span>
+                    <span className="q">{b.toi}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         {open.length < 3 && wordsBlock}
         <h2 className="mx-sec-title mx-reveal">きょうか</h2>
         <div className="mx-grid subjects">
