@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "広報ひのはら" };
 
 const issues = [
@@ -77,7 +78,7 @@ export default function KohoPage() {
                 <div style={{ flexShrink: 0, display: "flex", flexDirection: "column", gap: 4, alignItems: "center" }}>
                   <a href={issue.pdf} target="_blank" rel="noopener noreferrer"
                      style={{ background: "#c0392b", color: "#fff", padding: "3px 10px", fontSize: 11, fontWeight: "bold", display: "block", textAlign: "center", borderRadius: 2, textDecoration: "none" }}>
-                    📄 PDF
+                    <Glyph name="doc" /> PDF
                   </a>
                   <span style={{ fontSize: 10, color: "#888", textAlign: "center" }}>{issue.date}</span>
                 </div>

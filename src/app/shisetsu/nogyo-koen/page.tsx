@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "農業公園（ひのはら農楽園）" };
 
 export default function Page() {
@@ -64,7 +65,7 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ・ご予約</strong>　農業公園「ひのはら農楽園」管理事務所　☎ 0100-88-8800<br />
+            <strong>お問い合わせ・ご予約</strong>　農業公園「ひのはら農楽園」管理事務所　<Glyph name="phone" /> 0100-88-8800<br />
             びわ狩り・落花生掘り・加工体験の団体予約は電話またはウェブフォームで。
           </div>
           <PageInfo department="農林課" tel="0100-88-1143（内線 143）" updated="令和6年4月1日" />

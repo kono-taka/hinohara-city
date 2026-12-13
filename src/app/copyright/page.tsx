@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "著作権について" };
 
 export default function CopyrightPage() {
@@ -32,7 +33,7 @@ export default function CopyrightPage() {
               <li>フレーム等を使用して本サイトのコンテンツを自サイトのコンテンツとして表示する場合</li>
               <li>本市の名誉・信用を傷つけるおそれのある場合</li>
             </ul>
-            <p style={{ fontSize: 13 }}>リンクを張る際に事前連絡は不要ですが、張っていただけた場合はお知らせいただけると幸いです（広報情報課 ☎0100-88-1113）。</p>
+            <p style={{ fontSize: 13 }}>リンクを張る際に事前連絡は不要ですが、張っていただけた場合はお知らせいただけると幸いです（広報情報課 <Glyph name="phone" />0100-88-1113）。</p>
           </div>
 
           <div className="content-box">
@@ -55,7 +56,7 @@ export default function CopyrightPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>総務課 広報情報係</td></tr>
-                <tr><th>電話</th><td>☎0100-88-1113</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1113</td></tr>
                 <tr><th>メール</th><td>somu@city.hinohara.lg.jp</td></tr>
               </tbody>
             </table>

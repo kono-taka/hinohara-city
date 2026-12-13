@@ -6,6 +6,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "日野原やまびこ祭り",
   description: "毎年6月開催「日野原やまびこ祭り」。山車・神輿・特産品市・花火など2日間の夏まつり。令和8年は6月14日（土）・15日（日）開催。アクセス・駐車場情報も掲載。",
@@ -117,8 +118,8 @@ export default function YamabikoPage() {
             <h2 className="section-title">お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>産業振興課 観光係</th><td>☎ <strong>0100-88-1144</strong>（内線 144）</td></tr>
-                <tr><th>やまびこ祭り実行委員会事務局</th><td>☎ <strong>0100-88-1145</strong></td></tr>
+                <tr><th>産業振興課 観光係</th><td><Glyph name="phone" /> <strong>0100-88-1144</strong>（内線 144）</td></tr>
+                <tr><th>やまびこ祭り実行委員会事務局</th><td><Glyph name="phone" /> <strong>0100-88-1145</strong></td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15</td></tr>
               </tbody>
             </table>

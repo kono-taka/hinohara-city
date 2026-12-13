@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "冬期間の路面凍結・積雪に関する注意喚起（令和8年度）",
 };
@@ -56,7 +57,7 @@ export default function Page() {
               建設課では、気象情報および道路パトロールの結果に基づき、路面凍結のおそれがある市道に対して凍結防止剤（塩化カルシウム）の散布を実施します。ただし、路線数・延長が多く全ての箇所に即時対応することは困難な場合があります。走行の際は路面状況の変化に常にご注意ください。
             </p>
             <p>
-              なお、市が管理する市道以外の道路（県道・国道）の除雪・凍結防止については、千葉県館山土木事務所（☎ 0470-22-1151）および国土交通省関東地方整備局へお問い合わせください。
+              なお、市が管理する市道以外の道路（県道・国道）の除雪・凍結防止については、千葉県館山土木事務所（<Glyph name="phone" /> 0470-22-1151）および国土交通省関東地方整備局へお問い合わせください。
             </p>
 
             <h3 style={{ fontSize: 13, marginTop: 24, marginBottom: 8 }}>3．緊急の道路異常（冬期）の通報について</h3>

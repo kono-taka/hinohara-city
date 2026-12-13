@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市立北部小学校" };
 
 export default function HokubuShoPage() {
@@ -91,7 +92,7 @@ export default function HokubuShoPage() {
           <div className="section-title">お問い合わせ</div>
           <div className="content-box">
             <p style={{ margin: 0 }}>
-              日野原市立北部小学校　☎ <strong>0100-88-2200</strong>（FAX: 0100-88-2201）<br />
+              日野原市立北部小学校　<Glyph name="phone" /> <strong>0100-88-2200</strong>（FAX: 0100-88-2201）<br />
               受付時間：平日 8:00〜17:00
             </p>
             <p style={{ margin: "8px 0 0", fontSize: 12, color: "#666" }}>

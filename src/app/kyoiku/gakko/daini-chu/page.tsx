@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市立第二中学校" };
 
 export default function Page() {
@@ -76,7 +77,7 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ</strong>　日野原市立第二中学校　☎ 0100-88-3200（平日 8:00〜17:00）
+            <strong>お問い合わせ</strong>　日野原市立第二中学校　<Glyph name="phone" /> 0100-88-3200（平日 8:00〜17:00）
           </div>
           <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和4年4月1日" />
         </main>

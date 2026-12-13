@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "パブリックコメント（意見公募）" };
 
 const current = [
@@ -100,7 +101,7 @@ export default function PubComPage() {
                   <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                     {c.docs.map((d, di) => (
                       <a key={di} href={d.href} style={{ fontSize: 12.5, color: "var(--link-color)", display: "flex", gap: 4 }}>
-                        📄 {d.name}
+                        <Glyph name="doc" /> {d.name}
                       </a>
                     ))}
                   </div>
@@ -140,7 +141,7 @@ export default function PubComPage() {
                     <td style={{ fontSize: 12 }}>{p.period}</td>
                     <td style={{ textAlign: "center", fontWeight: "bold" }}>{p.count}件</td>
                     <td style={{ textAlign: "center" }}>
-                      <a href={p.href} style={{ fontSize: 11.5 }}>📄 公表</a>
+                      <a href={p.href} style={{ fontSize: 11.5 }}><Glyph name="doc" /> 公表</a>
                     </td>
                   </tr>
                 ))}
@@ -155,7 +156,7 @@ export default function PubComPage() {
                 <tr><th style={{ width: 160 }}>根拠規定</th><td>日野原市パブリックコメント手続条例（平成20年条例第18号）</td></tr>
                 <tr><th>対象となる計画等</th><td>市の基本的な計画・条例・規則の制定・改廃のうち、広く市民の意見を聴くことが適当なもの</td></tr>
                 <tr><th>意見を提出できる方</th><td>市内に住所を有する方、市内に事業所を有する法人・団体、市内の施設に通勤・通学する方、その他市の政策に利害関係を有する方</td></tr>
-                <tr><th>担当</th><td>企画政策課 政策企画係　☎ 0100-88-1114（内線 101）</td></tr>
+                <tr><th>担当</th><td>企画政策課 政策企画係　<Glyph name="phone" /> 0100-88-1114（内線 101）</td></tr>
               </tbody>
             </table>
           </div>

@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "ぽんなわびわ 1kg詰め｜ふるさと納税" };
 
 export default function Page() {
@@ -27,7 +28,7 @@ export default function Page() {
                 ぽんなわびわ 1kg詰め
               </h1>
               <div style={{ fontSize: 11, color: "#c07000", fontWeight: "bold", marginBottom: 8 }}>
-                🏆 令和4年「千葉県地理的表示推奨産品」認定
+                <Glyph name="trophy" /> 令和4年「千葉県地理的表示推奨産品」認定
               </div>
               <div style={{ background: "#e8eef8", border: "1px solid var(--border-light)", padding: "8px 12px", fontSize: 13, marginBottom: 8 }}>
                 <strong>寄附金額：10,000円以上</strong>

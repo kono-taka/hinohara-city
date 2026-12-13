@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "第3次日野原市総合計画" };
 
 export default function KeikakuPage() {
@@ -109,7 +110,7 @@ export default function KeikakuPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>企画政策課（総合計画係）</td></tr>
-                <tr><th>電話</th><td>☎<strong>0100-88-1114</strong></td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1114</strong></td></tr>
                 <tr><th>メール</th><td>kikaku@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>

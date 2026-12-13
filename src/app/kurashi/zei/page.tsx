@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "市税・各種税金のご案内 | 日野原市",
 };
@@ -198,7 +199,7 @@ export default function ZeiPage() {
                 </tr>
                 <tr>
                   <th>電話番号</th>
-                  <td>☎ 0100-88-1116</td>
+                  <td><Glyph name="phone" /> 0100-88-1116</td>
                 </tr>
                 <tr>
                   <th>開庁時間</th>

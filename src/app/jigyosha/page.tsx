@@ -7,21 +7,22 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import Glyph, { type GlyphName } from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "事業者向け情報",
   description: "日野原市の事業者向け情報。企業誘致・産業立地補助金・創業支援・融資制度・入札参加・農業支援など、事業活動を支援する各種制度をご案内します。",
 };
 
 const faqs = [
-  { q: "企業立地補助金を受けるための条件は何ですか？", a: "製造業・情報サービス業等が対象です。市内に工場・事業所を新設または増設し、新規雇用者を2名以上確保することが主な要件です。補助率・上限額は投資規模・雇用人数により異なります。詳しくは産業振興課（☎0100-88-1144）へ。" },
+  { q: "企業立地補助金を受けるための条件は何ですか？", a: "製造業・情報サービス業等が対象です。市内に工場・事業所を新設または増設し、新規雇用者を2名以上確保することが主な要件です。補助率・上限額は投資規模・雇用人数により異なります。詳しくは産業振興課（電話 0100-88-1144）へ。" },
   { q: "市の入札に参加するには何が必要ですか？", a: "競争入札参加資格審査申請が必要です。申請は原則2年ごと（奇数年度）に受け付けています。必要書類・申請方法は市公式サイトの「入札・契約情報」ページをご覧ください。" },
-  { q: "起業・創業の補助金はありますか？", a: "日野原市創業支援補助金（事業費の1/2・上限50万円）と、日野原市商工会の創業スクール受講者向け補助（上限10万円）があります。詳しくは産業振興課商工係（☎0100-88-1144）または商工会（☎0100-88-3300）へ。" },
-  { q: "産業用地の空き情報を教えてください", a: "市内の産業団地・工場用地の空き情報は産業振興課（☎0100-88-1144）または千葉県企業立地相談センターでご確認いただけます。民間の事業用地は商工会でもご案内しています。" },
+  { q: "起業・創業の補助金はありますか？", a: "日野原市創業支援補助金（事業費の1/2・上限50万円）と、日野原市商工会の創業スクール受講者向け補助（上限10万円）があります。詳しくは産業振興課商工係（電話 0100-88-1144）または商工会（電話 0100-88-3300）へ。" },
+  { q: "産業用地の空き情報を教えてください", a: "市内の産業団地・工場用地の空き情報は産業振興課（電話 0100-88-1144）または千葉県企業立地相談センターでご確認いただけます。民間の事業用地は商工会でもご案内しています。" },
 ];
 
 const categories = [
   {
-    icon: "🏭",
+    icon: "factory" as GlyphName,
     title: "企業誘致・産業立地",
     color: "#1565c0",
     bg: "#e3f2fd",
@@ -36,7 +37,7 @@ const categories = [
     link: "企業誘致・産業立地の詳細 →",
   },
   {
-    icon: "🏪",
+    icon: "store" as GlyphName,
     title: "商工業・中小企業支援",
     color: "#6a1b9a",
     bg: "#f3e5f5",
@@ -51,7 +52,7 @@ const categories = [
     link: "商工業支援の詳細 →",
   },
   {
-    icon: "🌾",
+    icon: "rice" as GlyphName,
     title: "農業・林業支援",
     color: "#2e7d32",
     bg: "#e8f5e9",
@@ -66,7 +67,7 @@ const categories = [
     link: "農業支援の詳細 →",
   },
   {
-    icon: "🖥️",
+    icon: "computer" as GlyphName,
     title: "テレワーク・デジタル活用",
     color: "#00695c",
     bg: "#e0f2f1",
@@ -81,7 +82,7 @@ const categories = [
     link: "しごと・産業の詳細 →",
   },
   {
-    icon: "🌿",
+    icon: "leaf" as GlyphName,
     title: "環境・エネルギー支援",
     color: "#558b2f",
     bg: "#f1f8e9",
@@ -96,7 +97,7 @@ const categories = [
     link: "環境・産業の詳細 →",
   },
   {
-    icon: "📋",
+    icon: "clipboard" as GlyphName,
     title: "入札・契約・許認可",
     color: "#e65100",
     bg: "#fff3e0",
@@ -141,7 +142,7 @@ export default function JigyoshaPage() {
           <div className="content-box" style={{ borderLeft: "4px solid #1565c0", background: "#e3f2fd44" }}>
             <p style={{ fontSize: 13, lineHeight: 1.9, margin: 0 }}>
               日野原市では、市内での事業活動・起業・企業立地を支援するさまざまな補助金・融資・相談窓口を用意しています。
-              事業規模や業種を問わず、まずは産業振興課（☎ 0100-88-1144）にお気軽にご相談ください。
+              事業規模や業種を問わず、まずは産業振興課（<Glyph name="phone" /> 0100-88-1144）にお気軽にご相談ください。
             </p>
           </div>
 
@@ -161,7 +162,7 @@ export default function JigyoshaPage() {
             {categories.map((cat) => (
               <div key={cat.title} style={{ border: `2px solid ${cat.color}`, borderRadius: 6, overflow: "hidden" }}>
                 <div style={{ background: cat.color, color: "#fff", padding: "10px 16px", display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 22 }}>{cat.icon}</span>
+                  <Glyph name={cat.icon} size={28} />
                   <span style={{ fontWeight: "bold", fontSize: 14 }}>{cat.title}</span>
                 </div>
                 <div style={{ background: cat.bg, padding: "12px 16px" }}>
@@ -237,7 +238,7 @@ export default function JigyoshaPage() {
                 {contacts.map((c) => (
                   <tr key={c.dept}>
                     <td style={{ fontWeight: "bold", fontSize: 12.5 }}>{c.dept}<br /><span style={{ fontSize: 11, color: "#888" }}>{c.ext}</span></td>
-                    <td><a href={`tel:${c.tel}`}>☎ {c.tel}</a></td>
+                    <td><a href={`tel:${c.tel}`}><Glyph name="phone" /> {c.tel}</a></td>
                     <td style={{ fontSize: 12 }}><a href={`mailto:${c.email}`}>{c.email}</a></td>
                   </tr>
                 ))}
@@ -245,7 +246,7 @@ export default function JigyoshaPage() {
             </table>
             <p style={{ fontSize: 12, color: "#555", marginTop: 8 }}>
               窓口時間：平日 8:30〜17:15（祝日・年末年始を除く）<br />
-              また、日野原市商工会（☎ 0100-88-3300）では経営・税務・融資に関する無料相談を随時受け付けています。
+              また、日野原市商工会（<Glyph name="phone" /> 0100-88-3300）では経営・税務・融資に関する無料相談を随時受け付けています。
             </p>
           </div>
 

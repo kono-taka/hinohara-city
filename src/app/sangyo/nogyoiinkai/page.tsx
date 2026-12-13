@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph, { type GlyphName } from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "農業委員会",
   description: "日野原市農業委員会の業務案内。農地の売買・賃借、農地転用許可申請、農業者認定（新規就農・担い手認定）、農業委員名簿など。",
@@ -57,36 +58,36 @@ export default function NogyoIinkaiPage() {
                 {
                   title: "農地の売買・賃借（農地法第3条許可）",
                   desc: "農地を農業目的で売買・贈与・賃借するには農業委員会の許可が必要です。申請書類を市役所農業委員会事務局へ提出してください。毎月15日（土日祝は前平日）が申請締切、翌月の委員会（月1回開催）で審議されます。",
-                  icon: "🌾",
+                  icon: "rice" as GlyphName,
                 },
                 {
                   title: "農地転用（農地法第4・5条）",
                   desc: "農地を農業以外の目的（住宅・駐車場・資材置場等）に転用する場合、許可申請または届出が必要です。4条は自己転用、5条は転用を目的とした売買・貸付です。千葉県知事への許可申請に際し、農業委員会が意見書を作成します。",
-                  icon: "🏗️",
+                  icon: "crane" as GlyphName,
                 },
                 {
                   title: "農業経営基盤強化促進法に基づく利用権設定",
                   desc: "農地中間管理機構（千葉県農林振興公社）を通じた農地の貸し借り。高齢等で耕作が困難になった農地を担い手農家に集積します。農業委員会が調整・仲介を行います。",
-                  icon: "🤝",
+                  icon: "handshake" as GlyphName,
                 },
                 {
                   title: "農地台帳の整備・農地情報の提供",
                   desc: "市内全農地の地番・面積・利用状況・所有者情報を管理する農地台帳を整備しています。新規就農希望者・移住就農者への農地紹介にも活用しています。",
-                  icon: "📋",
+                  icon: "clipboard" as GlyphName,
                 },
                 {
                   title: "農業者年金の加入促進",
                   desc: "農業者年金は60歳未満の農業者を対象とした公的年金制度です。加入相談・手続きは農業委員会事務局が窓口になります。",
-                  icon: "📘",
+                  icon: "book" as GlyphName,
                 },
                 {
                   title: "農業経営の規模拡大・担い手支援",
                   desc: "農地集積に関するあっせん、認定農業者制度の申請受付、農地利用最適化推進委員による巡回活動など。移住就農・新規就農希望者の相談にも応じます。",
-                  icon: "🌱",
+                  icon: "sprout" as GlyphName,
                 },
               ].map((item, i) => (
                 <div key={i} style={{ display: "flex", gap: 14, padding: "12px 14px", borderBottom: "1px solid var(--border-light)", background: "#fff" }}>
-                  <div style={{ fontSize: 24, flexShrink: 0, width: 36, textAlign: "center" }}>{item.icon}</div>
+                  <div style={{ flexShrink: 0, width: 36, textAlign: "center" }}><Glyph name={item.icon} size={32} /></div>
                   <div>
                     <div style={{ fontWeight: "bold", fontSize: 13, marginBottom: 4 }}>{item.title}</div>
                     <div style={{ fontSize: 12, color: "#555", lineHeight: 1.7 }}>{item.desc}</div>
@@ -130,7 +131,7 @@ export default function NogyoIinkaiPage() {
             <h2 className="section-title">農地の売買・貸借のご相談（移住就農希望者の方へ）</h2>
             <p style={{ fontSize: 13, lineHeight: 1.8 }}>
               日野原市への移住と農業経営を希望される方には、農業委員会・農林振興課・農地中間管理機構が連携して農地のマッチングを支援します。
-              まずは農業委員会事務局（☎ 0100-88-1144）へお気軽にご相談ください。
+              まずは農業委員会事務局（<Glyph name="phone" /> 0100-88-1144）へお気軽にご相談ください。
             </p>
             <ul style={{ fontSize: 12, lineHeight: 1.9, paddingLeft: 18, marginTop: 8 }}>
               <li>農地付き古民家の紹介（空き家バンクとの連携）</li>
@@ -154,7 +155,7 @@ export default function NogyoIinkaiPage() {
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 14px", borderBottom: "1px solid var(--border-light)", background: "#fff", fontSize: 13 }}>
                   <span>{f.name}</span>
                   <a href={`/files/nogyoiinkai/${f.file}`} style={{ fontSize: 12, color: "#c0392b", fontWeight: "bold", flexShrink: 0 }}>
-                    📄 PDF
+                    <Glyph name="doc" /> PDF
                   </a>
                 </div>
               ))}
@@ -166,7 +167,7 @@ export default function NogyoIinkaiPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>農業委員会事務局</th><td>産業振興課内（市役所2階）</td></tr>
-                <tr><th>電話番号</th><td>☎ <strong>0100-88-1144</strong>（内線 144）</td></tr>
+                <tr><th>電話番号</th><td><Glyph name="phone" /> <strong>0100-88-1144</strong>（内線 144）</td></tr>
                 <tr><th>農業委員会開催</th><td>毎月第3木曜日（原則）</td></tr>
                 <tr><th>申請締切</th><td>毎月15日（土日祝は前平日）</td></tr>
               </tbody>

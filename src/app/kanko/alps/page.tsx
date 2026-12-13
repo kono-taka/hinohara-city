@@ -6,6 +6,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "日野原アルプス ハイキング（標高382m）",
   description: "千葉県最大級のハイキングコース「日野原アルプス」。標高382m・全長約14km。房総丘陵の絶景と棚田を楽しめる通年ハイキングスポット。コース・アクセス・装備情報を掲載。",
@@ -145,8 +146,8 @@ export default function AlpsPage() {
             <h2 className="section-title">お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>産業振興課 観光係</th><td>☎ <strong>0100-88-1144</strong>（内線 144）</td></tr>
-                <tr><th>日野原市ビジターセンター</th><td>☎ <strong>0100-88-1155</strong>（登山情報・道路状況）</td></tr>
+                <tr><th>産業振興課 観光係</th><td><Glyph name="phone" /> <strong>0100-88-1144</strong>（内線 144）</td></tr>
+                <tr><th>日野原市ビジターセンター</th><td><Glyph name="phone" /> <strong>0100-88-1155</strong>（登山情報・道路状況）</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15　ビジターセンター：9:00〜16:30（水曜休館）</td></tr>
               </tbody>
             </table>

@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "選挙情報", description: "日野原市の選挙に関する情報です。選挙日程、投票所一覧、期日前投票、選挙人名簿登録などをご案内します。" };
 
 const pastElections = [
@@ -41,7 +42,7 @@ export default function SenkyoPage() {
           {/* 直近の選挙日程 */}
           <div style={{ background: "#fff8e6", border: "2px solid #f39c12", padding: "12px 16px", marginBottom: 20, borderRadius: 4 }}>
             <div style={{ fontWeight: "bold", fontSize: 13, color: "#854d0e", marginBottom: 6 }}>
-              📢 次回選挙のご案内
+              <Glyph name="megaphone" /> 次回選挙のご案内
             </div>
             <p style={{ fontSize: 13, lineHeight: 1.9, margin: 0 }}>
               <strong>令和9年4月</strong>に任期満了に伴う<strong>日野原市議会議員選挙</strong>および<strong>日野原市長選挙</strong>が予定されています。
@@ -93,7 +94,7 @@ export default function SenkyoPage() {
                 </tr>
                 <tr>
                   <th>郵便等による不在者投票</th>
-                  <td>身体に重度の障がいがある方は、郵便等による不在者投票ができます。事前に選挙管理委員会への申請が必要です（☎ 0100-88-8340）。</td>
+                  <td>身体に重度の障がいがある方は、郵便等による不在者投票ができます。事前に選挙管理委員会への申請が必要です（<Glyph name="phone" /> 0100-88-8340）。</td>
                 </tr>
               </tbody>
             </table>

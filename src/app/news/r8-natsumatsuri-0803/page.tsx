@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "市民夏まつり2026 開催に伴う交通規制・臨時駐車場のご案内（8月3日）",
 };
@@ -136,9 +137,9 @@ export default function Page() {
             <div style={{ background: "#f0f4ff", border: "1px solid #b0c4e8", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>お問い合わせ先</strong>
               <p style={{ margin: "6px 0 0" }}>
-                ・観光振興課（☎ 0439-88-1283　内線 283）平日 8:30〜17:15<br />
+                ・観光振興課（<Glyph name="phone" /> 0439-88-1283　内線 283）平日 8:30〜17:15<br />
                 ・当日のお問い合わせ：会場案内所（開場時間中 随時対応）<br />
-                ・交通規制に関するお問い合わせ：建設課（☎ 0439-88-1261　内線 261）
+                ・交通規制に関するお問い合わせ：建設課（<Glyph name="phone" /> 0439-88-1261　内線 261）
               </p>
             </div>
           </div>

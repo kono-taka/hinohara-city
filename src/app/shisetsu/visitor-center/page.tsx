@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "白嶺高原ビジターセンター" };
 
 export default function Page() {
@@ -59,8 +60,8 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ</strong>　白嶺高原ビジターセンター　☎ 0100-58-2100<br />
-            ※冬季（11月下旬〜4月下旬）は閉館のため、市役所 観光振興課（☎ 0100-88-1138）へお問い合わせください。
+            <strong>お問い合わせ</strong>　白嶺高原ビジターセンター　<Glyph name="phone" /> 0100-58-2100<br />
+            ※冬季（11月下旬〜4月下旬）は閉館のため、市役所 観光振興課（<Glyph name="phone" /> 0100-88-1138）へお問い合わせください。
           </div>
           <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和5年4月1日" />
         </main>

@@ -4,6 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "道路・河川・公共交通 | 日野原市",
 };
@@ -27,7 +28,7 @@ export default function DoroPage() {
               <tbody>
                 <tr>
                   <th>通報先（建設課）</th>
-                  <td>☎ 0100-88-1130</td>
+                  <td><Glyph name="phone" /> 0100-88-1130</td>
                 </tr>
                 <tr>
                   <th>受付時間</th>
@@ -39,7 +40,7 @@ export default function DoroPage() {
                 </tr>
               </tbody>
             </table>
-            <p>※国道・県道の通報先はそれぞれ千葉国道事務所（☎ 043-213-5511）・千葉県君津土木事務所（☎ 0100-56-2100）へお願いします。</p>
+            <p>※国道・県道の通報先はそれぞれ千葉国道事務所（<Glyph name="phone" /> 043-213-5511）・千葉県君津土木事務所（<Glyph name="phone" /> 0100-56-2100）へお願いします。</p>
           </div>
 
           <div className="content-box">
@@ -111,7 +112,7 @@ export default function DoroPage() {
                 </tr>
                 <tr>
                   <th>予約方法</th>
-                  <td>電話予約（☎ 0100-88-1130）：乗車日の前日17時までに受付</td>
+                  <td>電話予約（<Glyph name="phone" /> 0100-88-1130）：乗車日の前日17時までに受付</td>
                 </tr>
                 <tr>
                   <th>運賃</th>
@@ -135,7 +136,7 @@ export default function DoroPage() {
                 </tr>
                 <tr>
                   <th>電話番号</th>
-                  <td>☎ 0100-88-1130</td>
+                  <td><Glyph name="phone" /> 0100-88-1130</td>
                 </tr>
                 <tr>
                   <th>開庁時間</th>

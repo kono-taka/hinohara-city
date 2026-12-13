@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "日野原市役所のご案内" };
 
 export default function Page() {
@@ -74,7 +75,7 @@ export default function Page() {
                   ["農林振興課", "0100-88-1135"],
                   ["環境対策課（ごみ）", "0100-88-1136"],
                 ].map(([name, tel]) => (
-                  <tr key={name}><th>{name}</th><td>☎ {tel}</td></tr>
+                  <tr key={name}><th>{name}</th><td><Glyph name="phone" /> {tel}</td></tr>
                 ))}
               </tbody>
             </table>

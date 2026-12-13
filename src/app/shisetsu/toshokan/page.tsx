@@ -5,6 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "市立中央図書館" };
 
 export default function Page() {
@@ -96,7 +97,7 @@ export default function Page() {
           </div>
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>お問い合わせ</strong>　日野原市立中央図書館　☎ 0100-88-4500<br />
+            <strong>お問い合わせ</strong>　日野原市立中央図書館　<Glyph name="phone" /> 0100-88-4500<br />
             インターネット予約・利用状況確認：「日野原市図書館蔵書検索システム」（市ウェブトップページよりアクセス）
           </div>
           <PageInfo department="生涯学習課" division="図書館係" tel="0100-88-8311（内線 311）" updated="令和6年4月1日" />

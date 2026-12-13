@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
+import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "施設案内", description: "市役所・市民文化センター・図書館・体育館・農業公園など、日野原市の主要公共施設の場所・開館時間・利用方法をご案内します。" };
 
 const facilities = [
@@ -132,7 +133,7 @@ export default function ShisetsuPage() {
                 </div>
                 <div className="facility-info">
                   <h4><a href={"href" in f ? (f as { href: string }).href : "#"}>{f.name}</a></h4>
-                  <p>所在地：{f.address}　☎ {f.tel}</p>
+                  <p>所在地：{f.address}　<Glyph name="phone" /> {f.tel}</p>
                   <p>{f.desc}</p>
                   <div className="facility-hours">開館時間：{f.hours}</div>
                 </div>
