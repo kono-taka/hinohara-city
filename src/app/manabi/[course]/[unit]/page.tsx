@@ -149,8 +149,8 @@ export default async function UnitPage({ params }: { params: Params }) {
           <SecHead id="intro" icon="idea" title={L.intro} />
           {u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
             <div className="mn-say mn-guide">
-              <span className="who"><Illust name={u.no % 2 ? "hinopon" : "noppa"} size={56} /><small>{u.no % 2 ? "ひのぽん" : "のっぱ"}</small></span>
-              <p>{u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえよう!" : "「" + u.title + "」だって。どんな ことかな?"}</p>
+              <span className="who"><Illust name={u.no % 2 ? "hinopon" : "noppy"} size={56} /><small>{u.no % 2 ? "ひのぽん" : "のっぴー"}</small></span>
+              <p>{u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえるぽん!" : "「" + u.title + "」だって。どんな ことかな?"}</p>
             </div>
           )}
           <Blocks blocks={u.intro} />

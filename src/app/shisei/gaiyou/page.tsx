@@ -288,14 +288,14 @@ export default function GaiyouPage() {
               </h3>
               <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start" }}>
                 <div style={{ flexShrink: 0, width: 200, height: 240, background: "#f4f8f6", border: "1px solid #c8ddd5", borderRadius: 4, overflow: "hidden", position: "relative" }}>
-                  <Image src="/images/symbols/symbol-mascot.png" alt="マスコットキャラクター ひのぽん" fill style={{ objectFit: "contain" }} sizes="200px" />
+                  <Image src="/images/hinopon/hinopon.png" alt="マスコットキャラクター ひのぽん" fill style={{ objectFit: "contain" }} sizes="200px" />
                 </div>
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <p style={{ fontSize: 13, lineHeight: 1.9, marginBottom: 10 }}>
-                    ハリネズミをモチーフにした日野原市の公式マスコットキャラクターです。背中のとげとげは房総丘陵の連なる山々を、丸くてほっこりした体は市民の温かさをあらわしています。名前の「ひのぽん」は「日野原」と、その丸いかわいらしい体型から生まれた愛称です。深緑のベストは市のシンボルカラーを身にまとっています。
+                    日野原市のブランドびわ「ぽんなわびわ」の妖精で、日野原市の公式マスコットキャラクターです。頭のへたと葉っぱ、緑のスカーフ、もよう入りのパンツが目じるし。名前の「ひのぽん」は「日野原」と「ぽんなわびわ」から生まれました。口ぐせは「〜ぽん!」です。
                   </p>
                   <p style={{ fontSize: 13, lineHeight: 1.9, marginBottom: 16 }}>
-                    平成20年（2008年）3月に市民公募で選定。市内外のイベントや市の広報活動で活躍するほか、ひのぽんグッズは道の駅ひのはら原野の「ひのぽんショップ」および市役所1階で販売中です。
+                    平成29年（2017年）にデビュー。市内外のイベントや市の広報活動で活躍するほか、ひのぽんグッズは道の駅ひのはら原野の「ひのぽんショップ」および市役所1階で販売中です。
                   </p>
                   <a
                     href="/shisei/mascot"

@@ -123,6 +123,7 @@ const pages: PageDef[] = [
   { path: "/jigyosha",                      freq: "monthly", priority: 0.7 },
   { path: "/commons",                       freq: "weekly",  priority: 0.8 },
   { path: "/commons/design",                freq: "monthly", priority: 0.4 },
+  { path: "/hinopon",                       freq: "monthly", priority: 0.5 },
   { path: "/sangyo/kanko",                  freq: "monthly", priority: 0.7 },
   { path: "/sangyo/shigoto",                freq: "monthly", priority: 0.7 },
   { path: "/sangyo/kigyoyuchi",             freq: "monthly", priority: 0.6 },

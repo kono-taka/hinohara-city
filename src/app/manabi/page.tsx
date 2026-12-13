@@ -23,7 +23,7 @@ const look: Record<string, { size: "main" | "wide" | "std"; art: IllustName[] }>
 
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
   { name: "hinopon", left: "26%", top: "26%", size: "44%" },
-  { name: "noppa", left: "64%", top: "50%", size: "30%" },
+  { name: "noppy", left: "64%", top: "50%", size: "30%" },
   { name: "harasensei", left: "4%", top: "54%", size: "32%" },
   { name: "star", left: "66%", top: "10%", size: "18%" },
   { name: "pencil", left: "8%", top: "12%", size: "18%" },
