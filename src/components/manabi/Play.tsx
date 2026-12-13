@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
+import TalkIcon from "./TalkIcon";
 import { Illust } from "@/components/manabi/Illust";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 import type { PlayW } from "@/lib/manabi/types";
@@ -25,7 +26,7 @@ const SUN = "#ffd23f";
 function Line({ who, face = "normal", children }: { who: CharacterId; face?: Face; children: React.ReactNode }) {
   return (
     <p className="pl-say" aria-live="polite">
-      <CharacterIcon id={who} face={face} size={40} label="" />
+      <TalkIcon key={face} id={who} face={face} size={40} />
       <span>{typeof children === "string" ? bun(children) : children}</span>
     </p>
   );
