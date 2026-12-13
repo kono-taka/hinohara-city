@@ -36,7 +36,7 @@ export default function Page() {
             <div style={{ background: "#fff3f3", border: "1px solid #e08080", padding: "10px 14px", borderRadius: 3, marginBottom: 20 }}>
               <strong>【年末年始の閉庁期間】</strong><br />
               <span style={{ fontSize: 14, fontWeight: "bold", display: "block", marginTop: 4 }}>
-                令和8年12月29日（火）〜 令和9年1月3日（土）
+                令和8年12月29日（火）〜 令和9年1月3日（日）
               </span>
               <span style={{ display: "block", marginTop: 4 }}>
                 業務再開：<strong>令和9年1月4日（月）</strong>　8:30〜
@@ -54,8 +54,9 @@ export default function Page() {
               </thead>
               <tbody>
                 {([
-                  ["12月26日（金）", "通常開庁　8:30〜17:15", ""],
-                  ["12月27日（土）", "閉　庁", "通常の土曜閉庁"],
+                  ["12月25日（金）", "通常開庁　8:30〜17:15", ""],
+                  ["12月26日（土）", "閉　庁", "通常の土曜閉庁"],
+                  ["12月27日（日）", "閉　庁", "通常の日曜閉庁"],
                   ["12月28日（月）", "通常開庁　8:30〜17:15", "年末最終開庁日（大変混雑が予想されます）"],
                   ["12月29日（火）", "閉　庁", "年末年始休業（〜1月3日）"],
                   ["12月30日（水）", "閉　庁", "〃"],
