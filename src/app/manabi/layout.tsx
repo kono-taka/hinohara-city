@@ -53,7 +53,6 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
           <span>無料・登録不要・広告なし。名前などの個人情報は集めません。</span>
           <span>
             <Link href="/manabi/about">このサイトについて</Link>　
-            <Link href="/manabi/design">デザインシステム</Link>　
             <Link href="/">日野原市のホームページへ</Link>
           </span>
         </div>
