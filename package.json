@@ -9,7 +9,7 @@
     "daichou": "jiti scripts/hyoushikata.ts --ledger",
     "daizai": "jiti scripts/daizai.ts",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --no-warnings --test tests/invoice.test.mjs tests/kakei.test.mjs tests/tax.test.mjs tests/shashin.test.mjs tests/qr.test.mjs tests/pdftools.test.mjs tests/kirinuki.test.mjs tests/haikei.test.mjs tests/michi.test.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/invoice.test.mjs tests/kakei.test.mjs tests/tax.test.mjs tests/shashin.test.mjs tests/qr.test.mjs tests/pdftools.test.mjs tests/kirinuki.test.mjs tests/haikei.test.mjs tests/michi.test.mjs tests/drill.test.mjs",
     "hinopon:export": "node --experimental-strip-types --no-warnings scripts/export-hinopon.mjs",
     "predev": "node scripts/copy-ort.mjs",
     "prebuild": "node scripts/copy-ort.mjs"
