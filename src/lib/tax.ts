@@ -111,18 +111,19 @@ export type TaxResult = {
   businessTax: number; // 個人事業税（自営業のみ。会社員は0）
 };
 
-export function computeTax(income: number, family: Family = NO_FAMILY, age40to64 = false): TaxResult {
+export function computeTax(income: number, family: Family = NO_FAMILY, age40to64 = false, extra = 0): TaxResult {
   const sd = salaryDeduction(income);
   const totalIncome = Math.max(0, income - sd);
   const social = income > 0 ? socialInsurance(income, age40to64) : 0;
-  return finish(income, sd, totalIncome, social, family);
+  return finish(income, sd, totalIncome, social, family, 0, extra);
 }
 
 /** 所得（合計所得）と社会保険料から、所得税・住民税を出す（会社員・自営業で共通） */
-function finish(income: number, sd: number, totalIncome: number, social: number, family: Family, businessTax = 0): TaxResult {
+function finish(income: number, sd: number, totalIncome: number, social: number, family: Family, businessTax = 0, extra = 0): TaxResult {
+  // extra: 医療費控除・iDeCoの掛金など、所得税・住民税の両方で差し引く控除の合計
   const fam = familyDeductions(family, totalIncome);
-  const taxableIT = Math.max(0, Math.floor((totalIncome - social - basicDeductionIncomeTax(totalIncome) - fam.incomeTax) / 1000) * 1000);
-  const taxableRT = Math.max(0, Math.floor((totalIncome - social - basicDeductionResident(totalIncome) - fam.resident) / 1000) * 1000);
+  const taxableIT = Math.max(0, Math.floor((totalIncome - social - extra - basicDeductionIncomeTax(totalIncome) - fam.incomeTax) / 1000) * 1000);
+  const taxableRT = Math.max(0, Math.floor((totalIncome - social - extra - basicDeductionResident(totalIncome) - fam.resident) / 1000) * 1000);
   const it = incomeTax(taxableIT);
   // 住民税の所得割（10%）と調整控除
   let adjust = 0;
@@ -160,7 +161,7 @@ export function kokuhoEstimate(totalIncome: number, age: Age): number {
 }
 
 /** 自営業（個人事業主）の場合。売上−経費−青色申告特別控除 が事業所得になる */
-export function computeTaxBusiness(sales: number, expenses: number, blue: Blue, family: Family = NO_FAMILY, age: Age = "u40"): TaxResult {
+export function computeTaxBusiness(sales: number, expenses: number, blue: Blue, family: Family = NO_FAMILY, age: Age = "u40", extra = 0): TaxResult {
   const profit = Math.max(0, sales - expenses);
   const blueDed = Math.min(profit, BLUE_DEDUCTION[blue]);
   const totalIncome = profit - blueDed;
@@ -168,7 +169,7 @@ export function computeTaxBusiness(sales: number, expenses: number, blue: Blue, 
   // 個人事業税: （青色申告特別控除の前の所得−事業主控除290万円）×5%（多くの業種の税率。業種により3〜5%、かからない業種もある）
   const businessTax = Math.floor(Math.max(0, profit - 2_900_000) * 0.05 / 100) * 100;
   // 手取りは、売上から経費を引いた「もうけ」から税金と保険料を引いたもの
-  return finish(profit, blueDed, totalIncome, social, family, businessTax);
+  return finish(profit, blueDed, totalIncome, social, family, businessTax, extra);
 }
 
 /**

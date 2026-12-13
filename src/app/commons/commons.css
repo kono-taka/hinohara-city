@@ -897,3 +897,20 @@ a.cm-toolcard:hover .cm-toolcard__go .cm-icon { transform: translateX(4px); }
 .cm-zpair { display: grid; gap: 0; }
 @media (min-width: 720px) { .cm-zpair { grid-template-columns: 1fr 1fr; gap: 16px; } .cm-zpair .cm-zflow { margin-top: 24px; } }
 .cm-guide-note { margin-top: 8px; font-size: 13px; color: var(--cm-ink-3); }
+/* 面グラフ（つみたて・ローン） */
+.cm-growth { margin: 16px 0 0; }
+.cm-growth svg { display: block; width: 100%; height: auto; }
+.cm-growth__axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--cm-ink-3); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.cm-growth figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 13px; color: var(--cm-ink-2); }
+.cm-growth figcaption i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+/* 年収の壁の数直線 */
+.cm-kabe { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.cm-kabe li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; border-radius: var(--cm-r-md); background: var(--cm-surface-2); }
+.cm-kabe li.is-passed { background: transparent; box-shadow: inset 0 0 0 1px var(--cm-line); color: var(--cm-ink-3); }
+.cm-kabe li.is-next { background: var(--cm-accent-weak); box-shadow: inset 0 0 0 1.5px var(--cm-accent); }
+.cm-kabe__amount { grid-row: span 2; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cm-kabe__title { font-weight: 700; font-size: 15px; }
+.cm-kabe__body { font-size: 13px; line-height: 1.7; color: var(--cm-ink-2); }
+.cm-kabe li.is-passed .cm-kabe__body { color: var(--cm-ink-3); }
+.cm-kabe__tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; background: var(--cm-surface); color: var(--cm-ink-2); vertical-align: 1px; }
+.cm-kabe__you { list-style: none; text-align: center; font-size: 13px; font-weight: 700; color: var(--cm-accent); padding: 2px 0; background: none !important; box-shadow: none !important; display: block !important; }
