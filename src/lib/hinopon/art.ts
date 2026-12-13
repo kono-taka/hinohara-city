@@ -1,17 +1,26 @@
 /*
  * ひのぽんと なかまたち の絵(SVG)。ここが唯一の原本です。
  *
- * - 48×48 の格子に描く。線の太さ 2.2、角と線の端は丸。
+ * - 48×48 の格子に描く。線の太さは 1.45 前後(描くときは 2.2 で書き、LINE_SCALE で細くする)。角と線の端は丸。
  * - 輪郭の線は黒にせず、キャラクターごとの色を深くした色(LINE)。目と口だけ EYE。どのサイトでも同じ色。
  * - React でも、静的な .svg ファイルでも同じ絵になるよう、文字列で組み立てる(依存なし)。
  * - 見本とルール: /hinopon
  */
 
 export type CharacterId = "hinopon" | "noppy" | "harasensei" | "kurumisensei";
-export type Face = "normal" | "happy" | "think" | "surprise";
+export type Face =
+  | "normal" | "happy" | "laugh" | "wink" | "proud" | "shy"
+  | "surprise" | "think" | "worried" | "sad" | "angry" | "sleepy";
 
 export const CHARACTER_IDS: CharacterId[] = ["hinopon", "noppy", "harasensei", "kurumisensei"];
-export const FACES: Face[] = ["normal", "happy", "think", "surprise"];
+export const FACES: Face[] = ["normal", "happy", "laugh", "wink", "proud", "shy", "surprise", "think", "worried", "sad", "angry", "sleepy"];
+
+/** 漫符(まんぷ)。顔の左上に そえる記号。表情ごとの きまった組み合わせは FACE_MARK */
+export type Mark = "question" | "exclaim" | "sweat" | "sparkle" | "heart" | "anger" | "zzz" | "note";
+export const MARKS: Mark[] = ["question", "exclaim", "sweat", "sparkle", "heart", "anger", "zzz", "note"];
+export const FACE_MARK: Partial<Record<Face, Mark>> = {
+  laugh: "note", proud: "sparkle", shy: "heart", surprise: "exclaim", think: "question", worried: "sweat", angry: "anger", sleepy: "zzz",
+};
 
 /**
  * 線の色。黒は暗く重く見えるので使わない。
@@ -40,44 +49,176 @@ const stroke = (ink: string, w = 2.2) => `stroke="${ink}" stroke-width="${w}" st
 
 /* ---------- 顔のパーツ(全員で共通のきまり) ---------- */
 
-function eyes(face: Face, ink: string, lx: number, rx: number, y: number, r = 2.3) {
-  if (face === "happy") {
-    const arc = (x: number) => `<path d="M${x - 2.3} ${y + 0.7}Q${x} ${y - 2.4} ${x + 2.3} ${y + 0.7}" fill="none" ${stroke(ink, 2.2)}/>`;
-    return `<g class="hp-eyes-happy">${arc(lx)}${arc(rx)}</g>`;
+type FaceAt = { lx: number; rx: number; y: number; r: number; mx: number; my: number; browGap?: number };
+
+/** 目。漫画のように大げさに、ひと目で気持ちがわかる形にする */
+function eyes(face: Face, ink: string, f: FaceAt) {
+  const { lx, rx, y, r } = f;
+  const s = (w: number) => stroke(ink, w);
+  const up = (x: number) => `<path d="M${x - 2.5} ${y + 0.9}Q${x} ${y - 2.8} ${x + 2.5} ${y + 0.9}" fill="none" ${s(2.4)}/>`; // ^
+  const down = (x: number) => `<path d="M${x - 2.5} ${y - 0.6}Q${x} ${y + 2.2} ${x + 2.5} ${y - 0.6}" fill="none" ${s(2.4)}/>`; // ‿
+  const gt = (x: number) => `<path d="M${x - 2} ${y - 2.2}L${x + 2} ${y}L${x - 2} ${y + 2.2}" fill="none" ${s(2.4)}/>`; // >
+  const lt = (x: number) => `<path d="M${x + 2} ${y - 2.2}L${x - 2} ${y}L${x + 2} ${y + 2.2}" fill="none" ${s(2.4)}/>`; // <
+  const flat = (x: number) => `<path d="M${x - 2.5} ${y + 0.6}Q${x} ${y + 1.4} ${x + 2.5} ${y + 0.6}" fill="none" ${s(2.2)}/>`;
+  const dot = (x: number, rr = r, ox = 0, oy = 0) =>
+    `<circle cx="${x + ox}" cy="${y + oy}" r="${rr}" fill="${ink}"/><circle cx="${x + ox + rr * 0.36}" cy="${y + oy - rr * 0.38}" r="${rr * 0.38}" fill="#fff"/>`;
+  const big = (x: number) => `<circle cx="${x}" cy="${y}" r="${r * 1.55}" fill="#fff" ${s(1.8)}/><circle cx="${x}" cy="${y}" r="${r * 0.45}" fill="${ink}"/>`; // O_O
+  switch (face) {
+    case "happy":
+      return up(lx) + up(rx);
+    case "laugh":
+      return gt(lx) + lt(rx);
+    case "wink":
+      return `<g class="hp-eyes">${dot(lx, r * 1.1)}</g>` + up(rx);
+    case "proud":
+      return down(lx) + down(rx);
+    case "sleepy":
+      return flat(lx) + flat(rx);
+    case "surprise":
+      return big(lx) + big(rx);
+    case "think":
+      return `<g class="hp-eyes">${dot(lx, r, 0.8, -0.9)}${dot(rx, r, 0.8, -0.9)}</g>`;
+    case "shy":
+      return `<g class="hp-eyes">${dot(lx, r * 0.85, -0.8, 0.6)}${dot(rx, r * 0.85, -0.8, 0.6)}</g>`;
+    case "worried":
+      return `<g class="hp-eyes">${dot(lx, r * 0.7)}${dot(rx, r * 0.7)}</g>`;
+    case "sad": { // T T(ぎゅっと閉じた目。下から なみだが流れる)
+      const t = (x: number) => `<path d="M${x - 2.7} ${y - 0.6}L${x + 2.7} ${y + 0.4}" fill="none" ${s(2.4)}/>`;
+      return t(lx) + t(rx).replace(`${y - 0.6}L`, `${y + 0.4}L`).replace(`${y + 0.4}" fill`, `${y - 0.6}" fill`);
+    }
+    case "angry":
+      return `<g class="hp-eyes">${dot(lx, r * 0.85, 0, 0.5)}${dot(rx, r * 0.85, 0, 0.5)}</g>`;
+    default:
+      return `<g class="hp-eyes">${dot(lx)}${dot(rx)}</g>`;
   }
-  const rr = face === "surprise" ? r * 1.18 : r;
-  const ox = face === "think" ? 0.7 : 0;
-  const oy = face === "think" ? -0.7 : 0;
-  const one = (x: number) =>
-    `<circle cx="${x + ox}" cy="${y + oy}" r="${rr}" fill="${ink}"/>` +
-    `<circle cx="${x + ox + rr * 0.36}" cy="${y + oy - rr * 0.38}" r="${rr * 0.36}" fill="#fff"/>`;
-  const brow = face === "think" ? `<path d="M${rx - 2.2} ${y - 4.4}q2.2 -1.6 4.4 -0.2" fill="none" ${stroke(ink, 1.8)}/>` : "";
-  return `<g class="hp-eyes">${one(lx)}${one(rx)}</g>${brow}`;
+}
+
+/** まゆ。強い気持ちのときは太く、大きく角度をつける */
+function brows(face: Face, ink: string, f: FaceAt) {
+  const by = f.y - (f.browGap ?? 4.6);
+  const s = (w = 2) => stroke(ink, w);
+  const pair = (l: string, r: string, w = 2) => `<path d="${l}" fill="none" ${s(w)}/><path d="${r}" fill="none" ${s(w)}/>`;
+  switch (face) {
+    case "think":
+      return `<path d="M${f.rx - 2.4} ${by - 0.6}q2.4 -2 4.8 -0.2" fill="none" ${s()}/><path d="M${f.lx - 2.2} ${by + 0.8}h4.2" fill="none" ${s(1.8)}/>`;
+    case "worried":
+    case "sad": // 八の字
+      return pair(`M${f.lx - 2.6} ${by + 1.4}L${f.lx + 2.2} ${by - 1}`, `M${f.rx + 2.6} ${by + 1.4}L${f.rx - 2.2} ${by - 1}`);
+    case "angry": // 逆八の字(太く)
+      return pair(`M${f.lx - 2.8} ${by - 1.2}L${f.lx + 2.4} ${by + 1.6}`, `M${f.rx + 2.8} ${by - 1.2}L${f.rx - 2.4} ${by + 1.6}`, 2.6);
+    case "surprise":
+      return pair(`M${f.lx - 2.2} ${by - 1.8}q2.2 -1.6 4.4 0`, `M${f.rx - 2.2} ${by - 1.8}q2.2 -1.6 4.4 0`, 1.8);
+    case "proud":
+      return pair(`M${f.lx - 2.4} ${by - 0.4}q2.4 -1.6 4.8 0`, `M${f.rx - 2.4} ${by - 0.4}q2.4 -1.6 4.8 0`);
+    default:
+      return "";
+  }
 }
 
 function mouth(face: Face, ink: string, cx: number, y: number) {
+  const red = PALETTE.common.mouth;
+  const tongue = "#ffb3a8";
+  const sm = (w: number) => stroke(ink, w);
   switch (face) {
     case "happy":
-      return `<path d="M${cx - 3} ${y - 0.4}C${cx - 2} ${y + 3.4} ${cx + 2} ${y + 3.4} ${cx + 3} ${y - 0.4}Z" fill="${PALETTE.common.mouth}" ${stroke(ink, 1.8)}/>`;
-    case "think":
-      return `<path d="M${cx - 2.4} ${y + 0.8}q1.2 -1.4 2.4 0t2.4 0" fill="none" ${stroke(ink, 1.8)}/>`;
+      return `<path d="M${cx - 3.4} ${y - 0.6}C${cx - 2.4} ${y + 4} ${cx + 2.4} ${y + 4} ${cx + 3.4} ${y - 0.6}Z" fill="${red}" ${sm(1.8)}/><path d="M${cx - 1.6} ${y + 2.4}q1.6 -1.2 3.2 0" fill="${tongue}"/>`;
+    case "laugh":
+      return `<path d="M${cx - 4.6} ${y - 1.2}C${cx - 3.4} ${y + 6} ${cx + 3.4} ${y + 6} ${cx + 4.6} ${y - 1.2}Z" fill="${red}" ${sm(1.8)}/><path d="M${cx - 2.4} ${y + 3.6}q2.4 -2 4.8 0" fill="${tongue}"/>`;
+    case "wink": // てへっ(舌を ちょっと出す)
+      return `<path d="M${cx - 3} ${y}Q${cx} ${y + 2.6} ${cx + 3} ${y}" fill="none" ${sm(2)}/><path d="M${cx + 0.2} ${y + 1.4}q0.2 2.6 1.8 2.6t1.6 -2.8" fill="${tongue}" ${sm(1.4)}/>`;
+    case "proud": // ニッ(歯を見せる)
+      return `<path d="M${cx - 3.8} ${y - 0.4}H${cx + 3.8}C${cx + 3.4} ${y + 3.2} ${cx - 3.4} ${y + 3.2} ${cx - 3.8} ${y - 0.4}Z" fill="#fff" ${sm(1.8)}/><path d="M${cx - 3.2} ${y + 0.9}H${cx + 3.2}" stroke="${ink}" stroke-width="0.9"/>`;
+    case "think": // くちを横に
+      return `<path d="M${cx - 0.6} ${y + 1}q1.4 -0.8 2.8 0" fill="none" ${sm(1.8)}/>`;
+    case "shy":
+      return `<path d="M${cx - 2.4} ${y + 0.8}q1.2 -1.4 2.4 0t2.4 0" fill="none" ${sm(1.8)}/>`;
+    case "worried": // ギザギザ
+      return `<path d="M${cx - 3.4} ${y + 1}l1.1 -1.2 1.1 1.2 1.1 -1.2 1.1 1.2 1.1 -1.2 1.1 1.2" fill="none" ${sm(1.6)}/>`;
     case "surprise":
-      return `<ellipse cx="${cx}" cy="${y + 1}" rx="1.4" ry="1.8" fill="${PALETTE.common.mouth}" ${stroke(ink, 1.6)}/>`;
+      return `<ellipse cx="${cx}" cy="${y + 1.6}" rx="2.4" ry="3" fill="${red}" ${sm(1.8)}/>`;
+    case "sad": // うわーん
+      return `<path d="M${cx - 3.4} ${y + 3}C${cx - 3} ${y - 1} ${cx + 3} ${y - 1} ${cx + 3.4} ${y + 3}Q${cx} ${y + 1.8} ${cx - 3.4} ${y + 3}Z" fill="${red}" ${sm(1.8)}/>`;
+    case "angry": // がーっ
+      return `<path d="M${cx - 3.6} ${y - 0.2}H${cx + 3.6}L${cx + 2.4} ${y + 3.6}H${cx - 2.4}Z" fill="${red}" ${sm(1.8)}/><path d="M${cx - 3} ${y + 0.8}H${cx + 3}" stroke="#fff" stroke-width="1.4"/>`;
+    case "sleepy":
+      return `<ellipse cx="${cx}" cy="${y + 0.8}" rx="1.1" ry="1.3" fill="${red}" ${sm(1.4)}/>`;
     default:
-      return `<path d="M${cx - 2.3} ${y}Q${cx} ${y + 2.5} ${cx + 2.3} ${y}" fill="none" ${stroke(ink, 2)}/>`;
+      return `<path d="M${cx - 2.3} ${y}Q${cx} ${y + 2.5} ${cx + 2.3} ${y}" fill="none" ${sm(2)}/>`;
   }
 }
 
-const cheeks = (lx: number, rx: number, y: number) =>
-  `<ellipse cx="${lx}" cy="${y}" rx="2.9" ry="1.8" fill="${PALETTE.common.cheek}" opacity="0.55"/>` +
-  `<ellipse cx="${rx}" cy="${y}" rx="2.9" ry="1.8" fill="${PALETTE.common.cheek}" opacity="0.55"/>`;
+/** 顔の上に のせる漫画の記号(滝なみだ・あせ・怒りマーク・鼻ちょうちん など) */
+function faceExtras(face: Face, f: FaceAt) {
+  const tear = (x: number) =>
+    `<path d="M${x - 1.2} ${f.y + 1}V${f.y + 9.6}Q${x} ${f.y + 11} ${x + 1.2} ${f.y + 9.6}V${f.y + 1}Z" fill="#9fdcff" stroke="#4a90c8" stroke-width="0.9" stroke-linejoin="round" opacity="0.95"/>`;
+  switch (face) {
+    case "sad":
+      return tear(f.lx) + tear(f.rx);
+    case "laugh": // うれしなみだ
+      return `<path d="M${f.lx - 3.8} ${f.y - 1.4}c-0.8 1 -1.2 1.8 -1.2 2.4a1.2 1.2 0 0 0 2.4 0c0 -0.6 -0.4 -1.4 -1.2 -2.4z" fill="#9fdcff" stroke="#4a90c8" stroke-width="0.8"/><path d="M${f.rx + 3.8} ${f.y - 1.4}c-0.8 1 -1.2 1.8 -1.2 2.4a1.2 1.2 0 0 0 2.4 0c0 -0.6 -0.4 -1.4 -1.2 -2.4z" fill="#9fdcff" stroke="#4a90c8" stroke-width="0.8"/>`;
+    case "shy": {
+      const hatch = (x: number) => `<path d="M${x - 2.2} ${f.y + 5}l1.2 -1.8M${x} ${f.y + 5}l1.2 -1.8M${x + 2.2} ${f.y + 5}l1.2 -1.8" fill="none" stroke="#e8574a" stroke-width="1" stroke-linecap="round"/>`;
+      return hatch(f.lx - 4.2) + hatch(f.rx + 3.4);
+    }
+    case "worried": // 大きな あせ
+      return `<path d="M${f.rx + 7} ${f.y - 8}c0 0 -2.6 3.4 -2.6 5a2.6 2.6 0 0 0 5.2 0c0 -1.6 -2.6 -5 -2.6 -5z" fill="#bfe6ff" stroke="#4a90c8" stroke-width="1.1"/>`;
+    case "angry": // おでこの怒りマーク
+      return `<g transform="translate(${f.rx + 1.6} ${f.y - 12}) scale(0.62)">${markSvg("anger")}</g>`;
+    case "sleepy": // 鼻ちょうちん
+      return `<circle cx="${f.rx + 1.4}" cy="${f.y + 5.6}" r="2.8" fill="#d8f0ff" stroke="#6fb2e0" stroke-width="0.9" opacity="0.9"/><path d="M${f.rx + 0.4} ${f.y + 4.4}a1.4 1.4 0 0 1 1.4 -1" fill="none" stroke="#fff" stroke-width="0.8" stroke-linecap="round"/>`;
+    case "surprise": // 頭の横に ショックの線
+      return `<path d="M${f.lx - 7.4} ${f.y - 6}l-2.4 -1.6M${f.lx - 7.8} ${f.y - 2.6}l-2.8 0M${f.rx + 7.4} ${f.y - 6}l2.4 -1.6M${f.rx + 7.8} ${f.y - 2.6}l2.8 0" fill="none" stroke="${EYE}" stroke-width="1.3" stroke-linecap="round"/>`;
+    default:
+      return "";
+  }
+}
+
+/** 漫符。どのキャラクターでも左上(2〜11, 0〜11)に置く */
+export function markSvg(m: Mark): string {
+  const ink = EYE;
+  switch (m) {
+    case "question":
+      return `<path d="M4.4 4.6C4.4 2.4 6 1 8 1S11.4 2.4 11.4 4.2C11.4 6.4 8.2 6.6 8.2 8.8" fill="none" stroke="#4a83e6" stroke-width="2" stroke-linecap="round"/><circle cx="8.2" cy="11.4" r="1.2" fill="#4a83e6"/>`;
+    case "exclaim":
+      return `<path d="M7 1.2V7.8" stroke="#e8574a" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="11" r="1.3" fill="#e8574a"/><path d="M2.6 3.4l1.6 1.6M11.4 3.4l-1.6 1.6" stroke="#e8574a" stroke-width="1.4" stroke-linecap="round"/>`;
+    case "sweat":
+      return `<path d="M8 1.6c0 0 -3.2 4.2 -3.2 6.2a3.2 3.2 0 0 0 6.4 0c0 -2 -3.2 -6.2 -3.2 -6.2z" fill="#bfe6ff" stroke="#4a90c8" stroke-width="1.2"/><path d="M6.6 7.6a1.6 1.6 0 0 0 1 1.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round"/>`;
+    case "sparkle":
+      return `<path d="M7 0.6L8.2 4.4L12 5.6L8.2 6.8L7 10.6L5.8 6.8L2 5.6L5.8 4.4Z" fill="#ffd23f" stroke="#e0a400" stroke-width="1" stroke-linejoin="round"/><circle cx="11.6" cy="10.4" r="1.1" fill="#ffd23f"/>`;
+    case "heart":
+      return `<path d="M7.4 11C3.2 8.2 2 6.2 2 4.4A2.8 2.8 0 0 1 7.4 3.2A2.8 2.8 0 0 1 12.8 4.4C12.8 6.2 11.6 8.2 7.4 11Z" fill="#ff8fa8" stroke="#d9506e" stroke-width="1.1" stroke-linejoin="round"/>`;
+    case "anger":
+      return `<g fill="none" stroke="#e8574a" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.4Q5.4 5.4 5.4 3"/><path d="M8.6 3Q8.6 5.4 11 5.4"/><path d="M3 8.6Q5.4 8.6 5.4 11"/><path d="M8.6 11Q8.6 8.6 11 8.6"/></g>`;
+    case "zzz":
+      return `<g fill="none" stroke="#7a8db8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 6.6h3.6l-3.6 4h3.6"/><path d="M8 1.6h3l-3 3.2h3"/></g>`;
+    case "note":
+      return `<path d="M5 9.6V2.4L11 1V8.2" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="3.8" cy="9.8" rx="1.8" ry="1.4" fill="${ink}"/><ellipse cx="9.8" cy="8.4" rx="1.8" ry="1.4" fill="${ink}"/>`;
+  }
+}
+
+/** 顔ぜんぶ(ほっぺ・目・まゆ・口・のせもの・漫符) */
+function face(face: Face, eye: string, f: FaceAt, cheek: [number, number, number], mouthOverride?: string) {
+  const mark = FACE_MARK[face];
+  return [
+    cheeks(cheek[0], cheek[1], cheek[2], face === "shy" || face === "angry" ? 0.95 : 0.55, face === "shy" ? 1.5 : 1),
+    eyes(face, eye, f),
+    brows(face, eye, f),
+    mouthOverride ?? mouth(face, eye, f.mx, f.my),
+    faceExtras(face, f),
+    mark && face !== "angry" ? `<g class="hp-mark" transform="translate(${f.lx - 13} ${f.y - 19})">${markSvg(mark)}</g>` : "",
+  ].join("");
+}
+
+const cheeks = (lx: number, rx: number, y: number, op = 0.55, k = 1) =>
+  `<ellipse cx="${lx}" cy="${y}" rx="${2.9 * k}" ry="${1.8 * k}" fill="${PALETTE.common.cheek}" opacity="${op}"/>` +
+  `<ellipse cx="${rx}" cy="${y}" rx="${2.9 * k}" ry="${1.8 * k}" fill="${PALETTE.common.cheek}" opacity="${op}"/>`;
 
 /** 左上の白い弧(光)。全員1本だけ。 */
 const shine = (d: string) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>`;
 
 /* ---------- 一人ずつ ---------- */
 
-function hinopon(face: Face, { ink, eye }: Opt) {
+function hinopon(f: Face, { ink, eye }: Opt) {
   const c = PALETTE.hinopon;
   const s = stroke(ink);
   return [
@@ -101,13 +242,11 @@ function hinopon(face: Face, { ink, eye }: Opt) {
     `<g class="hp-leaf"><path d="M25.6 4.2C28.6 0 35.6 -0.4 39.4 3.4C36.6 8.6 29.6 9.4 25.6 4.2Z" fill="${c.leaf}" ${stroke(ink, 2)}/><path d="M27.6 4.4C31 4.2 34.4 3.6 37.6 3.2" fill="none" stroke="${c.leafVein}" stroke-width="1" stroke-linecap="round"/></g>`,
     shine("M13.6 17C14.6 13.2 17.4 10.6 20.6 10"),
     // かお
-    cheeks(14.4, 33.6, 23.2),
-    eyes(face, eye, 18.8, 29.2, 19.4),
-    mouth(face, eye, 24, 22.8),
+    face(f, eye, { lx: 18.8, rx: 29.2, y: 19.4, r: 2.3, mx: 24, my: 22.8 }, [14.4, 33.6, 23.2]),
   ].join("");
 }
 
-function noppy(face: Face, { ink, eye }: Opt) {
+function noppy(f: Face, { ink, eye }: Opt) {
   const c = PALETTE.noppy;
   const s = stroke(ink);
   return [
@@ -136,33 +275,18 @@ function noppy(face: Face, { ink, eye }: Opt) {
     // あたま(大きく まるく。目は顔の下のほうに、はなして置く)
     `<ellipse cx="24" cy="18.8" rx="12.6" ry="11" fill="${c.body}" ${s}/>`,
     shine("M14.2 16.2C15.2 12.8 17.6 10.4 20.8 9.8"),
-    cheeks(14.8, 33.2, 24.2),
-    eyes(face, eye, 18.8, 29.2, 20.8, 2.4),
-    mouth(face, eye, 24, 23.8),
+    face(f, eye, { lx: 18.8, rx: 29.2, y: 20.8, r: 2.4, mx: 24, my: 23.8 }, [14.8, 33.2, 24.2]),
   ].join("");
 }
 
-function harasensei(face: Face, { ink, eye }: Opt) {
+function harasensei(f: Face, { ink, eye }: Opt) {
   const c = PALETTE.harasensei;
   const s = stroke(ink);
-  // ふくろうの目は白い円の中に黒目
-  let pupils: string;
-  if (face === "happy") {
-    const arc = (x: number) => `<path d="M${x - 2.4} 23Q${x} 20 ${x + 2.4} 23" fill="none" ${stroke(eye, 2.2)}/>`;
-    pupils = arc(18.5) + arc(29.5);
-  } else {
-    const r = face === "surprise" ? 1.6 : 2.1;
-    const ox = face === "think" ? 0.9 : 0;
-    const oy = face === "think" ? -1 : 0.5;
-    const one = (x: number) =>
-      `<circle cx="${x + ox}" cy="${22 + oy}" r="${r}" fill="${eye}"/><circle cx="${x + ox + 0.7}" cy="${21.2 + oy}" r="0.7" fill="#fff"/>`;
-    pupils = `<g class="hp-eyes">${one(18.5)}${one(29.5)}</g>`;
-  }
-  const beak =
-    face === "happy" || face === "surprise"
-      ? `<path d="M22 27h4l-2 3.4z" fill="${c.beak}" ${stroke(ink, 1.6)}/><path d="M22.6 27.2h2.8" stroke="${eye}" stroke-width="1.2" stroke-linecap="round"/>`
-      : `<path d="M22 27h4l-2 3z" fill="${c.beak}" ${stroke(ink, 1.6)}/>`;
-  const brow = face === "think" ? `<path d="M26.6 15.6q3 -1.8 5.8 0" fill="none" ${stroke(eye, 1.8)}/>` : "";
+  // ふくろうの目は白い円の中に黒目。口のかわりに くちばし
+  const open = f === "happy" || f === "laugh" || f === "surprise" || f === "wink";
+  const beak = open
+    ? `<path d="M22 27h4l-2 3.6z" fill="${c.beak}" ${stroke(ink, 1.6)}/><path d="M22.6 27.3h2.8" stroke="${eye}" stroke-width="1.2" stroke-linecap="round"/>`
+    : `<path d="M22 27h4l-2 3z" fill="${c.beak}" ${stroke(ink, 1.6)}/>`;
   return [
     `<ellipse cx="19" cy="43" rx="2.8" ry="1.7" fill="${c.beak}" ${stroke(ink, 2)}/>`,
     `<ellipse cx="29" cy="43" rx="2.8" ry="1.7" fill="${c.beak}" ${stroke(ink, 2)}/>`,
@@ -174,14 +298,12 @@ function harasensei(face: Face, { ink, eye }: Opt) {
     `<circle cx="18.5" cy="22" r="5" fill="#fff" ${stroke(ink, 2)}/>`,
     `<circle cx="29.5" cy="22" r="5" fill="#fff" ${stroke(ink, 2)}/>`,
     `<path d="M23.5 21.5h1" ${stroke(ink, 2)}/>`,
-    pupils,
-    brow,
-    beak,
+    face(f, eye, { lx: 18.5, rx: 29.5, y: 22.3, r: 2.1, mx: 24, my: 28, browGap: 7.4 }, [12.6, 35.4, 27.4], beak),
     `<g class="hp-wing"><path d="M10 30c-2 2-2 6 1 8M38 30c2 2 2 6-1 8" fill="none" ${s}/></g>`,
   ].join("");
 }
 
-function kurumisensei(face: Face, { ink, eye }: Opt) {
+function kurumisensei(f: Face, { ink, eye }: Opt) {
   const c = PALETTE.kurumisensei;
   const s = stroke(ink);
   return [
@@ -211,23 +333,60 @@ function kurumisensei(face: Face, { ink, eye }: Opt) {
     `<path d="M22 30.4L17.4 28V32.8ZM22 30.4L26.6 28V32.8Z" fill="${c.bow}" ${stroke(ink, 1.8)}/>`,
     `<circle cx="22" cy="30.4" r="1.5" fill="${c.bow}" ${stroke(ink, 1.6)}/>`,
     // かお
-    cheeks(13.6, 30.4, 23.4),
-    eyes(face, eye, 17.4, 26.6, 19.2, 2.2),
     `<ellipse cx="22" cy="21.9" rx="1.4" ry="1" fill="${eye}"/>`,
-    face === "normal"
-      ? `<path d="M19.8 23.4q1.1 1.4 2.2 0q1.1 1.4 2.2 0" fill="none" ${stroke(eye, 1.6)}/>`
-      : mouth(face, eye, 22, 23.6),
+    face(f, eye, { lx: 17.4, rx: 26.6, y: 19.2, r: 2.2, mx: 22, my: 23.6, browGap: 4.2 }, [13.6, 30.4, 23.4],
+      f === "normal" ? `<path d="M19.8 23.4q1.1 1.4 2.2 0q1.1 1.4 2.2 0" fill="none" ${stroke(eye, 1.6)}/>` : undefined),
   ].join("");
 }
 
 const DRAW: Record<CharacterId, (face: Face, o: Opt) => string> = { hinopon, noppy, harasensei, kurumisensei };
 
 /** <svg> の中身だけ(viewBox 0 0 48 48 に入れて使う) */
+/** 線の太さの倍率。全部の線をまとめて細くする(ごちゃごちゃして見えないように) */
+export const LINE_SCALE = 0.66;
+const thin = (svg: string) =>
+  svg.replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${Math.max(0.6, +(Number(w) * LINE_SCALE).toFixed(2))}"`);
+
 export function characterInner(id: CharacterId, face: Face = "normal"): string {
-  return DRAW[id](face, { ink: LINE[id], eye: EYE });
+  return thin(DRAW[id](face, { ink: LINE[id], eye: EYE }));
 }
 
 /** そのまま保存できる .svg ファイルの中身 */
 export function characterSvgFile(id: CharacterId, face: Face = "normal", size = 480): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 50 50" width="${size}" height="${size}">${characterInner(id, face)}</svg>\n`;
+}
+
+/* ---------- 顔アップの会話アイコン(RPGの会話ウインドウに出るような顔だけの枠) ---------- */
+
+/** 顔アップで切りとる範囲(48格子の中の x, y, 一辺) */
+const ICON_CROP: Record<CharacterId, [number, number, number]> = {
+  hinopon: [5, 0, 38],
+  noppy: [5, 1, 38],
+  harasensei: [5, 4, 38],
+  kurumisensei: [3, 1, 38],
+};
+/** 枠の地の色(キャラクターの色を うすくしたもの) */
+export const ICON_BG: Record<CharacterId, string> = {
+  hinopon: "#fff0d6",
+  noppy: "#e3f7ea",
+  harasensei: "#f6ead9",
+  kurumisensei: "#e8edf4",
+};
+
+/** 顔アップのアイコン(角の丸い四角の枠)。<svg> の中身と viewBox を返す */
+export function characterIcon(id: CharacterId, face: Face = "normal", uid = `${id}-${face}`): { viewBox: string; inner: string } {
+  const [x, y, w] = ICON_CROP[id];
+  const r = w * 0.24;
+  const clip = `hp-ic-${uid}`;
+  const inner =
+    `<defs><clipPath id="${clip}"><rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}"/></clipPath></defs>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="${ICON_BG[id]}"/>` +
+    `<g clip-path="url(#${clip})"><g transform="translate(0 4)">${characterInner(id, face)}</g></g>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="none" stroke="${LINE[id]}" stroke-width="1.2"/>`;
+  return { viewBox: `${x - 1} ${y - 1} ${w + 2} ${w + 2}`, inner };
+}
+
+export function characterIconSvgFile(id: CharacterId, face: Face = "normal", size = 256): string {
+  const { viewBox, inner } = characterIcon(id, face);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${size}" height="${size}">${inner}</svg>\n`;
 }

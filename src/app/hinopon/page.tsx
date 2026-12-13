@@ -1,7 +1,7 @@
 import { Fragment } from "react";
-import Character from "@/components/hinopon/Character";
-import { CHARACTER_IDS, EYE, FACES, LINE, PALETTE, type CharacterId, type Face } from "@/lib/hinopon/art";
-import { CHARACTERS, DIALOGUES, DONTS, FACE_INFO, MOTIONS, PLACES, SHAPE_RULES, WORD_RULES, byId } from "@/lib/hinopon/characters";
+import Character, { CharacterIcon } from "@/components/hinopon/Character";
+import { CHARACTER_IDS, EYE, FACES, LINE, MARKS, PALETTE, markSvg, type CharacterId, type Face } from "@/lib/hinopon/art";
+import { CHARACTERS, DIALOGUES, DONTS, FACE_INFO, MARK_INFO, MOTIONS, PLACES, SHAPE_RULES, WORD_RULES, byId } from "@/lib/hinopon/characters";
 import type { Motion } from "@/components/hinopon/Character";
 import MotionDemo from "./HopDemo";
 
@@ -101,19 +101,49 @@ export default function HinoponPage() {
       <section id="design" className="hpx-section">
         <div className="hpx-wrap">
           <h2><small>03</small>表情</h2>
-          <p className="hpx-sub">表情は4つだけ。場面に合わせて選びます。</p>
-          <div className="hpx-faces">
-            <div className="hpx-faces__head" />
+          <p className="hpx-sub">喜怒哀楽を中心に、場面でよく使う12の表情を全員そろえています。気持ちが伝わりにくい表情には、左上に漫符(まんぷ)がつきます。かなしい・ぷんぷんは、すぐに立ち直る場面とセットで使い、本気で落ちこんだり怒ったりはさせません。</p>
+          <div className="hpx-facekey">
             {FACES.map((f) => (
-              <div key={f} className="hpx-faces__head"><b>{FACE_INFO[f].name}</b><span>{FACE_INFO[f].use}</span></div>
+              <div key={f}><b>{FACE_INFO[f].name}</b><span>{FACE_INFO[f].group}</span><small>{FACE_INFO[f].use}</small></div>
             ))}
-            {CHARACTER_IDS.map((id) => (
-              <div key={id} className="hpx-faces__row">
-                <div className="hpx-faces__name">{byId(id).name}</div>
+          </div>
+          {CHARACTER_IDS.map((id) => (
+            <div key={id} className="hpx-facerow">
+              <h3>{byId(id).name}</h3>
+              <div className="hpx-facegrid">
                 {FACES.map((f) => (
-                  <div key={f} className="hpx-faces__cell"><Character id={id} face={f} size={84} motion="none" label={`${byId(id).name} ${FACE_INFO[f].name}`} /></div>
+                  <figure key={f}>
+                    <Character id={id} face={f} size={88} motion="none" label={`${byId(id).name} ${FACE_INFO[f].name}`} />
+                    <figcaption>{FACE_INFO[f].name}</figcaption>
+                  </figure>
                 ))}
               </div>
+            </div>
+          ))}
+          <h3 className="hpx-h3">顔アップの会話アイコン</h3>
+          <p className="hpx-sub">RPGの会話ウインドウのように、せりふの横に顔だけを大きく出すための枠です。ふきだしで話すときは、全身よりこちらを使います。</p>
+          <div className="hpx-icons">
+            {CHARACTER_IDS.map((id) => (
+              <div key={id} className="hpx-icons__row">
+                {FACES.map((f) => (
+                  <CharacterIcon key={f} id={id} face={f} size={64} label={`${byId(id).name} ${FACE_INFO[f].name}`} />
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="hpx-dialogue hpx-rpg">
+            <div className="hpx-rpg__line"><CharacterIcon id="hinopon" face="worried" size={72} /><p><b>ひのぽん</b>うわーん、ぜんぜん わからないぽん…</p></div>
+            <div className="hpx-rpg__line"><CharacterIcon id="harasensei" face="wink" size={72} /><p><b>はら先生</b>だいじょうぶ。まず、わかっていることを ならべてみよう。</p></div>
+            <div className="hpx-rpg__line"><CharacterIcon id="hinopon" face="laugh" size={72} /><p><b>ひのぽん</b>できたぽん! やったー!</p></div>
+          </div>
+
+          <h3 className="hpx-h3">漫符(まんぷ)</h3>
+          <div className="hpx-marks">
+            {MARKS.map((m) => (
+              <figure key={m}>
+                <svg viewBox="0 0 14 13" width={44} height={41} aria-hidden="true" dangerouslySetInnerHTML={{ __html: markSvg(m) }} />
+                <figcaption>{MARK_INFO[m]}</figcaption>
+              </figure>
             ))}
           </div>
 
@@ -178,7 +208,7 @@ export default function HinoponPage() {
         <div className="hpx-wrap">
           <h2><small>07</small>素材(SVG・PNG)</h2>
           <p className="hpx-sub">
-            ふつう の顔は SVG と PNG(512px)、ほかの表情は SVG で用意しています。
+            12の表情すべてを、全身(SVG)と顔アップのアイコン(public/hinopon/icons/)で用意しています。ふつう の顔は PNG(512px)もあります。
             サイトの中では、部品 <code>Character</code>(src/components/hinopon/Character.tsx)を使ってください。絵の原本は src/lib/hinopon/art.ts の1か所だけです。
             ひのぽんの画像の利用条件は <a href="/shisei/mascot">公式プロフィール</a> のガイドラインに従います。
           </p>
@@ -192,6 +222,7 @@ export default function HinoponPage() {
                     <a key={f} href={`/hinopon/${id}-${f}.svg`} download>{FACE_INFO[f].name}</a>
                   ))}
                   <a href={`/hinopon/${id}-normal.png`} download>PNG</a>
+                  <a href={`/hinopon/icons/${id}-normal.svg`} download>顔アップ</a>
                 </span>
               </div>
             ))}
