@@ -1,0 +1,102 @@
+import type { IllustName } from "@/components/manabi/Illust";
+
+/*
+ * ひのはら まなび(Web教科書)の共通の型
+ * 単元の中身はデータとして書き、見た目は components/manabi の部品がそろえて描く。
+ */
+
+/** 図(すべてSVGで描く。写真は使わない) */
+export type Figure =
+  /** ●を n こ並べる */
+  | { k: "dots"; n: number; cols?: number }
+  /** いくつかのまとまりを色分けして並べる(あわせて・ふえると) */
+  | { k: "groups"; parts: number[] }
+  /** n こから minus こを×で消す(のこりは) */
+  | { k: "take"; n: number; minus: number }
+  /** 2つの列を1対1で線で結んで比べる(ちがいは) */
+  | { k: "match"; top: number; bottom: number }
+  /** 10のわく(n が10をこえると2つ) */
+  | { k: "tenframe"; n: number }
+  /** 10のたば(ぼう)と ばら */
+  | { k: "tens"; tens: number; ones: number }
+  /** とけい */
+  | { k: "clock"; h: number; m: number }
+  /** 長さくらべ(テープ) */
+  | { k: "bars"; items: { label: string; len: number }[]; unit?: boolean }
+  /** かずの線 */
+  | { k: "line"; from: number; to: number; marks?: number[]; blank?: number[] }
+  /** 絵をならべる(なんばんめ・なかまづくり) */
+  | { k: "row"; items: IllustName[]; mark?: number[] }
+  /** 絵グラフ */
+  | { k: "graph"; cols: { icon: IllustName; n: number }[] }
+  /** かさくらべ(入れもの) */
+  | { k: "cups"; items: { label: string; level: number; cap?: number }[] }
+  /** ひろさくらべ(ますの数) */
+  | { k: "grid"; items: { label: string; w: number; h: number }[] }
+  /** はこ・つつ・ボールの形 */
+  | { k: "solids"; items: ("hako" | "saikoro" | "tsutsu" | "ball")[] }
+  /** いろいた(三角)のならべ方 */
+  | { k: "tiles"; cells: [number, number, number][] };
+
+export type Block =
+  | { t: "p"; text: string }
+  | { t: "fig"; fig: Figure; caption?: string }
+  /** たいせつなこと(まとめ) */
+  | { t: "key"; text: string }
+  /** しき(大きく見せる) */
+  | { t: "eq"; text: string };
+
+export type Exercise = {
+  q: string;
+  /** こたえ(数字は半角。choices があるときは choices の中の1つ) */
+  a: string;
+  fig?: Figure;
+  choices?: string[];
+};
+
+/** あそんで まなぶ(ミニゲーム) */
+export type Game =
+  | { kind: "make10" }
+  | { kind: "clock"; minutes: boolean }
+  | { kind: "shop"; max: number };
+
+export type Unit = {
+  slug: string;
+  no: number;
+  title: string;
+  /** 1学期・2学期・3学期 */
+  term: 1 | 2 | 3;
+  /** 授業時数のめやす(単位時間) */
+  hours: number;
+  /** 学習指導要領の内容(コード) */
+  cs: string[];
+  /** ねらい(大人向け) */
+  aim: string;
+  /** かんがえよう(導入) */
+  intro: Block[];
+  /** わかったこと(説明) */
+  learn: Block[];
+  /** れんしゅう */
+  practice: Exercise[];
+  /** おうちのかたへ */
+  home: string;
+  /** くらしとつながる(実生活・社会とのつながり) */
+  kurashi?: string;
+  /** なぜ?を かんがえよう(答えが一つでない問い。丸暗記にしないため) */
+  think?: string[];
+  /** あそんで まなぶ */
+  game?: { title: string; game: Game };
+};
+
+export type Course = {
+  slug: string;
+  grade: number;
+  subject: string;
+  /** ひらがなの教科名 */
+  subjectKana: string;
+  /** 年間の標準授業時数 */
+  standardHours: number;
+  /** 学習指導要領のコード → 内容 */
+  cs: Record<string, string>;
+  units: Unit[];
+};

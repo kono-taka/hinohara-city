@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -25,9 +26,19 @@ export default function KyoikuPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>教育・文化</span>
+            <Link href="/">トップ</Link><span>›</span><span>教育・文化</span>
           </div>
           <h1 className="page-title">教育・文化</h1>
+
+          <Link
+            href="/manabi"
+            style={{ display: "block", border: "2px solid #1a6e5a", borderRadius: 6, padding: "14px 18px", margin: "0 0 20px", textDecoration: "none", color: "#222", background: "#e7f2ee66" }}
+          >
+            <div style={{ fontWeight: "bold", fontSize: 16, color: "#1a6e5a" }}>ひのはら まなび（だれでも学べるWeb教科書）</div>
+            <div style={{ fontSize: 13, lineHeight: 1.8, marginTop: 4 }}>
+              市がつくるWeb教科書を、無料・登録不要で公開しています。まずは「1ねん さんすう」全20単元から。（試作版）
+            </div>
+          </Link>
 
           <div className="section-title">小学校・中学校一覧</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff", marginBottom: 16 }}>
