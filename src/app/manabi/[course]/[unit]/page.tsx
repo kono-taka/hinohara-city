@@ -11,6 +11,7 @@ import Diagram from "@/components/manabi/Diagram";
 import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
+import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { Speak, Chars } from "@/components/manabi/Speak";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { scaffoldList } from "@/lib/manabi/gen";
@@ -241,10 +242,9 @@ export default async function UnitPage({ params }: { params: Params }) {
           </section>
         )}
 
+        <AdultZone>
         {u.teach && (
-          <section className="mx-sec">
-            <SecHead id="teach" icon="parent" title="おうちのかた・先生へ: 教え方" />
-            <div className="mx-adult mn-teach">
+            <AdultBlock id="teach" title="教え方" className="mn-teach">
               <p>この順番で進めれば、教え方に慣れていなくても同じ流れで学べます。子どもが止まったら、ひとつ前のステップに戻ってください。画面でも、まちがえるとヒントと図が出ます。2回まちがえると、答えと考え方を見られます。</p>
               <h3>すすめかた</h3>
               <ol>
@@ -259,13 +259,9 @@ export default async function UnitPage({ params }: { params: Params }) {
                   </div>
                 ))}
               </dl>
-            </div>
-          </section>
+            </AdultBlock>
         )}
-
-        <section className="mx-sec">
-          <SecHead id="adult" icon="parent" title="おうちのかたへ" />
-          <div className="mx-adult">
+          <AdultBlock title="この単元について">
             <p>{u.home}</p>
             <h3>この単元のねらい</h3>
             <p>{u.aim}</p>
@@ -287,8 +283,8 @@ export default async function UnitPage({ params }: { params: Params }) {
                 </ul>
               </>
             )}
-          </div>
-        </section>
+          </AdultBlock>
+        </AdultZone>
 
         <nav className="mx-nav" aria-label="たんげんの いどう">
           {prev ? <Link className="mx-card flat" href={`/manabi/${c.slug}/${prev.slug}`}><small>← まえ</small>{prev.no}. {bun(prev.title)}</Link> : <span />}

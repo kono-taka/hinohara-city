@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdultBlock, AdultZone } from "./AdultZone";
 import { KANJI_GROUPS, type Kanji } from "@/lib/manabi/kanji1";
 import { GRADE_COUNT, GRADE_GROUPS } from "@/lib/manabi/kanji-grades";
 import { PARTS, type Part } from "@/lib/manabi/kanji-parts";
@@ -86,15 +87,16 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
           ))}
         </nav>
         <KanjiBoard key={grade} grade={grade} {...data} />
-        <section className="mx-sec">
-          <div className="mx-adult">
+        <AdultZone>
+          <AdultBlock title="この漢字一覧について">
             <p>
               学年別漢字配当表(小学校学習指導要領 平成29年告示、令和2年度から)の第{grade}学年の{n}字です。6学年であわせて1026字です。
               {grade === 1
                 ? "1年生は80字を「読み、少しずつ書く」ことが目標です。"
                 : "その学年までに習った漢字は読めるように、そして少しずつ書けるようにすることが目標です。"}
             </p>
-            <h3>よりどころ</h3>
+          </AdultBlock>
+          <AdultBlock title="よりどころ">
             <ul className="mn-refs">
               <li>文部科学省「小学校学習指導要領(平成29年告示)」国語 別表「学年別漢字配当表」<span>字と学年。2〜6年は同じ部首をもつ字ごとにまとめています(3字以上ある部首。のこりは画数順に「そのほか」)。</span></li>
               <li>
@@ -116,9 +118,9 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
                 <span>かきじゅんの線と、字を形づくる部品(部首・音を表す部分)。教科書の筆順と違う字がまれにあります。そのときは教科書に合わせてください。「わける」の音を表す部分は、その字と同じ音読みをもつときだけ示しています。</span>
               </li>
             </ul>
-            {grade !== 1 && <p>「つかいかた」の言葉の例は市が選び、読みをつけています。まだ習っていない漢字が入る言葉もあります。</p>}
-          </div>
-        </section>
+            {grade !== 1 && <p>「つかう ことば」の言葉の例は市が選び、読みをつけています。まだ習っていない漢字が入る言葉もあります。</p>}
+          </AdultBlock>
+        </AdultZone>
       </div>
     </main>
   );

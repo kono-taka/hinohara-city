@@ -3,23 +3,25 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as RPointerEvent } from "react";
 
 /*
- * かきじゅんの 線(KanjiVG, Ulrich Apel, CC BY-SA 3.0)。学年ごとの JSON を、はじめて ひらいた ときに 1かいだけ よむ。
+ * かきじゅんの 線(KanjiVG, Ulrich Apel, CC BY-SA 3.0)。漢字は 学年ごと、かなは 1つの JSON を、はじめて ひらいた ときに 1かいだけ よむ。
  * - KanjiStrokes: 1画ずつ じゅんに かく アニメーション(colors を わたすと、パーツごとに 色を わけて とめた 絵)
  * - KanjiTrace: おてほんの 上を ゆびや マウスで なぞる
  * うごきを へらす せってい では、ぜんぶの 画と ばんごうを はじめから 出す。
  */
 
-const cache = new Map<number, Promise<Record<string, string[]>>>();
-function load(grade: number) {
+/** grade: 漢字は 学年(1〜6)。かなは "kana" */
+type Src = number | "kana";
+const cache = new Map<Src, Promise<Record<string, string[]>>>();
+function load(grade: Src) {
   let p = cache.get(grade);
   if (!p) {
-    p = fetch(`/manabi/kanji/strokes-${grade}.json`).then((r) => (r.ok ? r.json() : {}));
+    p = fetch(grade === "kana" ? "/manabi/kana-strokes.json" : `/manabi/kanji/strokes-${grade}.json`).then((r) => (r.ok ? r.json() : {}));
     cache.set(grade, p);
   }
   return p;
 }
 
-function usePaths(c: string, grade: number) {
+function usePaths(c: string, grade: Src) {
   const [data, setData] = useState<{ c: string; paths: string[] } | null>(null);
   useEffect(() => {
     let live = true;
@@ -71,7 +73,7 @@ function Guides() {
   );
 }
 
-export default function KanjiStrokes({ c, grade, colors }: { c: string; grade: number; colors?: (string | null)[] }) {
+export default function KanjiStrokes({ c, grade, colors }: { c: string; grade: Src; colors?: (string | null)[] }) {
   const paths = usePaths(c, grade);
   const [run, setRun] = useState(0);
   const reduced = useReduced();
@@ -110,7 +112,7 @@ export default function KanjiStrokes({ c, grade, colors }: { c: string; grade: n
 }
 
 /** おてほんの 上を なぞる。かいた 線は この 画面の 中だけ */
-export function KanjiTrace({ c, grade }: { c: string; grade: number }) {
+export function KanjiTrace({ c, grade }: { c: string; grade: Src }) {
   const paths = usePaths(c, grade);
   const [lines, setLines] = useState<string[]>([]);
   const [guide, setGuide] = useState(true);

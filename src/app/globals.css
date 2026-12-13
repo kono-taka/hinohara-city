@@ -720,13 +720,15 @@ html[data-fs="xlarge"] body { zoom: 1.30; }
   border-color: var(--city-primary);
 }
 
-/* ===== アクセシビリティ：ふりがな ===== */
-ruby rt {
+/* ===== アクセシビリティ：ふりがな =====
+   まなびのはらっぱ(.mx)のふりがなは常に出すので、ここでは隠さない。
+   .mx 側で display を上書きする方法は、Safari が ruby-text を知らず、revert も効かずに隠れたままだった(2026-12 iPhone) */
+ruby rt:not(.mx *) {
   display: none;
   font-size: 10px;
   color: var(--text-muted);
 }
-:root[data-fg="1"] ruby rt { display: block; }
+:root[data-fg="1"] ruby rt:not(.mx *) { display: block; }
 
 /* ===== ハンバーガーメニュー ===== */
 .hamburger-btn {
