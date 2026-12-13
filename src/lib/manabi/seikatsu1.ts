@@ -89,7 +89,7 @@ const units: Unit[] = [
         prompt: "この こうどうは あんぜん? きけん?",
         groups: ["あんぜん", "きけん"],
         items: [
-          { label: "とまって みぎと ひだりを みる", g: 0 },
+          { label: "とまって みぎ・ひだり・みぎを みる", g: 0 },
           { label: "とびだして はしる", g: 1 },
           { label: "ほどうを あるく", g: 0 },
           { label: "しらない ひとの くるまに のる", g: 1 },
@@ -100,7 +100,7 @@ const units: Unit[] = [
       },
     },
     practice: [
-      { q: "みちを わたる まえに する ことを えらぼう", a: "とまって みぎ・ひだりを みる", choices: ["はしって わたる", "とまって みぎ・ひだりを みる", "めを つぶる"] },
+      { q: "みちを わたる まえに する ことを えらぼう", a: "とまって みぎ・ひだり・みぎを みる", choices: ["はしって わたる", "とまって みぎ・ひだり・みぎを みる", "めを つぶる"] },
       { q: "こまった ときに たすけを もとめて いい ところを えらぼう", a: "こども110ばんの いえ", choices: ["こども110ばんの いえ", "だれも いない こうえん", "くるまの なか"] },
       { q: "しんごうが あおに なった ときに する ことを えらぼう", a: "くるまが とまったか たしかめて わたる", choices: ["すぐ はしる", "くるまが とまったか たしかめて わたる", "ずっと まつ"] },
     ],
@@ -125,7 +125,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["asagao", "water", "sun"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "たねを まく" }, { icon: "leaf", text: "めが でる" }, { icon: "asagao", text: "はなが さく" }, { icon: "star", text: "たねが できる" }], center: "あさがおの いちねん" }, caption: "たねから たねへ、いのちが つながる" },
+      { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "たね" }, { icon: "leaf", text: "ふたば" }, { icon: "leaf", text: "ほんば" }, { icon: "asagao", text: "つぼみ・はな" }, { icon: "star", text: "また たね" }], center: "あさがおの いちねん" }, caption: "たねから たねへ、いのちが つながる" },
       { t: "diagram", d: { k: "steps", items: [{ icon: "water", text: "みず" }, { icon: "sun", text: "ひかり" }, { icon: "hands", text: "つち" }] }, caption: "しょくぶつが そだつには この 3つ" },
       { t: "key", text: "しょくぶつが そだつには、みず・ひかり・つちが ひつよう。" },
       { t: "key", text: "まいにち みて、きが ついた ことを かんさつカードに かく。いろ・かたち・おおきさ・かず。" },
@@ -163,6 +163,7 @@ const units: Unit[] = [
       { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "ぼうしを かぶる" }, { icon: "water", text: "こまめに みずを のむ" }, { icon: "tree", text: "ひかげで やすむ" }] }, caption: "あつい ひは ねっちゅうしょうに きを つける" },
       { t: "key", text: "なつの しるし: あつい、せみが なく、くさが よく のびる、かが でる。" },
       { t: "key", text: "みずで あそぶ: みずでっぽう、いろみず、しゃぼんだま。ためして、くふうする。" },
+      { t: "key", text: "しゃぼんだまは、ゆっくり ふくと おおきく なる。" },
       { t: "key", text: "あつい ひは、ぼうしと みずのみで ねっちゅうしょうを ふせぐ。" },
     ],
     practice: [
@@ -204,7 +205,7 @@ const units: Unit[] = [
           { label: "ざりがに", g: 0 },
           { label: "てんとうむし", icon: "bug", g: 1 },
           { label: "おたまじゃくし", g: 0 },
-          { label: "ありの すあな", g: 1 },
+          { label: "あり", g: 1 },
         ],
       },
     },
@@ -231,7 +232,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "cycle", items: [{ icon: "flower", text: "はる" }, { icon: "sun", text: "なつ" }, { icon: "leaf", text: "あき" }, { icon: "snowman", text: "ふゆ" }], center: "きせつは めぐる" }, caption: "きせつは めぐって、また はるが くる" },
-      { t: "key", text: "あきの しるし: はっぱの いろが かわる、どんぐりが おちる、むしの こえが きこえる。" },
+      { t: "key", text: "あきの しるし: はっぱが あかや きいろに なる、どんぐりが おちる、むしの こえが きこえる。" },
       { t: "key", text: "どんぐりや おちばで、こま・やじろべえ・おめん などを つくって あそべる。" },
       { t: "try", steps: ["どんぐりや はっぱを あつめる", "なにを つくるか きめる", "つくって、ためして、なおす", "ともだちと あそびかたを おしえあう"] },
     ],
