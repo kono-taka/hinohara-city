@@ -4,9 +4,9 @@ import { Fragment, useEffect, useState } from "react";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
 import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
+import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
 import Burst from "./Burst";
 import Figure, { pickValues } from "./Figure";
-import { Illust } from "./Illust";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
@@ -215,14 +215,14 @@ export function ExItem({
           <span className="mn-kbd" aria-hidden="true">Enterで こたえあわせ</span>
         </form>
       )}
-      {s.result === "ok" && <div className="mn-res ok"><Burst />せいかい!</div>}
-      {s.result === "ng" && <div className="mn-res ng">おしい! もういちど やって みよう</div>}
+      {s.result === "ok" && <div className="mn-res ok"><Burst /><CharacterAnim id="hinopon" anim="laugh" size={52} label="" />せいかい!</div>}
+      {s.result === "ng" && <div className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" />だいじょうぶ、もう いっかい!</div>}
       {s.result === "open" && (
         <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
       )}
       {s.miss > 0 && s.result !== "ok" && (
         <div className="mn-help" aria-live="polite">
-          <p className="mn-help-h"><Illust name="harasensei" size={40} /><span>ヒント: {hintFor(ex, help ?? ex.fig)}</span></p>
+          <p className="mn-help-h"><CharacterIcon id="harasensei" face="think" size={40} label="" /><span>ヒント: {hintFor(ex, help ?? ex.fig)}</span></p>
           {showHelpFig && <div className="mn-fig"><Figure fig={help} /></div>}
           {s.miss >= 2 &&
             (s.shown ? (
@@ -284,7 +284,7 @@ function PracticeList({ items, figs }: { items: Exercise[]; figs: React.ReactNod
       )}
       {!allOpen && okCount === items.length && (
         <div className="mn-say mn-cheer">
-          <span className="who"><Illust name="hinopon" size={64} /><small>ひのぽん</small></span>
+          <span className="who"><CharacterAnim id="hinopon" anim="joy" size={72} label="" /><small>ひのぽん</small></span>
           <p>ぜんぶ できたぽん! やったー!</p>
         </div>
       )}
