@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Character from "@/components/hinopon/Character";
-import { CHARACTER_IDS, FACES, PALETTE, type CharacterId, type Face } from "@/lib/hinopon/art";
+import { CHARACTER_IDS, EYE, FACES, LINE, PALETTE, type CharacterId, type Face } from "@/lib/hinopon/art";
 import { CHARACTERS, DIALOGUES, DONTS, FACE_INFO, MOTIONS, PLACES, SHAPE_RULES, WORD_RULES, byId } from "@/lib/hinopon/characters";
 import type { Motion } from "@/components/hinopon/Character";
 import MotionDemo from "./HopDemo";
@@ -139,19 +139,19 @@ export default function HinoponPage() {
             </dl>
           </div>
           <div className="hpx-ink">
-            <p className="hpx-sub" style={{ margin: 0 }}>線の色は、出るサイトの文字色に合わせます。</p>
+            <p className="hpx-sub" style={{ margin: 0 }}>輪郭の線は黒にしません。それぞれの体の色を深くした色で描き、目と口だけ やわらかい こげ茶でしめます。どのサイトに出ても同じ色です。</p>
             <div className="hpx-ink__row">
-              {[["既定(こげ茶)", "#3a2a20", "#fffaf2"], ["まなび", "#1e2246", "#faf8f4"], ["コモンズ", "#13211c", "#f5f6f2"]].map(([n, ink, bg]) => (
-                <div key={n} className="hpx-ink__item" style={{ background: bg }}>
-                  <Character id="hinopon" ink={ink} size={72} motion="none" label="" />
-                  <Character id={n === "コモンズ" ? "kurumisensei" : n === "まなび" ? "harasensei" : "noppy"} ink={ink} size={72} motion="none" label="" />
-                  <span>{n}<code>{ink}</code></span>
+              {CHARACTER_IDS.map((id) => (
+                <div key={id} className="hpx-ink__item" style={{ background: "#fff" }}>
+                  <Character id={id} size={72} motion="none" label="" />
+                  <span>{byId(id).name} の線<code>{LINE[id]}</code></span>
                 </div>
               ))}
             </div>
             <div className="hpx-chips" style={{ marginTop: 16 }}>
               <span className="hpx-chip"><i style={{ background: PALETTE.common.cheek, opacity: 0.55 }} />ほっぺ(全員)<code>{PALETTE.common.cheek} 55%</code></span>
               <span className="hpx-chip"><i style={{ background: PALETTE.common.mouth }} />くち(全員)<code>{PALETTE.common.mouth}</code></span>
+              <span className="hpx-chip"><i style={{ background: EYE }} />目と口の線(全員)<code>{EYE}</code></span>
             </div>
           </div>
 
