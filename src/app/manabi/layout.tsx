@@ -1,0 +1,60 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { Zen_Maru_Gothic } from "next/font/google";
+import { Illust } from "@/components/manabi/Illust";
+import "./manabi.css";
+
+/*
+ * ひのはら まなび は、市サイト(hinohara.city)の中にある独自の専門サイト。
+ * 市サイトのヘッダー・フッター・デザインは使わず、まなびデザインシステム(manabi.css)で作る。
+ */
+
+const font = Zen_Maru_Gothic({
+  weight: ["500", "700", "900"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--mx-font",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "ひのはら まなび｜だれでも学べるWeb教科書",
+    template: "%s｜ひのはら まなび",
+  },
+};
+
+export default function ManabiLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className={`mx ${font.variable}`}>
+      <header className="mx-header">
+        <div className="mx-wrap">
+          <Link href="/manabi" className="mx-logo">
+            <span className="mx-logo-mark"><Illust name="logo" size={30} /></span>
+            <span>
+              ひのはら まなび
+              <small>だれでも学べるWeb教科書</small>
+            </span>
+          </Link>
+          <nav aria-label="まなびのメニュー">
+            <Link href="/manabi">きょうか</Link>
+            <Link href="/manabi/about" className="hide-sm">おうちのかたへ</Link>
+          </nav>
+        </div>
+      </header>
+      {children}
+      <footer className="mx-footer">
+        <div className="mx-wrap">
+          <strong>ひのはら まなび</strong>
+          <span>運営: 日野原市教育委員会 学校教育課(電話 0100-88-1140)</span>
+          <span>無料・登録不要・広告なし。名前などの個人情報は集めません。</span>
+          <span>
+            <Link href="/manabi/about">このサイトについて</Link>　
+            <Link href="/manabi/design">デザインシステム</Link>　
+            <Link href="/">日野原市のホームページへ</Link>
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

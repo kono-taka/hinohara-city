@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Figure from "./Figure";
+import { Illust, type IllustName } from "./Illust";
+import Burst from "./Burst";
 import type { Game } from "@/lib/manabi/types";
 
 /*
@@ -29,7 +31,7 @@ function Make10() {
 
   return (
     <div className="mn-game">
-      <p>●が {base}こ あるよ。あいている ますを おして、10に しよう。</p>
+      <p>あおい まるが {base}こ あるよ。あいている ますを おして、10に しよう。</p>
       <svg viewBox={`0 0 ${cell * 5 + 8} ${cell * 2 + 8}`} width="100%" style={{ maxWidth: cell * 5 + 8 }} role="group" aria-label="10のわく">
         {Array.from({ length: 10 }, (_, i) => {
           const x = 4 + (i % 5) * cell;
@@ -38,18 +40,22 @@ function Make10() {
           const isAdded = added.includes(i);
           return (
             <g key={i} onClick={() => toggle(i)} style={{ cursor: isBase ? "default" : "pointer" }} role={isBase ? undefined : "button"} aria-label={isBase ? undefined : `ます${i + 1}`}>
-              <rect x={x} y={y} width={cell} height={cell} fill="#fff" stroke="#333" strokeWidth={2} />
-              {(isBase || isAdded) && <circle cx={x + cell / 2} cy={y + cell / 2} r={18} fill={isBase ? "#1a6e5a" : "#e08a3c"} />}
+              <rect x={x} y={y} width={cell} height={cell} fill="#fff" stroke="#1e2246" strokeWidth={2.5} />
+              {isBase || isAdded ? (
+                <circle className={isAdded ? "mx-drop" : undefined} cx={x + cell / 2} cy={y + cell / 2} r={17} fill={isBase ? "#3a5bff" : "#ff5a4e"} stroke="#1e2246" strokeWidth={2.5} />
+              ) : (
+                !ok && <circle className="mx-empty" cx={x + cell / 2} cy={y + cell / 2} r={15} fill="none" stroke="#c4c6d8" strokeWidth={2} strokeDasharray="4 5" />
+              )}
             </g>
           );
         })}
       </svg>
       <p className="mn-game-eq">
-        {base} と {added.length} で {total}
+        <b>{base}</b> と <b key={added.length}>{added.length}</b> で <b key={`t${total}`}>{total}</b>
       </p>
       {ok ? (
         <div>
-          <div className="mn-res ok">◎ 10が できた! 10は {base}と {10 - base}</div>
+          <div className="mn-res ok"><Burst />10が できた! 10は {base}と {10 - base}</div>
           <button
             type="button"
             className="mn-btn"
@@ -96,7 +102,7 @@ function ClockGame({ minutes }: { minutes: boolean }) {
   return (
     <div className="mn-game">
       <p>
-        とけいを <strong style={{ fontSize: 24, color: "#1a6e5a" }}>{timeLabel(th, tm)}</strong> に あわせよう。
+        とけいを <strong className="mn-target">{timeLabel(th, tm)}</strong> に あわせよう。
       </p>
       <div style={{ maxWidth: 200 }}>
         <Figure fig={{ k: "clock", h, m }} />
@@ -109,7 +115,7 @@ function ClockGame({ minutes }: { minutes: boolean }) {
       </div>
       {ok && (
         <div>
-          <div className="mn-res ok">◎ ぴったり!</div>
+          <div className="mn-res ok"><Burst />ぴったり!</div>
           <button
             type="button"
             className="mn-btn"
@@ -128,15 +134,15 @@ function ClockGame({ minutes }: { minutes: boolean }) {
 }
 
 /* ---------- おみせやさん ---------- */
-const SHOP: { name: string; icon: string; price: number }[] = [
-  { name: "あめ", icon: "🍬", price: 3 },
-  { name: "えんぴつ", icon: "✏️", price: 8 },
-  { name: "おにぎり", icon: "🍙", price: 12 },
-  { name: "ノート", icon: "📒", price: 17 },
-  { name: "りんご", icon: "🍎", price: 25 },
-  { name: "パン", icon: "🍞", price: 46 },
-  { name: "ジュース", icon: "🧃", price: 68 },
-  { name: "おべんとう", icon: "🍱", price: 95 },
+const SHOP: { name: string; icon: IllustName; price: number }[] = [
+  { name: "あめ", icon: "candy", price: 3 },
+  { name: "えんぴつ", icon: "pencil", price: 8 },
+  { name: "おにぎり", icon: "onigiri", price: 12 },
+  { name: "ノート", icon: "notebook", price: 17 },
+  { name: "りんご", icon: "apple", price: 25 },
+  { name: "パン", icon: "bread", price: 46 },
+  { name: "ジュース", icon: "juice", price: 68 },
+  { name: "おべんとう", icon: "bento", price: 95 },
 ];
 
 function Shop({ max }: { max: number }) {
@@ -152,28 +158,33 @@ function Shop({ max }: { max: number }) {
 
   return (
     <div className="mn-game">
-      <p>
-        {item.icon} {item.name}は <strong style={{ fontSize: 24, color: "#1a6e5a" }}>{item.price}えん</strong>。おかねを おして、ちょうど はらおう。
-      </p>
+      <div className="mn-shop-item" key={round}>
+        <div className="mn-shop-pic"><Illust name={item.icon} size={72} label={item.name} /></div>
+        <div>
+          <div className="mn-shop-name">{item.name}</div>
+          <div className="mn-shop-price">{item.price}<small>えん</small></div>
+        </div>
+      </div>
+      <p>おかねを おして、ちょうど はらおう。</p>
       <div className="mn-choices">
         {useTen && (
           <button type="button" className="mn-coin ten" onClick={() => setTens((v) => Math.min(v + 1, 9))} aria-label="10えんを だす">
-            10
+            10<small>えん</small>
           </button>
         )}
         <button type="button" className="mn-coin" onClick={() => setOnes((v) => Math.min(v + 1, 19))} aria-label="1えんを だす">
-          1
+          1<small>えん</small>
         </button>
         <button type="button" className="mn-choice" onClick={() => { setTens(0); setOnes(0); }}>
           やりなおす
         </button>
       </div>
       <p className="mn-game-eq">
-        {useTen ? `10えんが ${tens}まい、` : ""}1えんが {ones}まい → {paid}えん
+        {useTen ? <>10えんが <b key={`t${tens}`}>{tens}</b>まい、</> : null}1えんが <b key={`o${ones}`}>{ones}</b>まい → <b key={`p${paid}`}>{paid}</b>えん
       </p>
       {ok ? (
         <div>
-          <div className="mn-res ok">◎ ちょうど! 「ありがとうございました」</div>
+          <div className="mn-res ok"><Burst />ちょうど! 「ありがとうございました」</div>
           <button
             type="button"
             className="mn-btn"

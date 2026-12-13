@@ -1,3 +1,5 @@
+import type { IllustName } from "@/components/manabi/Illust";
+
 /*
  * ひのはら まなび(Web教科書)の共通の型
  * 単元の中身はデータとして書き、見た目は components/manabi の部品がそろえて描く。
@@ -24,9 +26,9 @@ export type Figure =
   /** かずの線 */
   | { k: "line"; from: number; to: number; marks?: number[]; blank?: number[] }
   /** 絵をならべる(なんばんめ・なかまづくり) */
-  | { k: "row"; items: string[]; mark?: number[] }
+  | { k: "row"; items: IllustName[]; mark?: number[] }
   /** 絵グラフ */
-  | { k: "graph"; cols: { icon: string; n: number }[] }
+  | { k: "graph"; cols: { icon: IllustName; n: number }[] }
   /** かさくらべ(入れもの) */
   | { k: "cups"; items: { label: string; level: number; cap?: number }[] }
   /** ひろさくらべ(ますの数) */

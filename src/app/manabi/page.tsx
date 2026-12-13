@@ -1,80 +1,113 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import PageInfo from "@/components/PageInfo";
-import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { sansu1 } from "@/lib/manabi/sansu1";
-import "./manabi.css";
 
 export const metadata: Metadata = {
-  title: "ひのはら まなび（だれでも学べるWeb教科書）",
+  title: { absolute: "ひのはら まなび｜だれでも学べるWeb教科書" },
   description:
-    "日野原市が公開する、だれでも無料・登録不要で学べるWeb教科書です。小学校学習指導要領にそった単元を、1年生から順に公開しています。",
+    "日野原市が無料で公開するWeb教科書。学習指導要領にそった単元を、さわって試せる図やミニゲームで楽しく学べます。登録不要・広告なし。",
 };
 
-const subjects = ["こくご", "さんすう", "せいかつ", "おんがく", "ずがこうさく", "たいいく", "どうとく"];
+const subjects: { key: string; name: string; href?: string; count?: number }[] = [
+  { key: "sansu", name: "さんすう", href: "/manabi/sansu1", count: sansu1.units.length },
+  { key: "kokugo", name: "こくご" },
+  { key: "seikatsu", name: "せいかつ" },
+  { key: "ongaku", name: "おんがく" },
+  { key: "zuko", name: "ずがこうさく" },
+  { key: "taiiku", name: "たいいく" },
+  { key: "doutoku", name: "どうとく" },
+];
 
-export default function ManabiPage() {
+const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
+  { name: "rabbit", left: "6%", top: "10%" },
+  { name: "bear", left: "62%", top: "4%" },
+  { name: "apple", left: "38%", top: "30%", size: "26%" },
+  { name: "pencil", left: "70%", top: "42%", size: "24%" },
+  { name: "cat", left: "10%", top: "56%" },
+  { name: "star", left: "44%", top: "66%", size: "22%" },
+  { name: "fish", left: "66%", top: "72%", size: "26%" },
+];
+
+export default function ManabiHome() {
   return (
-    <>
-      <BreadcrumbJsonLd items={[{ name: "トップ", href: "/" }, { name: "教育・文化", href: "/kyoiku" }, { name: "ひのはら まなび" }]} />
-      <SiteHeader current="/kyoiku" />
-      <div className="main-container">
-        <main className="main-content mn" style={{ maxWidth: "100%" }}>
-          <div className="breadcrumb">
-            <Link href="/">トップ</Link><span>›</span>
-            <Link href="/kyoiku">教育・文化</Link><span>›</span>
-            <span>ひのはら まなび</span>
-          </div>
-          <h1 className="page-title">ひのはら まなび <span style={{ fontSize: 15, fontWeight: "normal" }}>だれでも学べるWeb教科書</span></h1>
-          <p><span className="mn-badge trial">試作版</span>令和8年12月 公開開始</p>
-
-          <div className="content-box" style={{ borderLeft: "4px solid #1a6e5a", background: "#e7f2ee66" }}>
-            <p className="mn-lead" style={{ margin: 0 }}>
-              日野原市は、学校という建物の中だけでなく、だれでも・どこからでも学べる教育をめざしています。
-              「ひのはら まなび」は、市がつくって公開するWeb教科書です。
-              学習指導要領で学ぶべきことはきちんと押さえたうえで、さわって試せる図やミニゲーム、
-              「なぜ？」を考える問い、くらしとのつながりを入れて、楽しく自分で考えながら学べる副教材にしています。
-              図書館の本と同じように、だれでも自由に使えます。
+    <main>
+      <section className="mx-hero mx-home-hero">
+        <div className="mx-wrap">
+          <div>
+            <span className="mx-chip sun mx-in">しさくばん</span>
+            <h1 className="mx-in" style={{ ["--i" as string]: 1, marginTop: 18 }}>
+              <span>まなびは、</span>
+              <br />
+              <span><em>どこでも</em> ひらける。</span>
+            </h1>
+            <p className="mx-in" style={{ ["--i" as string]: 2 }}>
+              日野原市がつくる、だれでも無料で学べるWeb教科書。さわって ためして、「なぜ?」を かんがえて、くらしと つなげて学びます。
             </p>
-            <ul className="mn-lead" style={{ margin: "8px 0 0", paddingLeft: 20 }}>
-              <li>無料・登録不要で、広告もありません。市内の子どもでなくても、大人でも使えます。</li>
-              <li>小学校学習指導要領（平成29年告示）にそって単元を組んでいます。</li>
-              <li>名前などの個人情報は集めません。れんしゅう問題やゲームの答えは、お使いの端末の中だけで確かめます。</li>
-              <li>試作版です。学校では国の検定教科書が主な教材で、このページは家庭学習や復習の補助としてお使いください。</li>
-            </ul>
+            <div className="mx-in" style={{ ["--i" as string]: 3, display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
+              <Link href="/manabi/sansu1" className="mx-btn mx-s-sansu">1ねん さんすうを はじめる</Link>
+              <Link href="/manabi/about" className="mx-btn ghost">おうちのかたへ</Link>
+            </div>
           </div>
+          <div className="mx-stage" aria-hidden="true">
+            <div className="mx-stage-bg" />
+            {stage.map((it, i) => (
+              <div key={it.name} className="mx-stage-item mx-pop-in" style={{ left: it.left, top: it.top, width: it.size, ["--i" as string]: i + 2 }}>
+                <Illust name={it.name} size={160} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <h2 className="section-title">1ねんせい</h2>
-          <table className="mn-table">
-            <thead><tr><th>きょうか</th><th>じょうきょう</th></tr></thead>
-            <tbody>
-              {subjects.map((s) => (
-                <tr key={s}>
-                  <td style={{ fontSize: 16 }}>{s}</td>
-                  <td>
-                    {s === sansu1.subjectKana ? (
-                      <Link href="/manabi/sansu1" style={{ fontWeight: "bold" }}>
-                        ひらく（{sansu1.units.length}たんげん）→
-                      </Link>
-                    ) : (
-                      <span style={{ color: "#888" }}>じゅんびちゅう</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p style={{ fontSize: 12.5, color: "#666", lineHeight: 1.8 }}>
-            2年生から6年生の教科書と、日野原市独自の学び（お金と世の中のしくみ・考える力・つくる力）は順次公開します。
-            内容の誤りやご意見は、ページ下の「このページの情報は役に立ちましたか？」からお寄せください。
-          </p>
+      <div className="mx-wrap">
+        <h2 className="mx-sec-title mx-reveal">1ねんせい</h2>
+        <p className="mx-sec-lead mx-reveal">きょうかを えらんでね。2ねんせい から 6ねんせい も じゅんばんに ふやして いきます。</p>
+        <div className="mx-grid subjects">
+          {subjects.map((s, i) =>
+            s.href ? (
+              <Link key={s.key} href={s.href} className={`mx-card mx-subject main mx-s-${s.key} mx-in`} style={{ ["--i" as string]: i }}>
+                <span className="icon mx-wiggle"><Illust name={`s-${s.key}` as IllustName} size={36} /></span>
+                <span>
+                  <h3>{s.name}</h3>
+                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{s.count}たんげん</span>
+                </span>
+                <span className="mx-subject-art" aria-hidden="true">
+                  {(["apple", "orange", "candy"] as IllustName[]).map((n, j) => (
+                    <span key={n} className="mx-float" style={{ ["--i" as string]: j }}><Illust name={n} size={64} /></span>
+                  ))}
+                </span>
+                <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            ) : (
+              <div key={s.key} className={`mx-card mx-subject soon mx-s-${s.key} mx-in`} style={{ ["--i" as string]: i }} aria-disabled="true">
+                <span className="icon"><Illust name={`s-${s.key}` as IllustName} size={36} /></span>
+                <span>
+                  <h3>{s.name}</h3>
+                  <span className="mx-chip" style={{ marginTop: 8 }}>じゅんびちゅう</span>
+                </span>
+              </div>
+            ),
+          )}
+        </div>
 
-          <PageInfo department="教育委員会 学校教育課" tel="0100-88-1140" updated="令和8年12月13日" />
-        </main>
+        <h2 className="mx-sec-title mx-reveal">まなびの すすめかた</h2>
+        <p className="mx-sec-lead mx-reveal">どの たんげんも、おなじ じゅんばんで すすみます。</p>
+        <div className="mx-grid">
+          {([
+            ["idea", "1. かんがえよう", "くらしの ばめんから、もんだいを みつける"],
+            ["play", "2. あそんで まなぶ", "さわって うごかして、じぶんで ためす"],
+            ["practice", "3. れんしゅう", "その ばで こたえあわせ。なんどでも できる"],
+            ["think", "4. なぜ? を かんがえよう", "こたえが 1つじゃない とい。ことばで せつめいする"],
+          ] as [IllustName, string, string][]).map(([ic, t, d]) => (
+            <div key={t} className="mx-card mx-reveal">
+              <Illust name={ic} size={56} />
+              <h3 style={{ fontSize: 19, marginTop: 14 }}>{t}</h3>
+              <p style={{ margin: "6px 0 0", fontSize: 15, color: "var(--mx-ink-2)" }}>{d}</p>
+            </div>
+          ))}
+        </div>
       </div>
-      <SiteFooter />
-    </>
+    </main>
   );
 }

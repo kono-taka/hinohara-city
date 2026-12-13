@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Exercise } from "@/lib/manabi/types";
+import Burst from "./Burst";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
@@ -25,9 +26,11 @@ export default function Practice({ items, figs }: { items: Exercise[]; figs: Rea
   const set = (i: number, patch: Partial<State>) =>
     setState((prev) => prev.map((s, k) => (k === i ? { ...s, ...patch } : s)));
 
+  const [tries, setTries] = useState(0);
   const check = (i: number, value: string) => {
     const ok = normalize(value) === normalize(items[i].a);
     set(i, { value, result: ok ? "ok" : "ng" });
+    setTries((t) => t + 1);
   };
 
   return (
@@ -36,7 +39,7 @@ export default function Practice({ items, figs }: { items: Exercise[]; figs: Rea
         {items.map((ex, i) => {
           const s = state[i];
           return (
-            <li key={i} className={`mn-ex ${s.result ?? ""}`}>
+            <li key={s.result === "ng" ? `${i}-${tries}` : i} className={`mn-ex mx-reveal ${s.result ?? ""}`}>
               <div className="mn-ex-q">{ex.q}</div>
               {figs[i] && <div className="mn-fig">{figs[i]}</div>}
               {ex.choices ? (
@@ -69,13 +72,13 @@ export default function Practice({ items, figs }: { items: Exercise[]; figs: Rea
                   <button type="submit">こたえあわせ</button>
                 </form>
               )}
-              {s.result === "ok" && <div className="mn-res ok">◎ せいかい!</div>}
+              {s.result === "ok" && <div className="mn-res ok"><Burst />せいかい!</div>}
               {s.result === "ng" && <div className="mn-res ng">もういちど かんがえてみよう</div>}
             </li>
           );
         })}
       </ol>
-      <p className="mn-score" aria-live="polite">
+      <p className={`mn-score ${okCount === items.length ? "all" : ""}`} aria-live="polite">
         {items.length}もん ちゅう {okCount}もん せいかい
         {okCount === items.length && " ― ぜんぶ できたね!"}
       </p>

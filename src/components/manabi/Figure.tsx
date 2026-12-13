@@ -1,14 +1,15 @@
 import type { Figure as Fig } from "@/lib/manabi/types";
+import { IllustAt, type IllustName } from "./Illust";
 
 /*
  * Web教科書の図。すべて SVG で描き、データから同じ見た目で出す。
- * 色は市の色(#1a6e5a)を基調に、2つ目のまとまりはだいだい色。
+ * 色は まなびデザインシステムの さんすう色(青)と、2つ目のまとまりは さんご色。
  */
 
-const C1 = "#1a6e5a";
-const C2 = "#e08a3c";
-const INK = "#333";
-const LINE = "#b8b8b8";
+const C1 = "#3a5bff";
+const C2 = "#ff5a4e";
+const INK = "#1e2246";
+const LINE = "#c9c4b8";
 const R = 13; // ●の半径
 const S = 34; // ●の間かく
 
@@ -29,14 +30,14 @@ function Dots({ n, cols = 5 }: { n: number; cols?: number }) {
   return (
     <svg {...svgProps(w, h, `●が${n}こ`)}>
       {Array.from({ length: n }, (_, i) => (
-        <circle key={i} cx={4 + S / 2 + (i % cols) * S} cy={4 + S / 2 + Math.floor(i / cols) * S} r={R} fill={C1} />
+        <circle key={i} cx={4 + S / 2 + (i % cols) * S} cy={4 + S / 2 + Math.floor(i / cols) * S} r={R} fill={C1} stroke={INK} strokeWidth={2} />
       ))}
     </svg>
   );
 }
 
 function Groups({ parts }: { parts: number[] }) {
-  const colors = [C1, C2, "#5f97cf"];
+  const colors = [C1, C2, "#14b8a6"];
   const gap = 28;
   const total = parts.reduce((a, b) => a + b, 0);
   const w = total * S + gap * (parts.length - 1) + 8;
@@ -44,7 +45,7 @@ function Groups({ parts }: { parts: number[] }) {
   const items: React.ReactNode[] = [];
   parts.forEach((p, gi) => {
     for (let i = 0; i < p; i++) {
-      items.push(<circle key={`${gi}-${i}`} cx={x + S / 2} cy={4 + S / 2} r={R} fill={colors[gi % 3]} />);
+      items.push(<circle key={`${gi}-${i}`} cx={x + S / 2} cy={4 + S / 2} r={R} fill={colors[gi % 3]} stroke={INK} strokeWidth={2} />);
       x += S;
     }
     x += gap;
@@ -64,8 +65,8 @@ function Take({ n, minus }: { n: number; minus: number }) {
         const gone = i >= n - minus;
         return (
           <g key={i}>
-            <circle cx={cx} cy={cy} r={R} fill={gone ? "#fff" : C1} stroke={C1} strokeWidth={2} />
-            {gone && <path d={`M${cx - 9} ${cy - 9}L${cx + 9} ${cy + 9}M${cx + 9} ${cy - 9}L${cx - 9} ${cy + 9}`} stroke={C2} strokeWidth={3} />}
+            <circle cx={cx} cy={cy} r={R} fill={gone ? "#fff" : C1} stroke={INK} strokeWidth={2} strokeDasharray={gone ? "4 3" : undefined} />
+            {gone && <path d={`M${cx - 9} ${cy - 9}L${cx + 9} ${cy + 9}M${cx + 9} ${cy - 9}L${cx - 9} ${cy + 9}`} stroke={C2} strokeWidth={3.5} strokeLinecap="round" />}
           </g>
         );
       })}
@@ -83,10 +84,10 @@ function Match({ top, bottom }: { top: number; bottom: number }) {
         <line key={`l${i}`} x1={4 + S / 2 + i * S} y1={S / 2 + R} x2={4 + S / 2 + i * S} y2={S * 2.5 - R} stroke={LINE} strokeWidth={2} />
       ))}
       {Array.from({ length: top }, (_, i) => (
-        <circle key={`t${i}`} cx={4 + S / 2 + i * S} cy={S / 2} r={R} fill={C1} />
+        <circle key={`t${i}`} cx={4 + S / 2 + i * S} cy={S / 2} r={R} fill={C1} stroke={INK} strokeWidth={2} />
       ))}
       {Array.from({ length: bottom }, (_, i) => (
-        <circle key={`b${i}`} cx={4 + S / 2 + i * S} cy={S * 2.5} r={R} fill={C2} />
+        <circle key={`b${i}`} cx={4 + S / 2 + i * S} cy={S * 2.5} r={R} fill={C2} stroke={INK} strokeWidth={2} />
       ))}
     </svg>
   );
@@ -108,8 +109,8 @@ function TenFrame({ n }: { n: number }) {
             const filled = f * 10 + i < n;
             return (
               <g key={i}>
-                <rect x={x} y={y} width={cell} height={cell} fill="#fff" stroke={INK} strokeWidth={1.5} />
-                {filled && <circle cx={x + cell / 2} cy={y + cell / 2} r={12} fill={f === 0 ? C1 : C2} />}
+                <rect x={x} y={y} width={cell} height={cell} fill="#fff" stroke={INK} strokeWidth={2} />
+                {filled && <circle cx={x + cell / 2} cy={y + cell / 2} r={12} fill={f === 0 ? C1 : C2} stroke={INK} strokeWidth={2} />}
               </g>
             );
           })}
@@ -119,29 +120,28 @@ function TenFrame({ n }: { n: number }) {
   );
 }
 
+/* 10のたば = ストロー10本を わごむで まとめたもの。ばら = 1本ずつの ストロー */
+function Straw({ x, y, h, color }: { x: number; y: number; h: number; color: string }) {
+  return <rect x={x} y={y} width={6} height={h} rx={3} fill={color} stroke={INK} strokeWidth={1.5} />;
+}
 function Tens({ tens, ones }: { tens: number; ones: number }) {
-  const bw = 16;
-  const bh = 120;
-  const w = tens * (bw + 10) + 24 + Math.min(ones, 5) * 24 + 8;
+  const bh = 112;
+  const bundle = 10 * 6 + 2; // 1たばの はば
+  const gap = 18;
+  const onesX = 4 + tens * (bundle + gap) + (tens ? 8 : 0);
+  const w = onesX + ones * 12 + 8;
   return (
-    <svg {...svgProps(Math.max(w, 60), bh + 10, `10のたばが${tens}こと、ばらが${ones}こ`)}>
+    <svg {...svgProps(Math.max(w, 60), bh + 12, `10のたばが${tens}こと、ばらが${ones}ぽん`)}>
       {Array.from({ length: tens }, (_, t) => (
-        <g key={t} transform={`translate(${4 + t * (bw + 10)},4)`}>
-          <rect width={bw} height={bh} fill="#fff" stroke={C1} strokeWidth={2} />
-          {Array.from({ length: 9 }, (_, i) => (
-            <line key={i} x1={0} x2={bw} y1={((i + 1) * bh) / 10} y2={((i + 1) * bh) / 10} stroke={C1} strokeWidth={1} />
+        <g key={t} transform={`translate(${4 + t * (bundle + gap)},6)`}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <Straw key={i} x={1 + i * 6} y={i % 2 ? 2 : 0} h={bh - 2} color={i % 2 ? "#8ea0ff" : C1} />
           ))}
+          <rect x={-2} y={bh / 2 - 7} width={bundle + 4} height={14} rx={7} fill="#ffd23f" stroke={INK} strokeWidth={2} />
         </g>
       ))}
       {Array.from({ length: ones }, (_, i) => (
-        <rect
-          key={i}
-          x={4 + tens * (bw + 10) + 16 + (i % 5) * 24}
-          y={4 + bh - 12 - Math.floor(i / 5) * 24}
-          width={bw}
-          height={12}
-          fill={C2}
-        />
+        <Straw key={i} x={onesX + i * 12} y={6 + (i % 2) * 3} h={bh - 4} color={C2} />
       ))}
     </svg>
   );
@@ -154,7 +154,7 @@ function Clock({ h, m }: { h: number; m: number }) {
   const ma = (m * 6 * Math.PI) / 180;
   return (
     <svg {...svgProps(160, 160, `とけい ${h}じ${m === 0 ? "" : m === 30 ? "はん" : `${m}ふん`}`)}>
-      <circle cx={c} cy={c} r={r} fill="#fff" stroke={INK} strokeWidth={3} />
+      <circle cx={c} cy={c} r={r} fill="#fff" stroke={INK} strokeWidth={4} />
       {Array.from({ length: 60 }, (_, i) => {
         const a = (i * 6 * Math.PI) / 180;
         const r1 = i % 5 === 0 ? r - 9 : r - 5;
@@ -166,14 +166,14 @@ function Clock({ h, m }: { h: number; m: number }) {
         const n = i + 1;
         const a = (n * 30 * Math.PI) / 180;
         return (
-          <text key={n} x={c + Math.sin(a) * (r - 20)} y={c - Math.cos(a) * (r - 20) + 5} textAnchor="middle" fontSize={14} fill={INK}>
+          <text key={n} x={c + Math.sin(a) * (r - 20)} y={c - Math.cos(a) * (r - 20) + 5} textAnchor="middle" fontSize={14} fontWeight={900} fill={INK}>
             {n}
           </text>
         );
       })}
       <line x1={c} y1={c} x2={c + Math.sin(ha) * 36} y2={c - Math.cos(ha) * 36} stroke={INK} strokeWidth={6} strokeLinecap="round" />
-      <line x1={c} y1={c} x2={c + Math.sin(ma) * 50} y2={c - Math.cos(ma) * 50} stroke={C1} strokeWidth={4} strokeLinecap="round" />
-      <circle cx={c} cy={c} r={4} fill={INK} />
+      <line x1={c} y1={c} x2={c + Math.sin(ma) * 50} y2={c - Math.cos(ma) * 50} stroke={C2} strokeWidth={4} strokeLinecap="round" />
+      <circle cx={c} cy={c} r={5} fill="#ffd23f" stroke={INK} strokeWidth={2} />
     </svg>
   );
 }
@@ -191,7 +191,7 @@ function Bars({ items, unit }: { items: { label: string; len: number }[]; unit?:
           <text x={lw - 10} y={22} textAnchor="end" fontSize={18} fill={INK}>
             {it.label}
           </text>
-          <rect x={lw} y={6} width={it.len * u} height={22} fill={i % 2 ? C2 : C1} rx={2} />
+          <rect x={lw} y={6} width={it.len * u} height={22} fill={i % 2 ? C2 : C1} rx={4} stroke={INK} strokeWidth={2} />
           {unit &&
             Array.from({ length: it.len - 1 }, (_, k) => (
               <line key={k} x1={lw + (k + 1) * u} x2={lw + (k + 1) * u} y1={6} y2={28} stroke="#fff" strokeWidth={2} />
@@ -204,25 +204,27 @@ function Bars({ items, unit }: { items: { label: string; len: number }[]; unit?:
 
 function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: number; marks?: number[]; blank?: number[] }) {
   const n = to - from;
-  const step = Math.min(40, Math.max(22, 560 / n));
+  const step = Math.min(40, Math.max(14, 640 / n));
   const w = n * step + 40;
+  const props = svgProps(w, 64, `${from}から${to}までのかずの線`);
+  // 線が長いときは ちぢめず、よこに スクロールして よめる大きさを たもつ
   return (
-    <svg {...svgProps(w, 64, `${from}から${to}までのかずの線`)}>
+    <svg {...props} width={w} style={{ ...props.style, maxWidth: "none" }}>
       <line x1={20} y1={24} x2={20 + n * step} y2={24} stroke={INK} strokeWidth={2} />
       {Array.from({ length: n + 1 }, (_, i) => {
         const v = from + i;
         const x = 20 + i * step;
         const big = v % 5 === 0;
-        const showLabel = n <= 20 || v % 10 === 0 || marks.includes(v);
+        const showLabel = n <= 20 ? true : v % 10 === 0 || marks.includes(v);
         return (
           <g key={i}>
             <line x1={x} x2={x} y1={big ? 12 : 17} y2={31} stroke={INK} strokeWidth={big ? 2 : 1} />
-            {marks.includes(v) && <path d={`M${x} 10l-6 -9h12z`} fill={C2} />}
+            {marks.includes(v) && <path d={`M${x} 10l-6 -9h12z`} fill={C2} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />}
             {blank.includes(v) ? (
-              <rect x={x - 12} y={38} width={24} height={22} fill="#fff" stroke={C2} strokeWidth={2} />
+              <rect x={x - 13} y={37} width={26} height={24} rx={5} fill="#ffd23f" stroke={INK} strokeWidth={2} />
             ) : (
               showLabel && (
-                <text x={x} y={54} textAnchor="middle" fontSize={14} fill={INK}>
+                <text x={x} y={55} textAnchor="middle" fontSize={n > 20 ? 16 : 15} fontWeight={700} fill={INK}>
                   {v}
                 </text>
               )
@@ -234,28 +236,26 @@ function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: numbe
   );
 }
 
-function Row({ items, mark = [] }: { items: string[]; mark?: number[] }) {
-  const s = 44;
+function Row({ items, mark = [] }: { items: IllustName[]; mark?: number[] }) {
+  const s = 52;
   const w = items.length * s + 8;
   return (
-    <svg {...svgProps(w, s + 12, items.join(" "))}>
+    <svg {...svgProps(w, s + 8, `${items.length}こ ならんで いる`)}>
       {items.map((it, i) => (
         <g key={i}>
-          {mark.includes(i) && <rect x={4 + i * s} y={4} width={s - 4} height={s} rx={6} fill="#fdebd9" stroke={C2} strokeWidth={2} />}
-          <text x={4 + i * s + (s - 4) / 2} y={s - 6} textAnchor="middle" fontSize={30}>
-            {it}
-          </text>
+          {mark.includes(i) && <rect x={4 + i * s} y={2} width={s - 4} height={s + 4} rx={12} fill="#ffd23f" stroke={INK} strokeWidth={2.5} />}
+          <IllustAt name={it} x={4 + i * s + 2} y={6} size={s - 8} />
         </g>
       ))}
     </svg>
   );
 }
 
-function Graph({ cols }: { cols: { icon: string; n: number }[] }) {
+function Graph({ cols }: { cols: { icon: IllustName; n: number }[] }) {
   const s = 40;
   const max = Math.max(...cols.map((c) => c.n));
   const w = cols.length * (s + 8) + 8;
-  const h = (max + 1) * s + 10;
+  const h = (max + 1) * s + 14;
   return (
     <svg {...svgProps(w, h, "えのグラフ")}>
       <line x1={4} x2={w - 4} y1={max * s + 4} y2={max * s + 4} stroke={INK} strokeWidth={2} />
@@ -264,12 +264,10 @@ function Graph({ cols }: { cols: { icon: string; n: number }[] }) {
           {Array.from({ length: c.n }, (_, i) => (
             <g key={i}>
               <rect x={0} y={4 + (max - 1 - i) * s} width={s} height={s} fill="#fff" stroke={LINE} />
-              <circle cx={s / 2} cy={4 + (max - 1 - i) * s + s / 2} r={13} fill={C1} />
+              <circle cx={s / 2} cy={4 + (max - 1 - i) * s + s / 2} r={13} fill={C1} stroke={INK} strokeWidth={2} />
             </g>
           ))}
-          <text x={s / 2} y={max * s + s - 2} textAnchor="middle" fontSize={26}>
-            {c.icon}
-          </text>
+          <IllustAt name={c.icon} x={3} y={max * s + 8} size={s - 6} />
         </g>
       ))}
     </svg>
@@ -309,7 +307,7 @@ function Grid({ items }: { items: { label: string; w: number; h: number }[] }) {
     return (
       <g key={i} transform={`translate(${offsets[i]},8)`}>
         {Array.from({ length: it.w * it.h }, (_, k) => (
-          <rect key={k} x={(k % it.w) * c} y={Math.floor(k / it.w) * c} width={c} height={c} fill={i % 2 ? "#fdebd9" : "#e7f2ee"} stroke={i % 2 ? C2 : C1} />
+          <rect key={k} x={(k % it.w) * c} y={Math.floor(k / it.w) * c} width={c} height={c} fill={i % 2 ? "#ffe6e3" : "#e6ebff"} stroke={i % 2 ? C2 : C1} />
         ))}
         <text x={(it.w * c) / 2} y={maxH * c + 26} textAnchor="middle" fontSize={18} fill={INK}>
           {it.label}
@@ -326,9 +324,9 @@ function Solid({ kind, x }: { kind: "hako" | "saikoro" | "tsutsu" | "ball"; x: n
     case "hako":
       return (
         <g transform={`translate(${x},20)`}>
-          <path d="M0 30h90v50H0z" fill="#e7f2ee" {...st} />
-          <path d="M0 30l20-20h90l-20 20z" fill="#cfe5dc" {...st} />
-          <path d="M90 30l20-20v50l-20 20z" fill="#b5d6c9" {...st} />
+          <path d="M0 30h90v50H0z" fill="#e6ebff" {...st} />
+          <path d="M0 30l20-20h90l-20 20z" fill="#c9d4ff" {...st} />
+          <path d="M90 30l20-20v50l-20 20z" fill="#a9baff" {...st} />
         </g>
       );
     case "saikoro":
@@ -377,7 +375,7 @@ function Tiles({ cells }: { cells: [number, number, number][] }) {
   return (
     <svg {...svgProps(maxX * s + 8, maxY * s + 8, "いろいたでつくったかたち")}>
       {cells.map(([x, y, o], i) => (
-        <path key={i} d={tri(o)} transform={`translate(${4 + x * s},${4 + y * s})`} fill={i % 2 ? C2 : C1} stroke="#fff" strokeWidth={2} />
+        <path key={i} d={tri(o)} transform={`translate(${4 + x * s},${4 + y * s})`} fill={i % 2 ? C2 : C1} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
       ))}
     </svg>
   );
