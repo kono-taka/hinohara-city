@@ -60,7 +60,7 @@ const units: Unit[] = [
       { t: "say", who: "noppy", face: "think", text: "たんじょう日{ひ}を英語{えいご}で言{い}うと、「何月{なんがつ}何日{なんにち}」はどうなるの?" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ text: "1月{がつ} January / 2月{がつ} February / 3月{がつ} March …" }, { text: "4月{がつ}1日{ついたち} April 1st(first) / 4月{がつ}2日{ふつか} April 2nd(second) / 4月{がつ}3日{みっか} April 3rd(third) …" }, { text: "My birthday is April 5th(fifth)." }] }, caption: "月{つき}と日{ひ}にちの言{い}い方{かた}" },
+      { t: "diagram", d: { k: "steps", items: [{ text: "1月{がつ} January / 2月{がつ} February / 3月{がつ} March …" }, { text: "4月1日{しがつついたち} April 1st(first) / 4月{がつ}2日{ふつか} April 2nd(second) / 4月{がつ}3日{みっか} April 3rd(third) …" }, { text: "My birthday is April 5th(fifth)." }] }, caption: "月{つき}と日{ひ}にちの言{い}い方{かた}" },
       { t: "key", text: "When is your birthday? と聞{き}き、My birthday is April 5th. のように答{こた}える。" },
     ],
     game: {
