@@ -55,6 +55,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["boy", "girl", "school"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "mouth" }, caption: "くちの かたちを まねして、こえに だして みよう" },
+      { t: "diagram", d: { k: "volume", items: [{ label: "となりの ひと", level: 1 }, { label: "はんの みんな", level: 3 }, { label: "クラスの みんな", level: 5 }] }, caption: "あいてや ばしょに あわせて、こえの おおきさを かえる" },
       { t: "key", text: "せなかを ぴん、あしは ぺったん、ほんは りょうてで もつ。" },
       { t: "p", text: "「あ」「い」「う」「え」「お」で、くちの かたちが かわるよ。かがみを みながら いって みよう。" },
       { t: "chars", chars: ["あ", "い", "う", "え", "お"], caption: "もじを おすと こえが でるよ" },
@@ -85,6 +87,7 @@ const units: Unit[] = [
       { t: "p", text: "1つの もじは 1つの おと。「ね・こ」と てを たたくと 2かい だね。" },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "pencil", text: "えんぴつを おやゆびと ひとさしゆびで つまむ" }, { icon: "hands", text: "なかゆびに のせる" }, { icon: "book", text: "せなかを のばして すわる" }, { icon: "star", text: "とめ・はね・はらいに きを つける" }] }, caption: "かく まえの じゅんび" },
       { t: "key", text: "えんぴつは、おやゆびと ひとさしゆびで つまんで、なかゆびに のせる。" },
       { t: "key", text: "もじには かく じゅんばん(ひつじゅん)が ある。うえから した、ひだりから みぎ が きほん。" },
       { t: "chars", chars: ["あ", "か", "さ", "た", "な", "は", "ま", "や", "ら", "わ"], caption: "あいうえおの いちばん はじめの もじ" },
@@ -129,6 +132,7 @@ const units: Unit[] = [
       { t: "say", who: "noppy", name: "のっぴー", text: "わたしは 5つ みつけたよ。きみは?" },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "りんご", label: "「ご」で おわる" }, { text: "ごりら", label: "「ご」から" }, { text: "らっぱ", label: "「ら」から" }, { text: "ぱんだ", label: "「ぱ」から" }] }, caption: "しりとりは、さいごの もじから つなぐ" },
       { t: "key", text: "ことばには、なかまが ある。「くだもの」「どうぶつ」「のりもの」など。" },
       { t: "fig", fig: { k: "row", items: ["apple", "orange", "banana"] }, caption: "くだもの の なかま" },
       { t: "fig", fig: { k: "row", items: ["dog", "cat", "bear"] }, caption: "どうぶつ の なかま" },
@@ -178,6 +182,8 @@ const units: Unit[] = [
       { t: "chars", chars: ["き", "て"] },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "き", label: "たん" }, { text: "っ", label: "おやすみ", hi: true }, { text: "て", label: "たん" }] }, caption: "ちいさい「っ」は、てを たたかずに 1かい おやすみ" },
+      { t: "diagram", d: { k: "chips", parts: [{ text: "き" }, { text: "+" }, { text: "ゃ", hi: true, label: "ちいさく かく" }, { text: "=" }, { text: "きゃ", label: "1つの おと" }] }, caption: "ちいさい「ゃ ゅ ょ」は まえの もじと くっつく" },
       { t: "key", text: "ちいさい「っ」は、いちど とまる おと。てを たたく ときは、「っ」で 1かい おやすみ。" },
       { t: "key", text: "ちいさい「ゃ」「ゅ」「ょ」は、まえの もじと くっついて 1つの おと。「き+ゃ」で「きゃ」。" },
       { t: "chars", chars: ["きゃ", "しゅ", "ちょ", "にゃ"] },
@@ -221,6 +227,7 @@ const units: Unit[] = [
       { t: "p", text: "「わ」と よむのに「は」と かいて いる ところが あるよ。さがして みよう。" },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "ぼく" }, { text: "は", read: "わ", hi: true }, { text: "こうえん" }, { text: "へ", read: "え", hi: true }, { text: "いって" }, { text: "ボール" }, { text: "を", read: "お", hi: true }, { text: "けった。" }] }, caption: "ことばと ことばを つなぐ「は」「へ」「を」" },
       { t: "key", text: "「わたし は」の「は」は「わ」と よむ。ことばと ことばを つなぐ ときは「は」と かく。" },
       { t: "key", text: "「がっこう へ」の「へ」は「え」と よむ。いく ほうこうを あらわす。" },
       { t: "key", text: "「ほん を」の「を」は「お」と よむ。なにを するかを あらわす。" },
@@ -261,6 +268,8 @@ const units: Unit[] = [
       { t: "p", text: "どの ぶんも 2つの ぶぶんで できて いるよ。" },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "いぬが", label: "だれが" }, { text: "はしる", label: "どうする", hi: true }, { text: "。", label: "まる" }] }, caption: "ぶんの かたち 1: だれが + どうする" },
+      { t: "diagram", d: { k: "chips", parts: [{ text: "そらが", label: "なにが" }, { text: "あおい", label: "どんなだ", hi: true }, { text: "。", label: "まる" }] }, caption: "ぶんの かたち 2: なにが + どんなだ" },
       { t: "key", text: "ぶんは「だれが(なにが)」と「どうする」で できて いる。" },
       { t: "eq", text: "いぬが(だれが) + はしる(どうする)" },
       { t: "key", text: "「どんなだ」「なんだ」の ぶんも ある。「そらが あおい」「これは りんごだ」。" },
@@ -301,6 +310,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["bear", "umbrella", "rabbit"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "book", text: "だれが でて きた?" }, { icon: "umbrella", text: "どこで?" }, { icon: "play", text: "なにを した?" }, { icon: "heart", text: "どんな きもち?" }] }, caption: "おはなしを よむ ときの 4つの め" },
       {
         t: "story",
         title: "くまの こと あめふり",
@@ -345,6 +355,7 @@ const units: Unit[] = [
       { t: "p", text: "よみにくいね。どこで くぎったら いいかな?" },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "ぼくは" }, { text: "、", label: "よみやすく", hi: true }, { text: "「おはよう」", label: "はなした ことば", hi: true }, { text: "と いった" }, { text: "。", label: "ぶんの おわり", hi: true }] }, caption: "「、」「。」「 」の やくめ" },
       { t: "key", text: "「。」(まる)は、ぶんの おわりに つける。" },
       { t: "key", text: "「、」(てん)は、よみやすく する ために、ぶんの とちゅうに つける。" },
       { t: "key", text: "「 」(かぎ)は、ひとが はなした ことばに つける。" },
@@ -373,6 +384,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["asagao", "sun", "water"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "hands", text: "まず たねを まく" }, { icon: "leaf", text: "つぎに めが でる" }, { icon: "asagao", text: "それから はなが さく" }, { icon: "star", text: "そして たねが できる" }] }, caption: "じゅんばんを あらわす ことばに ちゅうもく" },
       {
         t: "story",
         title: "あさがおの いちねん",
@@ -423,6 +435,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["bread", "banana", "ball"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "シ", text: "てんは たてに ならぶ。さいごは したから うえへ" }, b: { title: "ツ", text: "てんは よこに ならぶ。さいごは うえから したへ" } }, caption: "にて いる カタカナを くらべよう" },
+      { t: "diagram", d: { k: "chips", parts: [{ text: "ケ" }, { text: "ー", label: "のばす", hi: true }, { text: "キ" }] }, caption: "のばす おとは「ー」で かく" },
       { t: "key", text: "カタカナで かく ことば: がいこくから きた ことば、ものの おと、どうぶつの なきごえ など。" },
       { t: "chars", chars: ["ア", "イ", "ウ", "エ", "オ"] },
       { t: "key", text: "のばす おとは「ー」で かく。ボール、ケーキ。" },
@@ -464,6 +478,8 @@ const units: Unit[] = [
       { t: "chars", chars: ["山", "川", "木", "日", "月"], caption: "ものの かたちから できた かんじ" },
     ],
     learn: [
+      { t: "diagram", d: { k: "kanji", chars: ["山", "川", "木", "日"] }, caption: "ものの かたちから できた かんじ" },
+      { t: "diagram", d: { k: "kanji", chars: ["月", "火", "水", "田"] }, caption: "これも ものの かたちから" },
       { t: "key", text: "かんじは、ものの かたちから できた ものが ある。やま → 山、かわ → 川、き → 木。" },
       { t: "chars", chars: ["目", "口", "耳", "手", "足"], caption: "からだの かんじ" },
       { t: "chars", chars: ["雨", "花", "空", "森", "竹"], caption: "しぜんの かんじ" },
@@ -514,6 +530,7 @@ const units: Unit[] = [
       { t: "p", text: "はなしを きいて、もっと しりたく なったら しつもん しよう。" },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "いつ" }, { icon: "school", text: "どこで" }, { icon: "boy", text: "だれと" }, { icon: "play", text: "なにを した" }, { icon: "heart", text: "どう おもった" }] }, caption: "はなす じゅんばん" },
       { t: "key", text: "はなす ときは「いつ」「どこで」「だれと」「なにを した」「どう おもった」の じゅんに。" },
       { t: "key", text: "きく ときは、はなす ひとの ほうを みて、さいごまで きく。" },
       { t: "key", text: "きいた あとは、しつもんや かんそうを いって、はなしを つなぐ。" },
@@ -551,6 +568,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["sun", "notebook", "pencil"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "いつ" }, { icon: "play", text: "なにを した" }, { icon: "heart", text: "どう おもった" }, { icon: "book", text: "こえに だして よみかえす" }] }, caption: "にっきの かきかた" },
       {
         t: "story",
         title: "れい: にっき",
@@ -586,6 +604,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["onigiri", "tree", "bear"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "むかし むかし", label: "はじまりの ことば", hi: true }, { text: "……" }, { text: "めでたし めでたし", label: "おわりの ことば", hi: true }] }, caption: "むかしばなしの きまった ことば" },
       {
         t: "story",
         title: "ころころ おむすび",
@@ -625,6 +644,7 @@ const units: Unit[] = [
       { t: "p", text: "おなじ ことでも、いいかたが ちがうね。" },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "ともだち・かぞく", icon: "boy", text: "いく / ほんだ" }, b: { title: "せんせい・はじめての ひと", icon: "harasensei", text: "いきます / ほんです" } }, caption: "あいてと ばめんで つかいわける" },
       { t: "key", text: "ていねいな ことば: 「です」「ます」「ください」。おとなや はじめて あう ひとに つかう。" },
       { t: "eq", text: "いく → いきます / ほんだ → ほんです" },
       { t: "key", text: "ともだちや かぞくとは ふつうの ことばで いい。あいてと ばめんで つかいわける。" },
@@ -668,6 +688,7 @@ const units: Unit[] = [
       { t: "chars", chars: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"] },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "日", label: "ひ・にち・か", hi: true }, { text: "日よう日", label: "にちようび" }, { text: "一日", label: "ついたち" }, { text: "三日", label: "みっか" }] }, caption: "1つの かんじに よみかたが いくつも" },
       { t: "key", text: "かずの かんじ: 一 二 三 四 五 六 七 八 九 十、それに 百 と 千。" },
       { t: "key", text: "1つの かんじに、いくつも よみかたが ある。「日」は ひ・にち・か。" },
       { t: "eq", text: "日(ひ)よう日(び) / 一日(ついたち) / 三日(みっか)" },
@@ -713,6 +734,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["book", "notebook", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "book", text: "だいめい" }, { icon: "idea", text: "どんな はなしか" }, { icon: "heart", text: "すきな ところ" }, { icon: "think", text: "どうして すきか" }] }, caption: "ほんの しょうかいの じゅんばん" },
       { t: "key", text: "ほんの しょうかいは「だいめい」「どんな はなしか」「すきな ところ」「どうして すきか」。" },
       { t: "try", steps: ["すきな ほんを 1さつ えらぶ", "いちばん すきな ばめんを 1つ きめる", "「わたしは ここが すきです。なぜなら …」と はなす", "ともだちの しょうかいの よかった ところを 1つ いう"] },
       { t: "key", text: "ずかんは しらべる ほん、おはなしの ほんは たのしむ ほん。ほんには いろいろな しゅるいが ある。" },
@@ -739,6 +761,7 @@ const units: Unit[] = [
       { t: "p", text: "はやく いえるかな?(むかしから ある はやくちことば)" },
     ],
     learn: [
+      { t: "diagram", d: { k: "chips", parts: [{ text: "た" }, { text: "け" }, { text: "や" }, { text: "ぶ", hi: true, label: "まんなか" }, { text: "や" }, { text: "け" }, { text: "た" }] }, caption: "かいぶん: うえから よんでも したから よんでも おなじ" },
       { t: "key", text: "はやくちことば: にた おとが つづいて いいにくい ことば。" },
       { t: "key", text: "かいぶん: うえから よんでも したから よんでも おなじ。「たけやぶ やけた」" },
       { t: "chars", chars: ["し", "ん", "ぶ", "ん", "し"], caption: "「しんぶんし」も かいぶん" },

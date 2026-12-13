@@ -34,11 +34,23 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["note", "drum", "run"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "beat", pattern: "ta ta ta ta" }, caption: "しんぞうの ドキドキの ように、おなじ はやさで つづく「はく」" },
+      { t: "diagram", d: { k: "move", motion: "bounce", points: ["はくに あわせて ひざで はずむ", "からだで はくを かんじる"] }, caption: "からだで はくを とろう" },
       { t: "key", text: "おんがくには、しんぞうの ドキドキの ような「はく」が ある。" },
       { t: "try", steps: ["おんがくに あわせて、その ばで あしぶみ", "はくに あわせて てを たたく", "はやい きょく・ゆっくりな きょくで、あるく はやさを かえる"] },
       { t: "key", text: "はやい・おそいを「はやさ(そくど)」と いう。" },
     ],
-    game: { title: "はくに あわせて たたこう", game: { kind: "rhythm", patterns: ["ta ta ta ta", "ta ta ta un", "ta un ta un"] } },
+    game: {
+      title: "はくに あわせて たたこう(リズムゲーム)",
+      game: {
+        kind: "beatgame",
+        songs: [
+          { title: "ゆっくり あるこう", bpm: 76, bars: ["ta ta ta ta", "ta ta ta ta", "ta ta ta ta", "ta ta ta un"] },
+          { title: "とまって また あるく", bpm: 84, bars: ["ta ta ta un", "ta ta ta un", "ta un ta un", "ta ta ta un"] },
+          { title: "すこし はやく", bpm: 96, bars: ["ta ta ta ta", "ta un ta un", "ta ta ta ta", "ta ta ta un"] },
+        ],
+      },
+    },
     practice: [
       { q: "おなじ はやさで くりかえす おんがくの きざみを なんと いう?", a: "はく", choices: ["はく", "うた", "がっき"] },
       { q: "ゆっくりな きょくでは、あるく はやさは?", a: "ゆっくり", choices: ["はやく", "ゆっくり", "とまる"] },
@@ -60,11 +72,23 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["drum", "note", "hands"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "beat", pattern: "ta ta tt un" }, caption: "たん・たん・たた・うん" },
+      { t: "diagram", d: { k: "beat", pattern: "tt tt ta un" }, caption: "たた・たた・たん・うん" },
       { t: "key", text: "「たん」は 1はくに 1つの おと。「たた」は 1はくに 2つの おと。「うん」は おやすみ。" },
       { t: "key", text: "おんぷ(♩)や やすみの きごうを みると、リズムが わかる。これを「がくふ」と いう。" },
       { t: "try", steps: ["「たん たん たん うん」を くちで いう", "いいながら てを たたく(うんは てを ひらく)", "ともだちと まねっこ リズムを する"] },
     ],
-    game: { title: "リズムを きいて たたこう", game: { kind: "rhythm", patterns: ["ta ta tt ta", "tt tt ta un", "ta tt ta un", "tt ta tt ta"] } },
+    game: {
+      title: "ながれて くる リズムを たたこう",
+      game: {
+        kind: "beatgame",
+        songs: [
+          { title: "たん たん たた たん", bpm: 80, bars: ["ta ta tt ta", "ta ta tt ta", "ta ta tt ta", "ta ta ta un"] },
+          { title: "たた が いっぱい", bpm: 80, bars: ["tt tt ta un", "ta tt ta un", "tt tt ta un", "ta tt ta un"] },
+          { title: "うんで ひとやすみ", bpm: 88, bars: ["ta un tt ta", "tt ta ta un", "ta un tt ta", "tt tt ta un"] },
+        ],
+      },
+    },
     practice: [
       { q: "1はくに 2つ おとが あるのは?", a: "たた", choices: ["たん", "たた", "うん"] },
       { q: "おやすみ(おとを ださない)は?", a: "うん", choices: ["たん", "たた", "うん"] },
@@ -87,6 +111,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["boy", "girl", "note"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "move", motion: "sing", points: ["せなかを のばす", "くちを たてに あける", "とおくの ひとに とどける きもちで"] }, caption: "うたう ときの しせい" },
+      { t: "diagram", d: { k: "compare", a: { title: "どなる こえ", icon: "drum", text: "のどが いたく なる。こえが あわない" }, b: { title: "ひびく こえ", icon: "note", text: "とおくまで とどく。みんなと あう" }, good: "b" }, caption: "どなる こえと ひびく こえ" },
       { t: "key", text: "うたう ときは、せなかを のばして、くちを たてに あける。どならずに、ひびく こえで。" },
       { t: "key", text: "わらべうたは、むかしから こどもたちが あそびながら うたって きた うた。" },
       { t: "key", text: "ともだちの こえを ききながら うたうと、こえが あう。" },
@@ -129,6 +155,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["note", "hands"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "keys", seq: "ド レ ミ ファ ソ", fingers: true }, caption: "ドに おやゆび(1)、ソに こゆび(5)" },
+      { t: "diagram", d: { k: "keys", seq: "ド レ ミ ファ ミ レ ド" }, caption: "かえるの うたの はじまり" },
       { t: "key", text: "ド レ ミ ファ ソ ラ シ ド。おとの なまえ(かいめい)。" },
       { t: "key", text: "いきは「トゥー」と やさしく ふきこむ(タンギング)。" },
       { t: "key", text: "ゆびは、おやゆびが 1、こゆびが 5。ド に おやゆびを おく。" },
@@ -166,6 +194,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["drum", "note"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "volume", items: [{ label: "ピアノ(よわく)", level: 1 }, { label: "フォルテ(つよく)", level: 5 }] }, caption: "たたく つよさで おとが かわる" },
+      { t: "diagram", d: { k: "compare", a: { title: "トライアングル", icon: "note", text: "ひびく おと。ながく のこる" }, b: { title: "カスタネット", icon: "hands", text: "みじかい おと。すぐ きえる" } }, caption: "がっきの ねいろを くらべよう" },
       { t: "key", text: "がっきには それぞれの「ねいろ(おとの いろ)」が ある。" },
       { t: "key", text: "トライアングルは ひびく おと。カスタネットは みじかい おと。" },
       { t: "key", text: "つよく たたく(フォルテ)、よわく たたく(ピアノ)。おとの つよさを「きょうじゃく」と いう。" },
@@ -207,6 +237,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["umbrella", "water", "drum"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "volume", items: [{ label: "ポツ ポツ", level: 1 }, { label: "パラ パラ", level: 3 }, { label: "ザー ザー", level: 5 }] }, caption: "おとの かずと つよさで、あめの ようすを あらわす" },
+      { t: "diagram", d: { k: "chips", parts: [{ text: "たん たん うん", label: "よびかけ" }, { text: "たん たん うん", label: "こたえ", hi: true }] }, caption: "よびかけと こたえ" },
       { t: "key", text: "ポツ ポツ(すこし)→ ザー ザー(たくさん)。おとの かずや つよさで ようすが かわる。" },
       { t: "key", text: "「よびかけと こたえ」: 1にんが ならしたら、もう1にんが こたえる。おしゃべりの ような おんがく。" },
       { t: "key", text: "おなじ ものを くりかえすと(はんぷく)、おんがくらしく なる。" },
@@ -233,6 +265,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["note", "rabbit", "bear"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ text: "はやい? おそい?" }, { text: "つよい? よわい?" }, { text: "たかい? ひくい?" }, { icon: "hands", text: "かわったら てを あげる" }] }, caption: "きく ときの 3つの みみ" },
       { t: "key", text: "はやい・おそい、つよい・よわい、たかい・ひくい。この 3つに みみを すます。" },
       { t: "key", text: "とちゅうで ようすが かわる ところを みつけたら、てを あげよう。" },
     ],
@@ -257,11 +290,22 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["drum", "note", "hands", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "beat", pattern: "ta ta ta ta", bpm: 100 }, caption: "みんなで はくを そろえる" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "hands", text: "はじめの あいずを みる" }, { icon: "note", text: "ほかの ひとの おとを きく" }, { icon: "star", text: "おわりを そろえる" }] }, caption: "あわせる ときの こつ" },
       { t: "key", text: "あわせる ときは、ほかの ひとの おとを よく きく。" },
       { t: "key", text: "はじめと おわりを そろえると、きもちよく おわれる。" },
       { t: "try", steps: ["リズムの ひと: 「たん たん たた たん」を くりかえす", "けんばんの ひと: ドレミを ひく", "うたの ひと: すきな わらべうたを うたう", "さいごに みんなで おじぎ"] },
     ],
-    game: { title: "リズムを そろえよう", game: { kind: "rhythm", patterns: ["ta ta tt ta", "tt tt tt ta", "ta tt tt un"] } },
+    game: {
+      title: "みんなで リズムを そろえよう",
+      game: {
+        kind: "beatgame",
+        songs: [
+          { title: "おなじ リズムを 2かい", bpm: 84, bars: ["ta ta tt ta", "ta ta tt ta", "tt tt tt ta", "tt tt tt ta"] },
+          { title: "こたえて あそぼう", bpm: 88, bars: ["ta tt tt un", "ta tt tt un", "tt ta tt ta", "ta ta ta un"] },
+        ],
+      },
+    },
     practice: [
       { q: "みんなで えんそう する ときに たいせつな ことは?", a: "ほかの ひとの おとを きく", choices: ["ほかの ひとの おとを きく", "じぶんだけ めだつ", "すきな ときに やめる"] },
     ],

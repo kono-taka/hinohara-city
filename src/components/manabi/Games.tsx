@@ -6,6 +6,8 @@ import { Illust, type IllustName } from "./Illust";
 import Burst from "./Burst";
 import type { Game } from "@/lib/manabi/types";
 import { Order, Sort, Rhythm, Keys, Mix, Pattern, Moves } from "./Games2";
+import BeatGame from "./BeatGame";
+import Coach from "./Coach";
 
 /*
  * あそんで まなぶ(ミニゲーム)。
@@ -220,5 +222,7 @@ export default function GameBox({ game }: { game: Game }) {
     case "mix": return <Mix />;
     case "pattern": return <Pattern />;
     case "moves": return <Moves cards={game.cards} />;
+    case "beatgame": return <BeatGame songs={game.songs} />;
+    case "coach": return <Coach motion={game.motion} title={game.title} tips={game.tips} sec={game.sec} safety={game.safety} />;
   }
 }

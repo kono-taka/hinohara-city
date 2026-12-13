@@ -89,6 +89,49 @@ export default function DesignPage() {
         </div>
         <MotionDemo />
 
+        <span id="rules" />
+        <H>見分けのルール: 押せる・読むだけ・区切り</H>
+        <p className="mx-sec-lead">見た目だけで「押せるかどうか」がわかるように、部品を3つに分けています。どの部品も、このどれかひとつのルールに従います。</p>
+        <div className="mx-rule-grid">
+          <div className="mx-rule">
+            <h3>押せる</h3>
+            <ul>
+              <li>2pxのふちと、下に厚み(エッジ)がある</li>
+              <li>矢印(→)や ▼ で行き先を示す</li>
+              <li>指をのせると浮き、押すと沈む</li>
+            </ul>
+            <div className="demo">
+              <span className="mx-btn sm">ボタン</span>
+              <span className="mn-choice" style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>えらぶ</span>
+              <a className="mx-card mx-unit-card" href="#rules" style={{ padding: "10px 14px", width: "100%", height: "auto" }}><span className="mx-unit-no">1</span><span className="t">リンクのカード</span></a>
+            </div>
+          </div>
+          <div className="mx-rule">
+            <h3>読むだけ</h3>
+            <ul>
+              <li>ふち・影・厚みはつけない</li>
+              <li>うすい色の面か、左の色の線</li>
+              <li>角は控えめにし、丸いピル形にはしない</li>
+            </ul>
+            <div className="demo">
+              <div className="mn-key" style={{ margin: 0, fontSize: 16, width: "100%" }}>まとめや大事なこと</div>
+              <div className="mx-card" style={{ padding: "12px 16px", width: "100%", fontSize: 15 }}>説明のカード</div>
+              <span className="mx-chip">ラベル</span>
+            </div>
+          </div>
+          <div className="mx-rule">
+            <h3>区切り</h3>
+            <ul>
+              <li>面は使わず、見出しと細い線と余白で分ける</li>
+              <li>見出しのアイコンは箱に入れない</li>
+            </ul>
+            <div className="demo" style={{ display: "block" }}>
+              <div className="mx-sec-h" style={{ marginBottom: 8 }}><span className="ic"><Illust name="book" size={28} /></span><h2 style={{ fontSize: 20 }}>セクションの見出し</h2></div>
+              <p style={{ margin: 0, fontSize: 15, color: "var(--mx-ink-2)" }}>ここから中身がはじまります。</p>
+            </div>
+          </div>
+        </div>
+
         <H>ボタン</H>
         <div className="mx-card">
           <div className="mx-row">

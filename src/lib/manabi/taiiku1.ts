@@ -32,6 +32,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "sun", "hands"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "move", motion: "bounce", points: ["からだが ぽかぽか", "きもちも すっきり"] }, caption: "からだを うごかすと こころも かわる" },
       { t: "key", text: "からだを うごかすと、からだが ぽかぽか、きもちも すっきり。" },
       { t: "key", text: "ともだちと せなかあわせで すわって、いっしょに たちあがって みよう。" },
       { t: "key", text: "うんどうの まえに、まわりに ぶつかる ものが ないか たしかめる。" },
@@ -70,6 +71,9 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "ball", "rope"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "move", motion: "balance", points: ["めは 1つの ところを みる", "うでを ひろげる", "ゆっくり 5つ かぞえる"] }, caption: "ひこうきバランス" },
+      { t: "diagram", d: { k: "move", motion: "skip", points: ["かたあしで 2かいずつ はずむ", "うでも かるく ふる"] }, caption: "スキップ" },
+      { t: "diagram", d: { k: "move", motion: "bear", points: ["てと あしで あるく", "まえを みる"] }, caption: "くまあるき" },
       { t: "key", text: "バランス: かたあしだち、ひこうき。めは 1つの ところを みると ぐらぐら しにくい。" },
       { t: "key", text: "いどう: ケンケン、スキップ、くまあるき。" },
       { t: "key", text: "ちからだめし: すもう、つなひき。ともだちと ちからを くらべる。" },
@@ -107,6 +111,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "boy", "girl"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "run", text: "まわりを みて にげる" }, { icon: "hands", text: "タッチは やさしく" }, { icon: "think", text: "きまりを はなしあって かえて いい" }] }, caption: "みんなが たのしめる おにあそび" },
       { t: "key", text: "にげる ときは、まわりを みて、ひとに ぶつからない ように。" },
       { t: "key", text: "タッチは やさしく。おすのは きけん。" },
       { t: "key", text: "みんなが たのしめる ように、きまりを はなしあって かえて いい(たかおに、こおりおに など)。" },
@@ -132,15 +137,24 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "move", motion: "run", points: ["ゴールの さきを みる", "うでを まえと うしろに ふる", "ももを あげる"] }, caption: "はやく はしる こつ" },
       { t: "key", text: "ゴールの さきを みて、まっすぐ はしる。" },
       { t: "key", text: "うでを まえと うしろに おおきく ふる。" },
       { t: "key", text: "リレーは、バトンを わたす ひとが「はい!」と こえを かける。" },
     ],
     game: {
-      title: "はしる まえの じゅんび じゅんばん",
+      title: "はやく はしる コツ",
       game: {
-        kind: "order",
-        rounds: [{ prompt: "かけっこの じゅんばんに ならべよう", items: ["スタートラインに たつ", "「いちについて」", "「よーい」", "「どん」で はしる", "ゴールの さきまで はしる"] }],
+        kind: "coach",
+        motion: "run",
+        title: "はやく はしる コツ",
+        tips: [
+          { text: "ゴールの さきを みる", why: "まえを みると、からだが まっすぐ すすむよ。あしもとを みると おそく なる。" },
+          { text: "うでを まえと うしろに おおきく ふる", why: "うでを ふると、あしも つられて はやく うごくよ。" },
+          { text: "ひざを まえに あげて、つまさきで ける", why: "ひざが あがると 1ぽが おおきく なるよ。" },
+        ],
+        sec: 10,
+        safety: "まわりに ひとや ものが ない ひろい ところで やろう。",
       },
     },
     practice: [
@@ -164,6 +178,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["water", "fish", "sun"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "water", text: "かおを みずに つける" }, { icon: "fish", text: "いきを ぶくぶく はく" }, { icon: "water", text: "もぐる" }] }, caption: "すこしずつ みずに なれよう" },
+      { t: "diagram", d: { k: "move", motion: "float", points: ["からだの ちからを ぬく", "まっすぐ のびる"] }, caption: "からだは うく" },
       { t: "key", text: "プールの きまり: はしらない、おさない、ひとりで はいらない、せんせいの あいずを きく。" },
       { t: "key", text: "かおを みずに つける → いきを ぶくぶく はく → もぐる。すこしずつ なれよう。" },
       { t: "key", text: "からだの ちからを ぬくと、からだは うく(くらげうき・だるまうき)。" },
@@ -204,6 +220,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "tree", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "move", motion: "roll", points: ["あごを ひく", "おへそを みる", "まるく なって ころがる"] }, caption: "まえころがり" },
       { t: "key", text: "マット: ゆりかご、まえころがり(あごを ひいて おへそを みる)。" },
       { t: "key", text: "てつぼう: ふとんほし、つばめ、ぶたのまるやき。てつぼうは おやゆびを したから まわして にぎる。" },
       { t: "key", text: "ゆうぐ: じゅんばんを まもる。うえから とびおりない。" },
@@ -236,6 +253,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["ball", "run", "hands"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "move", motion: "throw", points: ["うでを うしろに ひく", "なげる てと はんたいの あしを まえに"] }, caption: "なげかた" },
+      { t: "diagram", d: { k: "move", motion: "catch", points: ["りょうてを まえに だす", "むねに だきこむ"] }, caption: "とりかた" },
       { t: "key", text: "なげる ときは、なげる てと はんたいの あしを まえに だす。" },
       { t: "key", text: "とる ときは、りょうてで ボールを むかえて、むねに だきこむ。" },
       { t: "key", text: "まとあて・ころがしドッジなど、きまりを くふうして あそぼう。" },
@@ -272,6 +291,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["rabbit", "bear", "car"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "うさぎ", icon: "rabbit", text: "ぴょん ぴょん かるく はやく" }, b: { title: "くま", icon: "bear", text: "のっし のっし おもく ゆっくり" } }, caption: "とくちょうを さがして なりきろう" },
       { t: "key", text: "とくちょうを さがす: うさぎは ぴょん、くまは のっし のっし。" },
       { t: "key", text: "はやい・おそい、おおきい・ちいさい、たかい・ひくい を かえると、ようすが かわる。" },
       { t: "key", text: "ともだちの うごきの「いいな」を みつけて まねして みる。" },
@@ -309,6 +329,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["note", "run", "hands"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "beat", pattern: "ta ta ta ta", bpm: 110 }, caption: "はくを きいて" },
+      { t: "diagram", d: { k: "move", motion: "bounce", points: ["はくに あわせて はずむ", "てを たたく"] }, caption: "リズムに のって うごこう" },
       { t: "key", text: "はくに あわせて はずむ・まわる・てを たたく。" },
       { t: "key", text: "ともだちと むかいあって、まねっこ ダンス。" },
     ],
@@ -333,6 +355,9 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["rope", "run", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "move", motion: "kenpa", points: ["かたあしで ケン", "りょうあしで パー", "リズムよく"] }, caption: "ケンパー" },
+      { t: "diagram", d: { k: "move", motion: "rope", points: ["てくびで なわを まわす", "つまさきで かるく とぶ"] }, caption: "なわとび" },
+      { t: "diagram", d: { k: "move", motion: "jump", points: ["ひざを まげる", "うでを ふりあげる", "りょうあしで ふみきる"] }, caption: "りょうあしで とぶ" },
       { t: "key", text: "ケンパー: かたあし(ケン)と りょうあし(パー)を リズムよく。" },
       { t: "key", text: "なわとびは、てくびで なわを まわし、つまさきで かるく とぶ。" },
       { t: "key", text: "とびばこは、りょうあしで ふみきって、てを ついて またぐ・とびのる。" },

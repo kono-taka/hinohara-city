@@ -1,4 +1,5 @@
 import type { IllustName } from "@/components/manabi/Illust";
+import { helpFigure } from "./scaffold";
 import type { Exercise, Figure } from "./types";
 
 /*
@@ -40,8 +41,10 @@ const shuffle = <T,>(r: Rng, xs: readonly T[]): T[] => {
 };
 const chance = (r: Rng, p: number) => r() < p;
 
+/** だんかい。1=図を見て、2=図を へらして(かずの せん)、3=かずだけ */
+export type Lv = 1 | 2 | 3;
 /** 1つの問題をつくる関数 */
-type Maker = (r: Rng) => Exercise;
+type Maker = (r: Rng, lv: Lv) => Exercise;
 
 /* ---------- ことば ---------- */
 const NAMES = ["はると", "ゆい", "そうた", "めい", "りく", "あおい", "ひなた", "こはる"] as const;
@@ -143,6 +146,9 @@ const compareExpr = (r: Rng, max: number): Exercise => {
   }
 };
 
+/** まちがえた ときの 図を つける(図が すでに あれば そのまま) */
+const withHelp = (ex: Exercise, help: Figure): Exercise => (ex.fig ? ex : { ...ex, help });
+
 /* ---------- くらしの 文章題 ---------- */
 const wordAdd = (r: Rng, max: number, carry?: boolean): Exercise => {
   let a: number, b: number;
@@ -152,6 +158,9 @@ const wordAdd = (r: Rng, max: number, carry?: boolean): Exercise => {
   } while (a + b > max || (carry === true && a + b <= 10) || (carry === false && a + b > 10));
   const t = pick(r, THINGS);
   const [p1, p2] = two(r);
+  return withHelp(wordAddQ(r, t, p1, p2, a, b), a + b <= 10 ? { k: "groups", parts: [a, b] } : { k: "make10", a: Math.max(a, b), b: Math.min(a, b) });
+};
+const wordAddQ = (r: Rng, t: (typeof THINGS)[number], p1: string, p2: string, a: number, b: number): Exercise => {
   switch (int(r, 0, 3)) {
     case 0:
       return eq(`${p1}さんは ${t.name}を ${a}${t.c}、${p2}さんは ${b}${t.c} もって います。あわせて なん${t.c}?`, a + b);
@@ -174,6 +183,9 @@ const wordSub = (r: Rng, borrow: boolean): Exercise => {
   }
   const t = pick(r, THINGS);
   const [p1, p2] = two(r);
+  return withHelp(wordSubQ(r, t, p1, p2, a, b, borrow), borrow ? { k: "break10", n: a, minus: b } : { k: "take", n: a, minus: b });
+};
+const wordSubQ = (r: Rng, t: (typeof THINGS)[number], p1: string, p2: string, a: number, b: number, borrow: boolean): Exercise => {
   switch (int(r, 0, 3)) {
     case 0:
       return eq(`${t.name}が ${a}${t.c} あります。${b}${t.c} つかうと、のこりは なん${t.c}?`, a - b);
@@ -273,27 +285,29 @@ const nanbanme: Maker[] = [
   },
 ];
 
-/** いくつと いくつ */
+/** いくつと いくつ(ひきざんの ことばを つかわず、かくれた ○を かぞえて とく) */
 const ikutsu: Maker[] = [
-  (r) => {
-    const n = int(r, 3, 10);
+  (r, lv) => {
+    // あわせると いくつ(合成)から はじめる
+    const n = lv === 1 ? int(r, 3, 6) : int(r, 4, 10);
     const a = int(r, 1, n - 1);
-    return eq(`${n}は ${a}と いくつ?`, n - a, n === 10 && chance(r, 0.5) ? { k: "tenframe", n: a } : undefined);
+    return eq(`${a}と ${n - a}で いくつ?`, n);
   },
-  (r) => {
-    const a = int(r, 1, 9);
-    return eq(`10は ${a}と いくつ?`, 10 - a, chance(r, 0.4) ? { k: "tenframe", n: a } : undefined);
+  (r, lv) => {
+    const n = lv === 1 ? int(r, 3, 6) : lv === 2 ? int(r, 5, 9) : 10;
+    const a = int(r, 1, n - 1);
+    return eq(`${n}は ${a}と いくつ?`, n - a);
   },
-  (r) => {
-    const a = int(r, 1, 8);
-    const b = int(r, 1, 10 - a);
-    return eq(`${a}と ${b}で いくつ?`, a + b);
+  (r, lv) => {
+    const n = lv === 3 ? 10 : int(r, 4, 9);
+    const a = int(r, 1, n - 1);
+    return eq(`${n}は ${a}と いくつ?`, n - a);
   },
   (r) => {
     // かくれて いる かず: ふくろに いくつ はいって いるか
     const n = int(r, 4, 10);
     const a = int(r, 1, n - 1);
-    return eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。ふくろの なかは なんこ?`, n - a, { k: "dots", n: a });
+    return { ...eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。ふくろの なかは なんこ?`, n - a, { k: "dots", n: a }), help: { k: "parts", n, show: a } };
   },
 ];
 
@@ -735,7 +749,8 @@ export function generate(course: string, unit: string, seed: number, count = 8):
   const out: Exercise[] = [];
   const seen = new Set<string>();
   for (let i = 0, guard = 0; out.length < count && guard < count * 30; guard++) {
-    const ex = order[i % order.length](r);
+    const lv = lvOf(out.length, count);
+    const ex = scaffold(order[i % order.length](r, lv), lv);
     i++; // 同じ問題しか出せない つくりかたで 止まらないよう、つぎへ すすむ
     const key = ex.q + JSON.stringify(ex.fig ?? null) + ex.a;
     if (seen.has(key)) continue;
@@ -743,4 +758,42 @@ export function generate(course: string, unit: string, seed: number, count = 8):
     out.push(ex);
   }
   return out;
+}
+
+/** はじめの 3わりは 図を見て、つぎの 3わりは 図を へらして、のこりは かずだけ */
+export const lvOf = (i: number, count: number): Lv => (i < Math.round(count * 0.375) ? 1 : i < Math.round(count * 0.75) ? 2 : 3);
+
+/**
+ * だんかいに あわせて 図を つけかえる。
+ *   1: かぞえれば わかる図(しきから つくる)
+ *   2: かずの せん(じぶんで たどる)
+ *   3: 図なし(まちがえたら たすけの図が出る)
+ * 時計・グラフなど、図が もんだいの 一部の ものは そのまま。
+ */
+export function scaffold(ex: Exercise, lv: Lv): Exercise {
+  const help = helpFigure(ex);
+  const out: Exercise = { ...ex, lv };
+  if (!help) return out;
+  const given = ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help);
+  if (ex.fig && !given) return out; // もんだいの 一部の 図
+  if (lv === 1) return { ...out, fig: help, help };
+  const { fig: _drop, ...rest } = out;
+  void _drop;
+  if (lv === 2) {
+    const n = Number(ex.a);
+    if (Number.isInteger(n) && n >= 0 && n <= 20 && !ex.choices) {
+      const big = Math.max(n, ...(ex.q.match(/\d+/g) ?? []).map(Number));
+      if (big <= 20) return { ...rest, fig: { k: "line", from: 0, to: big <= 10 ? 10 : 20 }, help };
+    }
+  }
+  return { ...rest, help };
+}
+
+/**
+ * 教科書の問題(きまった問題)にも 同じ だんかいを つける。
+ * しきから 図を つくれる問題が 3もん 以上 ある 単元だけ(時計・形などは そのまま)。
+ */
+export function scaffoldList(items: Exercise[]): Exercise[] {
+  if (items.filter((ex) => helpFigure(ex)).length < 3) return items;
+  return items.map((ex, i) => (ex.lv ? ex : scaffold(ex, lvOf(i, items.length))));
 }
