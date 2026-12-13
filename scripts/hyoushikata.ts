@@ -28,7 +28,7 @@ const FIG: Record<string, string> = {
   bars: "テープ", tape: "テープ図",
   line: "数の線", clock: "時計", grid: "方眼", tiles: "いろ板", parts: "絵",
   table: "表", bargraph: "ぼうグラフ", frac: "分数の図", rect: "方眼", angle: "角",
-  linegraph: "おれ線グラフ", lines: "2本の直線",
+  linegraph: "おれ線グラフ", lines: "2本の直線", pie: "円グラフ", band: "帯グラフ",
 };
 const figRep = (f: Figure): string => {
   if (f.k === "graph") return f.pic ? "絵のグラフ" : "○のグラフ";
@@ -56,6 +56,8 @@ const playReps = (w: PlayW): string[] => {
 
 /** ことばの説明より先に問題で使うと困る語(説明に使われた かたまり より後でだけ 問題に出す) */
 const WORDS = ["人数", "直線", "直角", "へん", "ちょう点", "ひょう", "グラフ", "くり上がり", "くり下がり", "いくつぶん", "あまり"];
+/** WORDS は 1・2年で 新しく 出る ことば。3年からは もう 習った ことばとして あつかう */
+const WORDS_UNTIL = 2;
 
 type Sec = { name: string; reps: string[]; bridge: boolean; text: string; exercises: Exercise[] };
 
@@ -107,7 +109,7 @@ for (const c of COURSES) {
       for (const e of s.exercises) {
         // 「まとめ」単元は ほかの単元の ふりかえりなので、表し方は 前の単元で 見ている
         for (const r of exReps(e)) if (!seen.has(r) && u.slug !== "matome") issues.push({ course: c.slug, unit: u.slug, kind: "B", where: s.name, msg: `問題「${e.q}」が まだ見せていない「${r}」で出る` });
-        for (const w of WORDS) if (e.q.includes(w) && !said.has(w)) issues.push({ course: c.slug, unit: u.slug, kind: "C", where: s.name, msg: `問題「${e.q}」が 説明前の ことば「${w}」を使う` });
+        if (c.grade <= WORDS_UNTIL) for (const w of WORDS) if (e.q.includes(w) && !said.has(w)) issues.push({ course: c.slug, unit: u.slug, kind: "C", where: s.name, msg: `問題「${e.q}」が 説明前の ことば「${w}」を使う` });
       }
       // ステップの問題で使った表し方は、それ以降は見たことに
       s.exercises.forEach((e) => exReps(e).forEach((r) => seen.add(r)));
