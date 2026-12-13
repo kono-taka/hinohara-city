@@ -46,6 +46,25 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
       </section>
 
       <div className="mx-wrap">
+        {c.slug === "kokugo1" && (
+          <section className="mx-overview">
+            <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>ぜんたいを みる</h2>
+            <ul className="mx-units">
+              <li className="mx-in">
+                <Link href="/manabi/kotoba" className="mx-card mx-unit-card">
+                  <span className="mx-unit-no">あ</span>
+                  <span><span className="t">50おんひょう・ことばずかん</span><span className="s"><span className="mx-chip subj">もじを おすと ことばが でる</span></span></span>
+                </Link>
+              </li>
+              <li className="mx-in" style={{ ["--i" as string]: 1 }}>
+                <Link href="/manabi/kanji" className="mx-card mx-unit-card">
+                  <span className="mx-unit-no">山</span>
+                  <span><span className="t">1ねんせいの かんじ 80じ</span><span className="s"><span className="mx-chip subj">なかまわけ・よみかた</span></span></span>
+                </Link>
+              </li>
+            </ul>
+          </section>
+        )}
         {([1, 2, 3] as const).map((t) => {
           const list = c.units.filter((u) => u.term === t);
           if (!list.length) return null;
