@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
+import { courses } from "@/lib/manabi/courses";
+import { HASHIRA, startHere } from "@/lib/manabi/michi";
 import GradePicker from "@/components/manabi/GradePicker";
-import { GRADES, SUBJECTS, chikaraCourses, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
+import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
 
 export const dynamicParams = false;
 
@@ -35,7 +38,8 @@ export default async function GradePage({ params }: { params: Params }) {
   if (!isGrade(n)) notFound();
   const g: Grade = n;
   const open = gradeCourses(g);
-  const extra = chikaraCourses(g);
+  // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
+  const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
   const full = open.length >= 5;
   const soon = SUBJECTS[g].filter((s) => !open.some((c) => c.key === s.key)).length;
 
@@ -64,7 +68,7 @@ export default async function GradePage({ params }: { params: Params }) {
   );
 
   return (
-    <main className={`gr-${g}`}>
+    <main className={`gr-${g}`} data-g={g}>
       <section className="mx-hero gr-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
@@ -119,14 +123,14 @@ export default async function GradePage({ params }: { params: Params }) {
         {extra.length > 0 && (
           <>
             <h2 className="mx-sec-title mx-reveal">ひのはらの 3つの ちから</h2>
-            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>きょうかに プラスする、日野原市の まなび。おかね・かんがえる ちから・つくる ちから。</p>
+            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun("きょうかに プラスする、日野原市{ひのはらし}の まなび。学年{がくねん}で わけずに、どこからでも はじめられるよ。")}</p>
             <div className="mx-grid subjects">
-              {extra.map((c, i) => (
-                <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject std mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
-                  <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
+              {extra.map(({ h, c, here }, i) => (
+                <Link key={h.key} href={`/manabi/${c!.slug}`} className={`mx-card mx-subject std mx-s-${c!.key} mx-in`} style={{ ["--i" as string]: i }}>
+                  <span className="icon mx-wiggle"><Illust name={`s-${c!.key}` as IllustName} size={36} /></span>
                   <span>
-                    <h3>{c.subjectKana}</h3>
-                    <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length}たんげん</span>
+                    <h3>{c!.subjectKana}</h3>
+                    <span className="mx-chip subj" style={{ marginTop: 8 }}>{here.length > 0 ? `${g}ねんから: ${here.map((x) => x.title).join("・")}` : "どこからでも はじめられる"}</span>
                   </span>
                   <span className="arrow" aria-hidden="true">→</span>
                 </Link>

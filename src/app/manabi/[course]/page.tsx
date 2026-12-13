@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
+import { HASHIRA } from "@/lib/manabi/michi";
+import MichiMap from "@/components/manabi/MichiMap";
 
 export const dynamicParams = false;
 
@@ -17,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ course: s
   const c = findCourse(course);
   if (!c) return {};
   return {
-    title: `${c.grade}ねん ${c.subjectKana}`,
-    description: `小学${c.grade}年生の${c.subject}を、だれでも無料で学べるWeb教科書。${c.extra ? `日野原市独自の学び。全${c.units.length}単元。` : `学習指導要領にそった全${c.units.length}単元。`}`,
+    title: c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`,
+    description: `${c.extra ? "" : `小学${c.grade}年生の`}${c.subject}を、だれでも無料で学べるWeb教科書。${c.extra ? `日野原市独自の学び。全${c.units.length}単元。` : `学習指導要領にそった全${c.units.length}単元。`}`,
   };
 }
 
@@ -29,20 +31,21 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const c = findCourse(course);
   if (!c) notFound();
   const total = c.units.reduce((a, u) => a + u.hours, 0);
-  const name = `${c.grade}ねん ${c.subjectKana}`;
+  const name = c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`;
+  const hashira = c.extra ? HASHIRA.find((h) => h.course === c.slug) : undefined;
   return (
-    <main className={`mx-s-${c.key}`}>
+    <main className={`mx-s-${c.key}`} data-g={c.grade}>
       <section className="mx-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
         <div className="mx-hero-shape c" />
         <div className="mx-wrap">
-          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href={`/manabi/nen/${c.grade}`}>{c.grade}ねんせい</Link><span>›</span><span>{c.subjectKana}</span></nav>
+          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span>{!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{c.grade}ねんせい</Link><span>›</span></>}<span>{c.subjectKana}</span></nav>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>
             <h1 className="mx-in">{name}</h1>
           </div>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(`${c.lead}ぜんぶで ${c.units.length}たんげん。`)}</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : `${c.lead}ぜんぶで ${c.units.length}たんげん。`)}</p>
           <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>
         </div>
       </section>
@@ -67,7 +70,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             </ul>
           </section>
         )}
-        {([1, 2, 3] as const).map((t) => {
+        {hashira && <MichiMap h={hashira} course={c.slug} />}
+        {!hashira && ([1, 2, 3] as const).map((t) => {
           const list = c.units.filter((u) => u.term === t);
           if (!list.length) return null;
           return (

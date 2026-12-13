@@ -1,3 +1,4 @@
+import { bun } from "@/components/manabi/bun";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
@@ -57,7 +58,7 @@ export default function ManabiHome() {
             <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
               <span className="pic mx-wiggle"><Illust name={c.icon} size={112} /></span>
               <span className="kanji" aria-hidden="true">{c.kanji}</span>
-              <h3>{c.name}</h3>
+              <h3>{bun(c.name.replace("先生", "先生{せんせい}"))}</h3>
               <span className="mx-chip">{c.role}</span>
               <p>{c.text}</p>
             </div>

@@ -64,6 +64,16 @@ const THINGS = [
   { name: "カード", c: "まい" },
 ] as const;
 
+/** 文章題の 題材に あう 絵(図を ●ではなく 題材の 絵で 見せる。絵が ない 題材は ●のまま) */
+const subjectIcons = (q: string): IllustName[] | undefined => {
+  if (/あめ/.test(q)) return ["candy"];
+  if (/みかん/.test(q)) return ["orange"];
+  if (/どんぐり/.test(q)) return ["donguri"];
+  if (/車/.test(q)) return ["car"];
+  if (/にん/.test(q)) return ["boy", "girl"];
+  return undefined;
+};
+
 const ANIMALS: { k: IllustName; name: string }[] = [
   { k: "dog", name: "いぬ" },
   { k: "cat", name: "ねこ" },
@@ -162,7 +172,9 @@ const wordAdd = (r: Rng, max: number, carry?: boolean): Exercise => {
   } while (a + b > max || (carry === true && a + b <= 10) || (carry === false && a + b > 10));
   const t = pick(r, THINGS);
   const [p1, p2] = two(r);
-  return withHelp(wordAddQ(r, t, p1, p2, a, b), a + b <= 10 ? { k: "groups", parts: [a, b] } : { k: "make10", a: Math.max(a, b), b: Math.min(a, b) });
+  const e = wordAddQ(r, t, p1, p2, a, b);
+  const ic = subjectIcons(e.q);
+  return withHelp(e, a + b <= 10 ? { k: "groups", parts: [a, b], ...(ic ? { icons: ic } : {}) } : { k: "make10", a: Math.max(a, b), b: Math.min(a, b) });
 };
 const wordAddQ = (r: Rng, t: (typeof THINGS)[number], p1: string, p2: string, a: number, b: number): Exercise => {
   switch (int(r, 0, 3)) {
@@ -187,7 +199,10 @@ const wordSub = (r: Rng, borrow: boolean): Exercise => {
   }
   const t = pick(r, THINGS);
   const [p1, p2] = two(r);
-  return withHelp(wordSubQ(r, t, p1, p2, a, b, borrow), borrow ? { k: "break10", n: a, minus: b } : { k: "take", n: a, minus: b });
+  const e = wordSubQ(r, t, p1, p2, a, b, borrow);
+  const ic = subjectIcons(e.q);
+  if (e.fig?.k === "match" && ic) e.fig = { ...e.fig, topIcons: ic, bottomIcons: ic };
+  return withHelp(e, borrow ? { k: "break10", n: a, minus: b } : { k: "take", n: a, minus: b, ...(ic ? { icon: ic[0] } : {}) });
 };
 const wordSubQ = (r: Rng, t: (typeof THINGS)[number], p1: string, p2: string, a: number, b: number, borrow: boolean): Exercise => {
   switch (int(r, 0, 3)) {
@@ -578,8 +593,8 @@ const kazu100: Maker[] = [
   (r) => {
     const n = int(r, 21, 99);
     return chance(r, 0.5)
-      ? eq(`${n}の 十のくらいの すうじは?`, Math.floor(n / 10))
-      : eq(`${n}の 一のくらいの すうじは?`, n % 10);
+      ? eq(`${n}の 十{じゅう}のくらいの すうじは?`, Math.floor(n / 10))
+      : eq(`${n}の 一{いち}のくらいの すうじは?`, n % 10);
   },
   (r) => {
     const n = pick(r, [39, 49, 59, 69, 79, 89, 99, int(r, 21, 98)]);

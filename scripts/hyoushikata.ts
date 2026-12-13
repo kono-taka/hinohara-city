@@ -31,6 +31,7 @@ const FIG: Record<string, string> = {
 };
 const figRep = (f: Figure): string => {
   if (f.k === "graph") return f.pic ? "絵のグラフ" : "○のグラフ";
+  if (f.k === "groups" && f.icons?.length) return "絵";
   if (f.k === "table" && f.head.some((h) => h.includes("くらい"))) return "ひっ算";
   return FIG[f.k] ?? f.k;
 };

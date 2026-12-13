@@ -14,9 +14,9 @@ export type Figure =
   /** ●を n こ並べる */
   | { k: "dots"; n: number; cols?: number }
   /** いくつかのまとまりを色分けして並べる(あわせて・ふえると) */
-  | { k: "groups"; parts: number[] }
+  | { k: "groups"; parts: number[]; /** なかまごとの 絵(題材が ある ときは ●ではなく 絵で 見せる) */ icons?: IllustName[]; /** なかまごとに おさらを しく */ plate?: boolean }
   /** n こから minus こを×で消す(のこりは) */
-  | { k: "take"; n: number; minus: number }
+  | { k: "take"; n: number; minus: number; /** 題材の 絵(とった ものは うすく して ×) */ icon?: IllustName }
   /** 2つの列を1対1で線で結んで比べる(ちがいは) */
   | { k: "match"; top: number; bottom: number; topIcons?: IllustName[]; bottomIcons?: IllustName[] }
   /** 10のわく(n が10をこえると2つ) */
@@ -204,6 +204,8 @@ export type Game =
 
 export type Unit = {
   slug: string;
+  /** 3つの力: 何年生ごろから(目安。文の書き方=分かち書きや ふりがなの 出し方も これに 合わせる) */
+  meyasu?: number;
   no: number;
   title: string;
   /** 1学期・2学期・3学期 */

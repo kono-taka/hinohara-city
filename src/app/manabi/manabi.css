@@ -658,8 +658,16 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 
 /* ===== おうちのかた・先生へ(AdultZone)=====
    子ども向けと はっきり わける: 帯の 見出し・しずかな 青灰色・ふつうの ゴシック。2026-12 たか「明確にセクションをわけよう」 */
-.mx-adult-zone { --mx-adult-bg: #eef1f6; --mx-adult-ink: #2b3245; --mx-adult-line: #d5dbe6; margin-top: var(--mx-sp-8, 64px); padding: var(--mx-sp-5); background: var(--mx-adult-bg); border-radius: var(--mx-r-l); display: grid; gap: var(--mx-sp-4); color: var(--mx-adult-ink); font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; font-weight: 400; }
-.mx-adult-tag { display: flex; align-items: center; gap: 12px; padding-bottom: var(--mx-sp-3); border-bottom: 1.5px solid var(--mx-adult-line); }
+.mx-adult-zone { --mx-adult-bg: #eef1f6; --mx-adult-ink: #2b3245; --mx-adult-line: #d5dbe6; margin-top: var(--mx-sp-7, 48px); padding: var(--mx-sp-4) var(--mx-sp-5); background: var(--mx-adult-bg); border-radius: var(--mx-r-l); color: var(--mx-adult-ink); font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; font-weight: 400; }
+.mx-adult-tag { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; border-radius: var(--mx-r-m); -webkit-tap-highlight-color: transparent; }
+.mx-adult-tag::-webkit-details-marker { display: none; }
+.mx-adult-tag > span:nth-child(2) { flex: 1; min-width: 0; }
+.mx-adult-open { width: 40px; height: 40px; flex: none; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform var(--mx-dur-3) var(--mx-ease-spring); }
+.mx-adult-open svg { width: 20px; height: 20px; fill: none; stroke: var(--mx-adult-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.mx-adult-zone[open] .mx-adult-open { transform: rotate(180deg); }
+.mx-adult-zone[open] .mx-adult-tag { padding-bottom: var(--mx-sp-3); border-bottom: 1.5px solid var(--mx-adult-line); border-radius: 0; }
+.mx-adult-tag:focus-visible { outline: 3px solid #8a96b0; outline-offset: 4px; }
+.mx-adult-body { display: grid; gap: var(--mx-sp-4); margin-top: var(--mx-sp-4); }
 .mx-adult-tag .ic { width: 44px; height: 44px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex: none; }
 .mx-adult-tag b { display: block; font-size: 17px; font-weight: 700; letter-spacing: 0.02em; }
 .mx-adult-tag small { display: block; font-size: 13px; color: #5a6378; margin-top: 2px; }
@@ -669,3 +677,66 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-adult-zone .mx-adult-h { font-size: 17px; font-weight: 700; margin: 0 0 var(--mx-sp-2); padding-left: 10px; border-left: 4px solid #8a96b0; letter-spacing: 0.02em; line-height: 1.4; }
 .mx-adult-zone .mx-adult h3 { font-size: 15px; }
 @media (max-width: 760px) { .mx-adult-zone { padding: var(--mx-sp-4); margin-left: calc(var(--mx-sp-2) * -1); margin-right: calc(var(--mx-sp-2) * -1); } }
+
+/* ===== ふりがなの 出し分け(習った 漢字は タップで 読みを 出す) =====
+ * ページの data-g(学年)より 前の 学年で 習う 字だけの ことば(data-k)は ふりがなを かくす。
+ * 1字でも まだ 習っていない 字が あれば data-k が 大きく なるので、ふりがなは いつも 出る。 */
+.mx [data-g="2"] ruby[data-k="1"]:not(.mx-yomi) > rt,
+.mx [data-g="3"] ruby[data-k="1"]:not(.mx-yomi) > rt,
+.mx [data-g="3"] ruby[data-k="2"]:not(.mx-yomi) > rt,
+.mx [data-g="4"] ruby[data-k="1"]:not(.mx-yomi) > rt,
+.mx [data-g="4"] ruby[data-k="2"]:not(.mx-yomi) > rt,
+.mx [data-g="4"] ruby[data-k="3"]:not(.mx-yomi) > rt,
+.mx [data-g="5"] ruby[data-k="1"]:not(.mx-yomi) > rt,
+.mx [data-g="5"] ruby[data-k="2"]:not(.mx-yomi) > rt,
+.mx [data-g="5"] ruby[data-k="3"]:not(.mx-yomi) > rt,
+.mx [data-g="5"] ruby[data-k="4"]:not(.mx-yomi) > rt,
+.mx [data-g="6"] ruby[data-k="1"]:not(.mx-yomi) > rt,
+.mx [data-g="6"] ruby[data-k="2"]:not(.mx-yomi) > rt,
+.mx [data-g="6"] ruby[data-k="3"]:not(.mx-yomi) > rt,
+.mx [data-g="6"] ruby[data-k="4"]:not(.mx-yomi) > rt,
+.mx [data-g="6"] ruby[data-k="5"]:not(.mx-yomi) > rt { visibility: hidden; }
+.mx [data-g="2"] ruby[data-k="1"],
+.mx [data-g="3"] ruby[data-k="1"],
+.mx [data-g="3"] ruby[data-k="2"],
+.mx [data-g="4"] ruby[data-k="1"],
+.mx [data-g="4"] ruby[data-k="2"],
+.mx [data-g="4"] ruby[data-k="3"],
+.mx [data-g="5"] ruby[data-k="1"],
+.mx [data-g="5"] ruby[data-k="2"],
+.mx [data-g="5"] ruby[data-k="3"],
+.mx [data-g="5"] ruby[data-k="4"],
+.mx [data-g="6"] ruby[data-k="1"],
+.mx [data-g="6"] ruby[data-k="2"],
+.mx [data-g="6"] ruby[data-k="3"],
+.mx [data-g="6"] ruby[data-k="4"],
+.mx [data-g="6"] ruby[data-k="5"] { cursor: pointer; text-decoration: underline dotted 2px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.22em; -webkit-tap-highlight-color: transparent; }
+.mx ruby.mx-yomi { text-decoration-color: var(--mx-subj, #e4572e); }
+.mx ruby.mx-yomi > rt { animation: mx-yomi-in 0.28s var(--mx-ease-spring, ease-out); color: var(--mx-subj-deep, #b8432a); }
+@keyframes mx-yomi-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* ボタン・リンクの 中は タップが ほかの はたらきに なるので、いつも ふりがなを 出す */
+:is(button, a, label) ruby[data-k="1"] > rt,
+:is(button, a, label) ruby[data-k="2"] > rt,
+:is(button, a, label) ruby[data-k="3"] > rt,
+:is(button, a, label) ruby[data-k="4"] > rt,
+:is(button, a, label) ruby[data-k="5"] > rt { visibility: visible !important; }
+:is(button, a, label) ruby[data-k] { text-decoration: none; cursor: inherit; }
+/* 3つの力の 道すじ(学年で 区切らない) */
+.mx-michi-lead { margin: 0 0 14px; color: var(--mx-ink-2); font-weight: 700; }
+.mx-michi { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 34px; }
+.mx-michi li { position: relative; display: flex; }
+.mx-michi li:not(:last-child)::after { content: ""; position: absolute; right: -25px; top: 50%; width: 16px; height: 3px; background: var(--mx-ink); border-radius: 2px; }
+.mx-michi li:not(:last-child)::before { content: ""; position: absolute; right: -26px; top: 50%; width: 9px; height: 9px; border-top: 3px solid var(--mx-ink); border-right: 3px solid var(--mx-ink); transform: translateY(-50%) rotate(45deg); margin-top: 1px; }
+.mx-michi-card { display: grid; gap: 8px; align-content: start; min-width: 132px; max-width: 200px; padding: 14px 14px 12px; border-radius: var(--mx-r-m); }
+.mx-michi-card .t { font-weight: 900; font-size: 17px; line-height: 1.5; }
+.mx-michi-card.soon { background: var(--mx-sunken); color: var(--mx-ink-2); border: 2px dashed var(--mx-line); }
+@media (max-width: 560px) {
+  .mx-michi { flex-direction: column; gap: 26px; }
+  .mx-michi-card { max-width: none; width: 100%; grid-template-columns: 1fr auto; align-items: center; }
+  .mx-michi li { width: 100%; }
+  .mx-michi li:not(:last-child)::after { right: auto; left: 28px; top: auto; bottom: -21px; width: 3px; height: 16px; }
+  .mx-michi li:not(:last-child)::before { right: auto; left: 25px; top: auto; bottom: -21px; transform: rotate(135deg); }
+}
+.mx-michi-card .mx-chip { justify-self: start; }
+.mx-mae { margin: 8px 0 0; font-weight: 700; font-size: 15px; opacity: 0.95; }
+.mx-mae a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

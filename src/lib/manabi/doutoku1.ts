@@ -30,7 +30,7 @@ const cs: Record<string, string> = {
   D3: "D 感動、畏敬の念: 美しいものに触れ、すがすがしい心をもつ",
 };
 
-const BY = "ぶん: 日野原市(書き下ろし)";
+const BY = "ぶん: 日野原市{ひのはらし}(書{か}き下{お}ろし)";
 
 const units: Unit[] = [
   {
