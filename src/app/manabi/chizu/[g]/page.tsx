@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { plain } from "@/components/manabi/bun";
+import Chizu, { type Michi } from "@/components/manabi/Chizu";
+import { bamenOf } from "@/lib/manabi/bamen";
+import { GRADES, gradeCourses, isGrade, kanjiHref, type Grade } from "@/lib/manabi/grades";
+import "@/components/manabi/chizu.css";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return GRADES.map((g) => ({ g: String(g) }));
+}
+
+type Params = Promise<{ g: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const g = Number((await params).g);
+  if (!isGrade(g)) return {};
+  return { title: `${g}ねんせいの ちず`, description: `小学${g}年生の単元・ものがたり・ドリルを1枚で見渡す地図。どこまで進んだか、次はどこかが分かります。` };
+}
+
+/*
+ * まなびの ちず(試作)。
+ * その 学年の ぜんぶ(教科の 単元・ものがたり・ドリル・かんじ)を 1まいで 見わたす。
+ * いま どこ・どこまで できた・つぎは どこ を、端末の 中の きろくから しるす(Chizu)。
+ */
+export default async function ChizuPage({ params }: { params: Params }) {
+  const n = Number((await params).g);
+  if (!isGrade(n)) notFound();
+  const g: Grade = n;
+  const michi: Michi[] = gradeCourses(g).map((c) => ({
+    key: c.key,
+    name: c.subjectKana,
+    href: `/manabi/${c.slug}`,
+    spots: c.units.map((u) => ({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, no: String(u.no), title: plain(u.title) })),
+  }));
+  const scenes = bamenOf(g);
+  if (scenes.length > 0) {
+    michi.push({
+      key: "seikatsu",
+      name: "ものがたり",
+      href: `/manabi/nen/${g}`,
+      spots: scenes.map((b, i) => ({ id: `bamen/${b.slug}`, href: `/manabi/bamen/${b.slug}`, no: String(i + 1), title: plain(b.title) })),
+    });
+  }
+  return (
+    <main className="mx-s-sansu" data-g={g}>
+      <div className="mx-wrap cz-wrap">
+        <nav className="mx-crumb cz-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href={`/manabi/nen/${g}`}>{g}ねんせい</Link><span>›</span><span>ちず</span></nav>
+        <h1 className="cz-h1">{g}ねんせいの ちず</h1>
+        <nav className="cz-grades" aria-label="がくねんを えらぶ">
+          {GRADES.map((x) => (
+            <Link key={x} href={`/manabi/chizu/${x}`} aria-current={x === g ? "page" : undefined}>{x}ねん</Link>
+          ))}
+        </nav>
+        <Chizu
+          michi={michi}
+          under={[...gradeCourses(g).map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]}
+          more={[
+            { href: `/manabi/drill/${g}`, title: "ドリル", text: "けいさんと かんじを くりかえす" },
+            { href: kanjiHref(g), title: "かんじ", text: `${g}ねんせいの かんじを しらべる` },
+          ]}
+        />
+      </div>
+    </main>
+  );
+}
