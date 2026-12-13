@@ -121,6 +121,10 @@ export type PlayW =
   | { k: "deci"; max?: number }
   /** 円: コンパスの 開きを かえて かく。半径・直径を 見る */
   | { k: "circle" }
+  /** くりあがり: a と b → b を わける → うつして 10 → 10と のこり(1つずつ ボタンで) */
+  | { k: "make10"; a: number; b: number }
+  /** くりさがり: n は 10と ばら → ばらから とれない → 10から とる → のこりを あわせる */
+  | { k: "break10"; n: number; minus: number }
   /** なかまに わけて ならべる: ばらばら → ならべる →(dots)○に かえる →(table)ひょうに する。who=1人1まいの こたえカード */
   | { k: "graph"; items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean }
   /* ---- 3つの力: お金 ---- */

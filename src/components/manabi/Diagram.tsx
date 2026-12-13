@@ -1007,7 +1007,7 @@ function Frame0({ caption, points, children }: { caption?: string; points?: stri
           {points.map((x) => <li key={x}>{x}</li>)}
         </ul>
       )}
-      {caption && <figcaption className="mn-cap">{caption}</figcaption>}
+      {caption && <figcaption className="mn-cap">{bun(caption)}</figcaption>}
     </figure>
   );
 }

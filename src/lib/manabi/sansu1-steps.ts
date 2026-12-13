@@ -20,15 +20,15 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "1つずつ むすんで くらべる",
         body: [
-          { t: "p", text: "かずを しらなくても、どちらが おおいか わかるよ。1つずつ せんで むすんで みよう。" },
-          { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "犬{いぬ}が 1ぴき あまった。犬{いぬ}の ほうが おおい" },
+          { t: "p", text: "数{かず}を しらなくても、どちらが 多{おお}いか 分{わ}かるよ。1つずつ せんで むすんで みよう。" },
+          { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "犬{いぬ}が 1ぴき あまった。犬{いぬ}の 方{ほう}が 多{おお}い" },
         ],
-        check: ch("おおい ほうを タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5, topIcons: ["cat"], bottomIcons: ["fish"] }, hint: "せんで むすばれずに あまって いる ほうが おおいよ。" }),
+        check: ch("多{おお}い 方{ほう}を タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5, topIcons: ["cat"], bottomIcons: ["fish"] }, hint: "せんで むすばれずに あまって いる 方{ほう}が 多{おお}いよ。" }),
       },
       {
         title: "ゆびで さして かぞえる",
         body: [
-          { t: "p", text: "1つ さわったら 1つ いう。「いち、に、さん」。さいごに いった かずが ぜんぶの かず。" },
+          { t: "p", text: "1つ さわったら 1つ 言{い}う。「いち、に、さん」。最後{さいご}に いった 数{かず}が ぜんぶの 数{かず}。" },
           { t: "fig", fig: { k: "dots", n: 5 }, caption: "5(ご)" },
         ],
         check: q("●は いくつ?", 3, { fig: { k: "dots", n: 3 } }),
@@ -36,16 +36,16 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "5の まとまりで みる",
         body: [
-          { t: "p", text: "10の わくの 上{うえ}の だんは 5こで いっぱい。5と いくつ、で みると かぞえなくても わかる。" },
+          { t: "p", text: "10の わくの 上{うえ}の だんは 5こで いっぱい。5と いくつ、で みると かぞえなくても 分{わ}かる。" },
           { t: "fig", fig: { k: "tenframe", n: 7 }, caption: "5と 2で 7" },
         ],
-        check: q("●は いくつ?", 6, { fig: { k: "tenframe", n: 6 }, hint: "上{うえ}の だんは 5こ。したの だんは いくつかな。" }),
+        check: q("●は いくつ?", 6, { fig: { k: "tenframe", n: 6 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
       },
       {
         title: "10と 0",
         body: [
           { t: "fig", fig: { k: "tenframe", n: 10 }, caption: "わくが いっぱいで 10" },
-          { t: "key", text: "なにも ない ときは 0(れい)。" },
+          { t: "key", text: "何{なに}も ない ときは 0(れい)。" },
         ],
         check: q("●は いくつ?", 10, { fig: { k: "tenframe", n: 10 } }),
       },
@@ -70,31 +70,31 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "まえは どっち?",
         body: [
-          { t: "p", text: "この ページでは 左{ひだり}が まえ。まえから じゅんばんに ゆびで さそう。" },
+          { t: "p", text: "この ページでは 左{ひだり}が 前{まえ}。前{まえ}から 順番{じゅんばん}に ゆびで さそう。" },
           { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
         ],
-        check: ch("いちばん まえを タッチしよう", "いぬ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
+        check: ch("一番{いちばん} 前{まえ}を タッチしよう", "いぬ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
       },
       {
         title: "「なんばんめ」は 1つだけ",
         body: [
-          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [2] }, caption: "まえから 3ばんめ" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [2] }, caption: "前{まえ}から 3ばんめ" },
           { t: "key", text: "「3ばんめ」は、3つめの 1ぴきだけ。" },
         ],
-        check: ch("まえから 2ばんめを タッチしよう", "ねこ", ["いぬ", "ねこ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
+        check: ch("前{まえ}から 2ばんめを タッチしよう", "ねこ", ["いぬ", "ねこ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
       },
       {
         title: "「いくつ」は ぜんぶ",
         body: [
-          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [0, 1, 2] }, caption: "まえから 3びき" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [0, 1, 2] }, caption: "前{まえ}から 3びき" },
           { t: "key", text: "「3びき」は、1ばんめから 3ばんめまで ぜんぶ。" },
         ],
-        check: q("いろが ついて いるのは なんだい?", 2, { fig: { k: "row", items: ["car", "car", "car", "car", "car"], mark: [0, 1] } }),
+        check: q("色{いろ}が ついて いるのは なんだい?", 2, { fig: { k: "row", items: ["car", "car", "car", "car", "car"], mark: [0, 1] } }),
       },
       {
         title: "うしろから かぞえる",
-        body: [{ t: "p", text: "うしろ(みぎ)から かぞえる ときは、右{みぎ}の はしから 1、2、3。" }],
-        check: ch("うしろから 2ばんめを タッチしよう", "くま", ["くま", "ねこ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] }, hint: "右{みぎ}の はしが 1ばんめ。そこから 左{ひだり}へ かぞえよう。" }),
+        body: [{ t: "p", text: "後{うし}ろ(右{みぎ})から 数{かぞ}える ときは、右{みぎ}の はしから 1、2、3。" }],
+        check: ch("後{うし}ろから 2ばんめを タッチしよう", "くま", ["くま", "ねこ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] }, hint: "右{みぎ}の はしが 1ばんめ。そこから 左{ひだり}へ 数{かぞ}えよう。" }),
       },
     ],
     teach: {
@@ -116,7 +116,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "あわせると いくつ",
         body: [
-          { t: "p", text: "あおい ●が 2こ、あかい ●が 3こ。ぜんぶ かぞえると いくつかな。" },
+          { t: "p", text: "青{あお}い ●が 2こ、赤{あか}い ●が 3こ。ぜんぶ 数{かぞ}えると いくつかな。" },
           { t: "fig", fig: { k: "groups", parts: [2, 3] }, caption: "2と 3で 5" },
           { t: "key", text: "2と 3を あわせると 5。" },
         ],
@@ -125,23 +125,23 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "5を 2つに わける",
         body: [
-          { t: "p", text: "こんどは ぎゃく。5この ●を、2つに わけて みよう。わけた ところから 色を かえるよ。" },
+          { t: "p", text: "こんどは ぎゃく。5この ●を、2つに 分{わ}けて みよう。分{わ}けた ところから 色を かえるよ。" },
           { t: "fig", fig: { k: "dots", n: 5 }, caption: "ぜんぶで 5こ" },
           { t: "fig", fig: { k: "groups", parts: [1, 4] }, caption: "1と 4" },
           { t: "fig", fig: { k: "groups", parts: [2, 3] }, caption: "2と 3" },
           { t: "fig", fig: { k: "groups", parts: [3, 2] }, caption: "3と 2" },
           { t: "fig", fig: { k: "groups", parts: [4, 1] }, caption: "4と 1" },
         ],
-        check: q("5は 4と いくつ?", 1, { fig: { k: "groups", parts: [4, 1] }, hint: "あかい ●を かぞえて みよう。" }),
+        check: q("5は 4と いくつ?", 1, { fig: { k: "groups", parts: [4, 1] }, hint: "赤{あか}い ●を 数{かぞ}えて みよう。" }),
       },
       {
         title: "かくれた ●を かぞえる",
         body: [
           { t: "say", who: "noppy", face: "think", text: "ぜんぶで 6こ。でも 4こしか 見えないよ。のこりは どこ?" },
           { t: "play", w: { k: "hide", n: 6, show: 4 } },
-          { t: "p", text: "これからは、はこの 中の ぶんを てんてんの ○で かくよ。" },
+          { t: "p", text: "これからは、はこの 中の 文{ぶん}を てんてんの ○で 書{か}くよ。" },
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "6は 4と 2" },
-          { t: "say", who: "harasensei", text: "てんてんの ○を ゆびで さして かぞえよう。" },
+          { t: "say", who: "harasensei", text: "てんてんの ○を ゆびで さして 数{かぞ}えよう。" },
         ],
         check: q("7は 5と いくつ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
       },
@@ -158,17 +158,17 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "あと いくつで 10?",
         body: [
-          { t: "say", who: "noppy", face: "think", text: "●が 8こ。あと いくつ いれると、わくが いっぱいに なるかな。" },
+          { t: "say", who: "noppy", face: "think", text: "●が 8こ。あと いくつ 入{い}れると、わくが いっぱいに なるかな。" },
           { t: "play", w: { k: "fill", n: 8 } },
-          { t: "say", who: "harasensei", text: "あいて いる ますを かぞえれば、あと いくつかが わかるよ。" },
+          { t: "say", who: "harasensei", text: "空{あ}いて いる ますを かぞえれば、あと いくつかが 分{わ}かるよ。" },
           { t: "key", text: "10に なる くみあわせ: 1と9、2と8、3と7、4と6、5と5。" },
         ],
-        check: q("●が 6こ。あと いくつで 10こ?", 4, { fig: { k: "tenframe", n: 6 }, hint: "あいて いる ますを かぞえよう。" }),
+        check: q("●が 6こ。あと いくつで 10こ?", 4, { fig: { k: "tenframe", n: 6 }, hint: "空{あ}いて いる ますを 数{かぞ}えよう。" }),
       },
       {
         title: "ずを みないで いえるかな",
         body: [
-          { t: "p", text: "なれて きたら、あたまの 中{なか}で 10の わくを おもいうかべよう。こまったら ゆびを つかって いいよ。まちがえると ずが でて たすけて くれる。" },
+          { t: "p", text: "なれて きたら、頭{あたま}の 中{なか}で 10の わくを おもいうかべよう。こまったら ゆびを 使{つか}って いいよ。まちがえると ずが 出{で}て たすけて くれる。" },
         ],
         check: q("●が 3こ。あと いくつで 10こ?", 7),
       },
@@ -194,10 +194,10 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "「あわせて」は くっつける",
         body: [
-          { t: "p", text: "あめが 3こと 2こ。くっつけて ぜんぶ かぞえよう。" },
+          { t: "p", text: "あめが 3こと 2こ。くっつけて ぜんぶ 数{かぞ}えよう。" },
           { t: "fig", fig: { k: "groups", parts: [3, 2] } },
         ],
-        check: q("あめが 3こと 2こ。あわせて なんこ?", 5, { fig: { k: "groups", parts: [3, 2] } }),
+        check: q("あめが 3こと 2こ。あわせて 何{なん}こ?", 5, { fig: { k: "groups", parts: [3, 2] } }),
       },
       {
         title: "「ふえると」も おなじ",
@@ -205,14 +205,14 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "p", text: "ねこが 4ひき。あとから 1ぴき きた。ふえても、ぜんぶ かぞえれば いい。" },
           { t: "fig", fig: { k: "groups", parts: [4, 1] } },
         ],
-        check: q("ねこが 4ひき。1ぴき きました。ぜんぶで なんびき?", 5, { fig: { k: "groups", parts: [4, 1] } }),
+        check: q("ねこが 4ひき。1ぴき きました。ぜんぶで 何{なん}びき?", 5, { fig: { k: "groups", parts: [4, 1] } }),
       },
       {
         title: "しきに かく",
         body: [
           { t: "fig", fig: { k: "groups", parts: [3, 2] }, caption: "3こと 2こを あわせて 5こ。これを しきに すると…" },
           { t: "eq", text: "3 + 2 = 5" },
-          { t: "key", text: "「+」は あわせる しるし。「=」は おなじ と いう しるし。「3 たす 2 は 5」と よむ。" },
+          { t: "key", text: "「+」は あわせる しるし。「=」は 同{おな}じ と 言{い}う しるし。「3 たす 2 は 5」と 読{よ}む。" },
         ],
         check: ch("あめ 3こと 2こを あわせる しきは?", "3 + 2", ["3 + 2", "3 + 5"]),
       },
@@ -226,7 +226,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       },
       {
         title: "0を たす",
-        body: [{ t: "p", text: "なにも ふえなければ、かずは そのまま。" }],
+        body: [{ t: "p", text: "何{なに}も ふえなければ、数{かず}は そのまま。" }],
         check: q("5 + 0 =", 5, { fig: { k: "groups", parts: [5] } }),
       },
     ],
@@ -249,24 +249,24 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "「のこりは」は ×で けす",
         body: [
-          { t: "p", text: "あめが 5こ。2こ たべたら、×を つける。×の ついて いない ●が のこり。" },
+          { t: "p", text: "あめが 5こ。2こ 食{た}べたら、×を つける。×の ついて いない ●が のこり。" },
           { t: "fig", fig: { k: "take", n: 5, minus: 2 } },
         ],
-        check: q("あめが 6こ。2こ たべると のこりは?", 4, { fig: { k: "take", n: 6, minus: 2 } }),
+        check: q("あめが 6こ。2こ 食{た}べると のこりは?", 4, { fig: { k: "take", n: 6, minus: 2 } }),
       },
       {
         title: "しきに かく",
         body: [
           { t: "fig", fig: { k: "take", n: 5, minus: 2 }, caption: "5こから 2こ とって 3こ。これを しきに すると…" },
           { t: "eq", text: "5 - 2 = 3" },
-          { t: "key", text: "「-」は とる しるし。「5 ひく 2 は 3」と よむ。" },
+          { t: "key", text: "「-」は とる しるし。「5 ひく 2 は 3」と 読{よ}む。" },
         ],
         check: q("7 - 3 =", 4, { fig: { k: "take", n: 7, minus: 3 } }),
       },
       {
         title: "「いくつと いくつ」で かんがえる",
         body: [
-          { t: "p", text: "8 - 5 は「8は 5と いくつ?」と おなじ。たんげん 3の かくれた ○を おもいだそう。" },
+          { t: "p", text: "8 - 5 は「8は 5と いくつ?」と 同{おな}じ。たんげん 3の かくれた ○を おもいだそう。" },
           { t: "fig", fig: { k: "parts", n: 8, show: 5 }, caption: "8は 5と 3。だから 8 - 5 = 3" },
         ],
         check: q("9 - 6 =", 3, { fig: { k: "parts", n: 9, show: 6 } }),
@@ -274,14 +274,14 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "「ちがいは」は むすんで あまり",
         body: [
-          { t: "p", text: "2つの かずを くらべる ときは、1つずつ せんで むすぶ。あまった ぶんが ちがい。" },
+          { t: "p", text: "2つの 数{かず}を 比{くら}べる ときは、1つずつ せんで むすぶ。あまった 文{ぶん}が ちがい。" },
           { t: "fig", fig: { k: "match", top: 6, bottom: 4 }, caption: "ちがいは 2" },
         ],
-        check: q("あかい 花{はな}が 7ほん、白{しろ}い 花{はな}が 4ほん。ちがいは なんぼん?", 3, { fig: { k: "match", top: 7, bottom: 4 } }),
+        check: q("赤{あか}い 花{はな}が 7ほん、白{しろ}い 花{はな}が 4ほん。ちがいは なんぼん?", 3, { fig: { k: "match", top: 7, bottom: 4 } }),
       },
       {
         title: "ぜんぶ とると 0",
-        body: [{ t: "p", text: "ぜんぶ たべたら、のこりは なにも ない。0。" }],
+        body: [{ t: "p", text: "ぜんぶ 食{た}べたら、のこりは 何{なに}も ない。0。" }],
         check: q("4 - 4 =", 0, { fig: { k: "take", n: 4, minus: 4 } }),
       },
     ],
@@ -304,28 +304,28 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "はしを そろえる",
         body: [
-          { t: "p", text: "ながさを くらべる ときは、左{ひだり}の はしを そろえる。右{みぎ}に でて いる ほうが ながい。" },
+          { t: "p", text: "ながさを 比{くら}べる ときは、左{ひだり}の はしを そろえる。右{みぎ}に 出{で}て いる 方{ほう}が 長{なが}い。" },
           { t: "fig", fig: { k: "bars", items: [{ label: "あ", len: 6 }, { label: "い", len: 4 }] } },
         ],
-        check: ch("ながい ほうを タッチしよう", "い", ["あ", "い"], { fig: { k: "bars", items: [{ label: "あ", len: 3 }, { label: "い", len: 7 }] } }),
+        check: ch("長{なが}い 方{ほう}を タッチしよう", "い", ["あ", "い"], { fig: { k: "bars", items: [{ label: "あ", len: 3 }, { label: "い", len: 7 }] } }),
       },
       {
         title: "ますで かぞえる",
         body: [
-          { t: "p", text: "おなじ おおきさの ますが いくつ ならぶかで、ながさを かずに できる。" },
+          { t: "p", text: "同{おな}じ おおきさの ますが いくつ ならぶかで、ながさを 数{かず}に できる。" },
           { t: "fig", fig: { k: "bars", items: [{ label: "あ", len: 5 }], unit: true }, caption: "ますが 5こ ならぶ" },
         ],
         check: q("ますは いくつ ならんで いる?", 6, { fig: { k: "bars", items: [{ label: "あ", len: 6 }], unit: true } }),
       },
       {
         title: "ちがいを かぞえる",
-        body: [{ t: "p", text: "ながい ほうの、はみだして いる ますを かぞえると ちがいが わかる。" }],
+        body: [{ t: "p", text: "長{なが}い 方{ほう}の、はみだして いる ますを 数{かぞ}えると ちがいが 分{わ}かる。" }],
         check: q("「あ」と「い」は、ますが いくつ ちがう?", 2, { fig: { k: "bars", items: [{ label: "あ", len: 7 }, { label: "い", len: 5 }], unit: true } }),
       },
       {
         title: "おなじ ものさしで",
-        body: [{ t: "p", text: "手{て}で はかると、人{ひと}に よって 手{て}が ちがうから かずも ちがう。おなじ もので はかろう。" }],
-        check: ch("ふたりが おなじ ように はかるには?", "おなじ もので はかる", ["じぶんの てで はかる", "おなじ もので はかる"]),
+        body: [{ t: "p", text: "手{て}で はかると、人{ひと}に よって 手{て}が ちがうから 数{かず}も ちがう。同{おな}じ もので はかろう。" }],
+        check: ch("ふたりが 同{おな}じ ように はかるには?", "おなじ もので はかる", ["じぶんの てで はかる", "おなじ もので はかる"]),
       },
     ],
     teach: {
@@ -346,20 +346,20 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "なかまに わけて ならべる",
         body: [
-          { t: "p", text: "ボタンを おして、おなじ なかまを したから たてに ならべて みよう。" },
+          { t: "p", text: "ボタンを おして、同{おな}じ 仲間{なかま}を 下{した}から たてに 並{なら}べて みよう。" },
           { t: "play", w: { k: "graph", items: ["apple", "orange", "banana", "apple", "orange", "apple", "banana", "apple", "orange"] } },
         ],
-        check: ch("いちばん おおいのを タッチしよう", "りんご", ["りんご", "バナナ", "さかな"], { fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
+        check: ch("一番{いちばん} 多{おお}いのを タッチしよう", "りんご", ["りんご", "バナナ", "さかな"], { fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
       },
       {
         title: "かずを よむ",
-        body: [{ t: "p", text: "えの かずを したから かぞえよう。" }],
-        check: q("さかなは いくつ?", 3, { fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
+        body: [{ t: "p", text: "絵{え}の 数{かず}を 下{した}から 数{かぞ}えよう。" }],
+        check: q("魚{さかな}は いくつ?", 3, { fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
       },
       {
         title: "いくつ おおい?",
-        body: [{ t: "p", text: "よこに ならべて、たかい ほうが はみだした ぶんを かぞえる。" }],
-        check: q("りんごは バナナより いくつ おおい?", 2, { fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
+        body: [{ t: "p", text: "よこに 並{なら}べて、高{たか}い 方{ほう}が はみだした 文{ぶん}を 数{かぞ}える。" }],
+        check: q("りんごは バナナより いくつ 多{おお}い?", 2, { fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "banana", n: 2 }, { icon: "fish", n: 3 }] } }),
       },
     ],
     teach: {
@@ -393,12 +393,12 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かずの せんで みる",
         body: [{ t: "fig", fig: { k: "line", from: 10, to: 20, marks: [15] }, caption: "右{みぎ}へ いくほど 大{おお}きい" }],
-        check: q("□に 入{はい}る かずは?", 13, { fig: { k: "line", from: 10, to: 20, blank: [13] } }),
+        check: q("□に 入{はい}る 数{かず}は?", 13, { fig: { k: "line", from: 10, to: 20, blank: [13] } }),
       },
       {
         title: "どっちが おおきい?",
-        body: [{ t: "p", text: "かずの せんで 右{みぎ}に ある ほうが 大{おお}きい。" }],
-        check: ch("大{おお}きい ほうを えらぼう", "17", ["13", "17"], { fig: { k: "line", from: 10, to: 20, marks: [13, 17] } }),
+        body: [{ t: "p", text: "数{かず}の せんで 右{みぎ}に ある 方{ほう}が 大{おお}きい。" }],
+        check: ch("大{おお}きい 方{ほう}を 選{えら}ぼう", "17", ["13", "17"], { fig: { k: "line", from: 10, to: 20, marks: [13, 17] } }),
       },
     ],
     teach: {
@@ -419,23 +419,23 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "みじかい はりで「なんじ」",
         body: [
-          { t: "p", text: "みじかい はりが さして いる すうじが「なんじ」。" },
+          { t: "p", text: "短{みじか}い はりが さして いる すうじが「なんじ」。" },
           { t: "fig", fig: { k: "clock", h: 3, m: 0 }, caption: "3じ" },
         ],
-        check: ch("なんじ?", "5じ", ["5じ", "12じ"], { fig: { k: "clock", h: 5, m: 0 }, hint: "みじかい はりを みよう。ながい はりは 12で「ちょうど」の しるし。" }),
+        check: ch("何{なん}じ?", "5じ", ["5じ", "12じ"], { fig: { k: "clock", h: 5, m: 0 }, hint: "短{みじか}い はりを 見{み}よう。長{なが}い はりは 12で「ちょうど」の しるし。" }),
       },
       {
         title: "ながい はりが 12で「ちょうど」",
-        body: [{ t: "p", text: "ながい はりが 12を さして いる ときは「ちょうど なんじ」。" }],
-        check: ch("なんじ?", "7じ", ["6じ", "7じ", "12じ"], { fig: { k: "clock", h: 7, m: 0 } }),
+        body: [{ t: "p", text: "長{なが}い はりが 12を さして いる ときは「ちょうど 何{なん}じ」。" }],
+        check: ch("何{なん}じ?", "7じ", ["6じ", "7じ", "12じ"], { fig: { k: "clock", h: 7, m: 0 } }),
       },
       {
         title: "ながい はりが 6で「はん」",
         body: [
           { t: "fig", fig: { k: "clock", h: 4, m: 30 }, caption: "4じはん" },
-          { t: "p", text: "「はん」の ときは、みじかい はりが 2つの すうじの あいだ。小{ちい}さい ほうを よむ。" },
+          { t: "p", text: "「はん」の ときは、短{みじか}い はりが 2つの すうじの あいだ。小{ちい}さい 方{ほう}を 読{よ}む。" },
         ],
-        check: ch("なんじ?", "2じはん", ["2じはん", "3じはん"], { fig: { k: "clock", h: 2, m: 30 } }),
+        check: ch("何{なん}じ?", "2じはん", ["2じはん", "3じはん"], { fig: { k: "clock", h: 2, m: 30 } }),
       },
     ],
     teach: {
@@ -453,19 +453,19 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "まえから じゅんばんに",
         body: [
-          { t: "p", text: "3つの かずも、まえから 1つずつ。2 + 3 で 5、つぎに 5 + 1 で 6。" },
+          { t: "p", text: "3つの 数{かず}も、前{まえ}から 1つずつ。2 + 3 で 5、次{つぎ}に 5 + 1 で 6。" },
           { t: "fig", fig: { k: "groups", parts: [2, 3, 1] } },
         ],
         check: q("2 + 3 + 1 =", 6, { fig: { k: "groups", parts: [2, 3, 1] } }),
       },
       {
         title: "へって、また へる",
-        body: [{ t: "p", text: "8こ から 2こ とって、つぎに 3こ とる。×を じゅんばんに つけよう。" }],
+        body: [{ t: "p", text: "8こ から 2こ とって、次{つぎ}に 3こ とる。×を 順番{じゅんばん}に つけよう。" }],
         check: q("8 - 2 - 3 =", 3, { fig: { k: "take", n: 8, minus: 5 } }),
       },
       {
         title: "へって、ふえる",
-        body: [{ t: "p", text: "バスに 6人{にん}。ふたり おりて、3人{にん} のった。おはなしの じゅんに しきを すすめる。" }],
+        body: [{ t: "p", text: "バスに 6人{にん}。ふたり おりて、3人{にん} のった。お話{はなし}の じゅんに しきを すすめる。" }],
         check: q("6 - 2 + 3 =", 7, { fig: { k: "take", n: 6, minus: 2 }, hint: "×の ついて いない ●は 4こ。そこに 3こ ふえると?" }),
       },
     ],
@@ -482,18 +482,18 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
     steps: [
       {
         title: "おなじ いれものなら たかさで",
-        body: [{ t: "fig", fig: { k: "cups", items: [{ label: "あ", level: 7 }, { label: "い", level: 4 }] }, caption: "おなじ いれものなら、たかい ほうが おおい" }],
-        check: ch("水{みず}が おおい ほうを タッチしよう", "い", ["あ", "い"], { fig: { k: "cups", items: [{ label: "あ", level: 3 }, { label: "い", level: 8 }] } }),
+        body: [{ t: "fig", fig: { k: "cups", items: [{ label: "あ", level: 7 }, { label: "い", level: 4 }] }, caption: "同{おな}じ いれものなら、高{たか}い 方{ほう}が 多{おお}い" }],
+        check: ch("水{みず}が 多{おお}い 方{ほう}を タッチしよう", "い", ["あ", "い"], { fig: { k: "cups", items: [{ label: "あ", level: 3 }, { label: "い", level: 8 }] } }),
       },
       {
         title: "コップ なんばいぶん",
-        body: [{ t: "p", text: "いれものが ちがう ときは、おなじ コップに うつして、なんばいぶんか かぞえる。" }],
+        body: [{ t: "p", text: "いれものが ちがう ときは、同{おな}じ コップに うつして、なんばいぶんか 数{かぞ}える。" }],
         check: q("やかんは コップ 6ぱいぶん、すいとうは 4はいぶん。ちがいは なんばいぶん?", 2, { help: { k: "match", top: 6, bottom: 4 } }),
       },
       {
         title: "おなじ コップで はかる",
-        body: [{ t: "p", text: "ちがう 大{おお}きさの コップで かぞえると、くらべられない。" }],
-        check: ch("大{おお}きさの ちがう コップで どちらも 5はいぶん。おなじ かさと いえる?", "いえない", ["いえる", "いえない"]),
+        body: [{ t: "p", text: "ちがう 大{おお}きさの コップで 数{かぞ}えると、くらべられない。" }],
+        check: ch("大{おお}きさの ちがう コップで どちらも 5はいぶん。同{おな}じ かさと 言{い}える?", "いえない", ["いえる", "いえない"]),
       },
     ],
     teach: {
@@ -511,7 +511,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         title: "「10と いくつ」は すぐ わかる",
         body: [
           { t: "fig", fig: { k: "tenframe", n: 13 }, caption: "10と 3で 13" },
-          { t: "p", text: "わくが 1つ いっぱいなら 10。あとは のこりを かぞえる だけ。" },
+          { t: "p", text: "わくが 1つ いっぱいなら 10。あとは のこりを 数{かぞ}える だけ。" },
         ],
         check: q("10と 4で いくつ?", 14, { fig: { k: "tenframe", n: 14 } }),
       },
@@ -519,27 +519,30 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         title: "あと いくつで 10?",
         body: [
           { t: "fig", fig: { k: "tenframe", n: 9 }, caption: "9は あと 1で 10" },
-          { t: "p", text: "たんげん 3で ならった「9と 1で 10」が ここで やくに たつよ。" },
+          { t: "p", text: "たんげん 3で 習{なら}った「9と 1で 10」が ここで やくに たつよ。" },
         ],
-        check: q("●が 8こ。あと いくつで 10こ?", 2, { fig: { k: "tenframe", n: 8 }, hint: "あいて いる ますを かぞえよう。" }),
+        check: q("●が 8こ。あと いくつで 10こ?", 2, { fig: { k: "tenframe", n: 8 }, hint: "空{あ}いて いる ますを 数{かぞ}えよう。" }),
       },
       {
         title: "わけて 10を つくる",
         body: [
-          { t: "p", text: "9 + 3。3を 1と 2に わけて、1を 9に あげると 10。10と 2で 12。" },
-          { t: "fig", fig: { k: "make10", a: 9, b: 3 }, caption: "あかい ●を 1こ うつして 10。のこりは 2" },
+          { t: "p", text: "9 + 3。ボタンを おして、1つずつ すすめて みよう。" },
+          { t: "play", w: { k: "make10", a: 9, b: 3 } },
           { t: "eq", text: "9 + 3 = 12" },
         ],
         check: q("9 + 4 =", 13, { fig: { k: "make10", a: 9, b: 4 } }),
       },
       {
         title: "8や 7でも おなじ",
-        body: [{ t: "p", text: "8 + 5 なら、5を 2と 3に わける。8と 2で 10。10と 3で 13。" }],
+        body: [
+          { t: "p", text: "8 + 5 でも、同{おな}じ ように すすめて みよう。" },
+          { t: "play", w: { k: "make10", a: 8, b: 5 } },
+        ],
         check: q("8 + 5 =", 13, { fig: { k: "make10", a: 8, b: 5 } }),
       },
       {
         title: "ずを みないで",
-        body: [{ t: "p", text: "あたまの 中{なか}で わくを おもいうかべよう。こまったら ずが でるよ。" }],
+        body: [{ t: "p", text: "頭{あたま}の 中{なか}で わくを おもいうかべよう。こまったら ずが でるよ。" }],
         check: q("7 + 6 =", 13),
       },
     ],
@@ -565,19 +568,19 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         title: "ころがる かたち",
         body: [
           { t: "fig", fig: { k: "solids", items: ["hako", "tsutsu", "ball"] } },
-          { t: "p", text: "まるい ところが ある かたちは ころがる。" },
+          { t: "p", text: "まるい ところが ある 形{かたち}は ころがる。" },
         ],
-        check: ch("どの むきでも ころがる かたちを タッチしよう", "ボールの かたち", ["はこの かたち", "ボールの かたち"]),
+        check: ch("どの むきでも ころがる 形{かたち}を タッチしよう", "ボールの かたち", ["はこの かたち", "ボールの かたち"]),
       },
       {
         title: "つめる かたち",
-        body: [{ t: "p", text: "たいらな ところが ある かたちは、上{うえ}に つみやすい。" }],
-        check: ch("たかく つみやすい かたちを タッチしよう", "はこの かたち", ["はこの かたち", "ボールの かたち"]),
+        body: [{ t: "p", text: "たいらな ところが ある 形{かたち}は、上{うえ}に つみやすい。" }],
+        check: ch("高{たか}く つみやすい 形{かたち}を タッチしよう", "はこの かたち", ["はこの かたち", "ボールの かたち"]),
       },
       {
         title: "かたちを うつす",
-        body: [{ t: "p", text: "かみに おいて なぞると、そこの かたちが うつせる。" }],
-        check: ch("つつの かたちの そこを うつすと?", "まる", ["まる", "しかく"]),
+        body: [{ t: "p", text: "紙{かみ}に おいて なぞると、そこの 形{かたち}が うつせる。" }],
+        check: ch("つつの 形{かたち}の そこを うつすと?", "まる", ["まる", "しかく"]),
       },
     ],
     teach: {
@@ -599,7 +602,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "10から とる",
         body: [
-          { t: "p", text: "10 - 7 は、10の わくから 7こ とった のこり。たんげん 3の「7と 3で 10」を おもいだすと、すぐ 3と わかるよ。" },
+          { t: "p", text: "10 - 7 は、10の わくから 7こ とった のこり。たんげん 3の「7と 3で 10」を おもいだすと、すぐ 3と 分{わ}かるよ。" },
           { t: "fig", fig: { k: "take", n: 10, minus: 7 } },
         ],
         check: q("10 - 8 =", 2, { fig: { k: "take", n: 10, minus: 8 } }),
@@ -607,20 +610,23 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "10から とって、のこりを あわせる",
         body: [
-          { t: "p", text: "13 - 9。ばらの 3からは 9を とれない。だから 10の わくから 9を とる。のこった 1と、ばらの 3を あわせて 4。" },
-          { t: "fig", fig: { k: "break10", n: 13, minus: 9 }, caption: "10から 9を とって 1。1と 3で 4" },
+          { t: "p", text: "13 - 9。ボタンを おして、1つずつ すすめて みよう。" },
+          { t: "play", w: { k: "break10", n: 13, minus: 9 } },
           { t: "eq", text: "13 - 9 = 4" },
         ],
         check: q("12 - 9 =", 3, { fig: { k: "break10", n: 12, minus: 9 } }),
       },
       {
         title: "8や 7でも おなじ",
-        body: [{ t: "p", text: "15 - 8 なら、10から 8を とって 2。2と 5で 7。" }],
+        body: [
+          { t: "p", text: "15 - 8 でも、同{おな}じ ように すすめて みよう。" },
+          { t: "play", w: { k: "break10", n: 15, minus: 8 } },
+        ],
         check: q("15 - 8 =", 7, { fig: { k: "break10", n: 15, minus: 8 } }),
       },
       {
         title: "ずを みないで",
-        body: [{ t: "p", text: "あたまの 中{なか}で 10の わくを おもいうかべよう。こまったら ずが でるよ。" }],
+        body: [{ t: "p", text: "頭{あたま}の 中{なか}で 10の わくを おもいうかべよう。こまったら ずが でるよ。" }],
         check: q("11 - 6 =", 5),
       },
     ],
@@ -643,15 +649,15 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かさねて くらべる",
         body: [
-          { t: "p", text: "2まいの かみを かさねて、はみだした ほうが ひろい。" },
-          { t: "fig", fig: { k: "grid", items: [{ label: "あ", w: 3, h: 3 }, { label: "い", w: 2, h: 2 }] }, caption: "「い」を「あ」に かさねると、「あ」が はみだす。「あ」の ほうが ひろい" },
+          { t: "p", text: "2まいの 紙{かみ}を かさねて、はみだした 方{ほう}が 広{ひろ}い。" },
+          { t: "fig", fig: { k: "grid", items: [{ label: "あ", w: 3, h: 3 }, { label: "い", w: 2, h: 2 }] }, caption: "「い」を「あ」に かさねると、「あ」が はみだす。「あ」の 方{ほう}が 広{ひろ}い" },
         ],
-        check: ch("ひろい ほうを タッチしよう", "い", ["あ", "い"], { fig: { k: "grid", items: [{ label: "あ", w: 2, h: 2 }, { label: "い", w: 4, h: 3 }] } }),
+        check: ch("広{ひろ}い 方{ほう}を タッチしよう", "い", ["あ", "い"], { fig: { k: "grid", items: [{ label: "あ", w: 2, h: 2 }, { label: "い", w: 4, h: 3 }] } }),
       },
       {
         title: "ますの かずで くらべる",
         body: [
-          { t: "p", text: "かさねられない ときは、おなじ ますが いくつ あるかで くらべる。" },
+          { t: "p", text: "かさねられない ときは、同{おな}じ ますが いくつ あるかで 比{くら}べる。" },
           { t: "fig", fig: { k: "grid", items: [{ label: "あ(6ます)", w: 3, h: 2 }] } },
         ],
         check: q("ますは いくつ ある?", 8, { fig: { k: "grid", items: [{ label: "あ", w: 4, h: 2 }] } }),
@@ -668,7 +674,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "10の たばで かぞえる",
         body: [
-          { t: "p", text: "たばは 1つで 10。10、20、30 と かぞえる。" },
+          { t: "p", text: "たばは 1つで 10。10、20、30 と 数{かぞ}える。" },
           { t: "fig", fig: { k: "tens", tens: 3, ones: 0 }, caption: "30" },
         ],
         check: q("ストローは なんぼん?", 40, { fig: { k: "tens", tens: 4, ones: 0 } }),
@@ -680,16 +686,16 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       },
       {
         title: "十のくらいと 一のくらい",
-        body: [{ t: "key", text: "46の 4は たばの かず(十のくらい)、6は ばらの かず(一のくらい)。" }],
+        body: [{ t: "key", text: "46の 4は たばの 数{かず}(十のくらい)、6は ばらの 数{かず}(一のくらい)。" }],
         check: q("58の 十のくらいの すうじは?", 5, { fig: { k: "tens", tens: 5, ones: 8 }, hint: "たばは いくつ あるかな。" }),
       },
       {
         title: "100",
         body: [
-          { t: "p", text: "99より 1 大{おお}きい かずが 100。たばが 10こ ぶん。" },
-          { t: "fig", fig: { k: "line", from: 90, to: 100, marks: [99, 100] }, caption: "かずの せんで、99の つぎが 100" },
+          { t: "p", text: "99より 1 大{おお}きい 数{かず}が 100。たばが 10こ ぶん。" },
+          { t: "fig", fig: { k: "line", from: 90, to: 100, marks: [99, 100] }, caption: "数{かず}の せんで、99の 次{つぎ}が 100" },
         ],
-        check: q("99より 1 大{おお}きい かずは?", 100, { fig: { k: "line", from: 90, to: 100 } }),
+        check: q("99より 1 大{おお}きい 数{かず}は?", 100, { fig: { k: "line", from: 90, to: 100 } }),
       },
     ],
     teach: {
@@ -707,20 +713,20 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "ながい はりは 1めもり 1ぷん",
         body: [
-          { t: "p", text: "ながい はりが すうじ 1つぶん すすむと 5ふん。" },
+          { t: "p", text: "長{なが}い はりが すうじ 1つぶん すすむと 5ふん。" },
           { t: "fig", fig: { k: "clock", h: 2, m: 5 }, caption: "2じ 5ふん" },
         ],
-        check: q("ながい はりが 2を さして いる。なんぷん?", 10, { hint: "1で 5ふん、2で 10ぷん。5ずつ かぞえよう。" }),
+        check: q("長{なが}い はりが 2を さして いる。なんぷん?", 10, { hint: "1で 5ふん、2で 10ぷん。5ずつ 数{かぞ}えよう。" }),
       },
       {
         title: "5、10、15…と かぞえる",
-        body: [{ t: "p", text: "すうじの ところを 5ずつ かぞえると はやい。" }],
-        check: ch("なんじ なんぷん?", "3じ15ふん", ["3じ15ふん", "3じ3ぷん"], { fig: { k: "clock", h: 3, m: 15 } }),
+        body: [{ t: "p", text: "すうじの ところを 5ずつ 数{かぞ}えると はやい。" }],
+        check: ch("何{なん}じ なんぷん?", "3じ15ふん", ["3じ15ふん", "3じ3ぷん"], { fig: { k: "clock", h: 3, m: 15 } }),
       },
       {
         title: "みじかい はりが あいだに ある とき",
-        body: [{ t: "p", text: "みじかい はりは すうじの あいだ。小{ちい}さい ほうを よむ。" }],
-        check: ch("なんじ なんぷん?", "8じ40ぷん", ["8じ40ぷん", "9じ40ぷん"], { fig: { k: "clock", h: 8, m: 40 } }),
+        body: [{ t: "p", text: "短{みじか}い はりは すうじの あいだ。小{ちい}さい 方{ほう}を 読{よ}む。" }],
+        check: ch("何{なん}じ なんぷん?", "8じ40ぷん", ["8じ40ぷん", "9じ40ぷん"], { fig: { k: "clock", h: 8, m: 40 } }),
       },
     ],
     teach: {
@@ -734,23 +740,23 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "えに かいて ならべる",
         body: [
-          { t: "p", text: "おはなしを えに かいて ならべると、かぞえて とける。" },
-          { t: "fig", fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl", "boy"], mark: [3] }, caption: "まえから 4ばんめの 人{ひと}の うしろに 3人{にん}" },
+          { t: "p", text: "お話{はなし}を 絵{え}に かいて 並{なら}べると、数{かぞ}えて とける。" },
+          { t: "fig", fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl", "boy"], mark: [3] }, caption: "前{まえ}から 4ばんめの 人{ひと}の 後{うし}ろに 3人{にん}" },
         ],
-        check: q("まえから 4ばんめの 人{ひと}の うしろに 3人{にん} います。ぜんぶで なん人{にん}?", 7, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl", "boy"], mark: [3] } }),
+        check: q("前{まえ}から 4ばんめの 人{ひと}の 後{うし}ろに 3人{にん} います。ぜんぶで なん人{にん}?", 7, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl", "boy"], mark: [3] } }),
       },
       {
         title: "せんで むすんで あまりを みる",
-        body: [{ t: "p", text: "いすと こどもを 1つずつ むすぶ。むすばれない いすが あまり。" }],
-        check: q("いすが 8こ、こどもが 5人{にん}。いすは いくつ あまる?", 3, { fig: { k: "match", top: 8, bottom: 5 } }),
+        body: [{ t: "p", text: "いすと 子{こ}どもを 1つずつ むすぶ。むすばれない いすが あまり。" }],
+        check: q("いすが 8こ、子{こ}どもが 5人{にん}。いすは いくつ あまる?", 3, { fig: { k: "match", top: 8, bottom: 5 } }),
       },
       {
         title: "「〜より おおい」を テープで",
         body: [
-          { t: "p", text: "くらべる ものを テープに して ならべると、どちらが いくつ おおいか みえる。" },
-          { t: "fig", fig: { k: "bars", items: [{ label: "あか", len: 4 }, { label: "しろ", len: 6 }], unit: true }, caption: "ます 1つが 花{はな} 1ぽん。しろは あかより 2ほん おおい" },
+          { t: "p", text: "比{くら}べる ものを テープに して 並{なら}べると、どちらが いくつ 多{おお}いか 見{み}える。" },
+          { t: "fig", fig: { k: "bars", items: [{ label: "あか", len: 4 }, { label: "しろ", len: 6 }], unit: true }, caption: "ます 1つが 花{はな} 1ぽん。白{しろ}は あかより 2ほん 多{おお}い" },
         ],
-        check: q("あかい 花{はな}は 6ぽん。白{しろ}い 花{はな}は あかより 3ぼん おおい。白{しろ}い 花{はな}は なんぼん?", 9, { fig: { k: "bars", items: [{ label: "あか", len: 6 }, { label: "しろ", len: 9 }], unit: true } }),
+        check: q("赤{あか}い 花{はな}は 6ぽん。白{しろ}い 花{はな}は あかより 3ぼん 多{おお}い。白{しろ}い 花{はな}は なんぼん?", 9, { fig: { k: "bars", items: [{ label: "あか", len: 6 }, { label: "しろ", len: 9 }], unit: true } }),
       },
     ],
     teach: {
@@ -764,12 +770,12 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "さんかく 2まいで しかく",
         body: [{ t: "fig", fig: { k: "tiles", cells: [[0, 0, 0], [0, 0, 2]] }, caption: "さんかく 2まいで しかく 1つ" }],
-        check: q("この かたちは いろいたが なんまい?", 2, { fig: { k: "tiles", cells: [[0, 0, 0], [0, 0, 2]] } }),
+        check: q("この 形{かたち}は いろいたが 何{なん}まい?", 2, { fig: { k: "tiles", cells: [[0, 0, 0], [0, 0, 2]] } }),
       },
       {
         title: "ならべて おおきく",
-        body: [{ t: "p", text: "しかくを ならべると、もっと 大{おお}きな かたちが できる。" }],
-        check: q("この かたちは いろいたが なんまい?", 4, { fig: { k: "tiles", cells: [[0, 0, 0], [0, 0, 2], [1, 0, 0], [1, 0, 2]] } }),
+        body: [{ t: "p", text: "しかくを 並{なら}べると、もっと 大{おお}きな 形{かたち}が できる。" }],
+        check: q("この 形{かたち}は いろいたが 何{なん}まい?", 4, { fig: { k: "tiles", cells: [[0, 0, 0], [0, 0, 2], [1, 0, 0], [1, 0, 2]] } }),
       },
     ],
     teach: {
