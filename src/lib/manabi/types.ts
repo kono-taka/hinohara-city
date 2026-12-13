@@ -1,3 +1,4 @@
+import type { Diagram } from "./diagram";
 import type { IllustName } from "@/components/manabi/Illust";
 
 /*
@@ -52,7 +53,9 @@ export type Block =
   /** 大きな もじの カード(おすと よみあげる) */
   | { t: "chars"; chars: string[]; caption?: string }
   /** やってみよう(からだや 手を うごかす かつどう。じゅんばんに) */
-  | { t: "try"; steps: string[] };
+  | { t: "try"; steps: string[] }
+  /** 図解・説明アニメーション(lib/manabi/diagram.ts) */
+  | { t: "diagram"; d: Diagram; caption?: string };
 
 export type Exercise = {
   q: string;

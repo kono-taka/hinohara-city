@@ -56,6 +56,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "heart", before: "いう まえは どきどき", act: "「おはよう」と いう", after: "きもちが つながる" }, caption: "あいさつで こころが かわる" },
       { t: "p", text: "みいの あしが かるく なったのは、どうして だろう。" },
       { t: "say", who: "cat", name: "みい", text: "いう まえは どきどき したけど、いったら …。" },
       { t: "key", text: "あいさつは、あいてと じぶんの きもちを つなぐ ことば。" },
@@ -91,6 +92,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "heart", before: "むねが おもい", act: "ほんとうの ことを いう", after: "こころが かるい" }, caption: "ほんとうの ことを いうと" },
       { t: "p", text: "ぴょんの むねが おもいのは どうして だろう。" },
       { t: "p", text: "つぎの ひ、ぴょんは どう したら いいかな。" },
       { t: "key", text: "ほんとうの ことを いうのは ゆうきが いる。でも、いえたら こころが かるく なる。" },
@@ -125,6 +127,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "ちくちく ことば", icon: "think", text: "あいてが いやな きもちに なる" }, b: { title: "ふわふわ ことば", icon: "heart", text: "あいてが うれしく なる" }, good: "b" }, caption: "ことばで きもちは かわる" },
       { t: "p", text: "ころは、どんな ことを かんがえて いたかな。" },
       { t: "key", text: "あいてに よって、ちくちくする ことば と ふわふわする ことば が ある。" },
       { t: "key", text: "すきな あそびが ちがっても、いっしょに たのしむ ほうほうは みつけられる。" },
@@ -175,6 +178,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "branch", scene: "ブランコに ならんで いる。10かいで こうたいの きまり", options: [{ text: "きまりを まもる", then: "まって いる ひとも のれる" }, { text: "ずっと のって いる", then: "まって いる ひとは どんな きもち?" }] }, caption: "きまりは なんの ため?" },
       { t: "p", text: "どうして「10かいで こうたい」と いう きまりが あるのかな。" },
       { t: "key", text: "きまりは、みんなが きもちよく すごす ための やくそく。" },
       { t: "key", text: "こうえんの ブランコも、みんなの おかねで つくった みんなの もの。たいせつに つかう。" },
@@ -209,6 +213,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "bento", text: "おべんとう" }, { icon: "parent", text: "つくって くれた ひと" }, { icon: "leaf", text: "やさいを そだてた ひと" }, { icon: "hands", text: "ありがとう" }] }, caption: "あたりまえの うしろに、だれかの しごとが ある" },
       { t: "p", text: "ぽんは、おべんとうを みて なにに きが ついたのかな。" },
       { t: "key", text: "あたりまえに みえる ことの うしろに、だれかの しごとや きもちが ある。" },
       { t: "key", text: "「ありがとう」を いうと、いわれた ひとも いった ひとも うれしい。" },
@@ -243,6 +248,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "think", text: "あいての きもちを そうぞうする" }, { icon: "hands", text: "できる ことを する" }, { icon: "parent", text: "むずかしい ときは おとなに しらせる" }] }, caption: "しんせつの はじまり" },
       { t: "p", text: "ぱんぱんは、どうして まよって いるのかな。" },
       { t: "key", text: "しんせつは、あいての きもちを そうぞう する ことから はじまる。" },
       { t: "key", text: "じぶんで できない ときは、おとなに しらせるのも しんせつ。" },
@@ -276,6 +282,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "はやい", icon: "run", text: "あっと いうまに できる" }, b: { title: "こつこつ", icon: "practice", text: "まいにち つづけられる" } }, caption: "どちらも すてきな いいところ" },
       { t: "p", text: "のろの いいところは、どこ だろう。" },
       { t: "key", text: "いいところは、ひとりひとり ちがう。はやい こと だけが いいところ では ない。" },
       { t: "key", text: "こつこつ つづける ことも、すてきな ちから。" },
@@ -310,6 +317,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "みんなの ために はたらく" }, { icon: "heart", text: "みんなが たすかる" }, { icon: "star", text: "じぶんも うれしい" }], center: "はたらく よさ" }, caption: "はたらく ことの わ" },
       { t: "p", text: "ぶうは、どうして にっこり したのかな。" },
       { t: "key", text: "みんなの ために はたらくと、みんなが たすかる。じぶんも うれしい。" },
       { t: "key", text: "まちにも、みんなの ために はたらく ひとが たくさん いる。" },
@@ -344,6 +352,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "たね" }, { icon: "leaf", text: "め" }, { icon: "flower", text: "はな" }, { icon: "star", text: "また たね" }], center: "いのちは つながる" }, caption: "たねから はな、はなから たね" },
       { t: "p", text: "ぴょんは、たねを みて どんな きもちに なったのかな。" },
       { t: "key", text: "いのちは つながって いる。たねから はな、はなから たね。" },
       { t: "key", text: "じぶんの いのちも、かぞくから つながって きた たいせつな いのち。" },
@@ -377,6 +386,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "いそいで いると", icon: "run", text: "きづかずに とおりすぎる" }, b: { title: "たちどまると", icon: "flower", text: "うつくしい ものに きづく" } }, caption: "きづく こころ" },
       { t: "p", text: "みいは、どうして たちどまったのかな。" },
       { t: "key", text: "うつくしい ものを みると、こころが すっと する。" },
       { t: "key", text: "おなじ ものでも、きづく ひと と きづかない ひとが いる。" },
@@ -411,6 +421,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "にて いる ところ", icon: "heart", text: "あそぶ こと、たべる こと、かぞくを たいせつに する こと" }, b: { title: "ちがう ところ", icon: "book", text: "ことば、たべもの、ぎょうじ" } }, caption: "せかいの ともだちと くらべて みよう" },
       { t: "p", text: "ころと ともだちは、どうして わらったのかな。" },
       { t: "key", text: "まちには、むかしから つたわる ぎょうじや しごとが ある。" },
       { t: "key", text: "せかいには いろいろな くにが あり、にて いる ところ も ちがう ところ も ある。" },
@@ -444,6 +455,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "diagram", d: { k: "branch", scene: "だれも みて いない とき", options: [{ text: "きまりを まもる", then: "じぶんの こころに うそが ない" }, { text: "やぶって しまう", then: "どんな きもちが のこる?" }, { text: "きまりを かえたい", then: "みんなで はなしあう" }] }, caption: "どうする? どうして?" },
       { t: "p", text: "くうは、どうしたら いいと おもう? どうして そう おもう?" },
       { t: "key", text: "だれも みて いない とき、どう するか。そこに じぶんの こころが あらわれる。" },
       { t: "key", text: "やくそくを かえたい ときは、だまって やぶるのでは なく、はなしあう。" },

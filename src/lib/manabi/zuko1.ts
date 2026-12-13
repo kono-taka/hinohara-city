@@ -30,6 +30,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["crayon", "notebook", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "compare", a: { title: "よわく かく", icon: "crayon", text: "うすい いろ" }, b: { title: "つよく かく", icon: "crayon", text: "こい いろ" } }, caption: "ちからの いれかたで いろが かわる" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "leaf", text: "はっぱを おく" }, { icon: "notebook", text: "うすい かみを のせる" }, { icon: "crayon", text: "クレヨンを よこに して こする" }, { icon: "star", text: "もようが うつる" }] }, caption: "こすりだしの やりかた" },
       { t: "key", text: "つよく かくと こい いろ、よわく かくと うすい いろ。" },
       { t: "key", text: "いろを かさねると、あたらしい いろが できる。ゆびで こすると、ふんわり する。" },
       { t: "key", text: "はっぱや コインの うえに かみを のせて こすると、もようが うつる(こすりだし)。" },
@@ -56,6 +58,9 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["water", "crayon", "flower"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "mix", a: "#ff5a4e", b: "#ffd23f", out: "#ff9a2e", names: ["あか", "きいろ", "だいだい"] } },
+      { t: "diagram", d: { k: "mix", a: "#3a7bff", b: "#ffd23f", out: "#3cb55a", names: ["あお", "きいろ", "みどり"] } },
+      { t: "diagram", d: { k: "mix", a: "#ff5a4e", b: "#3a7bff", out: "#8a4fd8", names: ["あか", "あお", "むらさき"] } },
       { t: "key", text: "あか + きいろ = だいだい、あお + きいろ = みどり、あか + あお = むらさき。" },
       { t: "key", text: "しろを まぜると、あかるく やさしい いろに なる。" },
       { t: "key", text: "おなじ いろでも、みずの りょうで こさが かわる。" },
@@ -83,6 +88,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["leaf", "tree", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "hands", text: "ならべる" }, { icon: "star", text: "つむ" }, { icon: "rope", text: "つなぐ" }, { icon: "leaf", text: "かさねる" }] }, caption: "てを うごかしながら かんがえる" },
       { t: "key", text: "ならべる・つむ・つなぐ・かさねる。てを うごかしながら かんがえる。" },
       { t: "key", text: "おなじ ものを くりかえし ならべると、もようが うまれる。" },
       { t: "key", text: "とちゅうで「なにかに みえて きた」ら、それを どんどん ふくらませよう。" },
@@ -108,6 +114,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["clay", "hands"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "clay", text: "まるめる" }, { icon: "hands", text: "のばす" }, { icon: "hands", text: "ちぎる" }, { icon: "clay", text: "くっつける" }, { icon: "star", text: "へこませる" }] }, caption: "ねんどの 5つの わざ" },
       { t: "key", text: "まるめる・のばす・ちぎる・くっつける・へこませる。ねんどの 5つの わざ。" },
       { t: "key", text: "くっつける ところは、すこし みずを つけて なでると とれにくい。" },
       { t: "try", steps: ["ねんどを よく こねて やわらかく する", "おおきな かたちから つくる", "こまかい ところ(め・みみ)を つける", "いろいろな むきから みて なおす"] },
@@ -133,6 +140,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["scissors", "star", "heart"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "fold" }, caption: "おって きって ひらくと、おなじ かたちが 2つ" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "scissors", text: "はの おくの ほうで きる" }, { icon: "hands", text: "かみの ほうを うごかす" }, { icon: "scissors", text: "わたす ときは はを とじて もつ ところを むける" }] }, caption: "はさみの つかいかた" },
       { t: "key", text: "はさみは、はの おくの ほうで きる。かみの ほうを うごかすと きりやすい。" },
       { t: "key", text: "ひとに わたす ときは、はを とじて、もつ ところを あいてに むける。" },
       { t: "key", text: "おりがみを おってから きると、ひらいた とき かたちが たいしょうに なる。" },
@@ -159,6 +168,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["leaf", "sun", "fish"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "hands", text: "ゆびさきで すこしずつ ちぎる" }, { icon: "think", text: "なにに みえる?" }, { icon: "star", text: "はって えを ひろげる" }] }, caption: "ちぎりえの すすめかた" },
       { t: "key", text: "ゆびさきで すこしずつ ちぎると、おもった かたちに なりやすい。" },
       { t: "key", text: "のりは、ゆびに すこし とって、うすく のばす。" },
       { t: "key", text: "ちぎった かたちを みて「なにかに みえた」ら、そこから えを ひろげる。" },
@@ -184,6 +194,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["bear", "umbrella", "rabbit"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "book", text: "かきたい ばめんを 1つ きめる" }, { icon: "crayon", text: "いちばん かきたい ものを おおきく" }, { icon: "sun", text: "そらや じめんの いろで きもちを あらわす" }] }, caption: "おはなしの えの かきかた" },
       { t: "key", text: "かきたい ばめんを 1つ きめる。だれが、どこで、なにを して いるか。" },
       { t: "key", text: "いちばん かきたい ものを おおきく かく。" },
       { t: "key", text: "そらや じめんの いろで、てんきや きもちを あらわせる。" },
@@ -209,6 +220,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["star", "heart", "crayon"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "crayon", text: "いろ" }, { icon: "star", text: "かたち" }, { icon: "idea", text: "くふうした ところ" }, { icon: "heart", text: "「〜が すてき。なぜなら〜」と つたえる" }] }, caption: "さくひんを みる ポイント" },
       { t: "key", text: "みる ポイント: いろ、かたち、おおきさ、くふうした ところ。" },
       { t: "key", text: "「〜が すてき。なぜなら 〜」と、りゆうも いっしょに つたえる。" },
       { t: "key", text: "おなじ テーマでも、ひとりひとり ちがうから おもしろい。" },

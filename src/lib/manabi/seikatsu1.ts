@@ -32,6 +32,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["school", "book", "drum", "ball"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "book", text: "としょしつ: ほんを かりる" }, { icon: "heart", text: "ほけんしつ: けがや ぐあいを みて もらう" }, { icon: "note", text: "おんがくしつ: うたう・えんそうする" }, { icon: "bento", text: "きゅうしょくしつ: つくって くれる ひとが いる" }] }, caption: "へやには それぞれ やくめが ある" },
       { t: "key", text: "ほけんしつ・としょしつ・おんがくしつ・しょくいんしつ …。へやには それぞれ やくめが ある。" },
       { t: "key", text: "がっこうには、せんせいの ほかにも、ようむの ひと、きゅうしょくを つくる ひと など、たくさんの ひとが はたらいて いる。" },
       { t: "try", steps: ["たんけんする へやを きめる", "はいる ときは「しつれいします」", "みつけた ものを えや ことばで メモする", "きょうしつに もどって ともだちに つたえる"] },
@@ -74,6 +75,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["bag", "car", "school"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "crossing" }, caption: "とまる → みぎ・ひだり・みぎ → てを あげて わたる" },
       { t: "key", text: "みちを わたる ときは、とまって、みぎ・ひだり・みぎを みて、てを あげて わたる。" },
       { t: "key", text: "しんごうは あおでも、くるまが とまったか たしかめてから。" },
       { t: "key", text: "みまもりの ひと、こうばんの おまわりさん、「こども110ばんの いえ」が まもって くれて いる。" },
@@ -116,6 +118,8 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["asagao", "water", "sun"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "たねを まく" }, { icon: "leaf", text: "めが でる" }, { icon: "asagao", text: "はなが さく" }, { icon: "star", text: "たねが できる" }], center: "あさがおの いちねん" }, caption: "たねから たねへ、いのちが つながる" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "water", text: "みず" }, { icon: "sun", text: "ひかり" }, { icon: "hands", text: "つち" }] }, caption: "しょくぶつが そだつには この 3つ" },
       { t: "key", text: "しょくぶつが そだつには、みず・ひかり・つち が ひつよう。" },
       { t: "key", text: "まいにち みて、きが ついた ことを かんさつカードに かく。いろ・かたち・おおきさ・かず。" },
       { t: "try", steps: ["ゆびで つちに あなを あける(ふかさ 1cmくらい)", "たねを いれて つちを かぶせる", "みずを たっぷり あげる", "めが でたら、ひを かぞえて きろく する"] },
@@ -149,6 +153,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["sun", "water", "bug"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "ぼうしを かぶる" }, { icon: "water", text: "こまめに みずを のむ" }, { icon: "tree", text: "ひかげで やすむ" }] }, caption: "あつい ひは ねっちゅうしょうに きを つける" },
       { t: "key", text: "なつの しるし: あつい、せみが なく、くさが よく のびる、かが でる。" },
       { t: "key", text: "みずで あそぶ: みずでっぽう、いろみず、しゃぼんだま。ためして、くふうする。" },
       { t: "key", text: "あつい ひは、ぼうしと みずのみで ねっちゅうしょうを ふせぐ。" },
@@ -175,6 +180,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["bug", "fish", "rabbit"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "bug", text: "そっと さわる" }, { icon: "book", text: "ずかんで しらべる" }, { icon: "leaf", text: "せわが できなければ もとの ばしょへ" }, { icon: "hands", text: "さわったら てを あらう" }] }, caption: "いきものと なかよく する やくそく" },
       { t: "key", text: "いきものに よって、たべものや すみかが ちがう。ずかんで しらべよう。" },
       { t: "key", text: "そっと さわる。せわが できない ときは、もとの ばしょに かえす。" },
       { t: "key", text: "いきものを さわったら、てを あらう。" },
@@ -217,6 +223,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["leaf", "tree", "bug"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "cycle", items: [{ icon: "flower", text: "はる" }, { icon: "sun", text: "なつ" }, { icon: "leaf", text: "あき" }, { icon: "snowman", text: "ふゆ" }], center: "きせつは めぐる" }, caption: "きせつは めぐって、また はるが くる" },
       { t: "key", text: "あきの しるし: はっぱの いろが かわる、どんぐりが おちる、むしの こえが きこえる。" },
       { t: "key", text: "どんぐりや おちばで、こま・やじろべえ・おめん などを つくって あそべる。" },
       { t: "try", steps: ["どんぐりや はっぱを あつめる", "なにを つくるか きめる", "つくって、ためして、なおす", "ともだちと あそびかたを おしえあう"] },
@@ -261,6 +268,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["home", "bento", "parent"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "bento", text: "ごはんの じゅんび" }, { icon: "home", text: "そうじ・せんたく" }, { icon: "bag", text: "かいもの" }, { icon: "hands", text: "じぶんの しごとを 1つ きめて つづける" }] }, caption: "おうちの しごと" },
       { t: "key", text: "ごはんを つくる、せんたく、そうじ、かいもの …。おうちの しごとは たくさん ある。" },
       { t: "key", text: "じぶんに できる しごとを 1つ きめて、まいにち つづける。" },
       { t: "try", steps: ["おうちの しごとを しらべる", "じぶんに できる しごとを えらぶ", "1しゅうかん つづけて、カードに きろく", "やって みて どう だったか、かぞくと はなす"] },
@@ -286,6 +294,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["tree", "book", "home"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "cycle", items: [{ icon: "parent", text: "みんなが ぜいきんを おさめる" }, { icon: "school", text: "まちが つくる" }, { icon: "play", text: "みんなで つかう" }, { icon: "heart", text: "たいせつに まもる" }], center: "みんなの ばしょ" }, caption: "こうえんや としょかんは みんなの もの" },
       { t: "key", text: "こうえん・としょかん・じどうかんは「みんなの もの」。つかう ひと みんなが きまりを まもる。" },
       { t: "key", text: "みんなの ばしょは、まちの おかね(ぜいきん)で つくられ、まもられて いる。" },
       { t: "key", text: "まちには、みせの ひと、のうかの ひと、しょうぼうしの ひと など、いろいろな しごとが ある。" },
@@ -312,6 +321,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["snowman", "tree", "sun"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "steps", items: [{ icon: "parent", text: "おじいさん・おばあさんに きく" }, { icon: "hands", text: "やって みる" }, { icon: "think", text: "こつを みつける" }, { icon: "star", text: "できたら みんなに みせる" }] }, caption: "むかしあそびを おそわろう" },
       { t: "key", text: "ふゆの しるし: いきが しろい、しもや こおり、きの はが おちる。" },
       { t: "key", text: "むかしあそび: こま、けんだま、おはじき、あやとり、たこあげ。おじいさん・おばあさんに おそわろう。" },
       { t: "key", text: "おしょうがつ などの ぎょうじには、むかしから つづく いみが ある。" },
@@ -353,6 +363,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["boy", "girl", "star"] } },
     ],
     learn: [
+      { t: "diagram", d: { k: "timeline", items: [{ icon: "heart", text: "うまれた" }, { icon: "run", text: "あるけた" }, { icon: "book", text: "ひらがなが かけた" }, { icon: "school", text: "ひとりで がっこうへ" }, { icon: "star", text: "これから" }] }, caption: "できる ことが ふえて きた" },
       { t: "key", text: "ひらがなが かけた、ともだちが できた、ひとりで がっこうへ いけた …。できる ことが ふえて いる。" },
       { t: "key", text: "できるように なったのは、じぶんが がんばった から。そして、ささえて くれた ひとが いた から。" },
       { t: "try", steps: ["できるように なった ことを 3つ かく", "ささえて くれた ひとを おもいだす", "「ありがとう」の てがみを かく", "2ねんせいで やりたい ことを きめる"] },
