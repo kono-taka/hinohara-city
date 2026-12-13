@@ -58,8 +58,8 @@ export const CHARACTERS: Character[] = [
     note: "誕生日 8月7日。姿と公式プロフィールは市の広報係が管理しています。ここでの絵は、そのきまりに合わせた線画版です。",
   },
   {
-    id: "noppa",
-    name: "のっぱ",
+    id: "noppy",
+    name: "のっぴー",
     origin: "「野」。日野原の のはらで芽を出した ふたば",
     kind: "ふたばの芽が出た、まるい わかば色の子。",
     catch: "ひのぽんのクラスメイト。じっくり考える係。",
@@ -76,7 +76,7 @@ export const CHARACTERS: Character[] = [
     name: "はら先生",
     origin: "「原」。原っぱの森にすむ ふくろう",
     kind: "大きな目の、ものしりな ふくろう。",
-    catch: "ひのぽんとのっぱの、学校の先生。",
+    catch: "ひのぽんとのっぴーの、学校の先生。",
     personality: ["ものしりだけど、すぐには こたえを言わない", "まちがいを わらわない", "「なぜ?」をいっしょに考えるのがすき"],
     likes: "本、星空、子どもたちの「なんで?」",
     role: "ヒントを出す人。こたえのかわりに、考える道すじを見せる。",
@@ -119,7 +119,7 @@ export const DIALOGUES: { place: Place; title: string; steps: { who: CharacterId
     steps: [
       { who: "hinopon", face: "think", text: "どうして 9+3 は 12 になるぽん?" },
       { who: "harasensei", face: "normal", text: "9 は あといくつで 10 になるかな。そこから考えてみよう。" },
-      { who: "noppa", face: "normal", text: "わたしは 3 を 1 と 2 に わけてみたよ。" },
+      { who: "noppy", face: "normal", text: "わたしは 3 を 1 と 2 に わけてみたよ。" },
       { who: "hinopon", face: "happy", text: "10 と 2 で 12 だぽん!" },
     ],
   },
@@ -158,7 +158,7 @@ export const SHAPE_RULES: [string, string][] = [
 export const DONTS = [
   "公式の姿とちがう ひのぽんを描く(へた・葉っぱ・スカーフ・パンツの4つは必ず入れる)",
   "形をのばす・ゆがめる・色をかえる",
-  "なかまどうしの部品をまぜる(のっぱに葉っぱのスカーフ、など)",
+  "なかまどうしの部品をまぜる(のっぴーに葉っぱのスカーフ、など)",
   "1つの画面に3人より多く出す(ふつうは主役+案内役の2人)",
   "絵文字やほかの絵で代わりにする",
 ];
@@ -169,5 +169,5 @@ export const MOTIONS: { cls: string; name: string; when: string; spec: string }[
   { cls: "blink", name: "まばたき", when: "いつも(ふつう・かんがえる・びっくり の顔)", spec: "5.2秒に1回、0.2秒" },
   { cls: "hop", name: "ぴょん", when: "正解・できた・保存できた", spec: "0.7秒、ばねのように1回はねる。くり返さない" },
   { cls: "tilt", name: "かしげ", when: "質問するとき・なぜ?", spec: "2.8秒で左右に6度" },
-  { cls: "sway", name: "そよぐ", when: "ひのぽん・のっぱの葉っぱ、くるみ先生のしっぽ", spec: "4秒で4度。いつも小さく動く" },
+  { cls: "sway", name: "そよぐ", when: "ひのぽん・のっぴーの葉っぱ、くるみ先生のしっぽ", spec: "4秒で4度。いつも小さく動く" },
 ];

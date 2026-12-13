@@ -13,7 +13,7 @@ const font = Zen_Maru_Gothic({ weight: ["500", "700", "900"], subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: { default: "ひのぽんと なかまたち｜キャラクター一覧とデザインのきまり", template: "%s｜ひのぽんと なかまたち" },
-  description: "日野原市のマスコット ひのぽんと、なかまたち(のっぱ・はら先生・くるみ先生)の設定、性格、役わり、色・形・表情・動きのきまり。",
+  description: "日野原市のマスコット ひのぽんと、なかまたち(のっぴー・はら先生・くるみ先生)の設定、性格、役わり、色・形・表情・動きのきまり。",
 };
 
 export default function HinoponLayout({ children }: { children: React.ReactNode }) {

@@ -37,7 +37,7 @@ export default function AboutPage() {
         <section className="mx-sec">
           <div className="mx-sec-h"><span className="ic"><Illust name="hinopon" size={34} /></span><h2>登場するなかま</h2></div>
           <div className="mx-adult">
-            <p>市名の「日・野・原」から1字ずつとった3人が、全教科に案内役として登場します。子どもと同じ目線で問いかける「ひのぽん」と「のっぱ」、答えを教えるかわりにヒントをくれる「はら先生」です。</p>
+            <p>市名の「日・野・原」から1字ずつとった3人が、全教科に案内役として登場します。子どもと同じ目線で問いかける「ひのぽん」と「のっぴー」、答えを教えるかわりにヒントをくれる「はら先生」です。</p>
             <ul>
               {characters.map((c) => <li key={c.name}><strong>{c.name}({c.kanji})</strong>: {c.role}。{c.text}</li>)}
             </ul>

@@ -18,7 +18,7 @@
   transform-origin: 0% 100%;
   animation: hp-sway 4s ease-in-out infinite;
 }
-.hp-char--noppa .hp-leaf { transform-origin: 50% 100%; }
+.hp-char--noppy .hp-leaf { transform-origin: 50% 100%; }
 .hp-char .hp-tail {
   transform-box: fill-box;
   transform-origin: 0% 100%;

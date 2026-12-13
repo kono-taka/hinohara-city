@@ -126,7 +126,7 @@ const units: Unit[] = [
     intro: [
       { t: "p", text: "きょうしつに ある ものの なまえを、いくつ いえるかな?" },
       { t: "fig", fig: { k: "row", items: ["pencil", "notebook", "bag", "crayon", "scissors"] } },
-      { t: "say", who: "noppa", name: "のっぱ", text: "わたしは 5つ みつけたよ。きみは?" },
+      { t: "say", who: "noppy", name: "のっぴー", text: "わたしは 5つ みつけたよ。きみは?" },
     ],
     learn: [
       { t: "key", text: "ことばには、なかまが ある。「くだもの」「どうぶつ」「のりもの」など。" },
@@ -509,7 +509,7 @@ const units: Unit[] = [
     cs: ["KAa", "KAb", "KAc", "KAd", "KAe"],
     aim: "伝えたいことを選び、順序を考えて話す。大事なことを落とさずに聞き、質問や感想で話をつなぐ。",
     intro: [
-      { t: "say", who: "noppa", name: "のっぱ", text: "なつやすみに うみへ いったよ。" },
+      { t: "say", who: "noppy", name: "のっぴー", text: "なつやすみに うみへ いったよ。" },
       { t: "say", who: "hinopon", name: "ひのぽん", text: "だれと いったの? なにが たのしかったぽん?" },
       { t: "p", text: "はなしを きいて、もっと しりたく なったら しつもん しよう。" },
     ],
@@ -620,7 +620,7 @@ const units: Unit[] = [
     cs: ["K1g"],
     aim: "丁寧な言葉と普通の言葉の違いに気付き、相手や場面に応じて使い分ける。です・ます体の文章に慣れる。",
     intro: [
-      { t: "say", who: "hinopon", name: "のっぱに", text: "これ、かして。" },
+      { t: "say", who: "hinopon", name: "のっぴーに", text: "これ、かして。" },
       { t: "say", who: "hinopon", name: "はら先生に", text: "これを かして ください。" },
       { t: "p", text: "おなじ ことでも、いいかたが ちがうね。" },
     ],

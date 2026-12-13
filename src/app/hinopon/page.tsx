@@ -7,7 +7,7 @@ import MotionDemo from "./HopDemo";
 
 const motionDemo: Record<string, { id: CharacterId; face: Face; motion: Motion }> = {
   idle: { id: "hinopon", face: "normal", motion: "idle" },
-  blink: { id: "noppa", face: "normal", motion: "none" },
+  blink: { id: "noppy", face: "normal", motion: "none" },
   hop: { id: "hinopon", face: "happy", motion: "hop" },
   tilt: { id: "hinopon", face: "think", motion: "tilt" },
   sway: { id: "kurumisensei", face: "normal", motion: "none" },
@@ -42,7 +42,7 @@ export default function HinoponPage() {
       <section id="members" className="hpx-section">
         <div className="hpx-wrap">
           <h2><small>01</small>なかまたち</h2>
-          <p className="hpx-sub">会話の中での役わりは、どのサイトでも同じです。ひのぽんが「たずねる」、先生が「ヒントを出す・説明する」、のっぱが「べつの見方を出す」。</p>
+          <p className="hpx-sub">会話の中での役わりは、どのサイトでも同じです。ひのぽんが「たずねる」、先生が「ヒントを出す・説明する」、のっぴーが「べつの見方を出す」。</p>
           <div className="hpx-cards">
             {CHARACTERS.map((c) => (
               <article id={c.id} key={c.id} className="hpx-card" style={{ "--hp-accent": c.colors[0][1] } as React.CSSProperties}>
@@ -144,7 +144,7 @@ export default function HinoponPage() {
               {[["既定(こげ茶)", "#3a2a20", "#fffaf2"], ["まなび", "#1e2246", "#faf8f4"], ["コモンズ", "#13211c", "#f5f6f2"]].map(([n, ink, bg]) => (
                 <div key={n} className="hpx-ink__item" style={{ background: bg }}>
                   <Character id="hinopon" ink={ink} size={72} motion="none" label="" />
-                  <Character id={n === "コモンズ" ? "kurumisensei" : n === "まなび" ? "harasensei" : "noppa"} ink={ink} size={72} motion="none" label="" />
+                  <Character id={n === "コモンズ" ? "kurumisensei" : n === "まなび" ? "harasensei" : "noppy"} ink={ink} size={72} motion="none" label="" />
                   <span>{n}<code>{ink}</code></span>
                 </div>
               ))}

@@ -7,10 +7,10 @@
  * - 見本とルール: /hinopon
  */
 
-export type CharacterId = "hinopon" | "noppa" | "harasensei" | "kurumisensei";
+export type CharacterId = "hinopon" | "noppy" | "harasensei" | "kurumisensei";
 export type Face = "normal" | "happy" | "think" | "surprise";
 
-export const CHARACTER_IDS: CharacterId[] = ["hinopon", "noppa", "harasensei", "kurumisensei"];
+export const CHARACTER_IDS: CharacterId[] = ["hinopon", "noppy", "harasensei", "kurumisensei"];
 export const FACES: Face[] = ["normal", "happy", "think", "surprise"];
 
 export const DEFAULT_INK = "#3a2a20";
@@ -18,7 +18,7 @@ export const DEFAULT_INK = "#3a2a20";
 /** キャラクターごとの色。ページの色見本と絵の両方がここを使う。 */
 export const PALETTE = {
   hinopon: { body: "#f6a532", leaf: "#5aa83a", leafVein: "#3e8a2a", stem: "#9b6436", pants: "#7a4a26", pattern: "#eab768", scarf: "#5aa83a" },
-  noppa: { body: "#8fe0b0", leaf: "#4ade80", stem: "#16a34a" },
+  noppy: { body: "#8fe0b0", leaf: "#4ade80", stem: "#16a34a" },
   harasensei: { body: "#b98559", ear: "#9a6a44", face: "#ffe9c7", feather: "#c99a6a", beak: "#ff9f1c" },
   kurumisensei: { body: "#8e9bb0", tail: "#7a879d", tailTip: "#c5cedb", belly: "#f3ebdd", innerEar: "#f2b8b0", bow: "#167060" },
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
@@ -97,8 +97,8 @@ function hinopon(face: Face, { ink }: Opt) {
   ].join("");
 }
 
-function noppa(face: Face, { ink }: Opt) {
-  const c = PALETTE.noppa;
+function noppy(face: Face, { ink }: Opt) {
+  const c = PALETTE.noppy;
   const s = stroke(ink);
   return [
     `<ellipse cx="19" cy="42.8" rx="3" ry="1.9" fill="${c.body}" ${s}/>`,
@@ -191,7 +191,7 @@ function kurumisensei(face: Face, { ink }: Opt) {
   ].join("");
 }
 
-const DRAW: Record<CharacterId, (face: Face, o: Opt) => string> = { hinopon, noppa, harasensei, kurumisensei };
+const DRAW: Record<CharacterId, (face: Face, o: Opt) => string> = { hinopon, noppy, harasensei, kurumisensei };
 
 /** <svg> の中身だけ(viewBox 0 0 48 48 に入れて使う) */
 export function characterInner(id: CharacterId, face: Face = "normal", ink: string = DEFAULT_INK): string {

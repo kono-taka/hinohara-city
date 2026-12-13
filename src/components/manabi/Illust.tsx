@@ -125,10 +125,10 @@ export const illusts = {
     </g>
   ),
 
-  /* ---------- マスコット(日・野・原 から ひのぽん・のっぱ・はら先生) ---------- */
+  /* ---------- マスコット(日・野・原 から ひのぽん・のっぴー・はら先生) ---------- */
   // ひのぽんと なかまたち は共通の原本(src/lib/hinopon/art.ts)から描く。きまりは /hinopon
   hinopon: chara("hinopon"),
-  noppa: chara("noppa"),
+  noppy: chara("noppy"),
   harasensei: chara("harasensei"),
   kurumisensei: chara("kurumisensei"),
   /* ---------- きせつ・しぜん ---------- */
