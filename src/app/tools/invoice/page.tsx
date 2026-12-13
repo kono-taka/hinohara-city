@@ -6,6 +6,7 @@ import PageInfo from "@/components/PageInfo";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import InvoiceMaker from "./InvoiceMaker";
+import { ADVISOR } from "@/lib/advisor";
 import "../tools.css";
 
 export const metadata: Metadata = {
@@ -98,6 +99,10 @@ export default function InvoiceToolPage() {
               ※ 計算の結果や書類の内容は、ご自身で確認のうえお使いください。税務上の判断に迷うときは、税理士や税務署にご相談ください。
             </p>
           </div>
+
+          <p style={{ fontSize: 12, color: "#666", margin: "0 0 12px" }}>
+            制作：日野原市　監修：<a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a>（{ADVISOR.title}）
+          </p>
 
           <PageInfo department="産業振興課" tel="0100-88-1144（内線 144）" updated="令和8年12月11日" />
         </main>

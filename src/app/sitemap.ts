@@ -122,6 +122,7 @@ const pages: PageDef[] = [
   { path: "/jigyosha",                      freq: "monthly", priority: 0.7 },
   { path: "/tools",                         freq: "monthly", priority: 0.7 },
   { path: "/tools/invoice",                 freq: "monthly", priority: 0.7 },
+  { path: "/tools/lifeplan",                freq: "monthly", priority: 0.7 },
   { path: "/sangyo/kanko",                  freq: "monthly", priority: 0.7 },
   { path: "/sangyo/shigoto",                freq: "monthly", priority: 0.7 },
   { path: "/sangyo/kigyoyuchi",             freq: "monthly", priority: 0.6 },
@@ -165,6 +166,7 @@ const pages: PageDef[] = [
 
   // ── お知らせ ──
   { path: "/news",                           freq: "daily",   priority: 0.9, lastmod: "2026-12-11" },
+  { path: "/news/r8-suishin-komon",        freq: "monthly", priority: 0.5, lastmod: "2026-12-13" },
   { path: "/news/r8-nenmatsu-iryo",        freq: "monthly", priority: 0.5, lastmod: "2026-12-11" },
   { path: "/news/r8-nenmatsu-shiyakusho",  freq: "monthly", priority: 0.5, lastmod: "2026-12-08" },
   { path: "/news/r8-suido-toketsu",        freq: "monthly", priority: 0.5, lastmod: "2026-12-08" },
