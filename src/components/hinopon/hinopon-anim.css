@@ -168,6 +168,101 @@
   94%, 100% { transform: rotate(0); }
 }
 
+/* ---------- おどろく(surprise) ----------
+ * ふつう → 「!」で とびあがり、うでを ばんざい → どすんと着地して ぷるぷる */
+.hp-anim--surprise .hp-anim-body { animation-name: hp-sur-body; }
+.hp-anim--surprise .hp-a-surprise-0 { animation-name: hp-sur-f0; }
+.hp-anim--surprise .hp-a-surprise-1 { animation-name: hp-sur-f1; }
+.hp-anim--surprise .hp-arm-l { animation-name: hp-sur-arm-l; }
+.hp-anim--surprise .hp-arm-r { animation-name: hp-sur-arm-r; }
+.hp-anim--surprise .hp-mark { animation-name: hp-sur-mark; }
+@keyframes hp-sur-f0 { 0%, 19% { opacity: 1; } 20%, 89% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes hp-sur-f1 { 0%, 19% { opacity: 0; } 20%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes hp-sur-body {
+  0%, 16% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.06, 0.92); }
+  28% { transform: translateY(-20%) scale(0.9, 1.14); }
+  38% { transform: translateY(-22%) scale(0.95, 1.06); }
+  46% { transform: translateY(0) scale(1.12, 0.86); }
+  52% { transform: translateY(0) scale(0.97, 1.04) translateX(-2%); }
+  56% { transform: translateY(0) scale(1, 1) translateX(2%); }
+  60% { transform: translateY(0) scale(1, 1) translateX(-2%); }
+  64% { transform: translateY(0) scale(1, 1) translateX(2%); }
+  68%, 100% { transform: translateY(0) scale(1, 1) translateX(0); }
+}
+@keyframes hp-sur-arm-l { 0%, 18% { transform: rotate(0); } 28%, 40% { transform: rotate(140deg); } 48% { transform: rotate(90deg); } 70% { transform: rotate(60deg); } 92%, 100% { transform: rotate(0); } }
+@keyframes hp-sur-arm-r { 0%, 18% { transform: rotate(0); } 28%, 40% { transform: rotate(-140deg); } 48% { transform: rotate(-90deg); } 70% { transform: rotate(-60deg); } 92%, 100% { transform: rotate(0); } }
+@keyframes hp-sur-mark {
+  0%, 20% { transform: scale(0); }
+  28% { transform: scale(1.5) rotate(-12deg); }
+  36% { transform: scale(0.9) rotate(8deg); }
+  44%, 85% { transform: scale(1.1) rotate(0); }
+  92%, 100% { transform: scale(0); }
+}
+
+/* ---------- かんがえる(think) ----------
+ * うでを あごに当てて、首をかしげる → 反対にかしげる →「?」がふわふわ */
+.hp-anim--think .hp-anim-body { animation-name: hp-think-body; }
+.hp-anim--think .hp-a-think-0 { animation-name: hp-think-f0; }
+.hp-anim--think .hp-a-think-1 { animation-name: hp-think-f1; }
+.hp-anim--think .hp-arm-r { animation-name: hp-think-arm-r; }
+.hp-anim--think .hp-arm-l { animation-name: hp-think-arm-l; }
+.hp-anim--think .hp-mark { animation-name: hp-think-mark; }
+@keyframes hp-think-f0 { 0%, 9% { opacity: 1; } 10%, 93% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes hp-think-f1 { 0%, 9% { opacity: 0; } 10%, 93% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes hp-think-body {
+  0%, 8% { transform: rotate(0) translateY(0); }
+  18%, 40% { transform: rotate(-8deg) translateY(0); }
+  29% { transform: rotate(-9deg) translateY(-1%); }
+  52%, 76% { transform: rotate(7deg) translateY(0); }
+  64% { transform: rotate(8deg) translateY(-1%); }
+  88%, 100% { transform: rotate(0) translateY(0); }
+}
+@keyframes hp-think-arm-r { 0%, 6% { transform: rotate(0); } 16%, 84% { transform: rotate(-110deg); } 30%, 62% { transform: rotate(-118deg); } 46%, 76% { transform: rotate(-106deg); } 94%, 100% { transform: rotate(0); } }
+@keyframes hp-think-arm-l { 0%, 6% { transform: rotate(0); } 16%, 84% { transform: rotate(-20deg); } 94%, 100% { transform: rotate(0); } }
+@keyframes hp-think-mark {
+  0%, 10% { transform: translateY(0) scale(0); }
+  18% { transform: translateY(-6%) scale(1.15) rotate(-10deg); }
+  30% { transform: translateY(-14%) scale(1) rotate(8deg); }
+  44% { transform: translateY(-6%) scale(1) rotate(-8deg); }
+  58% { transform: translateY(-14%) scale(1) rotate(8deg); }
+  72% { transform: translateY(-6%) scale(1) rotate(-6deg); }
+  86% { transform: translateY(-10%) scale(1) rotate(0); }
+  94%, 100% { transform: translateY(-10%) scale(0); }
+}
+
+/* ---------- よろこぶ(joy) ----------
+ * ぐっと ためて → 大ジャンプしながら くるっと1回転、うでは ばんざい → 着地して ドヤ顔、キラキラ */
+.hp-anim--joy .hp-anim-body { animation-name: hp-joy-body; transform-origin: 50% 55%; }
+.hp-anim--joy .hp-a-joy-0 { animation-name: hp-joy-f0; }
+.hp-anim--joy .hp-a-joy-1 { animation-name: hp-joy-f1; }
+.hp-anim--joy .hp-arm-l { animation-name: hp-joy-arm-l; }
+.hp-anim--joy .hp-arm-r { animation-name: hp-joy-arm-r; }
+.hp-anim--joy .hp-mark { animation-name: hp-joy-mark; }
+@keyframes hp-joy-f0 { 0%, 51% { opacity: 1; } 52%, 93% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes hp-joy-f1 { 0%, 51% { opacity: 0; } 52%, 93% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes hp-joy-body {
+  0% { transform: translateY(0) rotate(0) scale(1, 1); }
+  12% { transform: translateY(0) rotate(0) scale(1.12, 0.84); }
+  20% { transform: translateY(-18%) rotate(0) scale(0.9, 1.12); }
+  32% { transform: translateY(-30%) rotate(-180deg) scale(1, 1); }
+  42% { transform: translateY(-16%) rotate(-360deg) scale(0.95, 1.06); }
+  50% { transform: translateY(0) rotate(-360deg) scale(1.14, 0.84); }
+  56% { transform: translateY(0) rotate(-360deg) scale(0.96, 1.05); }
+  62%, 100% { transform: translateY(0) rotate(-360deg) scale(1, 1); }
+}
+@keyframes hp-joy-arm-l { 0%, 8% { transform: rotate(0); } 14% { transform: rotate(-20deg); } 22%, 44% { transform: rotate(150deg); } 52% { transform: rotate(100deg); } 60%, 86% { transform: rotate(130deg); } 70% { transform: rotate(110deg); } 96%, 100% { transform: rotate(0); } }
+@keyframes hp-joy-arm-r { 0%, 8% { transform: rotate(0); } 14% { transform: rotate(20deg); } 22%, 44% { transform: rotate(-150deg); } 52% { transform: rotate(-100deg); } 60%, 86% { transform: rotate(-130deg); } 70% { transform: rotate(-110deg); } 96%, 100% { transform: rotate(0); } }
+@keyframes hp-joy-mark {
+  0%, 52% { transform: scale(0) rotate(0); }
+  58% { transform: scale(1.4) rotate(20deg); }
+  66% { transform: scale(0.9) rotate(-10deg); }
+  74% { transform: scale(1.15) rotate(10deg); }
+  82% { transform: scale(0.95) rotate(0); }
+  90% { transform: scale(1.1) rotate(0); }
+  96%, 100% { transform: scale(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hp-anim .hp-anim-body, .hp-anim .hp-layer, .hp-anim .hp-arm-l, .hp-anim .hp-arm-r, .hp-anim .hp-mark { animation: none !important; }
 }
