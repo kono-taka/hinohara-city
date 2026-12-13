@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Who from "@/components/manabi/Who";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
 import Diagram from "@/components/manabi/Diagram";
@@ -58,7 +59,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
     else if (b.t === "say")
       out.push(
         <div key={i} className="mn-say mx-reveal">
-          <span className="who"><Illust name={b.who} size={56} />{b.name && <small>{b.name}</small>}</span>
+          <span className="who"><Who name={b.who} />{b.name && <small>{b.name}</small>}</span>
           <p>{b.text}</p>
         </div>,
       );
@@ -162,7 +163,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           <SecHead id="intro" icon="idea" title={L.intro} />
           {u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
             <div className="mn-say mn-guide">
-              <span className="who"><Illust name={u.no % 2 ? "hinopon" : "noppy"} size={56} /><small>{u.no % 2 ? "ひのぽん" : "のっぴー"}</small></span>
+              <span className="who"><Who name={u.no % 2 ? "hinopon" : "noppy"} face={u.no % 2 ? "happy" : "think"} /><small>{u.no % 2 ? "ひのぽん" : "のっぴー"}</small></span>
               <p>{u.no % 2 ? "きょうは「" + u.title + "」。いっしょに かんがえるぽん!" : "「" + u.title + "」だって。どんな ことかな?"}</p>
             </div>
           )}
@@ -203,7 +204,7 @@ export default async function UnitPage({ params }: { params: Params }) {
               {u.think.map((q, i) => <li key={i}>{q}</li>)}
             </ul>
             <div className="mn-say">
-              <span className="who"><Illust name="harasensei" size={64} /><small>はら先生</small></span>
+              <span className="who"><Who name="harasensei" face="think" size={64} /><small>はら先生</small></span>
               <p>こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの ひとや ともだちと はなして みよう。</p>
             </div>
           </section>
