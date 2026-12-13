@@ -263,7 +263,7 @@ export default function Home() {
             <Illust name="hinopon" size={48} />
             <span style={{ flex: "1 1 240px", minWidth: 0, fontSize: 13, lineHeight: 1.7 }}>
               <small style={{ display: "block", color: "#8a6a00", fontWeight: "bold" }}>ご家庭での学習に（無料・登録不要・試作版）</small>
-              <strong style={{ color: "var(--link-color)" }}>Web学習教材「ひのはら まなび」　小学1年 算数の全20単元を公開しています</strong>
+              <strong style={{ color: "var(--link-color)" }}>Web学習教材「ひのはら まなび」　小学1年の7教科（国語・算数・生活・音楽・図画工作・体育・道徳）を公開しています</strong>
             </span>
             <span style={{ fontSize: 12, color: "var(--link-color)", whiteSpace: "nowrap" }}>教材を開く &gt;&gt;</span>
           </a>
