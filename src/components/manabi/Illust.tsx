@@ -340,6 +340,49 @@ export const illusts = {
     </g>
   ),
 
+  /** きんぎょ(赤) */
+  kingyo: (
+    <g>
+      <path d="M30 24l12-9c2 6 2 12 0 18z" fill="#ffb3a8" {...st} />
+      <ellipse cx={19} cy={24} rx={14} ry={10} fill="#ff5a4e" {...st} />
+      <path d="M17 15c3-4 8-5 11-3" fill="#ffb3a8" {...st} strokeWidth={2} />
+      <path d="M17 33c2 3 6 4 9 3" fill="#ffb3a8" {...st} strokeWidth={2} />
+      <circle cx={11} cy={21} r={2.6} fill={INK} />
+      <circle cx={11.8} cy={20.2} r={0.9} fill="#fff" />
+      <path d="M14 28c3 2 7 2 10 0" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.55} />
+    </g>
+  ),
+  /** きんぎょ(黒) */
+  kingyoKuro: (
+    <g>
+      <path d="M30 24l12-9c2 6 2 12 0 18z" fill="#8a8a9a" {...st} />
+      <ellipse cx={19} cy={24} rx={14} ry={10} fill="#3a3a4a" {...st} />
+      <path d="M17 15c3-4 8-5 11-3" fill="#8a8a9a" {...st} strokeWidth={2} />
+      <path d="M17 33c2 3 6 4 9 3" fill="#8a8a9a" {...st} strokeWidth={2} />
+      <circle cx={11} cy={21} r={2.6} fill={INK} />
+      <circle cx={11.8} cy={20.2} r={0.9} fill="#fff" />
+      <path d="M14 28c3 2 7 2 10 0" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.55} />
+    </g>
+  ),
+
+  /** どんぐり */
+  donguri: (
+    <g>
+      <path d="M14 22c0 12 5 20 10 20s10-8 10-20z" fill="#c98a4b" {...st} />
+      <path d="M11 22c0-7 6-11 13-11s13 4 13 11z" fill="#8b5a2b" {...st} />
+      <path d="M24 11V6" fill="none" {...st} />
+      <path d="M18 27c0 5 2 9 4 11" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.5} />
+    </g>
+  ),
+  /** いす */
+  isu: (
+    <g>
+      <path d="M14 8h20v18H14z" fill="#f2b04b" {...st} />
+      <path d="M10 26h28v6H10z" fill="#e0913a" {...st} />
+      <path d="M13 32v10M35 32v10" fill="none" {...st} />
+    </g>
+  ),
+
   onigiri: (
     <g>
       <path d="M24 6c5 0 19 21 19 28 0 6-7 9-19 9S5 40 5 34C5 27 19 6 24 6z" fill="#fff" {...st} />

@@ -88,24 +88,51 @@ function Dots({ n, cols = 5 }: { n: number; cols?: number }) {
   );
 }
 
-function Groups({ parts }: { parts: number[] }) {
+function Groups({ parts, icons, plate }: { parts: number[]; icons?: IllustName[]; plate?: boolean }) {
   const colors = [C1, C2, "#14b8a6"];
   const gap = 28;
-  const total = parts.reduce((a, b) => a + b, 0);
-  const w = total * S + gap * (parts.length - 1) + 8;
-  let x = 4;
-  const items: React.ReactNode[] = [];
-  parts.forEach((p, gi) => {
-    for (let i = 0; i < p; i++) {
-      items.push(<circle key={`${gi}-${i}`} cx={x + S / 2} cy={4 + S / 2} r={R} fill={colors[gi % 3]} stroke={INK} strokeWidth={2} />);
-      x += S;
+  const cs = icons?.length ? 46 : S; // 絵は ●より 大きく
+  const pad = plate ? 10 : 0;
+  const gw = parts.map((p) => p * cs + pad * 2);
+  // なかまが 多くて 横に 長く なる ときは、なかまごとに 折りかえす(スマホで 小さく なりすぎない)
+  const MAXW = 400;
+  const rows: number[][] = [[]];
+  let rw = 0;
+  parts.forEach((_, gi) => {
+    const add = gw[gi] + (rows[rows.length - 1].length ? gap : 0);
+    if (rows[rows.length - 1].length && rw + add > MAXW) {
+      rows.push([]);
+      rw = 0;
     }
-    x += gap;
+    rows[rows.length - 1].push(gi);
+    rw += gw[gi] + (rows[rows.length - 1].length > 1 ? gap : 0);
   });
-  return <svg {...svgProps(w, S + 8, `${parts.join("こと")}こ`)}>{items}</svg>;
+  const rowH = cs + 8 + (plate ? 14 : 0);
+  const w = Math.max(...rows.map((r) => r.reduce((a, gi, k) => a + gw[gi] + (k ? gap : 0), 0))) + 8;
+  const items: React.ReactNode[] = [];
+  rows.forEach((r, ri) => {
+    let x = 4;
+    const y0 = 4 + ri * rowH;
+    r.forEach((gi) => {
+      if (plate) items.push(<ellipse key={`p${gi}`} cx={x + gw[gi] / 2} cy={y0 + cs - 2} rx={gw[gi] / 2} ry={9} fill="#fff" stroke={INK} strokeWidth={2} />);
+      for (let i = 0; i < parts[gi]; i++) {
+        const ic = icons?.[gi % icons.length];
+        const cx = x + pad + i * cs;
+        items.push(
+          ic ? (
+            <IllustAt key={`${gi}-${i}`} name={ic} x={cx + 1} y={y0 + 1} size={cs - 2} />
+          ) : (
+            <circle key={`${gi}-${i}`} cx={cx + cs / 2} cy={y0 + cs / 2} r={R} fill={colors[gi % 3]} stroke={INK} strokeWidth={2} />
+          ),
+        );
+      }
+      x += gw[gi] + gap;
+    });
+  });
+  return <svg {...svgProps(w, rows.length * rowH + 4, `${parts.join("と")}`)}>{items}</svg>;
 }
 
-function Take({ n, minus }: { n: number; minus: number }) {
+function Take({ n, minus, icon }: { n: number; minus: number; icon?: IllustName }) {
   const cols = 10;
   const rows = Math.ceil(n / cols);
   const w = Math.min(n, cols) * S + 8;
@@ -117,7 +144,11 @@ function Take({ n, minus }: { n: number; minus: number }) {
         const gone = i >= n - minus;
         return (
           <g key={i}>
-            <circle cx={cx} cy={cy} r={R} fill={gone ? "#fff" : C1} stroke={INK} strokeWidth={2} strokeDasharray={gone ? "4 3" : undefined} />
+            {icon ? (
+              <g opacity={gone ? 0.35 : 1}><IllustAt name={icon} x={cx - S / 2 + 1} y={cy - S / 2 + 1} size={S - 2} /></g>
+            ) : (
+              <circle cx={cx} cy={cy} r={R} fill={gone ? "#fff" : C1} stroke={INK} strokeWidth={2} strokeDasharray={gone ? "4 3" : undefined} />
+            )}
             {gone && <path d={`M${cx - 9} ${cy - 9}L${cx + 9} ${cy + 9}M${cx + 9} ${cy - 9}L${cx - 9} ${cy + 9}`} stroke={C2} strokeWidth={3.5} strokeLinecap="round" />}
           </g>
         );
@@ -577,8 +608,8 @@ function Palette({ colors, pick }: { colors: string[]; pick?: Pick }) {
 export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
   switch (fig.k) {
     case "dots": return <Dots n={fig.n} cols={fig.cols} />;
-    case "groups": return <Groups parts={fig.parts} />;
-    case "take": return <Take n={fig.n} minus={fig.minus} />;
+    case "groups": return <Groups parts={fig.parts} icons={fig.icons} plate={fig.plate} />;
+    case "take": return <Take n={fig.n} minus={fig.minus} icon={fig.icon} />;
     case "match": return <Match top={fig.top} bottom={fig.bottom} topIcons={fig.topIcons} bottomIcons={fig.bottomIcons} pick={pick} />;
     case "tenframe": return <TenFrame n={fig.n} />;
     case "tens": return <Tens tens={fig.tens} ones={fig.ones} />;
