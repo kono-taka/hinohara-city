@@ -110,7 +110,9 @@ export type PlayW =
   /** いくつと いくつ: おなじ 色の n この あいだを タッチして 2つに わける */
   | { k: "split"; n: number }
   /** かくれた 数: n この うち show こ 見えて、のこりは はこの 下。はこを タッチすると 見える */
-  | { k: "hide"; n: number; show: number };
+  | { k: "hide"; n: number; show: number }
+  /** あと いくつで 10: 10の わくに ●が n こ。あいた ますを タッチして うめる */
+  | { k: "fill"; n: number };
 
 export type Exercise = {
   q: string;

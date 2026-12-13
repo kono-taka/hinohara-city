@@ -301,6 +301,40 @@ function HidePlay({ n, show }: { n: number; show: number }) {
   );
 }
 
+/* ---------- あと いくつで 10(あいて いる ますを うめる) ---------- */
+function FillPlay({ n }: { n: number }) {
+  const [add, setAdd] = useState(0);
+  const full = n + add === 10;
+  return (
+    <div className="pl">
+      <div className="pl-frame" role="group" aria-label={`10の わく。●が ${n + add}こ`}>
+        {Array.from({ length: 10 }, (_, i) =>
+          i < n ? (
+            <span key={i} className="pl-cell"><i style={{ background: C1 }} /></span>
+          ) : i < n + add ? (
+            <span key={i} className="pl-cell"><i className="pop" style={{ background: C2 }} /></span>
+          ) : (
+            <button key={i} type="button" className="pl-cell empty" aria-label="ここに ●を いれる" onClick={() => setAdd((a) => a + 1)} disabled={i !== n + add}>
+              {i === n + add ? <span className="pl-plus">+</span> : null}
+            </button>
+          ),
+        )}
+      </div>
+      <p className="pl-eq"><b>{add === 0 ? `●が ${n}こ` : `${n}と ${add}で ${n + add}`}</b></p>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide ghost" onClick={() => setAdd(0)} disabled={add === 0}>はじめから</button>
+      </div>
+      {full ? (
+        <Line who="hinopon" face="laugh">わくが いっぱい! {n}と {add}で 10に なったぽん。</Line>
+      ) : add === 0 ? (
+        <Line who="harasensei">「+」の ますを タッチして、●を 1こずつ いれよう。わくが いっぱいに なったら 10だよ。</Line>
+      ) : (
+        <Line who="noppy" face="happy">{add}こ いれたよ。まだ いっぱいに ならないね。</Line>
+      )}
+    </div>
+  );
+}
+
 export default function Play({ w }: { w: PlayW }) {
   switch (w.k) {
     case "array": return <ArrayPlay a={w.a} b={w.b} max={w.max} />;
@@ -310,5 +344,6 @@ export default function Play({ w }: { w: PlayW }) {
     case "measure": return <MeasurePlay mm={w.mm} />;
     case "split": return <SplitPlay n={w.n} />;
     case "hide": return <HidePlay n={w.n} show={w.show} />;
+    case "fill": return <FillPlay n={w.n} />;
   }
 }

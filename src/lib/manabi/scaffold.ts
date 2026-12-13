@@ -22,6 +22,8 @@ export function helpFigure(ex: Exercise): Figure | undefined {
     const a = num(m[2]);
     if (n <= 20 && a <= n) return { k: "parts", n, show: a };
   }
+  // ●が a こ。あと いくつで 10こ?(10の わくの あいた ますを かぞえる)
+  if ((m = q.match(/●が (\d+)こ。あと いくつで 10こ/))) return { k: "tenframe", n: num(m[1]) };
   // a と b で いくつ
   if ((m = q.match(/^(\d+)と (\d+)で いくつ/))) {
     const a = num(m[1]);

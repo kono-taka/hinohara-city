@@ -299,12 +299,17 @@ const ikutsu: Maker[] = [
     return eq(`${a}と ${n - a}で いくつ?`, n);
   },
   (r, lv) => {
-    const n = lv === 1 ? int(r, 3, 6) : lv === 2 ? int(r, 5, 9) : 10;
+    if (lv === 3) {
+      // 10は「あと いくつで 10こ」(10の わくの あいた ます)で きく
+      const a = int(r, 1, 9);
+      return eq(`●が ${a}こ。あと いくつで 10こ?`, 10 - a);
+    }
+    const n = lv === 1 ? int(r, 3, 6) : int(r, 5, 9);
     const a = int(r, 1, n - 1);
     return eq(`${n}は ${a}と いくつ?`, n - a);
   },
-  (r, lv) => {
-    const n = lv === 3 ? 10 : int(r, 4, 9);
+  (r) => {
+    const n = int(r, 4, 9);
     const a = int(r, 1, n - 1);
     return eq(`${n}は ${a}と いくつ?`, n - a);
   },
