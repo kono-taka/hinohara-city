@@ -1,0 +1,299 @@
+import type { ShapeKind } from "@/lib/manabi/types";
+import { T, type Pick } from "./Figure";
+
+/*
+ * 2年生から使う図。1年の図(Figure.tsx)と同じ色・線の太さで描く。
+ * かけ算のアレイ、分数、位取りの表、めもりの線、長方形、角、テープ図、図形、ぼうグラフ、表。
+ */
+
+const C1 = "#3a5bff";
+const C1S = "#dfe5ff";
+const C2 = "#ff5a4e";
+const INK = "#1e2246";
+const LINE = "#c9c4b8";
+const SUN = "#ffd23f";
+
+function svgProps(w: number, h: number, label: string) {
+  return {
+    viewBox: `0 0 ${w} ${h}`,
+    width: "100%",
+    style: { maxWidth: w, height: "auto", display: "block" } as const,
+    role: "img",
+    "aria-label": label,
+  };
+}
+
+/** 数を 見やすく(小数の 0.30000000004 を ふせぐ) */
+export const fmt = (v: number) => String(Math.round(v * 1000) / 1000);
+
+export function ArrayFig({ rows, cols, mark }: { rows: number; cols: number; mark?: number }) {
+  const s = Math.min(34, 300 / Math.max(cols, 1));
+  const r = s * 0.36;
+  const w = cols * s + 8;
+  const h = rows * s + 8;
+  return (
+    <svg {...svgProps(w, h, `${cols}こずつ ${rows}れつ`)}>
+      {Array.from({ length: rows }, (_, i) => (
+        <g key={i}>
+          {mark !== undefined && i < mark && <rect x={2} y={4 + i * s + 1} width={cols * s + 4} height={s - 2} rx={s / 2} fill={C1S} />}
+          {Array.from({ length: cols }, (_, j) => (
+            <circle key={j} cx={4 + s / 2 + j * s} cy={4 + s / 2 + i * s} r={r} fill={mark !== undefined && i >= mark ? "#fff" : C1} stroke={INK} strokeWidth={2} />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function Frac({ d, n, shape = "bar" }: { d: number; n: number; shape?: "bar" | "circle" }) {
+  if (shape === "circle") {
+    const R = 70;
+    const cx = 80;
+    const cy = 80;
+    const pt = (k: number) => [cx + R * Math.sin((2 * Math.PI * k) / d), cy - R * Math.cos((2 * Math.PI * k) / d)];
+    return (
+      <svg {...svgProps(160, 160, `${d}こに わけた ${n}こぶん`)}>
+        {Array.from({ length: d }, (_, k) => {
+          const [x1, y1] = pt(k);
+          const [x2, y2] = pt(k + 1);
+          const large = d === 1 ? 1 : 0;
+          return d === 1 ? (
+            <circle key={k} cx={cx} cy={cy} r={R} fill={k < n ? C1 : "#fff"} stroke={INK} strokeWidth={2.5} />
+          ) : (
+            <path key={k} d={`M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 ${large} 1 ${x2} ${y2}Z`} fill={k < n ? C1 : "#fff"} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+          );
+        })}
+      </svg>
+    );
+  }
+  const W = 320;
+  const cell = W / d;
+  return (
+    <svg {...svgProps(W + 8, 56, `テープを ${d}こに わけた ${n}こぶん`)}>
+      {Array.from({ length: d }, (_, k) => (
+        <rect key={k} x={4 + k * cell} y={8} width={cell} height={40} fill={k < n ? C1 : "#fff"} stroke={INK} strokeWidth={2} />
+      ))}
+    </svg>
+  );
+}
+
+export function Place({ cols, digits }: { cols: string[]; digits: string[] }) {
+  const cw = 64;
+  const w = cols.length * cw + 8;
+  return (
+    <svg {...svgProps(w, 104, `位の表 ${cols.join("・")}`)}>
+      {cols.map((c, i) => (
+        <g key={i} transform={`translate(${4 + i * cw},4)`}>
+          <rect width={cw} height={34} fill={C1S} stroke={INK} strokeWidth={2} />
+          <text x={cw / 2} y={23} textAnchor="middle" fontSize={c.length > 3 ? 13 : 16} fontWeight={700} fill={INK}>{c}</text>
+          <rect y={34} width={cw} height={60} fill="#fff" stroke={INK} strokeWidth={2} />
+          {digits[i] ? (
+            <text x={cw / 2} y={76} textAnchor="middle" fontSize={34} fontWeight={900} fill={INK}>{digits[i]}</text>
+          ) : (
+            <rect x={cw / 2 - 16} y={46} width={32} height={36} rx={6} fill={SUN} stroke={INK} strokeWidth={2} />
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function Scale({ from, to, step, every = 10, marks = [], blank = [], unit = "" }: { from: number; to: number; step: number; every?: number; marks?: number[]; blank?: number[]; unit?: string }) {
+  const n = Math.round((to - from) / step);
+  const gap = Math.min(40, Math.max(12, 600 / n));
+  const w = n * gap + 48;
+  const near = (a: number, b: number) => Math.abs(a - b) < step / 2;
+  const props = svgProps(w, 68, `${fmt(from)}から${fmt(to)}までの めもり`);
+  return (
+    <svg {...props} width={w} style={{ ...props.style, maxWidth: "none" }}>
+      <line x1={24} y1={26} x2={24 + n * gap} y2={26} stroke={INK} strokeWidth={2} />
+      {Array.from({ length: n + 1 }, (_, i) => {
+        const v = from + i * step;
+        const x = 24 + i * gap;
+        const big = i % every === 0;
+        const mid = every % 2 === 0 && i % (every / 2) === 0;
+        const isBlank = blank.some((b) => near(b, v));
+        return (
+          <g key={i}>
+            <line x1={x} x2={x} y1={big ? 12 : mid ? 16 : 19} y2={33} stroke={INK} strokeWidth={big ? 2 : 1} />
+            {marks.some((m) => near(m, v)) && <path d={`M${x} 11l-6 -9h12z`} fill={C2} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />}
+            {isBlank ? (
+              <rect x={x - 14} y={40} width={28} height={24} rx={5} fill={SUN} stroke={INK} strokeWidth={2} />
+            ) : (
+              big && (
+                <text x={x} y={58} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>
+                  {fmt(v)}
+                  {i === n && unit}
+                </text>
+              )
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function Rect({ w, h, unit = "cm", grid, label }: { w: number; h: number; unit?: string; grid?: boolean; label?: string }) {
+  const c = Math.min(36, 260 / Math.max(w, h));
+  const W = w * c;
+  const H = h * c;
+  return (
+    <svg {...svgProps(W + 90, H + 50, `たて${h}${unit} よこ${w}${unit}の 長方形`)}>
+      <rect x={10} y={10} width={W} height={H} fill={C1S} stroke={INK} strokeWidth={2.5} />
+      {grid &&
+        Array.from({ length: w - 1 }, (_, i) => <line key={`v${i}`} x1={10 + (i + 1) * c} x2={10 + (i + 1) * c} y1={10} y2={10 + H} stroke={C1} strokeOpacity={0.4} />)}
+      {grid &&
+        Array.from({ length: h - 1 }, (_, i) => <line key={`h${i}`} y1={10 + (i + 1) * c} y2={10 + (i + 1) * c} x1={10} x2={10 + W} stroke={C1} strokeOpacity={0.4} />)}
+      <text x={10 + W / 2} y={H + 40} textAnchor="middle" fontSize={17} fontWeight={700} fill={INK}>{w}{unit}</text>
+      <text x={W + 18} y={10 + H / 2 + 6} fontSize={17} fontWeight={700} fill={INK}>{h}{unit}</text>
+      {label && <text x={10 + W / 2} y={10 + H / 2 + 7} textAnchor="middle" fontSize={20} fontWeight={900} fill={INK}>{label}</text>}
+    </svg>
+  );
+}
+
+export function Angle({ deg, showDeg }: { deg: number; showDeg?: boolean }) {
+  const L = 120;
+  const ox = 30;
+  const oy = 140;
+  const rad = (deg * Math.PI) / 180;
+  const x2 = ox + L * Math.cos(rad);
+  const y2 = oy - L * Math.sin(rad);
+  const minX = Math.min(0, x2 - 10);
+  const r = 28;
+  const ax = ox + r * Math.cos(rad);
+  const ay = oy - r * Math.sin(rad);
+  return (
+    <svg {...svgProps(200 - minX, 160, `${deg}度の角`)} viewBox={`${minX} 0 ${200 - minX} 160`}>
+      <line x1={ox} y1={oy} x2={ox + L + 20} y2={oy} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      <line x1={ox} y1={oy} x2={x2} y2={y2} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      {deg === 90 ? (
+        <path d={`M${ox + 18} ${oy}v-18h-18`} fill="none" stroke={C2} strokeWidth={2.5} />
+      ) : (
+        <path d={`M${ox + r} ${oy}A${r} ${r} 0 ${deg > 180 ? 1 : 0} 0 ${ax} ${ay}`} fill="none" stroke={C2} strokeWidth={2.5} />
+      )}
+      {showDeg && <text x={ox + 44} y={oy - 12} fontSize={16} fontWeight={700} fill={INK}>{deg}°</text>}
+    </svg>
+  );
+}
+
+export function Tape({ rows, total }: { rows: { label?: string; parts: { len: number; text: string; q?: boolean }[] }[]; total?: string }) {
+  const lw = rows.some((r) => r.label) ? 70 : 8;
+  const maxLen = Math.max(...rows.map((r) => r.parts.reduce((a, p) => a + p.len, 0)));
+  const u = 300 / maxLen;
+  const top = total ? 34 : 6;
+  const h = top + rows.length * 50;
+  return (
+    <svg {...svgProps(lw + 300 + 12, h, "テープ図")}>
+      {total && (
+        <g>
+          <path d={`M${lw} 26v-8h${maxLen * u}v8`} fill="none" stroke={INK} strokeWidth={2} />
+          <text x={lw + (maxLen * u) / 2} y={14} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>{total}</text>
+        </g>
+      )}
+      {rows.map((r, i) => {
+        let x = lw;
+        return (
+          <g key={i} transform={`translate(0,${top + i * 50})`}>
+            {r.label && <text x={lw - 8} y={26} textAnchor="end" fontSize={15} fontWeight={700} fill={INK}>{r.label}</text>}
+            {r.parts.map((p, k) => {
+              const px = x;
+              x += p.len * u;
+              return (
+                <g key={k}>
+                  <rect x={px} y={4} width={p.len * u} height={34} fill={p.q ? SUN : k % 2 ? "#ffe2df" : C1S} stroke={INK} strokeWidth={2} />
+                  <text x={px + (p.len * u) / 2} y={27} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>{p.text}</text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export const SHAPE_NAME: Record<ShapeKind, string> = {
+  sankaku: "三角形",
+  shikaku: "四角形",
+  "chokaku-sankaku": "直角三角形",
+  seihoukei: "正方形",
+  chouhoukei: "長方形",
+  nitouhen: "二等辺三角形",
+  seisankaku: "正三角形",
+  heikou: "平行四辺形",
+  daikei: "台形",
+  hishigata: "ひし形",
+  en: "円",
+};
+
+const SHAPE_PATH: Record<ShapeKind, string> = {
+  sankaku: "M14 96L50 14L104 80Z",
+  shikaku: "M12 30L92 14L104 96L22 86Z",
+  "chokaku-sankaku": "M20 96V16L100 96Z",
+  seihoukei: "M18 18H98V98H18Z",
+  chouhoukei: "M8 30H108V86H8Z",
+  nitouhen: "M58 10L96 98H20Z",
+  seisankaku: "M58 16L104 96H12Z",
+  heikou: "M30 30H108L86 90H8Z",
+  daikei: "M36 28H82L108 90H8Z",
+  hishigata: "M58 8L100 58L58 108L16 58Z",
+  en: "M58 14A44 44 0 1 1 57.9 14Z",
+};
+
+export function Shapes({ items, pick }: { items: ShapeKind[]; pick?: Pick }) {
+  const s = 120;
+  return (
+    <svg {...svgProps(items.length * s + 8, s + 8, items.map((k) => SHAPE_NAME[k]).join("、"))}>
+      {items.map((k, i) => (
+        <T key={i} v={SHAPE_NAME[k]} pick={pick} box={[4 + i * s, 2, s - 4, s + 4]}>
+          <g transform={`translate(${4 + i * s},4)`}>
+            <path d={SHAPE_PATH[k]} fill={C1S} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+            {(k === "chokaku-sankaku") && <path d="M20 84h12v12" fill="none" stroke={C2} strokeWidth={2} />}
+          </g>
+        </T>
+      ))}
+    </svg>
+  );
+}
+
+export function BarGraph({ cols, unit = "", max, tick = 1, pick }: { cols: { label: string; n: number }[]; unit?: string; max?: number; tick?: number; pick?: Pick }) {
+  const top = max ?? Math.ceil(Math.max(...cols.map((c) => c.n)) / tick) * tick;
+  const H = 180;
+  const cw = 56;
+  const left = 44;
+  const w = left + cols.length * cw + 12;
+  const y = (v: number) => 14 + H - (H * v) / top;
+  const ticks = Math.round(top / tick);
+  const labelEvery = ticks > 10 ? Math.ceil(ticks / 5) : 1;
+  return (
+    <svg {...svgProps(w, H + 50, `ぼうグラフ(${unit})`)}>
+      {Array.from({ length: ticks + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1={left} x2={w - 8} y1={y(i * tick)} y2={y(i * tick)} stroke={LINE} strokeWidth={i === 0 ? 2 : 1} />
+          {i % labelEvery === 0 && <text x={left - 6} y={y(i * tick) + 5} textAnchor="end" fontSize={13} fill={INK}>{fmt(i * tick)}</text>}
+        </g>
+      ))}
+      {unit && <text x={4} y={10} fontSize={12} fill={INK}>({unit})</text>}
+      {cols.map((c, i) => (
+        <T key={i} v={c.label} pick={pick} box={[left + i * cw + 4, 4, cw - 8, H + 44]}>
+          <rect x={left + i * cw + 12} y={y(c.n)} width={cw - 24} height={14 + H - y(c.n)} fill={C1} stroke={INK} strokeWidth={2} />
+          <text x={left + i * cw + cw / 2} y={H + 36} textAnchor="middle" fontSize={14} fontWeight={700} fill={INK}>{c.label}</text>
+        </T>
+      ))}
+    </svg>
+  );
+}
+
+export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <table className="mn-ftable">
+      <thead><tr>{head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
