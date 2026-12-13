@@ -91,7 +91,7 @@
 .mx .kj-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .mx .kj-words li { font-size: 20px; font-weight: 700; background: var(--mx-sunken); border-radius: 12px; padding: 4px 12px; }
 .mx .kj-words b { color: var(--mx-subj-deep); }
-.mx .kj-words rt { display: revert; display: ruby-text; font-size: 11px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .kj-words rt { font-size: 11px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .kj-ex { font-size: 18px; font-weight: 700; }
 .mx .kj-tip { font-size: 15px; font-weight: 700; color: var(--mx-ink-2); margin: 12px 0 0; }
 

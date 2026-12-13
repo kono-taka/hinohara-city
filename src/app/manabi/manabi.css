@@ -653,6 +653,5 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 /* かっこの かたまり(bun.tsx)。入りきらないと まるごと 次の 行へ。1行より ながい ときだけ 中の 空白で 折れる */
 .mx-q { display: inline-block; max-width: 100%; text-indent: 0; }
 .mx-kanji .mx-q, .mx-adult .mx-q { display: inline; }
-/* ふりがな(bun.tsx の 位{くらい})。サイト全体の CSS は rt を かくすので、まなびでは 出す。
-   Safari の 古い 版は ruby-text を しらず その行を すてるので、先に revert(ブラウザ本来の ruby)を おく(2026-12 iPhone で 見えなかった) */
-.mx ruby rt { display: revert; display: ruby-text; font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
+/* ふりがな(bun.tsx の 位{くらい})。サイト全体の「ふりがなを隠す」は .mx の外だけ(globals.css)。display は さわらない(ブラウザ本来の ruby) */
+.mx ruby rt { font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
