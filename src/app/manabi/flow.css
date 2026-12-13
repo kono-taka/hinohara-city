@@ -114,3 +114,4 @@
 .mx main .dg-chips .lb, .mx main .dg-chips .rd, .mx main .dg-time .tx, .mx main .kj-nav-pos { font-size: 14px; }
 .mx .mn-end p a { display: inline-block; padding: 9px 0; }
 .mx main .gj-say { min-height: 44px; }
+@media (max-width: 760px) { .mx .mx-header nav a.hide-sm { display: none; } }
