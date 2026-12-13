@@ -115,6 +115,27 @@ export const TOOLS: CommonsTool[] = [
     keywords: ["HEIC", "JPEG 変換", "PNG JPG 変換", "WebP", "画像 形式", "拡張子"],
   },
   {
+    slug: "kirinuki", title: "写真を切り抜く・回す", catch: "必要な部分だけを切り抜き、写真の向きを直します。",
+    desc: "写真の必要な部分だけを切り抜き、横向きの写真を回して保存します。正方形や証明写真（縦4×横3cm）の比率にもできます。",
+    who: "申請や人に見せるために写真をととのえる方", icon: "crop", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["写真 切り抜き", "トリミング", "画像 回転", "証明写真 サイズ", "正方形"],
+  },
+  {
+    slug: "shashin-pdf", title: "写真をPDFにまとめる", catch: "書類を撮った写真を、1つのPDFにまとめます。",
+    desc: "申請書類や領収書をスマートフォンで撮った写真を、A4に合わせて1つのPDFにまとめます。ページの順番も入れかえられます。",
+    who: "オンライン申請で書類をPDFで添付する方", icon: "pdf", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["写真 PDF 変換", "画像 PDF", "PDF 作成", "スキャン", "オンライン申請"],
+  },
+  {
+    slug: "pdf", title: "PDFをまとめる・分ける", catch: "PDFを1つにまとめたり、ページを取り出したりします。",
+    desc: "いくつかのPDFを1つにまとめる、必要なページだけを取り出す、1ページずつに分ける、ができます。",
+    who: "申請や仕事でPDFを扱う方", icon: "layers", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["PDF 結合", "PDF 分割", "PDF ページ 抽出", "PDF まとめる", "無料"],
+  },
+  {
     slug: "qr", title: "QRコードをつくる", catch: "アドレスやWi-Fiの接続を、QRコードにします。",
     desc: "ホームページのアドレス、文章、Wi-Fiの接続、電話番号をQRコードにします。PNGとSVGで保存でき、チラシや店頭の掲示に使えます。",
     who: "お店・自治会・イベントでチラシや掲示物をつくる方", icon: "qr", tone: "work", category: "shorui",
@@ -142,8 +163,6 @@ export const UPCOMING: { title: string; desc: string; category: string; audience
   { title: "つみたて投資の計算", desc: "毎月の積立額と年数から、増え方の目安（複利）。", category: "shisan", audience: ["personal"] },
   { title: "iDeCoの節税額", desc: "掛金でいくら税金が安くなるかの目安。", category: "shisan", audience: ["personal"] },
   { title: "消費税の計算（2割特例）", desc: "インボイス登録した小さな事業者の消費税の目安。", category: "shigoto", audience: ["business"] },
-  { title: "写真をPDFにまとめる", desc: "書類を撮った写真を、1つのPDFファイルにまとめる。", category: "shorui", audience: ["personal", "business"] },
-  { title: "PDFをまとめる・分ける", desc: "複数のPDFを1つにまとめたり、必要なページだけを取り出したりする。", category: "shorui", audience: ["personal", "business"] },
   { title: "あやしい連絡チェッカー", desc: "届いたメールやSMSが詐欺の手口に似ていないか、落ち着いて確かめる。", category: "anshin", audience: ["personal"] },
   { title: "スマホ安心ガイド", desc: "設定・パスワード・家族の見守りなど、スマホを安心して使う基本。", category: "anshin", audience: ["personal"] },
 ];

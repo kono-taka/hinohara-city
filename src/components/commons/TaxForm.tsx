@@ -43,7 +43,10 @@ export default function TaxForm({ v, setV, allowBusiness = false }: {
               <ManField label="1年の売上" note="確定申告書の「収入金額」" value={v.sales} placeholder="例 600" onChange={(x) => set("sales", x)} />
               <ManField label="1年の経費" note="仕入れ・家賃・通信費など" value={v.expenses} placeholder="例 200" onChange={(x) => set("expenses", x)} />
             </div>
-            <Choice label="申告のしかた" value={v.blue} options={[["blue65", "青色（65万円控除）"], ["blue10", "青色（10万円控除）"], ["white", "白色"]]} onChange={(x) => set("blue", x)} />
+            <div>
+              <Choice label="申告のしかた" value={v.blue} options={[["blue65", "青色（65万円控除）"], ["blue10", "青色（10万円控除）"], ["white", "白色"]]} onChange={(x) => set("blue", x)} />
+              <p className="cm-note" style={{ marginTop: 8 }}>青色申告は、帳簿をつけて申告すると、もうけから一定の額を差し引けるしくみです。わからないときは「白色」を選んでください。</p>
+            </div>
           </div>
         )}
         <div style={{ marginTop: 20 }}>

@@ -126,3 +126,33 @@
 .cm-qr svg { display: block; width: 100%; height: 100%; }
 .cm-qr__payload { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: var(--cm-ink-2); overflow-wrap: anywhere; }
 .cm-note.is-error { color: var(--cm-berry-500, #c0392b); }
+
+/* 並べかえできる一覧（写真をPDFに・PDFをまとめる） */
+.cm-photos__num { font-size: 12px; color: var(--cm-ink-3); font-variant-numeric: tabular-nums; }
+.cm-order { display: flex; gap: 4px; }
+.cm-order button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--cm-line); background: var(--cm-surface); display: grid; place-items: center; cursor: pointer; color: var(--cm-ink-2); transition: background var(--cm-dur-quick, 200ms); }
+.cm-order button:hover:not(:disabled) { background: var(--cm-forest-50); color: var(--cm-forest-500); }
+.cm-order button:disabled { opacity: 0.35; cursor: default; }
+.cm-order .cm-icon { width: 16px; height: 16px; }
+.cm-order .is-up .cm-icon { transform: rotate(-90deg); }
+.cm-order .is-down .cm-icon { transform: rotate(90deg); }
+.cm-result { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--cm-forest-50); animation: cm-pop var(--cm-dur-move, 400ms) var(--cm-ease-spring, ease); }
+.cm-result .cm-icon { width: 28px; height: 28px; color: var(--cm-forest-500); flex: none; }
+.cm-result__info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cm-result__info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
+.cm-result__info small { font-size: 13px; color: var(--cm-ink-2); }
+@media (max-width: 520px) {
+  .cm-photos li.has-order { grid-template-columns: 48px minmax(0, 1fr); }
+  .cm-photos li.has-order .cm-order { grid-column: 1 / -1; justify-content: flex-end; }
+}
+.cm-field__note.is-error { color: var(--cm-berry-500, #c0392b); }
+
+/* 写真を切り抜く */
+.cm-crop { position: relative; margin: 0 auto; border-radius: 12px; overflow: hidden; background: var(--cm-surface-3); touch-action: none; user-select: none; }
+.cm-crop img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.cm-crop__box { position: absolute; box-shadow: 0 0 0 9999px rgba(15, 25, 20, 0.55); outline: 2px solid #fff; cursor: move; transition: box-shadow var(--cm-dur-quick, 200ms); }
+.cm-crop__box::before, .cm-crop__box::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(255, 255, 255, 0.35); }
+.cm-crop__box::before { left: 33.33%; right: 33.33%; border-top: 0; border-bottom: 0; }
+.cm-crop__box::after { top: 33.33%; bottom: 33.33%; border-left: 0; border-right: 0; }
+.cm-crop__box:focus-visible { outline: 3px solid var(--cm-forest-500); }
+.cm-crop__handle { position: absolute; right: -12px; bottom: -12px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); cursor: nwse-resize; z-index: 1; }
