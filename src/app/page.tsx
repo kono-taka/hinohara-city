@@ -24,6 +24,7 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2026.12.13", tag: "info",      label: "お知らせ",   text: "公共SaaS推進顧問に HINOHARAHIRO を招きました",                                         href: "/news/r8-suishin-komon" },
   { date: "2026.12.11", tag: "info",      label: "お知らせ",   text: "年末年始の救急・在宅当番医のご案内（令和8〜9年）",                                       href: "/news/r8-nenmatsu-iryo" },
   { date: "2026.12.08", tag: "info",      label: "お知らせ",   text: "年末年始の市役所窓口業務のお知らせ（令和8年度）",                                       href: "/news/r8-nenmatsu-shiyakusho" },
   { date: "2026.12.08", tag: "info",      label: "お知らせ",   text: "冬季の水道管凍結・破裂防止対策について（令和8年度）",                                   href: "/news/r8-suido-toketsu" },
