@@ -319,11 +319,11 @@ function Row({ items, mark = [], pick }: { items: IllustName[]; mark?: number[];
   );
 }
 
-function Graph({ cols, pick }: { cols: { icon: IllustName; n: number }[]; pick?: Pick }) {
+function Graph({ cols, pic, pick }: { cols: { icon: IllustName; n: number }[]; pic?: boolean; pick?: Pick }) {
   const s = 40;
   const max = Math.max(...cols.map((c) => c.n));
   const w = cols.length * (s + 8) + 8;
-  const h = (max + 1) * s + 14;
+  const h = pic ? max * s + 10 : (max + 1) * s + 14;
   return (
     <svg {...svgProps(w, h, "えのグラフ")}>
       <line x1={4} x2={w - 4} y1={max * s + 4} y2={max * s + 4} stroke={INK} strokeWidth={2} />
@@ -333,10 +333,14 @@ function Graph({ cols, pick }: { cols: { icon: IllustName; n: number }[]; pick?:
           {Array.from({ length: c.n }, (_, i) => (
             <g key={i}>
               <rect x={0} y={4 + (max - 1 - i) * s} width={s} height={s} fill="#fff" stroke={LINE} />
-              <circle cx={s / 2} cy={4 + (max - 1 - i) * s + s / 2} r={13} fill={C1} stroke={INK} strokeWidth={2} />
+              {pic ? (
+                <IllustAt name={c.icon} x={4} y={8 + (max - 1 - i) * s} size={s - 8} />
+              ) : (
+                <circle cx={s / 2} cy={4 + (max - 1 - i) * s + s / 2} r={13} fill={C1} stroke={INK} strokeWidth={2} />
+              )}
             </g>
           ))}
-          <IllustAt name={c.icon} x={3} y={max * s + 8} size={s - 6} />
+          {!pic && <IllustAt name={c.icon} x={3} y={max * s + 8} size={s - 6} />}
           </T>
         </g>
       ))}
@@ -581,7 +585,7 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "bars": return <Bars items={fig.items} unit={fig.unit} pick={pick} />;
     case "line": return <NumLine from={fig.from} to={fig.to} marks={fig.marks} blank={fig.blank} />;
     case "row": return <Row items={fig.items} mark={fig.mark} pick={pick} />;
-    case "graph": return <Graph cols={fig.cols} pick={pick} />;
+    case "graph": return <Graph cols={fig.cols} pic={fig.pic} pick={pick} />;
     case "cups": return <Cups items={fig.items} pick={pick} />;
     case "grid": return <Grid items={fig.items} pick={pick} />;
     case "solids": return <Solids items={fig.items} pick={pick} />;

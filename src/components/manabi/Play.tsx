@@ -5,6 +5,8 @@ import { CharacterIcon } from "@/components/hinopon/Character";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 import type { PlayW } from "@/lib/manabi/types";
 import { bun } from "./bun";
+import { IllustAt, type IllustName } from "./Illust";
+import { ICON_NAME } from "./Figure";
 
 /*
  * さわって ためす 図(Webだから できる 表し方)。
@@ -344,7 +346,7 @@ function SharePlay({ n: n0, d }: { n: number; d: number }) {
   const change = (v: number) => { setN(v); setK(0); };
   return (
     <div className="pl">
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W }} role="img" aria-label={`${n}こを ${d}人に くばる。1人 ${k}こ、のこり ${left}こ`}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} style={{ maxWidth: "100%", height: "auto" }} role="img" aria-label={`${n}こを ${d}人に くばる。1人 ${k}こ、のこり ${left}こ`}>
         {Array.from({ length: left }, (_, i) => (
           <circle key={`p${i}`} cx={W / 2 - (pileCols * 20) / 2 + 10 + (i % pileCols) * 20} cy={14 + Math.floor(i / pileCols) * 20} r={8} fill={SUN} stroke={INK} strokeWidth={2} />
         ))}
@@ -592,6 +594,84 @@ function FillPlay({ n }: { n: number }) {
   );
 }
 
+/* ---------- なかまに わけて ならべる(絵 → ならべる → ○ → ひょう を 1つずつ) ---------- */
+function GraphPlay({ items, who = false, dots = false, table = false }: { items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean }) {
+  const last = 1 + (dots ? 1 : 0) + (table ? 1 : 0);
+  const [stage, setStage] = useState(0);
+  const cats = [...new Set(items)];
+  const count = cats.map((c) => items.filter((x) => x === c).length);
+  const maxN = Math.max(...count);
+  const s = 52;
+  const gap = 14;
+  const perRow = Math.max(cats.length, Math.ceil(items.length / maxN));
+  const rows0 = Math.ceil(items.length / perRow);
+  const W = Math.max(perRow * s, cats.length * (s + gap)) + 16;
+  const H = maxN * s + (who ? s : 0) + 10;
+  const sorted = stage >= 1;
+  const asDot = dots && stage >= 2;
+  const showTable = table && stage >= (dots ? 3 : 2);
+  const seen: Record<string, number> = {};
+  const pos = items.map((it, i) => {
+    const k = (seen[it] = (seen[it] ?? -1) + 1);
+    if (!sorted) return [8 + (i % perRow) * s + (W - 16 - perRow * s) / 2, 4 + (maxN - rows0) * s + Math.floor(i / perRow) * s];
+    const c = cats.indexOf(it);
+    return [8 + c * (s + gap) + (W - 16 - cats.length * (s + gap) + gap) / 2, 4 + (maxN - 1 - k) * s];
+  });
+  const name = (c: IllustName) => ICON_NAME[c] ?? c;
+  const unit = who ? "人" : "こ";
+  const lines: [CharacterId, Face, string][] = who
+    ? [
+        ["harasensei", "normal", `${items.length}人に、すきな くだものを 1つずつ きいたよ。カード 1まいが 1人の こたえ。`],
+        ["noppy", "happy", "おなじ くだものの カードを たてに ならべたら、どれが 多いか すぐ わかるね!"],
+        ...(dots ? ([["harasensei", "normal", "カードを ○に かえて みたよ。○ 1つが 1人。数は かわらないね。"]] as [CharacterId, Face, string][]) : []),
+        ...(table ? ([["hinopon", "happy", "かぞえた 数を 書くと「ひょう」。人の 数を「人数」と いうぽん。"]] as [CharacterId, Face, string][]) : []),
+      ]
+    : [
+        ["harasensei", "normal", "ばらばらだと、どれが 多いか わかりにくいね。"],
+        ["noppy", "happy", "おなじ なかまを したから ならべたら、高い ほうが 多いって すぐ わかる!"],
+        ...(dots ? ([["harasensei", "normal", "絵を ○に かえても、○ 1つが 1こ。数は かわらないね。"]] as [CharacterId, Face, string][]) : []),
+        ...(table ? ([["hinopon", "happy", "かぞえた 数を 書くと「ひょう」ぽん。"]] as [CharacterId, Face, string][]) : []),
+      ];
+  const btn = ["なかまごとに ならべる", ...(dots ? ["○に かえる"] : []), ...(table ? ["かぞえて ひょうに する"] : [])];
+  return (
+    <div className="pl">
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} style={{ maxWidth: "100%", height: "auto" }} role="img" aria-label={sorted ? cats.map((c, i) => `${name(c)} ${count[i]}${unit}`).join("、") : `${items.length}${unit}`}>
+        {sorted && <line x1={4} x2={W - 4} y1={4 + maxN * s + 2} y2={4 + maxN * s + 2} stroke={INK} strokeWidth={2} />}
+        {sorted && who && cats.map((c, i) => (
+          <g key={c}><IllustAt name={c} x={8 + i * (s + gap) + (W - 16 - cats.length * (s + gap) + gap) / 2 + 6} y={4 + maxN * s + 8} size={s - 14} /></g>
+        ))}
+        {items.map((it, i) => (
+          <g key={i} style={{ transform: `translate(${pos[i][0]}px, ${pos[i][1]}px)`, transition: `transform 600ms cubic-bezier(.22,1,.36,1) ${i * 35}ms` }}>
+            <g style={{ opacity: asDot ? 0 : 1, transition: "opacity 300ms" }}>
+              {who ? (
+                <g>
+                  <rect x={3} y={3} width={s - 6} height={s - 6} rx={10} fill="#fff" stroke={INK} strokeWidth={2} />
+                  <IllustAt name={i % 2 ? "girl" : "boy"} x={5} y={6} size={24} />
+                  <IllustAt name={it} x={22} y={20} size={26} />
+                </g>
+              ) : (
+                <IllustAt name={it} x={5} y={5} size={s - 10} />
+              )}
+            </g>
+            <circle cx={s / 2} cy={s / 2} r={15} fill={C1} stroke={INK} strokeWidth={2} style={{ opacity: asDot ? 1 : 0, transition: "opacity 300ms 150ms" }} />
+          </g>
+        ))}
+      </svg>
+      {showTable && (
+        <table className="mn-ftable pl-gtable pl-pop">
+          <thead><tr><th>{who ? "くだもの" : "なかま"}</th>{cats.map((c) => <th key={c}>{name(c)}</th>)}</tr></thead>
+          <tbody><tr><th>{who ? "人数(人)" : "かず(こ)"}</th>{count.map((n, i) => <td key={i}>{n}</td>)}</tr></tbody>
+        </table>
+      )}
+      <div className="pl-ctrl">
+        {stage < last && <button type="button" className="pl-btn wide" onClick={() => setStage((v) => v + 1)}>{btn[stage]}</button>}
+        <button type="button" className="pl-btn wide ghost" onClick={() => setStage(0)} disabled={stage === 0}>はじめから</button>
+      </div>
+      <Line who={lines[stage][0]} face={lines[stage][1]}>{lines[stage][2]}</Line>
+    </div>
+  );
+}
+
 export default function Play({ w }: { w: PlayW }) {
   switch (w.k) {
     case "array": return <ArrayPlay a={w.a} b={w.b} max={w.max} />;
@@ -606,5 +686,6 @@ export default function Play({ w }: { w: PlayW }) {
     case "share": return <SharePlay n={w.n} d={w.d} />;
     case "deci": return <DeciPlay max={w.max} />;
     case "circle": return <CirclePlay />;
+    case "graph": return <GraphPlay items={w.items} who={w.who} dots={w.dots} table={w.table} />;
   }
 }

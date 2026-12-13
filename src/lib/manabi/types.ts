@@ -32,7 +32,7 @@ export type Figure =
   /** 絵をならべる(なんばんめ・なかまづくり) */
   | { k: "row"; items: IllustName[]; mark?: number[] }
   /** 絵グラフ */
-  | { k: "graph"; cols: { icon: IllustName; n: number }[] }
+  | { k: "graph"; cols: { icon: IllustName; n: number }[]; /** ○の かわりに 絵 そのものを つむ(1年) */ pic?: boolean }
   /** かさくらべ(入れもの) */
   | { k: "cups"; items: { label: string; level: number; cap?: number }[] }
   /** ひろさくらべ(ますの数) */
@@ -120,7 +120,9 @@ export type PlayW =
   /** 小数: 0.1Lを ふやして、1Lの ますに ためる */
   | { k: "deci"; max?: number }
   /** 円: コンパスの 開きを かえて かく。半径・直径を 見る */
-  | { k: "circle" };
+  | { k: "circle" }
+  /** なかまに わけて ならべる: ばらばら → ならべる →(dots)○に かえる →(table)ひょうに する。who=1人1まいの こたえカード */
+  | { k: "graph"; items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean };
 
 export type Exercise = {
   q: string;

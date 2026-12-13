@@ -260,3 +260,7 @@
 .mx .pl-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pl-draw 900ms var(--mx-ease-out, ease-out) forwards; }
 @keyframes pl-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .mx .pl-draw { animation: none; stroke-dashoffset: 0; } }
+
+/* GraphPlay の ひょう(せまい 画面でも はみ出さない) */
+.mx .pl-gtable { font-size: 14px; max-width: 100%; }
+.mx .pl-gtable th, .mx .pl-gtable td { padding: 5px 4px; min-width: 2.6em; }
