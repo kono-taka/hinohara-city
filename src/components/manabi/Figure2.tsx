@@ -177,32 +177,45 @@ export function Angle({ deg, showDeg }: { deg: number; showDeg?: boolean }) {
   );
 }
 
+/** 文字の はば(全角=1、半角=0.6)の 合計 */
+const emWidth = (t: string) => [...t].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.6 : 1), 0);
+
 export function Tape({ rows, total }: { rows: { label?: string; parts: { len: number; text: string; q?: boolean }[] }[]; total?: string }) {
-  const lw = rows.some((r) => r.label) ? 70 : 8;
+  // ラベルの 長さに あわせて 左の はばを とる(文字が 左で 切れないように)
+  const longest = Math.max(0, ...rows.map((r) => (r.label ? [...r.label].length : 0)));
+  const lw = longest ? Math.max(70, longest * 15 + 16) : 8;
   const maxLen = Math.max(...rows.map((r) => r.parts.reduce((a, p) => a + p.len, 0)));
   const u = 300 / maxLen;
-  const top = total ? 34 : 6;
-  const h = top + rows.length * 50;
+  const top = total ? 38 : 6;
+  // とても みじかい(0 も ふくむ)区切りは、文字を テープの 下に 出す
+  const tiny = (len: number) => len * u < 28;
+  const rowH = rows.some((r) => r.parts.some((p) => tiny(p.len))) ? 66 : 50;
+  const h = top + rows.length * rowH;
   return (
     <svg {...svgProps(lw + 300 + 12, h, "テープ図")}>
       {total && (
         <g>
-          <path d={`M${lw} 26v-8h${maxLen * u}v8`} fill="none" stroke={INK} strokeWidth={2} />
-          <text x={lw + (maxLen * u) / 2} y={14} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>{total}</text>
+          <path d={`M${lw} 30v-8h${maxLen * u}v8`} fill="none" stroke={INK} strokeWidth={2} />
+          <text x={lw + (maxLen * u) / 2} y={18} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>{total}</text>
         </g>
       )}
       {rows.map((r, i) => {
         let x = lw;
         return (
-          <g key={i} transform={`translate(0,${top + i * 50})`}>
+          <g key={i} transform={`translate(0,${top + i * rowH})`}>
             {r.label && <text x={lw - 8} y={26} textAnchor="end" fontSize={15} fontWeight={700} fill={INK}>{r.label}</text>}
             {r.parts.map((p, k) => {
               const px = x;
               x += p.len * u;
               return (
                 <g key={k}>
-                  <rect x={px} y={4} width={p.len * u} height={34} fill={p.q ? SUN : k % 2 ? "#ffe2df" : C1S} stroke={INK} strokeWidth={2} />
-                  <text x={px + (p.len * u) / 2} y={27} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>{p.text}</text>
+                  {p.len > 0 && <rect x={px} y={4} width={p.len * u} height={34} fill={p.q ? SUN : k % 2 ? "#ffe2df" : C1S} stroke={INK} strokeWidth={2} />}
+                  {tiny(p.len) ? (
+                    <text x={px + (p.len * u) / 2} y={56} textAnchor="end" fontSize={13} fontWeight={700} fill={INK}>{p.text}</text>
+                  ) : (
+                    /* せまい 区切りでも はみ出さない 大きさに */
+                    <text x={px + (p.len * u) / 2} y={27} textAnchor="middle" fontSize={Math.min(15, (p.len * u - 6) / Math.max(1, emWidth(p.text)))} fontWeight={700} fill={INK}>{p.text}</text>
+                  )}
                 </g>
               );
             })}

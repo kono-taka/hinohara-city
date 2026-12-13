@@ -38,7 +38,7 @@ const figRep = (f: Figure): string => {
 const playReps = (w: PlayW): string[] => {
   switch (w.k) {
     case "graph": return [w.who ? "カード" : "絵", w.who ? "カードのグラフ" : "絵のグラフ", ...(w.dots ? ["○のグラフ"] : []), ...(w.table ? ["表"] : [])];
-    case "fill": return ["10のわく"];
+    case "fill": case "make10": case "break10": return ["10のわく"];
     case "hissan": case "mul": return ["ひっ算"];
     case "place": return ["位の部屋"];
     case "array": return ["●のならび"];

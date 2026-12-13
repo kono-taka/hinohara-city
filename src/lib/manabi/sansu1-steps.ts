@@ -526,15 +526,18 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "わけて 10を つくる",
         body: [
-          { t: "p", text: "9 + 3。3を 1と 2に わけて、1を 9に あげると 10。10と 2で 12。" },
-          { t: "fig", fig: { k: "make10", a: 9, b: 3 }, caption: "あかい ●を 1こ うつして 10。のこりは 2" },
+          { t: "p", text: "9 + 3。ボタンを おして、1つずつ すすめて みよう。" },
+          { t: "play", w: { k: "make10", a: 9, b: 3 } },
           { t: "eq", text: "9 + 3 = 12" },
         ],
         check: q("9 + 4 =", 13, { fig: { k: "make10", a: 9, b: 4 } }),
       },
       {
         title: "8や 7でも おなじ",
-        body: [{ t: "p", text: "8 + 5 なら、5を 2と 3に わける。8と 2で 10。10と 3で 13。" }],
+        body: [
+          { t: "p", text: "8 + 5 でも、おなじ ように すすめて みよう。" },
+          { t: "play", w: { k: "make10", a: 8, b: 5 } },
+        ],
         check: q("8 + 5 =", 13, { fig: { k: "make10", a: 8, b: 5 } }),
       },
       {
@@ -607,15 +610,18 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "10から とって、のこりを あわせる",
         body: [
-          { t: "p", text: "13 - 9。ばらの 3からは 9を とれない。だから 10の わくから 9を とる。のこった 1と、ばらの 3を あわせて 4。" },
-          { t: "fig", fig: { k: "break10", n: 13, minus: 9 }, caption: "10から 9を とって 1。1と 3で 4" },
+          { t: "p", text: "13 - 9。ボタンを おして、1つずつ すすめて みよう。" },
+          { t: "play", w: { k: "break10", n: 13, minus: 9 } },
           { t: "eq", text: "13 - 9 = 4" },
         ],
         check: q("12 - 9 =", 3, { fig: { k: "break10", n: 12, minus: 9 } }),
       },
       {
         title: "8や 7でも おなじ",
-        body: [{ t: "p", text: "15 - 8 なら、10から 8を とって 2。2と 5で 7。" }],
+        body: [
+          { t: "p", text: "15 - 8 でも、おなじ ように すすめて みよう。" },
+          { t: "play", w: { k: "break10", n: 15, minus: 8 } },
+        ],
         check: q("15 - 8 =", 7, { fig: { k: "break10", n: 15, minus: 8 } }),
       },
       {

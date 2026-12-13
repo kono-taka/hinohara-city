@@ -766,6 +766,118 @@ function Stepper10({ label, value, set, min, max }: { label: string; value: numb
   );
 }
 
+/* ---------- くりあがり・くりさがりを 1つずつ(わける → うつす → あわせる) ---------- */
+const CELL = 40;
+const FW = CELL * 5;
+const GAP = 24;
+function cellXY(frame: number, i: number): [number, number] {
+  return [6 + frame * (FW + GAP) + (i % 5) * CELL + CELL / 2, 6 + Math.floor(i / 5) * CELL + CELL / 2];
+}
+function Frames({ children, labels }: { children: React.ReactNode; labels?: [string, string] }) {
+  const W = 12 + FW * 2 + GAP;
+  const H = 12 + CELL * 2 + (labels ? 34 : 0);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width={W} style={{ maxWidth: "100%", height: "auto", display: "block" }} aria-hidden="true">
+      {[0, 1].map((f) =>
+        Array.from({ length: 10 }, (_, i) => {
+          const [x, y] = cellXY(f, i);
+          return <rect key={`${f}-${i}`} x={x - CELL / 2} y={y - CELL / 2} width={CELL} height={CELL} fill="#fff" stroke={INK} strokeWidth={2} />;
+        }),
+      )}
+      {children}
+      {labels && labels.map((t, f) => (
+        <text key={f} x={6 + f * (FW + GAP) + FW / 2} y={12 + CELL * 2 + 24} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK} className="pl-pop">{t}</text>
+      ))}
+    </svg>
+  );
+}
+const dotStyle = (x: number, y: number, delay = 0): React.CSSProperties => ({
+  transform: `translate(${x}px, ${y}px)`,
+  transition: `transform 650ms cubic-bezier(.22,1,.36,1) ${delay}ms, opacity 300ms ${delay}ms`,
+});
+
+function Make10Play({ a, b }: { a: number; b: number }) {
+  const need = 10 - a;
+  const rest = b - need;
+  const [stage, setStage] = useState(0);
+  const lines: [CharacterId, Face, string][] = [
+    ["harasensei", "normal", `${a}と ${b}。ひだりの わくは あと ${need}で いっぱいに なるね。`],
+    ["noppy", "think", `${b}を ${need}と ${rest}に わけたよ。きいろの わくの ${need}こを うごかそう。`],
+    ["harasensei", "happy", `${need}こ うつしたら、ひだりの わくが いっぱい。10に なった!`],
+    ["hinopon", "happy", `10と ${rest}で ${10 + rest}。${a}\u00a0+\u00a0${b}\u00a0=\u00a0${10 + rest} ぽん!`],
+  ];
+  const btn = [`${b}を ${need}と ${rest}に わける`, `${need}こ うつす`, "あわせて かぞえる"];
+  return (
+    <div className="pl">
+      <Frames labels={stage >= 3 ? ["10", String(rest)] : undefined}>
+        {Array.from({ length: a }, (_, i) => {
+          const [x, y] = cellXY(0, i);
+          return <circle key={`a${i}`} r={14} cx={0} cy={0} fill={C1} stroke={INK} strokeWidth={2} style={dotStyle(x, y)} />;
+        })}
+        {Array.from({ length: b }, (_, i) => {
+          const moving = i < need;
+          // うつす ものは ひだりの わくの あいた ところへ、のこりは 右の わくの はじめに つめる
+          const [x, y] = stage >= 2 ? (moving ? cellXY(0, a + i) : cellXY(1, i - need)) : cellXY(1, i);
+          return (
+            <g key={`b${i}`} style={dotStyle(x, y, moving ? i * 120 : 0)}>
+              {moving && stage === 1 && <circle r={18} fill="none" stroke="#f6c822" strokeWidth={5} className="pl-pop" />}
+              <circle r={14} fill={C2} stroke={INK} strokeWidth={2} />
+            </g>
+          );
+        })}
+      </Frames>
+      <div className="pl-ctrl">
+        {stage < 3 && <button type="button" className="pl-btn wide" onClick={() => setStage((v) => v + 1)}>{btn[stage]}</button>}
+        <button type="button" className="pl-btn wide ghost" onClick={() => setStage(0)} disabled={stage === 0}>はじめから</button>
+      </div>
+      <Line who={lines[stage][0]} face={lines[stage][1]}>{lines[stage][2]}</Line>
+    </div>
+  );
+}
+
+function Break10Play({ n, minus }: { n: number; minus: number }) {
+  const ones = n - 10;
+  const left = 10 - minus;
+  const [stage, setStage] = useState(0);
+  const lines: [CharacterId, Face, string][] = [
+    ["harasensei", "normal", `${n}は 10と ${ones}。${n}\u00a0-\u00a0${minus}を かんがえよう。`],
+    ["noppy", "think", `ばらの ${ones}からは ${minus}を とれないね…。`],
+    ["harasensei", "normal", `だから 10の わくから ${minus}を とる。のこりは ${left}。`],
+    ["hinopon", "happy", `のこった ${left}と ばらの ${ones}を あわせて ${left + ones}。${n}\u00a0-\u00a0${minus}\u00a0=\u00a0${left + ones} ぽん!`],
+  ];
+  const btn = ["ばらから とれる?", `10から ${minus}を とる`, "のこりを あわせる"];
+  return (
+    <div className="pl">
+      <Frames labels={stage >= 3 ? [String(left), String(ones)] : undefined}>
+        {Array.from({ length: 10 }, (_, i) => {
+          const [x, y] = cellXY(0, i);
+          const taken = stage >= 2 && i >= left;
+          return (
+            <g key={`a${i}`} style={dotStyle(x, y)}>
+              <circle r={14} fill={taken ? "#fff" : C1} stroke={INK} strokeWidth={2} strokeDasharray={taken ? "4 3" : undefined} style={{ transition: `fill 250ms ${(i - left) * 110}ms` }} />
+              {taken && <path d="M-9 -9L9 9M9 -9L-9 9" stroke={C2} strokeWidth={3.5} strokeLinecap="round" className="pl-pop" style={{ animationDelay: `${(i - left) * 110}ms` }} />}
+            </g>
+          );
+        })}
+        {Array.from({ length: ones }, (_, i) => {
+          const [x, y] = cellXY(1, i);
+          return (
+            <g key={`b${i}`} style={dotStyle(x, y)}>
+              {stage === 1 && <circle r={18} fill="none" stroke="#f6c822" strokeWidth={5} className="pl-pop" />}
+              <circle r={14} fill={C2} stroke={INK} strokeWidth={2} />
+            </g>
+          );
+        })}
+      </Frames>
+      <div className="pl-ctrl">
+        {stage < 3 && <button type="button" className="pl-btn wide" onClick={() => setStage((v) => v + 1)}>{btn[stage]}</button>}
+        <button type="button" className="pl-btn wide ghost" onClick={() => setStage(0)} disabled={stage === 0}>はじめから</button>
+      </div>
+      <Line who={lines[stage][0]} face={lines[stage][1]}>{lines[stage][2]}</Line>
+    </div>
+  );
+}
+
 export default function Play({ w }: { w: PlayW }) {
   switch (w.k) {
     case "array": return <ArrayPlay a={w.a} b={w.b} max={w.max} />;
@@ -780,6 +892,8 @@ export default function Play({ w }: { w: PlayW }) {
     case "share": return <SharePlay n={w.n} d={w.d} />;
     case "deci": return <DeciPlay max={w.max} />;
     case "circle": return <CirclePlay />;
+    case "make10": return <Make10Play a={w.a} b={w.b} />;
+    case "break10": return <Break10Play n={w.n} minus={w.minus} />;
     case "graph": return <GraphPlay items={w.items} who={w.who} dots={w.dots} table={w.table} />;
     case "shop": return <ShopPlay mode={w.mode} buy={w.buy} sell={w.sell} item={w.item} />;
   }

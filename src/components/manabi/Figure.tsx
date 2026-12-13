@@ -246,7 +246,8 @@ function Clock({ h, m }: { h: number; m: number }) {
 
 function Bars({ items, unit, pick }: { items: { label: string; len: number }[]; unit?: boolean; pick?: Pick }) {
   const u = 26;
-  const lw = 40;
+  // ラベルが 左で 切れない はば(1もじ 18px)
+  const lw = Math.max(40, Math.max(...items.map((i) => [...i.label].length)) * 18 + 14);
   const max = Math.max(...items.map((i) => i.len));
   const w = lw + max * u + 8;
   return (
@@ -391,7 +392,7 @@ function Grid({ items, pick }: { items: { label: string; w: number; h: number }[
       </g>
     );
   });
-  return <svg {...svgProps(x, maxH * c + 40, "ひろさくらべ")}>{nodes}</svg>;
+  return <svg {...svgProps(x, maxH * c + 44, "ひろさくらべ")}>{nodes}</svg>;
 }
 
 function Solid({ kind, x }: { kind: "hako" | "saikoro" | "tsutsu" | "ball"; x: number }) {
@@ -510,26 +511,26 @@ function Frame({ x, cells }: { x: number; cells: number[] }) {
 
 /* くりあがり: a(あお)の わくの すきまに b(さんご)を つめて 10を つくる */
 function Make10({ a, b }: { a: number; b: number }) {
+  // 問題の ようす だけを 見せる(左の わくに a、右の わくに b)。わける・うつすは Play の make10 で 1つずつ
   const fw = 36 * 5;
-  const first = Array.from({ length: 10 }, (_, i) => (i < a ? 1 : i < a + b ? 2 : 0));
-  const rest = Math.max(0, a + b - 10);
-  const second = Array.from({ length: 10 }, (_, i) => (i < rest ? 2 : 0));
+  const first = Array.from({ length: 10 }, (_, i) => (i < a ? 1 : 0));
+  const second = Array.from({ length: 10 }, (_, i) => (i < b ? 2 : 0));
   return (
-    <svg {...svgProps(4 + fw * 2 + 32, 36 * 2 + 10, `${a}と${b}。${b}を${10 - a}と${rest}にわけて、10と${rest}`)}>
+    <svg {...svgProps(4 + fw * 2 + 32, 36 * 2 + 10, `${a}と${b}`)}>
       <Frame x={4} cells={first} />
       <Frame x={4 + fw + 20} cells={second} />
     </svg>
   );
 }
 
-/* くりさがり: 10の まとまりから minus こ とる(のこりと ばらを あわせる) */
-function Break10({ n, minus }: { n: number; minus: number }) {
+/* くりさがり: 問題の ようす(10の まとまりと ばら)。とる ところは Play の break10 で 1つずつ */
+function Break10({ n }: { n: number; minus: number }) {
   const fw = 36 * 5;
   const ones = n - 10;
-  const first = Array.from({ length: 10 }, (_, i) => (i < 10 - minus ? 1 : 3));
+  const first = Array.from({ length: 10 }, () => 1);
   const second = Array.from({ length: 10 }, (_, i) => (i < ones ? 2 : 0));
   return (
-    <svg {...svgProps(4 + fw * 2 + 32, 36 * 2 + 10, `${n}は10と${ones}。10から${minus}をとる`)}>
+    <svg {...svgProps(4 + fw * 2 + 32, 36 * 2 + 10, `${n}は10と${ones}`)}>
       <Frame x={4} cells={first} />
       <Frame x={4 + fw + 20} cells={second} />
     </svg>
