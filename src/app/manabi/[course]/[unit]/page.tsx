@@ -198,7 +198,8 @@ export default async function UnitPage({ params }: { params: Params }) {
         {u.steps && u.steps.length > 0 && (
           <section className="mx-sec mx-kids">
             <SecHead id="steps" icon="practice" title="すこしずつ やって みよう" />
-            <p className="mn-lead">1つずつ すすもう。わからなく なったら、まえの ステップに もどって いいよ。</p>
+            {/* 進め方の 案内は、その 教科の さいしょの 単元だけ(毎回は いらない) */}
+            {u.no === 1 && <p className="mn-lead">{bun("1つずつ すすもう。わからなく なったら、まえの ステップに もどって いいよ。")}</p>}
             <Steps steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check }))} />
           </section>
         )}
