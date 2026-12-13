@@ -747,3 +747,19 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-michi-card .mx-chip { justify-self: start; }
 .mx-mae { margin: 8px 0 0; font-weight: 700; font-size: 15px; opacity: 0.95; }
 .mx-mae a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 大人向けの 欄を 小さく(12/13 たか): とじて いる ときは 1行。くわしい 説明は さらに たたむ */
+.mx-adult-zone:not([open]) { padding: 10px 14px; }
+.mx-adult-zone:not([open]) .mx-adult-tag .ic { width: 32px; height: 32px; border-radius: 10px; }
+.mx-adult-zone:not([open]) .mx-adult-tag .ic svg { width: 20px; height: 20px; }
+.mx-adult-zone:not([open]) .mx-adult-tag b { display: inline; font-size: 15px; }
+.mx-adult-zone:not([open]) .mx-adult-tag small { display: none; }
+.mx-adult-zone:not([open]) .mx-adult-open { width: 32px; height: 32px; }
+.mx-adult-zone .mx-adult-aim b { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 6px; background: var(--mx-adult-bg); font-size: 13px; }
+.mx-adult-zone .mx-adult-note { color: #5a6378; font-size: 14px; }
+.mx-adult-more > summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; align-items: center; gap: 8px; }
+.mx-adult-more > summary::-webkit-details-marker { display: none; }
+.mx-adult-more > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--mx-dur-2); flex: none; }
+.mx-adult-more[open] > summary::before { transform: rotate(45deg); }
+.mx-adult-more > div { margin-top: 10px; }
+.mx-adult-zone .mn-teach .mx-adult-more { padding: 0; margin-top: 12px; background: transparent; }
