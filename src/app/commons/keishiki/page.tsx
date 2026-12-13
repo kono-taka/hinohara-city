@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -29,6 +29,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>申請先から「JPEGで」と言われたのに、手もとの写真がHEICやPNGだった。そんなときに、写真の形式を変えます。何枚でもまとめて変えられます。写真は端末の中で処理し、どこにも送りません。</>} />
       <Keishiki />
+      <Related tool={tool} />
       <Basics
         eyebrow="写真のきほん"
         title="写真の「形式」とは"

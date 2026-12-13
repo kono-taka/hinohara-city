@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics, { StackBar } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -31,6 +31,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>年収と家族のことを入れるだけで、自己負担2,000円で済むふるさと納税の上限の目安がわかります。会社員の方も、自営業・フリーランスの方も使えます。</>} />
       <Furusato />
+      <Related tool={tool} />
       <Basics
         title="ふるさと納税のしくみ"
         lead={<>ふるさと納税は、応援したい市区町村に寄付をすると、寄付した額のうち2,000円をこえる分が、税金から差し引かれるしくみです。名前に「納税」とありますが、手続きとしては寄付です。</>}

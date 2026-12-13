@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics, { StackBar } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -30,6 +30,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>財産のだいたいの合計と家族を入れるだけで、相続税がかかるかどうか、かかるならいくらかの目安がわかります。</>} />
       <Souzoku />
+      <Related tool={tool} />
       <Basics
         title="相続税のしくみ"
         lead={<>相続税は、亡くなった方の財産を受け継いだときにかかる税金です。ただし、財産が「基礎控除」の額までなら、相続税はかからず、申告も要りません。</>}

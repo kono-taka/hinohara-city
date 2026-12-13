@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -29,6 +29,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>申請書類や領収書をスマートフォンで撮り、1つのPDFにまとめます。スキャナーがなくても、オンライン申請にPDFで添付できます。写真は端末の中で処理し、どこにも送りません。</>} />
       <PhotoPdf />
+      <Related tool={tool} />
       <Basics
         eyebrow="PDFのきほん"
         title="PDFで出すと、何がよいか"

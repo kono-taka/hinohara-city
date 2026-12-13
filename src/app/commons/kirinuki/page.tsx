@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -29,6 +29,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>写真に余計なものが写り込んでいる、横向きのまま保存されてしまった。そんなときに、必要な部分だけを切り抜き、向きを直します。写真は端末の中で処理し、どこにも送りません。</>} />
       <Kirinuki />
+      <Related tool={tool} />
       <Basics
         eyebrow="写真のきほん"
         title="切り抜く前に確かめること"

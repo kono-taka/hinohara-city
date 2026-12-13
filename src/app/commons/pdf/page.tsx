@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -29,6 +29,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>申請書と添付書類を1つのPDFにまとめたい、届いたPDFから必要なページだけを出したい。そんなときに使えます。PDFは端末の中で処理し、どこにも送りません。</>} />
       <PdfTool />
+      <Related tool={tool} />
       <Basics
         eyebrow="PDFのきほん"
         title="まとめる・取り出す・分ける"

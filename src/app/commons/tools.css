@@ -167,3 +167,5 @@
 .cm-spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--cm-forest-100, #d6e8e0); border-top-color: var(--cm-forest-500); animation: cm-spin 0.9s linear infinite; }
 @keyframes cm-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cm-spinner { animation-duration: 2.5s; } }
+.cm-drop__drag { font-style: normal; }
+@media (hover: none) { .cm-drop__drag { display: none; } }

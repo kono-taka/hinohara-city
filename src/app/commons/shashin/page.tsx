@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics, { StackBar } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -30,6 +30,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>スマートフォンで撮った写真を、「1MB以下」「200KB以下」など、指定した容量に収まるように小さくします。撮影した場所などの位置情報も消えます。写真は端末の中で処理し、どこにも送りません。</>} />
       <Shashin />
+      <Related tool={tool} />
       <Basics
         eyebrow="写真のきほん"
         title="写真の「大きさ」と「容量」"

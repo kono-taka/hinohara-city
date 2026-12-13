@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -30,6 +30,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>お店のホームページ、イベントの申込ページ、来客用のWi-Fiなどを、スマートフォンのカメラで読み取れるQRコードにします。チラシや店頭の掲示にお使いください。入力した内容は端末の中で扱い、市には送りません。</>} />
       <QrMaker />
+      <Related tool={tool} />
       <Basics
         eyebrow="QRコードのきほん"
         title="QRコードに入っているもの"

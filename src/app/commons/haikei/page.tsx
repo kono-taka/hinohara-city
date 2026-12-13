@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
-import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
@@ -30,6 +30,7 @@ export default function Page() {
       <FaqJsonLd items={faqs} />
       <ToolHead tool={tool} lead={<>商品の写真を白い背景にしたい、チラシに人物だけを切り抜いて載せたい。そんなときに、写真の背景を消します。白い紙に押したはんこやサインの白い部分も消せます。写真は端末の中で処理し、どこにも送りません。</>} />
       <Haikei />
+      <Related tool={tool} />
       <Basics
         eyebrow="写真のきほん"
         title="背景を「透明」にするとは"

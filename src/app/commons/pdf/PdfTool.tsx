@@ -1,4 +1,5 @@
 "use client";
+import { useRevealOnNarrow } from "@/components/commons/useRevealOnNarrow";
 // PDFをまとめる・分ける。読み込み・書き出しは、すべてこの端末のブラウザの中で行う（市には送らない）
 import { useEffect, useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -87,8 +88,10 @@ export default function PdfTool() {
   const ready = s.mode === "merge" ? docs.filter((d) => !d.error).length >= 2 : !!one && !one.error && (s.mode === "each" || !!parsed?.pages.length);
   const label = s.mode === "merge" ? `${docs.filter((d) => !d.error).length}つのPDFを1つにまとめる` : s.mode === "pick" ? "指定したページを取り出す" : `${one?.pages ?? 0}ページを1ページずつに分ける`;
 
+  const previewRef = useRevealOnNarrow<HTMLDivElement>(docs.length);
+
   return (
-    <div className="cm-app"><div className="cm-tool">
+    <div className="cm-app"><div className="cm-tool" data-steps>
       <div className="cm-tool__form">
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">すること</h2></div>
@@ -110,13 +113,13 @@ export default function PdfTool() {
               <input type="file" accept="application/pdf,.pdf" multiple={multi} className="cm-visually-hidden" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
               <Icon name="pdf" />
               <b>PDFをえらぶ</b>
-              <span>{multi ? "ここにドラッグしても入れられます。いくつでもまとめて選べます。" : "ここにドラッグしても入れられます。1つ選んでください。"}</span>
+              <span><i className="cm-drop__drag">ここにドラッグしても入れられます。</i>{multi ? "いくつでもまとめて選べます。" : "1つ選んでください。"}</span>
             </label>
             <p className="cm-note" style={{ marginTop: 12 }}>PDFはこの端末の中で処理し、市やほかの場所には送りません。</p>
           </div>
         </section>
       </div>
-      <div className="cm-tool__preview">
+      <div className="cm-tool__preview" ref={previewRef}>
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">{multi ? "まとめる順番" : "えらんだPDF"}</h2></div>
           <div className="cm-card__body">

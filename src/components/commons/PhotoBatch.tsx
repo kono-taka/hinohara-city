@@ -111,7 +111,7 @@ export function PhotoDrop({ onFiles, title = "写真をえらぶ", accept = "ima
           <input type="file" accept={accept} multiple className="cm-visually-hidden" onChange={(e) => { if (e.target.files) onFiles(e.target.files); e.target.value = ""; }} />
           <Icon name="photo" />
           <b>{title}</b>
-          <span>ここにドラッグしても入れられます。何枚でもまとめて選べます。</span>
+          <span><i className="cm-drop__drag">ここにドラッグしても入れられます。</i>何枚でもまとめて選べます。</span>
         </label>
         <p className="cm-note" style={{ marginTop: 12 }}>写真はこの端末の中で処理し、市やほかの場所には送りません。</p>
       </div>

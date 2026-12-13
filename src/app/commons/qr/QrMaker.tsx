@@ -58,7 +58,7 @@ export default function QrMaker() {
   }
 
   return (
-    <div className="cm-app"><div className="cm-tool">
+    <div className="cm-app"><div className="cm-tool" data-steps>
       <div className="cm-tool__form">
         <section className="cm-card">
           <div className="cm-card__head"><h2 className="cm-card__title">QRコードにするもの</h2></div>

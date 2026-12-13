@@ -740,3 +740,42 @@ a.cm-toolcard:hover .cm-toolcard__go .cm-icon { transform: translateX(4px); }
 .cm .cm-flow__item small { font-size: 12.5px; color: var(--cm-ink-3); margin-top: 2px; }
 .cm .cm-flow__item.is-strong { background: var(--cm-forest-50); box-shadow: inset 0 0 0 1.5px var(--cm-forest-500); }
 .cm .cm-flow__item + .cm-flow__item::before { content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--cm-ink-3); font-size: 15px; }
+
+/* ツールのページ: スマートフォンで、すぐ使い始められるように頭を詰める */
+.cm-crumb-back { display: none; }
+@media (max-width: 560px) {
+  .cm-toolhead { padding: 20px 0 20px; }
+  .cm-toolhead .cm-crumb { display: none; }
+  .cm-crumb-back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--cm-ink-2); text-decoration: none; padding: 6px 0; }
+  .cm-crumb-back .cm-icon { width: 16px; height: 16px; transform: scaleX(-1); }
+  .cm-toolhead__row { flex-direction: row; align-items: center; gap: 12px; margin-top: 12px; }
+  .cm-toolhead__row .cm-icon-tile--lg { width: 48px; height: 48px; border-radius: 14px; flex: none; }
+  .cm-toolhead__row .cm-icon-tile--lg .cm-icon { width: 24px; height: 24px; }
+  .cm-toolhead h1 { font-size: 24px; }
+  .cm-toolhead .cm-lead { margin-top: 12px; font-size: 15px; line-height: 1.8; }
+  .cm-toolhead .cm-badges { flex-wrap: nowrap; overflow-x: auto; margin: 14px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
+  .cm-toolhead .cm-badges::-webkit-scrollbar { display: none; }
+  .cm-toolhead .cm-badge { flex: none; }
+}
+
+/* 手順の番号（1 → 2 → 3 の順に使うツール） */
+.cm-tool[data-steps] { counter-reset: cm-step; }
+.cm-tool[data-steps] .cm-card__title { display: flex; align-items: center; gap: 10px; }
+.cm-tool[data-steps] .cm-card__title::before {
+  counter-increment: cm-step; content: counter(cm-step);
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cm-forest-500); color: #fff; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.cm-tool__preview { scroll-margin-top: 80px; }
+
+/* つづけて使えるツール */
+.cm-related__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.cm-related__list a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--cm-r-lg, 18px); background: var(--cm-surface); border: 1px solid var(--cm-line); text-decoration: none; color: inherit; transition: border-color var(--cm-dur-quick, 200ms), transform var(--cm-dur-quick, 200ms); }
+.cm-related__list a:hover { border-color: var(--cm-forest-500); transform: translateY(-1px); }
+.cm-related__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cm-related__text b { font-size: 15.5px; }
+.cm-related__text small { font-size: 13px; color: var(--cm-ink-2); line-height: 1.6; }
+.cm-related__go { flex: none; width: 18px; height: 18px; color: var(--cm-ink-3); }
+.cm-related__more { margin-top: 16px; }
+.cm-related__more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--cm-accent); text-decoration: none; }
+.cm-related__more .cm-icon { width: 16px; height: 16px; }
