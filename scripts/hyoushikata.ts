@@ -28,6 +28,7 @@ const FIG: Record<string, string> = {
   bars: "テープ", tape: "テープ図",
   line: "数の線", clock: "時計", grid: "方眼", tiles: "いろ板", parts: "絵",
   table: "表", bargraph: "ぼうグラフ", frac: "分数の図", rect: "方眼", angle: "角",
+  linegraph: "おれ線グラフ", lines: "2本の直線",
 };
 const figRep = (f: Figure): string => {
   if (f.k === "graph") return f.pic ? "絵のグラフ" : "○のグラフ";
@@ -42,6 +43,7 @@ const playReps = (w: PlayW): string[] => {
     case "fill": case "make10": case "break10": return ["10のわく"];
     case "hissan": case "mul": return ["ひっ算"];
     case "place": return ["位の部屋"];
+    case "protractor": return ["角"];
     case "array": return ["●のならび"];
     case "frac": return ["分数の図"];
     case "deci": return ["テープ"];
