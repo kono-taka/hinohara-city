@@ -3,7 +3,7 @@ import type { CharacterId, Face } from "@/lib/hinopon/art";
 import { Illust, type IllustName } from "./Illust";
 
 const CHARS = ["hinopon", "noppy", "harasensei", "kurumisensei"] as const;
-const NAMES: Record<string, string> = { hinopon: "ひのぽん", noppy: "のっぴー", harasensei: "はら先生", kurumisensei: "くるみ先生" };
+const NAMES: Record<string, string> = { hinopon: "ひのぽん", noppy: "のっぴー", harasensei: "はら先生{せんせい}", kurumisensei: "くるみ先生{せんせい}" };
 /** なかまなら その なまえ(ふきだしの 下に 出す) */
 export const charName = (name: string) => NAMES[name];
 

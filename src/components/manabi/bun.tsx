@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { wordGrade } from "@/lib/manabi/kanji-grade-map";
 
 /*
  * 分かち書きの 文を、空白と 句読点・かぎかっこの ところでだけ 折り返す。
@@ -24,7 +25,7 @@ function ruby(text: string): ReactNode {
   let last = 0;
   for (const m of text.matchAll(RUBY)) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    out.push(<ruby key={m.index}>{m[1]}<rt>{m[2]}</rt></ruby>);
+    out.push(<ruby key={m.index} data-k={wordGrade(m[1])}>{m[1]}<rt>{m[2]}</rt></ruby>);
     last = m.index + m[0].length;
   }
   out.push(text.slice(last));
