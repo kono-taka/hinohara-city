@@ -3,6 +3,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics, { StackBar } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
+import { GuideLinks } from "@/components/commons/Guide";
 import { commonsTool } from "@/lib/commons";
 import Furusato from "./Furusato";
 
@@ -52,6 +53,7 @@ export default function Page() {
         ]}
         note={<>日野原市にお住まいの方が日野原市に寄付した場合も税金は差し引かれますが、お礼の品はお送りしていません。市外の方からの寄付は<a href="/furusato">日野原市のふるさと納税</a>のページでご案内しています。</>}
       />
+      <GuideLinks tool="furusato" />
       <Talk id="furusato" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>

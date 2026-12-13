@@ -8,7 +8,7 @@
 //   住民税の基礎控除: 43万円（2,400万円超は29・15・0万円）。住民税の給与所得控除の最低額も令和9年度分から74万円
 //   所得税の税率: 5〜45%の7段階、復興特別所得税は所得税額の2.1%
 //   住民税の所得割: 10%。調整控除あり
-//   社会保険料: 会社員の目安として、健康保険5.0%（40〜64歳は介護保険を足して5.8%）、厚生年金9.15%（月65万円が上限）、雇用保険0.55%
+//   社会保険料: 会社員の目安として、健康保険5.0%（40〜64歳は介護保険を足して5.8%）、厚生年金9.15%（月65万円が上限）、雇用保険0.5%（令和8年度・一般の事業）
 //
 // あくまで目安。実際の額は、住む市区町村・加入する健康保険・ほかの控除（医療費・生命保険・住宅ローンなど）で変わる。
 
@@ -53,7 +53,7 @@ export function basicDeductionResident(totalIncome: number): number {
 export function socialInsurance(income: number, age40to64: boolean): number {
   const health = income * (age40to64 ? 0.058 : 0.05);
   const pension = Math.min(income, 650_000 * 12) * 0.0915;
-  const employment = income * 0.0055;
+  const employment = income * 0.005;
   return Math.round(health + pension + employment);
 }
 

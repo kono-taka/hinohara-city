@@ -3,6 +3,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics, { StackBar } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
+import { GuideLinks } from "@/components/commons/Guide";
 import { commonsTool } from "@/lib/commons";
 import Souzoku from "./Souzoku";
 
@@ -51,6 +52,7 @@ export default function Page() {
         ]}
         note={<>相続税の税率（10〜55%）や、配偶者の税を軽くする特例は、上の計算に入っています。実際の申告は、税務署や税理士にご相談ください。</>}
       />
+      <GuideLinks tool="souzoku" />
       <Talk id="souzoku" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>

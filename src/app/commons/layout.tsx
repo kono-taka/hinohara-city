@@ -5,6 +5,7 @@ import Brand from "@/components/commons/Logo";
 import Motion from "@/components/commons/Motion";
 import { COMMONS, TOOLS, categoryPath, visibleCategories } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
+import { GUIDES, guidePath } from "@/lib/commons-guides";
 import "./commons.css";
 import "./tools.css";
 
@@ -39,6 +40,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
           <nav className="cm-header__nav" aria-label="ひのはらコモンズ">
             <Link href="/commons#tools">ツール</Link>
             <Link href="/commons#categories" className="cm-hide-sm">さがす</Link>
+            <Link href="/commons/shikumi" className="cm-hide-sm">制度のしくみ</Link>
             <Link href="/commons#about" className="cm-hide-sm">このページについて</Link>
             <Link href="/commons/design" className="cm-hide-sm">デザイン</Link>
             <Link href="/">日野原市</Link>
@@ -65,6 +67,10 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
               <div className="cm-footer__title">困りごとからさがす</div>
               <ul>
                 {visibleCategories().map((c) => <li key={c.slug}><Link href={categoryPath(c.slug)}>{c.title}</Link></li>)}
+              </ul>
+              <div className="cm-footer__title" style={{ marginTop: 20 }}>制度のしくみ</div>
+              <ul>
+                {GUIDES.map((g) => <li key={g.slug}><Link href={guidePath(g.slug)}>{g.short}</Link></li>)}
               </ul>
             </div>
             <div>

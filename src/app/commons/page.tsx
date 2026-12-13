@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon, { type IconName } from "@/components/commons/Icon";
 import Talk from "@/components/commons/Talk";
 import ToolCard from "@/components/commons/ToolCard";
+import { GUIDES, guidePath } from "@/lib/commons-guides";
 import { COMMONS, TOOLS, UPCOMING, categoryPath, toolsIn, visibleCategories } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 
@@ -130,6 +131,25 @@ export default function CommonsHome() {
               );
             })}
           </div>
+        </section>
+
+        <section className="cm-section" id="shikumi" style={{ scrollMarginTop: 64 }}>
+          <div className="cm-section__head" data-reveal>
+            <span className="cm-eyebrow">制度を知る</span>
+            <h2 className="cm-h2">制度のしくみ</h2>
+            <p className="cm-lead">計算の前に、そもそもどういう決まりなのかを知りたい方へ。ことばを1つずつ説明しながら、順を追ってまとめています。</p>
+          </div>
+          <ul className="cm-guide-list" data-reveal>
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <Link href={guidePath(g.slug)}>
+                  <span className={`cm-icon-tile cm-tone-${g.tone}`}><Icon name={g.icon} /></span>
+                  <span className="cm-guide-list__text"><b>{g.title}</b><small>{g.desc}</small></span>
+                  <Icon name="arrow" className="cm-related__go" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="cm-section" id="about" style={{ scrollMarginTop: 64 }}>

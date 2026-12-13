@@ -3,6 +3,7 @@ import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Basics, { Flow } from "@/components/commons/Basics";
 import Talk from "@/components/commons/Talk";
+import { GuideLinks } from "@/components/commons/Guide";
 import { commonsTool } from "@/lib/commons";
 import Tedori from "./Tedori";
 
@@ -50,6 +51,7 @@ export default function Page() {
         ]}
         note={<>会社員と自営業では、もうけの数え方や、納め方がちがいます。上の計算は、働き方に合わせて計算しています。くわしくは下の「よくあるご質問」をご覧ください。</>}
       />
+      <GuideLinks tool="tedori" />
       <Talk id="tedori" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>
