@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 };
 
 const promises: { icon: IconName; tone: string; title: string; body: string }[] = [
-  { icon: "tag", tone: "life", title: "ずっと無料", body: "広告も、有料プランへの誘いもありません。市の事業として、無料で提供し続けます。" },
+  { icon: "tag", tone: "life", title: "無料で使える", body: "広告も、有料プランへの誘いもありません。だれでも無料で使えます。" },
   { icon: "bolt", tone: "work", title: "登録なしで、すぐ", body: "名前もメールアドレスも聞きません。ページを開いたら、そのまま使えます。" },
   { icon: "lock", tone: "money", title: "入力は端末の中だけ", body: "入れた内容は市に送られず、あなたの端末のブラウザの中にだけ保存されます。" },
-  { icon: "hall", tone: "safe", title: "市が責任を持つ", body: "日野原市がつくり、確かめ、直し続けます。困ったときの相談先もはっきりしています。" },
+  { icon: "hall", tone: "safe", title: "安心して使えるように", body: "日野原市がつくり、公開の前に確かめています。使いやすくなるよう、少しずつ直していきます。" },
 ];
 
 const ideas = [
   { title: "ソフトウェアは、安くなった。", body: "AIの進歩で、便利なソフトウェアはだれでもつくれる時代になりました。でも、自分でつくる人はまだ多くありません。多くの人は、安くて信頼できる「既製品」を使い続けます。" },
-  { title: "だから、公共がつくる。", body: "図書館が本を、公共のジムが運動の場をみんなに開いてきたように、暮らしに必要な道具も、質と信頼を市が担保して、だれにでも開きます。" },
+  { title: "だから、公共がつくる。", body: "図書館が本を、公共のジムが運動の場をみんなに開いてきたように、暮らしに必要な道具も、市がていねいにつくって、だれにでも開きます。" },
   { title: "古くならない道具を。", body: "家計、書類づくり、お金の見通し。流行を追わなくても、ずっと役に立つ道具だけを選んで、ていねいに育てていきます。" },
 ];
 
@@ -105,7 +105,7 @@ export default function CommonsHome() {
       </section>
 
       <div className="cm-container">
-        <section className="cm-promises" aria-label="ひのはらコモンズの約束" data-reveal>
+        <section className="cm-promises" aria-label="ひのはらコモンズの特長" data-reveal>
           {promises.map((p) => (
             <div className="cm-promise" key={p.title}>
               <span className={`cm-icon-tile cm-icon-tile--sm cm-tone-${p.tone}`}><Icon name={p.icon} /></span>
