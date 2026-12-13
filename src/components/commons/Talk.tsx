@@ -16,9 +16,11 @@ export default function Talk({ id, title = "ひのぽんと、くるみ先生の
           const c = byId(l.who);
           return (
             <li key={i} className={`cm-talk__line cm-talk__line--${l.who === "kurumisensei" ? "teacher" : "asker"}`} data-reveal style={{ "--i": i } as CSSProperties}>
-              <Character id={l.who} face={l.face} size={64} motion={i === 0 ? "tilt" : "idle"} label="" className="cm-talk__avatar" />
-              <div className="cm-talk__bubble">
+              <span className="cm-talk__who">
+                <Character id={l.who} face={l.face} size={64} motion={i === 0 ? "tilt" : "idle"} label="" className="cm-talk__avatar" />
                 <span className="cm-talk__name">{c.name}</span>
+              </span>
+              <div className="cm-talk__bubble">
                 <p>{l.text}</p>
               </div>
             </li>
