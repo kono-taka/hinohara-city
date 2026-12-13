@@ -1,0 +1,57 @@
+/*
+ * ひのはら まなび(Web教科書)の見た目。すべて .mn の中だけに効かせる。
+ * 1年生が読むので、字は大きく、行間は広く、押す場所は大きくする。
+ */
+.mn { --mn-c: #1a6e5a; --mn-c2: #e08a3c; --mn-weak: #e7f2ee; color: #222; }
+.mn-lead { font-size: 14px; line-height: 1.9; }
+.mn-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; background: var(--mn-weak); color: var(--mn-c); font-weight: bold; margin-right: 6px; }
+.mn-badge.trial { background: #fdebd9; color: #a3561c; }
+
+.mn-units { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.mn-units a { display: flex; gap: 12px; align-items: center; border: 2px solid var(--mn-c); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: #222; background: #fff; }
+.mn-units a:hover { background: var(--mn-weak); }
+.mn-no { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--mn-c); color: #fff; font-weight: bold; display: grid; place-items: center; font-size: 16px; }
+.mn-units .t { font-size: 18px; font-weight: bold; }
+.mn-units .s { font-size: 12px; color: #666; }
+
+.mn-unit h1 { font-size: 28px; }
+.mn-sec { margin: 28px 0; }
+.mn-sec > h2 { font-size: 20px; border-left: 6px solid var(--mn-c); padding: 2px 0 2px 10px; margin: 0 0 12px; }
+.mn-kids p, .mn-kids .mn-ex-q { font-size: 20px; line-height: 1.9; letter-spacing: 0.04em; }
+.mn-fig { margin: 10px 0; overflow-x: auto; }
+.mn-cap { font-size: 16px; color: #555; margin: 2px 0 14px; }
+.mn-key { font-size: 20px; line-height: 1.8; background: var(--mn-weak); border: 2px solid var(--mn-c); border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-weight: bold; }
+.mn-key::before { content: "たいせつ "; color: var(--mn-c); font-size: 14px; margin-right: 4px; }
+.mn-eq { font-size: 34px; font-weight: bold; letter-spacing: 0.08em; margin: 10px 0; font-family: "Helvetica Neue", Arial, sans-serif; }
+
+.mn-practice { padding-left: 0; list-style: none; counter-reset: ex; display: grid; gap: 14px; }
+.mn-ex { counter-increment: ex; border: 1px solid #ddd; border-radius: 10px; padding: 12px 14px 12px 52px; position: relative; background: #fff; }
+.mn-ex::before { content: counter(ex); position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: #eee; display: grid; place-items: center; font-weight: bold; }
+.mn-ex.ok { border-color: var(--mn-c); background: #f6fbf9; }
+.mn-ex.ok::before { background: var(--mn-c); color: #fff; }
+.mn-answer { display: flex; gap: 8px; margin-top: 8px; }
+.mn-answer input { width: 96px; font-size: 24px; padding: 6px 10px; border: 2px solid #999; border-radius: 8px; text-align: center; }
+.mn-answer button, .mn-choice { font-size: 18px; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--mn-c); background: #fff; color: var(--mn-c); font-weight: bold; cursor: pointer; min-height: 44px; }
+.mn-answer button { background: var(--mn-c); color: #fff; }
+.mn-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mn-choice.picked { background: var(--mn-weak); }
+.mn-res { margin-top: 8px; font-size: 18px; font-weight: bold; }
+.mn-res.ok { color: var(--mn-c); }
+.mn-res.ng { color: #a3561c; }
+.mn-score { font-size: 18px; font-weight: bold; color: var(--mn-c); }
+
+.mn-adult { background: #fafafa; border: 1px solid #e3e3e3; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.9; }
+.mn-adult h2 { font-size: 16px; margin: 0 0 6px; }
+.mn-adult ul { margin: 4px 0 0; padding-left: 20px; }
+.mn-kurashi { border: 2px dashed var(--mn-c2); border-radius: 10px; padding: 12px 16px; font-size: 18px; line-height: 1.8; }
+.mn-kurashi strong { color: #a3561c; font-size: 14px; display: block; }
+.mn-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 24px 0; font-size: 16px; }
+.mn-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mn-table th, .mn-table td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+.mn-table th { background: var(--mn-weak); }
+
+@media (max-width: 600px) {
+  .mn-unit h1 { font-size: 24px; }
+  .mn-kids p, .mn-kids .mn-ex-q, .mn-key { font-size: 18px; }
+  .mn-eq { font-size: 28px; }
+}
