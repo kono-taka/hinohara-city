@@ -38,7 +38,7 @@ export default function LifeplanPage() {
         <a className="cm-btn cm-btn--primary cm-btn--lg" href={src.url} target="_blank" rel="noopener noreferrer">
           ライフプラン試算を始める<Icon name="external" />
         </a>
-        <span className="cm-note">顧問が運営するサイトが新しいタブで開きます（ほかのツールと同じく登録不要）</span>
+        <span className="cm-note">HINOHARAHIRO のサイトが新しいタブで開きます（登録は要りません）</span>
       </div>
 
       <Talk id="lifeplan" />
@@ -64,13 +64,13 @@ export default function LifeplanPage() {
           <div className="cm-card__head"><h2 className="cm-card__title">このツールについて</h2></div>
           <div className="cm-card__body">
             <p className="cm-muted" style={{ fontSize: 15.5 }}>
-              市の無料ウェブツールのひとつとして、{ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターをご案内しています。市では複製を作らず、顧問のサイトで公開されているものをそのままご案内しているので、どちらから開いても計算も機能も同じです。
+              市の無料ウェブツールのひとつとして、{ADVISOR.title}の <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a> が公開しているシミュレーターをご案内しています。市では複製を作らず、HINOHARAHIRO のサイトで公開されているものをそのままご案内しています。
             </p>
             <dl className="cm-kv">
               <dt>公開している人</dt><dd>{ADVISOR.name}（{ADVISOR.title}）</dd>
               <dt>開く場所</dt><dd><a href={src.url} target="_blank" rel="noopener noreferrer">{host}</a></dd>
               <dt>料金・登録</dt><dd>無料・登録不要</dd>
-              <dt>入力した内容</dt><dd>お使いの端末のブラウザの中だけに保存され、市にも顧問にも送られません。送られるのは、使った人数を数えるための「1人ふえた」という合図だけです。</dd>
+              <dt>入力した内容</dt><dd>お使いの端末のブラウザの中だけに保存され、市にも HINOHARAHIRO にも送られません。送られるのは、使った人数を数えるための「1人ふえた」という合図だけです。</dd>
             </dl>
             <p className="cm-note" style={{ marginTop: 16 }}>
               試算の結果は一般的な目安にもとづく概算で、将来を保証するものではありません。保険や投資の判断に迷うときは、専門家にご相談ください。
