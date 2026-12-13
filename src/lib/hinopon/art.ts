@@ -205,7 +205,7 @@ function face(face: Face, eye: string, f: FaceAt, cheek: [number, number, number
     brows(face, eye, f),
     mouthOverride ?? mouth(face, eye, f.mx, f.my),
     faceExtras(face, f),
-    mark && face !== "angry" ? `<g class="hp-mark" transform="translate(${f.lx - 13} ${f.y - 19})">${markSvg(mark)}</g>` : "",
+    mark && face !== "angry" ? `<g transform="translate(${f.lx - 13} ${f.y - 19})"><g class="hp-mark">${markSvg(mark)}</g></g>` : "",
   ].join("");
 }
 
@@ -226,8 +226,6 @@ function hinopon(f: Face, { ink, eye }: Opt) {
     `<ellipse cx="18.6" cy="43.4" rx="3.4" ry="2.2" fill="${c.body}" ${s}/>`,
     `<ellipse cx="29.4" cy="43.4" rx="3.4" ry="2.2" fill="${c.body}" ${s}/>`,
     // うで(左はあいさつで少し上げる)
-    `<path class="hp-arm-l" d="M12.6 30.4C9.6 29.4 7.2 31.6 8.2 34.2C9 36 11.4 36 12.6 34.6Z" fill="${c.body}" ${s}/>`,
-    `<path class="hp-arm-r" d="M35.4 30.4C38.4 29.4 40.8 31.6 39.8 34.2C39 36 36.6 36 35.4 34.6Z" fill="${c.body}" ${s}/>`,
     // からだ(ぽんなわびわ。頭とからだがひとつづき)
     `<path d="M24 7.4C33.2 7.4 38.8 13 38.8 20.6C38.8 25.4 37 28.4 35.8 30.6C36.8 32.4 37 35.6 36.4 38.6C35.8 41.6 31.6 42.6 24 42.6S12.2 41.6 11.6 38.6C11 35.6 11.2 32.4 12.2 30.6C11 28.4 9.2 25.4 9.2 20.6C9.2 13 14.8 7.4 24 7.4Z" fill="${c.body}" ${s}/>`,
     // パンツ(もよう入り)
@@ -237,6 +235,8 @@ function hinopon(f: Face, { ink, eye }: Opt) {
     `<path d="M11.6 26.6C17.6 30 30.4 30 36.4 26.6L35.6 31C29.8 34 18.2 34 12.4 31Z" fill="${c.scarf}" ${stroke(ink, 1.8)}/>`,
     `<path d="M23.2 32.4L19.4 36.6L23.8 35.4ZM24.8 32.4L28.6 36.6L24.2 35.4Z" fill="${c.scarf}" ${stroke(ink, 1.6)}/>`,
     `<circle cx="24" cy="32.2" r="2" fill="${c.scarf}" ${stroke(ink, 1.6)}/>`,
+    `<g class="hp-arm-l"><path d="M13.4 30.2C9.8 29 7.2 31.4 8.2 34.2C9 36.2 11.8 36.4 13.2 34.6" fill="${c.body}" ${s}/></g>`,
+    `<g class="hp-arm-r"><path d="M34.6 30.2C38.2 29 40.8 31.4 39.8 34.2C39 36.2 36.2 36.4 34.8 34.6" fill="${c.body}" ${s}/></g>`,
     // へたと葉っぱ
     `<path d="M22.9 8.6L24 2.8L26.4 3.2L25.6 8.8Z" fill="${c.stem}" ${stroke(ink, 1.8)}/>`,
     `<g class="hp-leaf"><path d="M25.6 4.2C28.6 0 35.6 -0.4 39.4 3.4C36.6 8.6 29.6 9.4 25.6 4.2Z" fill="${c.leaf}" ${stroke(ink, 2)}/><path d="M27.6 4.4C31 4.2 34.4 3.6 37.6 3.2" fill="none" stroke="${c.leafVein}" stroke-width="1" stroke-linecap="round"/></g>`,
@@ -256,8 +256,8 @@ function noppy(f: Face, { ink, eye }: Opt) {
     `<ellipse cx="19.4" cy="43.2" rx="2.7" ry="1.7" fill="${c.shoe}" ${s}/>`,
     `<ellipse cx="28.6" cy="43.2" rx="2.7" ry="1.7" fill="${c.shoe}" ${s}/>`,
     // うで(左は手をふる)
-    `<ellipse class="hp-arm-l" cx="15" cy="29.8" rx="2" ry="3.4" transform="rotate(-38 15 29.8)" fill="${c.body}" ${s}/>`,
-    `<ellipse class="hp-arm-r" cx="32.6" cy="34.6" rx="2" ry="3.2" transform="rotate(-28 32.6 34.6)" fill="${c.body}" ${s}/>`,
+    `<g class="hp-arm-l"><ellipse cx="15" cy="29.8" rx="2" ry="3.4" transform="rotate(-38 15 29.8)" fill="${c.body}" ${s}/></g>`,
+    `<g class="hp-arm-r"><ellipse cx="32.6" cy="34.6" rx="2" ry="3.2" transform="rotate(-28 32.6 34.6)" fill="${c.body}" ${s}/></g>`,
     // からだ(頭より ずっと小さい たまご形)
     `<path d="M24 27.6C28.8 27.6 31.2 31 31.2 34.6C31.2 37.8 28.6 39.6 24 39.6S16.8 37.8 16.8 34.6C16.8 31 19.2 27.6 24 27.6Z" fill="${c.body}" ${s}/>`,
     `<ellipse cx="24" cy="35.2" rx="3.6" ry="2.9" fill="${c.belly}"/>`,
@@ -299,7 +299,8 @@ function harasensei(f: Face, { ink, eye }: Opt) {
     `<circle cx="29.5" cy="22" r="5" fill="#fff" ${stroke(ink, 2)}/>`,
     `<path d="M23.5 21.5h1" ${stroke(ink, 2)}/>`,
     face(f, eye, { lx: 18.5, rx: 29.5, y: 22.3, r: 2.1, mx: 24, my: 28, browGap: 7.4 }, [12.6, 35.4, 27.4], beak),
-    `<g class="hp-wing"><path d="M10 30c-2 2-2 6 1 8M38 30c2 2 2 6-1 8" fill="none" ${s}/></g>`,
+    `<g class="hp-arm-l"><path d="M10 30c-2 2-2 6 1 8" fill="none" ${s}/></g>`,
+    `<g class="hp-arm-r"><path d="M38 30c2 2 2 6-1 8" fill="none" ${s}/></g>`,
   ].join("");
 }
 
@@ -318,8 +319,8 @@ function kurumisensei(f: Face, { ink, eye }: Opt) {
     // くるみを持つ手
     `<circle cx="22" cy="35.4" r="2.9" fill="#b07a44" ${stroke(ink, 1.8)}/>`,
     `<path d="M22 33v4.8" stroke="${ink}" stroke-width="1.1" stroke-linecap="round"/>`,
-    `<ellipse cx="18.2" cy="36" rx="1.9" ry="1.6" fill="${c.body}" ${stroke(ink, 1.8)}/>`,
-    `<ellipse cx="25.8" cy="36" rx="1.9" ry="1.6" fill="${c.body}" ${stroke(ink, 1.8)}/>`,
+    `<g class="hp-arm-l"><ellipse cx="18.2" cy="36" rx="1.9" ry="1.6" fill="${c.body}" ${stroke(ink, 1.8)}/></g>`,
+    `<g class="hp-arm-r"><ellipse cx="25.8" cy="36" rx="1.9" ry="1.6" fill="${c.body}" ${stroke(ink, 1.8)}/></g>`,
     // みみ
     `<path d="M12.8 13.8C11.2 10.2 11.6 6.6 13.6 5C16.2 5.8 18.6 8.2 19.8 10.6Z" fill="${c.body}" ${s}/><path d="M13.6 5L12.6 2.6M13.6 5L15 2.8" fill="none" ${stroke(ink, 1.6)}/>`,
     `<path d="M31.2 13.8C32.8 10.2 32.4 6.6 30.4 5C27.8 5.8 25.4 8.2 24.2 10.6Z" fill="${c.body}" ${s}/><path d="M30.4 5L31.4 2.6M30.4 5L29 2.8" fill="none" ${stroke(ink, 1.6)}/>`,
