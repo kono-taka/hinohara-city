@@ -153,6 +153,7 @@ export default async function UnitPage({ params }: { params: Params }) {
     ["intro", L.intro],
     ...(u.steps?.length ? ([["steps", "ステップ"]] as [string, string][]) : []),
     ["learn", L.learn],
+    ...(u.wake ? ([["wake", "どこで つかう?"]] as [string, string][]) : []),
     ...(u.game && !gameFirst ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
     ...(u.practice.length ? ([["practice", L.practice]] as [string, string][]) : []),
     ...(u.think ? ([["think", "なぜ?"]] as [string, string][]) : []),
@@ -211,6 +212,24 @@ export default async function UnitPage({ params }: { params: Params }) {
           <SecHead id="learn" icon="book" title={u.steps?.length ? "まとめ" : L.learn} />
           <Blocks blocks={u.learn} />
         </section>
+
+        {u.wake && (
+          <section className="mx-sec mx-kids">
+            <SecHead id="wake" icon="idea" title="どこで つかう?" />
+            <ul className="mn-wake">
+              {u.wake.scenes.map((s, i) => (
+                <li key={i} className="mx-reveal" style={{ ["--i" as string]: i }}>
+                  <span className="ic"><Illust name={s.icon} size={56} /></span>
+                  <span>{bun(s.text)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mn-say mn-wow">
+              <span className="who"><Who name={u.wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(u.wake.who ?? "harasensei"))}</small></span>
+              <p>{bun(u.wake.wow)}</p>
+            </div>
+          </section>
+        )}
 
         {u.game && !gameFirst && (
           <section className="mx-sec mx-kids">
