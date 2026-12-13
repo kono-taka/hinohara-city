@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
+import { Illust } from "@/components/manabi/Illust";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 import type { PlayW } from "@/lib/manabi/types";
 
@@ -301,6 +302,99 @@ function HidePlay({ n, show }: { n: number; show: number }) {
   );
 }
 
+/* ---------- お店(3つの力: お金) ---------- */
+/*
+ * shiire: 「しいれる」→「売る」を 1つずつ おして、品物と お金が どちら向きに 動くかを 見る。
+ *         もうけ(引き算)は まだ 出さない。はらった お金と もらった お金を ならべるだけ。
+ * mouke:  しいれた ねだんと 売る ねだんを 10円ずつ かえる。売る ねだんの テープの うち、
+ *         しいれた ぶんを のぞいた のこりが もうけ。売る ねだんは しいれた ねだんより 下げない
+ *         (「そん」は まだ 習って いないので 出さない)。
+ */
+function ShopPlay({ mode, buy, sell, item = "りんご" }: { mode: "shiire" | "mouke"; buy: number; sell: number; item?: string }) {
+  return mode === "shiire" ? <ShiirePlay buy={buy} sell={sell} item={item} /> : <MoukePlay buy={buy} sell={sell} item={item} />;
+}
+
+function ShiirePlay({ buy, sell, item }: { buy: number; sell: number; item: string }) {
+  const [step, setStep] = useState(0); // 0=まだ 1=しいれた 2=売った
+  const who = [
+    { name: "農家", icon: "tree" as const },
+    { name: "お店", icon: "s-okane" as const },
+    { name: "買う人", icon: "girl" as const },
+  ];
+  const at = step === 0 ? 0 : step === 1 ? 1 : 2; // りんごのいる場所
+  return (
+    <div className="pl">
+      <div className="pl-shop" role="img" aria-label={step === 0 ? `${item}は農家にある` : step === 1 ? `お店が ${buy}円はらって ${item}をしいれた` : `買う人が ${sell}円はらって ${item}を買った`}>
+        {who.map((w, i) => (
+          <div key={w.name} className={`pl-shop-who${i === 1 ? " shop" : ""}`}>
+            <span className="pl-shop-ic"><Illust name={w.icon} size={44} /></span>
+            <b>{w.name}</b>
+            <span className="pl-shop-item">{at === i && <span className="pl-pop"><Illust name="apple" size={34} /></span>}</span>
+          </div>
+        ))}
+        <div className={`pl-shop-lane a${step >= 1 ? " on" : ""}`}><span className="goods">{item} →</span><span className="money">← {buy}円</span></div>
+        <div className={`pl-shop-lane b${step >= 2 ? " on" : ""}`}><span className="goods">{item} →</span><span className="money">← {sell}円</span></div>
+      </div>
+      <div className="pl-ctrl">
+        {step === 0 && <button type="button" className="pl-btn wide" onClick={() => setStep(1)}>しいれる</button>}
+        {step === 1 && <button type="button" className="pl-btn wide" onClick={() => setStep(2)}>売る</button>}
+        {step === 2 && <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)}>はじめから</button>}
+      </div>
+      {step === 0 && <Line who="harasensei">お店のたなはからっぽ。売る{item}がないね。「しいれる」をおしてみよう。</Line>}
+      {step === 1 && <Line who="harasensei">お店は農家に{buy}円はらって、{item}を先に買ってきた。これを「しいれる」というよ。</Line>}
+      {step === 2 && <Line who="noppy" face="surprise">お店は{buy}円はらって、{sell}円もらった! もらったお金のほうが多いね。</Line>}
+    </div>
+  );
+}
+
+function MoukePlay({ buy: b0, sell: s0, item }: { buy: number; sell: number; item: string }) {
+  const [buy, setBuyRaw] = useState(b0);
+  const [sell, setSellRaw] = useState(s0);
+  const setBuy = (n: number) => { setBuyRaw(n); if (sell < n) setSellRaw(n); };
+  const setSell = (n: number) => setSellRaw(Math.max(n, buy));
+  const max = 200;
+  const mouke = sell - buy;
+  const pct = (n: number) => `${(n / max) * 100}%`;
+  return (
+    <div className="pl">
+      <div className="pl-tape" role="img" aria-label={`売るねだん ${sell}円のうち、しいれたぶん ${buy}円、もうけ ${mouke}円`}>
+        <div className="pl-tape-row">
+          <small>売るねだん</small>
+          <div className="pl-tape-bar">
+            <span className="buy" style={{ width: pct(buy) }}>{buy >= 30 && `${buy}円`}</span>
+            <span className="gain" style={{ width: pct(mouke) }}>{mouke >= 30 && `${mouke}円`}</span>
+          </div>
+        </div>
+        <div className="pl-tape-key"><span className="buy" />しいれたぶん<span className="gain" />もうけ</div>
+      </div>
+      <p className="pl-eq"><b>{sell} − {buy} = {mouke}</b></p>
+      <p className="pl-sub">{item}1このもうけは{mouke}円</p>
+      <div className="pl-ctrl">
+        <Stepper10 label="しいれたねだん" value={buy} set={setBuy} min={10} max={max - 10} />
+        <Stepper10 label="売るねだん" value={sell} set={setSell} min={buy} max={max} />
+      </div>
+      {mouke === 0 ? (
+        <Line who="noppy" face="worried">しいれたねだんとおなじで売ると、もうけは0円。お店の人はこまるね。</Line>
+      ) : (
+        <Line who="harasensei">売るねだんからしいれたねだんをひいたのこりが、もうけだよ。</Line>
+      )}
+    </div>
+  );
+}
+
+function Stepper10({ label, value, set, min, max }: { label: string; value: number; set: (n: number) => void; min: number; max: number }) {
+  return (
+    <div className="pl-step col">
+      <span>{label}</span>
+      <span className="row">
+      <button type="button" className="pl-btn" aria-label={`${label}を 10円下げる`} onClick={() => set(Math.max(min, value - 10))} disabled={value <= min}>−</button>
+      <b>{value}円</b>
+      <button type="button" className="pl-btn" aria-label={`${label}を 10円上げる`} onClick={() => set(Math.min(max, value + 10))} disabled={value >= max}>+</button>
+      </span>
+    </div>
+  );
+}
+
 export default function Play({ w }: { w: PlayW }) {
   switch (w.k) {
     case "array": return <ArrayPlay a={w.a} b={w.b} max={w.max} />;
@@ -310,5 +404,6 @@ export default function Play({ w }: { w: PlayW }) {
     case "measure": return <MeasurePlay mm={w.mm} />;
     case "split": return <SplitPlay n={w.n} />;
     case "hide": return <HidePlay n={w.n} show={w.show} />;
+    case "shop": return <ShopPlay mode={w.mode} buy={w.buy} sell={w.sell} item={w.item} />;
   }
 }

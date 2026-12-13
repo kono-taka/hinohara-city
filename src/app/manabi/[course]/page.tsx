@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ course: s
   if (!c) return {};
   return {
     title: `${c.grade}ねん ${c.subjectKana}`,
-    description: `小学${c.grade}年生の${c.subject}を、だれでも無料で学べるWeb教科書。学習指導要領にそった全${c.units.length}単元。`,
+    description: `小学${c.grade}年生の${c.subject}を、だれでも無料で学べるWeb教科書。${c.extra ? `日野原市独自の学び。全${c.units.length}単元。` : `学習指導要領にそった全${c.units.length}単元。`}`,
   };
 }
 
@@ -92,14 +92,20 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         })}
 
         <section className="mx-sec mx-reveal">
-          <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={32} /></span><h2 style={{ fontSize: 22 }}>おうちのかた・先生へ: 学習指導要領との対応</h2></div>
+          <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={32} /></span><h2 style={{ fontSize: 22 }}>{c.extra ? "おうちのかた・先生へ: 単元表と土台の教科とのつながり" : "おうちのかた・先生へ: 学習指導要領との対応"}</h2></div>
           <div className="mx-adult">
+            {c.extra ? (
+              <p>
+                「3つの力」は、学習指導要領どおりの教科の上に日野原市が足す独自の学びです。1つの単元で教える新しい考え方は1つだけにし、前の単元と、土台の教科でそれまでに習ったことだけで学べる順に並べています。単元の並びと、何年生に置くかの根拠は、市の「3つの力 カリキュラム案」にまとめています。
+              </p>
+            ) : (
             <p>
               小学校学習指導要領(平成29年告示){c.csTitle}の内容に対応させています(内容は要約です。正式な文言は文部科学省の原文をご確認ください)。単元の時数は市のめやすで、合計{total}単位時間(標準授業時数{c.standardHours}単位時間)です。
             </p>
+            )}
             <div style={{ overflowX: "auto" }}>
               <table className="mx-table">
-                <thead><tr><th>指導要領の内容(要約)</th><th>扱う単元</th></tr></thead>
+                <thead><tr><th>{c.extra ? "単元表の考え方・土台の教科" : "指導要領の内容(要約)"}</th><th>扱う単元</th></tr></thead>
                 <tbody>
                   {Object.entries(c.cs).map(([code, text]) => {
                     const us = c.units.filter((u) => u.cs.includes(code));
