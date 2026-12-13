@@ -6,6 +6,7 @@ import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
 import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
 import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
+import TalkIcon from "./TalkIcon";
 import Burst from "./Burst";
 import Figure, { pickValues } from "./Figure";
 import { Speak } from "./Speak";
@@ -271,7 +272,7 @@ export function ExItem({
       )}
       {s.miss > 0 && s.result !== "ok" && (
         <div className="mn-help" aria-live="polite">
-          <p className="mn-help-h"><CharacterIcon id="harasensei" face="think" size={40} label="" /><span>ヒント: {bun(hintFor(ex, help ?? ex.fig))}</span></p>
+          <p className="mn-help-h"><TalkIcon id="harasensei" face="think" size={40} /><span>ヒント: {bun(hintFor(ex, help ?? ex.fig))}</span></p>
           {showHelpFig && <div className="mn-fig"><Figure fig={help} /></div>}
           {s.miss >= 2 &&
             (s.shown ? (
