@@ -132,18 +132,18 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "fig", fig: { k: "groups", parts: [3, 2] }, caption: "3と 2" },
           { t: "fig", fig: { k: "groups", parts: [4, 1] }, caption: "4と 1" },
         ],
-        check: q("5は 4と いくつ?", 1, { fig: { k: "groups", parts: [4, 1] }, hint: "赤{あか}い ●を 数{かぞ}えて みよう。" }),
+        check: q("ぜんぶで 5こ。青{あお}い ●は 4こ。赤{あか}い ●は なんこ?", 1, { fig: { k: "groups", parts: [4, 1] }, hint: "赤{あか}い ●を 数{かぞ}えて みよう。" }),
       },
       {
         title: "かくれた ●を かぞえる",
         body: [
           { t: "say", who: "noppy", face: "think", text: "ぜんぶで 6こ。でも 4こしか 見{み}えないよ。のこりは どこ?" },
           { t: "play", w: { k: "hide", n: 6, show: 4 } },
-          { t: "p", text: "これからは、はこの 中{なか}に かくれた ●を、てんてんの ○で 書{か}くよ。" },
-          { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "6は 4と 2" },
-          { t: "say", who: "harasensei", text: "ほうほう、てんてんの ○を ゆびで さして 数{かぞ}えよう。" },
+          { t: "p", text: "これからは、かくれた ●を、はこで かこんだ 赤{あか}い ●で 書{か}くよ。見{み}えて いる ●は うすく するね。" },
+          { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "はこの 中{なか}の 赤{あか}い ●が かくれた 2こ。6は 4と 2" },
+          { t: "say", who: "harasensei", text: "ほうほう、はこの 中{なか}の 赤{あか}い ●を ゆびで さして 数{かぞ}えよう。" },
         ],
-        check: q("7は 5と いくつ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
+        check: q("ぜんぶで 7こ。みえて いるのは 5こ。かくれて いるのは なんこ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
       },
       {
         title: "10の わくを いっぱいに する",
@@ -163,7 +163,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "say", who: "harasensei", text: "空{あ}いて いる ますを かぞえれば、あと いくつかが 分{わ}かるよ。" },
           { t: "key", text: "10に なる くみあわせ: 1と9、2と8、3と7、4と6、5と5。" },
         ],
-        check: q("●が 6こ。あと いくつで 10こ?", 4, { fig: { k: "tenframe", n: 6 }, hint: "空{あ}いて いる ますを 数{かぞ}えよう。" }),
+        check: q("●が 6こ。あと いくつで 10こ?", 4, { fig: { k: "tenframe", n: 6, focus: "empty" }, hint: "空{あ}いて いる ますを 数{かぞ}えよう。" }),
       },
       {
         title: "ずを みないで いえるかな",
@@ -268,12 +268,12 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         check: q("7 - 3 =", 4, { fig: { k: "take", n: 7, minus: 3 } }),
       },
       {
-        title: "「いくつと いくつ」で かんがえる",
+        title: "おおきい 数{かず}でも おなじ",
         body: [
-          { t: "p", text: "8 - 5 は「8は 5と いくつ?」と 同{おな}じ。たんげん 3の かくれた ○を おもいだそう。" },
-          { t: "fig", fig: { k: "parts", n: 8, show: 5 }, caption: "8は 5と 3。だから 8 - 5 = 3" },
+          { t: "p", text: "8こから 5こ とる。とった 5こに ×を つける。×の ついて いない ●を 数{かぞ}えよう。" },
+          { t: "fig", fig: { k: "take", n: 8, minus: 5 }, caption: "×の ついて いない ●は 3こ。8 - 5 = 3" },
         ],
-        check: q("9 - 6 =", 3, { fig: { k: "parts", n: 9, show: 6 } }),
+        check: q("9 - 6 =", 3, { fig: { k: "take", n: 9, minus: 6 } }),
       },
       {
         title: "「ちがいは」は むすんで あまり",
@@ -293,7 +293,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       flow: [
         "おはじきを実際に取る(手で隠す・横へどける)動作から始めます。画面では×が「取ったもの」です。",
         "式は動作のあと。「-」は「とる」しるしだと子どもの言葉で言わせます。",
-        "単元3の「いくつといくつ」につなげます。「8-5は、8は5といくつ?と同じだね」と声をかけると、ひき算が新しいことではなくなります。",
+        "取る数が大きくなっても、×をつけて残りを数える同じやり方で解けることを確かめます。「いくつといくつ」とのつながりは、ひき算に慣れてから大人が話題にする程度にします。",
         "「ちがい」は、取るのではなく線で結んで余りを見ます。「のこり」との違いを動作で比べさせます。",
       ],
       stuck: [
@@ -522,10 +522,10 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "あと いくつで 10?",
         body: [
-          { t: "fig", fig: { k: "tenframe", n: 9 }, caption: "9は あと 1で 10" },
-          { t: "p", text: "たんげん 3で 習{なら}った「9と 1で 10」が ここで やくに たつよ。" },
+          { t: "fig", fig: { k: "tenframe", n: 9, focus: "empty" }, caption: "9は あと 1で 10" },
+          { t: "p", text: "あいて いる ますを 数{かぞ}えると、あと いくつで 10か わかる。" },
         ],
-        check: q("●が 8こ。あと いくつで 10こ?", 2, { fig: { k: "tenframe", n: 8 }, hint: "空{あ}いて いる ますを 数{かぞ}えよう。" }),
+        check: q("●が 8こ。あと いくつで 10こ?", 2, { fig: { k: "tenframe", n: 8, focus: "empty" }, hint: "空{あ}いて いる ますを 数{かぞ}えよう。" }),
       },
       {
         title: "わけて 10を つくる",
@@ -601,12 +601,12 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "13は 10と 3",
         body: [{ t: "fig", fig: { k: "tenframe", n: 13 }, caption: "13は 10と 3" }],
-        check: q("14は 10と いくつ?", 4, { fig: { k: "tenframe", n: 14 } }),
+        check: q("●が 14こ。いっぱいの わくの ほかに なんこ?", 4, { fig: { k: "tenframe", n: 14, focus: "rest" } }),
       },
       {
         title: "10から とる",
         body: [
-          { t: "p", text: "10 - 7 は、10の わくから 7こ とった のこり。たんげん 3の「7と 3で 10」を おもいだすと、すぐ 3と 分{わ}かるよ。" },
+          { t: "p", text: "10 - 7 は、10の わくから 7こ とった のこり。×の ついて いない ●を 数{かぞ}えよう。" },
           { t: "fig", fig: { k: "take", n: 10, minus: 7 } },
         ],
         check: q("10 - 8 =", 2, { fig: { k: "take", n: 10, minus: 8 } }),

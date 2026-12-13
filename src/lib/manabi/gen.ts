@@ -321,12 +321,12 @@ const ikutsu: Maker[] = [
     }
     const n = lv === 1 ? int(r, 3, 6) : int(r, 5, 9);
     const a = int(r, 1, n - 1);
-    return eq(`${n}は ${a}と いくつ?`, n - a);
+    return eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。かくれて いるのは なんこ?`, n - a);
   },
   (r) => {
     const n = int(r, 4, 9);
     const a = int(r, 1, n - 1);
-    return eq(`${n}は ${a}と いくつ?`, n - a);
+    return eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。かくれて いるのは なんこ?`, n - a);
   },
   (r) => {
     // かくれて いる かず: ふくろに いくつ はいって いるか
@@ -408,7 +408,7 @@ const kazu20: Maker[] = [
   },
   (r) => {
     const k = int(r, 1, 9);
-    return chance(r, 0.5) ? eq(`10と ${k}で いくつ?`, 10 + k) : eq(`${10 + k}は 10と いくつ?`, k);
+    return chance(r, 0.5) ? eq(`10と ${k}で いくつ?`, 10 + k) : eq(`●が ${10 + k}こ。いっぱいの わくの ほかに なんこ?`, k, { k: "tenframe", n: 10 + k, focus: "rest" });
   },
   (r) => {
     const from = int(r, 6, 10);
