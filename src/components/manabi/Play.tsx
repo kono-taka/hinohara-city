@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 import type { PlayW } from "@/lib/manabi/types";
+import { bun } from "./bun";
 
 /*
  * さわって ためす 図(Webだから できる 表し方)。
@@ -21,7 +22,7 @@ function Line({ who, face = "normal", children }: { who: CharacterId; face?: Fac
   return (
     <p className="pl-say" aria-live="polite">
       <CharacterIcon id={who} face={face} size={40} label="" />
-      <span>{children}</span>
+      <span>{typeof children === "string" ? bun(children) : children}</span>
     </p>
   );
 }

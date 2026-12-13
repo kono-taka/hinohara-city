@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Who, { charName } from "@/components/manabi/Who";
+import { bun } from "@/components/manabi/bun";
 import Play from "@/components/manabi/Play";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
@@ -34,7 +35,7 @@ function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
   return (
     <div className="mn-fig-item">
       <div className="mn-fig"><Figure fig={b.fig} /></div>
-      {b.caption && <p className="mn-cap">{b.caption}</p>}
+      {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
     </div>
   );
 }
@@ -44,11 +45,11 @@ function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
  */
 function Dot({ text }: { text: string }) {
   const parts = text.split(/(あおい ●|あかい ●)/);
-  if (parts.length === 1) return <>{text}</>;
+  if (parts.length === 1) return <>{bun(text)}</>;
   return (
     <>
       {parts.map((t, i) =>
-        t === "あおい ●" ? <span key={i}>あおい <span className="mn-dot b">●</span></span> : t === "あかい ●" ? <span key={i}>あかい <span className="mn-dot r">●</span></span> : t,
+        t === "あおい ●" ? <span key={i}>あおい <span className="mn-dot b">●</span></span> : t === "あかい ●" ? <span key={i}>あかい <span className="mn-dot r">●</span></span> : <span key={i}>{bun(t)}</span>,
       )}
     </>
   );
@@ -83,7 +84,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
       out.push(
         <figure key={i} className="mn-play mx-reveal">
           <Play w={b.w} />
-          {b.caption && <figcaption className="mn-cap">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
         </figure>,
       );
     else if (b.t === "story")
@@ -93,7 +94,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             {b.title && <h3>{b.title}</h3>}
             <Speak text={[b.title, ...b.lines].filter(Boolean).join("。")} />
           </header>
-          {b.lines.map((l, j) => <p key={j}>{l}</p>)}
+          {b.lines.map((l, j) => <p key={j}>{bun(l)}</p>)}
           {b.by && <p className="by">{b.by}</p>}
         </article>,
       );
@@ -101,7 +102,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
       out.push(
         <div key={i} className="mx-reveal">
           <Chars chars={b.chars} />
-          {b.caption && <p className="mn-cap">{b.caption}</p>}
+          {b.caption && <p className="mn-cap">{bun(b.caption)}</p>}
         </div>,
       );
     else if (b.t === "try")
@@ -156,7 +157,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   ];
 
   return (
-    <main className={`mx-s-${c.key}`}>
+    <main className={`mx-s-${c.key}${c.grade >= 3 ? " mx-kanji" : ""}`}>
       <section className="mx-hero mx-unit-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />

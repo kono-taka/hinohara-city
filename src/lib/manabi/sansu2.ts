@@ -141,7 +141,7 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "25は 10が 2つと 5。32は 10が 3つと 2。" },
           { t: "fig", fig: { k: "place", cols: ["十の位", "一の位"], digits: ["2", "5"] } },
         ],
-        check: q("32は 10が いくつと ばらが 2?", 3, { fig: { k: "tens", tens: 3, ones: 2 } }),
+        check: q("32は、10の たばが いくつと ばらが 2こ? たばの 数を 書こう", 3, { fig: { k: "tens", tens: 3, ones: 2 } }),
       },
       {
         title: "位を そろえて たてに 書く",
@@ -216,15 +216,15 @@ const units: Unit[] = [
       {
         title: "たし算で たしかめる",
         body: [
-          { t: "say", who: "harasensei", text: "こたえ + ひく数 = ひかれる数 に なれば せいかい。" },
+          { t: "say", who: "harasensei", text: "こたえに、ひいた 数を たして みよう。はじめの 数に もどれば せいかい。" },
           { t: "eq", text: "52 - 27 = 25 → 25 + 27 = 52" },
         ],
         check: ch("63 - 28 = 35 の たしかめは どれ?", "35 + 28", ["35 + 28", "35 - 28", "63 + 28"]),
       },
     ],
     learn: [
-      { t: "key", text: "ひき算の ひっ算も 位を そろえて 一の位から。ひけない ときは 十の位から 1 くり下げる。" },
-      { t: "key", text: "こたえに ひく数を たすと、ひかれる数に なる(たし算で たしかめ)。" },
+      { t: "key", text: "ひき算の ひっ算も 位を そろえて 一の位から。ひけない ときは 十の位から 10 かりる。" },
+      { t: "key", text: "こたえに ひいた 数を たすと、はじめの 数に もどる(たし算で たしかめ)。" },
       { t: "say", who: "hinopon", face: "happy", text: "ひけない ときは、となりから かりれば いいんだぽん。" },
     ],
     practice: [
@@ -284,11 +284,20 @@ const units: Unit[] = [
         ],
         check: q("4cm7mm は 何mm?", 47),
       },
+      {
+        title: "長さを たす",
+        body: [
+          { t: "say", who: "noppy", face: "think", text: "3cm5mmの テープに 2cmの テープを つなぐと、何cm何mmかな。" },
+          { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 35, text: "3cm5mm" }, { len: 20, text: "2cm" }] }], total: "?" } },
+          { t: "say", who: "harasensei", text: "cmは cmどうし、mmは mmどうしで たそう。3cm + 2cm = 5cm、mmは 5mmの まま。" },
+          { t: "key", text: "3cm5mm + 2cm = 5cm5mm" },
+        ],
+        check: ch("4cm2mm + 3cm = ?", "7cm2mm", ["7cm2mm", "4cm5mm", "7cm5mm"]),
+      },
     ],
     learn: [
       { t: "key", text: "長さの たんい: 1cm = 10mm。ものさしの 小さな めもりが 1mm。" },
       { t: "p", text: "長さは おなじ たんいどうしで たしたり ひいたり できる。3cm5mm + 2cm = 5cm5mm。" },
-      { t: "p", text: "まっすぐな 線を「直線」と いう。ものさしを しっかり おさえて ひこう。" },
       { t: "say", who: "hinopon", face: "happy", text: "ものさしが あれば、だれが はかっても おなじ 長さに なるぽん!" },
     ],
     practice: [
@@ -348,10 +357,27 @@ const units: Unit[] = [
         ],
         check: q("▲の 数は いくつ?", 700, { fig: { k: "scale", from: 0, to: 1000, step: 100, every: 1, marks: [700] }, hint: "1めもりは 100。0から 100、200…と かぞえよう。" }),
       },
+      {
+        title: "大きさを くらべる(>・<)",
+        body: [
+          { t: "say", who: "noppy", face: "think", text: "523と 498、どっちが 大きいかな。8や 9が ある 498かな?" },
+          { t: "say", who: "harasensei", text: "くらべるのは 百の位から。5と 4で、523の ほうが 大きい。" },
+          { t: "p", text: "大きい ほうに 口を ひらいた しるしで 書くよ。523 > 498(523は 498より 大きい)。" },
+        ],
+        check: ch("にあう しるしを えらぼう: 367 □ 376", "<", [">", "<"], { hint: "百の位は どちらも 3。つぎは 十の位を くらべよう。" }),
+      },
+      {
+        title: "10の いくつぶん",
+        body: [
+          { t: "say", who: "harasensei", text: "450は 10の たばが いくつ? 100は 10の たば 10こ。400で 40こ、50で 5こ。ぜんぶで 45こ。" },
+          { t: "fig", fig: { k: "place", cols: ["百の位", "十の位", "一の位"], digits: ["4", "5", "0"] } },
+        ],
+        check: q("300は 10の たばが いくつ?", 30, { hint: "100は 10の たば 10こ。100が 3こだと?" }),
+      },
     ],
     learn: [
       { t: "key", text: "10が 10こで 100、100が 10こで 1000。" },
-      { t: "key", text: "数の 大きさは、大きい 位から くらべる。>、< の しるしで あらわす(大きい ほうに ひらく)。" },
+      { t: "key", text: "数の 大きさは、大きい 位から くらべる。>、< の しるしは 大きい ほうに ひらく。" },
       { t: "p", text: "450は 10が 45こ。10を 1つの まとまりと 見ると けいさんが らくに なる。" },
       { t: "say", who: "hinopon", face: "happy", text: "10が 10こで 100。まとめると 大きな 数も よめるぽん!" },
     ],
@@ -413,6 +439,15 @@ const units: Unit[] = [
           { t: "key", text: "1L = 1000mL、1dL = 100mL" },
         ],
         check: q("1dL は 何mL?", 100),
+      },
+      {
+        title: "かさを たす",
+        body: [
+          { t: "say", who: "noppy", face: "think", text: "1L3dLの お茶に、5dL たすと どれだけかな。" },
+          { t: "say", who: "harasensei", text: "Lは Lどうし、dLは dLどうし。3dL + 5dL = 8dL。だから 1L8dL。" },
+          { t: "key", text: "1L3dL + 5dL = 1L8dL" },
+        ],
+        check: ch("2L4dL + 3dL = ?", "2L7dL", ["2L7dL", "5L4dL", "2L1dL"]),
       },
     ],
     learn: [
@@ -576,12 +611,27 @@ const units: Unit[] = [
     ],
     steps: [
       {
+        title: "直線",
+        body: [
+          { t: "say", who: "harasensei", text: "ものさしを つかって ひいた、まっすぐな 線を「直線」と いう。" },
+          { t: "p", text: "ものさしを 手で しっかり おさえて、点から 点まで ひこう。" },
+        ],
+        check: ch("まっすぐな 線を なんと いう?", "直線", ["直線", "まる", "かど"]),
+      },
+      {
         title: "三角形と 四角形",
         body: [
           { t: "say", who: "harasensei", text: "3本の 直線で かこまれた 形を 三角形、4本の 直線で かこまれた 形を 四角形と いう。" },
-          { t: "p", text: "まわりの 直線を「へん」、かどの 点を「ちょう点」と いう。" },
         ],
         check: ch("三角形を タッチしよう", "三角形", ["三角形", "四角形", "円"], { fig: { k: "shapes", items: ["shikaku", "sankaku", "en"] } }),
+      },
+      {
+        title: "へんと ちょう点",
+        body: [
+          { t: "say", who: "harasensei", text: "まわりの 直線を「へん」、かどの 点を「ちょう点」と いう。" },
+          { t: "fig", fig: { k: "shapes", items: ["shikaku"] } },
+        ],
+        check: q("四角形の ちょう点は いくつ?", 4, { fig: { k: "shapes", items: ["shikaku"] }, hint: "かどを 1つずつ ゆびで さして かぞえよう。" }),
       },
       {
         title: "直角",
@@ -589,7 +639,7 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "紙を 2回 おって できる かどの 形を「直角」と いう。" },
           { t: "fig", fig: { k: "angle", deg: 90 } },
         ],
-        check: q("四角形の ちょう点は いくつ?", 4),
+        check: ch("紙を 2回 おって できる かどの 形を なんと いう?", "直角", ["直角", "ちょう点", "へん"]),
       },
       {
         title: "長方形・正方形・直角三角形",
@@ -647,7 +697,7 @@ const units: Unit[] = [
         body: [
           { t: "say", who: "harasensei", text: "1さらに 3こずつ、4さらぶん。3の 4つぶんを、3 × 4 と 書く。" },
           { t: "eq", text: "3 × 4 = 12" },
-          { t: "p", text: "かける 数の 前は「1つぶんの 数」、うしろは「いくつぶん」。" },
+          { t: "p", text: "×の 前は「1つぶんの 数」、うしろは「いくつぶん」。" },
         ],
         check: q("2こずつ 5さらぶん。しきは 2 × 5。こたえは?", 10, { fig: { k: "array", rows: 5, cols: 2 } }),
       },
@@ -659,9 +709,9 @@ const units: Unit[] = [
         check: q("5 × 3 =", 15, { fig: { k: "array", rows: 3, cols: 5 }, hint: "5 + 5 + 5 を 計算しよう。" }),
       },
       {
-        title: "かける 数が 1 ふえると",
+        title: "いくつぶんが 1 ふえると",
         body: [
-          { t: "say", who: "harasensei", text: "4 × 3 = 12。4 × 4 は、それより 4 ふえて 16。かける 数が 1 ふえると、こたえは かけられる 数だけ ふえる。" },
+          { t: "say", who: "harasensei", text: "4 × 3 = 12。4 × 4 は、それより 4 ふえて 16。いくつぶんが 1 ふえると、こたえは 1つぶんの 数だけ ふえる。" },
           { t: "fig", fig: { k: "array", rows: 4, cols: 4, mark: 3 }, caption: "4 × 3 に 1れつ たすと 4 × 4" },
         ],
         check: q("4 × 6 = 24。では 4 × 7 =", 28),
@@ -669,7 +719,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "key", text: "1つぶんの 数 × いくつぶん = ぜんぶの 数" },
-      { t: "key", text: "かける 数が 1 ふえると、こたえは かけられる 数だけ ふえる。" },
+      { t: "key", text: "いくつぶんが 1 ふえると、こたえは 1つぶんの 数だけ ふえる。" },
       { t: "p", text: "2のだん: 2、4、6、8、10、12、14、16、18。5のだん: 5、10、15、20、25、30、35、40、45。" },
       { t: "say", who: "hinopon", face: "happy", text: "九九は「〜ずつ」の「いくつぶん」。いみが わかれば わすれても つくれるぽん!" },
     ],
@@ -711,7 +761,7 @@ const units: Unit[] = [
         title: "かけ算の きまりを つかう",
         body: [
           { t: "say", who: "harasensei", text: "6 × 4 と 4 × 6 は、図を よこに すると おなじ。こたえも おなじ 24。" },
-          { t: "key", text: "かけられる 数と かける 数を 入れかえても、こたえは おなじ。" },
+          { t: "key", text: "×の 前と うしろの 数を 入れかえても、こたえは おなじ。" },
         ],
         check: q("7 × 3 は 3 × 7 と おなじ。こたえは?", 21),
       },
@@ -724,7 +774,7 @@ const units: Unit[] = [
         check: q("8 × 6 = 5 × 6 + 3 × 6。こたえは?", 48),
       },
       {
-        title: "1のだん・0の かけ算",
+        title: "1のだん",
         body: [
           { t: "say", who: "harasensei", text: "1 × 5 は 1の 5つぶんで 5。" },
         ],
@@ -733,7 +783,6 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "key", text: "入れかえても こたえは おなじ(3 × 7 = 7 × 3)。わけて たしても もとめられる。" },
-      { t: "p", text: "九九の ひょうを 見ると、ほかにも きまりが 見つかるよ。" },
       { t: "say", who: "hinopon", face: "happy", text: "わすれても、知って いる だんから つくれるぽん!" },
     ],
     practice: [mul(6, 3), mul(7, 4), mul(8, 5), mul(9, 6), mul(6, 7), mul(7, 8), mul(8, 9), mul(9, 9), mul(1, 7),
@@ -890,9 +939,10 @@ const units: Unit[] = [
       {
         title: "ぜんぶを もとめるか、ぶぶんを もとめるか",
         body: [
-          { t: "key", text: "ぜんぶを もとめる → たし算。ぶぶんを もとめる → ひき算。" },
+          { t: "say", who: "noppy", face: "surprise", text: "「つかった」と 書いて あったら、いつも ひき算かな?" },
+          { t: "say", who: "harasensei", text: "テープ図に して みよう。もとめる ? が テープ ぜんぶなら たし算、テープの 一部なら ひき算。" },
         ],
-        check: ch("ぶぶんを もとめる とき、つかうのは?", "ひき算", ["たし算", "ひき算"]),
+        check: q("えんぴつが 何本か ありました。5本 つかったので、のこりが 12本に なりました。はじめは 何本?", 17, { fig: { k: "tape", rows: [{ parts: [{ len: 5, text: "つかった 5本" }, { len: 12, text: "のこり 12本" }] }], total: "はじめ ?" }, hint: "「つかった」でも、もとめるのは ぜんぶ(はじめ)。テープを ぜんぶ あわせよう。" }),
       },
     ],
     learn: [
@@ -1003,7 +1053,7 @@ const units: Unit[] = [
         body: [
           { t: "say", who: "harasensei", text: "むかいあう 面は おなじ 形。さいころの 形は 6つの 面が ぜんぶ 正方形。" },
         ],
-        check: q("はこの ちょう点は いくつ?", 8),
+        check: ch("さいころの 形の 面を タッチしよう", "正方形", ["正方形", "長方形", "三角形"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei", "sankaku"] } }),
       },
     ],
     learn: [

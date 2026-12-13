@@ -154,7 +154,7 @@ const kuku = (dans: number[]): Maker => (r, lv) => {
 };
 const kukuNext: Maker = (r) => {
   const a = int(r, 2, 9), b = int(r, 2, 8);
-  return eq(`${a} × ${b} = ${a * b}。では ${a} × ${b + 1} =`, a * (b + 1), { hint: `かける 数が 1 ふえると、こたえは ${a} ふえる。` });
+  return eq(`${a} × ${b} = ${a * b}。では ${a} × ${b + 1} =`, a * (b + 1), { hint: `いくつぶんが 1 ふえると、こたえは ${a} ふえる。` });
 };
 const kukuSwap: Maker = (r) => {
   const a = int(r, 6, 9), b = int(r, 2, 5);

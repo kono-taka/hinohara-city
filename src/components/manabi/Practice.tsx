@@ -1,5 +1,6 @@
 "use client";
 
+import { bun } from "./bun";
 import { Fragment, useEffect, useState } from "react";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
@@ -174,7 +175,7 @@ export function ExItem({
         e.currentTarget.querySelector<HTMLInputElement>(".mn-answer input")?.focus();
       }}
     >
-      <div className="mn-ex-q">{ex.q}</div>
+      <div className="mn-ex-q">{bun(ex.q)}</div>
       {tap ? (
         <div className="mn-fig mn-tap">
           <Figure fig={tap} pick={{ value: s.value || null, on: check, result: s.result === "ok" || s.result === "ng" ? s.result : null }} />
