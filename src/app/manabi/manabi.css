@@ -272,6 +272,10 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
 .mn-choice { font: inherit; font-weight: 900; font-size: 18px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); cursor: pointer; box-shadow: inset 0 -3px 0 var(--mx-line); transition: transform var(--mx-dur-2) var(--mx-ease-spring), border-color var(--mx-dur-2), background var(--mx-dur-2); }
 .mn-choice:hover { border-color: var(--mx-subj); transform: translateY(-2px); }
 .mn-choice:active { transform: translateY(1px) scale(0.97); box-shadow: none; }
+.mn-more { margin-top: var(--mx-sp-5, 20px); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.mn-more-btn { font: inherit; font-weight: 900; font-size: 17px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--mx-subj); color: #fff; cursor: pointer; box-shadow: var(--mx-sh-1); transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mn-more-btn:hover { transform: translateY(-2px); }
+.mn-more-btn:active { transform: translateY(1px) scale(0.97); }
 .mn-choice.picked { background: var(--mx-subj-soft); border-color: var(--mx-subj); box-shadow: inset 0 -3px 0 var(--mx-subj); }
 .mn-res { margin-top: var(--mx-sp-3); font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 8px; animation: mx-rise var(--mx-dur-3) var(--mx-ease-out); }
 .mn-res.ok { color: var(--mx-good); }

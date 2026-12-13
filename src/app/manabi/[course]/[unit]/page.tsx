@@ -5,9 +5,11 @@ import type { ReactNode } from "react";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
 import GameBox from "@/components/manabi/Games";
+import Steps from "@/components/manabi/Steps";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { Speak, Chars } from "@/components/manabi/Speak";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
+import { scaffoldList } from "@/lib/manabi/gen";
 import type { Block } from "@/lib/manabi/types";
 
 export const dynamicParams = false;
@@ -111,8 +113,12 @@ export default async function UnitPage({ params }: { params: Params }) {
   const prev = units[idx - 1];
   const next = units[idx + 1];
 
+  // さんすうは かんたんな じゅんに、図 → かずの せん → かずだけ と だんかいを つける
+  const practice = c.key === "sansu" ? scaffoldList(u.practice) : u.practice;
+
   const steps: [string, string][] = [
     ["intro", L.intro],
+    ...(u.steps?.length ? ([["steps", "ステップ"]] as [string, string][]) : []),
     ["learn", L.learn],
     ...(u.game ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
     ...(u.practice.length ? ([["practice", L.practice]] as [string, string][]) : []),
@@ -150,8 +156,16 @@ export default async function UnitPage({ params }: { params: Params }) {
           <Blocks blocks={u.intro} />
         </section>
 
+        {u.steps && u.steps.length > 0 && (
+          <section className="mx-sec mx-kids">
+            <SecHead id="steps" icon="practice" title="すこしずつ やって みよう" />
+            <p className="mn-lead">1つずつ すすもう。わからなく なったら、まえの ステップに もどって いいよ。</p>
+            <Steps steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check }))} />
+          </section>
+        )}
+
         <section className="mx-sec mx-kids">
-          <SecHead id="learn" icon="book" title={L.learn} />
+          <SecHead id="learn" icon="book" title={u.steps?.length ? "まとめ" : L.learn} />
           <Blocks blocks={u.learn} />
         </section>
 
@@ -165,7 +179,7 @@ export default async function UnitPage({ params }: { params: Params }) {
         {u.practice.length > 0 && (
           <section className="mx-sec mx-kids">
             <SecHead id="practice" icon="practice" title={L.practice} />
-            <Practice items={u.practice} figs={u.practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
+            <Practice course={course} unit={unit} items={practice} figs={practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
           </section>
         )}
 
@@ -186,6 +200,28 @@ export default async function UnitPage({ params }: { params: Params }) {
           <section className="mx-sec mx-kids">
             <SecHead id="kurashi" icon="home" title="くらしと つながる" />
             <div className="mn-kurashi">{u.kurashi}</div>
+          </section>
+        )}
+
+        {u.teach && (
+          <section className="mx-sec">
+            <SecHead id="teach" icon="parent" title="教える人へ(先生・おうちのかた)" />
+            <div className="mx-adult mn-teach">
+              <p>この順番で進めれば、教え方に慣れていなくても同じ流れで学べます。子どもが止まったら、ひとつ前のステップに戻ってください。画面でも、まちがえるとヒントと図が出て、2回まちがえると答えと考え方を見られます。</p>
+              <h3>すすめかた</h3>
+              <ol>
+                {u.teach.flow.map((t, i) => <li key={i}>{t}</li>)}
+              </ol>
+              <h3>つまずきやすいところと手だて</h3>
+              <dl>
+                {u.teach.stuck.map(([k, v], i) => (
+                  <div key={i}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </section>
         )}
 

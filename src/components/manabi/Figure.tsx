@@ -381,6 +381,83 @@ function Tiles({ cells }: { cells: [number, number, number][] }) {
   );
 }
 
+/* ぜんぶで n こ。見えている show こ と、かくれている(からっぽの ○)ぶん */
+function Parts({ n, show }: { n: number; show: number }) {
+  const cols = n > 10 ? 10 : n;
+  const rows = Math.ceil(n / cols);
+  const w = cols * S + 8;
+  return (
+    <svg {...svgProps(w, rows * S + 8, `ぜんぶで${n}こ。みえているのは${show}こ`)}>
+      {Array.from({ length: n }, (_, i) => {
+        const cx = 4 + S / 2 + (i % cols) * S;
+        const cy = 4 + S / 2 + Math.floor(i / cols) * S;
+        return i < show ? (
+          <circle key={i} cx={cx} cy={cy} r={R} fill={C1} stroke={INK} strokeWidth={2} />
+        ) : (
+          <circle key={i} cx={cx} cy={cy} r={R} fill="#fff4e0" stroke={C2} strokeWidth={2.5} strokeDasharray="5 3" />
+        );
+      })}
+    </svg>
+  );
+}
+
+/* 10のわく 1つぶん(cells: 0=から, 1=あお, 2=さんご, 3=×で とった) */
+function Frame({ x, cells }: { x: number; cells: number[] }) {
+  const cell = 36;
+  return (
+    <g transform={`translate(${x},4)`}>
+      {Array.from({ length: 10 }, (_, i) => {
+        const cx = (i % 5) * cell;
+        const cy = Math.floor(i / 5) * cell;
+        const v = cells[i] ?? 0;
+        const mx = cx + cell / 2;
+        const my = cy + cell / 2;
+        return (
+          <g key={i}>
+            <rect x={cx} y={cy} width={cell} height={cell} fill="#fff" stroke={INK} strokeWidth={2} />
+            {v === 1 && <circle cx={mx} cy={my} r={12} fill={C1} stroke={INK} strokeWidth={2} />}
+            {v === 2 && <circle cx={mx} cy={my} r={12} fill={C2} stroke={INK} strokeWidth={2} />}
+            {v === 3 && (
+              <g>
+                <circle cx={mx} cy={my} r={12} fill="#fff" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
+                <path d={`M${mx - 8} ${my - 8}L${mx + 8} ${my + 8}M${mx + 8} ${my - 8}L${mx - 8} ${my + 8}`} stroke={C2} strokeWidth={3.5} strokeLinecap="round" />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/* くりあがり: a(あお)の わくの すきまに b(さんご)を つめて 10を つくる */
+function Make10({ a, b }: { a: number; b: number }) {
+  const fw = 36 * 5;
+  const first = Array.from({ length: 10 }, (_, i) => (i < a ? 1 : i < a + b ? 2 : 0));
+  const rest = Math.max(0, a + b - 10);
+  const second = Array.from({ length: 10 }, (_, i) => (i < rest ? 2 : 0));
+  return (
+    <svg {...svgProps(4 + fw * 2 + 32, 36 * 2 + 10, `${a}と${b}。${b}を${10 - a}と${rest}にわけて、10と${rest}`)}>
+      <Frame x={4} cells={first} />
+      <Frame x={4 + fw + 20} cells={second} />
+    </svg>
+  );
+}
+
+/* くりさがり: 10の まとまりから minus こ とる(のこりと ばらを あわせる) */
+function Break10({ n, minus }: { n: number; minus: number }) {
+  const fw = 36 * 5;
+  const ones = n - 10;
+  const first = Array.from({ length: 10 }, (_, i) => (i < 10 - minus ? 1 : 3));
+  const second = Array.from({ length: 10 }, (_, i) => (i < ones ? 2 : 0));
+  return (
+    <svg {...svgProps(4 + fw * 2 + 32, 36 * 2 + 10, `${n}は10と${ones}。10から${minus}をとる`)}>
+      <Frame x={4} cells={first} />
+      <Frame x={4 + fw + 20} cells={second} />
+    </svg>
+  );
+}
+
 export default function Figure({ fig }: { fig: Fig }) {
   switch (fig.k) {
     case "dots": return <Dots n={fig.n} cols={fig.cols} />;
@@ -398,5 +475,8 @@ export default function Figure({ fig }: { fig: Fig }) {
     case "grid": return <Grid items={fig.items} />;
     case "solids": return <Solids items={fig.items} />;
     case "tiles": return <Tiles cells={fig.cells} />;
+    case "parts": return <Parts n={fig.n} show={fig.show} />;
+    case "make10": return <Make10 a={fig.a} b={fig.b} />;
+    case "break10": return <Break10 n={fig.n} minus={fig.minus} />;
   }
 }

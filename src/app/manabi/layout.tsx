@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
 import { Illust } from "@/components/manabi/Illust";
 import "./manabi.css";
+import "./steps.css";
 
 /*
  * ひのはら まなび は、市サイト(hinohara.city)の中にある独自の専門サイト。
