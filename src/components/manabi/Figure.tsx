@@ -190,7 +190,7 @@ function Match({ top, bottom, topIcons, bottomIcons, pick }: { top: number; bott
   );
 }
 
-function TenFrame({ n }: { n: number }) {
+function TenFrame({ n, focus }: { n: number; focus?: "empty" | "rest" }) {
   const frames = Math.max(1, Math.ceil(n / 10));
   const cell = 36;
   const fw = cell * 5;
@@ -204,10 +204,16 @@ function TenFrame({ n }: { n: number }) {
             const x = (i % 5) * cell;
             const y = Math.floor(i / 5) * cell;
             const filled = f * 10 + i < n;
+            // 数えて ほしい ところだけ こく、ほかは うすく
+            const dim = (focus === "empty" && filled) || (focus === "rest" && f === 0);
+            const hot = focus === "empty" && !filled;
             return (
               <g key={i}>
-                <rect x={x} y={y} width={cell} height={cell} fill="#fff" stroke={INK} strokeWidth={2} />
-                {filled && <circle cx={x + cell / 2} cy={y + cell / 2} r={12} fill={f === 0 ? C1 : C2} stroke={INK} strokeWidth={2} />}
+                <rect x={x} y={y} width={cell} height={cell} fill={hot ? "#ffe3df" : "#fff"} stroke={INK} strokeWidth={2} />
+                {filled && (dim
+                  ? <circle cx={x + cell / 2} cy={y + cell / 2} r={10} fill="#d5dcf7" stroke="#a7b1d6" strokeWidth={1.5} />
+                  : <circle cx={x + cell / 2} cy={y + cell / 2} r={12} fill={f === 0 ? C1 : C2} stroke={INK} strokeWidth={2} />)}
+                {hot && <circle cx={x + cell / 2} cy={y + cell / 2} r={12} fill="none" stroke={C2} strokeWidth={2.5} strokeDasharray="5 3" />}
               </g>
             );
           })}
@@ -495,18 +501,25 @@ function Tiles({ cells }: { cells: [number, number, number][] }) {
 
 /* ぜんぶで n こ。見えている show こ と、かくれている(からっぽの ○)ぶん */
 function Parts({ n, show }: { n: number; show: number }) {
+  // 数えて ほしいのは かくれた ほう。見えて いる ●は うすく、かくれた ぶんは はこで かこんで こく する
   const cols = n > 10 ? 10 : n;
   const rows = Math.ceil(n / cols);
   const w = cols * S + 8;
+  const hidden = Array.from({ length: n }, (_, i) => i).filter((i) => i >= show);
+  const first = hidden[0];
+  const sameRow = rows === 1;
   return (
-    <svg {...svgProps(w, rows * S + 8, `ぜんぶで${n}こ。みえているのは${show}こ`)}>
+    <svg {...svgProps(w, rows * S + 8, `ぜんぶで${n}こ。みえているのは${show}こ。かくれているのは${n - show}こ`)}>
+      {sameRow && first !== undefined && (
+        <rect x={4 + first * S + 1} y={3} width={hidden.length * S - 2} height={S + 2} rx={10} fill="#ffe3df" stroke={C2} strokeWidth={2} />
+      )}
       {Array.from({ length: n }, (_, i) => {
         const cx = 4 + S / 2 + (i % cols) * S;
         const cy = 4 + S / 2 + Math.floor(i / cols) * S;
         return i < show ? (
-          <circle key={i} cx={cx} cy={cy} r={R} fill={C1} stroke={INK} strokeWidth={2} />
+          <circle key={i} cx={cx} cy={cy} r={R - 2} fill="#d5dcf7" stroke="#a7b1d6" strokeWidth={1.5} />
         ) : (
-          <circle key={i} cx={cx} cy={cy} r={R} fill="#fff4e0" stroke={C2} strokeWidth={2.5} strokeDasharray="5 3" />
+          <circle key={i} cx={cx} cy={cy} r={R} fill={C2} stroke={INK} strokeWidth={2.5} strokeDasharray="5 3" />
         );
       })}
     </svg>
@@ -613,7 +626,7 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "groups": return <Groups parts={fig.parts} icons={fig.icons} plate={fig.plate} />;
     case "take": return <Take n={fig.n} minus={fig.minus} icon={fig.icon} />;
     case "match": return <Match top={fig.top} bottom={fig.bottom} topIcons={fig.topIcons} bottomIcons={fig.bottomIcons} pick={pick} />;
-    case "tenframe": return <TenFrame n={fig.n} />;
+    case "tenframe": return <TenFrame n={fig.n} focus={fig.focus} />;
     case "tens": return <Tens tens={fig.tens} ones={fig.ones} />;
     case "clock": return <Clock h={fig.h} m={fig.m} />;
     case "bars": return <Bars items={fig.items} unit={fig.unit} pick={pick} />;

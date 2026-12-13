@@ -20,7 +20,8 @@ export type Figure =
   /** 2つの列を1対1で線で結んで比べる(ちがいは) */
   | { k: "match"; top: number; bottom: number; topIcons?: IllustName[]; bottomIcons?: IllustName[] }
   /** 10のわく(n が10をこえると2つ) */
-  | { k: "tenframe"; n: number }
+  /** focus: 数えて ほしい ところを めだたせる(empty=あいた ます、rest=1つめの わくの ほか) */
+  | { k: "tenframe"; n: number; focus?: "empty" | "rest" }
   /** 10のたば(ぼう)と ばら */
   | { k: "tens"; tens: number; ones: number }
   /** とけい */
