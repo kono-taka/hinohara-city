@@ -36,9 +36,9 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
       <RubyTap />
       <header className="mx-header">
         <div className="mx-wrap">
-          <Link href="/manabi" className="mx-logo">
+          <Link href="/manabi" className="mx-logo" aria-label="まなびのはらっぱ ホーム">
             <span className="mx-logo-mark"><Illust name="logo" size={30} /></span>
-            <span>
+            <span className="mx-logo-text">
               まなびのはらっぱ
               <small>だれでも学べるWeb教科書</small>
             </span>
