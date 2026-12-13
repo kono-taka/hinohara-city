@@ -5,6 +5,7 @@ import { CharacterIcon } from "@/components/hinopon/Character";
 import { Illust } from "@/components/manabi/Illust";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
 import type { PlayW } from "@/lib/manabi/types";
+import { bun } from "./bun";
 
 /*
  * さわって ためす 図(Webだから できる 表し方)。
@@ -22,7 +23,7 @@ function Line({ who, face = "normal", children }: { who: CharacterId; face?: Fac
   return (
     <p className="pl-say" aria-live="polite">
       <CharacterIcon id={who} face={face} size={40} label="" />
-      <span>{children}</span>
+      <span>{typeof children === "string" ? bun(children) : children}</span>
     </p>
   );
 }
@@ -84,9 +85,9 @@ function PlacePlay({ start = 0, max = 999 }: { start?: number; max?: number }) {
     <div className="pl">
       <div className="pl-place">
         {[
-          ["百の位", h, "h"],
-          ["十の位", t, "t"],
-          ["一の位", o, "o"],
+          ["百のくらい", h, "h"],
+          ["十のくらい", t, "t"],
+          ["一のくらい", o, "o"],
         ].map(([label, k, kind]) => (
           <div key={label as string} className="pl-col">
             <small>{label as string}</small>
@@ -151,57 +152,313 @@ function FracPlay({ d: d0 = 2, shape = "bar" }: { d?: number; shape?: "bar" | "c
   );
 }
 
-/* ---------- ひっ算を 1つずつ ---------- */
+/* ---------- ひっ算を 1つずつ(たし算・ひき算。けたは いくつでも) ---------- */
+const PLACE = ["一", "十", "百", "千", "一万", "十万"];
+const dig = (n: number, i: number) => Math.floor(n / 10 ** i) % 10;
+const len = (n: number) => String(n).length;
+
 function HissanPlay({ a, b, op }: { a: number; b: number; op: "+" | "-" }) {
   const [step, setStep] = useState(0);
-  const ao = a % 10, at = Math.floor(a / 10), bo = b % 10, bt = Math.floor(b / 10);
   const plus = op === "+";
-  const carry = plus ? ao + bo >= 10 : ao < bo;
-  const ro = plus ? (ao + bo) % 10 : (ao + (carry ? 10 : 0) - bo);
-  const rt = plus ? at + bt + (carry ? 1 : 0) : at - (carry ? 1 : 0) - bt;
-  const result = plus ? a + b : a - b;
-  const lines = [
-    "位を たてに そろえて 書いたよ。けいさんは 一の位から。",
-    plus
-      ? carry ? `一の位: ${ao} + ${bo} = ${ao + bo}。${ro}を 書いて、10は 十の位へ 1 くり上げる。` : `一の位: ${ao} + ${bo} = ${ro}。`
-      : carry ? `一の位: ${ao} - ${bo} は ひけない。十の位から 10 かりて ${ao + 10} - ${bo} = ${ro}。` : `一の位: ${ao} - ${bo} = ${ro}。`,
-    plus
-      ? `十の位: ${at} + ${bt}${carry ? " + 1(くり上げ)" : ""} = ${rt}。`
-      : `十の位: ${carry ? `${at} から 1 へって ${at - 1}。` : ""}${carry ? at - 1 : at} - ${bt} = ${rt}。`,
-    `こたえは ${result}。`,
-  ];
-  const cw = 56;
-  const cell = (x: number, y: number, v: string | number, color = INK, size = 34) => (
-    <text x={x} y={y} textAnchor="middle" fontSize={size} fontWeight={900} fill={color}>{v}</text>
+  const res = plus ? a + b : a - b;
+  const la = len(a), lb = len(b), lr = len(res);
+  const L = Math.max(la, lr);
+  type Col = { top: number; bot: number; r: number; cin: number; cout: number; t: number };
+  const cols: Col[] = [];
+  let c = 0;
+  for (let i = 0; i < L; i++) {
+    const top = i < la ? dig(a, i) : 0;
+    const bot = i < lb ? dig(b, i) : 0;
+    if (plus) {
+      const t = top + bot + c;
+      cols.push({ top, bot, r: t % 10, cin: c, cout: t >= 10 ? 1 : 0, t });
+      c = t >= 10 ? 1 : 0;
+    } else {
+      const t = top - c;
+      const need = t < bot;
+      cols.push({ top, bot, r: (need ? t + 10 : t) - bot, cin: c, cout: need ? 1 : 0, t });
+      c = need ? 1 : 0;
+    }
+  }
+  const last = L + 1;
+  const say = (s: number): string => {
+    if (s === 0) return "位{くらい}を たてに そろえて 書いたよ。計算は 一の位{くらい}から。";
+    if (s === last) return `こたえは ${res}。`;
+    const i = s - 1;
+    const k = cols[i];
+    const P = `${PLACE[i]}の位{くらい}`;
+    const nx = `${PLACE[i + 1]}の位{くらい}`;
+    if (plus) {
+      if (i >= la && i >= lb) return `${P}: くり上げた 1を 書く。`;
+      const sum = i < lb ? `${k.top} + ${k.bot}` : `${k.top}`;
+      return `${P}: ${sum}${k.cin ? " + 1(くり上げ)" : ""} = ${k.t}。${k.cout ? `${k.r}を 書いて、1を ${nx}へ くり上げる。` : ""}`;
+    }
+    const pre = k.cin ? (k.t < 0 ? `${P}は 0。${nx}から 10 かりて、1 かすので 9。` : `1 かしたので ${k.top} → ${k.t}。`) : "";
+    const t = k.t < 0 ? 9 : k.t;
+    if (i >= lr) return `${P}: ${pre}こたえの この位{くらい}は 0なので 書かない。`;
+    if (k.cout && k.t >= 0) return `${P}: ${pre}${t} - ${k.bot} は ひけない。${nx}から 10 かりて ${t + 10} - ${k.bot} = ${k.r}。`;
+    if (i >= lb) return `${P}: ${pre}${t}を そのまま おろす。`;
+    return `${P}: ${pre}${t} - ${k.bot} = ${k.r}。`;
+  };
+  const cw = L >= 4 ? 46 : 56;
+  const W = 60 + cw * L + 12;
+  const x = (i: number) => 60 + cw * (L - 1 - i) + cw / 2;
+  const cell = (cx: number, y: number, v: string | number, color = INK, size = 34) => (
+    <text x={cx} y={y} textAnchor="middle" fontSize={size} fontWeight={900} fill={color}>{v}</text>
   );
-  const x1 = 60 + cw, x0 = 60 + cw * 2;
   return (
     <div className="pl">
-      <svg viewBox="0 0 240 210" width="100%" style={{ maxWidth: 260 }} role="img" aria-label={`${a} ${op} ${b} の ひっ算`}>
-        <rect x={x1 - cw / 2} y={6} width={cw} height={196} fill={step === 2 ? "#fff3c4" : "none"} rx={8} />
-        <rect x={x0 - cw / 2} y={6} width={cw} height={196} fill={step === 1 ? "#fff3c4" : "none"} rx={8} />
-        {cell(x1, 64, at)}
-        {cell(x0, 64, ao)}
-        {cell(30, 124, op)}
-        {cell(x1, 124, bt || "")}
-        {cell(x0, 124, bo)}
-        <line x1={20} x2={220} y1={142} y2={142} stroke={INK} strokeWidth={3} />
-        {step >= 1 && carry && plus && cell(x1 - 18, 100, 1, C2, 18)}
-        {step >= 1 && carry && !plus && (
-          <g>
-            <line x1={x1 - 14} y1={70} x2={x1 + 14} y2={36} stroke={C2} strokeWidth={3} />
-            {cell(x1 + 18, 30, at - 1, C2, 18)}
-            {cell(x0 + 20, 30, 10, C2, 16)}
+      <svg viewBox={`0 0 ${W} 210`} width="100%" style={{ maxWidth: W + 20 }} role="img" aria-label={`${a} ${op} ${b} の ひっ算`}>
+        {step >= 1 && step < last && <rect x={x(step - 1) - cw / 2} y={6} width={cw} height={196} fill="#fff3c4" rx={8} />}
+        {cols.map((k, i) => (
+          <g key={i}>
+            {i < la && cell(x(i), 64, k.top, !plus && step >= i && k.cin ? "#b9b3a5" : INK)}
+            {!plus && step >= i && i > 0 && k.cin && (
+              <g>
+                <line x1={x(i) - 13} y1={70} x2={x(i) + 13} y2={36} stroke={C2} strokeWidth={3} />
+                {cell(x(i) + 10, 26, k.t < 0 ? 9 : k.t, C2, 18)}
+              </g>
+            )}
+            {!plus && step >= i + 1 && k.cout && k.t >= 0 && cell(x(i) - 16, 26, 10, C2, 15)}
+            {i < lb && cell(x(i), 124, k.bot)}
+            {plus && step > i && k.cout && i + 1 < L && cell(x(i + 1) - 18, 100, 1, C2, 18)}
+            {step > i && i < lr && cell(x(i), 190, k.r, C1)}
           </g>
-        )}
-        {step >= 1 && cell(x0, 190, ro, C1)}
-        {step >= 2 && rt > 0 && cell(x1, 190, rt, C1)}
+        ))}
+        {cell(28, 124, op)}
+        <line x1={14} x2={W - 6} y1={142} y2={142} stroke={INK} strokeWidth={3} />
       </svg>
       <div className="pl-ctrl">
         <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)} disabled={step === 0}>はじめから</button>
-        <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(3, s + 1))} disabled={step === 3}>つぎへ</button>
+        <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>つぎへ</button>
       </div>
-      <Line who={step === 3 ? "hinopon" : "harasensei"} face={step === 3 ? "happy" : "normal"}>{lines[step]}</Line>
+      <Line who={step === last ? "hinopon" : "harasensei"} face={step === last ? "happy" : "normal"}>{say(step)}</Line>
+    </div>
+  );
+}
+
+/* ---------- かけ算の ひっ算(かける数は 1けた か 2けた) ---------- */
+function MulPlay({ a, b }: { a: number; b: number }) {
+  const [step, setStep] = useState(0);
+  const res = a * b;
+  const la = len(a);
+  const two = b >= 10;
+  const L = Math.max(len(res), la, len(b));
+  const cw = L >= 4 ? 44 : 52;
+  const W = 60 + cw * L + 12;
+  const x = (i: number) => 60 + cw * (L - 1 - i) + cw / 2;
+  const cell = (cx: number, y: number, v: string | number, color = INK, size = 32) => (
+    <text x={cx} y={y} textAnchor="middle" fontSize={size} fontWeight={900} fill={color}>{v}</text>
+  );
+  const digits = (n: number, y: number, shift = 0, color = INK) =>
+    String(n).split("").reverse().map((d, i) => <g key={`${y}-${i}`}>{cell(x(i + shift), y, d, color)}</g>);
+
+  if (two) {
+    const bo = b % 10, bt = Math.floor(b / 10);
+    const p1 = a * bo, p2 = a * bt;
+    const last = 3;
+    const lines = [
+      `かける数 ${b}を、一の位{くらい}の ${bo}と 十の位{くらい}の ${bt}0に 分けて 計算するよ。`,
+      `${a} × ${bo} = ${p1}。一の位{くらい}から 書く。`,
+      `${a} × ${bt}0 = ${p2 * 10}。${p2}を 十の位{くらい}から 書く(一の位{くらい}の 0は 書かない)。`,
+      `${p1} + ${p2 * 10} = ${res}。こたえは ${res}。`,
+    ];
+    return (
+      <div className="pl">
+        <svg viewBox={`0 0 ${W} 290`} width="100%" style={{ maxWidth: W + 20 }} role="img" aria-label={`${a} × ${b} の ひっ算`}>
+          {digits(a, 50)}
+          {digits(b, 100)}
+          {cell(28, 100, "×")}
+          <line x1={14} x2={W - 6} y1={116} y2={116} stroke={INK} strokeWidth={3} />
+          {step >= 1 && digits(p1, 160, 0, C1)}
+          {step >= 2 && digits(p2, 210, 1, C1)}
+          {step >= 3 && <line x1={14} x2={W - 6} y1={226} y2={226} stroke={INK} strokeWidth={3} />}
+          {step >= 3 && digits(res, 274, 0, C2)}
+        </svg>
+        <div className="pl-ctrl">
+          <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)} disabled={step === 0}>はじめから</button>
+          <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>つぎへ</button>
+        </div>
+        <Line who={step === last ? "hinopon" : "harasensei"} face={step === last ? "happy" : "normal"}>{lines[step]}</Line>
+      </div>
+    );
+  }
+
+  const cols: { d: number; s: number; cin: number }[] = [];
+  let c = 0;
+  for (let i = 0; i < la; i++) {
+    const d = dig(a, i);
+    const s = d * b + c;
+    cols.push({ d, s, cin: c });
+    c = Math.floor(s / 10);
+  }
+  const last = la + 1;
+  const say = (st: number) => {
+    if (st === 0) return `かける数 ${b}を、${a}の 一の位{くらい}から じゅんに かけて いくよ。`;
+    if (st === last) return `こたえは ${res}。`;
+    const i = st - 1;
+    const k = cols[i];
+    const P = `${PLACE[i]}の位{くらい}`;
+    const head = `${P}: ${k.d} × ${b} = ${k.d * b}${k.cin ? `、くり上げた ${k.cin}を たして ${k.s}` : ""}。`;
+    if (i === la - 1) return head + (k.s >= 10 ? `${k.s}を そのまま 書く。` : "");
+    return head + (k.s >= 10 ? `${k.s % 10}を 書いて、${Math.floor(k.s / 10)}を ${PLACE[i + 1]}の位{くらい}へ くり上げる。` : "");
+  };
+  return (
+    <div className="pl">
+      <svg viewBox={`0 0 ${W} 210`} width="100%" style={{ maxWidth: W + 20 }} role="img" aria-label={`${a} × ${b} の ひっ算`}>
+        {step >= 1 && step < last && <rect x={x(step - 1) - cw / 2} y={6} width={cw} height={196} fill="#fff3c4" rx={8} />}
+        {digits(a, 64)}
+        {cell(x(0), 124, b)}
+        {cell(28, 124, "×")}
+        <line x1={14} x2={W - 6} y1={142} y2={142} stroke={INK} strokeWidth={3} />
+        {cols.map((k, i) => (
+          <g key={i}>
+            {step > i && i < la - 1 && k.s >= 10 && cell(x(i + 1) - 16, 100, Math.floor(k.s / 10), C2, 18)}
+            {step > i && i < la - 1 && cell(x(i), 190, k.s % 10, C1)}
+            {step > i && i === la - 1 && String(k.s).split("").reverse().map((d, j) => <g key={j}>{cell(x(i + j), 190, d, C1)}</g>)}
+          </g>
+        ))}
+      </svg>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)} disabled={step === 0}>はじめから</button>
+        <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>つぎへ</button>
+      </div>
+      <Line who={step === last ? "hinopon" : "harasensei"} face={step === last ? "happy" : "normal"}>{say(step)}</Line>
+    </div>
+  );
+}
+
+/* ---------- わり算: 同じ数ずつ くばる ---------- */
+function SharePlay({ n: n0, d }: { n: number; d: number }) {
+  const [n, setN] = useState(n0);
+  const [k, setK] = useState(0);
+  const left = n - k * d;
+  const done = left < d;
+  const q = Math.floor(n / d), r = n % d;
+  const plateW = 84;
+  const W = Math.max(d * (plateW + 8) + 8, 260);
+  const pileCols = 10;
+  const pileRows = Math.ceil(n / pileCols);
+  const pileH = Math.max(1, pileRows) * 20 + 10;
+  const plateRows = Math.ceil(Math.max(q, 1) / 3);
+  const H = pileH + 30 + plateRows * 24 + 30;
+  const change = (v: number) => { setN(v); setK(0); };
+  return (
+    <div className="pl">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W }} role="img" aria-label={`${n}こを ${d}人に くばる。1人 ${k}こ、のこり ${left}こ`}>
+        {Array.from({ length: left }, (_, i) => (
+          <circle key={`p${i}`} cx={W / 2 - (pileCols * 20) / 2 + 10 + (i % pileCols) * 20} cy={14 + Math.floor(i / pileCols) * 20} r={8} fill={SUN} stroke={INK} strokeWidth={2} />
+        ))}
+        {Array.from({ length: d }, (_, p) => {
+          const px = (W - d * (plateW + 8)) / 2 + 4 + p * (plateW + 8);
+          const py = pileH + 20;
+          return (
+            <g key={p}>
+              <rect x={px} y={py} width={plateW} height={plateRows * 24 + 16} rx={16} fill={C1S} stroke={INK} strokeWidth={2} />
+              {Array.from({ length: k }, (_, i) => (
+                <circle key={i} className="pl-pop" cx={px + 18 + (i % 3) * 24} cy={py + 20 + Math.floor(i / 3) * 24} r={9} fill={SUN} stroke={INK} strokeWidth={2} />
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+      <p className="pl-eq"><b>{k === 0 ? `${n}こを ${d}人で 分ける` : done ? (r === 0 ? `${n} ÷ ${d} = ${q}` : `${n} ÷ ${d} = ${q} あまり ${r}`) : `1人 ${k}こ・のこり ${left}こ`}</b></p>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide" onClick={() => setK((v) => v + 1)} disabled={done}>1こずつ くばる</button>
+        <button type="button" className="pl-btn wide ghost" onClick={() => setK(0)} disabled={k === 0}>はじめから</button>
+      </div>
+      <div className="pl-ctrl">
+        <Stepper label="ぜんぶの 数" value={n} set={change} min={d} max={Math.min(9 * d + d - 1, 40)} />
+      </div>
+      {k === 0 ? (
+        <Line who="harasensei">{d}人に 1こずつ、じゅんばんに くばろう。くばれなく なったら おしまい。</Line>
+      ) : !done ? (
+        <Line who="noppy">1人 {k}こずつ。まだ のこりが {left}こ あるよ。</Line>
+      ) : r === 0 ? (
+        <Line who="hinopon" face="happy">ぴったり 分けられたぽん! 1人 {q}こ。</Line>
+      ) : (
+        <Line who="noppy" face="surprise">のこり {r}こは、{d}人に 同じ数ずつ くばれない。これが「あまり」。</Line>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 小数: 1Lを 10に 分けた 1つ分が 0.1L ---------- */
+function DeciPlay({ max = 20 }: { max?: number }) {
+  const [n, setN] = useState(3);
+  const v = n % 10 === 0 ? String(n / 10) : `${Math.floor(n / 10)}.${n % 10}`;
+  const bars = Math.ceil(max / 10);
+  return (
+    <div className="pl">
+      <svg viewBox={`0 0 ${bars * 120 + 10} 230`} width="100%" style={{ maxWidth: bars * 120 + 10 }} role="img" aria-label={`${v}L`}>
+        {Array.from({ length: bars }, (_, b) => (
+          <g key={b} transform={`translate(${10 + b * 120},10)`}>
+            {Array.from({ length: 10 }, (_, i) => {
+              const filled = b * 10 + i < n;
+              return <rect key={i} x={0} y={190 - (i + 1) * 19} width={100} height={19} fill={filled ? C1 : "#fff"} stroke={INK} strokeWidth={1.5} style={{ transition: "fill 200ms" }} />;
+            })}
+            <rect x={0} y={0} width={100} height={190} fill="none" stroke={INK} strokeWidth={3} rx={4} />
+            <text x={50} y={212} textAnchor="middle" fontSize={15} fontWeight={800} fill={INK}>1L ます</text>
+          </g>
+        ))}
+      </svg>
+      <div className="pl-ctrl">
+        <Stepper label="0.1Lが" value={n} set={setN} min={0} max={max} />
+      </div>
+      <p className="pl-eq"><b>{v} L</b></p>
+      {n === 10 ? (
+        <Line who="hinopon" face="laugh">0.1Lが 10こで、1L ぴったりぽん!</Line>
+      ) : n > 10 ? (
+        <Line who="noppy" face="happy">1Lと、0.1Lが {n - 10}こ。だから {v}L。</Line>
+      ) : (
+        <Line who="harasensei">1Lを 10に 分けた 1つ分が 0.1L。0.1Lが {n}こで {v}L。</Line>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 円: コンパスで かく・半径と 直径 ---------- */
+function CirclePlay() {
+  const [r, setR] = useState(3);
+  const [show, setShow] = useState<"none" | "r" | "d">("none");
+  const [ang, setAng] = useState(0);
+  const u = 22;
+  const cx = 130, cy = 130;
+  const rad = (ang * Math.PI) / 180;
+  const ex = cx + r * u * Math.cos(rad), ey = cy - r * u * Math.sin(rad);
+  return (
+    <div className="pl">
+      <svg viewBox="0 0 260 260" width="100%" style={{ maxWidth: 260 }} role="img" aria-label={`半径 ${r}cmの 円`}>
+        <circle key={r} className="pl-draw" cx={cx} cy={cy} r={r * u} fill={C1S} stroke={C1} strokeWidth={4} pathLength={1} />
+        {show === "r" && (
+          <g>
+            <line x1={cx} y1={cy} x2={ex} y2={ey} stroke={C2} strokeWidth={4} strokeLinecap="round" />
+            <text x={(cx + ex) / 2} y={(cy + ey) / 2 - 8} textAnchor="middle" fontSize={15} fontWeight={900} fill={C2}>{r}cm</text>
+          </g>
+        )}
+        {show === "d" && (
+          <g>
+            <line x1={2 * cx - ex} y1={2 * cy - ey} x2={ex} y2={ey} stroke={C2} strokeWidth={4} strokeLinecap="round" />
+            <text x={cx} y={cy - 12} textAnchor="middle" fontSize={15} fontWeight={900} fill={C2}>{r * 2}cm</text>
+          </g>
+        )}
+        <circle cx={cx} cy={cy} r={5} fill={INK} />
+        <text x={cx + 8} y={cy + 22} fontSize={14} fontWeight={800} fill={INK}>中心</text>
+      </svg>
+      <div className="pl-ctrl">
+        <Stepper label="コンパスの 開き(cm)" value={r} set={(v) => setR(v)} min={1} max={5} />
+      </div>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide" onClick={() => { setShow("r"); setAng((a) => (show === "r" ? a + 50 : a)); }}>{show === "r" ? "べつの 半径" : "半径を 見る"}</button>
+        <button type="button" className="pl-btn wide" onClick={() => { setShow("d"); setAng((a) => (show === "d" ? a + 50 : a)); }}>{show === "d" ? "べつの 直径" : "直径を 見る"}</button>
+      </div>
+      {show === "none" ? (
+        <Line who="harasensei">コンパスの はりを さした 点が「中心」。開きを かえると、円の 大きさが かわるよ。</Line>
+      ) : show === "r" ? (
+        <Line who="harasensei">中心から 円の まわりまでの 線が「半径」。どこに ひいても {r}cm。</Line>
+      ) : (
+        <Line who="noppy" face="surprise">中心を 通って はしから はしまでが「直径」。半径 {r}cmの 2つ分で {r * 2}cm だ!</Line>
+      )}
     </div>
   );
 }
@@ -297,6 +554,40 @@ function HidePlay({ n, show }: { n: number; show: number }) {
         <Line who="noppy" face="surprise">はこの 中に {hid}こ あった! {n}は {show}と {hid}。</Line>
       ) : (
         <Line who="harasensei">はこの 中に いくつ かくれて いるかな。よそうしてから、はこを あけて みよう。</Line>
+      )}
+    </div>
+  );
+}
+
+/* ---------- あと いくつで 10(あいて いる ますを うめる) ---------- */
+function FillPlay({ n }: { n: number }) {
+  const [add, setAdd] = useState(0);
+  const full = n + add === 10;
+  return (
+    <div className="pl">
+      <div className="pl-frame" role="group" aria-label={`10の わく。●が ${n + add}こ`}>
+        {Array.from({ length: 10 }, (_, i) =>
+          i < n ? (
+            <span key={i} className="pl-cell"><i style={{ background: C1 }} /></span>
+          ) : i < n + add ? (
+            <span key={i} className="pl-cell"><i className="pop" style={{ background: C2 }} /></span>
+          ) : (
+            <button key={i} type="button" className="pl-cell empty" aria-label="ここに ●を いれる" onClick={() => setAdd((a) => a + 1)} disabled={i !== n + add}>
+              {i === n + add ? <span className="pl-plus">+</span> : null}
+            </button>
+          ),
+        )}
+      </div>
+      <p className="pl-eq"><b>{add === 0 ? `●が ${n}こ` : `${n}と ${add}で ${n + add}`}</b></p>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide ghost" onClick={() => setAdd(0)} disabled={add === 0}>はじめから</button>
+      </div>
+      {full ? (
+        <Line who="hinopon" face="laugh">わくが いっぱい! {n}と {add}で 10に なったぽん。</Line>
+      ) : add === 0 ? (
+        <Line who="harasensei">「+」の ますを タッチして、●を 1こずつ いれよう。わくが いっぱいに なったら 10だよ。</Line>
+      ) : (
+        <Line who="noppy" face="happy">{add}こ いれたよ。まだ いっぱいに ならないね。</Line>
       )}
     </div>
   );
@@ -404,6 +695,11 @@ export default function Play({ w }: { w: PlayW }) {
     case "measure": return <MeasurePlay mm={w.mm} />;
     case "split": return <SplitPlay n={w.n} />;
     case "hide": return <HidePlay n={w.n} show={w.show} />;
+    case "fill": return <FillPlay n={w.n} />;
+    case "mul": return <MulPlay a={w.a} b={w.b} />;
+    case "share": return <SharePlay n={w.n} d={w.d} />;
+    case "deci": return <DeciPlay max={w.max} />;
+    case "circle": return <CirclePlay />;
     case "shop": return <ShopPlay mode={w.mode} buy={w.buy} sell={w.sell} item={w.item} />;
   }
 }

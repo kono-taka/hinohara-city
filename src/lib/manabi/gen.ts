@@ -173,7 +173,7 @@ const wordAddQ = (r: Rng, t: (typeof THINGS)[number], p1: string, p2: string, a:
     case 2:
       return eq(`${t.name}を ${a}${t.c} もって います。おばあちゃんから ${b}${t.c} もらいました。ぜんぶで なん${t.c}?`, a + b);
     default:
-      return eq(`ちゅうしゃじょうに くるまが ${a}だい。あとから ${b}だい きました。ぜんぶで なんだい?`, a + b);
+      return eq(`ちゅうしゃじょうに 車{くるま}が ${a}だい。あとから ${b}だい きました。ぜんぶで なんだい?`, a + b);
   }
 };
 const wordSub = (r: Rng, borrow: boolean): Exercise => {
@@ -236,7 +236,7 @@ const kazu10: Maker[] = [
   },
   (r) => {
     const n = int(r, 1, 9);
-    return chance(r, 0.5) ? eq(`${n}より 1 おおきい かずは?`, n + 1) : eq(`${n + 1}より 1 ちいさい かずは?`, n);
+    return chance(r, 0.5) ? eq(`${n}より 1 大{おお}きい かずは?`, n + 1) : eq(`${n + 1}より 1 小{ちい}さい かずは?`, n);
   },
   (r) => {
     const n = int(r, 0, 3);
@@ -299,12 +299,17 @@ const ikutsu: Maker[] = [
     return eq(`${a}と ${n - a}で いくつ?`, n);
   },
   (r, lv) => {
-    const n = lv === 1 ? int(r, 3, 6) : lv === 2 ? int(r, 5, 9) : 10;
+    if (lv === 3) {
+      // 10は「あと いくつで 10こ」(10の わくの あいた ます)で きく
+      const a = int(r, 1, 9);
+      return eq(`●が ${a}こ。あと いくつで 10こ?`, 10 - a);
+    }
+    const n = lv === 1 ? int(r, 3, 6) : int(r, 5, 9);
     const a = int(r, 1, n - 1);
     return eq(`${n}は ${a}と いくつ?`, n - a);
   },
-  (r, lv) => {
-    const n = lv === 3 ? 10 : int(r, 4, 9);
+  (r) => {
+    const n = int(r, 4, 9);
     const a = int(r, 1, n - 1);
     return eq(`${n}は ${a}と いくつ?`, n - a);
   },
@@ -312,7 +317,7 @@ const ikutsu: Maker[] = [
     // かくれて いる かず: ふくろに いくつ はいって いるか
     const n = int(r, 4, 10);
     const a = int(r, 1, n - 1);
-    return { ...eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。ふくろの なかは なんこ?`, n - a, { k: "dots", n: a }), help: { k: "parts", n, show: a } };
+    return { ...eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。ふくろの 中{なか}は なんこ?`, n - a, { k: "dots", n: a }), help: { k: "parts", n, show: a } };
   },
 ];
 
@@ -393,12 +398,12 @@ const kazu20: Maker[] = [
   (r) => {
     const from = int(r, 6, 10);
     const b = int(r, from + 1, from + 9);
-    return eq("□に はいる かずは?", b, { k: "line", from, to: from + 10, blank: [b] });
+    return eq("□に 入{はい}る かずは?", b, { k: "line", from, to: from + 10, blank: [b] });
   },
   (r) => {
     const n = int(r, 11, 18);
     const d = int(r, 1, 2);
-    return chance(r, 0.5) ? eq(`${n}より ${d} おおきい かずは?`, n + d) : eq(`${n}より ${d} ちいさい かずは?`, n - d);
+    return chance(r, 0.5) ? eq(`${n}より ${d} 大{おお}きい かずは?`, n + d) : eq(`${n}より ${d} 小{ちい}さい かずは?`, n - d);
   },
   (r) => {
     const [a, b] = shuffle(r, [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
@@ -420,7 +425,7 @@ const kazu20: Maker[] = [
     const people = pick(r, [2, 2, 3]);
     const each = int(r, 2, people === 2 ? 6 : 4);
     const t = pick(r, THINGS);
-    return eq(`${t.name}が ${people * each}${t.c}。${people}にんで おなじ かずずつ わけると、1にん なん${t.c}?`, each, {
+    return eq(`${t.name}が ${people * each}${t.c}。${people}にんで おなじ かずずつ わけると、ひとり なん${t.c}?`, each, {
       k: "dots",
       n: people * each,
       cols: each,
@@ -578,12 +583,12 @@ const kazu100: Maker[] = [
   },
   (r) => {
     const n = pick(r, [39, 49, 59, 69, 79, 89, 99, int(r, 21, 98)]);
-    return eq(`${n}より 1 おおきい かずは?`, n + 1);
+    return eq(`${n}より 1 大{おお}きい かずは?`, n + 1);
   },
   (r) => {
     const from = int(r, 90, 105);
     const b = int(r, from + 1, from + 9);
-    return eq("□に はいる かずは?", b, { k: "line", from, to: from + 10, blank: [b] });
+    return eq("□に 入{はい}る かずは?", b, { k: "line", from, to: from + 10, blank: [b] });
   },
   (r) => {
     const a = int(r, 1, 8);

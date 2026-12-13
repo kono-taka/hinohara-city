@@ -8,7 +8,7 @@ import type { Figure, ShapeKind } from "./types";
 
 const hissanFig = (a: number, b: number, op: "+" | "-"): Figure => ({
   k: "table",
-  head: ["", "十の位", "一の位"],
+  head: ["", "十のくらい", "一のくらい"],
   rows: [
     ["", String(Math.floor(a / 10)), String(a % 10)],
     [op, b >= 10 ? String(Math.floor(b / 10)) : "", String(b % 10)],
@@ -23,7 +23,7 @@ const addH: Maker = (r, lv) => {
     a = int(r, 11, 79);
     b = int(r, 11, 89 - a);
   } while ((a % 10 + b % 10 >= 10) !== carry || a + b > 99);
-  return eq(`${a} + ${b} =`, a + b, lv === 1 ? { fig: hissanFig(a, b, "+") } : { help: hissanFig(a, b, "+"), hint: "位を たてに そろえて、一の位から。10を こえたら 十の位へ 1。" });
+  return eq(`${a} + ${b} =`, a + b, lv === 1 ? { fig: hissanFig(a, b, "+") } : { help: hissanFig(a, b, "+"), hint: "位{くらい}を たてに そろえて、一の位{くらい}から。10を こえたら 十の位{くらい}へ 1。" });
 };
 const subH: Maker = (r, lv) => {
   const borrow = chance(r, 0.6);
@@ -32,7 +32,7 @@ const subH: Maker = (r, lv) => {
     a = int(r, 30, 98);
     b = int(r, 11, a - 1);
   } while ((a % 10 < b % 10) !== borrow);
-  return eq(`${a} - ${b} =`, a - b, lv === 1 ? { fig: hissanFig(a, b, "-") } : { help: hissanFig(a, b, "-"), hint: "一の位が ひけない ときは、十の位から 10 かりよう。" });
+  return eq(`${a} - ${b} =`, a - b, lv === 1 ? { fig: hissanFig(a, b, "-") } : { help: hissanFig(a, b, "-"), hint: "一の位{くらい}が ひけない ときは、十の位{くらい}から 10 かりよう。" });
 };
 const addWord: Maker = (r) => {
   const [x] = shuffle(r, NAMES);
@@ -83,8 +83,8 @@ const place3 = (r: Parameters<Maker>[0]) => {
 const kazu1000: Maker = (r) => {
   const { h, t, o, n } = place3(r);
   switch (int(r, 0, 5)) {
-    case 0: return eq(`100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["百の位", "十の位", "一の位"], digits: [String(h), String(t), String(o)] } });
-    case 1: return eq(`${n}の 十の位の 数字は?`, t, { fig: { k: "place", cols: ["百の位", "十の位", "一の位"], digits: String(n).split("") } });
+    case 0: return eq(`100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["百のくらい", "十のくらい", "一のくらい"], digits: [String(h), String(t), String(o)] } });
+    case 1: return eq(`${n}の 十の位{くらい}の 数字は?`, t, { fig: { k: "place", cols: ["百のくらい", "十のくらい", "一のくらい"], digits: String(n).split("") } });
     case 2: { const k = int(r, 11, 99); return eq(`10が ${k}こで いくつ?`, k * 10); }
     case 3: { const a = int(r, 1, 9) * 10, b = int(r, 1, 9) * 10; return a + b >= 100 ? eq(`${a} + ${b} =`, a + b, { hint: `10が ${a / 10}こと ${b / 10}こ。` }) : eq(`${a + 100} - ${b} =`, a + 100 - b); }
     case 4: { const m = int(r, 1, 9) * 100; const v = m + int(r, 1, 9) * 10; return eq("▲の 数は いくつ?", v, { fig: { k: "scale", from: m, to: m + 100, step: 10, every: 5, marks: [v] } }); }
@@ -95,7 +95,7 @@ const kazu10000: Maker = (r) => {
   const th = int(r, 1, 9), h = int(r, 0, 9), t = int(r, 0, 9), o = int(r, 0, 9);
   const n = th * 1000 + h * 100 + t * 10 + o;
   switch (int(r, 0, 4)) {
-    case 0: return eq(`1000が ${th}こ、100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["千の位", "百の位", "十の位", "一の位"], digits: [th, h, t, o].map(String) } });
+    case 0: return eq(`1000が ${th}こ、100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["千のくらい", "百のくらい", "十のくらい", "一のくらい"], digits: [th, h, t, o].map(String) } });
     case 1: { const k = int(r, 11, 99); return eq(`100が ${k}こで いくつ?`, k * 100); }
     case 2: { const a = int(r, 2, 9) * 100, b = int(r, 2, 9) * 100; return eq(`${a} + ${b} =`, a + b, { hint: `100が ${a / 100}こと ${b / 100}こ。` }); }
     case 3: { const m = th * 1000; const v = m + int(r, 1, 9) * 100; return eq("▲の 数は いくつ?", v, { fig: { k: "scale", from: m, to: m + 1000, step: 100, every: 5, marks: [v] } }); }
@@ -154,7 +154,7 @@ const kuku = (dans: number[]): Maker => (r, lv) => {
 };
 const kukuNext: Maker = (r) => {
   const a = int(r, 2, 9), b = int(r, 2, 8);
-  return eq(`${a} × ${b} = ${a * b}。では ${a} × ${b + 1} =`, a * (b + 1), { hint: `かける 数が 1 ふえると、こたえは ${a} ふえる。` });
+  return eq(`${a} × ${b} = ${a * b}。では ${a} × ${b + 1} =`, a * (b + 1), { hint: `いくつぶんが 1 ふえると、こたえは ${a} ふえる。` });
 };
 const kukuSwap: Maker = (r) => {
   const a = int(r, 6, 9), b = int(r, 2, 5);

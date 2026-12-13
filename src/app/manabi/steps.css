@@ -245,6 +245,21 @@
 .mx .mn-dot.b { color: #3a5bff; }
 .mx .mn-dot.r { color: #ff5a4e; }
 .mx .pl-lid { cursor: pointer; transition: transform var(--mx-dur-3) var(--mx-ease-spring), opacity var(--mx-dur-3); }
+/* あと いくつで 10(FillPlay) */
+.mx .pl-frame { display: grid; grid-template-columns: repeat(5, 56px); grid-template-rows: repeat(2, 56px); border: 3px solid var(--mx-ink); border-radius: 12px; overflow: hidden; background: var(--mx-ink); gap: 3px; }
+.mx .pl-cell { display: grid; place-items: center; background: #fff; border: 0; padding: 0; font: inherit; }
+.mx .pl-cell i { display: block; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid var(--mx-ink); }
+.mx .pl-cell i.pop { animation: mx-pop-in var(--mx-dur-3) var(--mx-ease-spring) both; }
+.mx .pl-cell.empty { background: #f4f1e8; }
+.mx .pl-cell.empty:not(:disabled) { cursor: pointer; background: #fff; box-shadow: inset 0 -5px 0 #d9d3c4, inset 0 0 0 2px var(--mx-subj); }
+.mx .pl-cell.empty:not(:disabled):active { box-shadow: inset 0 -1px 0 #d9d3c4, inset 0 0 0 2px var(--mx-subj); }
+.mx .pl-plus { font-size: 28px; font-weight: 900; color: var(--mx-subj); line-height: 1; }
+@media (max-width: 400px) { .mx .pl-frame { grid-template-columns: repeat(5, 50px); grid-template-rows: repeat(2, 50px); } .mx .pl-cell i { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .mx .pl-cell i.pop { animation: none; } }
+/* 円を かく(CirclePlay) */
+.mx .pl-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pl-draw 900ms var(--mx-ease-out, ease-out) forwards; }
+@keyframes pl-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .mx .pl-draw { animation: none; stroke-dashoffset: 0; } }
 
 /* お店(3つの力: お金) */
 .mx .pl-shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px; width: 100%; max-width: 520px; }

@@ -82,11 +82,23 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  /*
+   * 改行: 子ども向けの分かち書きは空白で折る(keep-all)。
+   * overflow-wrap は anywhere にしない。anywhere だと Safari で、横にならんだ部品(うごきカードの文など)の
+   * いちばん小さい幅が1文字になり、縦1列に並んでしまう(2026-12 iPhone で確認)。
+   * Safari の keep-all は「、」「。」「「」の前後で折らないので、長い文は bun.tsx で文節・句読点ごとに
+   * 折り返さない span と <wbr> に分けておく。3年生からと大人向けは .mx-kanji / .mx-adult でふつうに折る。
+   */
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   line-break: strict;
 }
-.mx-adult, .mx-adult * { word-break: auto-phrase; }
+/*
+ * 改行の決め方。子ども向け(1・2年)は分かち書きの空白で折る(keep-all)。
+ * 大人向けと3年生から(分かち書きなし)は keep-all にすると、Safari では「(」や読点でしか折れず変な改行になる。
+ * normal で文字の間でも折れるようにし、対応するブラウザでは文節で折る(auto-phrase)。
+ */
+.mx-adult, .mx-adult *, .mx-kanji, .mx-kanji * { word-break: normal; word-break: auto-phrase; }
 .mx *, .mx *::before, .mx *::after { box-sizing: border-box; }
 :where(.mx) a { color: inherit; }
 :where(.mx) :is(h1, h2, h3) { font-weight: var(--mx-font-d); line-height: var(--mx-lh-head); letter-spacing: var(--mx-ls-head); margin: 0; font-feature-settings: "palt"; text-wrap: balance; }
@@ -496,7 +508,21 @@ body:has(.mx) > button[aria-label="ページの先頭へ戻る"] { display: none
 
 /* ---------- うごきカード ---------- */
 .mn-move { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: var(--mx-r-l); padding: 20px 24px; box-shadow: var(--mx-sh-2); margin: var(--mx-sp-3) 0 var(--mx-sp-4); animation: mx-pop-in var(--mx-dur-3) var(--mx-ease-spring) both; }
-.mn-move b { font-size: 22px; flex: 1; line-height: 1.5; }
+.mn-move b { font-size: 22px; flex: 1 1 180px; min-width: 0; line-height: 1.5; }
+.mn-move-pic { flex: none; display: grid; place-items: center; width: 96px; height: 96px; }
+.mn-move-pic > span { display: block; transform-origin: 50% 85%; }
+.mn-move-pic.go > span { animation: var(--mv, mv-bob) 0.9s var(--mx-ease-inout, ease-in-out) infinite; }
+.mn-move-pic.idle > span { animation: var(--mv, mv-bob) 2.4s var(--mx-ease-inout, ease-in-out) infinite; }
+@keyframes mv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes mv-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.1, 0.88); } 45% { transform: translateY(-26px) scale(0.95, 1.06); } 75% { transform: translateY(0) scale(1.08, 0.9); } }
+@keyframes mv-step { 0%, 100% { transform: translateY(0) rotate(-6deg); } 25% { transform: translateY(-10px) rotate(0); } 50% { transform: translateY(0) rotate(6deg); } 75% { transform: translateY(-10px) rotate(0); } }
+@keyframes mv-spin { to { transform: rotate(360deg); } }
+@keyframes mv-stretch { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.9, 1.25); } }
+@keyframes mv-curl { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.15, 0.8) translateY(6px); } }
+@keyframes mv-sway { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@keyframes mv-swim { 0%, 100% { transform: translateX(-10px) rotate(-8deg); } 50% { transform: translateX(10px) rotate(8deg); } }
+@keyframes mv-waddle { 0%, 100% { transform: rotate(-8deg) translateX(-4px); } 50% { transform: rotate(8deg) translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .mn-move-pic > span { animation: none !important; } }
 .mn-ring { --p: 0; width: 84px; height: 84px; border-radius: 50%; flex: none; display: grid; place-items: center; align-content: center; background: radial-gradient(closest-side, #fff 76%, transparent 78%), conic-gradient(var(--mx-subj) calc(var(--p) * 1turn), var(--mx-sunken) 0); transition: --p 1s linear; }
 .mn-ring span { font-size: 28px; font-weight: 900; line-height: 1; }
 .mn-ring small { font-size: 11px; font-weight: 900; color: var(--mx-ink-3); }
@@ -508,7 +534,8 @@ body:has(.mx) > button[aria-label="ページの先頭へ戻る"] { display: none
   .mn-char { width: 62px; height: 62px; font-size: 32px; }
   .mn-bins { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)); }
   .mn-key-w { height: 120px; font-size: 13px; }
-  .mn-move { flex-wrap: wrap; }
+  .mn-move { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .mn-move b { flex-basis: 100%; order: 3; }
 }
 
 /* ---------- なかま(マスコット) ---------- */
@@ -611,3 +638,9 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-rule ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: var(--mx-ink-2); }
 .mx-rule .demo { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 120px; padding: 16px; border-radius: var(--mx-r-m); background: #fff; border: 1.5px dashed var(--mx-line); }
 @media (max-width: 760px) { .mx-rule-grid { grid-template-columns: 1fr; } }
+/* 分かち書きの 文節(bun.tsx)。空白でだけ 折り返す */
+.mx-bun { white-space: nowrap; }
+.mx-kanji .mx-bun, .mx-adult .mx-bun { white-space: normal; }
+.mx-bun.long { white-space: normal; word-break: normal; }
+/* ふりがな(bun.tsx の 位{くらい})。サイト全体の CSS は rt を かくすので、まなびでは 出す */
+.mx ruby rt { display: ruby-text; font-size: 0.5em; font-weight: 700; letter-spacing: 0; }

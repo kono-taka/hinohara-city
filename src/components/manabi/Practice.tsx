@@ -1,5 +1,6 @@
 "use client";
 
+import { bun } from "./bun";
 import { Fragment, useEffect, useState } from "react";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
@@ -174,7 +175,7 @@ export function ExItem({
         e.currentTarget.querySelector<HTMLInputElement>(".mn-answer input")?.focus();
       }}
     >
-      <div className="mn-ex-q">{ex.q}</div>
+      <div className="mn-ex-q">{bun(ex.q)}</div>
       {tap ? (
         <div className="mn-fig mn-tap">
           <Figure fig={tap} pick={{ value: s.value || null, on: check, result: s.result === "ok" || s.result === "ng" ? s.result : null }} />
@@ -222,12 +223,12 @@ export function ExItem({
       )}
       {s.miss > 0 && s.result !== "ok" && (
         <div className="mn-help" aria-live="polite">
-          <p className="mn-help-h"><CharacterIcon id="harasensei" face="think" size={40} label="" /><span>ヒント: {hintFor(ex, help ?? ex.fig)}</span></p>
+          <p className="mn-help-h"><CharacterIcon id="harasensei" face="think" size={40} label="" /><span>ヒント: {bun(hintFor(ex, help ?? ex.fig))}</span></p>
           {showHelpFig && <div className="mn-fig"><Figure fig={help} /></div>}
           {s.miss >= 2 &&
             (s.shown ? (
               <p className="mn-why">
-                こたえは <b>{ex.a}</b>。{ex.why ?? "ずで たしかめて、つぎの もんだいで もういちど やって みよう。"}
+                こたえは <b>{ex.a}</b>。{bun(ex.why ?? "ずで たしかめて、つぎの もんだいで もういちど やって みよう。")}
               </p>
             ) : (
               <button type="button" className="mn-why-btn" onClick={() => onChange({ shown: true })}>

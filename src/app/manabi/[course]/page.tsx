@@ -1,3 +1,4 @@
+import { bun } from "@/components/manabi/bun";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -40,7 +41,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>
             <h1 className="mx-in">{name}</h1>
           </div>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{c.lead}ぜんぶで {c.units.length}たんげん。</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(`${c.lead}ぜんぶで ${c.units.length}たんげん。`)}</p>
           <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>
         </div>
       </section>
@@ -77,7 +78,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                     <Link href={`/manabi/${c.slug}/${u.slug}`} className="mx-card mx-unit-card">
                       <span className="mx-unit-no">{u.no}</span>
                       <span>
-                        <span className="t">{u.title}</span>
+                        <span className="t">{bun(u.title)}</span>
                         <span className="s">
                           {u.practice.length > 0 && <span className="mx-chip subj">{u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} {u.practice.length}もん</span>}
                           {u.game && <span className="mx-chip sun">ゲーム</span>}
