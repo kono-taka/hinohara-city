@@ -7,6 +7,8 @@ import type { IllustName } from "@/components/manabi/Illust";
  */
 
 /** 図(すべてSVGで描く。写真は使わない) */
+export type ColorName = "あか" | "あお" | "きいろ" | "みどり" | "むらさき" | "だいだい" | "しろ" | "くろ" | "ちゃいろ" | "ピンク";
+
 export type Figure =
   /** ●を n こ並べる */
   | { k: "dots"; n: number; cols?: number }
@@ -38,6 +40,10 @@ export type Figure =
   | { k: "solids"; items: ("hako" | "saikoro" | "tsutsu" | "ball")[] }
   /** いろいた(三角)のならべ方 */
   | { k: "tiles"; cells: [number, number, number][] }
+  /** もじを ならべる(ことばの 中の もじを タッチして こたえる) */
+  | { k: "letters"; chars: string[]; mark?: number[] }
+  /** いろの パレット(いろの なまえを タッチして こたえる) */
+  | { k: "palette"; colors: ColorName[] }
   /** ぜんぶで n こ。show こ見えていて、のこりは からっぽの ○(かくれている ぶん。数えれば こたえ) */
   | { k: "parts"; n: number; show: number }
   /** くりあがり: a と b。b を 10のわくの すきまに うつして「10と いくつ」に する */
@@ -96,6 +102,17 @@ export type Teach = {
   stuck: [string, string][];
 };
 
+/** よりどころ(教材づくりで参考にした研究・公的資料)。大人向けに出典を示す */
+export type Ref = {
+  /** 著者・発行者 */
+  by: string;
+  /** 資料名(年) */
+  title: string;
+  url?: string;
+  /** この単元の どこに どう生かしたか */
+  use: string;
+};
+
 /** あそんで まなぶ(ミニゲーム) */
 export type Game =
   | { kind: "make10" }
@@ -150,6 +167,8 @@ export type Unit = {
   steps?: Step[];
   /** 教える人へ */
   teach?: Teach;
+  /** よりどころ(参考にした研究・資料) */
+  refs?: Ref[];
 };
 
 export type Course = {

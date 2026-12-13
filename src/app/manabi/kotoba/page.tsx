@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Gojuon from "@/components/manabi/Gojuon";
+import { SRC } from "@/lib/manabi/refs";
 
 export const metadata: Metadata = {
   title: "50おんひょう・ことばずかん",
-  description: "もじを おすと、その おとで はじまる ことばが 絵で たくさん でてくる 50音表。ひらがな・カタカナ・にごる おとも。",
+  description: "もじを タッチすると、その おとで はじまる ことばが 絵で たくさん でてくる 50音表。ひらがな・カタカナ・にごる おとも。",
 };
 
 export default function KotobaPage() {
@@ -16,7 +17,7 @@ export default function KotobaPage() {
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href="/manabi/kokugo1">1ねん こくご</Link><span>›</span><span>50おんひょう</span></nav>
           <h1 className="mx-in">50おんひょう・ことばずかん</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>もじを おすと、その おとで はじまる ことばが でて くるよ。ことばを おすと よみあげるよ。</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>もじを タッチすると、その おとで はじまる ことばが でて くるよ。ことばを タッチすると よみあげるよ。</p>
         </div>
       </section>
       <div className="mx-wrap mx-kids" style={{ paddingTop: 32, paddingBottom: 64 }}>
@@ -24,6 +25,7 @@ export default function KotobaPage() {
         <section className="mx-sec">
           <div className="mx-adult">
             <p>紙の50音表では1つの文字に1つの言葉しか載せられませんが、ここでは1つの文字からたくさんの言葉に広げられます。「ほかにも ないかな?」と一緒に探すと、語彙(ごい)がぐんと増えます。カタカナに切りかえると、同じ音のカタカナも確かめられます。</p>
+            <p>「この音で始まる言葉」を探す遊びは、言葉のはじめの音を取り出す力(音韻意識)を育てます。この力は、ひらがな1文字を読めるようになることと強く関係していることが、研究で示されています(<a href={SRC.fukagawa2017.url} target="_blank" rel="noopener noreferrer">{SRC.fukagawa2017.by}「{SRC.fukagawa2017.title}」</a>)。</p>
           </div>
         </section>
       </div>

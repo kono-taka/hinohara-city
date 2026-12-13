@@ -249,6 +249,19 @@ export default async function UnitPage({ params }: { params: Params }) {
               {u.cs.map((code) => <li key={code}>{c.cs[code]}</li>)}
             </ul>
             <p style={{ margin: "8px 0 0", color: "var(--mx-ink-2)" }}>授業時数のめやす: {u.hours}単位時間</p>
+            {u.refs && u.refs.length > 0 && (
+              <>
+                <h3>よりどころ(参考にした研究・資料)</h3>
+                <ul className="mn-refs">
+                  {u.refs.map((r, i) => (
+                    <li key={i}>
+                      {r.by}「{r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : r.title}」
+                      <span>{r.use}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </section>
 

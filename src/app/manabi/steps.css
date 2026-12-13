@@ -186,3 +186,14 @@
 .mx .fg-tap.on.ng .fg-hit { fill: var(--mx-retry-soft); stroke: var(--mx-retry); }
 .mx .mn-tap-cap { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 @media (prefers-reduced-motion: reduce) { .mx .fg-tap:active { transform: none; } }
+
+/* よりどころ(出典) */
+.mn-refs { list-style: none; padding-left: 0 !important; display: grid; gap: 10px; font-size: 14px; }
+.mn-refs li { padding-left: 14px; border-left: 3px solid var(--mx-line-soft); }
+.mn-refs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.mn-refs span { display: block; color: var(--mx-ink-2); font-size: 13px; margin-top: 2px; }
+
+/* パソコンの キーボード そうさの ヒント(タッチ だけの 端末では 出さない) */
+.mx .mn-kbd { display: none; font-size: 13px; font-weight: 700; color: var(--mx-ink-3); align-self: center; }
+@media (hover: hover) and (pointer: fine) { .mx .mn-kbd { display: inline; } }
+.mx .mn-choice:focus-visible { outline: 3px solid var(--mx-subj); outline-offset: 3px; }
