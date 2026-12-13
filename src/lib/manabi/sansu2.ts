@@ -47,7 +47,7 @@ const mul = (a: number, b: number, fig = false): Exercise => q(`${a} × ${b} =`,
 /** ひっ算の 図(たて書きの しき)を テープ図の かわりに 表で しめす */
 const hissan = (a: number, b: number, op: "+" | "-") => ({
   k: "table" as const,
-  head: ["", "十のくらい", "一のくらい"],
+  head: ["", "十{じゅう}のくらい", "一{いち}のくらい"],
   rows: [
     ["", String(Math.floor(a / 10)), String(a % 10)],
     [op, String(Math.floor(b / 10)), String(b % 10)],
@@ -698,10 +698,18 @@ const units: Unit[] = [
     cs: ["A3a", "A3b", "A3c", "A3d", "W1"],
     aim: "同じ数のいくつ分を求める場面から乗法の意味を理解し、式に表す。2・5・3・4の段の九九を構成し、確実に唱えられるようにする。",
     intro: [
-      { t: "say", who: "noppy", face: "think", text: "1さらに いちごが 3こずつ。さらが 4まい。いちごは ぜんぶで いくつかな。" },
-      { t: "play", w: { k: "array", a: 3, b: 4 }, caption: "+ と − で、1つぶんの 数{かず}や いくつぶんを かえて みよう" },
+      { t: "say", who: "noppy", face: "think", text: "1さらに りんごが 3こずつ。さらが 4まい。りんごは ぜんぶで いくつかな。" },
+      { t: "fig", fig: { k: "groups", parts: [3, 3, 3, 3], icons: ["apple"], plate: true }, caption: "1さらに 3こずつ、4さらぶん" },
     ],
     steps: [
+      {
+        title: "りんごを ●に して ならべる",
+        body: [
+          { t: "p", text: "りんご 1こを ● 1こに かえて、1さらぶんを 1れつに ならべると、下{した}の 図{ず}に なるよ。" },
+          { t: "play", w: { k: "array", a: 3, b: 4 }, caption: "+ と − で、1つぶんの 数{かず}や いくつぶんを かえて みよう" },
+        ],
+        check: q("1さらに 3こずつ、4さらぶん。ぜんぶで いくつ?", 12, { fig: { k: "array", rows: 4, cols: 3 }, hint: "1れつに 3こずつ、4れつ。じゅんに かぞえよう。" }),
+      },
       {
         title: "「〜ずつ」の「いくつぶん」",
         body: [
