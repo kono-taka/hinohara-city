@@ -41,6 +41,8 @@ export function pickValues(fig: Fig): string[] {
     case "graph": return fig.cols.map((c) => ICON_NAME[c.icon] ?? "");
     case "row": return fig.items.map((i) => ICON_NAME[i] ?? "");
     case "solids": return fig.items.map((i) => SOLID_NAME[i]);
+    case "letters": return fig.chars;
+    case "palette": return fig.colors;
     default: return [];
   }
 }
@@ -517,6 +519,43 @@ function Break10({ n, minus }: { n: number; minus: number }) {
   );
 }
 
+/** もじの ならび。1もじずつ タッチできる */
+function Letters({ chars, mark = [], pick }: { chars: string[]; mark?: number[]; pick?: Pick }) {
+  const s = 56;
+  const w = chars.length * s + 8;
+  return (
+    <svg {...svgProps(w, s + 8, `「${chars.join("")}」`)}>
+      {chars.map((c, i) => (
+        <T key={i} v={c} pick={pick} box={[4 + i * s, 2, s - 4, s + 4]}>
+          <rect x={6 + i * s} y={4} width={s - 8} height={s} rx={10} fill={mark.includes(i) ? "#ffd23f" : "#fff"} stroke={INK} strokeWidth={2.5} />
+          <text x={4 + i * s + (s - 4) / 2} y={4 + s / 2 + 1} textAnchor="middle" dominantBaseline="central" fontSize={30} fontWeight={800} fill={INK}>{c}</text>
+        </T>
+      ))}
+    </svg>
+  );
+}
+
+const PAINT: Record<string, string> = {
+  あか: "#e8453c", あお: "#2f6fe0", きいろ: "#f6c822", みどり: "#36a852", むらさき: "#8a4fc8",
+  だいだい: "#f28a1e", しろ: "#ffffff", くろ: "#2a2a2a", ちゃいろ: "#8b5a2b", ピンク: "#f59ac0",
+};
+
+/** いろの パレット。いろの まるを タッチして こたえる */
+function Palette({ colors, pick }: { colors: string[]; pick?: Pick }) {
+  const s = 64;
+  const w = colors.length * s + 8;
+  return (
+    <svg {...svgProps(w, s + 24, colors.join("・"))}>
+      {colors.map((c, i) => (
+        <T key={i} v={c} pick={pick} box={[4 + i * s, 2, s - 4, s + 20]}>
+          <circle cx={4 + i * s + (s - 4) / 2} cy={4 + (s - 12) / 2 + 2} r={(s - 16) / 2} fill={PAINT[c] ?? "#ccc"} stroke={INK} strokeWidth={2.5} />
+          <text x={4 + i * s + (s - 4) / 2} y={s + 12} textAnchor="middle" fontSize={13} fontWeight={800} fill={INK}>{c}</text>
+        </T>
+      ))}
+    </svg>
+  );
+}
+
 export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
   switch (fig.k) {
     case "dots": return <Dots n={fig.n} cols={fig.cols} />;
@@ -534,6 +573,8 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "grid": return <Grid items={fig.items} pick={pick} />;
     case "solids": return <Solids items={fig.items} pick={pick} />;
     case "tiles": return <Tiles cells={fig.cells} />;
+    case "letters": return <Letters chars={fig.chars} mark={fig.mark} pick={pick} />;
+    case "palette": return <Palette colors={fig.colors} pick={pick} />;
     case "parts": return <Parts n={fig.n} show={fig.show} />;
     case "make10": return <Make10 a={fig.a} b={fig.b} />;
     case "break10": return <Break10 n={fig.n} minus={fig.minus} />;
