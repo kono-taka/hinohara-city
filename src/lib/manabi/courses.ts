@@ -9,7 +9,7 @@ import { doutoku1 } from "./doutoku1";
 import { sansu2 } from "./sansu2";
 
 /*
- * ひのはら まなび の 教科の一覧。ならびは 時間割の ならび(指導要領の教科の順)。
+ * まなびのはらっぱ の 教科の一覧。ならびは 時間割の ならび(指導要領の教科の順)。
  * 新しい教科・学年は ここに足すと、もくじ・単元ページが自動でできる。
  */
 export const courses: Course[] = [kokugo1, sansu1, seikatsu1, ongaku1, zuko1, taiiku1, doutoku1, sansu2];

@@ -36,10 +36,10 @@ export default function HinoponLayout({ children }: { children: React.ReactNode 
       {children}
       <footer className="hpx-footer">
         <div className="hpx-wrap">
-          <p>日野原市 企画政策課 広報広聴係(ひのぽんの姿と公式プロフィール)/ 教育委員会 学校教育課(ひのはら まなび)/ ひのはらコモンズ</p>
+          <p>日野原市 企画政策課 広報広聴係(ひのぽんの姿と公式プロフィール)/ 教育委員会 学校教育課(まなびのはらっぱ)/ ひのはらコモンズ</p>
           <p>
             <Link href="/shisei/mascot">ひのぽん 公式プロフィール</Link>　
-            <Link href="/manabi">ひのはら まなび</Link>　
+            <Link href="/manabi">まなびのはらっぱ</Link>　
             <Link href="/commons">ひのはらコモンズ</Link>　
             <Link href="/">日野原市 公式サイト</Link>
           </p>

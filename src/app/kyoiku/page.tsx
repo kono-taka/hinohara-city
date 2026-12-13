@@ -35,7 +35,7 @@ export default function KyoikuPage() {
             href="/manabi"
             style={{ display: "block", border: "2px solid #1a6e5a", borderRadius: 6, padding: "14px 18px", margin: "0 0 20px", textDecoration: "none", color: "#222", background: "#e7f2ee66" }}
           >
-            <div style={{ fontWeight: "bold", fontSize: 16, color: "#1a6e5a" }}>ひのはら まなび（だれでも学べるWeb教科書）</div>
+            <div style={{ fontWeight: "bold", fontSize: 16, color: "#1a6e5a" }}>まなびのはらっぱ（だれでも学べるWeb教科書）</div>
             <div style={{ fontSize: 13, lineHeight: 1.8, marginTop: 4 }}>
               市がつくるWeb学習教材を、無料・登録不要で公開しています。小学1年の7教科（国語・算数・生活・音楽・図画工作・体育・道徳）に対応しています。（試作版）
             </div>
