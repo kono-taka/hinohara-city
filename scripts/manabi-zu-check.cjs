@@ -1,6 +1,7 @@
 // 図の 見切れ点検(390px)。npm run build と next start -p 3123 のあとに
 // node scripts/manabi-zu-check.cjs urls.json(URL の 一覧)で 実行する。
 // 角丸+overflow で 図の 角が 切れる・枠から はみ出す・SVG の 中身が viewBox の 外に 出る を 見つける。
+/* eslint-disable @typescript-eslint/no-require-imports -- node で そのまま 動かす 点検用の スクリプト */
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 900 } });
