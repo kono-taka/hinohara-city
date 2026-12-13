@@ -15,6 +15,7 @@ import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
 import { Speak, Chars } from "@/components/manabi/Speak";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
+import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
 import type { Block } from "@/lib/manabi/types";
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { course, unit } = await params;
   const f = findCourseUnit(course, unit);
   if (!f) return {};
-  return { title: `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
+  return { title: f.c.extra ? `${f.u.title}(${f.c.subjectKana})` : `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
 }
 
 function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
@@ -132,7 +133,11 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (!f) notFound();
   const { c, u } = f;
   const units = c.units;
-  const name = `${c.grade}ねん ${c.subjectKana}`;
+  const name = c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`;
+  // 3つの力は 学年で 区切らない。文の 書き方は 単元の めやすの 学年に 合わせる
+  const level = u.meyasu ?? c.grade;
+  const michi = c.extra ? michiOf(c.slug, u.slug) : undefined;
+  const mae = michi ? michi.x.mae.map((code) => findMichiUnit(code)).filter((x) => x !== undefined) : [];
   const L = {
     intro: c.labels?.intro ?? "かんがえよう",
     learn: c.labels?.learn ?? "わかったこと",
@@ -162,7 +167,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const hook = HOOKS[`${c.slug}/${u.slug}`];
 
   return (
-    <main className={`mx-s-${c.key}${c.grade >= 3 ? " mx-kanji" : ""}`} data-g={c.grade}>
+    <main className={`mx-s-${c.key}${level >= 3 ? " mx-kanji" : ""}`} data-g={level}>
       <section className="mx-hero mx-unit-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
@@ -170,10 +175,25 @@ export default async function UnitPage({ params }: { params: Params }) {
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
             <Link href={`/manabi/${c.slug}`}>{name}</Link><span>›</span>
-            <span>{u.no}</span>
+            <span>{c.extra ? u.title : u.no}</span>
           </nav>
-          <span className="mx-chip glass mx-in">たんげん {u.no}</span>
+          {michi ? (
+            <span className="mx-chip glass mx-in">{michi.m.title} ・ めやす {michi.x.meyasu}ねん〜</span>
+          ) : (
+            <span className="mx-chip glass mx-in">たんげん {u.no}</span>
+          )}
           <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(u.title)}</h1>
+          {mae.length > 0 && (
+            <p className="mx-in mx-mae" style={{ ["--i" as string]: 2 }}>
+              {bun("先{さき}にやっておくといい単元{たんげん}: ")}
+              {mae.map((x, i) => (
+                <span key={x.code}>
+                  {i > 0 && "・"}
+                  {x.slug ? <Link href={`/manabi/${c.slug}/${x.slug}`}>{x.title}</Link> : x.title}
+                </span>
+              ))}
+            </p>
+          )}
           <nav className="mx-steps mx-in" style={{ ["--i" as string]: 2 }} aria-label="この ページの なかみ">
             {steps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
@@ -311,9 +331,9 @@ export default async function UnitPage({ params }: { params: Params }) {
         </AdultZone>
 
         <nav className="mx-nav" aria-label="たんげんの いどう">
-          {prev ? <Link className="mx-card flat" href={`/manabi/${c.slug}/${prev.slug}`}><small>← まえ</small>{prev.no}. {bun(prev.title)}</Link> : <span />}
+          {prev ? <Link className="mx-card flat" href={`/manabi/${c.slug}/${prev.slug}`}><small>← まえ</small>{!c.extra && `${prev.no}. `}{bun(prev.title)}</Link> : <span />}
           <Link className="mx-btn ghost mx-toc" href={`/manabi/${c.slug}`}>もくじ</Link>
-          {next ? <Link className="mx-card next" href={`/manabi/${c.slug}/${next.slug}`}><small>つぎ →</small>{next.no}. {bun(next.title)}</Link> : <span />}
+          {next ? <Link className="mx-card next" href={`/manabi/${c.slug}/${next.slug}`}><small>つぎ →</small>{!c.extra && `${next.no}. `}{bun(next.title)}</Link> : <span />}
         </nav>
       </div>
     </main>
