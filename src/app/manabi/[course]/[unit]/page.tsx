@@ -16,6 +16,7 @@ import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
 import { Speak, Chars } from "@/components/manabi/Speak";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
+import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
 import type { Block } from "@/lib/manabi/types";
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { course, unit } = await params;
   const f = findCourseUnit(course, unit);
   if (!f) return {};
-  return { title: `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
+  return { title: f.c.extra ? `${f.u.title}(${f.c.subjectKana})` : `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
 }
 
 function FigItem({ b }: { b: Extract<Block, { t: "fig" }> }) {
@@ -123,7 +124,11 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (!f) notFound();
   const { c, u } = f;
   const units = c.units;
-  const name = `${c.grade}ねん ${c.subjectKana}`;
+  const name = c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`;
+  // 3つの力は 学年で 区切らない。文の 書き方は 単元の めやすの 学年に 合わせる
+  const level = u.meyasu ?? c.grade;
+  const michi = c.extra ? michiOf(c.slug, u.slug) : undefined;
+  const mae = michi ? michi.x.mae.map((code) => findMichiUnit(code)).filter((x) => x !== undefined) : [];
   const L = {
     intro: c.labels?.intro ?? "かんがえよう",
     learn: c.labels?.learn ?? "わかったこと",
@@ -144,6 +149,7 @@ export default async function UnitPage({ params }: { params: Params }) {
     ["intro", L.intro],
     ...(u.steps?.length ? ([["steps", "ステップ"]] as [string, string][]) : []),
     ["learn", L.learn],
+    ...(u.wake ? ([["wake", "どこで つかう?"]] as [string, string][]) : []),
     ...(u.game && !gameFirst ? ([["game", "あそんで まなぶ"]] as [string, string][]) : []),
     ...(u.practice.length ? ([["practice", L.practice]] as [string, string][]) : []),
     ...(u.think ? ([["think", "なぜ?"]] as [string, string][]) : []),
@@ -152,7 +158,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const hook = HOOKS[`${c.slug}/${u.slug}`];
 
   return (
-    <main className={`mx-s-${c.key}${c.grade >= 3 ? " mx-kanji" : ""}`} data-g={c.grade}>
+    <main className={`mx-s-${c.key}${level >= 3 ? " mx-kanji" : ""}`} data-g={level}>
       <section className="mx-hero mx-unit-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
@@ -160,10 +166,25 @@ export default async function UnitPage({ params }: { params: Params }) {
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
             <Link href={`/manabi/${c.slug}`}>{name}</Link><span>›</span>
-            <span>{u.no}</span>
+            <span>{c.extra ? u.title : u.no}</span>
           </nav>
-          <span className="mx-chip glass mx-in">たんげん {u.no}</span>
+          {michi ? (
+            <span className="mx-chip glass mx-in">{michi.m.title} ・ めやす {michi.x.meyasu}ねん〜</span>
+          ) : (
+            <span className="mx-chip glass mx-in">たんげん {u.no}</span>
+          )}
           <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(u.title)}</h1>
+          {mae.length > 0 && (
+            <p className="mx-in mx-mae" style={{ ["--i" as string]: 2 }}>
+              {bun("先{さき}にやっておくといい単元{たんげん}: ")}
+              {mae.map((x, i) => (
+                <span key={x.code}>
+                  {i > 0 && "・"}
+                  {x.slug ? <Link href={`/manabi/${c.slug}/${x.slug}`}>{x.title}</Link> : x.title}
+                </span>
+              ))}
+            </p>
+          )}
           <nav className="mx-steps mx-in" style={{ ["--i" as string]: 2 }} aria-label="この ページの なかみ">
             {steps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
@@ -203,6 +224,24 @@ export default async function UnitPage({ params }: { params: Params }) {
           <Blocks blocks={u.learn} />
         </section>
 
+        {u.wake && (
+          <section className="mx-sec mx-kids">
+            <SecHead id="wake" icon="idea" title="どこで つかう?" />
+            <ul className="mn-wake">
+              {u.wake.scenes.map((s, i) => (
+                <li key={i} className="mx-reveal" style={{ ["--i" as string]: i }}>
+                  <span className="ic"><Illust name={s.icon} size={56} /></span>
+                  <span>{bun(s.text)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mn-say mn-wow">
+              <span className="who"><Who name={u.wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(u.wake.who ?? "harasensei"))}</small></span>
+              <p>{bun(u.wake.wow)}</p>
+            </div>
+          </section>
+        )}
+
         {u.game && !gameFirst && (
           <section className="mx-sec mx-kids">
             <SecHead id="game" icon="play" title={bun(`あそんで まなぶ「${u.game.title}」`)} />
@@ -240,11 +279,11 @@ export default async function UnitPage({ params }: { params: Params }) {
         <UnitEnd
           id={`${c.slug}/${u.slug}`}
           path={`/manabi/${c.slug}/${u.slug}`}
-          label={`${name} ${u.no}. ${plain(u.title)}`}
+          label={`${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`}
           hasPractice={u.practice.length > 0}
           toc={`/manabi/${c.slug}`}
-          prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{prev.no}. {bun(prev.title)}</> } : undefined}
-          next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{next.no}. {bun(next.title)}</> } : undefined}
+          prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
+          next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
         />
 
         <AdultZone>

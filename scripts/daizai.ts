@@ -31,7 +31,7 @@ export const SUBJECT: [RegExp, string[]][] = [
   [/どんぐり/, ["donguri"]],
   [/いす/, ["isu"]],
 ];
-const DOTS = new Set(["dots", "groups", "take", "tenframe", "make10", "break10", "array", "match"]);
+const DOTS = new Set(["dots", "groups", "take", "tenframe", "make10", "break10", "array", "match", "share"]);
 const icons = (f?: Figure): string[] => {
   if (!f) return [];
   const o = f as Record<string, unknown>;
@@ -71,6 +71,8 @@ for (const c of courses) {
           check(where, `${text} ${b.caption ?? ""}`, b.fig);
           figs.push(b.fig);
         }
+        // さわれる図も 同じに 見る(くばる ものの 絵など)
+        if (b.t === "play" && b.w.k !== "graph") check(`${where}(さわれる図)`, `${text} ${b.caption ?? ""}`, b.w as unknown as Figure);
       }
       if (figs.some((f) => icons(f).length) && figs.some((f) => DOTS.has(f.k))) shownPicToDot = true;
     };
