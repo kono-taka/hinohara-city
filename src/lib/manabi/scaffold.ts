@@ -105,7 +105,7 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
     case "frac":
       return "ぜんたいを いくつに わけたか(下の かず)と、色の ついた ぶん(上の かず)を かぞえよう。";
     case "place":
-      return "位ごとに 1つずつ 見て いこう。0の 位も わすれずに。";
+      return "位{くらい}ごとに 1つずつ 見て いこう。0の 位{くらい}も わすれずに。";
     case "scale":
       return "1めもりが いくつかを、さいしょに たしかめよう。";
     case "rect":

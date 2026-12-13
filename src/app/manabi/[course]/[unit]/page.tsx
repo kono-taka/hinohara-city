@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Who, { charName } from "@/components/manabi/Who";
-import { bun } from "@/components/manabi/bun";
+import { bun, plain } from "@/components/manabi/bun";
 import Play from "@/components/manabi/Play";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
@@ -92,7 +92,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
         <article key={i} className="mn-story mx-reveal">
           <header>
             {b.title && <h3>{b.title}</h3>}
-            <Speak text={[b.title, ...b.lines].filter(Boolean).join("。")} />
+            <Speak text={plain([b.title, ...b.lines].filter(Boolean).join("。"))} />
           </header>
           {b.lines.map((l, j) => <p key={j}>{bun(l)}</p>)}
           {b.by && <p className="by">{b.by}</p>}
@@ -225,7 +225,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           <section className="mx-sec mx-kids">
             <SecHead id="think" icon="think" title="なぜ? を かんがえよう" />
             <ul className="mn-think">
-              {u.think.map((q, i) => <li key={i}>{q}</li>)}
+              {u.think.map((q, i) => <li key={i}>{bun(q)}</li>)}
             </ul>
             <div className="mn-say">
               <span className="who"><Who name="harasensei" face="think" size={64} /><small>はら先生</small></span>
@@ -237,7 +237,7 @@ export default async function UnitPage({ params }: { params: Params }) {
         {u.kurashi && (
           <section className="mx-sec mx-kids">
             <SecHead id="kurashi" icon="home" title="くらしと つながる" />
-            <div className="mn-kurashi">{u.kurashi}</div>
+            <div className="mn-kurashi">{bun(u.kurashi)}</div>
           </section>
         )}
 

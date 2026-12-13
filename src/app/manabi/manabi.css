@@ -618,3 +618,5 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-bun { white-space: nowrap; }
 .mx-kanji .mx-bun, .mx-adult .mx-bun { white-space: normal; }
 .mx-bun.long { white-space: normal; word-break: normal; }
+/* ふりがな(bun.tsx の 位{くらい})。サイト全体の CSS は rt を かくすので、まなびでは 出す */
+.mx ruby rt { display: ruby-text; font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
