@@ -36,7 +36,7 @@ export default function KyoikuPage() {
           >
             <div style={{ fontWeight: "bold", fontSize: 16, color: "#1a6e5a" }}>ひのはら まなび（だれでも学べるWeb教科書）</div>
             <div style={{ fontSize: 13, lineHeight: 1.8, marginTop: 4 }}>
-              市がつくるWeb教科書を、無料・登録不要で公開しています。まずは「1ねん さんすう」全20単元から。（試作版）
+              市がつくるWeb学習教材を、無料・登録不要で公開しています。小学1年の7教科（国語・算数・生活・音楽・図画工作・体育・道徳）に対応しています。（試作版）
             </div>
           </Link>
 
