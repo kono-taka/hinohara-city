@@ -118,7 +118,7 @@ export type Game =
   /** ながれて くる おんぷを たたく リズムゲーム(1しょうせつ = "ta tt ta un" のように 4つ) */
   | { kind: "beatgame"; songs: { title: string; bpm: number; bars: string[] }[] }
   /** うごきの コーチ(みる → コツ → やってみよう → ふりかえり) */
-  | { kind: "coach"; motion: Motion; title: string; tips: { text: string; why?: string }[]; sec: number; safety?: string };
+  | { kind: "coach"; motion: Motion; title: string; tips: { text: string; why?: string; focus?: "eyes" | "arms" | "knee" | "foot" | "goal" }[]; sec: number; safety?: string };
 
 export type Unit = {
   slug: string;
