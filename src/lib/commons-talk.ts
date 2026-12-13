@@ -47,6 +47,21 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、「JPEG（.jpg）」を選びます。つぎに、写真を入れて「保存」を押します。名前の最後が「.jpg」になっていれば、そのまま出せます。" },
     { who: "hinopon", face: "happy", text: "何枚でもまとめてできるのが助かるぽん!" },
   ],
+  kirinuki: [
+    { who: "hinopon", face: "think", text: "写真のはしっこに、となりの人が写っちゃったぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、写真を入れて、残したい範囲に枠を動かします。つぎに、右下の丸で大きさを合わせて「この範囲で切り抜く」を押します。人に見せる写真は、ほかの人の顔が写っていないかも確かめましょう。" },
+    { who: "hinopon", face: "happy", text: "横向きの写真も、これで直せるぽん!" },
+  ],
+  "shashin-pdf": [
+    { who: "hinopon", face: "think", text: "「PDFで添付」って書いてあるけど、スキャナーがないぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、書類を明るい場所で真上から撮ります。つぎに、写真をここに入れて、ページの順番をそろえます。最後に「PDFにまとめる」を押せば、そのまま添付できます。" },
+    { who: "hinopon", face: "happy", text: "スマートフォンだけでできるんだぽん!" },
+  ],
+  pdf: [
+    { who: "hinopon", face: "think", text: "届いたPDFが30ページもあって、要るのは2ページだけだぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、「必要なページだけ取り出す」を選びます。つぎに、PDFを入れて「2, 5」のようにページを指定します。もとのPDFはそのまま残ります。" },
+    { who: "hinopon", face: "happy", text: "添付するのも軽くなるぽん!" },
+  ],
   qr: [
     { who: "hinopon", face: "think", text: "直売所のチラシに、お店のページを載せたいぽん。" },
     { who: "kurumisensei", face: "normal", text: "まず、ページのアドレスを入れます。つぎに、できたQRコードを保存してチラシに貼ります。印刷する前に、ご自分のスマートフォンで読み取れるかを確かめておきましょう。" },
