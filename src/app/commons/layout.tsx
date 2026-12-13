@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Inter, Noto_Sans_JP } from "next/font/google";
 import Brand from "@/components/commons/Logo";
 import Motion from "@/components/commons/Motion";
-import { COMMONS } from "@/lib/commons";
+import { CATEGORIES, COMMONS, TOOLS, categoryPath } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 import "./commons.css";
 import "./tools.css";
@@ -38,6 +38,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
           <Brand />
           <nav className="cm-header__nav" aria-label="ひのはらコモンズ">
             <Link href="/commons#tools">ツール</Link>
+            <Link href="/commons#categories" className="cm-hide-sm">さがす</Link>
             <Link href="/commons#about" className="cm-hide-sm">考え方</Link>
             <Link href="/commons/design" className="cm-hide-sm">デザイン</Link>
             <Link href="/">日野原市</Link>
@@ -57,9 +58,13 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
             <div>
               <div className="cm-footer__title">ツール</div>
               <ul>
-                <li><Link href="/commons/kakei">家計の見直しシート</Link></li>
-                <li><Link href="/commons/invoice">請求書・見積書メーカー</Link></li>
-                <li><Link href="/commons/lifeplan">ライフプラン試算</Link></li>
+                {TOOLS.map((t) => <li key={t.slug}><Link href={`/commons/${t.slug}`}>{t.title}</Link></li>)}
+              </ul>
+            </div>
+            <div>
+              <div className="cm-footer__title">困りごとから探す</div>
+              <ul>
+                {CATEGORIES.map((c) => <li key={c.slug}><Link href={categoryPath(c.slug)}>{c.title}</Link></li>)}
               </ul>
             </div>
             <div>

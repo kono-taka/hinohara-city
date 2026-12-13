@@ -1,14 +1,47 @@
 // ツールのページで使う共通の部品（頭・よくある質問・制作の表記）
 import Link from "next/link";
 import Icon from "@/components/commons/Icon";
-import { makerLabel, type CommonsTool } from "@/lib/commons";
+import { COMMONS, categoryPath, commonsCategory, makerLabel, toolUrl, type CommonsTool } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 
+/** 検索エンジン向けの説明（無料のウェブアプリであること・パンくず） */
+function ToolJsonLd({ tool }: { tool: CommonsTool }) {
+  const cat = commonsCategory(tool.category);
+  const app = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: tool.title,
+    description: tool.desc,
+    url: toolUrl(tool.slug),
+    applicationCategory: tool.audience.includes("business") ? "BusinessApplication" : "FinanceApplication",
+    operatingSystem: "Web",
+    inLanguage: "ja",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+    keywords: tool.keywords.join(","),
+    publisher: { "@type": "GovernmentOrganization", name: "日野原市", url: COMMONS.origin },
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: COMMONS.name, item: `${COMMONS.origin}${COMMONS.base}` },
+      { "@type": "ListItem", position: 2, name: cat.title, item: `${COMMONS.origin}${categoryPath(cat.slug)}` },
+      { "@type": "ListItem", position: 3, name: tool.title, item: toolUrl(tool.slug) },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([app, crumbs]) }} />;
+}
+
 export function ToolHead({ tool, lead }: { tool: CommonsTool; lead: React.ReactNode }) {
+  const cat = commonsCategory(tool.category);
   return (
     <div className="cm-toolhead">
+      <ToolJsonLd tool={tool} />
       <nav className="cm-crumb" aria-label="現在の場所" data-enter style={{ "--i": 0 } as React.CSSProperties}>
         <Link href="/commons">ひのはらコモンズ</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={categoryPath(cat.slug)}>{cat.title}</Link>
         <span aria-hidden="true">/</span>
         <span>{tool.title}</span>
       </nav>

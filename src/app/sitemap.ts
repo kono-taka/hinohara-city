@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { posts } from "./blog/posts";
+import { CATEGORIES, TOOLS, categoryPath } from "@/lib/commons";
 
 const BASE = "https://hinohara.city";
 
@@ -121,9 +122,6 @@ const pages: PageDef[] = [
   { path: "/sangyo/shoko",                  freq: "monthly", priority: 0.7 },
   { path: "/jigyosha",                      freq: "monthly", priority: 0.7 },
   { path: "/commons",                       freq: "weekly",  priority: 0.8 },
-  { path: "/commons/kakei",                 freq: "monthly", priority: 0.7 },
-  { path: "/commons/invoice",               freq: "monthly", priority: 0.7 },
-  { path: "/commons/lifeplan",              freq: "monthly", priority: 0.7 },
   { path: "/commons/design",                freq: "monthly", priority: 0.4 },
   { path: "/sangyo/kanko",                  freq: "monthly", priority: 0.7 },
   { path: "/sangyo/shigoto",                freq: "monthly", priority: 0.7 },
@@ -227,12 +225,18 @@ const blogPages: PageDef[] = [
   ...posts.map((p): PageDef => ({ path: `/blog/${p.slug}`, freq: "monthly", priority: 0.5, lastmod: p.date })),
 ];
 
+// ひのはらコモンズのツールとカテゴリは一覧（src/lib/commons.ts）から自動で入れる
+const commonsPages: PageDef[] = [
+  ...TOOLS.map((t): PageDef => ({ path: `/commons/${t.slug}`, freq: "monthly", priority: 0.7, lastmod: "2026-12-13" })),
+  ...CATEGORIES.map((c): PageDef => ({ path: categoryPath(c.slug), freq: "monthly", priority: 0.6, lastmod: "2026-12-13" })),
+];
+
 const DEFAULT_LASTMOD = new Date("2026-06-10T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // /faq が重複しているので dedupe
   const seen = new Set<string>();
-  return [...pages, ...blogPages]
+  return [...pages, ...commonsPages, ...blogPages]
     .filter(({ path }) => {
       if (seen.has(path)) return false;
       seen.add(path);
