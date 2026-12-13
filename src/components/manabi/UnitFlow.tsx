@@ -1,0 +1,132 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useShowAll } from "@/lib/manabi/progress";
+
+/*
+ * 単元の 1本道。
+ * 単元の なかみ(かんがえよう → ステップ → まとめ → … → おしまい)を 1ばめんずつ 見せる。
+ * - いま 押す ものは 1つ: 右下の「つぎへ」。左は「もどる」。ほかに 進む ボタンは 出さない
+ * - ステップと れんしゅうは 中に じぶんの「つぎへ」を 持つので、その ばめんでは 道の「つぎへ」を 出さず、
+ *   中の さいごの「つぎへ」が つぎの ばめんへ つなぐ(FlowCtx)
+ * - 上の みちしるべで、いま どこか・あと いくつかが わかる。押すと その ばめんへ とべる
+ * ?all=1 では ぜんぶ ならべる(下見・点検用)。
+ */
+export type Stage = { id: string; label: string; node: ReactNode; /** 中に「つぎへ」を 持つ ばめん(ステップ・れんしゅう) */ own?: boolean; /** おしまいの ばめん */ end?: boolean };
+
+type Ctx = { inFlow: boolean; next: () => void; back: () => void; first: boolean };
+const FlowCtx = createContext<Ctx>({ inFlow: false, next: () => {}, back: () => {}, first: true });
+export const useFlow = () => useContext(FlowCtx);
+
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+
+export default function UnitFlow({ stages }: { stages: Stage[] }) {
+  const all = useShowAll();
+  const [cur, setCur] = useState(0);
+  const [seen, setSeen] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const trail = useRef<HTMLOListElement>(null);
+
+  const go = useCallback(
+    (i: number, scroll = true) => {
+      if (i < 0 || i >= stages.length) return;
+      setCur(i);
+      setSeen((s) => Math.max(s, i));
+      try {
+        window.history.replaceState(null, "", i === 0 ? window.location.pathname + window.location.search : `#${stages[i].id}`);
+      } catch {
+        /* 場所を おぼえられなくても 進める */
+      }
+      if (scroll) requestAnimationFrame(() => root.current?.scrollIntoView({ block: "start", behavior: "auto" }));
+    },
+    [stages],
+  );
+
+  // #practice や #step-3 で 来たときは、その ばめんを ひらく
+  useEffect(() => {
+    const onHash = () => {
+      const h = window.location.hash.slice(1);
+      if (!h) return;
+      const i = /^step-\d+$/.test(h) ? stages.findIndex((s) => s.id === "steps") : stages.findIndex((s) => s.id === h);
+      if (i >= 0) {
+        setCur(i);
+        setSeen((s) => Math.max(s, i));
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    const t = window.setTimeout(onHash, 0);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.clearTimeout(t);
+    };
+  }, [stages]);
+
+  // みちしるべは いまの ばめんが 見える ところまで 横に うごかす
+  useEffect(() => {
+    const ol = trail.current;
+    const li = ol?.children[cur] as HTMLElement | undefined;
+    if (ol && li) ol.scrollLeft = Math.max(0, li.offsetLeft - ol.clientWidth / 2 + li.offsetWidth / 2);
+  }, [cur]);
+
+  const ctx = useMemo<Ctx>(() => ({ inFlow: !all, next: () => go(cur + 1), back: () => go(cur - 1), first: cur === 0 }), [all, cur, go]);
+
+  if (all) {
+    return (
+      <FlowCtx.Provider value={ctx}>
+        <div className="mn-flow all">{stages.map((s) => <div key={s.id} id={s.id} className="mn-stage">{s.node}</div>)}</div>
+      </FlowCtx.Provider>
+    );
+  }
+
+  const st = stages[cur];
+  const nextSt = stages[cur + 1];
+  return (
+    <FlowCtx.Provider value={ctx}>
+      <div className="mn-flow" ref={root}>
+        <nav className="mn-trail" aria-label="この たんげんの みち">
+          <ol ref={trail}>
+            {stages.map((s, i) => (
+              <li key={s.id} className={`${i === cur ? "cur" : ""} ${i < cur || i <= seen ? "seen" : ""}`}>
+                <button type="button" onClick={() => go(i)} aria-current={i === cur ? "step" : undefined} aria-label={`${s.label}${i === cur ? "(いま ここ)" : ""}`}>
+                  <i aria-hidden="true" />
+                  <span>{s.label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        {stages.map((s, i) => (
+          <div key={s.id} id={s.id} className="mn-stage" hidden={i !== cur}>
+            {s.node}
+          </div>
+        ))}
+        {!st.own && !st.end && (
+          <div className="mn-pager mn-flow-pager">
+            {cur > 0 ? (
+              <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => go(cur - 1)}>
+                もどる
+              </button>
+            ) : (
+              <span />
+            )}
+            {nextSt && (
+              <button type="button" className="mx-btn mn-pager-next ready" onClick={() => go(cur + 1)}>
+                つぎへ
+                <Arrow />
+              </button>
+            )}
+          </div>
+        )}
+        {st.end && cur > 0 && (
+          <div className="mn-pager mn-flow-pager end">
+            <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => go(cur - 1)}>
+              もどる
+            </button>
+          </div>
+        )}
+      </div>
+    </FlowCtx.Provider>
+  );
+}

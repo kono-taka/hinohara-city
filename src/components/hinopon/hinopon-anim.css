@@ -263,6 +263,9 @@
   96%, 100% { transform: scale(0); }
 }
 
+/* 1回だけ動かす(会話アイコン)。止まる前の表情は部品の側で決める */
+.hp-once .hp-anim-body, .hp-once .hp-layer, .hp-once .hp-arm-l, .hp-once .hp-arm-r, .hp-once .hp-mark { animation-iteration-count: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   .hp-anim .hp-anim-body, .hp-anim .hp-layer, .hp-anim .hp-arm-l, .hp-anim .hp-arm-r, .hp-anim .hp-mark { animation: none !important; }
 }

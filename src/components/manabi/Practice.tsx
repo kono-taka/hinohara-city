@@ -6,10 +6,12 @@ import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
 import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
 import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
+import TalkIcon from "./TalkIcon";
 import Burst from "./Burst";
 import Figure, { pickValues } from "./Figure";
 import { Speak } from "./Speak";
 import { markDone, useShowAll } from "@/lib/manabi/progress";
+import { useFlow } from "./UnitFlow";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
@@ -271,7 +273,7 @@ export function ExItem({
       )}
       {s.miss > 0 && s.result !== "ok" && (
         <div className="mn-help" aria-live="polite">
-          <p className="mn-help-h"><CharacterIcon id="harasensei" face="think" size={40} label="" /><span>ヒント: {bun(hintFor(ex, help ?? ex.fig))}</span></p>
+          <p className="mn-help-h"><TalkIcon id="harasensei" face="think" size={40} /><span>ヒント: {bun(hintFor(ex, help ?? ex.fig))}</span></p>
           {showHelpFig && <div className="mn-fig"><Figure fig={help} /></div>}
           {s.miss >= 2 &&
             (s.shown ? (
@@ -298,10 +300,11 @@ function TapIcon() {
   );
 }
 
-function PracticeList({ items, figs, onAllDone }: { items: Exercise[]; figs: React.ReactNode[]; onAllDone?: () => void }) {
+function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; figs: React.ReactNode[]; onAllDone?: () => void; /** ぜんぶ できた あとに 出す もの(べつの もんだい) */ more?: React.ReactNode }) {
   const [state, setState] = useState<State[]>(() => items.map(blank));
   const [cur, setCur] = useState(0);
   const all = useShowAll();
+  const flow = useFlow();
   const solved = (s: State) => s.result === "ok" || s.result === "open";
   const okCount = state.filter(solved).length;
   const allOpen = items.every((x) => x.open);
@@ -358,14 +361,31 @@ function PracticeList({ items, figs, onAllDone }: { items: Exercise[]; figs: Rea
           );
         })}
       </ol>
-      {!all && items.length > 1 && !finished && nextOpen !== undefined && (
+      {!all && flow.inFlow ? (
+        // 単元の 1本道の 中: 「つぎへ」は 1つだけ。まえから じゅんに すすみ、さいごの 問題の つぎは つぎの ばめん
         <div className="mn-pager">
-          <span />
-          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => setCur(nextOpen)}>
-            {ready ? "つぎの もんだい" : "あとで やる"}
+          {cur > 0 || !flow.first ? (
+            <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => (cur > 0 ? setCur(cur - 1) : flow.back())}>
+              もどる
+            </button>
+          ) : (
+            <span />
+          )}
+          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (cur < items.length - 1 ? setCur(cur + 1) : flow.next())}>
+            つぎへ
             <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
+      ) : (
+        !all && items.length > 1 && !finished && nextOpen !== undefined && (
+          <div className="mn-pager">
+            <span />
+            <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => setCur(nextOpen)}>
+              {ready ? "つぎの もんだい" : "あとで やる"}
+              <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+        )
       )}
       {allOpen ? (
         <p className="mn-cap" style={{ marginTop: 16 }}>どれを えらんでも まちがいでは ないよ。えらんだ わけを ことばに することが たいせつ。</p>
@@ -380,6 +400,7 @@ function PracticeList({ items, figs, onAllDone }: { items: Exercise[]; figs: Rea
           <p>ぜんぶ できたぽん! やったー!</p>
         </div>
       )}
+      {(finished || all || !flow.inFlow) && more}
     </div>
   );
 }
@@ -433,15 +454,22 @@ export default function Practice({
   return (
     <div>
       {round && <p className="mn-cap">べつの もんだい {round.n}かいめ</p>}
-      <PracticeList key={round?.n ?? 0} items={list} figs={listFigs} onAllDone={course && unit ? () => markDone(`${course}/${unit}`) : undefined} />
-      {can && (
-        <div className="mn-more">
-          <button type="button" className="mn-more-btn" onClick={next}>
-            べつの もんだいに ちょうせん
-          </button>
-          <span className="mn-cap">かずや ばめんが かわるよ。なんかいでも できる。</span>
-        </div>
-      )}
+      <PracticeList
+        key={round?.n ?? 0}
+        items={list}
+        figs={listFigs}
+        onAllDone={course && unit ? () => markDone(`${course}/${unit}`) : undefined}
+        more={
+          can && (
+            <div className="mn-more">
+              <button type="button" className="mn-more-btn" onClick={next}>
+                べつの もんだいに ちょうせん
+              </button>
+              <span className="mn-cap">かずや ばめんが かわるよ。なんかいでも できる。</span>
+            </div>
+          )
+        }
+      />
     </div>
   );
 }

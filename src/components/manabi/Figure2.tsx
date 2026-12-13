@@ -4,7 +4,7 @@ import { T, type Pick } from "./Figure";
 /*
  * 2年生から使う図。1年の図(Figure.tsx)と同じ色・線の太さで描く。
  * かけ算のアレイ、分数、位取りの表、めもりの線、長方形、角、テープ図、図形、ぼうグラフ、表。
- * 4年から: おれ線グラフ、垂直・平行の 2本の 直線。5年から: 円グラフ・帯グラフ(わりあい)。
+ * 4年から: おれ線グラフ、垂直・平行の 2本の 直線。5年から: 円グラフ・帯グラフ(わりあい)。6年から: ドットプロット。
  */
 
 const C1 = "#3a5bff";
@@ -448,6 +448,34 @@ export function BandGraph({ parts }: { parts: { label: string; pct: number }[] }
           </g>
         );
       })}
+    </svg>
+  );
+}
+
+/** ドットプロット。数直線の 上に、同じ 値の 数だけ ●を 積む。mean に ▲(平均) */
+export function DotPlot({ values, from, to, step = 1, unit = "", mean }: { values: number[]; from: number; to: number; step?: number; unit?: string; mean?: number }) {
+  const n = Math.round((to - from) / step);
+  const cw = Math.max(16, Math.min(30, 300 / n));
+  const W = n * cw + 40;
+  const counts = new Map<number, number>();
+  values.forEach((v) => counts.set(v, (counts.get(v) ?? 0) + 1));
+  const maxC = Math.max(...counts.values());
+  const r = Math.min(7, cw / 2 - 1);
+  const H = maxC * (r * 2 + 2) + 68;
+  const base = H - 44;
+  const x = (v: number) => 20 + ((v - from) / step) * cw;
+  return (
+    <svg {...svgProps(W, H, `ドットプロット(${unit})`)}>
+      <line x1={10} x2={W - 10} y1={base} y2={base} stroke={INK} strokeWidth={2} />
+      {Array.from({ length: n + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1={x(from + i * step)} x2={x(from + i * step)} y1={base} y2={base + 6} stroke={INK} strokeWidth={1.5} />
+          {(n <= 12 || i % 2 === 0) && <text x={x(from + i * step)} y={base + 20} textAnchor="middle" fontSize={12} fill={INK}>{fmt(from + i * step)}</text>}
+        </g>
+      ))}
+      {[...counts.entries()].flatMap(([v, c]) => Array.from({ length: c }, (_, k) => <circle key={`${v}-${k}`} cx={x(v)} cy={base - r - 2 - k * (r * 2 + 2)} r={r} fill={C1} stroke={INK} strokeWidth={1.5} />))}
+      {mean !== undefined && <path d={`M${x(mean)} ${base + 8}l-6 10h12z`} fill={C2} stroke={INK} strokeWidth={1.5} />}
+      {unit && <text x={W - 10} y={base + 34} textAnchor="end" fontSize={11} fill={INK}>({unit})</text>}
     </svg>
   );
 }

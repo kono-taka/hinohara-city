@@ -76,3 +76,22 @@ export function CharacterAnim({ id, anim, size = 120, label, className = "" }: {
     />
   );
 }
+
+/** 会話アイコンの枠のまま、体の動き+表情の切りかえを見せる。once なら1回だけ動く */
+export function CharacterIconAnim({ id, anim, size = 64, label, once = false, className = "" }: { id: CharacterId; anim: AnimId; size?: number; label?: string; once?: boolean; className?: string }) {
+  const name = label ?? `${byId(id).name} ${ANIMS[anim].name}`;
+  const { viewBox, inner } = characterIcon(id, "normal", `${id}-a-${anim}-${size}`, animInner(anim, (f) => characterInner(id, f)));
+  return (
+    <svg
+      viewBox={viewBox}
+      width={size}
+      height={size}
+      className={`hp-icon hp-anim hp-anim--${anim} hp-char--${id}${once ? " hp-once" : ""} ${className}`}
+      style={{ "--hp-dur": `${ANIMS[anim].duration}s` } as React.CSSProperties}
+      role={name ? "img" : undefined}
+      aria-label={name || undefined}
+      aria-hidden={name ? undefined : true}
+      dangerouslySetInnerHTML={{ __html: inner }}
+    />
+  );
+}

@@ -1,3 +1,4 @@
+import TalkIcon from "@/components/manabi/TalkIcon";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
@@ -18,6 +19,14 @@ export const metadata: Metadata = {
 function H({ children }: { children: React.ReactNode }) {
   return <h2 className="mx-sec-title mx-reveal" style={{ marginBottom: 20 }}>{children}</h2>;
 }
+
+const ANIM_USES: { id: "hinopon" | "noppy" | "harasensei"; face: "think" | "surprise" | "happy" | "proud" | "sad"; name: string; when: string }[] = [
+  { id: "noppy", face: "think", name: "かんがえる", when: "問いかけ・ヒント" },
+  { id: "noppy", face: "surprise", name: "おどろく", when: "意外な事実" },
+  { id: "hinopon", face: "happy", name: "わらう", when: "せいかい・たのしい" },
+  { id: "hinopon", face: "proud", name: "よろこぶ", when: "おしまい・できた" },
+  { id: "noppy", face: "sad", name: "なく", when: "くやしい(すぐ はげます)" },
+];
 
 export default function DesignPage() {
   const names = Object.keys(illusts) as IllustName[];
@@ -233,6 +242,24 @@ export default function DesignPage() {
         <H>まなぶ わけ: どこで つかう?</H>
         <p className="mx-sec-lead">学ぶことの意味・おもしろさ・くらしとのつながりには、1つの単元で3回にわけて触れます。はじめのひとことで「あれ?」を、まとめの後の「どこで つかう?」でくらしや社会の場面3つと、なかまのひとこと(人がなぜそれを大切にしてきたか)を、さいごの「くらしと つながる」で家でやってみることを。新しい言葉は足しません。</p>
         <p className="mx-spec">つかい方: Unit.wake = {"{ scenes: [{ icon, text }, …3つ], wow, who? }"}。見本は2年算数「時こくと時間」、1年国語「カタカナ」。</p>
+
+        <span id="anim" />
+        <H>なかまは うごいて こたえる</H>
+        <p className="mx-sec-lead">ひのぽんたちは、顔の絵だけでなく体ごと動きます。ふきだしの顔は、その場面の表情に合う動きを、画面に見えたときに1回だけして、その表情で止まります。顔をタップすると、もう1回。動きっぱなしにはしません(読むじゃまになるため)。動きを減らす設定の端末では動かさず、表情の絵だけを出します。</p>
+        <div className="mx-card">
+          <div className="mx-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
+            {ANIM_USES.map((a) => (
+              <div key={a.face} style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                <TalkIcon id={a.id} face={a.face} size={56} />
+                <span><b>{a.name}</b><br /><small>{a.when}</small></span>
+              </div>
+            ))}
+          </div>
+          <p className="mx-spec" style={{ marginTop: 12 }}>
+            ばめんと 動き: 問いかけ・ヒント=かんがえる(のっぴー・はら先生)/意外な事実=おどろく/せいかい・たのしい=わらう/単元のおしまい・できた=よろこぶ(大きく)/うっかりミス=ころぶ(すぐ「もう1回」)/くやしい=なく(はげましの前だけ)。1画面で同時に動くのは1人まで。新しい動きは1つずつ足し、/hinopon で見本を見せてから使います。
+          </p>
+          <p className="mx-spec">つかい方: ふきだし(say・hooks・wake)は表情 face を書けば自動で動きます(src/components/manabi/TalkIcon.tsx の FACE_ANIM)。結果の表示は CharacterAnim(全身)。動きの正本は src/lib/hinopon/anim.ts。</p>
+        </div>
 
         <H>ボタン</H>
         <div className="mx-card">

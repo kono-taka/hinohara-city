@@ -377,14 +377,15 @@ export const ICON_BG: Record<CharacterId, string> = {
 };
 
 /** 顔アップのアイコン(角の丸い四角の枠)。<svg> の中身と viewBox を返す */
-export function characterIcon(id: CharacterId, face: Face = "normal", uid = `${id}-${face}`): { viewBox: string; inner: string } {
+/** body を渡すと、顔の絵の代わりにそれを枠に入れる(アニメーションつきの会話アイコン用) */
+export function characterIcon(id: CharacterId, face: Face = "normal", uid = `${id}-${face}`, body?: string): { viewBox: string; inner: string } {
   const [x, y, w] = ICON_CROP[id];
   const r = w * 0.24;
   const clip = `hp-ic-${uid}`;
   const inner =
     `<defs><clipPath id="${clip}"><rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}"/></clipPath></defs>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="${ICON_BG[id]}"/>` +
-    `<g clip-path="url(#${clip})"><g transform="translate(0 4)">${characterInner(id, face)}</g></g>` +
+    `<g clip-path="url(#${clip})"><g transform="translate(0 4)">${body ?? characterInner(id, face)}</g></g>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="none" stroke="${LINE[id]}" stroke-width="1.2"/>`;
   return { viewBox: `${x - 1} ${y - 1} ${w + 2} ${w + 2}`, inner };
 }

@@ -22,8 +22,16 @@ export function helpFigure(ex: Exercise): Figure | undefined {
     const a = num(m[2]);
     if (n <= 20 && a <= n) return { k: "parts", n, show: a };
   }
+  // ぜんぶで n こ。みえて いるのは a こ。(かくれた ぶんを はこで かこんで こく、見えて いる ぶんは うすく)
+  if ((m = q.match(/ぜんぶで (\d+)こ。みえて いるのは (\d+)こ/))) {
+    const n = num(m[1]);
+    const a = num(m[2]);
+    if (n <= 20 && a <= n) return { k: "parts", n, show: a };
+  }
+  // ●が n こ。いっぱいの わくの ほかに なんこ?(10の わく)
+  if ((m = q.match(/^●が (\d+)こ。いっぱいの わく/))) return { k: "tenframe", n: num(m[1]), focus: "rest" };
   // ●が a こ。あと いくつで 10こ?(10の わくの あいた ますを かぞえる)
-  if ((m = q.match(/●が (\d+)こ。あと いくつで 10こ/))) return { k: "tenframe", n: num(m[1]) };
+  if ((m = q.match(/●が (\d+)こ。あと いくつで 10こ/))) return { k: "tenframe", n: num(m[1]), focus: "empty" };
   // a と b で いくつ
   if ((m = q.match(/^(\d+)と (\d+)で いくつ/))) {
     const a = num(m[1]);
@@ -70,7 +78,7 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
   if (ex.hint) return ex.hint;
   switch (fig?.k) {
     case "parts":
-      return "てんてんの ○(かくれて いる ぶん)を ゆびで さして かぞえて みよう。";
+      return "はこの 中{なか}の 赤{あか}い ●(かくれて いる ぶん)を ゆびで さして かぞえて みよう。";
     case "groups":
       return "●を はしから ぜんぶ、1つずつ ゆびで さして かぞえて みよう。";
     case "take":
