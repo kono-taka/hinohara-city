@@ -1,0 +1,36 @@
+import type { Face } from "./art";
+
+/*
+ * ひのぽんと なかまたち の アニメーション。
+ * 体の動き(はねる・ゆれる・うでを上げる)と、表情の切りかえを組み合わせた「パーツ」として持つ。
+ * 表情は重ねた絵を時間で切りかえ、体の動きは hinopon-anim.css のキーフレームで動かす(JSなしで動く)。
+ * 1つずつ足していく。見本: /hinopon
+ */
+
+export type AnimId = "laugh";
+
+export type Anim = {
+  name: string;
+  /** いつ使うか */
+  use: string;
+  /** 1回の長さ(秒) */
+  duration: number;
+  /** 表情の切りかえ(0〜1の時間で、どの表情を出すか)。layer の番号は CSS の hp-a-<id>-<番号> と対応 */
+  faces: Face[];
+};
+
+export const ANIMS: Record<AnimId, Anim> = {
+  laugh: {
+    name: "わらう",
+    use: "ぜんぶ正解・おもしろい・たのしい",
+    duration: 1.6,
+    faces: ["happy", "laugh"],
+  },
+};
+export const ANIM_IDS = Object.keys(ANIMS) as AnimId[];
+
+/** アニメーションつきの <svg> の中身(viewBox は -1 -1 50 50)。draw には characterInner を渡す */
+export function animInner(anim: AnimId, draw: (face: Face) => string): string {
+  const layers = ANIMS[anim].faces.map((f, i) => `<g class="hp-layer hp-a-${anim}-${i}">${draw(f)}</g>`).join("");
+  return `<g class="hp-anim-body">${layers}</g>`;
+}
