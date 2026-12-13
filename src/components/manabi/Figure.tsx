@@ -1,6 +1,6 @@
 import type { Figure as Fig } from "@/lib/manabi/types";
 import { IllustAt, type IllustName } from "./Illust";
-import { Angle, ArrayFig, BarGraph, Frac, LineGraph, Lines, Place, Rect, Scale, SHAPE_NAME, Shapes, Table, Tape } from "./Figure2";
+import { Angle, ArrayFig, BandGraph, BarGraph, Frac, LineGraph, Lines, PieGraph, Place, Rect, Scale, SHAPE_NAME, Shapes, Table, Tape } from "./Figure2";
 
 /*
  * Web教科書の図。すべて SVG で描き、データから同じ見た目で出す。
@@ -641,5 +641,7 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "table": return <Table head={fig.head} rows={fig.rows} />;
     case "linegraph": return <LineGraph {...fig} />;
     case "lines": return <Lines kind={fig.kind} />;
+    case "pie": return <PieGraph parts={fig.parts} />;
+    case "band": return <BandGraph parts={fig.parts} />;
   }
 }

@@ -75,6 +75,11 @@ export type Figure =
   | { k: "linegraph"; points: { label: string; v: number }[]; unit?: string; from?: number; to?: number; tick?: number }
   /** 2本の 直線の かんけい */
   | { k: "lines"; kind: "suichoku" | "heikou" | "naname" }
+  /* ---- 5年生から ---- */
+  /** 円グラフ(百分率。合計 100) */
+  | { k: "pie"; parts: { label: string; pct: number }[] }
+  /** 帯グラフ(百分率。合計 100) */
+  | { k: "band"; parts: { label: string; pct: number }[] }
   /** 表 */
   | { k: "table"; head: string[]; rows: string[][] };
 

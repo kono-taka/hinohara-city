@@ -4,7 +4,7 @@ import { T, type Pick } from "./Figure";
 /*
  * 2年生から使う図。1年の図(Figure.tsx)と同じ色・線の太さで描く。
  * かけ算のアレイ、分数、位取りの表、めもりの線、長方形、角、テープ図、図形、ぼうグラフ、表。
- * 4年から: おれ線グラフ、垂直・平行の 2本の 直線。
+ * 4年から: おれ線グラフ、垂直・平行の 2本の 直線。5年から: 円グラフ・帯グラフ(わりあい)。
  */
 
 const C1 = "#3a5bff";
@@ -371,6 +371,83 @@ export function Lines({ kind }: { kind: "suichoku" | "heikou" | "naname" }) {
           <line x1={60} y1={150} x2={160} y2={14} stroke={C2} strokeWidth={3} strokeLinecap="round" />
         </g>
       )}
+    </svg>
+  );
+}
+
+const PIE = [C1, C2, SUN, "#14b8a6", "#a78bfa", "#9ca3af"];
+/** 円グラフ。parts は 百分率(合計 100)。12時の 向きから 時計回りに、大きい 順に ならべて 書く */
+export function PieGraph({ parts }: { parts: { label: string; pct: number }[] }) {
+  // 小さい 部分(15%未満)の 名前は 円の 外に 出す
+  const R = 82, cx = 160, cy = 128;
+  const starts = parts.map((_, i) => -90 + (parts.slice(0, i).reduce((t, p) => t + p.pct, 0) * 360) / 100);
+  const pt = (a: number, r: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+  return (
+    <svg {...svgProps(320, 256, `円グラフ。${parts.map((p) => `${p.label} ${p.pct}%`).join("、")}`)}>
+      {parts.map((p, i) => {
+        const a0 = starts[i];
+        const a1 = a0 + (p.pct * 360) / 100;
+        const mid = (a0 + a1) / 2;
+        const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+        const inside = p.pct >= 15;
+        const [lx, ly] = pt(mid, inside ? R * 0.58 : R + 30);
+        const [ex, ey] = pt(mid, R + 4);
+        const [tx, ty] = pt(mid, R + 16);
+        const fill = PIE[i % PIE.length];
+        const ink = inside && (fill === C1 || fill === C2) ? "#fff" : INK;
+        const d = `M${cx} ${cy}L${x0} ${y0}A${R} ${R} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}Z`;
+        return (
+          <g key={i}>
+            <path d={d} fill={fill} stroke={INK} strokeWidth={2} />
+            {!inside && <line x1={ex} y1={ey} x2={tx} y2={ty} stroke={INK} strokeWidth={1.5} />}
+            <text x={lx} y={ly - 2} textAnchor="middle" fontSize={12} fontWeight={700} fill={ink}>{p.label}</text>
+            <text x={lx} y={ly + 13} textAnchor="middle" fontSize={12} fill={ink}>{p.pct}%</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** 帯グラフ。parts は 百分率(合計 100)。左から 大きい 順。小さい 部分(18%未満)の 名前は 帯の 下に 出す */
+export function BandGraph({ parts }: { parts: { label: string; pct: number }[] }) {
+  const W = 300, x0 = 10, top = 22, bh = 44;
+  const xs = parts.map((_, i) => x0 + (W * parts.slice(0, i).reduce((t, p) => t + p.pct, 0)) / 100);
+  let small = 0;
+  const below = parts.map((p) => (p.pct >= 18 ? -1 : small++));
+  return (
+    <svg {...svgProps(W + 20, 116, `帯グラフ。${parts.map((p) => `${p.label} ${p.pct}%`).join("、")}`)}>
+      {[0, 25, 50, 75, 100].map((v) => (
+        <g key={v}>
+          <text x={x0 + (W * v) / 100} y={12} textAnchor="middle" fontSize={11} fill={INK}>{v}</text>
+          <line x1={x0 + (W * v) / 100} x2={x0 + (W * v) / 100} y1={14} y2={top} stroke={INK} strokeWidth={1.5} />
+        </g>
+      ))}
+      {parts.map((p, i) => {
+        const w = (W * p.pct) / 100;
+        const x = xs[i];
+        const fill = PIE[i % PIE.length];
+        const ink = fill === C1 || fill === C2 ? "#fff" : INK;
+        const k = below[i];
+        const cxm = x + w / 2;
+        const lx = Math.min(W + x0 - 30, Math.max(x0 + 30, cxm));
+        return (
+          <g key={i}>
+            <rect x={x} y={top} width={w} height={bh} fill={fill} stroke={INK} strokeWidth={2} />
+            {k < 0 ? (
+              <>
+                <text x={cxm} y={top + 19} textAnchor="middle" fontSize={13} fontWeight={700} fill={ink}>{p.label}</text>
+                <text x={cxm} y={top + 36} textAnchor="middle" fontSize={12} fill={ink}>{p.pct}%</text>
+              </>
+            ) : (
+              <>
+                <line x1={cxm} y1={top + bh} x2={lx} y2={top + bh + 10 + k * 22} stroke={INK} strokeWidth={1.2} />
+                <text x={lx} y={top + bh + 22 + k * 22} textAnchor="middle" fontSize={12} fill={INK}>{`${p.label} ${p.pct}%`}</text>
+              </>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }
