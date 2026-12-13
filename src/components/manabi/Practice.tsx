@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { canGenerate, generate } from "@/lib/manabi/gen";
 import type { Exercise } from "@/lib/manabi/types";
 import Burst from "./Burst";
+import Figure from "./Figure";
 import { Illust } from "./Illust";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
  * 図(SVG)はサーバー側で描いたものを figs として受け取る。
+ * 問題をつくれる単元では「べつの もんだい」で、毎回ちがう問題に とりくめる。
  */
 
 type State = { value: string; result: "ok" | "ng" | "open" | null };
@@ -20,7 +23,7 @@ function normalize(s: string) {
     .trim();
 }
 
-export default function Practice({ items, figs }: { items: Exercise[]; figs: React.ReactNode[] }) {
+function PracticeList({ items, figs }: { items: Exercise[]; figs: React.ReactNode[] }) {
   const [state, setState] = useState<State[]>(() => items.map(() => ({ value: "", result: null })));
   const okCount = state.filter((s) => s.result === "ok" || s.result === "open").length;
   const allOpen = items.every((x) => x.open);
@@ -98,6 +101,47 @@ export default function Practice({ items, figs }: { items: Exercise[]; figs: Rea
         <div className="mn-say mn-cheer">
           <span className="who"><Illust name="hinopon" size={64} /><small>ひのぽん</small></span>
           <p>ぜんぶ できたね! やったー!</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * はじめは教科書の問題(items)。「べつの もんだい」を押すと、その単元の問題を
+ * その場で つくって入れかえる(乱数は押したときに決めるので、表示のずれは起きない)。
+ */
+export default function Practice({
+  items,
+  figs,
+  course,
+  unit,
+}: {
+  items: Exercise[];
+  figs: React.ReactNode[];
+  course?: string;
+  unit?: string;
+}) {
+  const [round, setRound] = useState<{ n: number; items: Exercise[] } | null>(null);
+  const can = !!course && !!unit && canGenerate(course, unit);
+  const next = () => {
+    if (!can) return;
+    const seed = Math.floor(Math.random() * 2 ** 31);
+    setRound((r) => ({ n: (r?.n ?? 0) + 1, items: generate(course!, unit!, seed) }));
+  };
+  const list = round ? round.items : items;
+  const listFigs = round ? round.items.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null)) : figs;
+
+  return (
+    <div>
+      {round && <p className="mn-cap">べつの もんだい {round.n}かいめ</p>}
+      <PracticeList key={round?.n ?? 0} items={list} figs={listFigs} />
+      {can && (
+        <div className="mn-more">
+          <button type="button" className="mn-more-btn" onClick={next}>
+            べつの もんだいに ちょうせん
+          </button>
+          <span className="mn-cap">かずや ばめんが かわるよ。なんかいでも できる。</span>
         </div>
       )}
     </div>
