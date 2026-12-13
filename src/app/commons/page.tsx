@@ -3,7 +3,8 @@ import Link from "next/link";
 import Icon, { type IconName } from "@/components/commons/Icon";
 import Talk from "@/components/commons/Talk";
 import ToolCard from "@/components/commons/ToolCard";
-import { CATEGORIES, COMMONS, TOOLS, UPCOMING, categoryPath, toolsIn } from "@/lib/commons";
+import { GUIDES, guidePath } from "@/lib/commons-guides";
+import { COMMONS, UPCOMING, categoryPath, toolsIn, visibleCategories } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ const promises: { icon: IconName; tone: string; title: string; body: string }[] 
 const ideas = [
   { title: "自分の場合がわかるように", body: "手取りや税金の計算のしかたは、国や市のページで公開されています。それでも、自分の年収や家族の場合にいくらになるかを出すのは手間がかかります。数字をいくつか入れるだけで、自分の場合の目安がわかるようにしました。" },
   { title: "気兼ねなく使えるように", body: "インターネットには便利な計算サイトが数多くありますが、会員登録や広告、商品の案内がついてくるものもあります。市のツールには、そのどれもありません。図書館や公民館のように、どなたでも気兼ねなく使える場所をめざしています。" },
-  { title: "毎年くり返し使えるように", body: "年末調整、ふるさと納税、家計の見直し、確定申告の前の準備など、毎年の暮らしの中でくり返し必要になる計算から用意しています。税制が変わったときは、その年の決まりに合わせて計算を改めます。" },
+  { title: "毎年くり返し使えるように", body: "年末調整、ふるさと納税、家計の見直し、確定申告の前の準備など、毎年の暮らしの中でくり返し必要になる計算から用意しています。計算は、その年の税制にもとづいています（年度はツールごとに書いています）。" },
 ];
 
 const steps: { icon: IconName; title: string; body: string }[] = [
@@ -103,32 +104,40 @@ export default function CommonsHome() {
             <h2 className="cm-h2">いま使えるツール</h2>
             <p className="cm-lead">市民のみなさんの暮らしと仕事に役立つよう、市が用意しています。結果は目安としてお使いください。</p>
           </div>
-          <div className="cm-tools">
-            {TOOLS.map((t, i) => <ToolCard key={t.slug} t={t} i={i} />)}
-          </div>
+          {visibleCategories().map((c) => {
+            const soon = UPCOMING.filter((u) => u.category === c.slug).length;
+            return (
+              <div className="cm-toolgroup" key={c.slug} id={`cat-${c.slug}`}>
+                <div className="cm-toolgroup__head" data-reveal>
+                  <span className={`cm-icon-tile cm-icon-tile--sm cm-tone-${c.tone}`}><Icon name={c.icon} /></span>
+                  <h3>{c.title}</h3>
+                  {soon > 0 && <Link href={categoryPath(c.slug)} className="cm-toolgroup__more">準備中のツールを見る<Icon name="arrow" /></Link>}
+                </div>
+                <div className="cm-tools">
+                  {toolsIn(c.slug).map((t, i) => <ToolCard key={t.slug} t={t} i={i} />)}
+                </div>
+              </div>
+            );
+          })}
         </section>
 
-        <section className="cm-section" id="categories" style={{ scrollMarginTop: 64 }}>
+        <section className="cm-section" id="shikumi" style={{ scrollMarginTop: 64 }}>
           <div className="cm-section__head" data-reveal>
-            <span className="cm-eyebrow">目的からさがす</span>
-            <h2 className="cm-h2">困りごとからさがす</h2>
-            <p className="cm-lead">準備中のツールも載せています。公開したものから順にお知らせします。</p>
+            <span className="cm-eyebrow">制度を知る</span>
+            <h2 className="cm-h2">制度のしくみ</h2>
+            <p className="cm-lead">計算の前に、そもそもどういう決まりなのかを知りたい方へ。ことばを1つずつ説明しながら、順を追ってまとめています。</p>
           </div>
-          <div className="cm-cats" data-reveal>
-            {CATEGORIES.map((c) => {
-              const live = toolsIn(c.slug).length;
-              const soon = UPCOMING.filter((u) => u.category === c.slug).length;
-              return (
-                <Link key={c.slug} href={categoryPath(c.slug)} className="cm-cat">
-                  <span className={`cm-icon-tile cm-icon-tile--sm cm-tone-${c.tone}`}><Icon name={c.icon} /></span>
-                  <span>
-                    <b>{c.title}</b>
-                    <span className="cm-cat__meta">{live > 0 ? `${live}つ公開中` : "準備中"}{live > 0 && soon > 0 ? `・${soon}つ準備中` : ""}</span>
-                  </span>
+          <ul className="cm-guide-list" data-reveal>
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <Link href={guidePath(g.slug)}>
+                  <span className={`cm-icon-tile cm-tone-${g.tone}`}><Icon name={g.icon} /></span>
+                  <span className="cm-guide-list__text"><b>{g.title}</b><small>{g.desc}</small></span>
+                  <Icon name="arrow" className="cm-related__go" />
                 </Link>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="cm-section" id="about" style={{ scrollMarginTop: 64 }}>
@@ -158,7 +167,7 @@ export default function CommonsHome() {
               <div className="cm-step" key={s.title} data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <span className="cm-icon-tile cm-icon-tile--sm"><Icon name={s.icon} /></span>
-                  <span className="cm-band__num" style={{ color: "var(--cm-ink-3)" }}>STEP {i + 1}</span>
+                  <span className="cm-band__num" style={{ color: "var(--cm-ink-3)" }}>手順{i + 1}</span>
                 </div>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
