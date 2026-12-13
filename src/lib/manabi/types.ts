@@ -32,7 +32,7 @@ export type Figure =
   /** 絵をならべる(なんばんめ・なかまづくり) */
   | { k: "row"; items: IllustName[]; mark?: number[] }
   /** 絵グラフ */
-  | { k: "graph"; cols: { icon: IllustName; n: number }[] }
+  | { k: "graph"; cols: { icon: IllustName; n: number }[]; /** ○の かわりに 絵 そのものを つむ(1年) */ pic?: boolean }
   /** かさくらべ(入れもの) */
   | { k: "cups"; items: { label: string; level: number; cap?: number }[] }
   /** ひろさくらべ(ますの数) */
@@ -121,6 +121,8 @@ export type PlayW =
   | { k: "deci"; max?: number }
   /** 円: コンパスの 開きを かえて かく。半径・直径を 見る */
   | { k: "circle" }
+  /** なかまに わけて ならべる: ばらばら → ならべる →(dots)○に かえる →(table)ひょうに する。who=1人1まいの こたえカード */
+  | { k: "graph"; items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean }
   /* ---- 3つの力: お金 ---- */
   /**
    * お店の 図。shiire=しいれて うる 流れを 1つずつ 見る(品物と お金の 向き)、

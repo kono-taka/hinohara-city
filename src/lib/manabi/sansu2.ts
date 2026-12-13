@@ -1,7 +1,7 @@
 import type { Course, Exercise, Unit } from "./types";
 
 /*
- * ひのはら まなび 2ねん さんすう
+ * まなびのはらっぱ 2ねん さんすう
  * 小学校学習指導要領(平成29年告示)第2章 第3節 算数 第2学年 にそって単元を組んだ。
  * 年間の標準授業時数は175単位時間。単元の時数は市のめやす。
  * 子ども向けの文は ひらがなと 1年で ならう 漢字で、文節で 分かち書きする(ことばのルール)。
@@ -65,31 +65,41 @@ const units: Unit[] = [
     cs: ["D1a", "D1t"],
     aim: "身の回りの数量を分類整理し、簡単な表やグラフ(○を積み上げたもの)に表したり読み取ったりする。",
     intro: [
-      { t: "say", who: "noppy", face: "think", text: "クラスで すきな くだものを しらべたよ。どの くだものが 人気かな。" },
-      { t: "fig", fig: { k: "row", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"] } },
-      { t: "p", text: "ばらばらだと、すぐには わからないね。なかまに わけて かぞえて みよう。" },
+      { t: "say", who: "noppy", face: "think", text: "クラスの 10人に、すきな くだものを 1つずつ きいたよ。どの くだものが 人気かな。" },
+      { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true }, caption: "カード 1まいが 1人の こたえ" },
     ],
     steps: [
       {
-        title: "なかまに わけて かぞえる",
+        title: "1人 1まいの カードを ならべる",
         body: [
-          { t: "say", who: "harasensei", text: "1つ かぞえたら しるしを つける。かぞえ わすれや、2かい かぞえるのを ふせげるよ。" },
-          { t: "fig", fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] }, caption: "なかまごとに 下から つみあげる" },
+          { t: "say", who: "harasensei", text: "カード 1まいは 1人の こたえ。おなじ くだものの カードを、したから たてに ならべよう。" },
+          { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true } },
+        ],
+        check: q("りんごが すきな 人は 何人?", 5, { hint: "りんごの カードを 1まいずつ かぞえよう。1まいが 1人だよ。" }),
+      },
+      {
+        title: "カードを ○に かえる",
+        body: [
+          { t: "say", who: "harasensei", text: "カードを 1まいずつ ○に かえて みよう。○ 1つが 1人。数は かわらないよ。" },
+          { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true, dots: true } },
+          { t: "fig", fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] }, caption: "○ 1つが 1人。下の 絵で、なんの くだものか わかる" },
         ],
         check: ch("いちばん 多い くだものを タッチしよう", "りんご", ["りんご", "バナナ", "みかん"], { fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] } }),
       },
       {
-        title: "ひょうに する",
+        title: "かぞえて ひょうに する",
         body: [
-          { t: "say", who: "harasensei", text: "かぞえた 数を ひょうに 書くと、数が 一目で わかる。" },
-          { t: "fig", fig: { k: "table", head: ["くだもの", "りんご", "バナナ", "みかん"], rows: [["人数(人)", "5", "3", "2"]] } },
+          { t: "say", who: "harasensei", text: "○を かぞえて、数を 書いて みよう。これが「ひょう」。" },
+          { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true, dots: true, table: true } },
+          { t: "say", who: "hinopon", face: "happy", text: "人の 数の ことを「人数{にんずう}」と いうぽん。○の 数が そのまま 人数に なるぽん。" },
         ],
         check: q("バナナが すきな 人は 何人?", 3, { fig: { k: "table", head: ["くだもの", "りんご", "バナナ", "みかん"], rows: [["人数(人)", "5", "3", "2"]] } }),
       },
       {
         title: "グラフで くらべる",
         body: [
-          { t: "say", who: "harasensei", text: "○を つみあげた グラフは、高さで 多い・少ないが すぐ わかる。" },
+          { t: "say", who: "harasensei", text: "○を つみあげた ものを「グラフ」と いうよ。高さで 多い・少ないが すぐ わかる。" },
+          { t: "fig", fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] } },
         ],
         check: q("りんごは みかんより 何人 多い?", 3, { fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] }, hint: "りんごの 高さと みかんの 高さの ちがいを かぞえよう。" }),
       },
@@ -265,7 +275,7 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "みんなで おなじ 長さを つかう。この 長さを 1cmと いう。" },
           { t: "fig", fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, unit: "cm" }, caption: "ものさしの 大きな めもりは 1cm" },
         ],
-        check: q("テープの 長さは 何cm?", 6, { fig: { k: "bars", items: [{ label: "あ", len: 6 }], unit: true }, hint: "1ますが 1cm。ますを かぞえよう。" }),
+        check: q("0から しるしまでは 何cm?", 6, { fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, marks: [6], unit: "cm" }, hint: "大きな めもりを 0から 1つずつ かぞえよう。" }),
       },
       {
         title: "1mm(ミリメートル)",
@@ -303,7 +313,7 @@ const units: Unit[] = [
     practice: [
       q("5cm は 何mm?", 50), q("80mm は 何cm?", 8), q("2cm6mm は 何mm?", 26), ch("63mm は どれ?", "6cm3mm", ["6cm3mm", "63cm", "60cm3mm"]),
       q("3cm4mm + 2cm3mm は 何mm?", 57), q("9cm - 4cm =(cm)", 5),
-      ch("いちばん 長い テープを タッチしよう", "い", ["あ", "い", "う"], { fig: { k: "bars", items: [{ label: "あ", len: 7 }, { label: "い", len: 9 }, { label: "う", len: 5 }], unit: true } }),
+      q("0から しるしまでは 何cm?", 9, { fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, marks: [9], unit: "cm" } }),
     ],
     think: ["むかしの 人は、手や 足の 大きさで 長さを はかって いたよ。こまる ことは なにかな。", "ものさしが ない とき、だいたいの 長さを しる ほうほうは ある?"],
     kurashi: "じぶんの 手の ひらの はばや、ゆびの はばが 何cmか はかって みよう。「じぶんの ものさし」に なるよ。",
@@ -997,6 +1007,8 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "おなじ 大きさに 4つに わけた 1つぶんが 1/4、3つに わけた 1つぶんが 1/3。" },
           { t: "fig", fig: { k: "frac", d: 4, n: 1 } },
           { t: "fig", fig: { k: "frac", d: 3, n: 1 } },
+          { t: "say", who: "noppy", face: "think", text: "1/4を 4つ あつめたら、もとの 大きさに もどるね!" },
+          { t: "fig", fig: { k: "frac", d: 4, n: 4 }, caption: "1/4 の 4つぶんで もとの 大きさ" },
         ],
         check: q("1/4 の 4つぶんで もとの 大きさ。1/2 の いくつぶんで もとの 大きさ?", 2),
       },

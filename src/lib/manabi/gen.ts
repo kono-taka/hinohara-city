@@ -365,7 +365,7 @@ const graphQ: Maker = (r) => {
   const icons = shuffle(r, GRAPH_ICONS).slice(0, 3);
   const ns = shuffle(r, [1, 2, 3, 4, 5, 6, 7]).slice(0, 3);
   const cols = icons.map((ic, i) => ({ icon: ic.k, n: ns[i] }));
-  const fig: Figure = { k: "graph", cols };
+  const fig: Figure = { k: "graph", pic: true, cols };
   const names = icons.map((x) => x.name);
   const max = ns.indexOf(Math.max(...ns));
   const min = ns.indexOf(Math.min(...ns));
