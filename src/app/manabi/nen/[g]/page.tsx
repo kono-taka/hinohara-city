@@ -1,0 +1,122 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { Illust, type IllustName } from "@/components/manabi/Illust";
+import GradePicker from "@/components/manabi/GradePicker";
+import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return GRADES.map((g) => ({ g: String(g) }));
+}
+
+type Params = Promise<{ g: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const g = Number((await params).g);
+  if (!isGrade(g)) return {};
+  return {
+    title: `${g}ねんせい`,
+    description: `小学${g}年生の教科と漢字の一覧。日野原市が無料で公開するWeb教科書「ひのはら まなび」の${g}年生の入口です。`,
+  };
+}
+
+/* 教科カードの 大きさと、のせる イラスト(1年の ように 教科が そろった 学年で つかう) */
+const look: Record<string, { size: "main" | "wide" | "std"; art: IllustName[] }> = {
+  kokugo: { size: "main", art: ["book", "pencil", "notebook"] },
+  sansu: { size: "main", art: ["apple", "orange", "candy"] },
+  taiiku: { size: "wide", art: ["ball", "rope"] },
+  doutoku: { size: "wide", art: ["heart", "hands"] },
+};
+
+export default async function GradePage({ params }: { params: Params }) {
+  const n = Number((await params).g);
+  if (!isGrade(n)) notFound();
+  const g: Grade = n;
+  const open = gradeCourses(g);
+  const full = open.length >= 5;
+  const soon = SUBJECTS[g].filter((s) => !open.some((c) => c.key === s.key)).length;
+
+  const wordsBlock = (
+    <>
+        <h2 className="mx-sec-title mx-reveal">もじと ことば</h2>
+        <div className="gr-words">
+          <Link href={kanjiHref(g)} className="mx-card gr-word mx-reveal">
+            <span className="big" aria-hidden="true">字</span>
+            <span>
+              <h3>{g}ねんせいの かんじ</h3>
+              <p>{kanjiCount(g)}じ。よみかた・かきじゅん・つかいかた</p>
+            </span>
+          </Link>
+          {g === 1 && (
+            <Link href="/manabi/kotoba" className="mx-card gr-word mx-reveal">
+              <span className="big" aria-hidden="true">あ</span>
+              <span>
+                <h3>50おんひょう</h3>
+                <p>もじを タッチすると ことばが でて くるよ</p>
+              </span>
+            </Link>
+          )}
+        </div>
+    </>
+  );
+
+  return (
+    <main className={`gr-${g}`}>
+      <section className="mx-hero gr-hero">
+        <div className="mx-hero-shape a" />
+        <div className="mx-hero-shape b" />
+        <div className="mx-wrap">
+          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{g}ねんせい</span></nav>
+          <h1 className="mx-in"><span className="n">{g}</span>ねんせい</h1>
+          <p className="mx-in" style={{ ["--i" as string]: 1, marginTop: 8 }}>
+            {open.length > 0 ? `${open.length}つの きょうかが ひらけるよ。` : "きょうかは じゅんびちゅう。かんじは もう ひらけるよ。"}
+            {soon > 0 && open.length > 0 && " ほかの きょうかも じゅんばんに ふえるよ。"}
+          </p>
+          <GradePicker current={g} compact />
+        </div>
+      </section>
+
+      <div className="mx-wrap">
+        {open.length < 3 && wordsBlock}
+        <h2 className="mx-sec-title mx-reveal">きょうか</h2>
+        <div className="mx-grid subjects">
+          {SUBJECTS[g].map((s, i) => {
+            const c = open.find((x) => x.key === s.key);
+            if (!c)
+              return (
+                <div key={s.key} className="mx-card mx-subject std soon mx-in" style={{ ["--i" as string]: i }}>
+                  <span className="icon"><span className="gr-mark" aria-hidden="true">{s.mark}</span></span>
+                  <span>
+                    <h3>{s.kana}</h3>
+                    <span className="mx-chip" style={{ marginTop: 8 }}>じゅんびちゅう</span>
+                  </span>
+                </div>
+              );
+            const lk = full ? look[c.key] ?? { size: "std", art: [] } : { size: "std" as const, art: [] as IllustName[] };
+            return (
+              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject ${lk.size} mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
+                <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
+                <span>
+                  <h3>{c.subjectKana}</h3>
+                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length}たんげん</span>
+                </span>
+                {lk.art.length > 0 && (
+                  <span className="mx-subject-art" aria-hidden="true">
+                    {lk.art.map((a, j) => (
+                      <span key={a} className="mx-float" style={{ ["--i" as string]: j }}><Illust name={a} size={lk.size === "main" ? 64 : 52} /></span>
+                    ))}
+                  </span>
+                )}
+                <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            );
+          })}
+        </div>
+
+        {open.length >= 3 && wordsBlock}
+      </div>
+    </main>
+  );
+}
