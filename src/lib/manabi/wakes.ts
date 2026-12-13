@@ -1,4 +1,5 @@
 import type { Unit } from "./types";
+import { WAKES_KYOUIKU } from "./wakes-kyouiku";
 
 /*
  * 「どこで つかう?」(まなぶ わけ)の 本文。Unit.wake が ない 単元は ここを 見る(国語・生活・図工・道徳 1年)。
@@ -9,6 +10,8 @@ type W = NonNullable<Unit["wake"]>;
 const w = (scenes: W["scenes"], wow: string, who?: W["who"]): W => ({ scenes, wow, who });
 
 export const WAKES: Record<string, W> = {
+  /* 算数 1〜6年・音楽・体育 1年は wakes-kyouiku.ts */
+  ...WAKES_KYOUIKU,
   /* ---------- こくご 1ねん ---------- */
   "kokugo1/koe-ni-dashite": w(
     [
