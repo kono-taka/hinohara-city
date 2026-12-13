@@ -5,6 +5,7 @@ import { Fragment, type ReactNode } from "react";
  * keep-all だけだと Safari で「(」や「、」の あとなど、へんな 所で 折れる(2026-12 iPhone で確認)。
  * 文節(空白で 区切った かたまり)を、さらに 句読点の あと・かぎかっこの 前で 小さく 分け、
  * 1つずつ 折り返さない span に する。かたまりの あいだ(空白・<wbr>)でだけ 折れる。
+ * かっこ(「」『』())の 中は ひとかたまりに して、中では 折らない(ながい ときだけ 空白で 折る)。
  * 3年生からの 文(.mx-kanji)と 大人向け(.mx-adult)は CSS で ふつうに 折る。
  */
 const MAX = 14;
@@ -30,28 +31,108 @@ function ruby(text: string): ReactNode {
   return out;
 } // これより 長い かたまりは 1行に おさまらないことが あるので ふつうに 折る
 
-function pieces(chunk: string): string[] {
-  return chunk
-    .replace(/([、。!?・])(?![」』)、。!?・])/g, "$1\u0000")
-    .replace(/(.)([「『(])/g, (m, a: string, b: string) => (/[「『(]/.test(a) ? m : `${a}\u0000${b}`))
-    .split("\u0000")
-    .filter(Boolean);
+const OPEN = "「『(";
+const CLOSE = "」』)";
+const PUNCT = "、。!?・";
+/** これより ながい かっこは どうせ 1行に 入らないので、かたまりに せず ふつうに 文節で 折る */
+const QMAX = 14;
+
+type Piece = { t: string; sp: boolean; q: number };
+
+/**
+ * 文を 折っても よい ところで 切る。sp は「この まえが 空白」、q は かっこの かたまりの ばんごう(-1 は そと)。
+ * かっこの 中も 空白・句読点で 切るが、かたまりは .mx-q に まとめて、入りきる ときは 中で 折らない。
+ */
+function split(text: string): Piece[] {
+  const out: Piece[] = [];
+  let cur = "";
+  let sp = false;
+  let depth = 0;
+  let q = -1;
+  let groups = 0;
+  const cut = (nextSp: boolean) => {
+    if (cur) out.push({ t: cur, sp, q });
+    cur = "";
+    sp = nextSp;
+    if (depth === 0) q = -1;
+  };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const prev = text[i - 1] ?? "";
+    const next = text[i + 1] ?? "";
+    if (ch === " ") {
+      cut(true);
+      continue;
+    }
+    if (OPEN.includes(ch)) {
+      if (depth === 0) {
+        if (cur && !OPEN.includes(prev)) cut(false);
+        if (q < 0) q = groups++;
+      }
+      depth++;
+      cur += ch;
+      continue;
+    }
+    cur += ch;
+    if (CLOSE.includes(ch) && depth > 0) {
+      depth--;
+      // とじた あとに 2もじ いじょう つづく(「…」だって。)ときは、かたまりを ここで おえる。
+      // 1もじ(「…」が)なら いっしょに しておき、行の はじめに「が」が こないように する
+      if (depth === 0) {
+        const tail = text.slice(i + 1).match(/^[^ 、。!?・「『(」』)]*/)?.[0] ?? "";
+        if (tail.length >= 2) cut(false);
+      }
+      continue;
+    }
+    if (PUNCT.includes(ch) && next && !CLOSE.includes(next) && !PUNCT.includes(next) && next !== " ") cut(false);
+  }
+  cut(false);
+  // ながい かたまりは、とじかっこの あとで もう 1かい 切る(「…」だって。→「…」/ だって。)
+  return out.flatMap((p) => {
+    if (plain(p.t).length <= MAX) return [p];
+    const m = p.t.match(/^(.*[」』)])([^」』)、。!?・].*)$/);
+    return m ? [{ ...p, t: m[1] }, { t: m[2], sp: false, q: -1 }] : [p];
+  });
 }
 
+function piece(p: Piece, i: number): ReactNode {
+  return (
+    <Fragment key={i}>
+      {i > 0 && (p.sp ? " " : <wbr />)}
+      <span className={plain(p.t).length > MAX ? "mx-bun long" : "mx-bun"}>{ruby(p.t)}</span>
+    </Fragment>
+  );
+}
+
+/**
+ * かっこの かたまりは inline-block の .mx-q に 入れる。
+ * 行に 入りきらない ときは、中で 折る まえに かたまりごと 次の 行へ うつる(「1ねんの / まとめ」と 切れない)。
+ * 1行より ながい ときだけ、中の 空白で 折れる。
+ */
 export function bun(text: string): ReactNode {
-  if (!/[ 、。「・]/.test(text)) return ruby(text);
-  return text.split(/( +)/).map((chunk, i) => {
-    if (chunk.trim() === "") return chunk;
-    const ps = pieces(chunk);
-    return (
-      <Fragment key={i}>
-        {ps.map((p, j) => (
-          <Fragment key={j}>
-            {j > 0 && <wbr />}
-            <span className={plain(p).length > MAX ? "mx-bun long" : "mx-bun"}>{ruby(p)}</span>
-          </Fragment>
-        ))}
-      </Fragment>
+  if (!/[ 、。「『(・]/.test(text)) return ruby(text);
+  const ps = split(text);
+  const out: ReactNode[] = [];
+  for (let i = 0; i < ps.length; ) {
+    const q = ps[i].q;
+    if (q < 0) {
+      out.push(piece(ps[i], i));
+      i++;
+      continue;
+    }
+    const start = i;
+    const inner: ReactNode[] = [];
+    while (i < ps.length && ps[i].q === q) {
+      inner.push(piece(i === start ? { ...ps[i], sp: false } : ps[i], i - start));
+      i++;
+    }
+    const len = plain(ps.slice(start, i).map((p) => p.t).join(" ")).replace(/[、。!?]$/, "").length;
+    out.push(
+      <Fragment key={start}>
+        {start > 0 && (ps[start].sp ? " " : <wbr />)}
+        {len <= QMAX ? <span className="mx-q">{inner}</span> : inner}
+      </Fragment>,
     );
-  });
+  }
+  return out;
 }
