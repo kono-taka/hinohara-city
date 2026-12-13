@@ -348,6 +348,20 @@ export function Pattern() {
 }
 
 /* ---------- うごきカード ---------- */
+/** うごきカードの 絵の うごき(カードの ことばから えらぶ。カウント中は はやく うごく) */
+function moveAnim(card: { icon: IllustName; text: string }): string {
+  const t = card.text;
+  if (/まわす|まわる/.test(t)) return "mv-spin";
+  if (/のびる|のばす/.test(t)) return "mv-stretch";
+  if (/まるめる|ちぢ/.test(t)) return "mv-curl";
+  if (/ぴょん|はねる|とぶ|ジャンプ/.test(t)) return "mv-hop";
+  if (/あしぶみ|あるく|はしる/.test(t)) return "mv-step";
+  if (/およぐ/.test(t)) return "mv-swim";
+  if (/ゆれる|かぜ/.test(t)) return "mv-sway";
+  if (card.icon === "bear") return "mv-waddle";
+  return "mv-bob";
+}
+
 export function Moves({ cards }: { cards: { icon: IllustName; text: string; sec: number }[] }) {
   const [ci, setCi] = useState(0);
   const [left, setLeft] = useState<number | null>(null);
@@ -369,7 +383,9 @@ export function Moves({ cards }: { cards: { icon: IllustName; text: string; sec:
     <div className="mn-game">
       <p>カードの うごきを やって みよう。まわりに ぶつかる ものが ないか たしかめてから はじめてね。</p>
       <div className="mn-move" key={ci}>
-        <span className="mx-pop-in"><Illust name={card.icon} size={84} /></span>
+        <span className={`mn-move-pic ${left !== null && left > 0 ? "go" : "idle"}`} style={{ ["--mv" as string]: moveAnim(card) }} aria-hidden="true">
+          <span><Illust name={card.icon} size={84} /></span>
+        </span>
         <b>{bun(card.text)}</b>
         <span className="mn-ring" style={{ ["--p" as string]: left === null ? 0 : 1 - left / card.sec }}>
           <span>{left === null ? card.sec : left}</span><small>びょう</small>

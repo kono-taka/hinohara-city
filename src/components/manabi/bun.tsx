@@ -32,14 +32,14 @@ function ruby(text: string): ReactNode {
 
 function pieces(chunk: string): string[] {
   return chunk
-    .replace(/([、。!?])(?![」』)、。!?])/g, "$1\u0000")
+    .replace(/([、。!?・])(?![」』)、。!?・])/g, "$1\u0000")
     .replace(/(.)([「『(])/g, (m, a: string, b: string) => (/[「『(]/.test(a) ? m : `${a}\u0000${b}`))
     .split("\u0000")
     .filter(Boolean);
 }
 
 export function bun(text: string): ReactNode {
-  if (!/[ 、。「]/.test(text)) return ruby(text);
+  if (!/[ 、。「・]/.test(text)) return ruby(text);
   return text.split(/( +)/).map((chunk, i) => {
     if (chunk.trim() === "") return chunk;
     const ps = pieces(chunk);

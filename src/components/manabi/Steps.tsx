@@ -1,5 +1,6 @@
 "use client";
 
+import { bun } from "./bun";
 import { useState } from "react";
 import type { Exercise } from "@/lib/manabi/types";
 import { StepCheck } from "./Practice";
@@ -33,7 +34,7 @@ export default function Steps({ steps }: { steps: { title: string; body: React.R
         <section key={i} id={`step-${i + 1}`} className={`mn-step mx-reveal ${done[i] ? "done" : ""}`}>
           <header>
             <span className="mn-step-n">ステップ {i + 1}</span>
-            <h3>{s.title}</h3>
+            <h3>{bun(s.title)}</h3>
           </header>
           <div className="mn-step-body">{s.body}</div>
           {s.check && (
