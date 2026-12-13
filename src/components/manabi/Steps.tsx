@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exercise } from "@/lib/manabi/types";
 import { markStep, useProgress, useShowAll } from "@/lib/manabi/progress";
 import { StepCheck } from "./Practice";
+import { useFlow } from "./UnitFlow";
 
 /*
  * すこしずつ やってみよう(ステップ)
@@ -16,6 +17,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const [now, setNow] = useState<boolean[]>(() => steps.map(() => false));
   const [cur, setCur] = useState(0);
   const all = useShowAll();
+  const flow = useFlow();
   const saved = useProgress().units[id ?? ""]?.steps;
   const done = steps.map((_, i) => now[i] || !!saved?.includes(i));
   const n = done.filter(Boolean).length;
@@ -89,15 +91,15 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
       ))}
       {!all && (
         <div className="mn-pager">
-          {cur > 0 ? (
-            <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => go(cur - 1)}>
+          {cur > 0 || (flow.inFlow && !flow.first) ? (
+            <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => (cur > 0 ? go(cur - 1) : flow.back())}>
               もどる
             </button>
           ) : (
             <span />
           )}
-          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (last ? toAfter() : go(cur + 1))}>
-            {last ? after : "つぎへ"}
+          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (last ? (flow.inFlow ? flow.next() : toAfter()) : go(cur + 1))}>
+            {last && !flow.inFlow ? after : "つぎへ"}
             <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
