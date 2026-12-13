@@ -28,7 +28,7 @@ const FIG: Record<string, string> = {
   bars: "テープ", tape: "テープ図",
   line: "数の線", clock: "時計", grid: "方眼", tiles: "いろ板", parts: "絵",
   table: "表", bargraph: "ぼうグラフ", frac: "分数の図", rect: "方眼", angle: "角",
-  linegraph: "おれ線グラフ", lines: "2本の直線", pie: "円グラフ", band: "帯グラフ",
+  linegraph: "おれ線グラフ", lines: "2本の直線", pie: "円グラフ", band: "帯グラフ", dotplot: "ドットプロット",
 };
 const figRep = (f: Figure): string => {
   if (f.k === "graph") return f.pic ? "絵のグラフ" : "○のグラフ";

@@ -80,6 +80,9 @@ export type Figure =
   | { k: "pie"; parts: { label: string; pct: number }[] }
   /** 帯グラフ(百分率。合計 100) */
   | { k: "band"; parts: { label: string; pct: number }[] }
+  /* ---- 6年生から ---- */
+  /** ドットプロット(同じ 値の ●を 積む。mean に 平均の ▲) */
+  | { k: "dotplot"; values: number[]; from: number; to: number; step?: number; unit?: string; mean?: number }
   /** 表 */
   | { k: "table"; head: string[]; rows: string[][] };
 
