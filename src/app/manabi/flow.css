@@ -115,3 +115,4 @@
 .mx .mn-end p a { display: inline-block; padding: 9px 0; }
 .mx main .gj-say { min-height: 44px; }
 @media (max-width: 760px) { .mx .mx-header nav a.hide-sm { display: none; } }
+.mx .mn-ex-q > span:first-child { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
