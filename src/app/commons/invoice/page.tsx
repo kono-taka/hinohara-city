@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
 import InvoiceMaker from "./InvoiceMaker";
 
@@ -49,6 +50,7 @@ export default function InvoicePage() {
         lead={<>個人事業主・小さなお店・フリーランスの方のための請求書・見積書づくり。インボイスの記載事項がそろっているかを確かめながら作れて、そのまま印刷やPDF保存ができます。</>}
       />
       <InvoiceMaker />
+      <Talk id="invoice" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>

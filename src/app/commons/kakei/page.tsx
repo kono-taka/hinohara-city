@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit } from "@/components/commons/ToolParts";
+import Talk from "@/components/commons/Talk";
 import { commonsTool } from "@/lib/commons";
 import KakeiSheet from "./KakeiSheet";
 
@@ -31,6 +32,7 @@ export default function KakeiPage() {
         lead={<>手取りと、住まい・食費などの大きな支出を入れるだけで、毎月いくら残るか、どこを見直せばいいかがわかります。「見直しを試す」を押すと、1年・10年でどれだけ変わるかも計算します。</>}
       />
       <KakeiSheet />
+      <Talk id="kakei" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>

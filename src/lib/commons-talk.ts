@@ -1,0 +1,45 @@
+// コモンズの会話（ひのぽんがきき、くるみ先生が順番に説明する）
+// ことばのきまりは src/lib/hinopon/characters.ts と /hinopon に合わせる:
+//   ひのぽんの「ぽん」は1つのふきだしに1回まで。くるみ先生は です・ます で「まず〜、つぎに〜」。
+//   約束や保証は言わない。個別の判断は窓口や専門家につなぐ。
+import type { CharacterId, Face } from "@/lib/hinopon/art";
+
+export type TalkLine = { who: Extract<CharacterId, "hinopon" | "kurumisensei">; face: Face; text: string };
+
+export const TALKS: Record<string, TalkLine[]> = {
+  home: [
+    { who: "hinopon", face: "think", text: "はじめてで、どれを使えばいいかわからないぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、下の「困りごとから探す」から、いまの困りごとに近いものを選んでみましょう。つぎに、わかる数字をひとつ入れてみてください。入れた内容は、お使いの端末の中だけに保存されます。" },
+    { who: "hinopon", face: "happy", text: "ひとつ入れてみるぽん!" },
+  ],
+  lifeplan: [
+    { who: "hinopon", face: "think", text: "ライフプランって、なにがわかるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、これからの収入と、住まい・子育て・老後の大きな出費をならべます。つぎに、それを年ごとにつなげると、お金が足りなくなりそうな時期が見えてきます。どう備えるかは、ご家庭ごとにちがいます。" },
+    { who: "hinopon", face: "happy", text: "先のことが見えると、考えやすいぽん!" },
+  ],
+  tedori: [
+    { who: "hinopon", face: "think", text: "年収より、口座に入るお金が少ないのはなんでぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、病気や老後にそなえる社会保険料が引かれます。つぎに、所得税と住民税が引かれます。残ったお金が「手取り」です。" },
+    { who: "hinopon", face: "happy", text: "引かれる中身がわかると、すっきりするぽん!" },
+  ],
+  furusato: [
+    { who: "hinopon", face: "think", text: "ふるさと納税は、いくらでも寄付していいぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、上限までなら自己負担は2,000円です。つぎに、上限をこえた分はそのまま自己負担になります。上限は目安なので、少し余裕をもった額にしておくと安心です。" },
+    { who: "hinopon", face: "happy", text: "9割くらいにしておくぽん!" },
+  ],
+  souzoku: [
+    { who: "hinopon", face: "think", text: "相続税って、みんなが払うものなのぽん?" },
+    { who: "kurumisensei", face: "normal", text: "いいえ、多くのご家庭ではかかりません。まず、財産の合計が基礎控除をこえるかを見てみましょう。かかりそうなときや、土地の分け方に迷うときは、税務署や税理士に相談するのが近道です。" },
+    { who: "hinopon", face: "happy", text: "まずは合計を出してみるぽん!" },
+  ],
+  kakei: [
+    { who: "hinopon", face: "think", text: "家計の見直しって、なにからやるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、毎月かならず出ていくお金をならべてみましょう。家賃や通信費などです。どこを減らすかは、ご家庭ごとにちがいます。ならべてから決めれば大丈夫です。" },
+    { who: "hinopon", face: "happy", text: "ならべるだけなら、できそうだぽん!" },
+  ],
+  invoice: [
+    { who: "hinopon", face: "think", text: "請求書って、なにを書けばいいぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まず、だれに・なにを・いくらで、を書きます。つぎに、インボイスの登録をしている方は、登録番号と税率ごとの消費税も書きます。「見本を入れる」を押すと、全体の形がつかめます。" },
+    { who: "hinopon", face: "happy", text: "見本から始めてみるぽん!" },
+  ],
+};

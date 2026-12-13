@@ -3,6 +3,7 @@ import Icon, { type IconName } from "@/components/commons/Icon";
 import { ToolHead, Credit } from "@/components/commons/ToolParts";
 import { commonsTool } from "@/lib/commons";
 import { ADVISOR, advisorTool } from "@/lib/advisor";
+import Talk from "@/components/commons/Talk";
 
 const tool = commonsTool("lifeplan");
 const src = advisorTool("lifeplan");
@@ -39,6 +40,8 @@ export default function LifeplanPage() {
         </a>
         <span className="cm-note">顧問が運営するサイトが新しいタブで開きます（ほかのツールと同じく登録不要）</span>
       </div>
+
+      <Talk id="lifeplan" />
 
       <section className="cm-section" style={{ paddingTop: 72 }}>
         <div className="cm-section__head" data-reveal>
