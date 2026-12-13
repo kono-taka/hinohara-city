@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
+  // 市の無料ツールは特設サイト「ひのはらコモンズ」（/commons）に移した。前のURLからも開けるように転送する
+  async redirects() {
+    return [
+      { source: "/tools", destination: "/commons", permanent: true },
+      { source: "/tools/:slug", destination: "/commons/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

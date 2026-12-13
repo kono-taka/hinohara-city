@@ -21,7 +21,7 @@ export const ADVISOR = {
 } as const;
 
 export type AdvisorTool = {
-  slug: string; // 市サイトでの入口 /tools/<slug>
+  slug: string; // 特設サイト（ひのはらコモンズ）での入口 /commons/<slug>
   title: string;
   who: string;
   desc: string;

@@ -1,8 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400);
@@ -10,7 +12,8 @@ export default function BackToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!visible) return null;
+  // 特設サイト（ひのはらコモンズ）は市サイトとは別の見た目なので、市サイトのボタンは出さない
+  if (!visible || pathname?.startsWith("/commons")) return null;
 
   return (
     <button

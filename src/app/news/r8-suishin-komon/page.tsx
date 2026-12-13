@@ -49,17 +49,17 @@ export default function Page() {
             </p>
             <ul>
               {ADVISOR_TOOLS.map((t) => (
-                <li key={t.slug}><Link href={`/tools/${t.slug}`}>{t.title}</Link>：{t.desc}</li>
+                <li key={t.slug}><Link href={`/commons/${t.slug}`}>{t.title}</Link>：{t.desc}</li>
               ))}
             </ul>
 
             <h2 className="section-title" style={{ marginTop: 20 }}>これからのツール</h2>
             <p>
               これからのツールは市が主導して作り、顧問の監修を経て公開します。
-              市が作った<Link href="/tools/invoice">請求書・見積書メーカー</Link>も、顧問の監修のもとで公開しています。
+              市が作った<Link href="/commons/invoice">請求書・見積書メーカー</Link>も、顧問の監修のもとで公開しています。
             </p>
             <p style={{ marginBottom: 0 }}>
-              公開中のツールは<Link href="/tools">市の無料ツール</Link>のページでご覧いただけます。
+              公開中のツールは市の無料ツールの特設サイト<Link href="/commons">ひのはらコモンズ</Link>でご覧いただけます。
             </p>
           </div>
 

@@ -147,11 +147,11 @@ export default function JigyoshaPage() {
 
           {/* 市の無料ツール */}
           <div className="content-box" style={{ border: "2px solid #1a6e5a", background: "#fff" }}>
-            <h2 className="section-title">市の無料ツール：請求書・見積書メーカー</h2>
+            <h2 className="section-title">ひのはらコモンズ（市の無料ツール）：請求書・見積書メーカー</h2>
             <p style={{ fontSize: 13, lineHeight: 1.9, margin: 0 }}>
               インボイス（適格請求書）の記載事項に対応した請求書・見積書を、無料・登録不要で作れます。入力した内容は市に送られず、お使いの端末だけに保存されます。
             </p>
-            <Link href="/tools/invoice" style={{ display: "inline-block", marginTop: 8, fontSize: 13, color: "#1a6e5a", fontWeight: "bold" }}>
+            <Link href="/commons/invoice" style={{ display: "inline-block", marginTop: 8, fontSize: 13, color: "#1a6e5a", fontWeight: "bold" }}>
               請求書・見積書メーカーを使う →
             </Link>
           </div>
