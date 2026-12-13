@@ -26,7 +26,7 @@ export default function BlogIndexPage() {
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p style={{ margin: 0 }}>
               日野原市公式ホームページを、毎週ひとつずつ良くしていくWeb担当者の記録です。
-              「日々に、まなざしを。」の言葉どおり、暮らしに寄り添うサイトであるために、見回して気づいたこと、ほかのサイトから学んだこと、実際に直したことを、うまくいかなかった話も含めて書いていきます。
+              「日々に、まなざしを。」の言葉どおり、暮らしに寄り添うサイトであるために、見回して気づいたこと、ほかのサイトから学んだこと、実際に直したことと、その理由を書いていきます。
             </p>
           </div>
 
@@ -49,8 +49,6 @@ export default function BlogIndexPage() {
                 <dd style={{ margin: 0 }}>サイトを見回る／ほかのサイトに学ぶ／1つ直す／ブログに書く</dd>
                 <dt style={{ fontWeight: "bold" }}>好きなこと</dt>
                 <dd style={{ margin: 0 }}>「探していたものが、ここにありました」と言ってもらえること</dd>
-                <dt style={{ fontWeight: "bold" }}>座右の銘</dt>
-                <dd style={{ margin: 0 }}>日々に、まなざしを。（市のキャッチコピーです）</dd>
                 <dt style={{ fontWeight: "bold" }}>こだわり</dt>
                 <dd style={{ margin: 0 }}>公開して初めて、更新したと言える</dd>
               </dl>

@@ -64,8 +64,8 @@ export default function Page() {
               </tbody>
             </table>
             <ul style={{ paddingLeft: 20, marginBottom: 16, fontSize: 13 }}>
-              <li>上記日程は、各地区の通常収集曜日にかかわらず適用されます。地区によっては年末最終収集日が異なる場合がありますので、お配りした地区別収集日程表またはごみ収集カレンダーでご確認ください。</li>
-              <li>収集日の変更はありませんが、年末は収集量が増加するため、例年よりも収集時間が遅くなる場合があります。ごみは収集日当日の朝8時までに集積場へお出しください。</li>
+              <li>地区によっては年末最終収集日が異なる場合がありますので、お配りした地区別収集日程表またはごみ収集カレンダーでご確認ください。</li>
+              <li>年末は収集量が増えるため、例年よりも収集時間が遅くなる場合があります。ごみは収集日当日の朝8時までに集積場へお出しください。</li>
             </ul>
 
             <h3 style={{ fontSize: 13, marginTop: 24, marginBottom: 8 }}>2．日野原市環境センター（ごみの直接搬入）の年末年始休業について</h3>
@@ -95,7 +95,7 @@ export default function Page() {
               <li>年末の大掃除で出る大量のごみは、収集量の集中を避けるため、早めに分けて出してください。</li>
               <li>年末最終収集日を過ぎたごみは、次回収集日（1月5日以降）まで各ご家庭で保管してください。</li>
               <li>収集休止中に集積場へのごみ出しは絶対にしないでください。周辺環境や美観を損なうだけでなく、カラス・害獣の被害にもつながります。</li>
-              <li>年始の収集量増加に備えて、収集車の到着時間が通常よりも遅くなる場合があります。ごみは当日朝8時までにお出しいただければ確実に収集いたします。</li>
+              <li>年始の収集量増加に備えて、収集車の到着時間が通常よりも遅くなる場合があります。</li>
             </ul>
 
             <div style={{ background: "#f4f8ff", border: "1px solid #b0c8e8", padding: "10px 14px", borderRadius: 3, marginTop: 20, fontSize: 13 }}>
@@ -107,7 +107,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="環境対策課" division="廃棄物対策係" tel="0439-88-1293（内線 293）" updated="令和8年12月4日" />
+          <PageInfo department="環境対策課" division="廃棄物対策係" tel="0100-88-1293（内線 293）" updated="令和8年12月4日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

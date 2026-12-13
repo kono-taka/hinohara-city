@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import GradePicker from "@/components/manabi/GradePicker";
+import Diagram from "@/components/manabi/Diagram";
 import { Resume } from "@/components/manabi/Marks";
 import { characters } from "@/lib/manabi/characters";
 
@@ -39,7 +40,7 @@ export default function ManabiHome() {
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
               日野原市がつくる、だれでも無料で学べるWeb教科書です。さわって試し、「なぜ?」を考え、くらしとつなげて学びます。
             </p>
-            <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかたへ</Link></p>
+            <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
           </div>
           <div className="mx-stage" aria-hidden="true">
             <div className="mx-stage-bg" />
@@ -68,21 +69,18 @@ export default function ManabiHome() {
         </div>
 
         <h2 className="mx-sec-title mx-reveal">まなびの すすめかた</h2>
-        <p className="mx-sec-lead mx-reveal">どの たんげんも、おなじ じゅんばんで すすむよ。</p>
-        <div className="mx-grid">
-          {([
-            ["idea", "1. かんがえよう", "くらしの ばめんから、もんだいを みつけよう"],
-            ["play", "2. あそんで まなぶ", "さわって うごかして、じぶんで ためそう"],
-            ["practice", "3. れんしゅう", "その ばで こたえあわせ。なんどでも できるよ"],
-            ["think", "4. なぜ? を かんがえよう", "こたえが 1つじゃない もんだいを、ことばで せつめいしよう"],
-          ] as [IllustName, string, string][]).map(([ic, t, d]) => (
-            <div key={t} className="mx-card mx-reveal">
-              <Illust name={ic} size={56} />
-              <h3 style={{ fontSize: 19, marginTop: 14 }}>{t}</h3>
-              <p style={{ margin: "6px 0 0", fontSize: 15, color: "var(--mx-ink-2)" }}>{d}</p>
-            </div>
-          ))}
-        </div>
+        <p className="mx-sec-lead mx-reveal">たんげんは、この じゅんに すすむよ。</p>
+        <Diagram
+          d={{
+            k: "steps",
+            items: [
+              { icon: "idea", text: "かんがえよう" },
+              { icon: "play", text: "すこしずつ やって みよう" },
+              { icon: "practice", text: "れんしゅう" },
+              { icon: "think", text: "なぜ? を かんがえよう" },
+            ],
+          }}
+        />
       </div>
     </main>
   );

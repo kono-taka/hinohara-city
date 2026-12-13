@@ -28,7 +28,7 @@ export default function Page() {
   return (
     <main className="cm-container">
       <FaqJsonLd items={faqs} />
-      <ToolHead tool={tool} lead={<>スマートフォンで撮った写真を、「1MB以下」「200KB以下」など、指定した容量に収まるように小さくします。撮影した場所などの位置情報も消えます。写真は端末の中で処理し、どこにも送りません。</>} />
+      <ToolHead tool={tool} lead={<>スマートフォンで撮った写真を、「1MB以下」「200KB以下」など、指定した容量に収まるように小さくします。撮影した場所などの位置情報も消えます。</>} />
       <Shashin />
       <Related tool={tool} />
       <Basics

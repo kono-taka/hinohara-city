@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
-  title: "市税・各種税金のご案内 | 日野原市",
+  title: "市税・各種税金のご案内",
 };
 
 export default function ZeiPage() {
@@ -156,17 +156,17 @@ export default function ZeiPage() {
               <tbody>
                 <tr>
                   <td>市民税・県民税（普通徴収）</td>
+                  <td>7月末</td>
+                  <td>9月末</td>
+                  <td>11月末</td>
+                  <td>翌2月末</td>
+                </tr>
+                <tr>
+                  <td>固定資産税・都市計画税</td>
                   <td>6月末</td>
                   <td>8月末</td>
                   <td>10月末</td>
                   <td>翌1月末</td>
-                </tr>
-                <tr>
-                  <td>固定資産税・都市計画税</td>
-                  <td>4月末</td>
-                  <td>7月末</td>
-                  <td>12月末</td>
-                  <td>翌2月末</td>
                 </tr>
                 <tr>
                   <td>軽自動車税（種別割）</td>
@@ -177,6 +177,7 @@ export default function ZeiPage() {
                 </tr>
               </tbody>
             </table>
+            <p>※納期限が土曜・日曜・祝日にあたるときは、翌開庁日が納期限になります。各年度の正確な日付は、納税通知書でご確認ください。</p>
           </div>
 
           <div className="content-box">
@@ -186,7 +187,7 @@ export default function ZeiPage() {
             <h3>クレジットカード納税</h3>
             <p>地方税お支払サイト（エルタックス）からクレジットカードで納付できます。ただし、システム利用料（納付額の約1%）が別途かかります。</p>
             <h3>スマートフォンアプリ決済</h3>
-            <p>PayPay・LINE Pay・au PAY等のバーコード決済に対応しています。納税通知書のバーコードをアプリで読み取ってください。</p>
+            <p>PayPay・au PAYなどのバーコード決済に対応しています。納税通知書のバーコードをアプリで読み取ってください。</p>
           </div>
 
           <div className="content-box">

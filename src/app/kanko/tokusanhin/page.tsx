@@ -23,7 +23,7 @@ export default function TokusanhinPage() {
 
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "10px 0 6px", borderBottom: "1px solid #ddd", paddingBottom: 4 }}>びわ（ぽんなわびわ・房州びわ）</h3>
             <div style={{ background: "#fffbe8", border: "1px solid #e8c840", padding: "8px 12px", fontSize: 12, marginBottom: 8, lineHeight: 1.7 }}>
-              <strong><Glyph name="trophy" /> ぽんなわびわ</strong>　令和4年「千葉県地理的表示推奨産品」認定。市内旧本縄地区（ほんなわ→ぽんなわ）に江戸時代末期から伝わる希少な在来品種。糖度15〜17度・大玉（1個90〜120g）・皮薄で種小さく食べやすいのが特徴。一般的な房州びわより2週間ほど早い5月上旬〜下旬が旬。生産農家14戸・年産約3.8トン。ふるさと納税の返礼品でも人気No.1。
+              <strong><Glyph name="trophy" /> ぽんなわびわ</strong>　令和4年「千葉県地理的表示推奨産品」認定。市内旧本縄地区（ほんなわ→ぽんなわ）に江戸時代末期から伝わる希少な在来品種。糖度15〜17度で、皮が薄く種が小さく食べやすいのが特徴。一般的な房州びわより2週間ほど早い5月上旬〜下旬が旬。生産農家14戸・年産約3.8トン。ふるさと納税の返礼品でも人気No.1。
             </div>
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>温暖な房総丘陵の気候が育む、甘みと香りが豊かなびわ。千葉県は全国第2位のびわ産地で、千葉県南部が中心産地です。日野原市では「ぽんなわびわ（5月）」に続き「房州早生（6月）」まで長い旬を楽しめます。収穫期には観光農園でのびわ狩り体験も人気です。毎年6月中旬に「日野原びわまつり」を開催しています。</p>
 
@@ -34,7 +34,7 @@ export default function TokusanhinPage() {
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>里芋・さつまいも・ほうれんそう・大根など、房総丘陵の温暖な気候と肥沃な土で育つ房総野菜。里芋は特に品質が高く、収穫期（9〜11月）に道の駅や直売所で新鮮なものが手に入ります。</p>
 
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "10px 0 6px", borderBottom: "1px solid #ddd", paddingBottom: 4 }}>ひのはら味噌</h3>
-            <p style={{ fontSize: 13, lineHeight: 1.7 }}>地元産の大豆と米を使い、1年以上じっくり熟成させた房総の発酵文化に根ざした発酵食品。市内の「ひのはら味噌工房」が製造する「白嶺こうじ味噌」は、全国味噌品評会で入賞歴があります。</p>
+            <p style={{ fontSize: 13, lineHeight: 1.7 }}>地元産の大豆と米を使い、1年以上じっくり熟成させた味噌。市内の「ひのはら味噌工房」が製造する「白嶺こうじ味噌」は、全国味噌品評会で入賞歴があります。</p>
 
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "10px 0 6px", borderBottom: "1px solid #ddd", paddingBottom: 4 }}>白嶺牛乳</h3>
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>白嶺高原の清澄な空気と豊富な牧草で育った乳牛からとれる濃厚な牛乳。「白嶺乳業」が製造するノンホモ牛乳・ヨーグルトは市内外のファンから人気を集めています。</p>
@@ -72,7 +72,7 @@ export default function TokusanhinPage() {
           <div className="content-box">
             <h2 className="section-title">通信販売・ふるさと納税</h2>
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>市内特産品は通信販売でお取り寄せいただけます。また、日野原市のふるさと納税返礼品として全国からご支援いただいており、令和7年度の寄附額は<strong>約5.8億円</strong>を記録しました。主な返礼品: 房州びわ詰め合わせ・落花生セット・里芋セット・棚田米・ひのはら味噌・地域商品券。</p>
-            <p style={{ fontSize: 12, color: "#666" }}>詳細はふるさと納税ポータルサイト（さとふる・ふるさとチョイス等）で「日野原市」を検索してください。</p>
+            <p style={{ fontSize: 12, color: "#666" }}>お礼の品と申し込み方法は、<a href="/furusato">日野原市へのふるさと納税</a>のページでご案内しています。</p>
           </div>
 
           <div className="content-box">
@@ -94,7 +94,7 @@ export default function TokusanhinPage() {
             <h2 className="section-title">ひのはらブランド認定品（全26品目）</h2>
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>日野原市は地域産品のブランド価値向上を図るため、「ひのはらブランド」認定制度を設けています。品質・地域性・独自性の基準を満たした26品目を認定（令和8年度現在）。</p>
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>主な認定品: 白嶺こうじ味噌 / ぽんなわびわ / 房州びわ（房州早生・大房） / 白嶺牛乳 / ひのはら落花生（煎り・ゆで・バター）/ 棚田米コシヒカリ / 房総里芋 / ひのはら天然はちみつ / 菜種油「ひのはらの花」/ 干しきのこセット（エリンギ・なめこ）/ 白嶺バター / ひのはら地酒「白嶺の雫」（3種）/ びわゼリー・びわジャム / 落花生ドライフルーツ / 房総本染め（日野原更紗）/ 木工クラフト「白嶺の森」/ ほか</p>
-            <p style={{ fontSize: 12, color: "#666" }}>認定品の詳細一覧は観光振興課・観光協会窓口にてパンフレットを配布しています。</p>
+            <p style={{ fontSize: 12, color: "#666" }}>認定品の詳細一覧は産業振興課 観光係・観光協会の窓口でパンフレットを配布しています。</p>
           </div>
           <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和6年4月1日" />
         </main>

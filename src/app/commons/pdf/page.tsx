@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <main className="cm-container">
       <FaqJsonLd items={faqs} />
-      <ToolHead tool={tool} lead={<>申請書と添付書類を1つのPDFにまとめたい、届いたPDFから必要なページだけを出したい。そんなときに使えます。PDFは端末の中で処理し、どこにも送りません。</>} />
+      <ToolHead tool={tool} lead={<>申請書と添付書類を1つのPDFにまとめたい、届いたPDFから必要なページだけを取り出したい。そんなときに使えます。</>} />
       <PdfTool />
       <Related tool={tool} />
       <Basics

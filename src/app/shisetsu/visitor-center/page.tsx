@@ -26,7 +26,6 @@ export default function Page() {
               <tbody>
                 <tr><th>所在地</th><td>〒298-8821　千葉県日野原市白嶺字高原台地2800番地</td></tr>
                 <tr><th>電話</th><td>0100-58-2100</td></tr>
-                <tr><th>標高</th><td>約1,100m</td></tr>
                 <tr><th>開館時間</th><td>午前9時〜午後5時</td></tr>
                 <tr><th>休館日</th><td>11月下旬〜4月下旬（冬季閉館）・開館期間中の火曜日</td></tr>
                 <tr><th>入館料</th><td>無料</td></tr>
@@ -50,9 +49,9 @@ export default function Page() {
             <h3>令和8年度 ガイドプログラム</h3>
             <table className="content-table">
               <tbody>
-                <tr><th>照葉樹林自然観察ウォーク</th><td>毎月第3土曜 午前9時〜（定員20名・無料・要申込）</td></tr>
+                <tr><th>照葉樹林自然観察ウォーク</th><td>開館期間中の毎月第3土曜 午前9時〜（定員20名・無料・要申込）</td></tr>
                 <tr><th>野鳥観察会</th><td>5月・6月の日曜日 早朝5時30分〜（定員10名・500円）</td></tr>
-                <tr><th>白嶺自然観察ウォーク2026</th><td>6月21日（土）8:30〜15:00（定員30名・参加費500円・要申込）</td></tr>
+                <tr><th>白嶺自然観察ウォーク2026</th><td>6月21日（日）8:30〜15:00（定員30名・参加費500円・要申込）</td></tr>
                 <tr><th>秋の紅葉ハイキング</th><td>10月上旬〜中旬の週末（定員25名・無料・要申込）</td></tr>
               </tbody>
             </table>
@@ -63,7 +62,7 @@ export default function Page() {
             <strong>お問い合わせ</strong>　白嶺高原ビジターセンター　<Glyph name="phone" /> 0100-58-2100<br />
             ※冬季（11月下旬〜4月下旬）は閉館のため、市役所 観光振興課（<Glyph name="phone" /> 0100-88-1138）へお問い合わせください。
           </div>
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和5年4月1日" />
+          <PageInfo department="観光振興課" tel="0100-88-1138" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

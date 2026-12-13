@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
-  title: "道路・河川・公共交通 | 日野原市",
+  title: "道路・河川・公共交通",
 };
 
 export default function DoroPage() {
@@ -62,70 +62,9 @@ export default function DoroPage() {
           </div>
 
           <div className="content-box">
-            <h2 className="section-title">市営バス「ひのはらバス」</h2>
-            <p>市内3路線を運行しています。時刻表は市役所・各停留所および市ウェブサイトでご確認ください。</p>
-            <table className="content-table">
-              <thead>
-                <tr>
-                  <th>路線名</th>
-                  <th>主な経由地</th>
-                  <th>運賃</th>
-                  <th>1日の便数</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>中央線</td>
-                  <td>市役所前〜中央小学校〜市民文化センター〜南部住宅</td>
-                  <td>150〜300円</td>
-                  <td>平日10便・土休日6便</td>
-                </tr>
-                <tr>
-                  <td>原野温泉線</td>
-                  <td>市役所前〜北部地区〜原野公民館〜原野温泉</td>
-                  <td>200〜500円</td>
-                  <td>平日6便・土休日4便</td>
-                </tr>
-                <tr>
-                  <td>白嶺高原線</td>
-                  <td>市役所前〜白嶺地区センター〜白嶺高原</td>
-                  <td>300〜600円</td>
-                  <td>平日4便・土休日2便</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>※ICカード（Suica等）は使用できません。整理券を取り、乗車区間の運賃を降車時にお支払いください。</p>
+            <h2 className="section-title">市営バス・デマンドタクシー</h2>
+            <p>市営「ひのはらバス」の路線・時刻表・運賃と、予約制のデマンドタクシーの使い方は「<a href="/kurashi/kotsu">公共交通・バス路線</a>」のページにまとめています。</p>
           </div>
-
-          <div className="content-box">
-            <h2 className="section-title">デマンドタクシー</h2>
-            <p>路線バスが運行していない地域や時間帯を補完する予約制乗合タクシーです。</p>
-            <table className="content-table">
-              <tbody>
-                <tr>
-                  <th>対象地域</th>
-                  <td>市内全域（バス路線内も利用可）</td>
-                </tr>
-                <tr>
-                  <th>利用登録</th>
-                  <td>事前に建設課または市ウェブサイトで利用者登録が必要</td>
-                </tr>
-                <tr>
-                  <th>予約方法</th>
-                  <td>電話予約（<Glyph name="phone" /> 0100-88-1130）：乗車日の前日17時までに受付</td>
-                </tr>
-                <tr>
-                  <th>運賃</th>
-                  <td>1乗車 500円（65歳以上・障害者手帳をお持ちの方は300円）</td>
-                </tr>
-                <tr>
-                  <th>運行時間</th>
-                  <td>平日・土曜 8:00〜18:00（日曜・祝日・年末年始は運休）</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
           <div className="content-box">
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">

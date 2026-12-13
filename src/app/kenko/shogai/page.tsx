@@ -56,7 +56,7 @@ export default function ShogaiPage() {
               </table>
             </div>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8, lineHeight: 1.8 }}>
-              ※手帳の申請窓口は市役所 福祉課障がい係です。審査・判定には1〜3か月程度かかります。
+              ※手帳の申請窓口は市役所 福祉課 障がい福祉係です。審査・判定には1〜3か月程度かかります。
             </p>
           </div>
 
@@ -130,7 +130,7 @@ export default function ShogaiPage() {
                 </tr>
               </tbody>
             </table>
-            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※購入前に必ず福祉課障がい係へ申請してください。事前申請なしに購入した場合は給付対象外となります。</p>
+            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※購入前に必ず福祉課 障がい福祉係へ申請してください。事前申請なしに購入した場合は給付対象外となります。</p>
           </div>
 
           {/* 相談支援センター */}

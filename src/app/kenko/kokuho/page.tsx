@@ -38,7 +38,7 @@ export default function KokuhoPage() {
                 </tr>
                 <tr>
                   <td>子どもが生まれたとき</td>
-                  <td>親の保険証・出生届の受理証明書</td>
+                  <td>出生届の受理証明書</td>
                 </tr>
                 <tr>
                   <td>生活保護が廃止されたとき</td>
@@ -52,15 +52,15 @@ export default function KokuhoPage() {
               <tbody>
                 <tr>
                   <td>転出するとき</td>
-                  <td>国保保険証・転出届</td>
+                  <td>転出届（国保の資格確認書をお持ちの方は返却）</td>
                 </tr>
                 <tr>
                   <td>職場の保険に加入したとき</td>
-                  <td>国保保険証・新しい保険証</td>
+                  <td>新しく加入した保険の資格がわかるもの（資格情報のお知らせ・資格確認書など）</td>
                 </tr>
                 <tr>
                   <td>75歳になったとき（後期高齢者医療へ移行）</td>
-                  <td>国保保険証（自動で後期高齢者医療被保険者証が届きます）</td>
+                  <td>手続きは不要です（後期高齢者医療制度に自動で移ります）</td>
                 </tr>
               </tbody>
             </table>
@@ -113,30 +113,11 @@ export default function KokuhoPage() {
           </div>
 
           {/* 保険証 */}
-          <h2 className="section-title">保険証の種類・有効期限</h2>
+          <h2 className="section-title">マイナ保険証と資格確認書</h2>
           <div className="content-box">
-            <p style={{ lineHeight: 1.8 }}>国保の保険証は毎年<strong>8月1日</strong>に更新します。新しい保険証は7月末までに世帯主あてに郵送します。古い保険証は市民課国保係へ返却してください。</p>
-            <table className="content-table" style={{ marginTop: 10 }}>
-              <thead><tr><th>証の種類</th><th>対象</th><th>有効期限</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td>国民健康保険被保険者証</td>
-                  <td>一般加入者</td>
-                  <td>毎年7月31日（8月更新）</td>
-                </tr>
-                <tr>
-                  <td>国民健康保険被保険者証（短期証）</td>
-                  <td>保険税に滞納がある世帯</td>
-                  <td>有効期間2〜6か月（状況により異なる）</td>
-                </tr>
-                <tr>
-                  <td>限度額適用認定証</td>
-                  <td>医療費が高額になる方</td>
-                  <td>申請月から翌7月31日</td>
-                </tr>
-              </tbody>
-            </table>
-            <p style={{ marginTop: 10, lineHeight: 1.8 }}>マイナ保険証（マイナンバーカード）を健康保険証として利用することもできます。詳しくは市民課国保係にお問い合わせください。</p>
+            <p style={{ lineHeight: 1.8 }}>令和6年12月2日から、新しい保険証は発行していません。医療機関や薬局では、<strong>マイナ保険証</strong>（健康保険証として利用登録したマイナンバーカード）を使ってください。</p>
+            <p style={{ lineHeight: 1.8 }}>マイナ保険証をお持ちでない方には、保険証の代わりに使える<strong>資格確認書</strong>を世帯主あてに郵送します。国保に加入したときや、資格確認書をなくしたときは、市民課国保係にお申し出ください。</p>
+            <p style={{ lineHeight: 1.8 }}>医療費が高額になりそうなときは、マイナ保険証を使えば「限度額適用認定証」の申請は不要です。資格確認書を使う方は、市民課国保係に申請してください。</p>
           </div>
 
           {/* 高額療養費 */}

@@ -30,14 +30,14 @@ export default function Page() {
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
-              令和8年9月9日（水）に開会し、令和8年9月26日（金）に閉会した令和8年第3回日野原市議会定例会（9月定例会）の会議録が確定しましたので、公開いたします。
+              令和8年9月9日（水）に開会し、令和8年9月30日（水）に閉会した令和8年第3回日野原市議会定例会（9月定例会）の会議録が確定しましたので、公開いたします。
             </p>
 
             <div style={{ background: "#f0f4fa", border: "1px solid #b8c8e0", padding: "12px 16px", borderRadius: 3, marginBottom: 16 }}>
               <strong style={{ fontSize: 13 }}>会議録の閲覧方法</strong><br />
               <ul style={{ margin: "6px 0 0 16px", padding: 0, fontSize: 13 }}>
                 <li>日野原市議会ホームページ（<a href="/gikai" style={{ color: "var(--link-color)" }}>市議会のページ</a>）よりPDFにてダウンロード可能です。</li>
-                <li>市役所 3階 議会事務局窓口にて冊子をご覧いただけます（平日 午前8時30分〜午後5時15分）。</li>
+                <li>市役所 4階 議会事務局窓口にて冊子をご覧いただけます（平日 午前8時30分〜午後5時15分）。</li>
                 <li>市立図書館（中央館）にも製本版を備え置いております。</li>
               </ul>
             </div>
@@ -55,9 +55,9 @@ export default function Page() {
                   ["令和8年9月9日（水）", "開会・議案上程・提案理由説明"],
                   ["令和8年9月11日（金）", "議案質疑"],
                   ["令和8年9月16日（水）〜18日（金）", "一般質問（登壇者：計14名）"],
-                  ["令和8年9月19日（土）〜22日（火）", "決算審査特別委員会（令和7年度各会計）"],
-                  ["令和8年9月24日（木）〜25日（金）", "常任委員会審査（総務・厚生・産業建設 各委員会）"],
-                  ["令和8年9月26日（金）", "本会議（委員長報告・質疑・討論・採決・閉会）"],
+                  ["令和8年9月24日（木）〜25日（金）", "決算審査特別委員会（令和7年度各会計）"],
+                  ["令和8年9月28日（月）〜29日（火）", "常任委員会審査（総務・厚生・産業建設 各委員会）"],
+                  ["令和8年9月30日（水）", "本会議（委員長報告・質疑・討論・採決・閉会）"],
                 ].map(([day, content]) => (
                   <tr key={day}>
                     <td style={{ border: "1px solid #ccc", padding: "6px 10px", verticalAlign: "top", whiteSpace: "nowrap" }}>{day}</td>
@@ -111,12 +111,12 @@ export default function Page() {
 
             <h3 style={{ fontSize: 13, marginTop: 20, marginBottom: 6 }}>インターネット中継（録画）について</h3>
             <p>
-              本定例会の本会議（9月9日・26日）および一般質問（9月16日〜18日）の模様は、日野原市議会インターネット中継システムにて録画映像をご覧いただけます。
+              本定例会の本会議（9月9日・30日）および一般質問（9月16日〜18日）の模様は、日野原市議会インターネット中継システムにて録画映像をご覧いただけます。
               <a href="/gikai" style={{ color: "var(--link-color)" }}>市議会のページ</a>よりアクセスしてください。
             </p>
           </div>
 
-          <PageInfo department="議会事務局" division="議事係" tel="0439-88-1101（内線 101）" updated="令和8年10月30日" />
+          <PageInfo department="議会事務局" division="議事係" tel="0100-88-8321（内線 321）" updated="令和8年10月30日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

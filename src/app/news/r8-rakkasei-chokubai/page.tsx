@@ -39,7 +39,7 @@ export default function Page() {
                 <tbody>
                   <tr>
                     <th style={{ border: "1px solid #ccc", padding: "6px 10px", background: "#f0e8d8", textAlign: "left", whiteSpace: "nowrap" }}>開設期間</th>
-                    <td style={{ border: "1px solid #ccc", padding: "6px 10px" }}>令和8年10月4日（土）〜 11月16日（日）<br /><span style={{ fontSize: 12, color: "#666" }}>※農産物の在庫状況により早期終了する場合があります。</span></td>
+                    <td style={{ border: "1px solid #ccc", padding: "6px 10px" }}>令和8年10月3日（土）〜 11月15日（日）<br /><span style={{ fontSize: 12, color: "#666" }}>※農産物の在庫状況により早期終了する場合があります。</span></td>
                   </tr>
                   <tr>
                     <th style={{ border: "1px solid #ccc", padding: "6px 10px", background: "#f0e8d8", textAlign: "left" }}>営業時間</th>
@@ -64,9 +64,9 @@ export default function Page() {
               </thead>
               <tbody>
                 {[
-                  ["ひのはら農産物直売所（中央地区）", "日野原市中央区農協前通り2丁目", "落花生・里芋・さつまいも・野菜各種"],
+                  ["ひのはら農産物直売所（中央地区）", "日野原市中央2丁目（農協前通り）", "落花生・里芋・さつまいも・野菜各種"],
                   ["原野地区農産物の里 直売コーナー", "日野原市原野地区 農村センター敷地内", "落花生（殻付・ゆで落花生）・里芋・大根"],
-                  ["白峰高原産品コーナー（白峰地区）", "日野原市白峰地区 白峰ふれあい館横", "里芋・きのこ類・蜂蜜・加工品"],
+                  ["白嶺高原産品コーナー（白嶺地区）", "日野原市白嶺地区 白嶺ふれあい館横", "里芋・きのこ類・蜂蜜・加工品"],
                 ].map(([name, loc, items], i) => (
                   <tr key={i}>
                     <td style={{ border: "1px solid #ccc", padding: "6px 10px", fontWeight: "bold" }}>{name}</td>
@@ -87,11 +87,11 @@ export default function Page() {
 
             <div style={{ background: "#f0fff0", border: "1px solid #99cc99", padding: "10px 14px", borderRadius: 3, marginTop: 20, fontSize: 13 }}>
               <strong>【「ひのはら秋の収穫まつり」も同時開催】</strong><br />
-              10月26日（日）10時〜15時、中央地区・農産物直売所前広場にて「秋の収穫まつり」を開催します。落花生のつかみ取り体験（小学生以下対象、参加費200円）、地元野菜の即売、豚汁のふるまいなど盛りだくさんの内容でお待ちしています。
+              10月25日（日）10時〜15時、中央地区・農産物直売所前広場にて「秋の収穫まつり」を開催します。落花生のつかみ取り体験（小学生以下対象、参加費200円）、地元野菜の即売、豚汁のふるまいなど盛りだくさんの内容でお待ちしています。
             </div>
           </div>
 
-          <PageInfo department="農林振興課" division="農業振興係" tel="0439-88-1271（内線 271）" updated="令和8年10月23日" />
+          <PageInfo department="農林振興課" division="農業振興係" tel="0100-88-1271（内線 271）" updated="令和8年10月23日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

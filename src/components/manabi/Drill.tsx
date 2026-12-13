@@ -469,8 +469,8 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
   }));
   const kj: Kind[] = (["yomi", "kaki"] as const).map((k) => ({
     id: `k${g}-${k}`,
-    title: k === "yomi" ? "かんじの よみ" : "かんじの かき",
-    ex: k === "yomi" ? "かんじを 見て よみを えらぶ" : "よみを 見て かんじを えらぶ",
+    title: k === "yomi" ? "かんじの よみ" : "かんじを えらぶ",
+    ex: k === "yomi" ? "かんじを 見て、よみかたを えらぶ" : "ことばの □に はいる かんじを えらぶ",
     subj: "kokugo",
     make: (miss, seen) => kanjiRound(k, kanji, g, knownSet, makeRng(Date.now()), miss, seen),
   }));
@@ -529,7 +529,7 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
             <div className="dr-grid">{calc.map(card)}</div>
           ) : (
             <p className="dr-soon">
-              <span className="mx-chip">じゅんびちゅう</span> {bun(t(g, "この 学年{がくねん}の けいさんは じゅんびちゅう。", "この学年{がくねん}の計算{けいさん}は、じゅんびしているところ。"))}
+              <span className="mx-chip">じゅんびちゅう</span> {bun(t(g, "けいさんの ドリルは、いまは 3年生{ねんせい}までだよ。", "計算{けいさん}のドリルは、いまは3年生{ねんせい}までだよ。"))}
             </p>
           )}
           <h2 className="mx-sec-title">かんじ</h2>

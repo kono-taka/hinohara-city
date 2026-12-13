@@ -30,7 +30,7 @@ export default function Page() {
               </div>
               <div style={{ fontSize: 12, color: "#666", lineHeight: 1.7 }}>
                 発送時期：6月〜10月（月1回発送）<br />
-                配送方法：6〜10月
+                配送方法：常温便（一部クール便）
               </div>
             </div>
           </div>

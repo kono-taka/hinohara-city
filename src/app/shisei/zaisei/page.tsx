@@ -36,17 +36,17 @@ export default function ZaiseiPage() {
           </div>
 
           <div className="content-box">
-            <h2 className="section-title">令和8年度 一般会計 主要事業（上位5件）</h2>
+            <h2 className="section-title">令和8年度 主要事業（予算額の大きい順）</h2>
             <table className="content-table">
               <thead>
                 <tr><th>順位</th><th>事業名</th><th>予算額</th><th>概要</th></tr>
               </thead>
               <tbody>
-                <tr><td>1</td><td>第3次総合計画推進事業</td><td>3億5,000万円</td><td>重点プロジェクトの実施・進捗管理</td></tr>
+                <tr><td>1</td><td>介護保険給付費（介護保険特別会計）</td><td>35億4,000万円</td><td>介護保険サービス給付費の増加対応</td></tr>
                 <tr><td>2</td><td>学校給食センター改修事業</td><td>18億2,000万円</td><td>老朽化した給食センターの改築（2か年）</td></tr>
                 <tr><td>3</td><td>道路橋梁整備事業</td><td>12億8,000万円</td><td>市道の舗装修繕・橋梁点検・更新</td></tr>
-                <tr><td>4</td><td>介護保険給付費</td><td>35億4,000万円</td><td>介護保険サービス給付費の増加対応</td></tr>
-                <tr><td>5</td><td>子育て支援総合事業</td><td>8億6,000万円</td><td>保育・放課後対策・子育て相談の充実</td></tr>
+                <tr><td>4</td><td>子育て支援総合事業</td><td>8億6,000万円</td><td>保育・放課後対策・子育て相談の充実</td></tr>
+                <tr><td>5</td><td>第3次総合計画推進事業</td><td>3億5,000万円</td><td>重点プロジェクトの実施・進捗管理</td></tr>
               </tbody>
             </table>
           </div>
@@ -80,7 +80,7 @@ export default function ZaiseiPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>令和7年度末残高（見込み）</th><td><strong>143億8,000万円</strong></td></tr>
-                <tr><th>市民1人当たり</th><td>約37.8万円</td></tr>
+                <tr><th>市民1人当たり</th><td>約40.9万円</td></tr>
                 <tr><th>うち臨時財政対策債</th><td>48億2,000万円（交付税措置が見込まれる）</td></tr>
                 <tr><th>今後の見通し</th><td>学校給食センター改修事業等の大型投資により令和9年度に一時的に増加する見通しだが、その後は縮減する計画</td></tr>
               </tbody>

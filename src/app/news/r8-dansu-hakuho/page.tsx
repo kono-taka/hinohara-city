@@ -5,7 +5,7 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "白峰地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）",
+  title: "白嶺地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）",
 };
 
 export default function Page() {
@@ -17,7 +17,7 @@ export default function Page() {
           <div className="breadcrumb">
             <a href="/">トップ</a><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
-            <span>白峰地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）</span>
+            <span>白嶺地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）</span>
           </div>
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
@@ -26,11 +26,11 @@ export default function Page() {
             <span className="news-tag important" style={{ fontSize: 11 }}>重要</span>
           </div>
 
-          <h1 className="page-title">白峰地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）</h1>
+          <h1 className="page-title">白嶺地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）</h1>
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
-              白峰地区の配水管（老朽管）布設替え工事を実施するにあたり、下記のとおり断水が発生いたします。対象区域にお住まいの皆様には大変ご不便をおかけしますが、ご理解とご協力をお願いいたします。
+              白嶺地区の配水管（老朽管）布設替え工事を実施するにあたり、下記のとおり断水が発生いたします。対象区域にお住まいの皆様には大変ご不便をおかけしますが、ご理解とご協力をお願いいたします。
             </p>
 
             <div style={{ background: "#fff3f3", border: "1px solid #e8a0a0", padding: "10px 14px", borderRadius: 3, marginBottom: 16 }}>
@@ -44,9 +44,9 @@ export default function Page() {
                 {[
                   ["断水日時（1日目）", "令和8年6月23日（火）　午前9時〜午後4時（予定）"],
                   ["断水日時（2日目）", "令和8年6月24日（水）　午前9時〜午後4時（予定）"],
-                  ["断水区域", "白峰地区 上白峰・下白峰・原野境地内（約120世帯）"],
+                  ["断水区域", "白嶺地区 上白嶺・下白嶺・原野境地内（約120世帯）"],
                   ["工事内容", "配水管（φ75mm）布設替え　延長 約280m"],
-                  ["施工業者", "（有）北部管工業 　現場代理人：内田 浩二"],
+                  ["施工業者", "（有）北部管工業"],
                 ].map(([k, v]) => (
                   <tr key={k}>
                     <th style={{ border: "1px solid #ccc", padding: "6px 10px", background: "#f5f5f5", whiteSpace: "nowrap", width: 170, textAlign: "left", fontWeight: "normal", verticalAlign: "top" }}>{k}</th>
@@ -71,7 +71,7 @@ export default function Page() {
               </thead>
               <tbody>
                 {[
-                  ["白峰地区コミュニティセンター 駐車場", "上白峰・下白峰 地区全域"],
+                  ["白嶺地区コミュニティセンター 駐車場", "上白嶺・下白嶺 地区全域"],
                   ["原野境農業集落センター 前広場", "原野境 地内"],
                 ].map(([place, area]) => (
                   <tr key={place}>
@@ -94,7 +94,7 @@ export default function Page() {
             </p>
           </div>
 
-          <PageInfo department="上下水道課" division="管路整備係" tel="0439-88-3131（内線 281）" updated="令和8年6月16日" />
+          <PageInfo department="上下水道課" division="管路整備係" tel="0100-88-3131（内線 281）" updated="令和8年6月16日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

@@ -91,7 +91,7 @@ export default function Page() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="総務課" tel="0100-88-1121（内線 121）" updated="令和6年4月1日" />
+          <PageInfo department="総務課" tel="0100-88-1111" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

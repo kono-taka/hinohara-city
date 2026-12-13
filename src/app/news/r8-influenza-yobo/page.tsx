@@ -36,7 +36,7 @@ export default function Page() {
 
             <div style={{ background: "#f0f4fa", border: "1px solid #b8c8e0", padding: "12px 16px", borderRadius: 3, marginBottom: 16 }}>
               <strong style={{ fontSize: 13 }}>令和8年度 接種期間</strong><br />
-              <span style={{ fontSize: 15, fontWeight: "bold" }}>令和8年10月1日（木）〜 令和9年1月31日（土）</span><br />
+              <span style={{ fontSize: 15, fontWeight: "bold" }}>令和8年10月1日（木）〜 令和9年1月31日（日）</span><br />
               <span style={{ fontSize: 12, color: "#666", marginTop: 4, display: "block" }}>
                 ※医療機関の在庫状況によっては早期に接種できない場合があります。事前に医療機関へお問い合わせください。
               </span>
@@ -89,12 +89,12 @@ export default function Page() {
 
             <div style={{ background: "#f0fff0", border: "1px solid #99cc99", padding: "10px 14px", borderRadius: 3, marginTop: 20, fontSize: 13 }}>
               <strong>【市内の集団接種について】</strong><br />
-              令和8年度は、市民文化センターにおける集団接種（日時：令和8年10月25日（土）・11月8日（土）、各9:00〜12:00）も実施予定です。
+              令和8年度は、市民文化センターにおける集団接種（日時：令和8年10月24日（土）・11月7日（土）、各9:00〜12:00）も実施予定です。
               受付・定員等の詳細は、10月上旬に市ホームページおよび広報ひのはら10月号でお知らせします。
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="感染症対策係" tel="0439-88-1161（内線 161）" updated="令和8年9月11日" />
+          <PageInfo department="健康推進課" division="感染症対策係" tel="0100-88-1161（内線 161）" updated="令和8年9月11日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

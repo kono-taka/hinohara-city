@@ -109,10 +109,10 @@ export default function Gojuon() {
       <div className="gj-wrap">
         <div>
           <p className="gj-how">
-            {daku ? "「゛」が つくと にごる おと、「゜」が つくと はねる おとに なるよ。" : "よこの ならびは おなじ「あいうえお」の おわりかた。たての ならびは「あかさたな」。"}
-            ひだりの もじを おすと、その ならびを じゅんに よむよ。
+            {daku ? "「゛」(てんてん)が つくと にごる おと、「゜」(まる)が つくと「ぱ ぴ ぷ」の おとに なるよ。" : "よこの ならびは「か き く け こ」のように、おわりの おとが「あ い う え お」の じゅんに かわるよ。"}
+            ひだりの もじを おすと よこの ならびを、うえの もじを おすと たての ならびを よむよ。
           </p>
-          <div className="gj-table" role="grid" aria-label={daku ? "にごる おと・はねる おとの ひょう" : "50おんひょう"}>
+          <div className="gj-table" role="grid" aria-label={daku ? "にごる おと・まるの つく おとの ひょう" : "50おんひょう"}>
             <div className="gj-row gj-colhead" role="row">
               <span className="gj-corner" aria-hidden />
               {VOWELS.map((v, j) => (

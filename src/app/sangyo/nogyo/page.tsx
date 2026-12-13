@@ -42,7 +42,7 @@ export default function NogvoPage() {
                 <tr><td>棚田米</td><td>房総丘陵の棚田で栽培されるコシヒカリ一等米。収穫期：9〜10月</td><td>農協出荷・地産地消・棚田オーナー制度</td></tr>
                 <tr><td>菜の花</td><td>房総の名物。開花：1〜3月。菜種油への加工も盛ん</td><td>市場出荷・観光・油脂加工</td></tr>
                 <tr><td>山菜（わらび・ぜんまい・たけのこ等）</td><td>春（3〜5月）に採取。山間部の里山や農道沿いで採れる。道の駅・直売所での人気商品</td><td>直売所・市場・飲食業者</td></tr>
-                <tr><td>きのこ（エリンギ・なめこ・しいたけ等）</td><td>市内の原木栽培農家が生産。秋が旬。干しきのこの加工品も人気</td><td>直売所・飲食業者・通販</td></tr>
+                <tr><td>きのこ（しいたけ・なめこ等）</td><td>市内の原木栽培農家が生産。秋が旬。干しきのこの加工品も人気</td><td>直売所・飲食業者・通販</td></tr>
               </tbody>
             </table>
           </div>
@@ -102,10 +102,10 @@ export default function NogvoPage() {
             <h2 className="section-title">農業委員会</h2>
             <p>農地の売買・賃借・転用に関する許可申請は農業委員会が窓口となります。</p>
             <ul style={{ paddingLeft: 18, fontSize: 13, lineHeight: 1.8 }}>
-              <li>申請締切: <strong>毎月15日</strong>（農業委員会総会の前月）</li>
+              <li>申請締切: <strong>毎月15日</strong>（翌月の農業委員会総会で審議）</li>
               <li>主な業務: 農地転用許可・農地の権利移転許可（農地法第3条・4条・5条）</li>
               <li>農地情報公開: 農業委員会ネットワーク（農地ナビ）で閲覧可能</li>
-              <li>担当: 農業委員会事務局（農林振興課内）<Glyph name="phone" />0100-88-1135</li>
+              <li>担当: 農業委員会事務局 <Glyph name="phone" />0100-88-1144</li>
             </ul>
           </div>
 
@@ -122,7 +122,7 @@ export default function NogvoPage() {
 
           <div className="content-box">
             <h2 className="section-title">林業振興</h2>
-            <p>日野原市の森林面積は市域の約68%（7,800ha）を占めます。市有林の適正な管理と林業の活性化を推進しています。</p>
+            <p>日野原市の森林面積は市域の約57%（約17,800ha）を占めます。市有林の適正な管理と林業の活性化を推進しています。</p>
             <ul style={{ paddingLeft: 18, fontSize: 13, lineHeight: 1.8 }}>
               <li><strong>市有林管理</strong>: 市有林面積約1,200ha。計画的な間伐・主伐を実施</li>
               <li><strong>間伐促進補助</strong>: 私有林の間伐に対し10a当たり最大5万円補助</li>

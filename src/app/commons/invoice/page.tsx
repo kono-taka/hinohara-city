@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import { ToolHead, Faq, Credit, Related } from "@/components/commons/ToolParts";
 import Talk from "@/components/commons/Talk";
+import Basics, { Flow } from "@/components/commons/Basics";
 import { commonsTool } from "@/lib/commons";
 import InvoiceMaker from "./InvoiceMaker";
 
@@ -47,16 +48,34 @@ export default function InvoicePage() {
       <FaqJsonLd items={faqs} />
       <ToolHead
         tool={tool}
-        lead={<>個人事業主・小さなお店・フリーランスの方のための請求書・見積書づくり。インボイスの記載事項がそろっているかを確かめながら作れて、そのまま印刷やPDF保存ができます。</>}
+        lead={<>個人事業主・小さなお店・フリーランスの方が、請求書や見積書をつくれます。インボイスに必要な項目がそろっているかを確かめながら作り、そのまま印刷やPDFで保存できます。</>}
       />
       <InvoiceMaker />
       <Related tool={tool} />
+      <Basics
+        eyebrow="書類のきほん"
+        title="見積書と請求書を出す順番"
+        lead={<>見積書と請求書は、仕事の内容と金額を相手と書面で確かめあうための書類です。ふつうは、仕事の前に見積書を、仕事のあとに請求書を出します。</>}
+        figure={
+          <Flow items={[
+            { label: "見積書を出す" },
+            { label: "仕事をする" },
+            { label: "請求書を出す" },
+            { label: "代金が振り込まれる", strong: true },
+          ]} />
+        }
+        steps={[
+          { icon: "tag", title: "見積書", body: "仕事を受ける前に、内容と金額を相手に伝える書類です。相手の了承を得てから仕事を始めると、あとで金額の行き違いが起きにくくなります。" },
+          { icon: "invoice", title: "請求書", body: "仕事を終えたあとに、代金の支払いをお願いする書類です。支払期限と振込先を書いておくと、相手が支払いの手続きをしやすくなります。" },
+          { icon: "check", title: "インボイス（適格請求書）", body: "インボイスは、決められた項目のそろった請求書です。出せるのは、税務署に登録した事業者です。登録していない方も、ふつうの請求書は出せます。" },
+        ]}
+      />
       <Talk id="invoice" />
       <Faq items={faqs} />
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>
           <div className="cm-callout__title">日野原市内の事業者の方へ</div>
-          使い方や帳簿・税務の進め方は、日野原市 産業振興課（0100-88-1144）や、日野原市商工会の無料経営・税務相談（0100-88-3300）でも相談できます。インボイス制度そのものについては、<a href="https://www.nta.go.jp/" target="_blank" rel="noopener noreferrer">国税庁</a>の案内をご覧ください。計算の結果や書類の内容はご自身で確かめてからお使いください。
+          請求書の出し方や、帳簿・税務の進め方は、日野原市 産業振興課（0100-88-1144）や、日野原市商工会の無料経営・税務相談（0100-88-3300）でも相談できます。インボイス制度そのものについては、<a href="https://www.nta.go.jp/" target="_blank" rel="noopener noreferrer">国税庁</a>の案内をご覧ください。計算の結果や書類の内容は、ご自身で確かめてからお使いください。
         </div>
         <Credit tool={tool} updated="令和8年12月13日" />
       </section>

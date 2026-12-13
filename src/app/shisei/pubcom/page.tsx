@@ -11,11 +11,11 @@ const current = [
   {
     title: "日野原市地球温暖化対策実行計画（第3期）（案）に対する意見の募集",
     dept: "環境対策課",
-    period: "令和8年6月1日（日）〜令和8年6月30日（月）",
+    period: "令和8年6月1日（月）〜令和8年6月30日（火）",
     summary: "2050年ゼロカーボンシティの実現に向けた令和8〜17年度の行動計画案です。再エネ導入目標・省エネ推進・グリーン購入等の施策を盛り込んでいます。",
     docs: [
-      { name: "計画案（全文）（PDF・4.2MB）", href: "#" },
-      { name: "意見書様式（Word）", href: "#" },
+      { name: "計画案（全文）（PDF・4.2MB）", href: "" },
+      { name: "意見書様式（Word）", href: "" },
     ],
   },
 ];
@@ -28,7 +28,7 @@ const past = [
     count: 48,
     summary: "令和8〜14年度を計画期間とする後期基本計画案。47名・1団体から48件のご意見をいただきました。",
     result: "意見の概要と市の考え方（PDF）",
-    href: "#",
+    href: "",
   },
   {
     title: "日野原市空き家等の適切な管理に関する条例（案）",
@@ -37,7 +37,7 @@ const past = [
     count: 12,
     summary: "空き家の適切な管理及び利活用を促進するための条例案。",
     result: "意見の概要と市の考え方（PDF）",
-    href: "#",
+    href: "",
   },
   {
     title: "日野原市国民健康保険税条例の一部改正（案）",
@@ -46,7 +46,7 @@ const past = [
     count: 23,
     summary: "令和8年度の国民健康保険税率改定に係る条例改正案。23件のご意見をいただきました。",
     result: "意見の概要と市の考え方（PDF）",
-    href: "#",
+    href: "",
   },
   {
     title: "日野原市地域防災計画（修正案）",
@@ -55,7 +55,7 @@ const past = [
     count: 7,
     summary: "令和6年能登半島地震の知見を踏まえた地域防災計画の修正案。",
     result: "意見の概要と市の考え方（PDF）",
-    href: "#",
+    href: "",
   },
   {
     title: "日野原市第2次子ども・子育て支援事業計画（案）",
@@ -64,7 +64,7 @@ const past = [
     count: 31,
     summary: "令和7〜11年度を計画期間とする第2次計画案。31件のご意見をいただきました。",
     result: "意見の概要と市の考え方（PDF）",
-    href: "#",
+    href: "",
   },
 ];
 
@@ -99,8 +99,12 @@ export default function PubComPage() {
                   </div>
                   <p style={{ fontSize: 13, lineHeight: 1.8, margin: "0 0 10px" }}>{c.summary}</p>
                   <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                    {c.docs.map((d, di) => (
-                      <a key={di} href={d.href} style={{ fontSize: 12.5, color: "var(--link-color)", display: "flex", gap: 4 }}>
+                    {c.docs.map((d, di) => !d.href ? (
+<span key={di} style={{ fontSize: 12.5, color: "#555", display: "flex", gap: 4 }}>
+                        <Glyph name="doc" /> {d.name}
+                      </span>
+) : (
+<a key={di} href={d.href} style={{ fontSize: 12.5, color: "var(--link-color)", display: "flex", gap: 4 }}>
                         <Glyph name="doc" /> {d.name}
                       </a>
                     ))}

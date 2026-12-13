@@ -67,7 +67,7 @@ export default function Page() {
             <strong>お問い合わせ</strong>　日野原市老人福祉センター「長寿の家」　<Glyph name="phone" /> 0100-88-6100<br />
             高齢者支援課（<Glyph name="phone" /> 0100-88-1121）でも施設についての相談を受け付けています。
           </div>
-          <PageInfo department="介護保険課" division="高齢支援係" tel="0100-88-1162（内線 162）" updated="令和5年4月1日" />
+          <PageInfo department="高齢者支援課" division="高齢支援係" tel="0100-88-1121" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

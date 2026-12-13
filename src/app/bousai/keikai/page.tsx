@@ -13,23 +13,14 @@ export default function KeikaiPage() {
       <SiteHeader current="/" />
       <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 16px 40px" }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><a href="/bousai">防災・緊急情報</a><span>›</span><span>避難情報・警戒レベル</span>
+          <a href="/">トップ</a><span>›</span><a href="/kurashi/bousai">防災・安全</a><span>›</span><span>避難情報・警戒レベル</span>
         </div>
         <h1 className="page-title">避難情報・警戒レベル</h1>
 
         {/* 現在の情報 */}
-        <div style={{ background: "#ff6f00", color: "#fff", borderRadius: 6, padding: "16px 20px", marginBottom: 20 }}>
-          <div style={{ fontSize: 13, marginBottom: 4 }}>令和8年6月1日（日） 午前9時現在</div>
-          <div style={{ fontSize: 20, fontWeight: "bold", marginBottom: 8 }}>
-            <Glyph name="warn" /> 土砂災害警戒情報 発令中
-          </div>
-          <div style={{ fontSize: 16, fontWeight: "bold" }}>
-            対象地区: <span style={{ background: "rgba(0,0,0,0.2)", padding: "2px 8px", borderRadius: 3 }}>白嶺地区</span>
-            警戒レベル: <span style={{ background: "#b71c1c", padding: "2px 12px", borderRadius: 3, fontSize: 18 }}>レベル3</span>
-          </div>
-          <div style={{ fontSize: 13, marginTop: 8, borderTop: "1px solid rgba(255,255,255,0.3)", paddingTop: 8 }}>
-            発表時刻: 6月1日（日）8時45分　発表機関: 千葉県・気象庁
-          </div>
+        <div style={{ background: "#e8f5e9", border: "1px solid #a5d6a7", borderRadius: 6, padding: "14px 18px", marginBottom: 20, fontSize: 14, lineHeight: 1.8 }}>
+          <strong>現在、市内に発令中の避難情報はありません。</strong><br />
+          避難情報を発令したときは、このページのほか、防災行政無線・市公式LINE・市防災メールでお知らせします。
         </div>
 
         {/* 警戒レベル早見表 */}
@@ -45,7 +36,7 @@ export default function KeikaiPage() {
               </tr>
             </thead>
             <tbody>
-              <tr style={{ background: "#b71c1c", color: "#fff" }}>
+              <tr style={{ background: "#1a1a1a", color: "#fff" }}>
                 <td style={{ padding: "10px", border: "1px solid #c62828", textAlign: "center", fontWeight: "bold", fontSize: 16 }}>レベル5<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（黒）</span></td>
                 <td style={{ padding: "10px", border: "1px solid #c62828", fontWeight: "bold" }}>緊急安全確保</td>
                 <td style={{ padding: "10px", border: "1px solid #c62828" }}>
@@ -54,8 +45,8 @@ export default function KeikaiPage() {
                 </td>
                 <td style={{ padding: "10px", border: "1px solid #c62828", textAlign: "center", fontSize: 12 }}>市区町村</td>
               </tr>
-              <tr style={{ background: "#e53935", color: "#fff" }}>
-                <td style={{ padding: "10px", border: "1px solid #c62828", textAlign: "center", fontWeight: "bold", fontSize: 16 }}>レベル4<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（赤）</span></td>
+              <tr style={{ background: "#6a1b9a", color: "#fff" }}>
+                <td style={{ padding: "10px", border: "1px solid #c62828", textAlign: "center", fontWeight: "bold", fontSize: 16 }}>レベル4<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（紫）</span></td>
                 <td style={{ padding: "10px", border: "1px solid #c62828", fontWeight: "bold" }}>避難指示</td>
                 <td style={{ padding: "10px", border: "1px solid #c62828" }}>
                   <strong>危険な場所から全員避難！</strong><br />
@@ -63,8 +54,8 @@ export default function KeikaiPage() {
                 </td>
                 <td style={{ padding: "10px", border: "1px solid #c62828", textAlign: "center", fontSize: 12 }}>市区町村</td>
               </tr>
-              <tr style={{ background: "#fdd835", color: "#fff" }}>
-                <td style={{ padding: "10px", border: "1px solid #e65100", textAlign: "center", fontWeight: "bold", fontSize: 16 }}>レベル3<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（橙）</span></td>
+              <tr style={{ background: "#d32f2f", color: "#fff" }}>
+                <td style={{ padding: "10px", border: "1px solid #e65100", textAlign: "center", fontWeight: "bold", fontSize: 16 }}>レベル3<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（赤）</span></td>
                 <td style={{ padding: "10px", border: "1px solid #e65100", fontWeight: "bold" }}>高齢者等避難</td>
                 <td style={{ padding: "10px", border: "1px solid #e65100" }}>
                   <strong>危険な場所から高齢者等は避難！</strong><br />
@@ -94,42 +85,9 @@ export default function KeikaiPage() {
           </table>
         </div>
 
-        {/* 現在発令中の情報詳細 */}
-        <div className="content-box" style={{ borderTop: "4px solid #fdd835" }}>
-          <h2 className="section-title">現在発令中の情報（詳細）</h2>
-          <table className="content-table">
-            <tbody>
-              <tr><th>情報の種類</th><td><strong>土砂災害警戒情報</strong></td></tr>
-              <tr><th>対象地区</th><td><strong>白嶺地区全域</strong>（白嶺字里・白嶺字高原・白嶺字平・白嶺字南）</td></tr>
-              <tr><th>警戒レベル</th><td><strong style={{ color: "#fdd835", fontSize: 15 }}>レベル3（高齢者等避難）</strong></td></tr>
-              <tr><th>発表日時</th><td>令和8年6月1日（日）<strong>8時45分</strong></td></tr>
-              <tr><th>発表機関</th><td>千葉県・気象庁</td></tr>
-              <tr><th>状況</th><td>前日からの大雨により白嶺地区の土壌雨量指数が基準値を超過。引き続き強雨が予想されるため、高齢者等の方はただちに避難してください。</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        {/* 避難場所 */}
-        <div className="content-box" style={{ borderTop: "4px solid #1976d2" }}>
-          <h2 className="section-title">開設中の避難所（白嶺地区）</h2>
-          <table className="content-table">
-            <thead>
-              <tr><th>施設名</th><th>住所</th><th>収容人数</th><th>電話</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>白嶺地区センター</strong></td>
-                <td>白嶺字里100</td>
-                <td>200人</td>
-                <td><Glyph name="phone" />0100-56-3300</td>
-              </tr>
-            </tbody>
-          </table>
-          <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>ペット同伴の方は白嶺地区センター西側の駐車場をご利用ください（屋外ペットスペースあり）。</p>
-          <p style={{ fontSize: 13, marginTop: 8 }}>
-            <a href="/kurashi/bousai" style={{ color: "#1565c0" }}>▶ 市内全避難所・ハザードマップはこちら（くらし › 防災・消防）</a>
-          </p>
-        </div>
+        <p style={{ fontSize: 13, margin: "0 0 20px" }}>
+          <a href="/kurashi/bousai" style={{ color: "#1565c0" }}>▶ 市内の指定避難所一覧・ハザードマップは「防災・安全のご案内」へ</a>
+        </p>
 
         {/* 確認ダイヤル */}
         <div className="content-box" style={{ background: "#f3e5f5", border: "1px solid #ce93d8" }}>
@@ -139,7 +97,7 @@ export default function KeikaiPage() {
           </p>
           <p style={{ fontSize: 13, textAlign: "center", color: "#555" }}>防災行政無線の放送が聞き取れなかった場合は、上記番号に電話すると直近の放送内容を自動音声で確認できます。</p>
         </div>
-        <PageInfo department="総務課" division="防災係" tel="0100-88-1123（内線 123）" updated="令和8年6月1日" />
+        <PageInfo department="総務課" division="防災係" tel="0100-88-1112" updated="令和8年12月13日" />
       </div>
       <SiteFooter />
     </>

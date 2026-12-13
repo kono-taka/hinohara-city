@@ -9,8 +9,8 @@ export type TalkLine = { who: Extract<CharacterId, "hinopon" | "kurumisensei">; 
 export const TALKS: Record<string, TalkLine[]> = {
   home: [
     { who: "hinopon", face: "think", text: "はじめてで、どれを使えばいいかわからないぽん。" },
-    { who: "kurumisensei", face: "normal", text: "まず、下の「困りごとからさがす」から、いまの困りごとに近いものを選んでみましょう。つぎに、わかる数字をひとつ入れてみてください。入れた内容は、お使いの端末の中だけに保存されます。" },
-    { who: "hinopon", face: "happy", text: "ひとつ入れてみるぽん!" },
+    { who: "kurumisensei", face: "normal", text: "まず、下の「いま使えるツール」から、いまの困りごとに近いものを選んでみましょう。つぎに、わかるところから、ひとつずつ入れてみてください。" },
+    { who: "hinopon", face: "happy", text: "まずは選んでみるぽん!" },
   ],
   lifeplan: [
     { who: "hinopon", face: "think", text: "ライフプランって、なにがわかるぽん?" },
@@ -54,12 +54,12 @@ export const TALKS: Record<string, TalkLine[]> = {
   ],
   kirinuki: [
     { who: "hinopon", face: "think", text: "写真のはしっこに、となりの人が写っちゃったぽん。" },
-    { who: "kurumisensei", face: "normal", text: "まず、写真を入れて、残したい範囲に枠を動かします。つぎに、右下の丸で大きさを合わせて「この範囲で切り抜く」を押します。人に見せる写真は、ほかの人の顔が写っていないかも確かめましょう。" },
+    { who: "kurumisensei", face: "normal", text: "まず、写真を入れて、残したい範囲に枠を動かします。つぎに、右下の角を引っぱって大きさを合わせ、「この範囲で切り抜く」を押します。人に見せる写真は、ほかの人の顔が写っていないかも確かめましょう。" },
     { who: "hinopon", face: "happy", text: "横向きの写真も、これで直せるぽん!" },
   ],
   "shashin-pdf": [
     { who: "hinopon", face: "think", text: "「PDFで添付」って書いてあるけど、スキャナーがないぽん。" },
-    { who: "kurumisensei", face: "normal", text: "まず、書類を明るい場所で真上から撮ります。つぎに、写真をここに入れて、ページの順番をそろえます。最後に「PDFにまとめる」を押せば、そのまま添付できます。" },
+    { who: "kurumisensei", face: "normal", text: "まず、書類を明るい場所で真上から撮ります。つぎに、写真をここに入れて、ページの順番をそろえます。最後に「PDFにまとめる」を押して保存すれば、そのまま添付できます。" },
     { who: "hinopon", face: "happy", text: "スマートフォンだけでできるんだぽん!" },
   ],
   pdf: [
@@ -70,7 +70,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   qr: [
     { who: "hinopon", face: "think", text: "直売所のチラシに、お店のページを載せたいぽん。" },
     { who: "kurumisensei", face: "normal", text: "まず、ページのアドレスを入れます。つぎに、できたQRコードを保存してチラシに貼ります。印刷する前に、ご自分のスマートフォンで読み取れるかを確かめておきましょう。" },
-    { who: "hinopon", face: "happy", text: "来た人のWi-Fiも、これで案内できるぽん!" },
+    { who: "hinopon", face: "happy", text: "お客さん用のWi-Fiも、これで案内できるぽん!" },
   ],
   invoice: [
     { who: "hinopon", face: "think", text: "請求書って、なにを書けばいいぽん?" },

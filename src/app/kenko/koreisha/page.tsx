@@ -33,7 +33,7 @@ export default function KoreishaPage() {
               </tbody>
             </table>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8, lineHeight: 1.8 }}>
-              日野原市の高齢化率は千葉県平均（31.8%）を上回っており、地域一体となって高齢者が安心して暮らせる環境づくりに取り組んでいます。
+              日野原市の高齢化率は千葉県平均（31.8%）を上回っています。
             </p>
           </div>
 
@@ -46,7 +46,7 @@ export default function KoreishaPage() {
               <tbody>
                 <tr><td>自己負担割合</td><td>1割（現役並み所得者は3割、一定以上所得者は2割）</td></tr>
                 <tr><td>保険料</td><td>所得割率・均等割額は広域連合が2年ごとに設定。保険料は市が徴収</td></tr>
-                <tr><td>保険証の更新</td><td>毎年8月1日に更新（7月末に新しい保険証を郵送）</td></tr>
+                <tr><td>資格確認書</td><td>マイナ保険証をお持ちでない方などに、千葉県後期高齢者医療広域連合から郵送します（毎年7月末）</td></tr>
                 <tr><td>申請・相談窓口</td><td>市民課（市役所1階）<Glyph name="phone" /> 0100-88-1113</td></tr>
               </tbody>
             </table>
@@ -61,7 +61,7 @@ export default function KoreishaPage() {
               <tbody>
                 <tr><td>所在地</td><td>南部2丁目3番15号</td></tr>
                 <tr><td>電話</td><td><Glyph name="phone" /> 0100-88-6100</td></tr>
-                <tr><td>開館時間</td><td>9:00〜17:00（年末年始・月曜休館）</td></tr>
+                <tr><td>開館時間</td><td>9:00〜17:00（日曜・年末年始休館）</td></tr>
                 <tr><td>施設</td><td>大浴場（入浴無料）・集会室・体操室・和室・談話コーナー</td></tr>
                 <tr><td>主な事業</td><td>健康体操（毎週火・木）、囲碁・将棋教室（毎週水）、茶道・書道（月2回）</td></tr>
               </tbody>
@@ -139,7 +139,7 @@ export default function KoreishaPage() {
             高齢者支援課（市役所1階）<br />
             <Glyph name="phone" /> 0100-88-1121　受付時間：平日 8:30〜17:15
           </div>
-          <PageInfo department="介護保険課" division="高齢支援係" tel="0100-88-1162（内線 162）" updated="令和6年4月1日" />
+          <PageInfo department="高齢者支援課" division="高齢支援係" tel="0100-88-1121" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

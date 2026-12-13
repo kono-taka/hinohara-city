@@ -165,7 +165,8 @@ export default function BeatGame({ songs }: { songs: Song[] }) {
       <div className="bg-head">
         <div>
           <b>{song.title}</b>
-          <span>はやさ {song.bpm}</span>
+          {/* 1年生に BPM の 数は わからないので、ことばで */}
+          <span>はやさ: {song.bpm < 90 ? "ゆっくり" : song.bpm < 116 ? "ふつう" : "はやい"}</span>
         </div>
         {songs.length > 1 && (
           <div className="bg-songs" role="group" aria-label="きょくを えらぶ">

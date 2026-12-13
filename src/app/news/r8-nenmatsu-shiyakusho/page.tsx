@@ -55,8 +55,8 @@ export default function Page() {
               <tbody>
                 {([
                   ["12月25日（金）", "通常開庁　8:30〜17:15", ""],
-                  ["12月26日（土）", "閉　庁", "通常の土曜閉庁"],
-                  ["12月27日（日）", "閉　庁", "通常の日曜閉庁"],
+                  ["12月26日（土）", "閉　庁", "第4土曜日の窓口も年末のため休み"],
+                  ["12月27日（日）", "閉　庁", ""],
                   ["12月28日（月）", "通常開庁　8:30〜17:15", "年末最終開庁日（大変混雑が予想されます）"],
                   ["12月29日（火）", "閉　庁", "年末年始休業（〜1月3日）"],
                   ["12月30日（水）", "閉　庁", "〃"],
@@ -120,8 +120,8 @@ export default function Page() {
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <tbody>
                 {([
-                  ["水道の漏水・断水（緊急）", "0439-88-1275（上下水道課 24時間緊急専用）"],
-                  ["市役所代表（夜間・休日当直）", "0439-88-1111"],
+                  ["水道の漏水・断水（緊急）", "0100-88-1275（上下水道課 24時間緊急専用）"],
+                  ["市役所代表（夜間・休日当直）", "0100-88-1111"],
                   ["火災・救急", "119番"],
                   ["事件・事故", "110番"],
                 ] as [string, string][]).map(([category, contact]) => (
@@ -142,7 +142,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="市民課・総務課" tel="0439-88-1201（市民課 内線201）" updated="令和8年12月8日" />
+          <PageInfo department="市民課・総務課" tel="0100-88-1201（市民課 内線201）" updated="令和8年12月8日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

@@ -47,7 +47,7 @@ export default function Page() {
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
             <strong>お問い合わせ</strong>　高齢者支援課　<Glyph name="phone" /> 0100-88-1121
           </div>
-          <PageInfo department="介護保険課" division="地域支援係" tel="0100-88-1162（内線 164）" updated="令和5年4月1日" />
+          <PageInfo department="高齢者支援課" division="地域支援係" tel="0100-88-1121" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>
