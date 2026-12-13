@@ -15,7 +15,7 @@ import Burst from "./Burst";
  */
 type To = { href: string; title: ReactNode };
 
-export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string }) {
+export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, map }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** 学年の ちず */ map?: string }) {
   const done = !!useProgress().units[id]?.done;
   useEffect(() => {
     setLast(path, label);
@@ -63,6 +63,11 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
         {(next || up) && (
           <Link className="mx-btn ghost sm" href={toc}>
             {tocLabel}
+          </Link>
+        )}
+        {map && (
+          <Link className="mx-btn ghost sm" href={map}>
+            ちずを みる
           </Link>
         )}
         {drill && (

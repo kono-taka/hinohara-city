@@ -137,3 +137,10 @@
 .mx .mn-trail li + li::before { width: 8px; }
 .mx .mn-flow-pager { margin-bottom: var(--mx-sp-6); }
 .mx .mn-flow .mn-pager { margin-bottom: var(--mx-sp-6); }
+
+/* ヘッダーの「ちず」。スマホで「ひとつ上へ」と ならぶ ときは、ロゴの 文字を かくして マークだけに する */
+.mx .mx-header nav { display: flex; align-items: center; gap: 8px; }
+.mx .mx-header nav a.mx-map { padding: 0 14px 0 10px; }
+@media (max-width: 480px) {
+  .mx .mx-header:has(nav a.mx-up:not(.mx-map)) .mx-logo-text { display: none; }
+}
