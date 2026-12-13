@@ -67,6 +67,26 @@ export const SRC = src({
     title: "Putting feelings into words: affect labeling(Psychological Science, 2007)",
     url: "https://pubmed.ncbi.nlm.nih.gov/17576282/",
   },
+  /* 3つの力: お金 */
+  shiruporutoProgram: {
+    by: "金融広報中央委員会(現 金融経済教育推進機構 J-FLEC)",
+    title: "金融教育プログラム 学校における金融教育の年齢層別目標(2021年改訂)",
+    url: "https://www.shiruporuto.jp/public/data/survey/program/mokuhyo/",
+  },
+  ajello1987: {
+    by: "Ajello, A. M., Bombi, A. S., Pontecorvo, C., Zucchermaglio, C.",
+    title: "Teaching economics in primary school: The concepts of work and profit(International Journal of Behavioral Development, 1987)",
+    url: "https://doi.org/10.1177/016502548701000104",
+  },
+  berti1986: {
+    by: "Berti, A. E., Bombi, A. S., De Beni, R.",
+    title: "The development of economic notions: Single sequence or separate acquisition?(Journal of Economic Psychology, 1986)",
+    url: "https://research.unipd.it/handle/11577/2521409",
+  },
+  mextShakai3: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 社会 第3学年 内容(2) 地域に見られる生産や販売の仕事",
+  },
 });
 
 export const ref = (k: keyof typeof SRC, use: string): Ref => ({ ...SRC[k], use });

@@ -524,6 +524,14 @@ export const illusts = {
       <path d="M24 40C10 31 6 24 6 17c0-6 5-10 10-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 10 4 10 10 0 7-4 14-18 23z" fill="#fff" {...st} />
     </g>
   ),
+  /* ---------- 3つの ちから ---------- */
+  "s-okane": (
+    <g>
+      <circle cx={24} cy={24} r={16} fill="#fff" {...st} />
+      <circle cx={24} cy={24} r={10.5} fill="none" {...st} strokeWidth={2} />
+      <path d="M19 17l5 7 5-7M24 24v8M19.5 25.5h9M19.5 29h9" fill="none" {...st} strokeWidth={2.2} />
+    </g>
+  ),
 } as const;
 
 export type IllustName = keyof typeof illusts;

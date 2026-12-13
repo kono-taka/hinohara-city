@@ -7,12 +7,13 @@ import { zuko1 } from "./zuko1";
 import { taiiku1 } from "./taiiku1";
 import { doutoku1 } from "./doutoku1";
 import { sansu2 } from "./sansu2";
+import { okane3 } from "./okane3";
 
 /*
  * まなびのはらっぱ の 教科の一覧。ならびは 時間割の ならび(指導要領の教科の順)。
  * 新しい教科・学年は ここに足すと、もくじ・単元ページが自動でできる。
  */
-export const courses: Course[] = [kokugo1, sansu1, seikatsu1, ongaku1, zuko1, taiiku1, doutoku1, sansu2];
+export const courses: Course[] = [kokugo1, sansu1, seikatsu1, ongaku1, zuko1, taiiku1, doutoku1, sansu2, okane3];
 
 export function findCourse(slug: string) {
   return courses.find((c) => c.slug === slug);

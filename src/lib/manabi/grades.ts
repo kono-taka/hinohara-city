@@ -36,8 +36,14 @@ export const SUBJECTS: Record<Grade, Subject[]> = {
   6: [S.kokugo, S.shakai, S.sansu, S.rika, S.ongaku, S.zuko, S.katei, S.taiiku, S.gaikoku, S.doutoku],
 };
 
+/** 土台の 教科(指導要領どおり) */
 export function gradeCourses(g: Grade): Course[] {
-  return courses.filter((c) => c.grade === g);
+  return courses.filter((c) => c.grade === g && !c.extra);
+}
+
+/** 市独自の 上乗せ「3つの ちから」(docs/manabi-3chikara.md) */
+export function chikaraCourses(g: Grade): Course[] {
+  return courses.filter((c) => c.grade === g && c.extra);
 }
 
 export function kanjiHref(g: Grade) {

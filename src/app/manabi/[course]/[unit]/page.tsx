@@ -269,7 +269,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             <p>{u.home}</p>
             <h3>この単元のねらい</h3>
             <p>{u.aim}</p>
-            <h3>学習指導要領との対応(平成29年告示 {c.csTitle})</h3>
+            <h3>{c.extra ? `単元表と土台の教科とのつながり(${c.csTitle})` : `学習指導要領との対応(平成29年告示 ${c.csTitle})`}</h3>
             <ul>
               {u.cs.map((code) => <li key={code}>{c.cs[code]}</li>)}
             </ul>

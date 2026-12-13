@@ -115,6 +115,8 @@
 .mx-s-zuko { --mx-subj: #ff9f1c; --mx-subj-deep: #d97f00; --mx-subj-soft: #fff3e0; }
 .mx-s-taiiku { --mx-subj: #16a34a; --mx-subj-deep: #0f7f38; --mx-subj-soft: #e5f6eb; }
 .mx-s-doutoku { --mx-subj: #ec4899; --mx-subj-deep: #c72a79; --mx-subj-soft: #fdebf4; }
+/* 3つの力 */
+.mx-s-okane { --mx-subj: #d99a00; --mx-subj-deep: #9a6b00; --mx-subj-soft: #fff5d9; }
 
 /* ============================================================
    2. うごき(キーフレーム)
