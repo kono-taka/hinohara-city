@@ -19,16 +19,25 @@ export function plain(text: string): string {
   return text.replace(RUBY, "$2");
 }
 
-function ruby(text: string): ReactNode {
-  if (!text.includes("{")) return text;
+/**
+ * 文の 中の ● は、図の ● と おなじ 色で 出す(文は 黒い ●、図は 青い ●、と ずれないように)。
+ * 「あかい ●」「赤{あか}い ●」は 赤、ほかは 図の きほんの 青。
+ */
+function dots(text: string, red: boolean, key: string | number): ReactNode {
+  if (!text.includes("●")) return text;
+  return text.split("●").flatMap((t, i) => (i === 0 ? [t] : [<span key={`${key}-${i}`} className={red ? "mn-dot r" : "mn-dot b"}>●</span>, t]));
+}
+
+function ruby(text: string, red = false): ReactNode {
+  if (!text.includes("{")) return dots(text, red, "d");
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(RUBY)) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(dots(text.slice(last, m.index), red, `d${m.index}`));
     out.push(<ruby key={m.index} data-k={wordGrade(m[1])}>{m[1]}<rt>{m[2]}</rt></ruby>);
     last = m.index + m[0].length;
   }
-  out.push(text.slice(last));
+  out.push(dots(text.slice(last), red, "dz"));
   return out;
 } // これより 長い かたまりは 1行に おさまらないことが あるので ふつうに 折る
 
@@ -96,11 +105,13 @@ function split(text: string): Piece[] {
   });
 }
 
-function piece(p: Piece, i: number): ReactNode {
+const RED = /(あかい|赤\{あか\}い)$/;
+
+function piece(p: Piece, i: number, prev?: string): ReactNode {
   return (
     <Fragment key={i}>
       {i > 0 && (p.sp ? " " : <wbr />)}
-      <span className={plain(p.t).length > MAX ? "mx-bun long" : "mx-bun"}>{ruby(p.t)}</span>
+      <span className={plain(p.t).length > MAX ? "mx-bun long" : "mx-bun"}>{ruby(p.t, !!prev && RED.test(prev))}</span>
     </Fragment>
   );
 }
@@ -117,14 +128,14 @@ export function bun(text: string): ReactNode {
   for (let i = 0; i < ps.length; ) {
     const q = ps[i].q;
     if (q < 0) {
-      out.push(piece(ps[i], i));
+      out.push(piece(ps[i], i, ps[i - 1]?.t));
       i++;
       continue;
     }
     const start = i;
     const inner: ReactNode[] = [];
     while (i < ps.length && ps[i].q === q) {
-      inner.push(piece(i === start ? { ...ps[i], sp: false } : ps[i], i - start));
+      inner.push(piece(i === start ? { ...ps[i], sp: false } : ps[i], i - start, ps[i - 1]?.t));
       i++;
     }
     const len = plain(ps.slice(start, i).map((p) => p.t).join(" ")).replace(/[、。!?]$/, "").length;

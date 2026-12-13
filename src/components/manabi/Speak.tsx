@@ -28,14 +28,16 @@ function say(text: string, rate = 0.9, onEnd?: () => void) {
   s.speak(u);
 }
 
-export function Speak({ text }: { text: string }) {
+/** mini は 絵だけの 小さな ボタン(問題文・ふきだしの よこに おく) */
+export function Speak({ text, mini }: { text: string; mini?: boolean }) {
   const can = useCanSpeak();
   const [on, setOn] = useState(false);
   if (!can) return null;
   return (
     <button
       type="button"
-      className={`mn-speak ${on ? "on" : ""}`}
+      className={`mn-speak ${mini ? "mini" : ""} ${on ? "on" : ""}`}
+      aria-label={mini ? (on ? "よみあげを とめる" : "よみあげる") : undefined}
       onClick={() => {
         if (on) {
           window.speechSynthesis.cancel();
@@ -50,7 +52,7 @@ export function Speak({ text }: { text: string }) {
         <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
         {on ? <path d="M16 9v6M19 7v10" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" /> : <path d="M16 8.5c1.5 2 1.5 5 0 7M18.8 6c3 3.5 3 8.5 0 12" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" />}
       </svg>
-      {on ? "とめる" : "よみあげ"}
+      {!mini && (on ? "とめる" : "よみあげ")}
     </button>
   );
 }

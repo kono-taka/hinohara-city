@@ -1,0 +1,89 @@
+/*
+ * まなび: 学びの 流れ(すすむ・こたえる・まちがえる・おしまい・つづきから)
+ * 決まりは /manabi/design#flow と docs/manabi-hensan.md 8章。
+ * 数の 基準: 押せる ものは 44px 以上(主な ボタンは 52px 以上)。子どもが 読む 文は 16px 以上、ラベルは 14px 以上。
+ */
+
+.mx .mn-step[hidden], .mx .mn-ex[hidden] { display: none !important; }
+
+/* れんしゅうの カードが 中身の はばに ひろがって 画面から はみ出さないように(390px) */
+.mx .mn-practice { grid-template-columns: minmax(0, 1fr); }
+.mx .mn-ex { min-width: 0; }
+
+/* ---------- ステップ・問題の ばんごう(はりつけない。1行) ---------- */
+.mx .mn-steps-bar, .mx .mn-q-bar { position: static; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; margin: 0 0 var(--mx-sp-4); }
+.mx .mn-steps-bar ol, .mx .mn-q-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 0 -5px; padding: 0; }
+.mx .mn-steps-bar li, .mx .mn-q-bar li { font-size: inherit; line-height: 1; }
+.mx .mn-steps-bar button, .mx .mn-q-bar button { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.mx .mn-steps-bar button span, .mx .mn-q-bar button span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 16px; letter-spacing: 0; color: var(--mx-subj-deep); background: var(--mx-subj-soft); box-sizing: border-box; transition: background var(--mx-dur-2), color var(--mx-dur-2), transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .mn-steps-bar li.cur button span, .mx .mn-q-bar li.cur button span { background: #fff; border: 3px solid var(--mx-subj); transform: scale(1.12); }
+.mx .mn-steps-bar li.done button span, .mx .mn-q-bar li.done button span { background: var(--mx-good); color: #fff; border-color: var(--mx-good); }
+.mx .mn-steps-bar li.done.cur button span, .mx .mn-q-bar li.done.cur button span { box-shadow: 0 0 0 3px var(--mx-subj); }
+.mx .mn-steps-count { padding: 0; font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
+
+/* 1ステップ = 1がめん。つみあげの 線は いらないので、はばを ぜんぶ 中身に つかう */
+.mx .mn-steps.paged .mn-step { padding-left: 0; padding-bottom: 0; scroll-margin-top: calc(var(--mx-header-h) + 12px); }
+.mx .mn-steps.paged .mn-step::before, .mx .mn-steps.paged .mn-step header::before { display: none; }
+.mx .mn-steps { scroll-margin-top: calc(var(--mx-header-h) + 12px); }
+.mx .mn-step-n { font-size: 15px; }
+.mx .mn-step-try-h { font-size: 16px !important; }
+
+/* ---------- つぎへ ---------- */
+.mx .mn-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: var(--mx-sp-5); }
+.mx .mn-pager-next { min-height: 60px; font-size: 19px; padding: 0 28px; flex: 0 1 auto; margin-left: auto; }
+.mx .mn-pager-next.wait { --b: #fff; --b-deep: #dcd8ce; --b-ink: var(--mx-subj-deep); }
+.mx .mn-pager-next.ready { animation: mn-ready 1.6s var(--mx-ease-inout) 3; }
+.mx .mn-pager-back { min-height: 52px; }
+@keyframes mn-ready { 0%, 100% { transform: none; } 50% { transform: translateY(-4px) scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .mx .mn-pager-next.ready { animation: none; } }
+
+/* ---------- れんしゅう(1もんずつ) ---------- */
+.mx .mn-practice.paged .mn-ex { padding-left: var(--mx-sp-5); }
+.mx .mn-practice.paged .mn-ex::before { display: none; }
+.mx .mn-lv.solo { border: 0; margin: 0 0 var(--mx-sp-3); padding: 0; font-size: 16px; line-height: 1.6; }
+.mx .mn-lv-n { font-size: 14px; }
+.mx .mn-lv span:last-child { font-size: 16px; }
+.mx .mn-ex-q { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.mx .mn-res.ng { align-items: flex-start; line-height: 1.6; }
+.mx .mn-res.ng > span { padding-top: 10px; }
+
+/* ---------- すうじの ボタン ---------- */
+.mx .mn-answer.num { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; }
+.mx .mn-answer.num input { caret-color: transparent; }
+.mx .mn-pad { display: grid; grid-template-columns: repeat(5, minmax(0, 56px)); gap: 8px; width: 100%; }
+.mx .mn-pad-k { --b-ink: var(--mx-ink); letter-spacing: 0; filter: none; font: inherit; font-weight: 900; font-size: 24px; min-height: 52px; padding: 0; border-radius: 16px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); box-shadow: 0 4px 0 var(--mx-edge, #d9d3c4); cursor: pointer; transition: transform var(--mx-dur-1), box-shadow var(--mx-dur-1), border-color var(--mx-dur-1); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+.mx .mn-pad-k:hover:not(:disabled) { border-color: var(--mx-subj); }
+.mx .mn-pad-k:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge, #d9d3c4); }
+.mx .mn-pad-k:disabled { opacity: 0.45; cursor: default; }
+.mx .mn-pad-k.back { grid-column: span 2; font-size: 17px; --b-ink: var(--mx-ink-2); }
+.mx .mn-answer button[type="submit"]:disabled { opacity: 0.45; cursor: default; filter: saturate(0.6); }
+
+/* ---------- よみあげ(小) ---------- */
+.mx .mn-speak { font-size: 15px; min-height: 44px; }
+.mx .mn-speak.mini { flex: none; width: 44px; height: 44px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
+.mx .mn-say .who .mn-speak.mini { width: 40px; height: 40px; margin-left: auto; }
+.mx .mn-say .who small { font-size: 14px; }
+@media (min-width: 481px) { .mx .mn-say .who .mn-speak.mini { margin: 4px 0 0; } }
+
+/* ---------- 単元の おしまい ---------- */
+.mx .mn-end { margin: var(--mx-sp-8) 0 0; padding: var(--mx-sp-5); border-radius: var(--mx-r-l); background: #fff; border: 2px solid var(--mx-line); display: grid; gap: var(--mx-sp-4); }
+.mx .mn-end.done { background: #fff6cf; border-color: var(--mx-sun); }
+.mx .mn-end-top { display: flex; align-items: center; gap: var(--mx-sp-4); }
+.mx .mn-end-who { position: relative; flex: none; display: grid; place-items: center; }
+.mx .mn-end h2 { margin: 0; font-size: 28px; line-height: 1.3; }
+.mx .mn-end p { margin: 4px 0 0; font-size: 19px; line-height: 1.7; font-weight: 700; }
+.mx .mn-end p a { color: var(--mx-subj-deep); font-weight: 900; }
+.mx .mn-end-next { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 84px; padding: 14px 24px 18px; border-radius: 24px; text-align: left; width: 100%; }
+.mx .mn-end-next small { font-size: 15px; opacity: 0.92; }
+.mx .mn-end-next .t { font-size: 21px; line-height: 1.4; }
+.mx .mn-end-sub { display: flex; flex-wrap: wrap; gap: 10px; }
+.mx .mx-btn.sm { min-height: 44px; font-size: 16px; }
+
+/* ---------- すすみぐあいの しるし ---------- */
+.mx .mn-mark.done { background: var(--mx-good); color: #fff; }
+.mx .mn-mark.here { background: var(--mx-sun); color: var(--mx-ink); }
+.mx .mn-resume { display: grid; gap: 2px; margin: var(--mx-sp-5) 0 0; padding: 14px 20px; border-radius: var(--mx-r-m); text-decoration: none; max-width: 520px; }
+.mx .mn-resume small { font-size: 14px; font-weight: 900; color: var(--mx-subj-deep, #2440d4); }
+.mx .mn-resume .t { font-size: 18px; font-weight: 900; line-height: 1.5; color: var(--mx-ink); }
+
+.mx .pl-btn.ghost { font-size: 16px; }

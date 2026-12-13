@@ -5,6 +5,7 @@ import { Illust } from "@/components/manabi/Illust";
 import RubyTap from "@/components/manabi/RubyTap";
 import "./manabi.css";
 import "./steps.css";
+import "./flow.css";
 
 /*
  * まなびのはらっぱ は、市サイト(hinohara.city)の中にある独自の専門サイト。
