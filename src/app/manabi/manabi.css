@@ -524,3 +524,83 @@ body:has(.mx) > button[aria-label="ページの先頭へ戻る"] { display: none
   .mx-char-card .mx-chip { justify-self: start; }
   .mx-char-card p { margin-top: 6px; }
 }
+
+/* ============================================================
+   8. 見分けのルール(押せる・読むだけ・区切り)
+   ・押せる …… ふち(2px)+ 下に厚み(エッジ)+ 矢印や ▼。ゆびを のせると 浮き、押すと 沈む
+   ・読むだけ … ふち も 影 も 厚み も なし。うすい 色の 面 か、左の 色の 線。角は ひかえめ
+   ・区切り …… 面を 使わない。見出し+細い 線+余白
+   ============================================================ */
+.mx {
+  --mx-edge: #d9d4c8;          /* 押せる ものの 厚み */
+  --mx-line-soft: #ece8df;     /* 読むだけの ふち */
+  --mx-read: #f2efe8;          /* 読むだけの 面 */
+}
+
+/* ---- 押せる ---- */
+a.mx-card, a.mx-card.flat {
+  background: #fff; border: 2px solid var(--mx-line); box-shadow: 0 4px 0 var(--mx-edge);
+}
+a.mx-card:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--mx-edge), 0 14px 24px -14px rgba(30,34,70,0.25); border-color: color-mix(in srgb, var(--mx-subj) 45%, var(--mx-line)); }
+a.mx-card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge); }
+a.mx-subject.main { border-color: transparent; box-shadow: 0 5px 0 var(--mx-subj-deep); }
+a.mx-subject.main:hover { box-shadow: 0 8px 0 var(--mx-subj-deep), 0 18px 30px -14px color-mix(in srgb, var(--mx-subj) 60%, transparent); border-color: transparent; }
+a.mx-subject.main:active { box-shadow: 0 1px 0 var(--mx-subj-deep); }
+/* たんげんカードにも 矢印 */
+a.mx-unit-card::after { content: "→"; margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--mx-subj-soft); color: var(--mx-subj-deep); font-weight: 900; transition: transform var(--mx-dur-3) var(--mx-ease-spring), background var(--mx-dur-2); }
+a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-subj); color: #fff; }
+/* まえ・つぎ */
+.mx-nav a.mx-card small { color: var(--mx-subj-deep); font-weight: 900; }
+/* ページ内の もくじ(ヒーローの中)は ▼ つき */
+.mx-steps a { border: 1.5px solid rgba(255,255,255,0.55); display: inline-flex; align-items: center; gap: 6px; }
+.mx-steps a::after { content: ""; width: 7px; height: 7px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+/* えらぶ ボタン・ゲームの 部品 */
+.mn-choice { border: 2px solid var(--mx-line); box-shadow: 0 4px 0 var(--mx-edge); }
+.mn-choice:hover { box-shadow: 0 6px 0 var(--mx-edge); }
+.mn-choice:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge); }
+.mn-choice.picked { box-shadow: 0 4px 0 var(--mx-subj); }
+.mn-tile, .mn-char, .mn-paint { border: 2px solid var(--mx-line); box-shadow: 0 4px 0 var(--mx-edge); }
+.mn-tile:active, .mn-char:active, .mn-paint:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge); }
+.mn-char { background-color: #fff; }
+.mn-bin-btn { box-shadow: 0 4px 0 var(--mx-subj-deep); }
+.mn-bin-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-subj-deep); }
+.mn-answer input { border: 2.5px solid #c4c6d8; background: #fff; }
+.mn-speak { border: 2px solid color-mix(in srgb, var(--mx-subj) 35%, transparent); box-shadow: 0 3px 0 color-mix(in srgb, var(--mx-subj) 30%, transparent); }
+.mn-cell { box-shadow: inset 0 -2px 0 rgba(30,34,70,0.08); }
+
+/* ---- 読むだけ ---- */
+.mx-card:not(a) { box-shadow: none; background: var(--mx-read); border: 0; }
+.mx-card:not(a):hover { transform: none; }
+.mx-char-card { background: var(--mx-read); }
+.mn-key { background: #fff6cf; box-shadow: none; border-left: 6px solid var(--mx-sun); border-radius: 6px var(--mx-r-m) var(--mx-r-m) 6px; font-weight: 700; }
+.mn-key::before { background: var(--mx-sun); color: var(--mx-ink); }
+.mn-think li { box-shadow: none; background: var(--mx-read); }
+.mn-kurashi { border-left: 6px solid var(--mx-subj); border-radius: 6px var(--mx-r-m) var(--mx-r-m) 6px; }
+.mn-fig { box-shadow: none; border: 1.5px solid var(--mx-line-soft); }
+.mn-eq { box-shadow: none; background: var(--mx-read); border-radius: 12px; }
+.mx-adult { box-shadow: none; border: 1.5px solid var(--mx-line-soft); }
+.mn-story { box-shadow: none; border: 1.5px solid var(--mx-line-soft); border-top: 6px solid var(--mx-subj); }
+.mx-kids .mn-say p, .mn-say p { box-shadow: none; background: #fff; border: 1.5px solid var(--mx-line-soft); }
+.mn-say p::before { border-left: 1.5px solid var(--mx-line-soft); border-bottom: 1.5px solid var(--mx-line-soft); left: -9px; }
+.mn-try li { border-radius: 6px var(--mx-r-m) var(--mx-r-m) 6px; }
+.mn-game-eq { box-shadow: none; border-radius: 12px; background: rgba(255,255,255,0.75); }
+.mn-sort-card, .mn-move { box-shadow: none; border: 1.5px solid var(--mx-line-soft); }
+.mn-beat { box-shadow: none; background: rgba(255,255,255,0.75); }
+.mx-chip { border-radius: 8px; }
+/* れんしゅう・ゲームの 入れものは 面だけ(中の ボタンを めだたせる) */
+.mn-ex { box-shadow: none; background: #fff; border: 1.5px solid var(--mx-line-soft); }
+.mn-ex.ok, .mn-ex.open { border-color: transparent; }
+.mn-game { box-shadow: none; border: 1.5px solid color-mix(in srgb, var(--mx-subj) 18%, transparent); }
+
+/* ---- 区切り ---- */
+.mx-sec-h { padding-bottom: var(--mx-sp-3); border-bottom: 2px solid var(--mx-line-soft); }
+.mx-sec-h .ic { background: none; box-shadow: none; width: auto; height: auto; border-radius: 0; }
+.mn-score { box-shadow: none; background: transparent; border-radius: 0; padding: 0; color: var(--mx-ink-2); }
+.mn-score.all { background: #fff6cf; border-left: 6px solid var(--mx-sun); border-radius: 6px 12px 12px 6px; padding: 8px 18px; color: var(--mx-ink); }
+/* デザインシステムの 見本: 見分けのルール */
+.mx-rule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--mx-sp-4); }
+.mx-rule { display: flex; flex-direction: column; gap: 12px; }
+.mx-rule h3 { font-size: 19px; }
+.mx-rule ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: var(--mx-ink-2); }
+.mx-rule .demo { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 120px; padding: 16px; border-radius: var(--mx-r-m); background: #fff; border: 1.5px dashed var(--mx-line); }
+@media (max-width: 760px) { .mx-rule-grid { grid-template-columns: 1fr; } }
