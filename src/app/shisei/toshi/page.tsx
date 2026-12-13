@@ -11,20 +11,20 @@ export const metadata: Metadata = {
 };
 
 const zoningItems = [
-  { type: "第一種低層住居専用地域", area: "約 320ha", desc: "低層住宅が中心の静かな住環境を守る地域。市街地東部の住宅団地など。" },
-  { type: "第二種低層住居専用地域", area: "約 85ha",  desc: "低層住宅を中心に、小規模な店舗・飲食店も立地できる地域。" },
-  { type: "第一種中高層住居専用地域", area: "約 210ha", desc: "中高層マンション等が立地できる地域。市街地中央部など。" },
-  { type: "第一種住居地域", area: "約 460ha", desc: "住居の環境を保護しながら店舗・事務所も立地できる地域。" },
-  { type: "近隣商業地域", area: "約 95ha",  desc: "日常的な買い物に対応する商業施設が集まる地域。各駅周辺など。" },
-  { type: "商業地域", area: "約 42ha",   desc: "銀行・飲食・サービス業等が集積する都心型商業地域。中央駅周辺。" },
-  { type: "準工業地域", area: "約 130ha", desc: "危険性の低い工場・物流施設等が立地できる地域。" },
-  { type: "工業地域", area: "約 68ha",   desc: "工場が主体の地域。住宅・学校の立地は制限。北部産業団地など。" },
+  { type: "第一種低層住居専用地域", area: "約320ha", desc: "低層住宅が中心の静かな住環境を守る地域。市街地東部の住宅団地など。" },
+  { type: "第二種低層住居専用地域", area: "約85ha",  desc: "低層住宅を中心に、小規模な店舗・飲食店も立地できる地域。" },
+  { type: "第一種中高層住居専用地域", area: "約210ha", desc: "中高層マンション等が立地できる地域。市街地中央部など。" },
+  { type: "第一種住居地域", area: "約460ha", desc: "住居の環境を保護しながら店舗・事務所も立地できる地域。" },
+  { type: "近隣商業地域", area: "約95ha",  desc: "日常的な買い物に対応する商業施設が集まる地域。各地区センター周辺など。" },
+  { type: "商業地域", area: "約42ha",   desc: "銀行・飲食・サービス業等が集積する中心市街地の商業地域。中央商店街・日野原中央バスターミナル周辺。" },
+  { type: "準工業地域", area: "約130ha", desc: "危険性の低い工場・物流施設等が立地できる地域。" },
+  { type: "工業地域", area: "約68ha",   desc: "工場が主体の地域。住宅・学校の立地は制限。北部産業団地など。" },
 ];
 
 const procedures = [
   {
     title: "開発許可申請",
-    desc: "市街化区域で 1,000m² 以上、市街化調整区域では規模を問わず、土地の区画形質を変更する場合に必要です。",
+    desc: "市街化区域で1,000m² 以上、市街化調整区域では規模を問わず、土地の区画形質を変更する場合に必要です。",
     dept: "都市建設課（開発許可係）",
   },
   {
@@ -34,12 +34,12 @@ const procedures = [
   },
   {
     title: "農地転用許可",
-    desc: "農地を農業以外の目的に使用する場合、農地法に基づく許可または届出が必要です。4ha 超は農林水産大臣許可、それ以下は千葉県知事許可（市経由）。",
+    desc: "農地を農業以外の目的に使用する場合、農地法に基づく許可または届出が必要です。許可権者は千葉県知事です（4ha を超える場合は農林水産大臣との協議が必要）。申請は農業委員会を経由します。",
     dept: "農業委員会事務局",
   },
   {
     title: "都市計画変更の提案",
-    desc: "土地権利者・NPO等が用途地域などの都市計画変更を市に提案できる制度です（都市計画法 第 21 条の 2）。",
+    desc: "土地権利者・NPO等が用途地域などの都市計画変更を市に提案できる制度です（都市計画法 第21条の2）。",
     dept: "都市建設課（都市計画係）",
   },
 ];
@@ -61,8 +61,8 @@ export default function ToshiPage() {
           <div className="content-box" style={{ borderLeft: "4px solid #1a6e5a", background: "#eaf3ef" }}>
             <h2 className="section-title">日野原市都市計画マスタープランとは</h2>
             <p style={{ fontSize: 13, lineHeight: 1.8 }}>
-              都市計画マスタープランは、都市計画法第 18 条の 2 に基づき、市が独自に定める都市計画の基本方針です。
-              20 年後の都市の将来像を示し、土地利用・交通・緑・景観などの分野別方針と地域別のまちづくり方針を定めています。
+              都市計画マスタープランは、都市計画法第18条の2に基づき、市が独自に定める都市計画の基本方針です。
+              20年後の都市の将来像を示し、土地利用・交通・緑・景観などの分野別方針と地域別のまちづくり方針を定めています。
             </p>
           </div>
 
@@ -70,11 +70,11 @@ export default function ToshiPage() {
             <h2 className="section-title">計画の概要</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>計画名称</th><td>日野原市都市計画マスタープラン（第 2 次）</td></tr>
-                <tr><th>計画期間</th><td>令和 4 年度（2022 年度）〜 令和 23 年度（2041 年度）<strong>　20 年計画</strong></td></tr>
-                <tr><th>都市計画区域</th><td>市全域 312.4 km²（市街化区域 約 28 km² ／ 市街化調整区域 約 284 km²）</td></tr>
+                <tr><th>計画名称</th><td>日野原市都市計画マスタープラン（第2次）</td></tr>
+                <tr><th>計画期間</th><td>令和4年度（2022年度）〜 令和23年度（2041年度）<strong>　20年計画</strong></td></tr>
+                <tr><th>都市計画区域</th><td>市全域312.4 km²（市街化区域 約28 km² ／ 市街化調整区域 約284 km²）</td></tr>
                 <tr><th>目標とする都市像</th><td>「緑と水が織りなす　ひと・まち・自然が共生するコンパクトシティ　ひのはら」</td></tr>
-                <tr><th>策定</th><td>令和 4 年 3 月（日野原市都市計画審議会の議を経て決定）</td></tr>
+                <tr><th>策定</th><td>令和4年3月（日野原市都市計画審議会の議を経て決定）</td></tr>
               </tbody>
             </table>
           </div>
@@ -83,12 +83,12 @@ export default function ToshiPage() {
           <div className="content-box">
             <h2 className="section-title">将来都市構造</h2>
             <p style={{ fontSize: 13, lineHeight: 1.8, marginBottom: 12 }}>
-              市全体を「中心拠点」「地域拠点」「自然共生ゾーン」の 3 層構造で捉え、
+              市全体を「中心拠点」「地域拠点」「自然共生ゾーン」の3層構造で捉え、
               それぞれの役割を明確にしながら、持続可能なコンパクト＋ネットワーク型の都市構造を目指します。
             </p>
             {[
-              { label: "中心拠点", color: "#1a6e5a", desc: "中央駅周辺。市全域を対象とした行政・商業・医療・交通の中枢機能を集積。" },
-              { label: "地域拠点", color: "#2e7d32", desc: "北部・南部・東部の各駅周辺。日常生活サービスを提供する生活拠点として維持・強化。" },
+              { label: "中心拠点", color: "#1a6e5a", desc: "中央地区（市役所・中央商店街・日野原中央バスターミナル周辺）。市全域を対象とした行政・商業・医療・交通の中枢機能を集積。" },
+              { label: "地域拠点", color: "#2e7d32", desc: "北部・南部・東部の各地区センター周辺。日常生活サービスを提供する生活拠点として維持・強化。" },
               { label: "自然共生ゾーン", color: "#558b2f", desc: "市街化調整区域・農振地域。農地・森林・棚田景観を保全し、観光・交流の場として活用。" },
             ].map((item) => (
               <div key={item.label} style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 8, padding: "8px 12px", border: `1px solid ${item.color}`, borderRadius: 4 }}>
@@ -103,7 +103,7 @@ export default function ToshiPage() {
             <h2 className="section-title">用途地域（市街化区域）</h2>
             <p style={{ fontSize: 13, color: "#555", marginBottom: 12 }}>
               用途地域は、建築物の用途・高さ・容積率などを規制し、土地の合理的な利用を図るために定めています。
-              市街化区域（約 28 km²）を 8 種類の用途地域に区分しています。
+              市街化区域（約28 km²）を8種類の用途地域に区分しています。
             </p>
             <table className="content-table">
               <thead>
@@ -150,11 +150,11 @@ export default function ToshiPage() {
           <div className="content-box">
             <h2 className="section-title">計画書・関連資料</h2>
             <ul style={{ paddingLeft: 18, fontSize: 13, lineHeight: 2 }}>
-              <li>日野原市都市計画マスタープラン（第 2 次）本編（PDF・全 148 ページ）</li>
-              <li>日野原市都市計画マスタープラン 概要版（PDF・A4・12 ページ）</li>
-              <li>用途地域図（A1 判・PDF）</li>
-              <li>日野原市立地適正化計画（令和 5 年 3 月策定）</li>
-              <li>日野原市景観計画（令和 3 年 3 月改定）</li>
+              <li>日野原市都市計画マスタープラン（第2次）本編（PDF・全148ページ）</li>
+              <li>日野原市都市計画マスタープラン 概要版（PDF・A4・12ページ）</li>
+              <li>用途地域図（A1判・PDF）</li>
+              <li>日野原市立地適正化計画（令和5年3月策定）</li>
+              <li>日野原市景観計画（令和3年3月改定）</li>
             </ul>
             <p style={{ fontSize: 12, color: "#666", marginTop: 4 }}>
               各資料は都市建設課窓口でも配布しています（無料）。
@@ -167,15 +167,15 @@ export default function ToshiPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>都市建設課（都市計画係）</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /> <strong>0100-88-1130</strong>（内線 210）</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /> <strong>0100-88-1130</strong>（内線210）</td></tr>
                 <tr><th>メール</th><td>toshi@city.hinohara.lg.jp</td></tr>
-                <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
-                <tr><th>窓口場所</th><td>市役所本庁舎 2 階　都市建設課</td></tr>
+                <tr><th>窓口時間</th><td>平日8:30〜17:15（祝日・年末年始を除く）</td></tr>
+                <tr><th>窓口場所</th><td>市役所本庁舎2階　都市建設課</td></tr>
               </tbody>
             </table>
           </div>
 
-          <PageInfo department="都市建設課" division="都市計画係" tel="0100-88-1130（内線 210）" updated="令和6年4月1日" />
+          <PageInfo department="都市建設課" division="都市計画係" tel="0100-88-1130（内線210）" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

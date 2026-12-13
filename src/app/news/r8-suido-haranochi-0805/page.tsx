@@ -46,7 +46,7 @@ export default function Page() {
                   ["断水区域", "原野地区 中原野2丁目 地内（約85世帯）"],
                   ["工事内容", "配水管（φ100mm）布設替え　延長 約190m"],
                   ["施工箇所", "市道 原野1号線（中原野2丁目 交差点付近〜同丁目末端）"],
-                  ["施工業者", "（有）南部管工業　現場代理人：鈴木 正夫"],
+                  ["施工業者", "（有）南部管工業"],
                 ].map(([k, v]) => (
                   <tr key={k}>
                     <th style={{ border: "1px solid #ccc", padding: "6px 10px", background: "#f5f5f5", whiteSpace: "nowrap", width: 170, textAlign: "left", fontWeight: "normal", verticalAlign: "top" }}>{k}</th>
@@ -96,7 +96,7 @@ export default function Page() {
             <div style={{ background: "#fffbf0", border: "1px solid #e8d9a0", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>事前に断水のお知らせを各戸にポスティングいたします（8月1日頃）。</strong><br />
               <span style={{ fontSize: 12, color: "#666" }}>
-                ポスティングの対象に含まれていない場合や、ご不明な点がある場合は、上下水道課（管路整備係）までお問い合わせください。
+                お知らせが届かない場合や、ご不明な点がある場合は、上下水道課（管路整備係）までお問い合わせください。
               </span>
             </div>
 
@@ -105,7 +105,7 @@ export default function Page() {
             </p>
           </div>
 
-          <PageInfo department="上下水道課" division="管路整備係" tel="0439-88-3131（内線 281）" updated="令和8年7月31日" />
+          <PageInfo department="上下水道課" division="管路整備係" tel="0100-88-3131（内線 281）" updated="令和8年7月31日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

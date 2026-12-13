@@ -27,7 +27,7 @@ export default function KenkoPage() {
               title: "子育て・保育",
               Icon: CatIconKosodate,
               items: [
-                { label: "保育所・認定こども園の入所申込", href: "/kenko/kosodate/nyusho", desc: "令和9年度入所申込は10月1日から受付開始予定" },
+                { label: "保育所・認定こども園の入所申込", href: "/kenko/kosodate/nyusho", desc: "申込の時期・必要書類・保育料の目安" },
                 { label: "子育て支援センター（ひのはらキッズひろば）", href: "/kenko/kosodate/center", desc: "就学前の子どもと保護者が自由に利用できる交流スペース" },
                 { label: "児童手当の申請・届出", href: "/kenko/kosodate/jidoteate", desc: "支給対象・金額・手続きについてご案内" },
                 { label: "乳幼児健診・予防接種のご案内", href: "/kenko/kosodate/kenshin", desc: "3〜4か月健診から就学前健診まで" },
@@ -66,7 +66,7 @@ export default function KenkoPage() {
                 { label: "令和8年度 国民健康保険税について", href: "/kenko/kokuho/zei", desc: "保険税の計算方法・納期・減免申請" },
                 { label: "医療費の助成（子ども・障がい者）", href: "/kenko/kokuho/joshi", desc: "通院・入院の医療費を助成する制度のご案内" },
                 { label: "後期高齢者医療制度", href: "/kenko/kokuho/kouki", desc: "75歳以上（一定の障がいのある65歳以上）の方の医療制度" },
-                { label: "市内医療機関一覧", href: "/kenko/kokuho/iin", desc: "病院・診療所・歯科・薬局の一覧（外部リンク）" },
+                { label: "市内医療機関一覧", href: "/kenko/kokuho/iin", desc: "病院・診療所・歯科・薬局の一覧" },
                 { label: "救急医療・時間外診療", href: "/kenko/kokuho/kyukyu", desc: "当番医・休日急病診療センターのご案内" },
               ],
             },

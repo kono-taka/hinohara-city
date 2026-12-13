@@ -148,20 +148,20 @@ export default function KaigoPage() {
               <tbody>
                 <tr>
                   <td>中央地域包括支援センター</td>
-                  <td>中央1丁目5番地（市役所内）</td>
-                  <td><Glyph name="phone" /> 0100-88-1121</td>
+                  <td>中央1丁目5番地（市福祉センター内）</td>
+                  <td><Glyph name="phone" /> 0100-88-6500</td>
                   <td>中央・東部地区</td>
                 </tr>
                 <tr>
                   <td>原野地域包括支援センター</td>
-                  <td>原野地区公民館内</td>
-                  <td><Glyph name="phone" /> 0100-54-3100</td>
+                  <td>原野公民館内</td>
+                  <td><Glyph name="phone" /> 0100-55-6500</td>
                   <td>原野・北部地区</td>
                 </tr>
                 <tr>
                   <td>白嶺地域包括支援センター</td>
-                  <td>白嶺地区福祉センター内</td>
-                  <td><Glyph name="phone" /> 0100-55-2200</td>
+                  <td>白嶺地区センター内</td>
+                  <td><Glyph name="phone" /> 0100-58-6500</td>
                   <td>白嶺・南部地区</td>
                 </tr>
               </tbody>
@@ -189,7 +189,7 @@ export default function KaigoPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="介護保険課" tel="0100-88-1162（内線 162）" updated="令和6年4月1日" />
+          <PageInfo department="高齢者支援課" tel="0100-88-1121" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

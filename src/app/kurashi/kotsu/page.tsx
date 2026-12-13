@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "日野原市内に鉄道駅はありますか？", a: "市内に鉄道駅はありません。最寄り駅はJR内房線「君津駅」（南口）です。君津駅から市営ひのはらバス「日野原中央行き」で約35分です。" },
   { q: "バスでSuicaは使えますか？", a: "市営ひのはらバスではSuica・PASMOなどのICカードは利用できません。乗車時に整理券を取り、降車時に現金でお支払いください。両替は乗務員にお申し出ください。" },
-  { q: "デマンドタクシーとバスの違いは何ですか？", a: "路線バスは決まった路線・時刻を定期運行します。デマンドタクシーは事前予約制の乗合タクシーで、自宅付近から目的地まで比較的自由に利用できます（運賃500円均一）。路線バスが運行していない地区や時間帯に活用できます。" },
+  { q: "デマンドタクシーとバスの違いは何ですか？", a: "路線バスは決まった路線・時刻を定期運行します。デマンドタクシーは事前予約制の乗合タクシーで、市内の指定停留所の間を予約に合わせて運行します（1乗車500円。65歳以上の方などは300円）。路線バスが運行していない地区や時間帯に活用できます。" },
   { q: "東京から日帰りで来ることはできますか？", a: "可能です。東京駅八重洲口から高速バスで日野原中央バスターミナルまで直行便があります（所要約1時間50分・1日3往復）。またはJR内房線で君津駅まで（特急さざなみ利用で約50分）、そこから市営バスで約35分です。" },
 ];
 
@@ -107,8 +107,8 @@ export default function KotsuPage() {
             <div style={{ background: "#f4f6fb", border: "1px solid var(--border-light)", padding: 10, fontSize: 12, lineHeight: 1.8 }}>
               <Glyph name="doc" /> <strong>時刻表PDFダウンロード</strong>：
               <a href="/files/kotsu/r8-bus-chuo.pdf" style={{ marginLeft: 8 }}>中央線</a>
-              <a href="/files/kotsu/r8-bus-haruno.pdf">原野温泉線</a>
-              <a href="/files/kotsu/r8-bus-shirotaki.pdf">白嶺高原線（夏季）</a>
+              <a href="/files/kotsu/r8-bus-haruno.pdf" style={{ marginLeft: 12 }}>原野温泉線</a>
+              <a href="/files/kotsu/r8-bus-shirotaki.pdf" style={{ marginLeft: 12 }}>白嶺高原線（夏季）</a>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ export default function KotsuPage() {
                 </tr>
                 <tr>
                   <th>通院支援</th>
-                  <td>介護認定を受けた方の通院に、福祉有償運送サービスが利用できます。詳しくは地域福祉課（<Glyph name="phone" /> 0100-88-1125）へ。</td>
+                  <td>介護認定を受けた方の通院に、福祉有償運送サービスが利用できます。詳しくは福祉課（<Glyph name="phone" /> 0100-88-1120）へ。</td>
                 </tr>
               </tbody>
             </table>

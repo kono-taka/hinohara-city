@@ -34,7 +34,7 @@ export default function Page() {
                 <tr><th>電話</th><td>0100-58-1200　／　FAX：0100-58-1201</td></tr>
                 <tr><th>校長</th><td>長田 真由美（おさだ まゆみ）</td></tr>
                 <tr><th>児童数</th><td>47人（令和8年5月1日現在）</td></tr>
-                <tr><th>学級数</th><td>6学級（全学年複式学級）</td></tr>
+                <tr><th>学級数</th><td>3学級（2学年ずつの複式学級）</td></tr>
                 <tr><th>創立</th><td>昭和22年（1947年）4月1日</td></tr>
                 <tr><th>校訓</th><td>心豊かに　たくましく　仲良く</td></tr>
               </tbody>

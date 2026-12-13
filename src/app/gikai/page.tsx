@@ -47,7 +47,7 @@ export default function GikaiPage() {
             </div>
             <div className="info-card">
               <div className="info-card-head">任期</div>
-              <div className="info-card-body"><strong>令和5年5月</strong>〜<br />令和9年5月</div>
+              <div className="info-card-body"><strong>令和5年5月</strong>〜<br />令和9年4月</div>
             </div>
             <div className="info-card">
               <div className="info-card-head">定例会</div>
@@ -87,7 +87,7 @@ export default function GikaiPage() {
               </thead>
               <tbody>
                 <tr><td>自民ひのはら</td><td>6名</td><td>渡辺 隆志</td></tr>
-                <tr><td>日野原市民クラブ</td><td>4名</td><td>中村 幸恵</td></tr>
+                <tr><td>日野原市民クラブ</td><td>3名</td><td>中村 幸恵</td></tr>
                 <tr><td>公明党市議団</td><td>3名</td><td>高橋 千尋</td></tr>
                 <tr><td>日本共産党</td><td>2名</td><td>伊藤 龍也</td></tr>
                 <tr><td>無所属</td><td>2名</td><td>—</td></tr>
@@ -119,13 +119,13 @@ export default function GikaiPage() {
           <div className="section-title" style={{ marginTop: 16 }}>議会関連情報</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
             {[
-              { label: "議会中継（録画）", href: "#", desc: "議会の本会議・委員会の動画を配信しています（外部サイト）。" },
-              { label: "議会傍聴のご案内", href: "#", desc: "傍聴の方法、傍聴規則についてご案内します。" },
-              { label: "請願・陳情の提出", href: "#", desc: "市議会への請願・陳情の提出方法についてご案内します。" },
-              { label: "議会だより ひのはら", href: "#", desc: "「議会だより ひのはら」のバックナンバーをPDFで公開しています。" },
+              { label: "議会中継（録画）", href: "", desc: "議会の本会議・委員会の動画を配信しています（外部サイト）。" },
+              { label: "議会傍聴のご案内", href: "", desc: "傍聴の方法、傍聴規則についてご案内します。" },
+              { label: "請願・陳情の提出", href: "", desc: "市議会への請願・陳情の提出方法についてご案内します。" },
+              { label: "議会だより ひのはら", href: "", desc: "「議会だより ひのはら」のバックナンバーをPDFで公開しています。" },
             ].map((item, i) => (
               <div key={i} style={{ display: "flex", gap: 12, padding: "10px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
-                <div style={{ minWidth: 200 }}><a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a></div>
+                <div style={{ minWidth: 200 }}>{!item.href ? <strong style={{ fontSize: 13 }}>{item.label}</strong> : <a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a>}</div>
                 <div style={{ fontSize: 12, color: "#555", lineHeight: 1.5 }}>{item.desc}</div>
               </div>
             ))}

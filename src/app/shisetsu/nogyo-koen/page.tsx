@@ -55,7 +55,7 @@ export default function Page() {
             <h3>令和8年度 主なイベント</h3>
             <table className="content-table">
               <tbody>
-                <tr><th>6月7日（土）</th><td>ひのはら市民農業まつり（屋台・ステージ・体験コーナー多数）</td></tr>
+                <tr><th>6月7日（日）</th><td>ひのはら市民農業まつり（屋台・ステージ・体験コーナー多数）</td></tr>
                 <tr><th>7月〜8月</th><td>とうもろこし迷路オープン・夏野菜収穫体験</td></tr>
                 <tr><th>8月15日（土）</th><td>農産物品評会・即売会</td></tr>
                 <tr><th>10月3日（土）</th><td>落花生フェスタ2026（ゆで落花生振る舞い・落花生掘り体験・加工品販売）</td></tr>
@@ -68,7 +68,7 @@ export default function Page() {
             <strong>お問い合わせ・ご予約</strong>　農業公園「ひのはら農楽園」管理事務所　<Glyph name="phone" /> 0100-88-8800<br />
             びわ狩り・落花生掘り・加工体験の団体予約は電話またはウェブフォームで。
           </div>
-          <PageInfo department="農林課" tel="0100-88-1143（内線 143）" updated="令和6年4月1日" />
+          <PageInfo department="農林振興課" tel="0100-88-1135" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

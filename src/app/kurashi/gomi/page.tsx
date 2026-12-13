@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
-  title: "ごみ・リサイクルのご案内 | 日野原市",
+  title: "ごみ・リサイクルのご案内",
 };
 
 export default function GomiPage() {
@@ -176,8 +176,9 @@ export default function GomiPage() {
                 </tr>
               </tbody>
             </table>
-            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※祝日の収集は翌平日（月〜金）に振替。年末年始（12月31日〜1月3日）は収集なし。詳細は各地区のごみカレンダーでご確認ください。</p>
-            <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※祝日の収集は翌平日（月〜金）に振替。年末年始は収集日程が変わります（<a href="/news/r8-gomi-nenmatsu">令和8年度の年末年始のごみ収集</a>）。</p>
+            <p style={{ fontSize: 13, fontWeight: "bold", margin: "12px 0 0" }}>地区別ごみカレンダー（PDF）</p>
+            <div style={{ marginTop: 6, display: "flex", gap: 8, flexWrap: "wrap" }}>
               {[
                 { label: "中央・北部地区", file: "r8-calendar-chuo" },
                 { label: "南部・東部地区", file: "r8-calendar-nanbu" },
@@ -197,17 +198,17 @@ export default function GomiPage() {
             <p>「ひのはらごみカレンダー」で収集日をご確認ください。</p>
             <ul>
               <li>市役所・各自治会でごみカレンダーを配布しています（毎年3月末）</li>
-              <li>市ウェブサイトからPDF版をダウンロードできます（上記ボタンより）</li>
+              <li>このページの「地区別ごみカレンダー（PDF）」からダウンロードできます</li>
               <li>ごみカレンダーアプリ「さんあ〜る」でも収集日の確認・通知設定が可能です</li>
             </ul>
           </div>
 
           <div className="content-box">
             <h2 className="section-title">粗大ごみの申込方法</h2>
-            <p>粗大ごみは事前に申込が必要です。収集日の3日前までにお申し込みください。</p>
+            <p>粗大ごみは事前に申込が必要です。申込の締め切りは、電話なら収集日の3日前、市ウェブサイトなら1週間前です。</p>
             <ul>
               <li><strong>電話：</strong><Glyph name="phone" /> 0100-88-1200（平日 8:30〜17:00）</li>
-              <li><strong>市ウェブサイト：</strong>24時間受付（収集希望日の1週間前まで）</li>
+              <li><strong>市ウェブサイト：</strong>24時間受付</li>
             </ul>
             <p>申込時に品目・個数をお伝えください。処理手数料（1点300円）は収集当日にお支払いいただきます（現金またはPayPay）。</p>
             <p>※パソコンは市では収集しません。メーカーまたは小型家電認定事業者へご相談ください。</p>

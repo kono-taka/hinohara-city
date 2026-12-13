@@ -31,15 +31,15 @@ export default function Page() {
 
           <div className="content-box" style={{ fontSize: 13, lineHeight: 1.9 }}>
             <p>
-              本市は山間部を多く含む地形のため、12月から2月にかけて市内の市道・農道において路面凍結や積雪が発生しやすくなります。特に白峰地区・原野地区の山間部および白峰高原へのアクセス道路周辺では、例年この時期から路面が凍結し始めます。交通事故・転倒事故の防止のため、以下の点にご注意くださいますようお願いいたします。
+              本市は山間部を多く含む地形のため、12月から2月にかけて市内の市道・農道において路面凍結や積雪が発生しやすくなります。特に白嶺地区・原野地区の山間部および白嶺高原へのアクセス道路周辺では、例年この時期から路面が凍結し始めます。交通事故・転倒事故の防止のため、以下の点にご注意くださいますようお願いいたします。
             </p>
 
             <div style={{ background: "#fff3f3", border: "1px solid #e08080", padding: "10px 14px", borderRadius: 3, marginBottom: 20 }}>
               <strong>【特に注意が必要な路線・区間（令和8年12月現在）】</strong>
               <ul style={{ paddingLeft: 20, marginTop: 6, marginBottom: 0 }}>
-                <li>市道 白峰高原線（白峰地区 白峰登山口〜高原展望台付近）</li>
+                <li>市道 白嶺高原線（白嶺地区 白嶺登山口〜高原展望台付近）</li>
                 <li>市道 原野北部幹線（原野地区 北原交差点〜大平橋付近）</li>
-                <li>農道 鷹巣山線（白峰地区・里山自然公園周辺）</li>
+                <li>農道 鷹巣山線（白嶺地区・里山自然公園周辺）</li>
               </ul>
             </div>
 
@@ -62,7 +62,7 @@ export default function Page() {
 
             <h3 style={{ fontSize: 13, marginTop: 24, marginBottom: 8 }}>3．緊急の道路異常（冬期）の通報について</h3>
             <p>
-              路面の陥没・亀裂、落下物、倒木など道路上の危険箇所を発見した場合は、建設課（道路維持係）へご連絡ください。夜間・休日は市役所代表番号（<strong>0439-88-1111</strong>）へおかけください。緊急度の高い場合は同番号より当直者へおつなぎします。
+              路面の陥没・亀裂、落下物、倒木など道路上の危険箇所を発見した場合は、建設課（道路維持係）へご連絡ください。夜間・休日は市役所代表番号（<strong>0100-88-1111</strong>）へおかけください。緊急度の高い場合は同番号より当直者へおつなぎします。
             </p>
 
             <h3 style={{ fontSize: 13, marginTop: 24, marginBottom: 8 }}>4．歩行者・自転車の皆さまへ</h3>
@@ -81,7 +81,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="建設課" division="道路維持係" tel="0439-88-1261（内線 261）" updated="令和8年12月4日" />
+          <PageInfo department="建設課" division="道路維持係" tel="0100-88-1261（内線 261）" updated="令和8年12月4日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

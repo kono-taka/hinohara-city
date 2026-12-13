@@ -34,8 +34,8 @@ export default function Page() {
             </p>
             <h3 style={{ fontSize: 13, marginTop: 16, marginBottom: 4 }}>対象施設</h3>
             <ul style={{ paddingLeft: 20, margin: "4px 0" }}>
-              <li>市立ひのはら保育所（日野原市中央2丁目）</li>
-              <li>市立北部保育所（日野原市北部1丁目）</li>
+              <li>市立ひのはら保育所（日野原市中央1丁目）</li>
+              <li>市立北部保育所（日野原市北部4丁目）</li>
               <li>市立原野保育所（日野原市原野地区）</li>
             </ul>
             <h3 style={{ fontSize: 13, marginTop: 16, marginBottom: 6 }}>利用概要</h3>

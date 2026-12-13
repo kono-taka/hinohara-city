@@ -6,14 +6,13 @@ import HeroSlider from "@/components/HeroSlider";
 import TimedNotice from "@/components/TimedNotice";
 import WebTantoAvatar from "@/components/WebTantoAvatar";
 import { posts, formatDate } from "@/app/blog/posts";
-import { Illust } from "@/components/manabi/Illust";
 import {
   IconJumin, IconZei, IconGomi, IconKosodate, IconKaigo,
   IconGakko, IconDoro, IconJutaku, IconBousai, IconShomeisho,
 } from "@/components/ServiceIcons";
 import {
   PickupIconIju, PickupIconZaisei, PickupIconFurusato,
-  PickupIconCarbon, PickupIconMynumber, PickupIconToshi, PickupIconBlog,
+  PickupIconCarbon, PickupIconMynumber, PickupIconToshi,
   IconMapPin,
 } from "@/components/InlineIcons";
 
@@ -54,7 +53,7 @@ const newsItems = [
   { date: "2026.07.10", tag: "info",      label: "お知らせ",   text: "令和8年度 市民税・県民税（普通徴収）第1期 納期限のご案内（7月31日）",               href: "/news/r8-shiminzei-1ki" },
   { date: "2026.06.23", tag: "info",      label: "お知らせ",   text: "令和8年度 各種がん検診の受診申込受付について（6月23日〜7月31日）",                 href: "/news/r8-gankenshin" },
   { date: "2026.06.19", tag: "info",      label: "お知らせ",   text: "令和8年第2回 市議会定例会（6月定例会）の開催について",                             href: "/news/r8-gikai-2kai-teireikai" },
-  { date: "2026.06.16", tag: "important", label: "重要",       text: "白峰地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）",               href: "/news/r8-dansu-hakuho" },
+  { date: "2026.06.16", tag: "important", label: "重要",       text: "白嶺地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）",               href: "/news/r8-dansu-hakuho" },
   { date: "2026.06.12", tag: "info",      label: "お知らせ",   text: "第19回 日野原やまびこ祭り 開催に伴う交通規制・臨時駐車場のご案内",               href: "/news/r8-yamabiko-koutsuu" },
   { date: "2026.06.09", tag: "important", label: "重要",       text: "夏の水難事故防止について（令和8年度）",                                           href: "/news/r8-suinan-yobo" },
   { date: "2026.06.05", tag: "important", label: "重要",       text: "熱中症予防について（令和8年度）",                                                 href: "/news/r8-nessho-yobo" },
@@ -62,7 +61,7 @@ const newsItems = [
   { date: "2026.06.01", tag: "info",      label: "お知らせ",   text: "日野原市公式ホームページをリニューアルしました（令和8年6月1日）",                  href: "/news/renewal2026" },
   { date: "2026.05.30", tag: "important", label: "重要",       text: "令和8年度 市民税・固定資産税 納税通知書を発送しました",                           href: "/news/r8-nozei" },
   { date: "2026.05.28", tag: "info",      label: "お知らせ",   text: "日野原市ハザードマップ（改訂版）の全戸配布について",                               href: "/news/bousai-map" },
-  { date: "2026.05.27", tag: "event",     label: "イベント",   text: "第19回 日野原やまびこ祭り 開催のお知らせ（6月14日・15日）",                        href: "/news/yamabiko2026" },
+  { date: "2026.05.27", tag: "event",     label: "イベント",   text: "第19回 日野原やまびこ祭り 開催のお知らせ（6月13日・14日）",                        href: "/news/yamabiko2026" },
   { date: "2026.05.26", tag: "info",      label: "お知らせ",   text: "市道 中央幹線（下三区地内）の路面補修工事について（5月29日〜6月6日）",             href: "/news/doro-r8-031" },
   { date: "2026.05.23", tag: "info",      label: "お知らせ",   text: "令和8年度 介護保険負担割合証の送付について",                                       href: "/news/kaigo-futanwariai" },
   { date: "2026.05.22", tag: "bid",       label: "入札・契約", text: "日野原市立南部小学校 給食棟改修工事 一般競争入札のお知らせ",                        href: "/news/r8-018" },
@@ -73,7 +72,7 @@ const newsItems = [
 
 const services = [
   { Icon: IconJumin,     label: "転入・転出\n住民登録",   href: "/kurashi/jumin" },
-  { Icon: IconZei,       label: "市税・\n国民健康保険",   href: "/kurashi/zei" },
+  { Icon: IconZei,       label: "市税・\n納税",         href: "/kurashi/zei" },
   { Icon: IconGomi,      label: "ごみ・\nリサイクル",     href: "/kurashi/gomi" },
   { Icon: IconKosodate,  label: "子育て・\n保育",         href: "/kosodate" },
   { Icon: IconKaigo,     label: "介護・\n高齢者支援",     href: "/kenko/kaigo" },
@@ -94,13 +93,13 @@ const lifeEvents = [
   { icon: "/images/icon/life_kaigo.png",     label: "介護が\n必要になったら",   href: "/kenko/kaigo" },
   { icon: "/images/icon/life_okuyami.png",   label: "おくやみ\n（死亡届）",     href: "/kurashi/jumin" },
   { icon: "/images/icon/life_shogai.png",    label: "障がい者\n支援",           href: "/kenko/shogai" },
-  { icon: "/images/icon/life_mynumber.png",  label: "マイナンバー\nカード",     href: "/kurashi" },
+  { icon: "/images/icon/life_mynumber.png",  label: "マイナンバー\nカード",     href: "/kurashi/jumin" },
 ];
 
 const bousaiLinks = [
   { icon: "/images/icon/bousai_kyukyu.png",  title: "夜間・休日救急",   desc: "救急医療機関を検索",   href: "/kenko/kokuho/kyukyu" },
   { icon: "/images/icon/bousai_hazard.png",  title: "ハザードマップ",   desc: "土砂・洪水・地震",     href: "/news/bousai-map" },
-  { icon: "/images/icon/bousai_hinan.png",   title: "避難所・避難情報", desc: "市内の指定避難所一覧", href: "/bousai" },
+  { icon: "/images/icon/bousai_hinan.png",   title: "避難所・避難情報", desc: "市内の指定避難所一覧", href: "/kurashi/bousai" },
   { icon: "/images/icon/bousai_fire.png",    title: "消防・火災",       desc: "消防署・火災予防情報", href: "/kurashi/bousai" },
   { icon: "/images/icon/bousai_keikai.png",  title: "警戒・避難情報",   desc: "警戒レベルと行動指針", href: "/bousai/keikai" },
   { icon: "/images/icon/bousai_contact.png", title: "緊急連絡先",       desc: "市役所・各機関の電話", href: "/inquiry" },
@@ -114,8 +113,8 @@ const onlineServices = [
 ];
 
 const events = [
-  { month: "12月", day: "3",  weekday: "水", title: "令和8年第4回 市議会定例会 開会",         place: "市役所4階 議場",               href: "/news/r8-gikai-4kai-teireikai" },
-  { month: "12月", day: "7",  weekday: "日", title: "令和8年度 献血実施（市役所前広場）",    place: "市役所 正面玄関前",             href: "/kenko" },
+  { month: "12月", day: "3",  weekday: "木", title: "令和8年第4回 市議会定例会 開会",         place: "市役所4階 議場",               href: "/news/r8-gikai-4kai-teireikai" },
+  { month: "12月", day: "7",  weekday: "月", title: "令和8年度 献血実施（市役所前広場）",    place: "市役所 正面玄関前",             href: "/kenko" },
 ];
 
 const pickups = [
@@ -123,9 +122,8 @@ const pickups = [
   { Icon: PickupIconZaisei,   title: "財政状況の公表",   desc: "令和7年度 決算概要・予算執行状況を公開しました。",     href: "/shisei/zaisei" },
   { Icon: PickupIconFurusato, title: "ふるさと納税",     desc: "日野原市へのふるさと納税。地元特産品でお礼の品を。",   href: "/furusato" },
   { Icon: PickupIconCarbon,   title: "ゼロカーボン推進", desc: "2050年脱炭素社会の実現に向けた市の取り組みをご覧ください。", href: "/sangyo/kankyo" },
-  { Icon: PickupIconMynumber, title: "マイナンバーカード", desc: "マイナンバーカードの申請・更新・各種利用についてご案内。", href: "/kurashi" },
+  { Icon: PickupIconMynumber, title: "マイナンバーカード", desc: "マイナンバーカードの申請・更新・各種利用についてご案内。", href: "/kurashi/jumin" },
   { Icon: PickupIconToshi,    title: "都市計画・土地利用", desc: "日野原市都市計画マスタープランの概要と手続きについて。", href: "/shisei/toshi" },
-  { Icon: PickupIconBlog,     title: "Web担当者の奮闘ブログ", desc: "公式ホームページを毎週良くしていく担当者の記録です。", href: "/blog" },
 ];
 
 /* ─── コンポーネント ─────────────────────────── */
@@ -171,16 +169,16 @@ export default function Home() {
               { label: "住民票・証明書",       href: "/kurashi/shomeisho" },
               { label: "転入・転出手続き",      href: "/kurashi/jumin" },
               { label: "ごみの出し方・分別",    href: "/kurashi/gomi" },
-              { label: "保育所・入所申込",      href: "/kosodate" },
+              { label: "保育所・入所申込",      href: "/kenko/kosodate/nyusho" },
               { label: "児童手当",              href: "/kenko/kosodate/jidoteate" },
-              { label: "マイナンバーカード",    href: "/kurashi" },
+              { label: "マイナンバーカード",    href: "/kurashi/jumin" },
               { label: "介護保険・認定",        href: "/kenko/kaigo/seido" },
               { label: "国民健康保険",          href: "/kenko/kokuho/tetsuzuki" },
               { label: "市税の支払い",          href: "/kurashi/zei" },
               { label: "道路・公共交通",        href: "/kurashi/doro" },
               { label: "粗大ごみ・申込",        href: "/kurashi/gomi" },
               { label: "住宅・リフォーム補助",  href: "/kurashi/jutaku" },
-              { label: "防災・ハザードマップ",  href: "/bousai" },
+              { label: "防災・ハザードマップ",  href: "/kurashi/bousai" },
               { label: "選挙・投票",            href: "/senkyo" },
               { label: "ふるさと納税",          href: "/furusato" },
               { label: "施設の予約",            href: "/shisetsu" },
@@ -254,19 +252,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-
-          {/* Web学習教材「まなびのはらっぱ」への入口（保護者・先生向け） */}
-          <a
-            href="/manabi"
-            style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", margin: "16px 0 0", padding: "10px 14px", textDecoration: "none", color: "inherit", background: "#fffdf3", border: "1px solid #e8d890", borderLeft: "4px solid #c89a00", borderRadius: 3 }}
-          >
-            <Illust name="hinopon" size={48} />
-            <span style={{ flex: "1 1 240px", minWidth: 0, fontSize: 13, lineHeight: 1.7 }}>
-              <small style={{ display: "block", color: "#8a6a00", fontWeight: "bold" }}>ご家庭での学習に（無料・登録不要・試作版）</small>
-              <strong style={{ color: "var(--link-color)" }}>Web学習教材「まなびのはらっぱ」　小学1年の7教科（国語・算数・生活・音楽・図画工作・体育・道徳）を公開しています</strong>
-            </span>
-            <span style={{ fontSize: 12, color: "var(--link-color)", whiteSpace: "nowrap" }}>教材を開く &gt;&gt;</span>
-          </a>
 
           {/* Web担当者の奮闘ブログ（最新記事） */}
           <a

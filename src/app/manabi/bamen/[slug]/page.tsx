@@ -107,7 +107,7 @@ export default async function BamenPage({ params }: { params: Params }) {
           <section className="mx-sec mx-kids">
             <div className="mx-sec-h mx-reveal" id="hoka">
               <span className="ic"><Illust name="play" size={34} /></span>
-              <h2>ほかの ばめんでも つかえるよ</h2>
+              <h2>おなじ ことを つかう ばめん</h2>
             </div>
             <div className="bm-list">
               {others.map((x) => (
@@ -126,7 +126,7 @@ export default async function BamenPage({ params }: { params: Params }) {
         <section className="mx-sec mx-kids">
           <div className="mx-sec-h mx-reveal" id="tangen">
             <span className="ic"><Illust name="book" size={34} /></span>
-            <h2>たんげんで もっと</h2>
+            <h2>たんげんで もっと まなぼう</h2>
           </div>
           <ul className="bm-units">
             {unitIds.map((id) => {

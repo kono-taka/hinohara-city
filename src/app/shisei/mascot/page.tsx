@@ -37,11 +37,11 @@ export default function MascotPage() {
             <div style={{ flex: 1, minWidth: 220 }}>
               <div style={{ background: "#fffbe8", border: "1px solid #e8c840", borderRadius: 6, padding: "14px 16px", marginBottom: 14 }}>
                 <p style={{ fontSize: 14, lineHeight: 1.9, margin: 0, color: "#333" }}>
-                  日野原市のブランドびわ「<strong>ぽんなわびわ</strong>」の妖精だぽん！<br />
-                  山もきれいで水も豊か、自然に恵まれた日野原市で<br />
-                  のんびり暮らしているぽん。<br />
-                  観光・イベント・移住PRで、みんなに日野原の魅力を<br />
-                  届けるぽん！
+                  日野原市のブランドびわ「<strong>ぽんなわびわ</strong>」の妖精だよ。<br />
+                  山もきれいで水も豊かな日野原市で、<br />
+                  のんびり暮らしているんだ。<br />
+                  観光やイベント、移住のPRで、<br />
+                  日野原のいいところを届けるぽん！
                 </p>
               </div>
               <div className="section-title" style={{ marginTop: 0 }}>プロフィール</div>
@@ -49,7 +49,7 @@ export default function MascotPage() {
                 <tbody>
                   <tr><th>名前</th><td><strong>ひのぽん</strong></td></tr>
                   <tr><th>誕生日</th><td>8月7日（平成29年デビュー）</td></tr>
-                  <tr><th>出身</th><td>日野原市中央地区 旧本縄（ぽんなわ）のびわ畑</td></tr>
+                  <tr><th>出身</th><td>日野原市原野地区 旧本縄（ほんなわ）のびわ畑</td></tr>
                   <tr><th>身長</th><td>ぽんなわびわ3個分</td></tr>
                   <tr><th>体重</th><td>ひみつぽん</td></tr>
                   <tr><th>好きなもの</th><td>ぽんなわびわ、棚田米おにぎり、白嶺温泉、のんびりハイキング</td></tr>
@@ -67,11 +67,11 @@ export default function MascotPage() {
           <div className="content-box" style={{ borderTop: "none" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
               {[
-                { icon: "event" as const, title: "イベントPR", desc: "日野原びわまつり・落花生フェスタ・やまびこ祭りなど、市内のイベントに登場してにぎやかしをするぽん！" },
-                { icon: "iju" as const, title: "移住促進", desc: "東京や横浜での移住相談会に出動して「ぽんなわびわ食べに来てぽん！」と呼びかけているぽん。" },
+                { icon: "event" as const, title: "イベントPR", desc: "日野原びわまつり・落花生フェスタ・やまびこ祭りなど、市内のイベントに出て、会場をもりあげるぽん！" },
+                { icon: "iju" as const, title: "移住促進", desc: "東京や横浜の移住相談会に出かけて、「ぽんなわびわを食べに来てぽん！」と呼びかけているよ。" },
                 { icon: "gakko" as const, title: "学校訪問", desc: "市内の小中学校を訪問して、ふるさと日野原の自然・農業・歴史を一緒に学ぶぽん！" },
-                { icon: "sns" as const, title: "SNS発信", desc: "市公式Instagram・Xで日野原の日常や季節の風景をレポートしているぽん。フォローよろしくぽん！" },
-                { icon: "furusato" as const, title: "ふるさと納税", desc: "ひのぽんシールつきのぽんなわびわは返礼品No.1ぽん。全国のみなさんに届けーぽん！" },
+                { icon: "sns" as const, title: "SNS発信", desc: "市公式Instagram・Xで日野原の日常や季節の風景をレポートしているよ。フォローよろしくぽん！" },
+                { icon: "furusato" as const, title: "ふるさと納税", desc: "ひのぽんシールつきのぽんなわびわは、返礼品でいちばんの人気。全国のみなさんに届けるぽん！" },
                 { icon: "kankyo" as const, title: "環境活動", desc: "ゼロカーボンシティ宣言のアンバサダーとして、環境フォーラムや緑化活動にも参加しているぽん。" },
               ].map((item, i) => (
                 <div key={i} style={{ border: "1px solid var(--border-light)", background: "#fff", borderRadius: 4, padding: "12px 10px", textAlign: "center" }}>
@@ -104,7 +104,7 @@ export default function MascotPage() {
               ご利用の際は以下のガイドラインをご確認ください。
             </p>
             <ul style={{ fontSize: 13, lineHeight: 1.9, paddingLeft: 18, margin: 0 }}>
-              <li>形を変形・加工しての利用は禁止です。</li>
+              <li>形を変えたり加工したりして使うことはできません。</li>
               <li>政治活動・宗教活動・公序良俗に反する用途での利用は禁止です。</li>
               <li>商業目的での利用は事前に市へご相談ください。</li>
               <li>利用の際は必ず「日野原市マスコットキャラクター ひのぽん」と明記してください。</li>

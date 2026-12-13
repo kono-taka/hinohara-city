@@ -9,15 +9,15 @@ import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "教育・文化", description: "市立小中学校・保育所・認定こども園・生涯学習・図書館・スポーツなど、日野原市の教育・文化に関する情報をご案内します。" };
 
 const schools = [
-  { name: "日野原市立中央小学校", href: "/kyoiku/gakko/chuo-sho",    address: "中央二丁目12番地",   tel: "0100-88-2100", pupils: 412, classes: 12 },
-  { name: "日野原市立北部小学校", href: "/kyoiku/gakko/hokubu-sho",  address: "北部三丁目8番地",    tel: "0100-88-2200", pupils: 286, classes: 8 },
-  { name: "日野原市立南部小学校", href: "/kyoiku/gakko/nanbu-sho",   address: "南部一丁目15番地",   tel: "0100-88-2300", pupils: 248, classes: 8 },
-  { name: "日野原市立東部小学校", href: "/kyoiku/gakko/tobu-sho",    address: "東部二丁目4番地",    tel: "0100-88-2400", pupils: 195, classes: 6 },
-  { name: "日野原市立原野小学校", href: "/kyoiku/gakko/haruno-sho",  address: "原野字宮ノ下45番地", tel: "0100-55-1100", pupils: 163, classes: 6 },
-  { name: "日野原市立白嶺小学校", href: "/kyoiku/gakko/shirotaki-sho", address: "白嶺字学校台200番地", tel: "0100-58-1200", pupils: 72, classes: 6 },
-  { name: "日野原市立第一中学校", href: "/kyoiku/gakko/daiichi-chu", address: "中央四丁目2番地",    tel: "0100-88-3100", pupils: 412, classes: 12 },
-  { name: "日野原市立第二中学校", href: "/kyoiku/gakko/daini-chu",   address: "北部二丁目20番地",   tel: "0100-88-3200", pupils: 298, classes: 9 },
-  { name: "日野原市立原野中学校", href: "/kyoiku/gakko/haruno-chu",  address: "原野字中沢120番地",  tel: "0100-55-1300", pupils: 154, classes: 3 },
+  { name: "日野原市立中央小学校", href: "/kyoiku/gakko/chuo-sho",    address: "中央二丁目12番地",   tel: "0100-88-2100", pupils: 342, classes: 12 },
+  { name: "日野原市立北部小学校", href: "/kyoiku/gakko/hokubu-sho",  address: "北部三丁目8番地",    tel: "0100-88-2200", pupils: 218, classes: 8 },
+  { name: "日野原市立南部小学校", href: "/kyoiku/gakko/nanbu-sho",   address: "南部一丁目15番地",   tel: "0100-88-2300", pupils: 196, classes: 8 },
+  { name: "日野原市立東部小学校", href: "/kyoiku/gakko/tobu-sho",    address: "東部二丁目4番地",    tel: "0100-88-2400", pupils: 143, classes: 6 },
+  { name: "日野原市立原野小学校", href: "/kyoiku/gakko/haruno-sho",  address: "原野字宮ノ下45番地", tel: "0100-55-1100", pupils: 84, classes: 6 },
+  { name: "日野原市立白嶺小学校", href: "/kyoiku/gakko/shirotaki-sho", address: "白嶺字学校台200番地", tel: "0100-58-1200", pupils: 47, classes: 3 },
+  { name: "日野原市立第一中学校", href: "/kyoiku/gakko/daiichi-chu", address: "中央四丁目2番地",    tel: "0100-88-3100", pupils: 428, classes: 12 },
+  { name: "日野原市立第二中学校", href: "/kyoiku/gakko/daini-chu",   address: "北部二丁目20番地",   tel: "0100-88-3200", pupils: 312, classes: 9 },
+  { name: "日野原市立原野中学校", href: "/kyoiku/gakko/haruno-chu",  address: "原野字中沢120番地",  tel: "0100-55-1300", pupils: 98, classes: 3 },
 ];
 
 export default function KyoikuPage() {
@@ -139,7 +139,7 @@ export default function KyoikuPage() {
               { label: "市総合体育館・屋内プールの利用", href: "/kyoiku/sport", desc: "利用料・予約方法・各種スポーツ教室のご案内。 電話 0100-53-0010" },
               { label: "市民グラウンド・野球場・テニスコート", href: "/kyoiku/sport", desc: "各施設の予約方法と利用料金。" },
               { label: "ひのはらスポーツクラブ（総合型地域SC）", href: "/kyoiku/sport", desc: "子どもから高齢者まで、30種類以上の教室・チームが活動中。" },
-              { label: "令和8年度 市民体育祭（10月12日開催予定）", href: "/kyoiku/sport", desc: "参加チーム・種目の申込は8月1日から受付。" },
+              { label: "令和8年度 市民体育祭（9月6日開催予定）", href: "/kyoiku/sport", desc: "参加チーム・種目の申込は8月1日から受付。" },
             ].map((item, i) => (
               <div key={i} style={{ display: "flex", gap: 12, padding: "9px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                 <div style={{ minWidth: 280 }}><a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a></div>

@@ -39,7 +39,7 @@ export default function Page() {
                 {[
                   ["工事名称", "市道北部幹線 舗装打換工事（令和8年度）"],
                   ["工事場所", "日野原市新田地区　新田南交差点〜日吉橋間　延長約420m"],
-                  ["工事期間", "令和8年7月22日（火）〜8月1日（金）〔予定〕"],
+                  ["工事期間", "令和8年7月22日（水）〜8月1日（土）〔予定〕"],
                   ["施工時間", "平日 8:30〜17:00（土曜・日曜・祝日を除く）"],
                   ["工事内容", "アスファルト舗装打換・路盤補修・区画線塗り替え"],
                   ["施工業者", "（株）日野原建設工業（市内業者）"],
@@ -72,7 +72,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="建設課" division="道路管理係" tel="0439-88-1261（内線 261）" updated="令和8年7月14日" />
+          <PageInfo department="建設課" division="道路管理係" tel="0100-88-1261（内線 261）" updated="令和8年7月14日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

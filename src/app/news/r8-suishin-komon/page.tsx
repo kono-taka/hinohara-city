@@ -45,7 +45,7 @@ export default function Page() {
 
             <h2 className="section-title" style={{ marginTop: 20 }}>第一弾：ライフプラン試算</h2>
             <p>
-              招へいの第一弾として、顧問が公開しているライフプランのシミュレーターを、市の無料ツールとしてご案内します。市では複製を作らず、顧問のサイトで公開されているものをそのままご案内するため、市のページから開いても顧問のサイトから開いても中身は同じです。
+              招へいの第一弾として、顧問が公開しているライフプランのシミュレーターを、市の無料ツールとしてご案内します。市のページからは、顧問のサイトで公開されているものをそのまま開きます。
             </p>
             <ul>
               {ADVISOR_TOOLS.map((t) => (
@@ -55,7 +55,6 @@ export default function Page() {
 
             <h2 className="section-title" style={{ marginTop: 20 }}>これからのツール</h2>
             <p>
-              これからのツールは市が主導して作り、顧問の監修を経て公開します。
               市が作った<Link href="/commons/invoice">請求書・見積書メーカー</Link>も、顧問の監修のもとで公開しています。
             </p>
             <p style={{ marginBottom: 0 }}>

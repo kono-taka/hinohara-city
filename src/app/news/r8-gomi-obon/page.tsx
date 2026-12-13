@@ -80,7 +80,7 @@ export default function Page() {
               <tbody>
                 {[
                   ["休業期間", "令和8年8月13日（木）〜8月15日（土）（3日間）"],
-                  ["搬入受入れ再開", "令和8年8月18日（月）8:30〜"],
+                  ["搬入受入れ再開", "令和8年8月17日（月）8:30〜"],
                   ["搬入受入れ時間（通常）", "平日 8:30〜16:30（土曜日は12:00まで受付）"],
                 ].map(([k, v]) => (
                   <tr key={k}>
@@ -111,7 +111,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="環境対策課" division="廃棄物対策係" tel="0439-88-1293（内線 293）" updated="令和8年7月28日" />
+          <PageInfo department="環境対策課" division="廃棄物対策係" tel="0100-88-1293（内線 293）" updated="令和8年7月28日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

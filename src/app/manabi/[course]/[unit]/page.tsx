@@ -157,10 +157,8 @@ export default async function UnitPage({ params }: { params: Params }) {
             <ul className="mn-think">
               {u.think.map((q, i) => <li key={i}>{bun(q)}</li>)}
             </ul>
-            <div className="mn-say">
-              <span className="who"><Who name="harasensei" face="think" size={64} /><small>{bun("はら先生{せんせい}")}</small></span>
-              <p>こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの ひとや ともだちと はなして みよう。</p>
-            </div>
+            {/* 型で入れる なかまの台詞は つくらない(design.ts flow)。ここは 地の文の 1行だけ */}
+            <p className="mn-cap">{level >= 3 ? bun("答{こた}えは1つではないよ。どうしてそう思{おも}ったのか、家{いえ}の人{ひと}や友{とも}だちと話{はな}してみよう。") : bun("こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの 人{ひと}や ともだちと はなして みよう。")}</p>
           </section>
   ) });
   stages.push({ id: "owari", label: "おしまい", end: true, node: (

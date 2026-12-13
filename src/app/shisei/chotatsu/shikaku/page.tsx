@@ -105,7 +105,7 @@ export default function ShikakuPage() {
                 </tr>
                 <tr>
                   <th>定期受付（次回）</th>
-                  <td>令和9年1月6日（月）〜2月28日（金）※令和9・10年度分</td>
+                  <td>令和9年1月6日（水）〜2月26日（金）※令和9・10年度分</td>
                 </tr>
                 <tr>
                   <th>随時受付</th>

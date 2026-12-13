@@ -39,9 +39,9 @@ export default function Page() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, marginTop: 8 }}>
                 <tbody>
                   {[
-                    ["実施日", "第1回：令和8年10月25日（土）　第2回：令和8年11月8日（土）"],
+                    ["実施日", "第1回：令和8年10月24日（土）　第2回：令和8年11月7日（土）"],
                     ["受付時間", "9:00〜12:00（接種終了は12:30を予定）"],
-                    ["会場", "日野原市民文化センター 大会議室（2階）\n〒299-XXXX 日野原市中央二丁目1番1号"],
+                    ["会場", "日野原市民文化センター 大会議室（2階）"],
                     ["定員", "各回 100名（先着順・事前申込制）"],
                   ].map(([label, value], i) => (
                     <tr key={i}>
@@ -86,9 +86,9 @@ export default function Page() {
               電話または市ホームページの申込フォームにてお申し込みください。定員に達し次第、受付を終了します。
             </p>
             <ul style={{ paddingLeft: 18, marginTop: 4 }}>
-              <li>電話：健康推進課 <strong>0439-88-1161（内線 161）</strong><br />
+              <li>電話：健康推進課 <strong>0100-88-1161（内線 161）</strong><br />
                 受付時間：平日 8:30〜17:15</li>
-              <li style={{ marginTop: 6 }}>ホームページ申込フォーム：令和8年10月9日（木）〜各回前日まで受付</li>
+              <li style={{ marginTop: 6 }}>ホームページ申込フォーム：令和8年10月9日（金）〜各回前日まで受付</li>
             </ul>
             <p style={{ marginTop: 8, fontSize: 12, color: "#555" }}>
               ※申込後のキャンセルは、接種日の3日前までに健康推進課へご連絡ください。
@@ -112,7 +112,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="感染症対策係" tel="0439-88-1161（内線 161）" updated="令和8年10月9日" />
+          <PageInfo department="健康推進課" division="感染症対策係" tel="0100-88-1161（内線 161）" updated="令和8年10月9日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>
