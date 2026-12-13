@@ -364,7 +364,7 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
   .mx-grid.subjects .mx-subject .icon { width: 48px; height: 48px; border-radius: 14px; }
   .mx-grid.subjects .mx-subject .arrow { right: 14px; bottom: 14px; width: 30px; height: 30px; }
   .mx-subject-art { display: none; }
-  .mx-grid.subjects .mx-subject.main .mx-subject-art { display: flex; right: 64px; }
+
   .mx-steps { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; mask-image: linear-gradient(90deg, #000 85%, transparent); padding-bottom: 4px; }
   .mx-steps a { flex: none; scroll-snap-align: start; }
   .mx-nav { grid-template-columns: 1fr; }
@@ -393,11 +393,13 @@ body:has(.mx) > button[aria-label="ページの先頭へ戻る"] { display: none
 .mn-fig-row .mn-cap { margin-bottom: var(--mx-sp-3); }
 
 /* ---------- 教科カード(bento) ---------- */
-.mx-grid.subjects { grid-template-columns: repeat(6, 1fr); }
-.mx-subject.main { grid-column: span 3; }
-.mx-subject.std { grid-column: span 2; }
-.mx-subject.wide { grid-column: span 3; position: relative; }
-.mx-subject.wide .mx-subject-art { right: 76px; }
+@media (min-width: 761px) {
+  .mx-grid.subjects { grid-template-columns: repeat(6, 1fr); }
+  .mx-subject.main { grid-column: span 3; }
+  .mx-subject.std { grid-column: span 2; }
+  .mx-subject.wide { grid-column: span 3; position: relative; }
+  .mx-subject.wide .mx-subject-art { right: 76px; }
+}
 
 /* ---------- ふきだし・おはなし・もじカード・やってみよう ---------- */
 .mn-say { display: flex; gap: 14px; align-items: flex-start; margin: var(--mx-sp-4) 0; }
