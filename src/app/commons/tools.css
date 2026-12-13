@@ -95,3 +95,12 @@
 .cm-date__label { position: absolute; left: 17px; top: 50%; translate: 0 -50%; pointer-events: none; font-size: 17px; font-variant-numeric: tabular-nums; transition: opacity var(--cm-dur-quick); }
 .cm-date__label.is-empty { color: var(--cm-ink-3); }
 .cm-kakei-h3 { font-size: 15px; font-weight: 700; margin: 28px 0 6px; }
+
+/* 見直しを試す前は「今」の1列だけ。スマホでも名前と入力を1行に並べる */
+.cm-kakei-entries--single { --cm-entry-cols: minmax(0, 1fr) 10em; }
+@media (max-width: 560px) {
+  .cm-kakei-entries.cm-kakei-entries--single { --cm-entry-cols: minmax(0, 1fr) 8.5em; }
+  .cm-kakei-entries--single .cm-kakei-name { grid-column: auto; flex-direction: column; }
+  .cm-kakei-entries--single .cm-entries__head > span:first-child { display: block; }
+}
+.cm-kakei-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }

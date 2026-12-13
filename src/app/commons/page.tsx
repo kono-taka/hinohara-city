@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon, { type IconName } from "@/components/commons/Icon";
-import { COMMONS, TOOLS, UPCOMING, type CommonsTool } from "@/lib/commons";
+import ToolCard from "@/components/commons/ToolCard";
+import { CATEGORIES, COMMONS, TOOLS, UPCOMING, categoryPath, toolsIn } from "@/lib/commons";
 import { ADVISOR } from "@/lib/advisor";
 
 export const metadata: Metadata = {
@@ -27,28 +28,6 @@ const steps: { icon: IconName; title: string; body: string }[] = [
   { icon: "gauge", title: "自動で確かめる", body: "計算のきまりはテストで確かめ、スマートフォンでの表示や印刷も、公開の前に毎回チェックします。" },
   { icon: "eye", title: "人が見て、公開する", body: `最後は人の目で確かめます。公共SaaS推進顧問の ${ADVISOR.name} が監修し、市が公開を判断します。` },
 ];
-
-function ToolCard({ t, i }: { t: CommonsTool; i: number }) {
-  const external = t.maker === "advisor";
-  return (
-    <Link href={`/commons/${t.slug}`} className="cm-toolcard" data-reveal style={{ "--i": i } as React.CSSProperties}>
-      <div className="cm-toolcard__top">
-        <span className={`cm-icon-tile cm-tone-${t.tone}`}><Icon name={t.icon} /></span>
-        {t.isNew && <span className="cm-badge cm-badge--sun"><Icon name="sparkle" />NEW</span>}
-        {external && <span className="cm-badge">顧問のツール</span>}
-      </div>
-      <div>
-        <div className="cm-toolcard__title">{t.title}</div>
-        <p className="cm-toolcard__catch">{t.catch}</p>
-      </div>
-      <p className="cm-toolcard__desc">{t.desc}</p>
-      <div className="cm-toolcard__foot">
-        <span>{t.who}</span>
-        <span className="cm-toolcard__go">使う<Icon name="arrow" /></span>
-      </div>
-    </Link>
-  );
-}
 
 export default function CommonsHome() {
   return (
@@ -89,16 +68,16 @@ export default function CommonsHome() {
               </svg>
             </div>
             <div className="cm-float" style={{ left: "0%", top: "12%", "--d": "0s" } as React.CSSProperties}>
-              <span className="cm-icon-tile cm-icon-tile--sm cm-tone-money"><Icon name="wallet" /></span>
-              <span>家計の見直しシート<small>毎月の残り +15,000円</small></span>
-            </div>
-            <div className="cm-float" style={{ right: "0%", top: "42%", "--d": "-2s" } as React.CSSProperties}>
-              <span className="cm-icon-tile cm-icon-tile--sm cm-tone-work"><Icon name="invoice" /></span>
-              <span>請求書・見積書メーカー<small>インボイス対応</small></span>
-            </div>
-            <div className="cm-float" style={{ left: "4%", bottom: "6%", "--d": "-4s" } as React.CSSProperties}>
               <span className="cm-icon-tile cm-icon-tile--sm cm-tone-life"><Icon name="growth" /></span>
               <span>ライフプラン試算<small>95歳までの見通し</small></span>
+            </div>
+            <div className="cm-float" style={{ right: "0%", top: "42%", "--d": "-2s" } as React.CSSProperties}>
+              <span className="cm-icon-tile cm-icon-tile--sm cm-tone-money"><Icon name="coin" /></span>
+              <span>手取り計算<small>年収500万円 → 手取り 約393万円</small></span>
+            </div>
+            <div className="cm-float" style={{ left: "4%", bottom: "6%", "--d": "-4s" } as React.CSSProperties}>
+              <span className="cm-icon-tile cm-icon-tile--sm cm-tone-money"><Icon name="gift" /></span>
+              <span>ふるさと納税の上限<small>実質2,000円で済む額</small></span>
             </div>
           </div>
         </div>
@@ -124,14 +103,28 @@ export default function CommonsHome() {
           <div className="cm-tools">
             {TOOLS.map((t, i) => <ToolCard key={t.slug} t={t} i={i} />)}
           </div>
-          <div className="cm-soon-title" data-reveal>これからつくるもの</div>
-          <div className="cm-soon" data-reveal>
-            {UPCOMING.map((u) => (
-              <div key={u.title}>
-                <span className={`cm-icon-tile cm-icon-tile--sm cm-tone-${u.tone}`}><Icon name={u.icon} /></span>
-                <div><b>{u.title}</b><p>{u.desc}</p></div>
-              </div>
-            ))}
+        </section>
+
+        <section className="cm-section" id="categories" style={{ scrollMarginTop: 64 }}>
+          <div className="cm-section__head" data-reveal>
+            <span className="cm-eyebrow">CATEGORIES</span>
+            <h2 className="cm-h2">困りごとから探す</h2>
+            <p className="cm-lead">準備中のものも含めて、これからツールをふやしていきます。</p>
+          </div>
+          <div className="cm-cats" data-reveal>
+            {CATEGORIES.map((c) => {
+              const live = toolsIn(c.slug).length;
+              const soon = UPCOMING.filter((u) => u.category === c.slug).length;
+              return (
+                <Link key={c.slug} href={categoryPath(c.slug)} className="cm-cat">
+                  <span className={`cm-icon-tile cm-icon-tile--sm cm-tone-${c.tone}`}><Icon name={c.icon} /></span>
+                  <span>
+                    <b>{c.title}</b>
+                    <span className="cm-cat__meta">{live > 0 ? `${live}つ公開中` : "準備中"}{live > 0 && soon > 0 ? `・${soon}つ準備中` : ""}</span>
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
