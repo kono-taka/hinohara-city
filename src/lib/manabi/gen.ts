@@ -227,7 +227,7 @@ const kazu10: Maker[] = [
       top = int(r, 2, 8);
       bottom = int(r, 2, 8);
     } while (top === bottom);
-    return choose("どちらが おおい?", top > bottom ? "うえ" : "した", ["うえ", "した"], { k: "match", top, bottom });
+    return choose("おおい ほうを タッチしよう", top > bottom ? "うえ" : "した", ["うえ", "した"], { k: "match", top, bottom });
   },
   (r) => {
     const n = int(r, 1, 9);
@@ -248,7 +248,7 @@ const nanbanme: Maker[] = [
     const target = fromBack ? row[4 - k] : row[k];
     const others = shuffle(r, row.filter((x) => x !== target)).slice(0, 2);
     return choose(
-      `${fromBack ? "うしろ(みぎ)" : "まえ(ひだり)"}から ${k + 1}ばんめは?`,
+      `${fromBack ? "うしろ(みぎ)" : "まえ(ひだり)"}から ${k + 1}ばんめを タッチしよう`,
       target.name,
       shuffle(r, [target, ...others]).map((x) => x.name),
       { k: "row", items: row.map((x) => x.k) },
@@ -278,7 +278,7 @@ const nanbanme: Maker[] = [
     const left = chance(r, 0.5);
     const ans = left ? row[i - 1] : row[i + 1];
     const others = shuffle(r, row.filter((x) => x !== ans && x !== row[i])).slice(0, 2);
-    return choose(`${row[i].name}の ${left ? "ひだりどなり" : "みぎどなり"}は?`, ans.name, shuffle(r, [ans, ...others]).map((x) => x.name), {
+    return choose(`${row[i].name}の ${left ? "ひだりどなり" : "みぎどなり"}を タッチしよう`, ans.name, shuffle(r, [ans, ...others]).map((x) => x.name), {
       k: "row",
       items: row.map((x) => x.k),
     });
@@ -322,7 +322,7 @@ const nagasa: Maker[] = [
     const lens = shuffle(r, [2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, n);
     const items = lens.map((len, i) => ({ label: LABELS[i], len }));
     const best = items.reduce((a, b) => (b.len > a.len ? b : a));
-    return choose(n === 2 ? "ながいのは どっち?" : "いちばん ながいのは?", best.label, LABELS.slice(0, n), { k: "bars", items });
+    return choose(n === 2 ? "ながい ほうを タッチしよう" : "いちばん ながい テープを タッチしよう", best.label, LABELS.slice(0, n), { k: "bars", items });
   },
   (r) => {
     const len = int(r, 2, 10);
@@ -330,7 +330,7 @@ const nagasa: Maker[] = [
   },
   (r) => {
     const [a, b] = shuffle(r, [2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    return eq("あと いは、ますの いくつぶん ちがう?", Math.abs(a - b), {
+    return eq("「あ」と「い」は、ますの いくつぶん ちがう?", Math.abs(a - b), {
       k: "bars",
       items: [
         { label: "あ", len: a },
@@ -361,9 +361,9 @@ const graphQ: Maker = (r) => {
   const min = ns.indexOf(Math.min(...ns));
   switch (int(r, 0, 3)) {
     case 0:
-      return choose("いちばん おおいのは?", names[max], names, fig);
+      return choose("いちばん おおいのを タッチしよう", names[max], names, fig);
     case 1:
-      return choose("いちばん すくないのは?", names[min], names, fig);
+      return choose("いちばん すくないのを タッチしよう", names[min], names, fig);
     case 2: {
       const i = int(r, 0, 2);
       return eq(`${names[i]}は いくつ?`, ns[i], fig);
@@ -397,7 +397,7 @@ const kazu20: Maker[] = [
   },
   (r) => {
     const [a, b] = shuffle(r, [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
-    return choose("おおきいのは どっち?", String(Math.max(a, b)), [String(a), String(b)].sort());
+    return choose("おおきい ほうを えらぼう", String(Math.max(a, b)), [String(a), String(b)].sort());
   },
   (r) => {
     const k = int(r, 1, 9);
@@ -471,7 +471,7 @@ const kasa: Maker[] = [
     const lv = shuffle(r, [2, 3, 4, 5, 6, 7, 8, 9]).slice(0, n);
     const items = lv.map((level, i) => ({ label: LABELS[i], level }));
     const best = items.reduce((a, b) => (b.level > a.level ? b : a));
-    return choose(n === 2 ? "みずが おおいのは?" : "いちばん おおいのは?", best.label, LABELS.slice(0, n), { k: "cups", items });
+    return choose(n === 2 ? "みずが おおい ほうを タッチしよう" : "いちばん おおい コップを タッチしよう", best.label, LABELS.slice(0, n), { k: "cups", items });
   },
   (r) => {
     const a = int(r, 3, 9);
@@ -506,16 +506,16 @@ const hikizan2: Maker[] = [(r) => subCalc(r, true), (r) => subCalc(r, true), (r)
 
 /** かたちあそび(考える問題を ならべて えらぶ) */
 const SHAPE_Q: Exercise[] = [
-  { q: "よく ころがるのは?", a: "ボールの かたち", choices: ["はこの かたち", "ボールの かたち"] },
-  { q: "たかく つみやすいのは?", a: "はこの かたち", choices: ["はこの かたち", "ボールの かたち"] },
+  { q: "よく ころがる かたちを タッチしよう", a: "ボールの かたち", choices: ["はこの かたち", "ボールの かたち"] },
+  { q: "たかく つみやすい かたちを タッチしよう", a: "はこの かたち", choices: ["はこの かたち", "ボールの かたち"] },
   { q: "つつの かたちは、よこに すると ころがる?", a: "ころがる", choices: ["ころがる", "ころがらない"] },
-  { q: "トイレットペーパーの しんは どの かたち?", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "ティッシュの はこは どの かたち?", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "かんづめの かんは どの かたち?", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "かみに うつすと まるが かけるのは?", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち"] },
+  { q: "トイレットペーパーの しんと おなじ かたちを タッチしよう", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "ティッシュの はこと おなじ かたちを タッチしよう", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "かんづめの かんと おなじ かたちを タッチしよう", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "かみに うつすと まるが かける かたちを タッチしよう", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち"] },
   { q: "さいころの めんは どんな かたち?", a: "しかく", choices: ["まる", "しかく", "さんかく"] },
-  { q: "たてても よこに しても ころがらないのは?", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "どの むきでも ころがるのは?", a: "ボールの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "どう おいても ころがらない かたちを タッチしよう", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "どの むきでも ころがる かたちを タッチしよう", a: "ボールの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
 ];
 
 /** ひろさ */
@@ -526,7 +526,7 @@ const hirosa: Maker[] = [
       a = { w: int(r, 2, 5), h: int(r, 2, 4) };
       b = { w: int(r, 2, 5), h: int(r, 2, 4) };
     } while (a.w * a.h === b.w * b.h);
-    return choose("ひろいのは どっち?", a.w * a.h > b.w * b.h ? "あ" : "い", ["あ", "い"], {
+    return choose("ひろい ほうを タッチしよう", a.w * a.h > b.w * b.h ? "あ" : "い", ["あ", "い"], {
       k: "grid",
       items: [
         { label: "あ", ...a },
@@ -537,13 +537,13 @@ const hirosa: Maker[] = [
   (r) => {
     const w = int(r, 2, 5);
     const h = int(r, 1, 4);
-    return eq("あは ますの いくつぶん?", w * h, { k: "grid", items: [{ label: "あ", w, h }] });
+    return eq("「あ」は ますの いくつぶん?", w * h, { k: "grid", items: [{ label: "あ", w, h }] });
   },
   (r) => {
     const h = int(r, 2, 3);
     const w1 = int(r, 3, 5);
     const w2 = int(r, 2, w1 - 1);
-    return eq("あと いは なんますぶん ちがう?", (w1 - w2) * h, {
+    return eq("「あ」と「い」は なんますぶん ちがう?", (w1 - w2) * h, {
       k: "grid",
       items: [
         { label: "あ", w: w1, h },

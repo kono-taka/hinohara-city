@@ -171,3 +171,18 @@
 .dg-frame0 { margin: var(--mx-sp-3) 0; max-width: 520px; }
 .dg-frame0-pts { margin: 10px 0 0; padding-left: 22px; }
 .dg-frame0-pts li { margin: 2px 0; }
+
+/* ---------- タッチで こたえる(図の中を さわる) ---------- */
+.mx .mn-tap { position: relative; }
+.mx .mn-tap svg { overflow: visible; }
+.mx .fg-tap { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.mx .fg-tap .fg-hit { fill: var(--mx-subj-soft); fill-opacity: 0; stroke: var(--mx-subj); stroke-width: 2.5; stroke-opacity: 0; stroke-dasharray: 6 5; transition: fill-opacity var(--mx-dur-2), stroke-opacity var(--mx-dur-2); }
+.mx .mn-tap .fg-tap .fg-hit { stroke-opacity: 0.35; }
+.mx .fg-tap:hover .fg-hit, .mx .fg-tap:focus-visible .fg-hit { fill-opacity: 1; stroke-opacity: 1; }
+.mx .fg-tap:focus-visible .fg-hit { stroke-dasharray: none; stroke-width: 3.5; }
+.mx .fg-tap:active { transform-box: fill-box; transform-origin: center; transform: scale(0.97); }
+.mx .fg-tap.on .fg-hit { fill-opacity: 1; stroke-opacity: 1; stroke-dasharray: none; stroke-width: 3.5; }
+.mx .fg-tap.on.ok .fg-hit { fill: var(--mx-good-soft); stroke: var(--mx-good); }
+.mx .fg-tap.on.ng .fg-hit { fill: var(--mx-retry-soft); stroke: var(--mx-retry); }
+.mx .mn-tap-cap { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
+@media (prefers-reduced-motion: reduce) { .mx .fg-tap:active { transform: none; } }

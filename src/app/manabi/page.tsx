@@ -43,7 +43,7 @@ export default function ManabiHome() {
               <span><em>どこでも</em> ひらける。</span>
             </h1>
             <p className="mx-in" style={{ ["--i" as string]: 2 }}>
-              日野原市がつくる、だれでも無料で学べるWeb教科書。さわって ためして、「なぜ?」を かんがえて、くらしと つなげて学びます。
+              日野原市がつくる、だれでも無料で学べるWeb教科書です。さわって試し、「なぜ?」を考え、くらしとつなげて学びます。
             </p>
             <div className="mx-in" style={{ ["--i" as string]: 3, display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
               <Link href="#subjects" className="mx-btn mx-s-sansu">1ねんせいを はじめる</Link>
@@ -63,7 +63,7 @@ export default function ManabiHome() {
 
       <div className="mx-wrap">
         <h2 className="mx-sec-title mx-reveal" id="subjects">1ねんせい</h2>
-        <p className="mx-sec-lead mx-reveal">7つの きょうか が ぜんぶ そろったよ。2ねんせい から 6ねんせい も じゅんばんに ふやして いきます。</p>
+        <p className="mx-sec-lead mx-reveal">7つの きょうかが ぜんぶ そろったよ。2ねんせいから 6ねんせいも、じゅんばんに ふえるよ。</p>
         <div className="mx-grid subjects">
           {courses.map((c, i) => {
             const lk = look[c.key];
@@ -102,13 +102,13 @@ export default function ManabiHome() {
         </div>
 
         <h2 className="mx-sec-title mx-reveal">まなびの すすめかた</h2>
-        <p className="mx-sec-lead mx-reveal">どの たんげんも、おなじ じゅんばんで すすみます。</p>
+        <p className="mx-sec-lead mx-reveal">どの たんげんも、おなじ じゅんばんで すすむよ。</p>
         <div className="mx-grid">
           {([
-            ["idea", "1. かんがえよう", "くらしの ばめんから、もんだいを みつける"],
-            ["play", "2. あそんで まなぶ", "さわって うごかして、じぶんで ためす"],
-            ["practice", "3. れんしゅう", "その ばで こたえあわせ。なんどでも できる"],
-            ["think", "4. なぜ? を かんがえよう", "こたえが 1つじゃない とい。ことばで せつめいする"],
+            ["idea", "1. かんがえよう", "くらしの ばめんから、もんだいを みつけよう"],
+            ["play", "2. あそんで まなぶ", "さわって うごかして、じぶんで ためそう"],
+            ["practice", "3. れんしゅう", "その ばで こたえあわせ。なんどでも できるよ"],
+            ["think", "4. なぜ? を かんがえよう", "こたえが 1つじゃない もんだいを、ことばで せつめいしよう"],
           ] as [IllustName, string, string][]).map(([ic, t, d]) => (
             <div key={t} className="mx-card mx-reveal">
               <Illust name={ic} size={56} />

@@ -141,7 +141,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "star"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "move", motion: "run", points: ["ゴールの さきを みる", "うでを まえと うしろに ふる", "ももを あげる"] }, caption: "はやく はしる こつ" },
+      { t: "diagram", d: { k: "move", motion: "run", points: ["ゴールの さきを みる", "うでを まえと うしろに ふる", "ももを あげる"] }, caption: "はやく はしる コツ" },
       { t: "key", text: "ゴールの さきを みて、まっすぐ はしる。" },
       { t: "key", text: "うでを まえと うしろに おおきく ふる。" },
       { t: "key", text: "リレーは、バトンを わたす ひとが「はい!」と こえを かける。" },
@@ -199,7 +199,7 @@ const units: Unit[] = [
         prompt: "プールで この こうどうは?",
         groups: ["あんぜん", "きけん"],
         items: [
-          { label: "じゅんび うんどう を する", g: 0 },
+          { label: "じゅんびうんどうを する", g: 0 },
           { label: "プールサイドを はしる", g: 1 },
           { label: "バディ(ふたりぐみ)で たしかめあう", g: 0 },
           { label: "ともだちを みずに おす", g: 1 },
@@ -317,7 +317,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "compare", a: { title: "うさぎ", icon: "rabbit", text: "ぴょん ぴょん かるく はやく" }, b: { title: "くま", icon: "bear", text: "のっし のっし おもく ゆっくり" } }, caption: "とくちょうを さがして なりきろう" },
       { t: "key", text: "とくちょうを さがす: うさぎは ぴょん、くまは のっし のっし。" },
-      { t: "key", text: "はやい・おそい、おおきい・ちいさい、たかい・ひくい を かえると、ようすが かわる。" },
+      { t: "key", text: "はやい・おそい、おおきい・ちいさい、たかい・ひくいを かえると、ようすが かわる。" },
       { t: "key", text: "ともだちの うごきの「いいな」を みつけて まねして みる。" },
     ],
     game: {
@@ -328,7 +328,7 @@ const units: Unit[] = [
           { icon: "rabbit", text: "うさぎに なって はねる", sec: 10 },
           { icon: "bear", text: "おおきな くまに なって あるく", sec: 10 },
           { icon: "fish", text: "さかなに なって およぐ", sec: 10 },
-          { icon: "tree", text: "かぜに ゆれる き に なる", sec: 10 },
+          { icon: "tree", text: "かぜに ゆれる 木に なる", sec: 10 },
         ],
       },
     },

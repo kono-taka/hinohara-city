@@ -92,7 +92,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         })}
 
         <section className="mx-sec mx-reveal">
-          <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={32} /></span><h2 style={{ fontSize: 22 }}>保護者・先生の方へ: 学習指導要領との対応</h2></div>
+          <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={32} /></span><h2 style={{ fontSize: 22 }}>おうちのかた・先生へ: 学習指導要領との対応</h2></div>
           <div className="mx-adult">
             <p>
               小学校学習指導要領(平成29年告示){c.csTitle}の内容に対応させています(内容は要約です。正式な文言は文部科学省の原文をご確認ください)。単元の時数は市のめやすで、合計{total}単位時間(標準授業時数{c.standardHours}単位時間)です。
