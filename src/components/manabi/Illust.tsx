@@ -494,6 +494,17 @@ export const illusts = {
       <path d="M11 18c3-1 6-1 9 0M11 24c3-1 6-1 9 0M28 18c3-1 6-1 9 0" fill="none" {...st} strokeWidth={2} />
     </g>
   ),
+  tablet: (
+    <g>
+      <rect x={7} y={6} width={34} height={36} rx={5} fill="#3a4060" {...st} />
+      <rect x={11} y={10} width={26} height={26} rx={2} fill="#dff3ff" />
+      <path d="M11 30l7-6 5 4 6-7 8 8v7H11z" fill="#9fd36b" />
+      <circle cx={21} cy={19} r={4.5} fill="#e94b3c" stroke={INK} strokeWidth={1.6} />
+      <path d="M21 14.5v9" stroke={INK} strokeWidth={1.4} />
+      <circle cx={19} cy={18} r={0.9} fill={INK} /><circle cx={23} cy={20} r={0.9} fill={INK} />
+      <circle cx={24} cy={39} r={1.4} fill="#fff" />
+    </g>
+  ),
   play: (
     <g>
       <rect x={6} y={8} width={36} height={32} rx={8} fill="#fff" {...st} />
