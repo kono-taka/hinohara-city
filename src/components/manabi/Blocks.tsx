@@ -88,7 +88,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
     else if (b.t === "photo")
       out.push(
         <figure key={i} className="mn-photo mx-reveal">
-          <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" />
+          <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
           {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
         </figure>,
       );

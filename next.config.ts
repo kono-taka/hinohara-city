@@ -15,6 +15,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   images: {
+    // 写真の教材は 90 で出す(75 だと ぼやける。たか 12/14)
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
     ],

@@ -90,7 +90,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   stages.push({ id: "intro", label: L.intro, node: (
         <section className="mx-sec mx-kids">
           <SecHead icon="idea" title={L.intro} />
-          {hook && u.intro[0]?.t !== "say" && u.intro[0]?.t !== "story" && (
+          {hook && !(u.intro[0]?.t === "say" && u.intro[0].who !== "harasensei") && u.intro[0]?.t !== "story" && (
             <div className="mn-say mn-guide">
               <span className="who"><Who name={hook.who} face={hook.face} /><small>{hook.who === "hinopon" ? "ひのぽん" : "のっぴー"}</small></span>
               <p>{bun(hook.text)}</p>
@@ -102,6 +102,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (u.steps && u.steps.length > 0) stages.push({ id: "steps", label: "やって みよう", own: true, node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="practice" title="すこしずつ やって みよう" />
+            {u.stepsLead && <Blocks blocks={u.stepsLead} />}
             <Steps id={`${c.slug}/${u.slug}`} steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check, more: st.more }))} />
           </section>
   ) });

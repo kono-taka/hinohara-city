@@ -9,7 +9,7 @@ import type { CountGroup } from "@/lib/manabi/types";
 
 /*
  * 写真の 中の ものを かぞえる(おうよう)。
- * はら先生が「〜は いくつ?」と きき、子どもは 写真の 中の ものを タッチする。タッチした ものに 1、2、3 … と 数が つく。
+ * はら先生が「〜は いくつ?」と きき(子どもへの 問いかけは はら先生の 役)、子どもは 写真の 中の ものを タッチする。タッチした ものに 1、2、3 … と 数が つく。
  * ぜんぶ 見つけたら つぎの なかまへ。さいごに「どちらが 多い?」。数え方は しばらない(タッチは しるしを つける ための もの)。
  */
 /** 数と 助数詞(ひきは 音が かわる: 1ぴき・3びき・6ぴき …) */
@@ -34,7 +34,7 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
   return (
     <figure className="pc mx-reveal">
       <div className="pc-pic" style={{ aspectRatio: `${w} / ${h}` }}>
-        <Image src={src} alt={alt} width={w} height={h} sizes="(max-width: 760px) 100vw, 720px" />
+        <Image src={src} alt={alt} width={w} height={h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
         {groups.map((gr, k) =>
           gr.spots.map((sp, i) => {
             const n = marks[k].indexOf(i);
@@ -61,7 +61,7 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
           <>
             <p className="pc-q">
               <TalkIcon key={g} id="harasensei" face="think" size={44} />
-              <span>{bun(`ほうほう、${cur.name}は ${nan(cur.unit)} ${cur.verb === "いる" ? "いる" : "ある"}かな。写真{しゃしん}の ${cur.name}を タッチして かぞえて みよう。`)}</span>
+              <span>{bun(`${cur.name}は ${nan(cur.unit)} ${cur.verb === "いる" ? "いる" : "ある"}かな。写真{しゃしん}の ${cur.name}を タッチして かぞえて みよう。`)}</span>
             </p>
             {found ? (
               <>
@@ -76,7 +76,7 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
           <>
             <p className="pc-q">
               <TalkIcon id="harasensei" face="think" size={44} />
-              <span>{bun(`${groups.map((x) => x.name).join("と ")}、どちらが 多{おお}いかな?`)}</span>
+              <span>{bun(groups.length > 2 ? `${groups.map((x) => x.name).join("、")}。どれが いちばん 多{おお}いかな?` : `${groups.map((x) => x.name).join("と ")}、どちらが 多{おお}いかな?`)}</span>
             </p>
             <div className="pc-choices">
               {groups.map((x, k) => (
@@ -88,7 +88,7 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
             ) : (
               <p className="pc-a">{bun(`もう いちど 見{み}て みよう。${groups.map((x) => `${x.name}は ${cnt(x.spots.length, x.unit)}`).join("、")}。`)}</p>
             ))}
-            {pick === big && !tie && <p className="pc-n">{bun(`${groups[big].name}の 方{ほう}が 多{おお}いね。`)}</p>}
+            {pick === big && !tie && <p className="pc-n">{bun(groups.length > 2 ? `${groups[big].name}が いちばん 多{おお}いね。` : `${groups[big].name}の 方{ほう}が 多{おお}いね。`)}</p>}
           </>
         ) : (
           <p className="pc-a">{bun("ぜんぶ かぞえられたね。")}</p>

@@ -168,6 +168,8 @@ export type PlayW =
 
 export type Exercise = {
   q: string;
+  /** 図の かわりに 見せる 写真(fig は まちがえた ときの たすけに 出る) */
+  photo?: { src: string; w: number; h: number; alt: string };
   /** こたえ(数字は半角。choices があるときは choices の中の1つ) */
   a: string;
   fig?: Figure;
@@ -271,6 +273,8 @@ export type Unit = {
   game?: { title: string; game: Game };
   /** すこしずつ やってみよう(ステップ) */
   steps?: Step[];
+  /** ステップの はじめに 出す 絵・ひとこと(なかまが 案内する) */
+  stepsLead?: Block[];
   /** 教える人へ */
   teach?: Teach;
   /** よりどころ(参考にした研究・資料) */

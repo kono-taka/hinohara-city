@@ -20,8 +20,9 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "1つずつ くばって くらべる",
         body: [
-          { t: "photo", src: "/manabi/photo/inu-ringo.webp", alt: "しばふに 子いぬが 4ひき。ぬのの 上に りんごが 3こ", w: 1400, h: 1050, caption: "いぬが いるね。りんごも あるね。どちらが 多{おお}いかな?" },
-          { t: "p", text: "かぞえなくても 分{わ}かるよ。いぬに 1こずつ りんごを くばったら…" },
+          { t: "photo", src: "/manabi/photo/inu-ringo.webp", alt: "しばふに 子いぬが 4ひき。ぬのの 上に りんごが 3こ", w: 1400, h: 1050 },
+          { t: "say", who: "harasensei", text: "いぬが いるね。りんごも あるね。どちらが 多{おお}いかな。" },
+          { t: "play", w: { k: "kubaru", who: ["dog", "dog", "dog", "dog"], item: "apple", n: 3 } },
           { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "りんごを もらえない いぬが 1ぴき。いぬの 方{ほう}が 多{おお}い" },
         ],
         check: ch("多{おお}い 方{ほう}を タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5, topIcons: ["cat"], bottomIcons: ["fish"] }, hint: "1つずつ くばって みよう。もらえない ものが いるかな。" }),
@@ -35,7 +36,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かぞえて みよう",
         body: [
-          { t: "p", text: "●は いくつ あるかな。かぞえて みよう。" },
+          { t: "say", who: "harasensei", text: "●は いくつ あるかな。かぞえて みよう。" },
           { t: "fig", fig: { k: "dots", n: 5 }, caption: "5こ" },
         ],
         check: q("●は いくつ?", 3, { fig: { k: "dots", n: 3 } }),
@@ -49,15 +50,17 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "5の まとまりで みる",
         body: [
-          { t: "p", text: "ますが 10こ ある はこを「10の わく」と いうよ。上{うえ}の だんは 5こで いっぱい。" },
-          { t: "p", text: "5と、下{した}の だんの いくつかを 見{み}ると、かぞえなくても 分{わ}かるよ。" },
-          { t: "fig", fig: { k: "tenframe", n: 7 }, caption: "5と 2で 7" },
+          { t: "photo", src: "/manabi/photo/waku-ringo6.webp", w: 1094, h: 539, alt: "ますが 10こ ある はこに、りんごが 上{うえ}の だんに 5こ、下{した}の だんに 1こ" },
+          { t: "say", who: "harasensei", text: "ますが 10こ ある はこに、りんごを 入{い}れたよ。りんごは なんこ あるかな。" },
+          { t: "fig", fig: { k: "tenframe", n: 6 }, caption: "5と 1で 6" },
+          { t: "say", who: "harasensei", text: "上{うえ}の だんは 5こで いっぱい。5と 下{した}の だんを 見{み}れば、かぞえなくても 分{わ}かるよ。" },
+          { t: "p", text: "この はこを「10の わく」と いうよ。" },
         ],
-        check: q("●は いくつ?", 6, { fig: { k: "tenframe", n: 6 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
+        check: q("きいろい ボールは なんこ?", 4, { photo: { src: "/manabi/photo/waku-kiiro4.webp", w: 1094, h: 539, alt: "10の わくに きいろい ボールが 上の だんに 4こ" }, fig: { k: "tenframe", n: 4 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
         more: [
+          q("あおい ボールは なんこ?", 8, { photo: { src: "/manabi/photo/waku-ao8.webp", w: 1094, h: 539, alt: "10の わくに あおい ボールが 上の だんに 5こ、下の だんに 3こ" }, fig: { k: "tenframe", n: 8 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
+          q("みかんは なんこ?", 7, { photo: { src: "/manabi/photo/waku-mikan7.webp", w: 1094, h: 539, alt: "10の わくに みかんが 上の だんに 5こ、下の だんに 2こ" }, fig: { k: "tenframe", n: 7 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
           q("●は いくつ?", 5, { fig: { k: "tenframe", n: 5 } }),
-          q("●は いくつ?", 8, { fig: { k: "tenframe", n: 8 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
-          q("●は いくつ?", 7, { fig: { k: "tenframe", n: 7 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
           q("●は いくつ?", 9, { fig: { k: "tenframe", n: 9 }, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" }),
         ],
       },
@@ -74,10 +77,21 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           q("●は いくつ?", 10, { fig: { k: "groups", parts: [10] } }),
         ],
       },
+      {
+        title: "ボールを かぞえよう",
+        body: [
+          { t: "say", who: "harasensei", text: "はじめの ボールの 写真{しゃしん}だよ。いろごとに かぞえて みよう。" },
+          { t: "photocount", src: "/manabi/photo/ball.webp", w: 1400, h: 1050, alt: "ゆかに あか・あお・きいろの ボールが ころがって いる", compare: true, groups: [
+            { name: "あかい ボール", unit: "こ", verb: "ある", spots: [{ x: 17.4, y: 34 }, { x: 29.3, y: 49 }, { x: 18.6, y: 71 }, { x: 83.5, y: 68.3 }] },
+            { name: "あおい ボール", unit: "こ", verb: "ある", spots: [{ x: 40.9, y: 27.9 }, { x: 86.1, y: 41.9 }, { x: 42.5, y: 64.5 }] },
+            { name: "きいろい ボール", unit: "こ", verb: "ある", spots: [{ x: 77.3, y: 22.9 }, { x: 62.5, y: 32 }, { x: 50.9, y: 44.2 }, { x: 68.5, y: 52.5 }, { x: 62.4, y: 77.5 }] },
+          ] },
+        ],
+      },
     ],
     teach: {
       flow: [
-        "数字はまだ使わず、ものとものを線で結ばせます。「あまったほうが多いね」と子ども自身に言わせます。",
+        "数字はまだ使わず、ものを1つずつくばらせます。「もらえないものがいるね」と子ども自身に気づかせます。",
         "数えるときは、指で1つずつ触りながら声に出させます(指と声をそろえる)。",
         "最後に言った数が「ぜんぶでいくつ」になることを、「ぜんぶでいくつだった?」ともう一度聞いて確かめます。",
         "10のわくで「5と2で7」のように、5のまとまりで見る経験をさせます。数えずに分かる気持ちよさが大切です。",

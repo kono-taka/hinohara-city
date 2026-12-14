@@ -2,6 +2,7 @@
 
 import { bun, plain } from "./bun";
 import { Fragment, useEffect, useState } from "react";
+import Image from "next/image";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
 import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
@@ -207,7 +208,7 @@ export function ExItem({
   const tap = tapFig(ex);
   const numeric = /^[0-9]+$/.test(ex.a);
   const help = s.miss > 0 && s.result !== "ok" ? helpFigure(ex) : undefined;
-  const showHelpFig = help && !(ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help));
+  const showHelpFig = help && (ex.photo || !(ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help)));
   return (
     <li
       className={`mn-ex ${s.result ?? ""} ${className}`}
@@ -228,6 +229,8 @@ export function ExItem({
             <span className="mn-kbd">(すうじキーでも えらべるよ)</span>
           </p>
         </div>
+      ) : ex.photo ? (
+        <div className="mn-fig mn-ex-photo"><Image src={ex.photo.src} alt={ex.photo.alt} width={ex.photo.w} height={ex.photo.h} sizes="(max-width: 760px) 100vw, 640px" quality={90} /></div>
       ) : (
         fig && <div className="mn-fig">{fig}</div>
       )}
