@@ -26,10 +26,10 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         check: ch("多{おお}い 方{ほう}を タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5, topIcons: ["cat"], bottomIcons: ["fish"] }, hint: "せんで むすばれずに あまって いる 方{ほう}が 多{おお}いよ。" }),
       },
       {
-        title: "ゆびで さして かぞえる",
+        title: "かぞえて みよう",
         body: [
-          { t: "p", text: "1つ さわったら 1つ 言{い}う。「いち、に、さん」。さいごに 言{い}った 数{かず}が、ぜんぶの 数{かず}だよ。" },
-          { t: "fig", fig: { k: "dots", n: 5 }, caption: "5(ご)" },
+          { t: "p", text: "●は いくつ あるかな。かぞえて みよう。" },
+          { t: "fig", fig: { k: "dots", n: 5 }, caption: "5こ" },
         ],
         check: q("●は いくつ?", 3, { fig: { k: "dots", n: 3 } }),
       },
@@ -71,7 +71,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "まえは どっち?",
         body: [
-          { t: "p", text: "この ページでは 左{ひだり}が 前{まえ}。前{まえ}から 順番{じゅんばん}に ゆびで さそう。" },
+          { t: "p", text: "この ページでは 左{ひだり}が 前{まえ}だよ。" },
           { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
         ],
         check: ch("一番{いちばん} 前{まえ}を タッチしよう", "いぬ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
@@ -142,7 +142,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "play", w: { k: "hide", n: 6, show: 4 } },
           { t: "p", text: "これからは、かくれた ●を、はこで かこんだ 赤{あか}い ●で 書{か}くよ。見{み}えて いる ●は うすく するね。" },
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "はこの 中{なか}の 赤{あか}い ●が かくれた 2こ。6は 4と 2" },
-          { t: "say", who: "harasensei", text: "ほうほう、はこの 中{なか}の 赤{あか}い ●を ゆびで さして 数{かぞ}えよう。" },
+          { t: "say", who: "harasensei", text: "ほうほう、はこの 中{なか}の 赤{あか}い ●を 数{かぞ}えよう。" },
         ],
         check: q("ぜんぶで 7こ。みえて いるのは 5こ。かくれて いるのは なんこ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
       },

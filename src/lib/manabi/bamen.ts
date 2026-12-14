@@ -251,7 +251,7 @@ export const BAMEN: Bamen[] = [
           p("じょうろは 2つしか ありません。みんなで 1れつに ならびます。"),
           { t: "fig", fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"], mark: [2] }, caption: "まるの ついた 子{こ}は、左{ひだり}から 3ばんめ" },
         ],
-        check: q("まるの ついた 子{こ}は、左{ひだり}から なんばんめ?", 4, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl"], mark: [3] }, hint: "左{ひだり}から「1ばんめ、2ばんめ」と ゆびで さして かぞえよう。" }),
+        check: q("まるの ついた 子{こ}は、左{ひだり}から なんばんめ?", 4, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl"], mark: [3] }, hint: "左{ひだり}から「1ばんめ、2ばんめ」と かぞえよう。" }),
       },
       {
         title: "かんさつカード",
