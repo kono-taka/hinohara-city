@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Who, { charName } from "./Who";
+import PhotoCount from "./PhotoCount";
 import PicQuiz from "./PicQuiz";
 import { bun, plain } from "./bun";
 import Play from "./Play";
@@ -43,6 +44,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
         </div>,
       );
     } else if (b.t === "p") out.push(<p key={i}><Dot text={b.text} /></p>);
+    else if (b.t === "photocount") out.push(<PhotoCount key={i} src={b.src} w={b.w} h={b.h} alt={b.alt} groups={b.groups} compare={b.compare} />);
     else if (b.t === "picquiz") out.push(<PicQuiz key={i} img={b.img} w={b.w} h={b.h} alt={b.alt} spots={b.spots} />);
     else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
     else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal"><Dot text={b.text} /></div>);

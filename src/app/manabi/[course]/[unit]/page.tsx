@@ -102,9 +102,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (u.steps && u.steps.length > 0) stages.push({ id: "steps", label: "やって みよう", own: true, node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="practice" title="すこしずつ やって みよう" />
-            {/* 進め方の 案内は、その 教科の さいしょの 単元だけ(毎回は いらない) */}
-            {u.no === 1 && <p className="mn-lead">{bun("1つずつ すすもう。わからなく なったら、まえの ステップに もどって いいよ。")}</p>}
-            <Steps id={`${c.slug}/${u.slug}`} steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check }))} />
+            <Steps id={`${c.slug}/${u.slug}`} steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check, more: st.more }))} />
           </section>
   ) });
   stages.push({ id: "learn", label: u.steps?.length ? "まとめ" : L.learn, node: (

@@ -251,7 +251,7 @@ export const BAMEN: Bamen[] = [
           p("じょうろは 2つしか ありません。みんなで 1れつに ならびます。"),
           { t: "fig", fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"], mark: [2] }, caption: "まるの ついた 子{こ}は、左{ひだり}から 3ばんめ" },
         ],
-        check: q("まるの ついた 子{こ}は、左{ひだり}から なんばんめ?", 4, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl"], mark: [3] }, hint: "左{ひだり}から「1ばんめ、2ばんめ」と ゆびで さして かぞえよう。" }),
+        check: q("まるの ついた 子{こ}は、左{ひだり}から なんばんめ?", 4, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl"], mark: [3] }, hint: "左{ひだり}から「1ばんめ、2ばんめ」と かぞえよう。" }),
       },
       {
         title: "かんさつカード",
@@ -648,7 +648,7 @@ export const BAMEN: Bamen[] = [
         tags: ["sansu1:A2a", "sansu1:A2c"],
         units: ["sansu1/hikizan-1"],
         body: [p("のっぴーは くやしくて たまりません。おばあちゃんとの ちがいを しらべます。"), { t: "eq", text: "8 - 6 = 2" }, p("あと 2まい とれば、おばあちゃんと 同{おな}じだった。"), { t: "say", who: "noppy", face: "proud", text: "つぎは まけないぞ。" }],
-        check: q("おばあちゃんは 8まい。ひのぽんは 4まい。ちがいは なんまい?", 4, { fig: { k: "match", top: 8, bottom: 4, topIcons: ["fuda"], bottomIcons: ["fuda"] }, hint: "1まいずつ むすぶと、なんまい あまるかな。" }),
+        check: q("おばあちゃんは 8まい。ひのぽんは 4まい。ちがいは なんまい?", 4, { fig: { k: "match", top: 8, bottom: 4, topIcons: ["fuda"], bottomIcons: ["fuda"] }, hint: "1まいずつ ならべると、なんまい あまるかな。" }),
       },
       {
         title: "どうじに てが でた",

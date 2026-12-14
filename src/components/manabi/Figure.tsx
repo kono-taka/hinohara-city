@@ -162,13 +162,18 @@ function Take({ n, minus, icon }: { n: number; minus: number; icon?: IllustName 
  * (「絵が ●に なる」と「●を むすぶ」の 2つを いっぺんに させない)。
  */
 function Match({ top, bottom, topIcons, bottomIcons, pick }: { top: number; bottom: number; topIcons?: IllustName[]; bottomIcons?: IllustName[]; pick?: Pick }) {
+  // 線で むすばない。1つずつ くばった ように、下の ものを 上の すぐ 下に おく。
+  // 相手が いない ものは 点線の 丸で かこむ(「もらえない」「あまった」が 見える)
   const pic = !!(topIcons?.length || bottomIcons?.length);
   const s = pic ? 52 : S;
   const n = Math.max(top, bottom);
   const w = n * s + 8;
-  const h = s * 3;
+  const gap = pic ? 6 : 10;
+  const h = s * 2 + gap + 4;
   const r = pic ? s / 2 - 4 : R;
   const cx = (i: number) => 4 + s / 2 + i * s;
+  const yT = s / 2 + 2, yB = s * 1.5 + gap + 2;
+  const pair = Math.min(top, bottom);
   const item = (icons: IllustName[] | undefined, i: number, cy: number, fill: string, key: string) =>
     icons?.length ? (
       <IllustAt key={key} name={icons[i % icons.length]} x={cx(i) - r} y={cy - r} size={r * 2} />
@@ -176,15 +181,19 @@ function Match({ top, bottom, topIcons, bottomIcons, pick }: { top: number; bott
       <circle key={key} cx={cx(i)} cy={cy} r={R} fill={fill} stroke={INK} strokeWidth={2} />
     );
   return (
-    <svg {...svgProps(w, h, `上が${top}こ、下が${bottom}こ`)}>
-      {Array.from({ length: Math.min(top, bottom) }, (_, i) => (
-        <line key={`l${i}`} x1={cx(i)} y1={s / 2 + r + 2} x2={cx(i)} y2={s * 2.5 - r - 2} stroke={pic ? INK : LINE} strokeWidth={pic ? 2.5 : 2} strokeLinecap="round" />
+    <svg {...svgProps(w, h, `上が${top}こ、下が${bottom}こ。1つずつ くばると ${top === bottom ? "ぴったり" : `${Math.abs(top - bottom)}こ ${top > bottom ? "上" : "下"}が あまる`}`)}>
+      {Array.from({ length: pair }, (_, i) => (
+        <rect key={`p${i}`} x={cx(i) - s / 2 + 3} y={2} width={s - 6} height={h - 4} rx={(s - 6) / 2} fill="#fff6d6" />
       ))}
-      <T v="うえ" pick={pick} box={[0, 0, top * s + 8, s]}>
-        {Array.from({ length: top }, (_, i) => item(topIcons, i, s / 2, C1, `t${i}`))}
+      {Array.from({ length: n - pair }, (_, j) => {
+        const i = pair + j;
+        return <circle key={`x${i}`} cx={cx(i)} cy={top > bottom ? yT : yB} r={r + 3} fill="none" stroke="#ff4d4d" strokeWidth={2} strokeDasharray="5 4" />;
+      })}
+      <T v="うえ" pick={pick} box={[0, 0, top * s + 8, s + 2]}>
+        {Array.from({ length: top }, (_, i) => item(topIcons, i, yT, C1, `t${i}`))}
       </T>
-      <T v="した" pick={pick} box={[0, s * 2, bottom * s + 8, s]}>
-        {Array.from({ length: bottom }, (_, i) => item(bottomIcons, i, s * 2.5, C2, `b${i}`))}
+      <T v="した" pick={pick} box={[0, s + gap, bottom * s + 8, s + 2]}>
+        {Array.from({ length: bottom }, (_, i) => item(bottomIcons, i, yB, C2, `b${i}`))}
       </T>
     </svg>
   );

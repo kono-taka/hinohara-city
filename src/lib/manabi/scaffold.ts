@@ -78,9 +78,9 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
   if (ex.hint) return ex.hint;
   switch (fig?.k) {
     case "parts":
-      return "はこの 中{なか}の 赤{あか}い ●(かくれて いる ぶん)を ゆびで さして かぞえて みよう。";
+      return "はこの 中{なか}の 赤{あか}い ●(かくれて いる ぶん)を かぞえて みよう。";
     case "groups":
-      return "●を はしから ぜんぶ、1つずつ ゆびで さして かぞえて みよう。";
+      return "●を ぜんぶ かぞえて みよう。";
     case "take":
       return "×が ついて いない ●だけを かぞえて みよう。";
     case "make10":
@@ -92,13 +92,13 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
     case "tens":
       return "たばは 1つで 10。たばを 10、20、30…と かぞえてから、ばらを たそう。";
     case "match":
-      return "せんで むすばれて いない ●を かぞえて みよう。";
+      return "あいてが いなくて あまって いる ●を かぞえて みよう。";
     case "line":
-      return "かずの せんを 1つずつ ゆびで たどって みよう。";
+      return "かずの せんの めもりを かぞえて みよう。";
     case "dots":
-      return "●を 1つずつ ゆびで さしながら かぞえて みよう。";
+      return "●を かぞえて みよう。";
     case "row":
-      return "まえ(ひだり)から、1つずつ ゆびで さして かぞえて みよう。";
+      return "まえ(ひだり)から かぞえて みよう。";
     case "clock":
       return "みじかい はりが「なんじ」、ながい はりが「なんぷん」だよ。";
     case "bars":
@@ -127,7 +127,7 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
     case "bargraph":
       return "1めもりが いくつかを たしかめてから、ぼうの 高{たか}さを よもう。";
     case "table":
-      return "表{ひょう}の たてと よこを ゆびで たどって よもう。";
+      return "表{ひょう}の たてと よこが まじわる ところを よもう。";
     default:
       return "もんだいを もういちど ゆっくり よんで、ものを つかって やって みよう。";
   }

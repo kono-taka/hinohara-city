@@ -4,7 +4,7 @@ import { bun, plain } from "./bun";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exercise } from "@/lib/manabi/types";
 import { markStep, useProgress, useShowAll } from "@/lib/manabi/progress";
-import { StepCheck } from "./Practice";
+import { StepChecks } from "./Practice";
 import { useFlow } from "./UnitFlow";
 
 /*
@@ -13,7 +13,7 @@ import { useFlow } from "./UnitFlow";
  * おわりの 1もんが できたら まるが つき、「つぎへ」が 光る。まるは 端末に のこり、つぎに ひらいた ときも ついて いる。
  * 上の ばんごうで、すきな ステップに もどれる。?all=1 では ぜんぶ ならべる。
  */
-export default function Steps({ steps, id, after = "まとめへ", label = "ステップ" }: { steps: { title: string; body: React.ReactNode; check?: Exercise }[]; id?: string; after?: string; /** ばんごうの 前の ことば(ばめんでは「その」) */ label?: string }) {
+export default function Steps({ steps, id, after = "まとめへ", label = "ステップ" }: { steps: { title: string; body: React.ReactNode; check?: Exercise; more?: Exercise[] }[]; id?: string; after?: string; /** ばんごうの 前の ことば(ばめんでは「その」) */ label?: string }) {
   const [now, setNow] = useState<boolean[]>(() => steps.map(() => false));
   const [cur, setCur] = useState(0);
   const all = useShowAll();
@@ -77,8 +77,8 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
           {s.check && (
             <div className="mn-step-try">
               <p className="mn-step-try-h">たしかめよう</p>
-              <StepCheck
-                ex={s.check}
+              <StepChecks
+                exs={[s.check, ...(s.more ?? [])]}
                 n={i + 1}
                 onDone={() => {
                   setNow((d) => d.map((v, k) => (k === i ? true : v)));

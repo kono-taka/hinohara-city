@@ -651,7 +651,7 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "まわりの 直線{ちょくせん}を「へん」、かどの 点{てん}を「ちょう点{てん}」と いう。" },
           { t: "fig", fig: { k: "shapes", items: ["shikaku"] } },
         ],
-        check: q("四角形{しかくけい}の ちょう点{てん}は いくつ?", 4, { fig: { k: "shapes", items: ["shikaku"] }, hint: "かどを 1つずつ ゆびで さして かぞえよう。" }),
+        check: q("四角形{しかくけい}の ちょう点{てん}は いくつ?", 4, { fig: { k: "shapes", items: ["shikaku"] }, hint: "かどを かぞえよう。" }),
       },
       {
         title: "直角{ちょっかく}",
