@@ -5,6 +5,7 @@ import { NOTE, ROWS, ROWS_DAKU, WORDS, toKata, type Word } from "@/lib/manabi/go
 import { WordArt } from "./WordArt";
 import StepNav from "./StepNav";
 import KanjiStrokes, { KanjiTrace } from "./KanjiStrokes";
+import { useRunTop } from "./useRunTop";
 import "./gojuon.css";
 
 /*
@@ -90,7 +91,7 @@ export default function Gojuon() {
 
   return (
     <div className="gj">
-      <div className="gj-tabs" role="group" aria-label="ひょうの きりかえ">
+      <div className="gj-tabs mx-run-hide" role="group" aria-label="ひょうの きりかえ">
         <button type="button" aria-pressed={!kata} onClick={() => setKata(false)}>
           ひらがな
         </button>
@@ -106,7 +107,7 @@ export default function Gojuon() {
         </button>
       </div>
 
-      <div className="gj-wrap">
+      <div className="gj-wrap mx-run-hide">
         <div>
           <p className="gj-how">
             {daku ? "「゛」(てんてん)が つくと にごる おと、「゜」(まる)が つくと「ぱ ぴ ぷ」の おとに なるよ。" : "よこの ならびは「か き く け こ」のように、おわりの おとが「あ い う え お」の じゅんに かわるよ。"}
@@ -267,10 +268,11 @@ function Practice({ kata, can }: { kata: boolean; can: boolean }) {
   const [got, setGot] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const show = (c: string) => (kata ? toKata(c) : c);
+  const top = useRunTop<HTMLDivElement>(qs);
 
   if (!qs) {
     return (
-      <section className="kj-recall gj-recall">
+      <section className="kj-recall gj-recall mx-run-hide">
         <div>
           <h2>はじめの もじ れんしゅう</h2>
           <p>えを みて、ことばの はじめの もじを えらぶよ。</p>
@@ -283,7 +285,7 @@ function Practice({ kata, can }: { kata: boolean; can: boolean }) {
   }
   const q = qs[i];
   return (
-    <div className="kj-quiz">
+    <div className="kj-quiz mx-run" ref={top}>
       <div className="kj-quiz-top">
         <span>
           {Math.min(i + 1, qs.length)} / {qs.length}
@@ -343,7 +345,7 @@ function Practice({ kata, can }: { kata: boolean; can: boolean }) {
             {qs.length}もん中 <b>{score}</b>もん せいかい
           </p>
           <div className="kj-q-after">
-            <button type="button" className="kj-go" onClick={() => { setQs(makeRound()); setI(0); setGot(null); setScore(0); }}>
+            <button type="button" className="kj-go" onClick={() => { setQs(makeRound()); setI(0); setGot(null); setScore(0); requestAnimationFrame(() => document.querySelector(".mx-run")?.scrollIntoView({ block: "start" })); }}>
               もういちど
             </button>
             <button type="button" className="kj-sub" onClick={() => setQs(null)}>

@@ -58,7 +58,7 @@ export default function KanjiBoard({ groups, grade, parts, nakama, radicals }: B
 
   return (
     <>
-      <section className="kj-recall" aria-label="おもいだす れんしゅう">
+      <section className="kj-recall mx-run-hide" aria-label="おもいだす れんしゅう">
         <div>
           <h2>おもいだす れんしゅう</h2>
           <p>{bun("言葉{ことば}の 中{なか}の 漢字{かんじ}を 思{おも}い出{だ}して 選{えら}ぶよ。まちがえた 字{じ}から 先{さき}に 出{で}るよ。")}</p>
@@ -72,7 +72,6 @@ export default function KanjiBoard({ groups, grade, parts, nakama, radicals }: B
           className="kj-go"
           onClick={() => {
             setQuiz(true);
-            requestAnimationFrame(() => document.querySelector(".kj-quiz")?.scrollIntoView({ behavior: "smooth", block: "center" }));
           }}
         >
           はじめる
@@ -80,7 +79,7 @@ export default function KanjiBoard({ groups, grade, parts, nakama, radicals }: B
       </section>
       {quiz && <KanjiQuiz all={all} grade={grade} parts={parts} mem={mem} onClose={() => setQuiz(false)} />}
 
-      <div className="kj-wrap">
+      <div className="kj-wrap mx-run-hide">
         <div>
           {groups.map((g) => (
             <section key={g.name} className="kj-group">

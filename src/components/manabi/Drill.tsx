@@ -302,7 +302,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
   if (result) {
     const tired = round >= 3;
     return (
-      <div className={`dr-run dr-end mx-s-${subj}`}>
+      <div className={`dr-run dr-end mx-run mx-s-${subj}`}>
         <CharacterAnim id="hinopon" anim="joy" size={120} label="ひのぽん よろこぶ" />
         <h2>{bun("おしまい! よく がんばったね。")}</h2>
         <ul className="dr-stats">
@@ -369,7 +369,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
   const ansText = q.kind === "calc" ? (q.op === "÷r" ? `${q.ans[0]} あまり ${q.ans[1]}` : String(q.ans[0])) : `「${q.ans}」`;
 
   return (
-    <div className={`dr-run mx-s-${subj}`}>
+    <div className={`dr-run mx-run mx-s-${subj}`}>
       <div className="dr-top">
         <div className="dr-dots" aria-label={`${Math.min(i + 1, qs.length)}もんめ`}>
           {keys.map((k) => (

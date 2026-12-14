@@ -1,4 +1,5 @@
 # 日本語の改行の点検（npm run check:wrap）。PR ごとに、スマホ幅（375px・390px）で全ページを見る。
+# まなびの1本道（npm run check:flow）も同じビルドで見る（流れの途中に、つぎへ以外の入口が出ていたら失敗）。
 # 語の途中で折れた所・早すぎる改行が新しく出たら失敗にする（既知のものは scripts/check-wrap-allow.json）。
 name: check-wrap
 on:
@@ -22,3 +23,6 @@ jobs:
           npx next start -p 3100 > /tmp/next.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://localhost:3100/sitemap.xml > /dev/null && break; sleep 1; done
       - run: npm run check:wrap -- --width 375,390 --conc 6
+      # まなびの 1本道(npm run check:flow)。全ページを「つぎへ」だけで歩き、流れの途中に入口が出ていないかを数える
+      - if: ${{ !cancelled() }}
+        run: npm run check:flow -- --conc 6
