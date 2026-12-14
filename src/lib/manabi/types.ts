@@ -89,8 +89,13 @@ export type Figure =
 
 export type ShapeKind = "sankaku" | "shikaku" | "chokaku-sankaku" | "seihoukei" | "chouhoukei" | "nitouhen" | "seisankaku" | "heikou" | "daikei" | "hishigata" | "en";
 
+/** x・y は 絵の 中の 名前の まん中(%)。w・h は わくの 大きさ(%)。ないときは 名前の 長さから 決める */
+export type Spot = { x: number; y: number; w?: number; h?: number; name: string; q?: string; a: string };
+
 export type Block =
   | { t: "p"; text: string }
+  /** 絵を しらべる: ばしょを タッチ → 「〜は なにを する ところ?」→「こたえ」で 答え。自分の ペースで すすむ(src/components/manabi/PicQuiz.tsx) */
+  | { t: "picquiz"; img: string; w: number; h: number; alt: string; spots: Spot[] }
   | { t: "fig"; fig: Figure; caption?: string }
   /** たいせつなこと(まとめ) */
   | { t: "key"; text: string }

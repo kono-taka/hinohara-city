@@ -130,6 +130,29 @@
   @keyframes dg-flow-down { from { top: 0; opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 12px); opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .mx .dg-flow-arrow .dot, .mx .dg-flow-node .ic { animation: none !important; } }
+.mx .dg-btn.dg-next { background: var(--g, #04b09b); color: #fff; font-weight: 900; padding-inline: 18px; }
+
+/* 絵を しらべる(PicQuiz) */
+.mx .pq { margin: var(--mx-sp-4) 0; }
+.mx .pq-pic { position: relative; width: 100%; border-radius: var(--mx-r-l); overflow: hidden; background: #f3f0ea; box-shadow: var(--mx-sh-1); }
+.mx .pq-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mx .pq-scroll { overflow-x: auto; border-radius: var(--mx-r-l); -webkit-overflow-scrolling: touch; }
+@media (max-width: 720px) { .mx .pq-scroll .pq-pic { width: 720px; max-width: none; } }
+.mx .pq-spot { position: absolute; transform: translate(-50%, -50%); min-width: 56px; min-height: 34px; padding: 0; border: 3px solid var(--g, #04b09b); border-radius: 999px; background: transparent; cursor: pointer; animation: pq-ring 2.4s ease-in-out infinite; }
+@keyframes pq-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(4, 176, 155, 0.45); } 50% { box-shadow: 0 0 0 6px rgba(4, 176, 155, 0); } }
+.mx .pq-spot:hover, .mx .pq-spot:focus-visible { background: rgba(4, 176, 155, 0.12); }
+.mx .pq-spot.on { background: rgba(255, 210, 63, 0.35); border-color: #ff9f1c; animation: none; }
+.mx .pq-spot.seen:not(.on) { border-style: solid; border-color: #ffd23f; animation: none; }
+.mx .pq-tip { margin: 8px 0 0; font-size: 14px; font-weight: 800; color: var(--mx-ink-2); }
+@media (prefers-reduced-motion: reduce) { .mx .pq-spot { animation: none; } }
+.mx .pq-box { margin-top: var(--mx-sp-3); padding: var(--mx-sp-4); border-radius: var(--mx-r-l); background: #fff; border: 1.5px solid var(--mx-line-soft); min-height: 140px; }
+.mx .pq-q { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 900; font-size: 18px; line-height: 1.9; }
+.mx .pq-a { margin: 12px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff6d6; font-weight: 900; font-size: 20px; line-height: 1.9; animation: mx-pop var(--mx-dur-3) var(--mx-ease-spring); }
+.mx .pq-show { margin-top: 12px; }
+.mx .pq-hint { margin: 0; font-weight: 800; color: var(--mx-ink-2); line-height: 1.9; }
+.mx .pq-count { margin: 12px 0 0; font-size: 13px; font-weight: 800; color: var(--mx-ink-2); }
+@media (prefers-reduced-motion: reduce) { .mx .pq-a { animation: none; } }
+.mx .pq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* 短歌・俳句(Uta): 右から左へ 句を たて書きで ならべ、1音=1ます。句の 長さの ちがいが そのまま 見える */
 .mx .dg-uta { display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-start; gap: 14px; padding: 18px 4px 10px; }
