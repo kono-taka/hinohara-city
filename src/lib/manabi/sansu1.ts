@@ -86,7 +86,9 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "dots", n: 5 }, caption: "5(ご)" },
       { t: "fig", fig: { k: "tenframe", n: 7 }, caption: "7(しち・なな)は 5と 2" },
       { t: "fig", fig: { k: "tenframe", n: 10 }, caption: "10(じゅう)で わくが いっぱい" },
-      { t: "key", text: "何{なに}も ない ときは 0(れい)と 言{い}う。" },
+      { t: "fig", fig: { k: "take", n: 3, minus: 3, icon: "orange" }, caption: "みかんを 3こ ぜんぶ 食{た}べたら、1こも のこって いない" },
+      { t: "fig", fig: { k: "tenframe", n: 0 }, caption: "わくに ●が 1こも ない" },
+      { t: "key", text: "1こも ない ことも 数{かず}で あらわせる。0(れい)と 書{か}くよ。" },
     ],
     practice: [
       { q: "●は いくつ?", a: "4", fig: { k: "dots", n: 4 } },
