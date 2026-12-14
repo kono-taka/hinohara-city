@@ -14,7 +14,7 @@
 .mx .mn-steps-bar, .mx .mn-q-bar { position: static; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; margin: 0 0 var(--mx-sp-4); }
 .mx .mn-steps-bar ol, .mx .mn-q-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 0 -5px; padding: 0; }
 .mx .mn-steps-bar li, .mx .mn-q-bar li { font-size: inherit; line-height: 1; }
-.mx .mn-steps-bar button, .mx .mn-q-bar button { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.mx .mn-steps-bar button, .mx .mn-q-bar button { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: var(--mx-cur-pointer, pointer); font: inherit; -webkit-tap-highlight-color: transparent; }
 .mx .mn-steps-bar button span, .mx .mn-q-bar button span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 16px; letter-spacing: 0; color: var(--mx-subj-deep); background: var(--mx-subj-soft); box-sizing: border-box; transition: background var(--mx-dur-2), color var(--mx-dur-2), transform var(--mx-dur-2) var(--mx-ease-spring); }
 .mx .mn-steps-bar li.cur button span, .mx .mn-q-bar li.cur button span { background: #fff; border: 3px solid var(--mx-subj); transform: scale(1.12); }
 .mx .mn-steps-bar li.done button span, .mx .mn-q-bar li.done button span { background: var(--mx-good); color: #fff; border-color: var(--mx-good); }
@@ -51,12 +51,12 @@
 .mx .mn-answer.num { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; }
 .mx .mn-answer.num input { caret-color: transparent; }
 .mx .mn-pad { display: grid; grid-template-columns: repeat(5, minmax(0, 56px)); gap: 8px; width: 100%; }
-.mx .mn-pad-k { --b-ink: var(--mx-ink); letter-spacing: 0; filter: none; font: inherit; font-weight: 900; font-size: 24px; min-height: 52px; padding: 0; border-radius: 16px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); box-shadow: 0 4px 0 var(--mx-edge, #d9d3c4); cursor: pointer; transition: transform var(--mx-dur-1), box-shadow var(--mx-dur-1), border-color var(--mx-dur-1); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+.mx .mn-pad-k { --b-ink: var(--mx-ink); letter-spacing: 0; filter: none; font: inherit; font-weight: 900; font-size: 24px; min-height: 52px; padding: 0; border-radius: 16px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); box-shadow: 0 4px 0 var(--mx-edge, #d9d3c4); cursor: var(--mx-cur-pointer, pointer); transition: transform var(--mx-dur-1), box-shadow var(--mx-dur-1), border-color var(--mx-dur-1); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
 .mx .mn-pad-k:hover:not(:disabled) { border-color: var(--mx-subj); }
 .mx .mn-pad-k:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge, #d9d3c4); }
-.mx .mn-pad-k:disabled { opacity: 0.45; cursor: default; }
+.mx .mn-pad-k:disabled { opacity: 0.45; cursor: var(--mx-cur, default); }
 .mx .mn-pad-k.back { grid-column: span 2; font-size: 17px; --b-ink: var(--mx-ink-2); }
-.mx .mn-answer button[type="submit"]:disabled { opacity: 0.45; cursor: default; filter: saturate(0.6); }
+.mx .mn-answer button[type="submit"]:disabled { opacity: 0.45; cursor: var(--mx-cur, default); filter: saturate(0.6); }
 
 /* ---------- よみあげ(小) ---------- */
 .mx .mn-speak { font-size: 15px; min-height: 44px; }
@@ -126,7 +126,7 @@
 .mx .mn-trail li { flex: none; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1; }
 .mx .mn-trail li + li::before { content: ""; width: 10px; height: 3px; border-radius: 2px; background: var(--mx-line); }
 .mx .mn-trail li.seen + li::before { background: var(--mx-subj); }
-.mx .mn-trail button { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 6px; border: 2px solid var(--mx-line); border-radius: 22px; background: var(--mx-surface); color: var(--mx-ink-2); font: inherit; font-size: 14px; font-weight: 900; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mx .mn-trail button { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 6px; border: 2px solid var(--mx-line); border-radius: 22px; background: var(--mx-surface); color: var(--mx-ink-2); font: inherit; font-size: 14px; font-weight: 900; white-space: nowrap; cursor: var(--mx-cur-pointer, pointer); -webkit-tap-highlight-color: transparent; }
 .mx .mn-trail button i { width: 14px; height: 14px; border-radius: 50%; background: var(--mx-line); flex: none; }
 .mx .mn-trail li.seen button i { background: var(--mx-subj); }
 .mx .mn-trail li.cur button { border-color: var(--mx-subj); color: var(--mx-ink); padding: 0 14px 0 10px; }

@@ -6,7 +6,7 @@
 /* えらぶ カード */
 .mx .dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--mx-sp-4); margin-bottom: var(--mx-sp-7); }
 .mx .dr-pick {
-  display: grid; gap: 10px; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%;
+  display: grid; gap: 10px; text-align: left; font: inherit; color: inherit; cursor: var(--mx-cur-pointer, pointer); width: 100%;
   background: #fff; border: 2px solid var(--mx-line);
   box-shadow: inset 0 -4px 0 var(--mx-line), var(--mx-sh-1);
   -webkit-tap-highlight-color: transparent;
@@ -40,7 +40,7 @@
 .mx .dr-dots .mx-chip { font-size: 12px; padding: 2px 8px; }
 .mx .dr-streak { flex: none; font-size: 13px; font-weight: 900; background: var(--mx-sun); border-radius: 14px; padding: 3px 10px; animation: mx-pop var(--mx-dur-3) var(--mx-ease-spring); }
 .mx .dr-streak b { font-size: 17px; }
-.mx .dr-close { flex: none; font: inherit; font-weight: 800; font-size: 14px; border: 0; background: var(--mx-sunken); border-radius: 16px; padding: 6px 14px; cursor: pointer; color: var(--mx-ink); }
+.mx .dr-close { flex: none; font: inherit; font-weight: 800; font-size: 14px; border: 0; background: var(--mx-sunken); border-radius: 16px; padding: 6px 14px; cursor: var(--mx-cur-pointer, pointer); color: var(--mx-ink); }
 .mx .dr-lead { text-align: center; font-weight: 900; font-size: 17px; margin: 10px 0 4px; }
 
 .mx .dr-q { position: relative; display: grid; place-items: center; min-height: 112px; }
@@ -49,7 +49,7 @@
 .mx .dr-op { color: var(--mx-ink-2); }
 .mx .dr-amari { font-size: 0.42em; font-weight: 900; color: var(--mx-ink-2); }
 .mx .dr-box {
-  min-width: var(--w, 1.9em); height: 1.35em; padding: 0 0.2em; font: inherit; color: var(--mx-ink); cursor: pointer;
+  min-width: var(--w, 1.9em); height: 1.35em; padding: 0 0.2em; font: inherit; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer);
   background: #fff; border: 3px solid var(--mx-line); border-radius: 12px; font-variant-numeric: tabular-nums;
 }
 .mx .dr-box.on { border-color: var(--mx-subj); box-shadow: 0 0 0 4px var(--mx-subj-soft); }
@@ -66,7 +66,7 @@
 /* すうじの ボタン */
 .mx .dr-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 340px; margin: 6px auto 0; }
 .mx .dr-pad button {
-  min-height: 58px; font: inherit; font-size: 28px; font-weight: 900; color: var(--mx-ink); cursor: pointer;
+  min-height: 58px; font: inherit; font-size: 28px; font-weight: 900; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer);
   background: #fff; border: 2px solid var(--mx-line); border-radius: 16px; box-shadow: inset 0 -4px 0 #dcd8ce;
   display: grid; place-items: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
   transition: transform var(--mx-dur-1) var(--mx-ease-spring);
@@ -74,7 +74,7 @@
 .mx .dr-pad button:active { transform: translateY(2px) scale(0.96); box-shadow: inset 0 -1px 0 #dcd8ce; }
 .mx .dr-pad .del { color: var(--mx-ink-2); }
 .mx .dr-pad .ok { background: var(--mx-subj); border-color: var(--mx-subj-deep); color: #fff; font-size: 17px; box-shadow: inset 0 -4px 0 var(--mx-subj-deep); }
-.mx .dr-pad .ok:disabled { opacity: 0.4; cursor: default; }
+.mx .dr-pad .ok:disabled { opacity: 0.4; cursor: var(--mx-cur, default); }
 
 /* 漢字 */
 .mx .dr-kword { text-align: center; }
@@ -84,7 +84,7 @@
 .mx .dr-blank.fill { border-style: solid; background: var(--mx-subj-soft); animation: mx-pop-in var(--mx-dur-4) var(--mx-ease-spring); }
 .mx .dr-choices { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 4px; }
 .mx .dr-choices button {
-  font: inherit; font-weight: 900; color: var(--mx-ink); cursor: pointer; background: #fff;
+  font: inherit; font-weight: 900; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer); background: #fff;
   border: 2px solid var(--mx-line); border-radius: 16px; box-shadow: inset 0 -4px 0 #dcd8ce;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   transition: transform var(--mx-dur-1) var(--mx-ease-spring), opacity var(--mx-dur-2);
@@ -95,7 +95,7 @@
 .mx .dr-choices .right { border-color: var(--mx-good); background: var(--mx-good-soft); color: var(--mx-good); opacity: 1; }
 .mx .dr-choices .wrong { border-color: var(--mx-retry); background: var(--mx-retry-soft); color: var(--mx-retry); opacity: 1; }
 .mx .dr-choices .dim { opacity: 0.35; }
-.mx .dr-choices button:disabled { cursor: default; }
+.mx .dr-choices button:disabled { cursor: var(--mx-cur, default); }
 
 /* けっか */
 .mx .dr-end { text-align: center; display: grid; justify-items: center; gap: 12px; }
@@ -127,5 +127,5 @@
 
 /* おうちのかたへ: くわしい説明は たたんでおく */
 .mx .dr-more { margin-top: 8px; }
-.mx .dr-more summary { cursor: pointer; font-weight: 700; color: var(--mx-ink-2); padding: 6px 0; }
+.mx .dr-more summary { cursor: var(--mx-cur-pointer, pointer); font-weight: 700; color: var(--mx-ink-2); padding: 6px 0; }
 .mx .dr-more[open] summary { margin-bottom: 8px; }

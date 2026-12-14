@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
 import Figure from "@/components/manabi/Figure";
-import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes } from "@/lib/manabi/design";
+import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes, cursors } from "@/lib/manabi/design";
 import MotionDemo from "./MotionDemo";
 import TapDemo from "./TapDemo";
 import NavDemo from "./NavDemo";
@@ -223,6 +223,22 @@ export default function DesignPage() {
             </tbody>
           </table>
         </div>
+
+        <span id="cursor" />
+        <H>カーソル</H>
+        <p className="mx-sec-lead">マウスで使うときのしるしです。押せるところに乗ると、白いやじるしが、きいろのゆびさしに変わります。色と形の両方が変わるので、押せる場所がひと目で分かります。まなびの中だけで使い、タッチの端末では出ません。</p>
+        <div className="mx-cur-demo">
+          {cursors.map((c) => (
+            <div key={c.key} className="mx-cur-tile" style={{ cursor: `var(${c.token})` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/manabi/cursors/${c.key}.svg`} width={64} height={64} alt="" />
+              <strong>{c.name}</strong>
+              <small>{c.use}</small>
+              <code>{c.token}</code>
+            </div>
+          ))}
+        </div>
+        <p className="mx-spec" style={{ marginTop: 12 }}>マウスをタイルに乗せると、そのカーソルになります。部品のCSSでは cursor: pointer と書かず、var(--mx-cur-pointer, pointer) を使います。当たる点は、やじるしの先・ゆびの先・えんぴつの先です(src/app/manabi/cursor.css)。絵を読めないブラウザでは、ふつうのカーソルになります。</p>
 
         <span id="nav" />
         <H>まえ・つぎ</H>
