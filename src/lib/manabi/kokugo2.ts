@@ -24,7 +24,8 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "p", text: "「ぽつ、ぽつ」は 小{ちい}さな 声{こえ}で ゆっくり。「ざあざあ」は 大{おお}きな 声{こえ}で。" },
-      { t: "diagram", d: { k: "volume", items: [{ label: "ぽつ、ぽつ", level: 1 }, { label: "ざあざあ", level: 3 }, { label: "ぴたり", level: 2 }] }, caption: "声{こえ}の 大{おお}きさを かえて みよう" },
+      { t: "say", who: "harasensei", text: "声{こえ}の 大{おお}きさを かえて みよう。" },
+      { t: "diagram", d: { k: "volume", items: [{ label: "ぽつ、ぽつ", level: 1 }, { label: "ざあざあ", level: 3 }, { label: "ぴたり", level: 2 }] } },
       { t: "key", text: "声{こえ}の 大{おお}きさ・はやさ・間{ま}を かえると、ようすが 聞{き}く 人{ひと}に つたわる。" },
       { t: "say", who: "harasensei", text: "ほうほう、「。」の あとで すこし 休{やす}むと、場面{ばめん}が かわった ことが つたわるよ。" },
     ],
@@ -243,7 +244,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "timeline", items: [{ text: "木{き}の かげから 見{み}て いる" }, { text: "しっぽで 風{かぜ}を よける" }, { text: "いっしょに 歩{ある}く" }] }, caption: "こぎつねの したこと(場面{ばめん}ごと)" },
-      { t: "p", text: "したことが かわると、気{き}もちも かわって いる。したことを 手{て}がかりに 気{き}もちを そうぞうしよう。" },
+      { t: "say", who: "harasensei", text: "したことが かわると、気{き}もちも かわって いる。したことを 手{て}がかりに 気{き}もちを そうぞうしよう。" },
       { t: "key", text: "気{き}もちは、した ことや 言{い}った ことから そうぞうする。" },
       { t: "say", who: "noppy", face: "think", text: "さいしょ、木{き}の かげに いたのは、どうしてだろう。" },
     ],

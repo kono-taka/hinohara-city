@@ -35,7 +35,8 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "beat", pattern: "ta ta ta ta" }, caption: "しんぞうの ドキドキの ように、同{おな}じ はやさで 続{つづ}く「はく」" },
-      { t: "diagram", d: { k: "move", motion: "bounce", points: ["はくに あわせて ひざで はずむ", "からだで はくを かんじる"] }, caption: "体{からだ}で はくを とろう" },
+      { t: "say", who: "harasensei", text: "体{からだ}で はくを とろう。" },
+      { t: "diagram", d: { k: "move", motion: "bounce", points: ["はくに あわせて ひざで はずむ", "からだで はくを かんじる"] } },
       { t: "key", text: "おんがくには、しんぞうの ドキドキの ような「はく」が ある。" },
       { t: "try", steps: ["おんがくに あわせて、その ばで あしぶみ", "はくに あわせて てを たたく", "はやい きょく・ゆっくりな きょくで、あるく はやさを かえる"] },
     ],
@@ -259,7 +260,7 @@ const units: Unit[] = [
     cs: ["M6", "K1"],
     aim: "曲の速さや強弱、楽器の音色の変化に気付きながら、体を動かしたり言葉で表したりして聴く。",
     intro: [
-      { t: "p", text: "おんがくを 聞{き}いて、どんな ようすが うかんだ? 言葉{ことば}や 体{からだ}で あらわして みよう。" },
+      { t: "say", who: "harasensei", text: "おんがくを 聞{き}いて、どんな ようすが うかんだ? 言葉{ことば}や 体{からだ}で あらわして みよう。" },
       { t: "fig", fig: { k: "row", items: ["note", "rabbit", "bear"] } },
     ],
     learn: [

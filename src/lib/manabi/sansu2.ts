@@ -158,7 +158,8 @@ const units: Unit[] = [
         title: "くらいを そろえて たてに 書{か}く",
         body: [
           { t: "say", who: "harasensei", text: "一の位{くらい}どうし、十の位{くらい}どうしを たてに そろえる。けいさんは 一の位{くらい}から。" },
-          { t: "play", w: { k: "hissan", a: 25, b: 32, op: "+" }, caption: "「つぎへ」を おして、1つずつ すすめて みよう" },
+          { t: "say", who: "harasensei", text: "「つぎへ」を おして、1つずつ すすめて みよう。" },
+          { t: "play", w: { k: "hissan", a: 25, b: 32, op: "+" } },
         ],
         check: q("25 + 32 =", 57, { fig: hissan(25, 32, "+") }),
       },
@@ -212,7 +213,8 @@ const units: Unit[] = [
       {
         title: "くらいを そろえて 一{いち}のくらいから",
         body: [
-          { t: "play", w: { k: "hissan", a: 48, b: 15, op: "-" }, caption: "「つぎへ」を おして、1つずつ すすめて みよう" },
+          { t: "say", who: "harasensei", text: "「つぎへ」を おして、1つずつ すすめて みよう。" },
+          { t: "play", w: { k: "hissan", a: 48, b: 15, op: "-" } },
         ],
         check: q("48 - 15 =", 33, { fig: hissan(48, 15, "-") }),
       },
@@ -282,7 +284,8 @@ const units: Unit[] = [
         title: "1mm(ミリメートル)",
         body: [
           { t: "say", who: "harasensei", text: "1cmを 10に わけた 1つぶんが 1mm。" },
-          { t: "play", w: { k: "measure", mm: 23 }, caption: "つまみを うごかして、テープの 長{なが}さを かえて みよう" },
+          { t: "say", who: "harasensei", text: "つまみを うごかして、テープの 長{なが}さを かえて みよう。" },
+          { t: "play", w: { k: "measure", mm: 23 } },
           { t: "key", text: "1cm = 10mm" },
         ],
         check: q("3cm は 何{なん}mm?", 30),
@@ -342,7 +345,8 @@ const units: Unit[] = [
     aim: "3位数の表し方(百の位)を理解し、数の大小や順序、数直線を用いた表し方を知る。10や100を単位とした数の見方ができるようにする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "どんぐりを 10こずつ ふくろに 入{い}れて、10ふくろで 1はこに したよ。はこが 2つ、ふくろが 4つ、ばらが 3こ。ぜんぶで いくつかな。" },
-      { t: "play", w: { k: "place", max: 999 }, caption: "ボタンで 243を つくって みよう" },
+      { t: "say", who: "harasensei", text: "ボタンで 243を つくって みよう。" },
+      { t: "play", w: { k: "place", max: 999 } },
     ],
     steps: [
       {
@@ -364,7 +368,7 @@ const units: Unit[] = [
         title: "数{かず}の線{せん}で 大{おお}きさを 見{み}る",
         body: [
           { t: "fig", fig: { k: "scale", from: 0, to: 1000, step: 100, every: 1, marks: [600] } },
-          { t: "p", text: "100が 10こで 1000(千{せん})。" },
+          { t: "say", who: "harasensei", text: "100が 10こで 1000(千{せん})。" },
         ],
         check: q("▲の 数{かず}は いくつ?", 700, { fig: { k: "scale", from: 0, to: 1000, step: 100, every: 1, marks: [700] }, hint: "1めもりは 100。0から 100、200…と かぞえよう。" }),
       },
@@ -731,8 +735,9 @@ const units: Unit[] = [
       {
         title: "りんごを ●に して ならべる",
         body: [
-          { t: "p", text: "りんご 1こを ● 1こに かえて、1さらぶんを 1れつに ならべると、下{した}の 図{ず}に なるよ。" },
-          { t: "play", w: { k: "array", a: 3, b: 4 }, caption: "+ と − で、1さらの 数{かず}や さらの 数{かず}を かえて みよう" },
+          { t: "say", who: "harasensei", text: "りんご 1こを ● 1こに かえて、1さらぶんを 1れつに ならべると、下{した}の 図{ず}に なるよ。" },
+          { t: "say", who: "harasensei", text: "+ と − で、1さらの 数{かず}や さらの 数{かず}を かえて みよう。" },
+          { t: "play", w: { k: "array", a: 3, b: 4 } },
         ],
         check: q("1さらに 3こずつ、4さらぶん。ぜんぶで いくつ?", 12, { fig: { k: "array", rows: 4, cols: 3 }, hint: "1れつに 3こずつ、4れつ。じゅんに かぞえよう。" }),
       },
@@ -1024,7 +1029,8 @@ const units: Unit[] = [
     aim: "具体物を同じ大きさに2つ、4つ、3つに分けた1つ分の大きさを1/2、1/4、1/3と表すことを知る。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "おりがみを 半分{はんぶん}に おったよ。おなじ 大{おお}きさに 2つに わけた 1つぶんは、どう いえば いいかな。" },
-      { t: "play", w: { k: "frac", d: 2 }, caption: "いくつに わけるかを かえて、ピースを タッチしよう" },
+      { t: "say", who: "harasensei", text: "いくつに わけるかを かえて、ピースを タッチしよう。" },
+      { t: "play", w: { k: "frac", d: 2 } },
     ],
     steps: [
       {
@@ -1100,7 +1106,7 @@ const units: Unit[] = [
         body: [
           { t: "say", who: "harasensei", text: "ほうほう、はこの たいらな ところを「面{めん}」と いう。はこには 面{めん}が 6つ ある。" },
           { t: "fig", fig: { k: "solids", items: ["hako"] } },
-          { t: "p", text: "へんは 12本{ほん}、ちょう点{てん}は 8つ。おうちの はこでも かぞえて みよう。" },
+          { t: "say", who: "harasensei", text: "へんは 12本{ほん}、ちょう点{てん}は 8つ。おうちの はこでも かぞえて みよう。" },
         ],
         check: q("はこの 面{めん}は いくつ?", 6),
       },

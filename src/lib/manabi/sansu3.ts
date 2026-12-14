@@ -62,7 +62,8 @@ const units: Unit[] = [
     aim: "乗法九九の表から、乗数が1増減したときの積の変化、交換法則、分配法則などのきまりを見つけ、0や10のかけ算にひろげる。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "九九{くく}の表{ひょう}を見{み}ていたら、おもしろいことに気{き}づいたよ。6×4と6×5、答{こた}えはいくつちがう?" },
-      { t: "play", w: { k: "array", a: 6, b: 4 }, caption: "「いくつ分{ぶん}」をふやしたり、へらしたりしてみよう" },
+      { t: "say", who: "harasensei", text: "「いくつ分{ぶん}」をふやしたり、へらしたりしてみよう。" },
+      { t: "play", w: { k: "array", a: 6, b: 4 } },
     ],
     steps: [
       {
@@ -94,7 +95,8 @@ const units: Unit[] = [
         title: "10のかけ算",
         body: [
           { t: "say", who: "harasensei", text: "3×10は、3×9=27 にもう3つたして30。10×3は、10が3つで30。" },
-          { t: "play", w: { k: "array", a: 3, b: 9, max: 10 }, caption: "いくつ分{ぶん}を10にしてみよう" },
+          { t: "say", who: "harasensei", text: "いくつ分{ぶん}を10にしてみよう。" },
+          { t: "play", w: { k: "array", a: 3, b: 9, max: 10 } },
         ],
         check: q("4×10 =", 40),
       },
@@ -175,6 +177,7 @@ const units: Unit[] = [
         title: "秒",
         body: [
           { t: "say", who: "noppy", face: "surprise", text: "50m走{そう}のタイムは9秒{びょう}! 1分{ぷん}よりずっと短{みじか}い時間{じかん}だね。" },
+          { t: "say", who: "harasensei", text: "1分{ぷん}より短{みじか}い時間{じかん}は、何{なに}ではかるのかな。" },
           { t: "key", text: "1分{ぷん}=60秒{びょう}。短{みじか}い時間{じかん}は「秒{びょう}」ではかる。" },
         ],
         check: q("1分{ぷん}20秒{びょう}は何秒{なんびょう}?", 80, { hint: "1分{ぷん}は60秒{びょう}。60+20。" }),
@@ -224,7 +227,8 @@ const units: Unit[] = [
     aim: "除法の意味(等分除・包含除)を理解し、乗法九九を用いて除数と商が1位数の除法の計算ができるようにする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "あめが12こ。3人{にん}で同{おな}じ数{かず}ずつ分{わ}けると、1人{ひとり}何{なん}こになるかな。" },
-      { t: "play", w: { k: "share", n: 12, d: 3, icon: "candy" }, caption: "「1こずつくばる」をおして、分{わ}けてみよう" },
+      { t: "say", who: "harasensei", text: "「1こずつくばる」をおして、分{わ}けてみよう。" },
+      { t: "play", w: { k: "share", n: 12, d: 3, icon: "candy" } },
     ],
     steps: [
       {
@@ -675,7 +679,8 @@ const units: Unit[] = [
     aim: "円の中心・半径・直径の意味と関係を理解し、コンパスを使って円をかく。球の中心・半径・直径を知る。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "わなげの線{せん}を、みんなが同{おな}じ遠{とお}さになるように引{ひ}きたい。どんな形{かたち}にすればいいかな。" },
-      { t: "play", w: { k: "circle" }, caption: "コンパスの開{ひら}きをかえてみよう" },
+      { t: "say", who: "harasensei", text: "コンパスの開{ひら}きをかえてみよう。" },
+      { t: "play", w: { k: "circle" } },
     ],
     steps: [
       {
@@ -753,7 +758,8 @@ const units: Unit[] = [
     aim: "端数部分を表すのに小数を用いることを知り、1/10 の位までの小数の表し方と大小、加法・減法の計算の仕方を理解する。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "すいとうの水{みず}をはかったら、1Lと、はしたが少{すこ}し。はしたは何{なん}Lといえばいいのかな。" },
-      { t: "play", w: { k: "deci", max: 20 }, caption: "0.1Lをふやしてみよう" },
+      { t: "say", who: "harasensei", text: "0.1Lをふやしてみよう。" },
+      { t: "play", w: { k: "deci", max: 20 } },
     ],
     steps: [
       {
@@ -913,7 +919,8 @@ const units: Unit[] = [
     aim: "等分した部分や端数部分の大きさを分数で表し、単位分数の幾つ分、簡単な同分母分数の加法・減法の仕方を理解する。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "1mのテープを5つに分{わ}けた1つ分{ぶん}。何{なん}mといえばいいかな。" },
-      { t: "play", w: { k: "frac", d: 5 }, caption: "いくつに分{わ}けるかをえらんで、色{いろ}をぬってみよう" },
+      { t: "say", who: "harasensei", text: "いくつに分{わ}けるかをえらんで、色{いろ}をぬってみよう。" },
+      { t: "play", w: { k: "frac", d: 5 } },
     ],
     steps: [
       {
@@ -936,6 +943,7 @@ const units: Unit[] = [
         title: "1になる分数",
         body: [
           { t: "say", who: "noppy", face: "surprise", text: "1/5 を5こ集{あつ}めたら、テープがもとの1mになった!" },
+          { t: "say", who: "harasensei", text: "5/5は、いくつと同{おな}じ大{おお}きさかな。" },
           { t: "key", text: "5/5=1" },
         ],
         check: q("1/4 が何{なん}こで1になる?", 4),

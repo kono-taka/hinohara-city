@@ -55,7 +55,7 @@ const units: Unit[] = [
     cs: ["Z1", "Z3", "ZK1"],
     aim: "絵の具を水に溶いて色水をつくり、混ぜると色が変わることを発見する。色の違いを楽しんで並べる。",
     intro: [
-      { t: "p", text: "赤{あか}と きいろを まぜると、なにいろに なるかな? よそうして みよう。" },
+      { t: "say", who: "harasensei", text: "赤{あか}と きいろを まぜると、なにいろに なるかな? よそうして みよう。" },
       { t: "fig", fig: { k: "row", items: ["water", "crayon", "flower"] } },
     ],
     learn: [
@@ -85,7 +85,7 @@ const units: Unit[] = [
     cs: ["Z1", "Z3", "ZK2"],
     aim: "身近な材料(紙コップ、石、落ち葉など)を並べたり、積んだり、つないだりして、思い付いた形を楽しむ。",
     intro: [
-      { t: "p", text: "かみコップを たくさん つむと、何{なに}が できるかな。" },
+      { t: "say", who: "harasensei", text: "かみコップを たくさん つむと、何{なに}が できるかな。" },
       { t: "fig", fig: { k: "row", items: ["leaf", "tree", "star"] } },
     ],
     learn: [

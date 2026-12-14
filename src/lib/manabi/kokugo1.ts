@@ -57,8 +57,8 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "key", text: "せなかを ぴん、足{あし}は ぺったん、本{ほん}は りょうてで 持{も}つ。" },
-      { t: "diagram", d: { k: "mouth" }, caption: "口{くち}の 形{かたち}を まねして、声{こえ}に 出{だ}して みよう" },
-      { t: "p", text: "「あ」「い」「う」「え」「お」で、口{くち}の 形{かたち}が かわるよ。かがみを 見{み}ながら 言{い}って みよう。" },
+      { t: "diagram", d: { k: "mouth" } },
+      { t: "say", who: "harasensei", text: "「あ」「い」「う」「え」「お」で、口{くち}の 形{かたち}が かわるよ。かがみを 見{み}ながら 言{い}って みよう。" },
       { t: "chars", chars: ["あ", "い", "う", "え", "お"], caption: "文字{もじ}を タッチすると 声{こえ}が でるよ" },
       { t: "diagram", d: { k: "volume", items: [{ label: "ひそひそ ごえ", level: 1 }, { label: "ふつうの こえ", level: 3 }, { label: "おおきな こえ", level: 5 }] }, caption: "となりの 人{ひと}へ・はんの みんなへ・クラスの みんなへ" },
       { t: "key", text: "相手{あいて}や 場所{ばしょ}に あわせて、声{こえ}の おおきさを かえる。" },
@@ -238,7 +238,7 @@ const units: Unit[] = [
     aim: "助詞の「は」「へ」「を」を、発音と表記の違いに気を付けて文の中で正しく使う。",
     intro: [
       { t: "story", lines: ["わたしは 学校{がっこう}へ 行{い}きます。", "本{ほん}を 読{よ}みます。"] },
-      { t: "p", text: "「わ」と 読{よ}むのに「は」と 書{か}いて いる ところが あるよ。さがして みよう。" },
+      { t: "say", who: "harasensei", text: "「わ」と 読{よ}むのに「は」と 書{か}いて いる ところが あるよ。さがして みよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "chips", parts: [{ text: "ぼく" }, { text: "は", read: "わ", hi: true }, { text: "こうえん" }, { text: "へ", read: "え", hi: true }, { text: "いって" }, { text: "どんぐり" }, { text: "を", read: "お", hi: true }, { text: "ひろった。" }] }, caption: "言葉{ことば}と 言葉{ことば}を つなぐ「は」「へ」「を」" },
@@ -555,7 +555,7 @@ const units: Unit[] = [
     intro: [
       { t: "say", who: "noppy", name: "のっぴー", text: "なつやすみに 海{うみ}へ いったよ。" },
       { t: "say", who: "hinopon", name: "ひのぽん", text: "だれと いったの? 何{なに}が たのしかったぽん?" },
-      { t: "p", text: "話{はなし}を 聞{き}いて、もっと 知{し}りたく なったら 質問{しつもん} しよう。" },
+      { t: "say", who: "harasensei", text: "話{はなし}を 聞{き}いて、もっと 知{し}りたく なったら 質問{しつもん} しよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "いつ" }, { icon: "school", text: "どこで" }, { icon: "boy", text: "だれと" }, { icon: "play", text: "なにを した" }, { icon: "heart", text: "どう おもった" }] }, caption: "話{はな}す 順番{じゅんばん}" },
@@ -592,7 +592,7 @@ const units: Unit[] = [
     cs: ["KBa", "KBb", "KBc", "KBd"],
     aim: "経験したことから書くことを選び、順序に沿って文章を書き、読み返して直す。",
     intro: [
-      { t: "p", text: "今日{きょう} あった ことで、一番{いちばん} 心{こころ}に のこって いる ことは 何{なに}?" },
+      { t: "say", who: "harasensei", text: "今日{きょう} あった ことで、一番{いちばん} 心{こころ}に のこって いる ことは 何{なに}?" },
       { t: "fig", fig: { k: "row", items: ["sun", "notebook", "pencil"] } },
     ],
     learn: [
@@ -628,7 +628,7 @@ const units: Unit[] = [
     cs: ["K3a", "K3d", "KCb"],
     aim: "昔話の読み聞かせを聞いたり読んだりして、昔から伝わる話の言い回しや面白さに親しむ。",
     intro: [
-      { t: "p", text: "「むかし むかし、あるところに …」。この はじまりを 聞{き}いた ことは ある?" },
+      { t: "say", who: "harasensei", text: "「むかし むかし、あるところに …」。この はじまりを 聞{き}いた ことは ある?" },
       { t: "fig", fig: { k: "row", items: ["onigiri", "tree", "bear"] } },
     ],
     learn: [
