@@ -20,8 +20,9 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "1つずつ くばって くらべる",
         body: [
-          { t: "p", text: "かぞえなくても、どちらが 多{おお}いか 分{わ}かるよ。犬{いぬ}に 1こずつ りんごを くばったら…" },
-          { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "りんごを もらえない 犬{いぬ}が 1ぴき。犬{いぬ}の 方{ほう}が 多{おお}い" },
+          { t: "photo", src: "/manabi/photo/inu-ringo.webp", alt: "しばふに 子いぬが 4ひき。ぬのの 上に りんごが 3こ", w: 1400, h: 1050, caption: "いぬが いるね。りんごも あるね。どちらが 多{おお}いかな?" },
+          { t: "p", text: "かぞえなくても 分{わ}かるよ。いぬに 1こずつ りんごを くばったら…" },
+          { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "りんごを もらえない いぬが 1ぴき。いぬの 方{ほう}が 多{おお}い" },
         ],
         check: ch("多{おお}い 方{ほう}を タッチしよう", "した", ["うえ", "した"], { fig: { k: "match", top: 3, bottom: 5, topIcons: ["cat"], bottomIcons: ["fish"] }, hint: "1つずつ くばって みよう。もらえない ものが いるかな。" }),
         more: [

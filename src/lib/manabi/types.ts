@@ -90,10 +90,14 @@ export type Figure =
 export type ShapeKind = "sankaku" | "shikaku" | "chokaku-sankaku" | "seihoukei" | "chouhoukei" | "nitouhen" | "seisankaku" | "heikou" | "daikei" | "hishigata" | "en";
 
 /** x・y は 絵の 中の 名前の まん中(%)。w・h は わくの 大きさ(%)。ないときは 名前の 長さから 決める */
+/** 写真で かぞえる なかま。spots は 1つずつの まん中(%) */
+export type CountGroup = { name: string; unit: string; verb: "いる" | "ある"; spots: { x: number; y: number }[] };
 export type Spot = { x: number; y: number; w?: number; h?: number; name: string; q?: string; a: string };
 
 export type Block =
   | { t: "p"; text: string }
+  /** 写真で かぞえる: はら先生が きき、写真の ものを タッチして 1、2、3 … と かぞえる。さいごに どちらが 多いか(PhotoCount.tsx) */
+  | { t: "photocount"; src: string; w: number; h: number; alt: string; groups: CountGroup[]; compare?: boolean }
   /** 絵を しらべる: ばしょを タッチ → 「〜は なにを する ところ?」→「こたえ」で 答え。自分の ペースで すすむ(src/components/manabi/PicQuiz.tsx) */
   | { t: "picquiz"; img: string; w: number; h: number; alt: string; spots: Spot[] }
   | { t: "fig"; fig: Figure; caption?: string }

@@ -90,6 +90,11 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "take", n: 3, minus: 3, icon: "orange" }, caption: "みかんを 3こ ぜんぶ 食{た}べたら、1こも のこって いない" },
       { t: "fig", fig: { k: "tenframe", n: 0 }, caption: "わくに ●が 1こも ない" },
       { t: "key", text: "1こも ない ことも 数{かず}で あらわせる。0(れい)と 書{か}くよ。" },
+      { t: "p", text: "おうよう: 庭{にわ}の 写真{しゃしん}で かぞえて みよう。" },
+      { t: "photocount", src: "/manabi/photo/inu-ringo-niwa.webp", w: 1400, h: 1050, alt: "にわで 子いぬが あそんで いる。りんごが ばらばらに おちて いる", compare: true, groups: [
+        { name: "いぬ", unit: "ひき", verb: "いる", spots: [{ x: 14.5, y: 41.3 }, { x: 40, y: 37.3 }, { x: 39.5, y: 67 }, { x: 50, y: 58.7 }, { x: 65.5, y: 48 }, { x: 84.5, y: 42.7 }] },
+        { name: "りんご", unit: "こ", verb: "ある", spots: [{ x: 23, y: 42.5 }, { x: 58, y: 43.2 }, { x: 17.3, y: 61.7 }, { x: 90.4, y: 62 }, { x: 66.1, y: 66.7 }, { x: 43.5, y: 77.7 }, { x: 80, y: 77 }, { x: 15.8, y: 84 }] },
+      ] },
     ],
     practice: [
       { q: "●は いくつ?", a: "4", fig: { k: "dots", n: 4 } },
