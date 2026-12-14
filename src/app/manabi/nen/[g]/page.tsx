@@ -104,10 +104,10 @@ export default async function GradePage({ params }: { params: Params }) {
               {scenes.map((b) => (
                 <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
                   <span className="ic"><Illust name={b.icon} size={44} /></span>
+                  {/* ひと目で 読める ように、カードは きせつと 題だけ(問いは ばめんの ページで) */}
                   <span>
                     <small>{b.kisetsu}</small>
                     <span className="t">{b.title}</span>
-                    <span className="q">{b.toi}</span>
                   </span>
                 </Link>
               ))}

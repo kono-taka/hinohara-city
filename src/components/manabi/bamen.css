@@ -57,3 +57,12 @@
   .mx .gr-mono { padding: var(--mx-sp-4); }
   .mx .mn-erabu-q { font-size: 18px; }
 }
+
+/* 学年の はじめの ものがたり: みちみちに 見えない ように 行間と すきまを たっぷり(12/14 たか) */
+.mx .gr-mono { padding: var(--mx-sp-6, 32px) var(--mx-sp-5); }
+.mx .gr-mono h2 { margin-bottom: var(--mx-sp-4); }
+.mx .gr-mono p { line-height: 2.1; margin: 0 0 var(--mx-sp-4); }
+.mx .gr-mono .mn-say { margin: var(--mx-sp-4) 0; }
+.mx .gr-mono .gr-mono-lead { margin: var(--mx-sp-5) 0 var(--mx-sp-4); }
+.mx .gr-mono .bm-list { gap: 16px; }
+.mx .gr-mono .bm-card { min-height: 92px; }
