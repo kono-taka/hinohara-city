@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
 import { DISTRICTS, PIECE_NAME, pieceOf, type MachiGift } from "@/lib/manabi/machi";
+import { cardAt } from "@/lib/manabi/nakama-card";
 import { markDone, setLast, useProgress, useShowAll } from "@/lib/manabi/progress";
 import Burst from "./Burst";
 import { CheerAnim } from "./Cheer";
 import { MachiPiece } from "./Machi";
+import NakamaCard from "./NakamaCard";
 import { bun } from "./bun";
 
 /*
@@ -22,7 +24,8 @@ import { bun } from "./bun";
 type To = { href: string; title: ReactNode };
 
 export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, map, gift }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** 学年の ちず */ map?: string; /** まちに ふえる もの */ gift?: MachiGift }) {
-  const done = !!useProgress().units[id]?.done;
+  const units = useProgress().units;
+  const done = !!units[id]?.done;
   const all = useShowAll();
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -44,6 +47,8 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
   const cheer = done || !hasPractice;
   const d = gift && DISTRICTS[gift.key];
   const showGift = !!(gift && d && done && map);
+  // この 単元で かくの「はじめ・はんぶん・ぜんぶ」に とどいたら、なかまカードを 1まい
+  const card = showGift && gift ? cardAt(gift.grade, gift.key, gift.ids.length, gift.ids.filter((x) => units[x]?.done).length) : undefined;
   return (
     <section ref={ref} className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の おしまい`}>
       <div className="mn-end-top">
@@ -72,6 +77,12 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
             <small>{d.place}に</small>
             <b>{bun(`${PIECE_NAME[pieceOf(gift.key, gift.i)]}が ふえたよ`)}</b>
           </span>
+        </Link>
+      )}
+      {card && gift && (
+        <Link className="mn-end-card" href={`/manabi/card/${gift.grade}`}>
+          <small>なかまカードを もらったよ</small>
+          <NakamaCard card={card} got isNew />
         </Link>
       )}
       {next ? (

@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { characterInner } from "@/lib/hinopon/art";
 import { DISTRICTS, SEEN_KEY, pieceOf, type District, type LandmarkKind, type PieceKind } from "@/lib/manabi/machi";
 import { useProgress } from "@/lib/manabi/progress";
+import { cardsOf } from "@/lib/manabi/nakama-card";
 import "./machi.css";
 
 /*
@@ -259,7 +261,7 @@ export function pieceArt(k: PieceKind, c: string, d: string, seed = 0): ReactNod
 }
 
 /** まんなかの たてもの。下まんなかが (0,0)、幅 56・高さ 52 くらい */
-function landmarkArt(k: LandmarkKind, x: District): ReactNode {
+export function landmarkArt(k: LandmarkKind, x: District): ReactNode {
   const s = ln(x.deep, 1.8);
   switch (k) {
     case "library":
@@ -473,6 +475,10 @@ export default function Machi({ grade, areas }: { grade: number; areas: MachiAre
   const rows = Math.ceil(areas.length / 2);
   const H = SKY + rows * (PH + GAP) + GAP;
   const got = done.size;
+  const cards = areas.flatMap((a) => {
+    const k = a.ids.filter((id) => done.has(id)).length;
+    return cardsOf(grade, a.key, a.total).map((c) => k >= c.need);
+  });
 
   return (
     <figure className="mc" id="machi">
@@ -546,6 +552,10 @@ export default function Machi({ grade, areas }: { grade: number; areas: MachiAre
           <>まちに <b>{got}</b>こ ふえたよ。</>
         )}
       </figcaption>
+      <Link href={`/manabi/card/${grade}`} className="mc-card-link">
+        <span className="t">なかまカード</span>
+        <span className="n"><b>{cards.filter(Boolean).length}</b> / {cards.length}まい</span>
+      </Link>
     </figure>
   );
 }

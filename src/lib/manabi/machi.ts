@@ -57,7 +57,7 @@ export const PIECE_NAME: Record<PieceKind, string> = {
 };
 
 /** 単元の おしまいに 出す「まちに ふえた もの」 */
-export type MachiGift = { grade: number; key: string; i: number };
+export type MachiGift = { grade: number; key: string; i: number; /** おなじ かくの 単元 ぜんぶ(カードの だんかいを 数える) */ ids: string[] };
 
 /** まちに 出た ものを 見たかの きろく(あたらしく ふえた ものを 光らせる ため) */
 export const SEEN_KEY = "manabi:machi:v1";
