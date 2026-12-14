@@ -87,7 +87,7 @@ export default function Sagasu({ src, w, h, alt, items }: { src: string; w: numb
           <>
             <p className="sg-q">
               <TalkIcon key={n} id="harasensei" face="think" size={44} />
-              <span>{bun(cur.q ?? `${cur.name}は どこかな。写真{しゃしん}の ${cur.name}を タッチしよう。`)}</span>
+              <span>{bun(cur.q ?? `${cur.name}は どこかな。見{み}つけたら タッチしよう。`)}</span>
             </p>
             {found ? (
               <>

@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { CHUMON as BASE, MAEOKI, SIZE, WAKE_STYLES, HAKKIRI } from "./gazou/chumon.mjs";
+import { CHUMON as BASE, MAEOKI, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU } from "./gazou/chumon.mjs";
 import { courses } from "../src/lib/manabi/courses";
 import { WAKES } from "../src/lib/manabi/wakes";
 
@@ -37,7 +37,7 @@ const WAKE_ORDERS = courses
         s.photo ? null : {
           id: `wake-${c.slug}-${u.slug}-${i + 1}`, yuusen: "C", page: `/manabi/${c.slug}/${u.slug}`, basho: `どこで つかう? ${i + 1}「${kanji(s.text)}」`,
           kata: "wake", style, size: "4:5",
-          prompt: `次の場面を、ひと目でわかる1まいの画像にする: 「${kanji(s.text)}」。場面の主役(人・もの)を画面の中心に大きく。日本の家・学校・まちの日常。`,
+          prompt: `次の場面を、ひと目でわかる1まいの画像にする: 「${kanji(s.text)}」。場面の主役(人・もの)を画面の中心に大きく。日本の家・学校・まちの日常。コマわりや 写真の ならべは しない(1まいの 場面)。かんばん・本の 表紙・ポスター・ふきだし・カードにも 字を 書かない。${WAKE_HOSOKU[`wake-${c.slug}-${u.slug}-${i + 1}`] ?? ""}`,
           kazu: ["場面の 文と 写真が 合って いるか", "字が 写って いないか"],
           alt: "", slot: { key: `${c.slug}/${u.slug}`, i },
         },
@@ -150,8 +150,12 @@ function wakeInsert(c, file) {
     const t = fs.readFileSync(p, "utf8");
     const at = t.indexOf(`"${c.slot.key}":`);
     if (at < 0) continue;
-    let i = at;
-    for (let n = 0; n <= c.slot.i; n++) { i = t.indexOf("{ icon:", i + 1); if (i < 0) return false; }
+    // 場面は「{ icon:」か、もう 写真が 入った「{ photo: …, icon:」で はじまる(どちらも 1つと 数える)
+    const re = /\{ (photo: "[^"]*", )?icon:/g;
+    re.lastIndex = at;
+    let m;
+    for (let n = 0; n <= c.slot.i; n++) { m = re.exec(t); if (!m) return false; }
+    const i = m.index;
     const end = t.indexOf("}", i);
     if (t.slice(i, end).includes("photo:")) { console.log(`\n${f} の その 場面には もう photo が ある`); return true; }
     fs.writeFileSync(p, `${t.slice(0, i)}{ photo: "${src}", ${t.slice(i + 2)}`);
@@ -252,10 +256,14 @@ async function batchUketoru(name) {
   const key = process.env.GEMINI_API_KEY;
   const res = await fetch(`https://generativelanguage.googleapis.com/download/v1beta/${file}:download?alt=media`, { headers: key ? { "x-goog-api-key": key } : {} });
   if (!res.ok) throw new Error(`おろせない: ${res.status}`);
-  const lines = (await res.text()).split("\n").filter(Boolean);
+  // 200まい だと 結果が 500MB を こえ、1つの 文字列に できない → 1行ずつ 読む
+  const { Readable } = await import("node:stream");
+  const readline = await import("node:readline");
+  const lines = readline.createInterface({ input: Readable.fromWeb(res.body), crlfDelay: Infinity });
   let ok = 0;
   const ng = [];
-  for (const line of lines) {
+  for await (const line of lines) {
+    if (!line.trim()) continue;
     const r = JSON.parse(line);
     const img = r.response?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
     if (!img) { ng.push(`${r.key}: ${JSON.stringify(r.error ?? r.response?.candidates?.[0]?.finishReason ?? "画像なし").slice(0, 120)}`); continue; }
