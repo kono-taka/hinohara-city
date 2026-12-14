@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /public/ort/
+
+# まなびの 画像の 候補(えらんで から public/ に 入れる)
+/gazou-inbox/
