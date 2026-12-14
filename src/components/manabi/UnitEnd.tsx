@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
+import type { CharacterId } from "@/lib/hinopon/art";
 import { DISTRICTS, PIECE_NAME, pieceOf, type MachiGift } from "@/lib/manabi/machi";
 import { cardAt } from "@/lib/manabi/nakama-card";
 import { markDone, setLast, useProgress, useShowAll } from "@/lib/manabi/progress";
@@ -23,7 +24,7 @@ import { bun } from "./bun";
  */
 type To = { href: string; title: ReactNode };
 
-export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, map, gift }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** 学年の ちず */ map?: string; /** まちに ふえる もの */ gift?: MachiGift }) {
+export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, map, gift, trouble }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** 学年の ちず */ map?: string; /** まちに ふえる もの */ gift?: MachiGift; /** はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する) */ trouble?: { who: CharacterId; text: string } }) {
   const units = useProgress().units;
   const done = !!units[id]?.done;
   const all = useShowAll();
@@ -70,6 +71,18 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
           )}
         </div>
       </div>
+      {trouble && done && (
+        <div className="mn-end-kaiketsu">
+          <span className="ic">
+            <CharacterIcon id={trouble.who} face="laugh" size={56} label="" />
+            <span className="stamp">かいけつ</span>
+          </span>
+          <p>
+            <small>はじめの こまりごと</small>
+            {bun(trouble.text)}
+          </p>
+        </div>
+      )}
       {showGift && gift && d && (
         <Link className="mn-end-gift" href={`${map}#machi`}>
           <MachiPiece k={gift.key} i={gift.i} />
