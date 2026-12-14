@@ -1,0 +1,28 @@
+/* がくねんの まち(ちずの 上の 絵。Machi.tsx) */
+.mx .mc { margin: 0 0 var(--mx-sp-4); }
+.mx .mc svg { display: block; width: 100%; height: auto; border-radius: var(--mx-r-l); box-shadow: var(--mx-sh-1); background: #e9f4d9; }
+.mx .mc text { font-family: inherit; }
+.mx .mc-area { cursor: var(--mx-cur-pointer, pointer); -webkit-tap-highlight-color: transparent; }
+.mx .mc-area:focus-visible { outline: none; }
+.mx .mc-area:focus-visible > g > rect:first-child { stroke: var(--mx-ink); stroke-width: 3; }
+.mx .mc-lm { opacity: 0.28; filter: grayscale(1); transition: opacity var(--mx-dur-3), filter var(--mx-dur-3); }
+.mx .mc-lm.on { opacity: 1; filter: none; }
+.mx .mc-p { transform-box: fill-box; transform-origin: 50% 100%; }
+.mx .mc-p.new { animation: mc-pop 900ms var(--mx-ease-spring) both, mc-glow 1.6s ease-in-out 900ms 2; }
+@keyframes mc-pop { 0% { transform: scale(0) translateY(6px); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes mc-glow { 50% { transform: translateY(-3px); } }
+.mx .mc-cap { margin-top: var(--mx-sp-2); font-size: 16px; font-weight: 700; color: var(--mx-ink-2); text-align: center; }
+.mx .mc-cap b { color: var(--mx-ink); font-size: 18px; }
+/* 単元の おしまいの「まちに ふえたよ」 */
+.mx .mn-end-gift { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--mx-sp-4); padding: 10px 16px 10px 10px; border-radius: var(--mx-r-l); background: #fff; box-shadow: var(--mx-sh-1); color: var(--mx-ink); text-decoration: none; }
+.mx .mn-end-gift .mc-piece { flex: none; background: #e9f4d9; border-radius: 18px; animation: mc-pop 900ms var(--mx-ease-spring) 300ms both; }
+.mx .mn-end-gift > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 18px; font-weight: 900; line-height: 1.6; }
+.mx .mn-end-gift b { font-weight: 900; }
+.mx .mn-end-gift small { font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
+@media (prefers-reduced-motion: reduce) {
+  .mx .mc-p.new, .mx .mn-end-gift .mc-piece { animation: none; }
+}
+.mx .mc-card-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: var(--mx-sp-3); min-height: 52px; padding: 6px 18px; border-radius: 26px; background: #fff5d9; border: 2px solid #d99a00; color: var(--mx-ink); text-decoration: none; font-weight: 900; }
+.mx .mc-card-link .t { font-size: 17px; }
+.mx .mc-card-link .n { font-size: 15px; color: #9a6b00; }
+.mx .mc-card-link b { font-size: 20px; }
