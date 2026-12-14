@@ -557,9 +557,9 @@ const units: Unit[] = [
     intro: [
       { t: "say", who: "noppy", name: "のっぴー", text: "なつやすみに 海{うみ}へ いったよ。" },
       { t: "say", who: "hinopon", name: "ひのぽん", text: "だれと いったの? 何{なに}が たのしかったぽん?" },
-      { t: "say", who: "harasensei", text: "話{はなし}を 聞{き}いて、もっと 知{し}りたく なったら 質問{しつもん} しよう。" },
     ],
     learn: [
+      { t: "say", who: "harasensei", text: "話{はなし}を 聞{き}いて、もっと 知{し}りたく なったら 質問{しつもん} しよう。" },
       { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "いつ" }, { icon: "school", text: "どこで" }, { icon: "boy", text: "だれと" }, { icon: "play", text: "なにを した" }, { icon: "heart", text: "どう おもった" }] }, caption: "話{はな}す 順番{じゅんばん}" },
       { t: "key", text: "話{はな}す ときは「いつ」「どこで」「だれと」「なにを した」「どう おもった」の じゅんに。" },
       { t: "key", text: "聞{き}く ときは、話{はな}す 人{ひと}の 方{ほう}を 見{み}て、最後{さいご}まで 聞{き}く。" },

@@ -189,8 +189,8 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "10の わくを いっぱいに する",
         body: [
-          { t: "say", who: "harasensei", text: "10の わくは、ますが 10こ。いっぱいに なったら 10だよ。" },
-          { t: "say", who: "noppy", face: "think", text: "●が 7こ 入{はい}って いるよ。いっぱいに して みよう。" },
+          { t: "say", who: "noppy", face: "think", text: "●が 7こ 入{はい}って いるよ。あと いくつ 入{はい}るのかな。" },
+          { t: "say", who: "harasensei", text: "10の わくは、ますが 10こ。あいて いる ますを タッチして、いっぱいに して みよう。" },
           { t: "play", w: { k: "fill", n: 7 } },
           { t: "key", text: "7と 3で 10。" },
         ],

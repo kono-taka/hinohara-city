@@ -620,7 +620,7 @@ const units: Unit[] = [
     aim: "約分・通分の意味を理解し、異分母分数の加法・減法の計算ができるようにする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "1/2Lと1/3Lのジュース。あわせると何{なん}L? 分母{ぶんぼ}がちがうと、どうたすの?" },
-      { t: "say", who: "harasensei", text: "分母{ぶんぼ}をそろえることができたら、たせそうだね。" },
+      { t: "say", who: "harasensei", text: "分母{ぶんぼ}をそろえることができたら、たせそうだね。そろえ方{かた}を考{かんが}えてみよう。" },
       { t: "fig", fig: { k: "frac", d: 2, n: 1 }, caption: "1/2" },
       { t: "fig", fig: { k: "frac", d: 3, n: 1 }, caption: "1/3" },
     ],

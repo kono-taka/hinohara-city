@@ -14,7 +14,7 @@ const H = (text: string, face: Hook["face"] = "happy"): Hook => ({ who: "hinopon
 export const HOOKS: Record<string, Hook> = {
   /* こくご 1ねん */
   "kokugo1/hiragana": N("「め」と「ぬ」、いつも まちがえちゃう。どこが ちがうんだろう?"),
-  "kokugo1/kotoba-atsume": H("しりとりを して いたら、つぎの ことばが 出{で}て こなく なったぽん。", "worried"),
+  "kokugo1/kotoba-atsume": N("しりとりを して いたら、つぎの ことばが 出{で}て こなく なっちゃった。", "worried"),
   "kokugo1/tokubetsu-na-oto": N("「きって」を 書{か}いたら「きて」に なっちゃった。小{ちい}さい 字{じ}って、どこに 書{か}くの?", "surprise"),
   "kokugo1/bun-wo-tsukurou": N("「いぬ」だけだと、いぬが 何{なに}を したのか わからないね。どう 言{い}えば つたわるかな。"),
   "kokugo1/kuma-to-ame": H("かさを わすれて、ぬれて かえった ことが あるぽん。", "worried"),
