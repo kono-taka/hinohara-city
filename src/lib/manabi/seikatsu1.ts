@@ -29,6 +29,7 @@ const units: Unit[] = [
     cs: ["S1", "S8"],
     aim: "学校の施設や、そこで働く人々を知り、安心して学校生活を送れるようにする。見付けたことを友達に伝える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/seikatsu-tanken.webp", w: 1200, h: 896, alt: "1ねんせいが がっこうの へやを のぞいて いる" },
       { t: "say", who: "harasensei", text: "学校{がっこう}には、どんな へやが あるかな。だれが はたらいて いるかな。" },
       { t: "fig", fig: { k: "row", items: ["school", "book", "drum", "ball"] } },
     ],
@@ -357,6 +358,7 @@ const units: Unit[] = [
     cs: ["S5", "S6"],
     aim: "冬の自然の変化や行事に気付き、こま・けん玉・おはじきなど昔からの遊びを地域の人に教わって楽しむ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/seikatsu-fuyu.webp", w: 1200, h: 896, alt: "ふゆの あさ。しもと こおり、いきが しろい こども" },
       { t: "say", who: "harasensei", text: "さむく なると、外{そと}の ようすは どう かわる?" },
       { t: "fig", fig: { k: "row", items: ["snowman", "tree", "sun"] } },
     ],
@@ -409,6 +411,7 @@ const units: Unit[] = [
     cs: ["S9", "S8"],
     aim: "入学してからの1年間をふり返り、できるようになったことや支えてくれた人に気付いて感謝し、2年生への願いをもつ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/seikatsu-dekiru.webp", w: 1200, h: 896, alt: "1ねんまえの じぶんと いまの じぶん" },
       { t: "say", who: "harasensei", text: "1ねんまえの 自分{じぶん}と 比{くら}べて、できるように なった ことは 何{なに}?" },
       { t: "fig", fig: { k: "row", items: ["boy", "girl", "star"] } },
     ],

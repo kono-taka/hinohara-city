@@ -30,6 +30,7 @@ const units: Unit[] = [
     cs: ["K1", "M6"],
     aim: "音楽に合わせて歩いたり手拍子をしたりして、拍(一定のリズムの刻み)を感じ取る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku-haku.webp", w: 1200, h: 896, alt: "きを つつく キツツキ" },
       { t: "say", who: "harasensei", text: "ほうほう、とけいの「チク タク」、歩{ある}く「トン トン」。同{おな}じ はやさで くりかえす 音{おと}が あるね。ほかにも さがして みよう。" },
       { t: "fig", fig: { k: "row", items: ["note", "drum", "run"] } },
     ],
@@ -68,6 +69,7 @@ const units: Unit[] = [
     cs: ["M3", "K2"],
     aim: "四分音符・八分音符・四分休符を「たん・たた・うん」で唱えながら、リズムを打つ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku-rizumu.webp", w: 1200, h: 896, alt: "わに なって てびょうしを する 1ねんせい" },
       { t: "say", who: "harasensei", text: "ほうほう、名前{なまえ}を 手{て}で たたいて みよう。「ひ・の・は・ら」「ひ・の・ぽ・ん」。" },
       { t: "fig", fig: { k: "row", items: ["drum", "note", "hands"] } },
     ],
@@ -189,6 +191,7 @@ const units: Unit[] = [
     cs: ["M3", "K1"],
     aim: "カスタネット・タンブリン・すず・トライアングルなどの音色の違いに気付き、たたき方を工夫する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku-gakki.webp", w: 1200, h: 896, alt: "タンブリン、カスタネット、トライアングル、すず、こだいこ" },
       { t: "say", who: "harasensei", text: "たたく ところや たたきかたを かえると、音{おと}は どう かわるかな?" },
       { t: "fig", fig: { k: "row", items: ["drum", "note"] } },
     ],
@@ -261,6 +264,7 @@ const units: Unit[] = [
     cs: ["M6", "K1"],
     aim: "曲の速さや強弱、楽器の音色の変化に気付きながら、体を動かしたり言葉で表したりして聴く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku-kansho.webp", w: 1200, h: 896, alt: "めを とじて おんがくを きく こども" },
       { t: "say", who: "harasensei", text: "おんがくを 聞{き}いて、どんな ようすが うかんだ? 言葉{ことば}や 体{からだ}で あらわして みよう。" },
       { t: "fig", fig: { k: "row", items: ["note", "rabbit", "bear"] } },
     ],

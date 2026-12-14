@@ -415,6 +415,7 @@ const units: Unit[] = [
     cs: ["A2c", "A1d"],
     aim: "1位数どうしで和が10をこえるたし算を、10のまとまりをつくる考え(加数分解・被加数分解)で計算し、確実にできるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-tashizan2.webp", w: 1200, h: 896, alt: "おさらに あめが 9こ、ちいさな おさらに あめが 4こ" },
       { t: "say", who: "harasensei", text: "9 + 4 は いくつかな。10の まとまりを 作{つく}って 考{かんが}えよう。" },
       { t: "fig", fig: { k: "groups", parts: [9, 4] } },
     ],
@@ -463,6 +464,7 @@ const units: Unit[] = [
     cs: ["A2c", "A1d"],
     aim: "十いくつから1位数をひく繰り下がりのあるひき算を、10のまとまりからひく考え(減加法・減減法)で計算し、確実にできるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-hikizan2.webp", w: 1200, h: 896, alt: "10こいりの たまごパックと、ばらの たまごが 3こ" },
       { t: "say", who: "harasensei", text: "13 - 9 は いくつかな。3から 9は ひけないね。どう する?" },
       { t: "fig", fig: { k: "tens", tens: 1, ones: 3 } },
     ],
@@ -544,6 +546,7 @@ const units: Unit[] = [
     cs: ["C2a", "C2t"],
     aim: "長い針の目もりを読み、「何時何分」の時刻を読む。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-tokei2.webp", w: 1200, h: 896, alt: "あさ、こどもたちが がっこうの もんを とおって いる" },
       { t: "say", who: "harasensei", text: "学校{がっこう}に つくのは 8じ はんより すこし 前{まえ}。何{なん}じ なんぷんかな。" },
       { t: "fig", fig: { k: "clock", h: 8, m: 25 } },
     ],
@@ -569,6 +572,7 @@ const units: Unit[] = [
     cs: ["A2b", "A2a", "A2t"],
     aim: "順番(順序数)の入った場面や、異なるものの数を比べる場面を、図に表して考え、たし算・ひき算の式に表す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-zu.webp", w: 1200, h: 896, alt: "こうていで 1れつに ならぶ 1ねんせい" },
       { t: "say", who: "harasensei", text: "子{こ}どもが 1れつに ならんで います。ゆいさんは 前{まえ}から 4ばんめ。ゆいさんの 後{うし}ろに 3にん います。みんなで 何{なん}にん?" },
       { t: "fig", fig: { k: "row", items: ["boy", "boy", "boy", "girl", "boy", "boy", "boy"], mark: [3] } },
     ],
@@ -594,6 +598,7 @@ const units: Unit[] = [
     cs: ["B1b", "B1t"],
     aim: "色板や棒を並べて形をつくったり、つくった形を分解したりして、図形の構成・分解を体験する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-katachi-zukuri.webp", w: 1200, h: 896, alt: "さんかくの いろいたを 2まい あわせて しかくを つくって いる 手" },
       { t: "say", who: "harasensei", text: "さんかくの いろいたを 並{なら}べて、いろいろな 形{かたち}を 作{つく}ろう。" },
       { t: "fig", fig: { k: "tiles", cells: [[0, 0, 0], [0, 0, 2]] }, caption: "2まいで しかく" },
     ],
@@ -618,6 +623,7 @@ const units: Unit[] = [
     cs: ["A1e", "A2c", "A2d", "C1a", "C2a", "D1a"],
     aim: "1年間の学習を振り返り、特に10の合成・分解、繰り上がり・繰り下がりの計算、時刻の読み方を確かめる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-matome.webp", w: 1200, h: 896, alt: "1ねんかんの さくひんを みて わらう こどもたち" },
       { t: "say", who: "harasensei", text: "1ねんかんで、たくさんの ことが できるように なったね。ふりかえって みよう。" },
     ],
     learn: [

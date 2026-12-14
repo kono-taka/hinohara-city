@@ -42,6 +42,7 @@ const units: Unit[] = [
     cs: ["B3", "C5"],
     aim: "気持ちのよいあいさつが、自分や周りの人の心を明るくすることに気付き、進んであいさつしようとする心情を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-aisatsu.webp", w: 1200, h: 896, alt: "ねこの みいが みまもりの おじいさんに あいさつ" },
       { t: "say", who: "harasensei", text: "ねこの みいの おはなしだよ。みいの ようすが どう かわるか、気{き}を つけて 読{よ}んで みよう。" },
       {
         t: "story",
@@ -80,6 +81,7 @@ const units: Unit[] = [
     cs: ["A2", "A1"],
     aim: "うそやごまかしをしたときの心の重さと、正直に言ったときのすっきりした気持ちを考え、素直に生活しようとする態度を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-shoujiki.webp", w: 1200, h: 896, alt: "ねむれない うさぎの ぴょん" },
       { t: "say", who: "harasensei", text: "うさぎの ぴょんの おはなしだよ。ぴょんの 気持{きも}ちを 考{かんが}えながら 読{よ}んで みよう。" },
       {
         t: "story",
@@ -117,6 +119,7 @@ const units: Unit[] = [
     cs: ["B4", "C2"],
     aim: "友達と仲よくし、助け合うことのよさに気付く。好き嫌いで人を分けない接し方を考える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-nakayoku.webp", w: 1200, h: 896, alt: "すなばで おしろを つくる ぶたの ぶう" },
       { t: "say", who: "harasensei", text: "犬{いぬ}の ころと さるの きっきは、いつも いっしょ。ある 日{ひ}、どんな ことが おきたかな。" },
       {
         t: "story",
@@ -177,6 +180,7 @@ const units: Unit[] = [
     cs: ["C1", "A3"],
     aim: "きまりや約束がなぜあるのかを考え、みんなが使う物やお金を大切にし、きまりを守ろうとする態度を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-kimari.webp", w: 1200, h: 896, alt: "ブランコの まえで まつ こどもたち" },
       { t: "say", who: "harasensei", text: "公園{こうえん}の ブランコの おはなしだよ。きまりが なかったら どう なるか、考{かんが}えながら 読{よ}んで みよう。" },
       {
         t: "story",
@@ -215,6 +219,7 @@ const units: Unit[] = [
     cs: ["B2", "C4"],
     aim: "家族や身近な人に支えられていることに気付き、感謝の気持ちをもって、家族の役に立つ喜びを知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-arigatou.webp", w: 1200, h: 896, alt: "おべんとうを あける たぬきの ぽこ" },
       { t: "say", who: "harasensei", text: "えんそくの 日{ひ}の おはなしだよ。おべんとうばこを 開{あ}けた ぽこは、何{なに}を 思{おも}ったかな。" },
       {
         t: "story",
@@ -251,6 +256,7 @@ const units: Unit[] = [
     cs: ["B1"],
     aim: "身近にいる人の困っている様子に気付き、温かい心で親切にしようとする心情を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-shinsetsu.webp", w: 1200, h: 896, alt: "てぶくろを ひろって まよう パンダの ぱんぱん" },
       { t: "say", who: "harasensei", text: "かえりみちの おはなしだよ。きみが ぱんぱんなら どう するか、考{かんが}えながら 読{よ}もう。" },
       {
         t: "story",
@@ -290,6 +296,7 @@ const units: Unit[] = [
     cs: ["A4", "A5"],
     aim: "自分の特徴やよさに気付き、自分のやるべきことに粘り強く取り組もうとする気持ちを育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-iitokoro.webp", w: 1200, h: 896, alt: "あさがおに みずを あげる カメの のろ" },
       { t: "say", who: "harasensei", text: "かけっこが にがてな、かめの のろの おはなしだよ。のろの いいところを さがしながら 読{よ}んで みよう。" },
       {
         t: "story",
@@ -329,6 +336,7 @@ const units: Unit[] = [
     cs: ["C3", "C5"],
     aim: "働くことのよさを知り、学級や学校のためにすすんで働こうとする態度を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-minna.webp", w: 1200, h: 896, alt: "はなだんに みずを やる ぶたの ぶう" },
       { t: "say", who: "harasensei", text: "ぶうは「おはな かかり」に なったよ。かかりの しごとって、だれの ためかな。" },
       {
         t: "story",
@@ -364,6 +372,7 @@ const units: Unit[] = [
     cs: ["D1", "D2"],
     aim: "生きていることのすばらしさに気付き、自分や他の生き物の命を大切にしようとする心情を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-inochi.webp", w: 1200, h: 896, alt: "あさがおの たねを てのひらに のせる うさぎ" },
       { t: "say", who: "harasensei", text: "あさがおが かれて しまった、ぴょんの おはなしだよ。かれた あとに 何{なに}が のこるかな。" },
       {
         t: "story",
@@ -436,6 +445,7 @@ const units: Unit[] = [
     cs: ["C6", "C7"],
     aim: "自分の住むまちの行事や文化に親しみ、外国の人々や文化にも関心をもつ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-machi.webp", w: 1200, h: 896, alt: "まつりで たいこを たたく こどもたち" },
       { t: "say", who: "harasensei", text: "夏{なつ}の おまつりの おはなしだよ。たいこの 音{おと}は、いつから あるのかな。" },
       {
         t: "story",
@@ -473,6 +483,7 @@ const units: Unit[] = [
     cs: ["A1", "A3"],
     aim: "よいことと悪いことを自分で考えて区別し、よいと思うことを進んで行おうとする。わがままをせず、規則正しい生活を考える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku-yoikoto.webp", w: 1200, h: 896, alt: "ゲームを もったまま まよう こども" },
       { t: "say", who: "harasensei", text: "ゲームが だいすきな、くまの くうの おはなしだよ。きみが くうなら どう するか、考{かんが}えながら 読{よ}んで みよう。" },
       {
         t: "story",

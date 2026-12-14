@@ -51,6 +51,7 @@ const units: Unit[] = [
     cs: ["K1b", "K1h", "KAc"],
     aim: "よい姿勢と口の形を意識して、はっきりした声で読んだり、あいさつしたりする。相手や場所によって声の大きさを変えられることに気付く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-ondoku.webp", w: 1200, h: 896, alt: "きょうしつで 1ねんせいが きょうかしょを もって こえに だして よんで いる" },
       { t: "say", who: "hinopon", name: "ひのぽん", text: "おはようぽん! 今日{きょう}から 1年生{ねんせい}。いっしょに 声{こえ}を 出{だ}して みよう。" },
       { t: "say", who: "harasensei", text: "ひそひそ ごえ、ふつうの 声{こえ}、大{おお}きな 声{こえ}。どんな ときに 使{つか}うかな?" },
       { t: "fig", fig: { k: "row", items: ["boy", "girl", "school"] } },
@@ -83,6 +84,7 @@ const units: Unit[] = [
     cs: ["K1c", "K3c"],
     aim: "平仮名を正しい筆順で丁寧に書き、読む。鉛筆の持ち方、書く姿勢を身に付ける。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-hiragana.webp", w: 1200, h: 896, alt: "ますめの ノートに えんぴつで 字を かこうと して いる 手もと" },
       { t: "say", who: "harasensei", text: "名前{なまえ}を かいて みよう。どんな 文字{もじ}で できて いるかな?" },
       { t: "chars", chars: ["ね", "こ"], caption: "「ねこ」は「ね」と「こ」の 2つの 文字{もじ}" },
       { t: "p", text: "「ね・こ」と 手{て}を 2かい たたけるね。文字{もじ}も 2つ。" },
@@ -195,6 +197,7 @@ const units: Unit[] = [
     cs: ["K1c"],
     aim: "長音(おかあさん)、促音(きって)、拗音(きしゃ)、撥音(みかん)の読み方と書き方を理解する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-tokubetsu.webp", w: 1200, h: 896, alt: "こうえんで こどもが ともだちを よんで いる" },
       { t: "say", who: "harasensei", text: "「きって」と「きて」。同{おな}じかな? ちがうかな? 声{こえ}に 出{だ}して 比{くら}べよう。" },
       { t: "chars", chars: ["き", "っ", "て"], caption: "小{ちい}さい「っ」は、いちど 止{と}まる 音{おと}" },
       { t: "chars", chars: ["き", "て"] },
@@ -244,6 +247,7 @@ const units: Unit[] = [
     cs: ["K1c", "K1f"],
     aim: "助詞の「は」「へ」「を」を、発音と表記の違いに気を付けて文の中で正しく使う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-hahewo.webp", w: 1200, h: 896, alt: "ランドセルの こどもが がっこうへ むかって あるいて いる" },
       { t: "story", lines: ["わたしは 学校{がっこう}へ 行{い}きます。", "本{ほん}を 読{よ}みます。"] },
       { t: "say", who: "harasensei", text: "「わ」と 読{よ}むのに「は」と 書{か}いて いる ところが あるよ。さがして みよう。" },
     ],
@@ -284,6 +288,7 @@ const units: Unit[] = [
     cs: ["K1f", "KBc"],
     aim: "「だれが(なにが)」「どうする」の組み合わせで文ができることに気付き、主語と述語のそろった文を書く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-bun.webp", w: 1200, h: 896, alt: "のはらで いぬが はしり、ねこが ねて、うさぎが はねて いる" },
       { t: "say", who: "harasensei", text: "ほうほう、いぬが どう したのかを たすと、つたわるよ。下{した}の 文{ぶん}を 読{よ}んで みよう。" },
       { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit"] } },
       { t: "p", text: "犬{いぬ}が 走{はし}る。ねこが ねる。うさぎが はねる。" },
@@ -328,6 +333,7 @@ const units: Unit[] = [
     cs: ["KCb", "KCd", "KCe", "K1h"],
     aim: "場面の様子や登場人物の行動を捉え、気持ちを具体的に想像しながら音読する。自分の経験と結び付けて感想をもつ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-kumaame.webp", w: 1200, h: 896, alt: "あめの もりで、こぐまが はっぱの かさを もって いる" },
       { t: "say", who: "harasensei", text: "雨{あめ}の 日{ひ}に、こまって いる 人{ひと}を 見{み}た ことは あるかな?" },
       { t: "fig", fig: { k: "row", items: ["bear", "umbrella", "rabbit"] } },
     ],
@@ -567,6 +573,7 @@ const units: Unit[] = [
     cs: ["KAa", "KAb", "KAc", "KAd", "KAe"],
     aim: "伝えたいことを選び、順序を考えて話す。大事なことを落とさずに聞き、質問や感想で話をつなぐ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-jungo.webp", w: 1200, h: 896, alt: "1ねんせいが ともだちに やすみの ひの ことを はなして いる" },
       { t: "say", who: "noppy", name: "のっぴー", text: "なつやすみに 海{うみ}へ いったよ。" },
       { t: "say", who: "hinopon", name: "ひのぽん", text: "だれと いったの? 何{なに}が たのしかったぽん?" },
     ],
@@ -606,6 +613,7 @@ const units: Unit[] = [
     cs: ["KBa", "KBb", "KBc", "KBd"],
     aim: "経験したことから書くことを選び、順序に沿って文章を書き、読み返して直す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-nikki.webp", w: 1200, h: 896, alt: "ゆうがた、こどもが にっきちょうに えを かいて いる" },
       { t: "say", who: "harasensei", text: "今日{きょう} あった ことで、一番{いちばん} 心{こころ}に のこって いる ことは 何{なに}?" },
       { t: "fig", fig: { k: "row", items: ["sun", "notebook", "pencil"] } },
     ],
@@ -642,6 +650,7 @@ const units: Unit[] = [
     cs: ["K3a", "K3d", "KCb"],
     aim: "昔話の読み聞かせを聞いたり読んだりして、昔から伝わる話の言い回しや面白さに親しむ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-mukashi.webp", w: 1200, h: 896, alt: "おばあさんが こどもに えほんを よみきかせて いる" },
       { t: "say", who: "harasensei", text: "「むかし むかし、あるところに …」。この はじまりを 聞{き}いた ことは ある?" },
       { t: "fig", fig: { k: "row", items: ["onigiri", "tree", "bear"] } },
     ],
@@ -681,6 +690,7 @@ const units: Unit[] = [
     cs: ["K1g"],
     aim: "丁寧な言葉と普通の言葉の違いに気付き、相手や場面に応じて使い分ける。です・ます体の文章に慣れる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-teinei.webp", w: 1200, h: 896, alt: "となりの こに ていねいに たのんで いる 1ねんせい" },
       { t: "say", who: "hinopon", name: "のっぴーに", text: "これ、かして。" },
       { t: "say", who: "hinopon", name: "はら先生{せんせい}に", text: "これを かして ください。" },
       { t: "say", who: "harasensei", text: "ほうほう、同{おな}じ ことでも、言{い}い方{かた}が ちがうね。言{い}われて うれしいのは どちらかな。" },
@@ -804,6 +814,7 @@ const units: Unit[] = [
     cs: ["K3b", "K2a"],
     aim: "早口言葉・回文・なぞなぞなど昔から親しまれている言葉遊びを楽しみ、言葉の豊かさに気付く。1年間の学びをふり返る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-hayakuchi.webp", w: 1200, h: 896, alt: "はやくちことばで わらって いる こどもたち" },
       { t: "story", lines: ["なまむぎ なまごめ なまたまご"] },
       { t: "say", who: "harasensei", text: "はやく 言{い}えるかな? むかしから ある「はやくちことば」だよ。" },
     ],
