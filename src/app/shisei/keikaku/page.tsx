@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function KeikakuPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/shisei">市政情報</a><span>›</span><span>第3次日野原市総合計画</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/shisei">市政情報</a><span>›</span><span>第3次日野原市総合計画</span>
           </div>
           <h1 className="page-title">第3次日野原市総合計画</h1>
 

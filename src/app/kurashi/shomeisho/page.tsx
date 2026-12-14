@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -78,7 +79,7 @@ export default function ShomeishoPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/kurashi">くらし・手続き</a> › 各種証明書の申請
+            <Link href="/">トップ</Link> › <a href="/kurashi">くらし・手続き</a> › 各種証明書の申請
           </nav>
           <h1 className="page-title">各種証明書の申請</h1>
 

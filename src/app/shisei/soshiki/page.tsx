@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -66,7 +67,7 @@ export default function SoshikiPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/shisei">市政情報</a> › 組織・部署案内
+            <Link href="/">トップ</Link> › <a href="/shisei">市政情報</a> › 組織・部署案内
           </nav>
           <h1 className="page-title">組織・部署案内</h1>
 

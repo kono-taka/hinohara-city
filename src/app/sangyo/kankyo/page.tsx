@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function KankyoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>環境・ゼロカーボンの推進</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>環境・ゼロカーボンの推進</span>
           </div>
           <h1 className="page-title">環境・ゼロカーボンの推進</h1>
 

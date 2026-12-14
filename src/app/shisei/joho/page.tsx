@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function JohoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/shisei">市政情報</a><span>›</span><span>情報公開・個人情報保護</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/shisei">市政情報</a><span>›</span><span>情報公開・個人情報保護</span>
           </div>
           <h1 className="page-title">情報公開・個人情報保護</h1>
 

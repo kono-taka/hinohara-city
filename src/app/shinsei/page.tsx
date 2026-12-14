@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -155,7 +156,7 @@ export default function ShinseiPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <span>オンライン申請・電子手続き</span>
           </div>
           <h1 className="page-title">オンライン申請・電子手続き</h1>

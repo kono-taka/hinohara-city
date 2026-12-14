@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -38,8 +39,8 @@ export default async function BlogPostPage({
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
-            <a href="/blog">Web担当者の奮闘ブログ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
+            <Link href="/blog">Web担当者の奮闘ブログ</Link><span>›</span>
             <span>{post.title}</span>
           </div>
 
@@ -85,7 +86,7 @@ export default async function BlogPostPage({
           </div>
 
           <p style={{ fontSize: 13 }}>
-            <a href="/blog">‹ ブログの一覧へ戻る</a>
+            <Link href="/blog">‹ ブログの一覧へ戻る</Link>
           </p>
 
           <PageInfo department="情報管理課" division="Web担当" updated={formatReiwa(post.date)} />

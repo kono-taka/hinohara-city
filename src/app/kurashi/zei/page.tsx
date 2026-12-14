@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function ZeiPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/kurashi">くらし・手続き</a> › 市税・各種税金のご案内
+            <Link href="/">トップ</Link> › <a href="/kurashi">くらし・手続き</a> › 市税・各種税金のご案内
           </nav>
 
           <h1 className="page-title">市税・各種税金のご案内</h1>

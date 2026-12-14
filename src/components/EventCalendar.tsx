@@ -42,6 +42,7 @@ export default function EventCalendar({ builtOn }: { builtOn: string }) {
   const [today, setToday] = useState(builtOn);
   const [open, setOpen] = useState(false);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 端末だけで分かる値(日付・保存した設定・URL)を、読み込みのあとに反映する
     setToday(todayInJst());
     if (window.location.hash === "#kako") setOpen(true);
   }, []);

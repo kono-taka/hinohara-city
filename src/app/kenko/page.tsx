@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -18,7 +19,7 @@ export default function KenkoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>健康・福祉</span>
+            <Link href="/">トップ</Link><span>›</span><span>健康・福祉</span>
           </div>
           <h1 className="page-title">健康・福祉</h1>
 

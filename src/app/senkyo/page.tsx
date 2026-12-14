@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -35,7 +36,7 @@ export default function SenkyoPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/shisei">市政情報</a> › 選挙情報
+            <Link href="/">トップ</Link> › <a href="/shisei">市政情報</a> › 選挙情報
           </nav>
           <h1 className="page-title">選挙情報</h1>
 

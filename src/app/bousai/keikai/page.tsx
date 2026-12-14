@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -13,7 +14,7 @@ export default function KeikaiPage() {
       <SiteHeader current="/" />
       <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 16px 40px" }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><a href="/kurashi/bousai">防災・安全</a><span>›</span><span>避難情報・警戒レベル</span>
+          <Link href="/">トップ</Link><span>›</span><a href="/kurashi/bousai">防災・安全</a><span>›</span><span>避難情報・警戒レベル</span>
         </div>
         <h1 className="page-title">避難情報・警戒レベル</h1>
 

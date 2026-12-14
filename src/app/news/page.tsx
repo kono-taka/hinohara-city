@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -76,7 +77,7 @@ export default function NewsPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>お知らせ・新着情報</span>
+            <Link href="/">トップ</Link><span>›</span><span>お知らせ・新着情報</span>
           </div>
           <h1 className="page-title">お知らせ・新着情報</h1>
 

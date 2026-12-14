@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -86,7 +87,7 @@ export default function ShikakuPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/shisei">市政情報</a> › <a href="/shisei/chotatsu">入札・契約情報</a> › 競争入札参加資格申請
+            <Link href="/">トップ</Link> › <a href="/shisei">市政情報</a> › <a href="/shisei/chotatsu">入札・契約情報</a> › 競争入札参加資格申請
           </nav>
           <h1 className="page-title">競争入札参加資格申請</h1>
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -74,7 +75,7 @@ export default function KankoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>観光・移住</span>
+            <Link href="/">トップ</Link><span>›</span><span>観光・移住</span>
           </div>
           <h1 className="page-title">観光・移住</h1>
 

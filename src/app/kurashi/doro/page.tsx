@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function DoroPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/kurashi">くらし・手続き</a><span>›</span><span>道路・河川・公共交通</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/kurashi">くらし・手続き</a><span>›</span><span>道路・河川・公共交通</span>
           </div>
 
           <h1 className="page-title">道路・河川・公共交通</h1>

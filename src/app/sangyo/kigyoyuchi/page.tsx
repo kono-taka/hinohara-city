@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function KigyoyuchiPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>企業誘致・産業立地</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>企業誘致・産業立地</span>
           </div>
           <h1 className="page-title">企業誘致・産業立地</h1>
 

@@ -10,6 +10,7 @@ import { IconMapPin } from "@/components/InlineIcons";
  */
 export default function UpcomingEvents({ builtOn }: { builtOn: string }) {
   const [today, setToday] = useState(builtOn);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- 端末だけで分かる値(日付・保存した設定・URL)を、読み込みのあとに反映する
   useEffect(() => { setToday(todayInJst()); }, []);
   const { upcoming, past } = splitEvents(today, events);
   const shown = upcoming.slice(0, 4);

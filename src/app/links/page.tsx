@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageInfo from "@/components/PageInfo";
@@ -49,7 +50,7 @@ export default function LinksPage() {
       <SiteHeader />
       <div style={{ maxWidth: 980, margin: "0 auto", padding: 16 }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><span>リンク集</span>
+          <Link href="/">トップ</Link><span>›</span><span>リンク集</span>
         </div>
         <h1 className="page-title">リンク集</h1>
         <p style={{ fontSize: 13, color: "#555", lineHeight: 1.8, marginBottom: 16 }}>

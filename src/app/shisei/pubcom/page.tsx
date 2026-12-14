@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -75,7 +76,7 @@ export default function PubComPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/shisei">市政情報</a> › パブリックコメント（意見公募）
+            <Link href="/">トップ</Link> › <a href="/shisei">市政情報</a> › パブリックコメント（意見公募）
           </nav>
           <h1 className="page-title">パブリックコメント（意見公募）</h1>
 

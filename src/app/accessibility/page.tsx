@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageInfo from "@/components/PageInfo";
@@ -11,7 +12,7 @@ export default function AccessibilityPage() {
       <SiteHeader />
       <div style={{ maxWidth: 980, margin: "0 auto", padding: 16 }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><span>アクセシビリティ方針</span>
+          <Link href="/">トップ</Link><span>›</span><span>アクセシビリティ方針</span>
         </div>
         <h1 className="page-title">アクセシビリティ方針</h1>
         <div className="content-box">

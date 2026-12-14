@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -140,7 +141,7 @@ export default function FaqPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>よくあるご質問</span>
+            <Link href="/">トップ</Link><span>›</span><span>よくあるご質問</span>
           </div>
           <h1 className="page-title">よくあるご質問（FAQ）</h1>
 

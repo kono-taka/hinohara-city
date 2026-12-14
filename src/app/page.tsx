@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -251,7 +252,7 @@ export default function Home() {
           </div>
 
           {/* Web担当者の奮闘ブログ（最新記事） */}
-          <a
+          <Link
             href="/blog"
             style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", margin: "12px 0 16px", padding: "10px 14px", textDecoration: "none", color: "inherit", background: "linear-gradient(135deg, #eaf3ef 0%, #f5faf7 100%)", border: "1px solid var(--border-light)", borderLeft: "4px solid #1a6e5a", borderRadius: 3 }}
           >
@@ -261,7 +262,7 @@ export default function Home() {
               <strong style={{ color: "var(--link-color)" }}>{latestPost.title}</strong>
             </span>
             <span style={{ fontSize: 12, color: "var(--link-color)", whiteSpace: "nowrap" }}>ブログを読む &gt;&gt;</span>
-          </a>
+          </Link>
 
           {/* ⑥ お知らせ */}
           <div className="section-title">
@@ -323,7 +324,7 @@ export default function Home() {
               <div style={{ fontSize: 12, fontWeight: "bold", color: "#a07000", marginBottom: 2 }}>日野原市マスコットキャラクター</div>
               <div style={{ fontSize: 15, fontWeight: "bold", color: "#333", marginBottom: 2 }}>ひのぽん</div>
               <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6 }}>ぽんなわびわの妖精だぽん！日野原市の魅力をみんなに届けるぽん！</div>
-              <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6, marginTop: 2 }}>Web学習教材「<a href="/manabi" style={{ color: "var(--link-color)" }}>まなびのはらっぱ</a>」では、ひのぽんが学習の案内役をしています。</div>
+              <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6, marginTop: 2 }}>Web学習教材「<Link href="/manabi" style={{ color: "var(--link-color)" }}>まなびのはらっぱ</Link>」では、ひのぽんが学習の案内役をしています。</div>
             </div>
             <a href="/shisei/mascot" style={{ flexShrink: 0, fontSize: 12, color: "var(--city-primary)", fontWeight: "bold", border: "1px solid var(--city-primary)", padding: "5px 12px", borderRadius: 2, whiteSpace: "nowrap" }}>
               ひのぽんを知る ▶

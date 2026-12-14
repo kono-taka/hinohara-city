@@ -54,6 +54,7 @@ export default function SiteHeader({ current }: { current?: string }) {
   const [dismissedMap, setDismissedMap] = useState<Record<string, number>>({});
   // 掲載期間の判定は表示する端末の日付で行う（読み込み後に確定）
   const [alertsReady, setAlertsReady] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- 端末だけで分かる値(日付・保存した設定・URL)を、読み込みのあとに反映する
   useEffect(() => { setAlertsReady(true); }, []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -68,6 +69,7 @@ export default function SiteHeader({ current }: { current?: string }) {
   useEffect(() => {
     const fs = localStorage.getItem("hc-fontsize") as FontSize | null;
     const fg = localStorage.getItem("hc-furigana") === "1";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 端末だけで分かる値(日付・保存した設定・URL)を、読み込みのあとに反映する
     if (fs) setFontSize(fs);
     if (fg) setFurigana(true);
   }, []);
@@ -84,6 +86,7 @@ export default function SiteHeader({ current }: { current?: string }) {
       for (const [id, ts] of Object.entries(map)) {
         if (now - ts < ALERT_DISMISS_TTL) valid[id] = ts;
       }
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 端末だけで分かる値(日付・保存した設定・URL)を、読み込みのあとに反映する
       setDismissedMap(valid);
       localStorage.setItem(ALERT_DISMISS_KEY, JSON.stringify(valid));
     } catch { /* ignore */ }
@@ -212,6 +215,7 @@ export default function SiteHeader({ current }: { current?: string }) {
       {alertsReady && ALERTS.filter(a => {
         if (!isNoticeActive(a.until)) return false;
         const ts = dismissedMap[a.id];
+        // eslint-disable-next-line react-hooks/purity -- 表示は読み込み後(alertsReady)だけなので、端末の時刻で判定してよい
         return !ts || Date.now() - ts >= ALERT_DISMISS_TTL;
       }).map(alert => (
         <div key={alert.id} className={`alert-bar alert-bar-${alert.level}`}>

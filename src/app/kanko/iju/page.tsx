@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -34,7 +35,7 @@ export default function IjuPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/kanko">観光・移住</a><span>›</span><span>移住・定住支援</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/kanko">観光・移住</a><span>›</span><span>移住・定住支援</span>
           </div>
           <h1 className="page-title">移住・定住支援</h1>
 

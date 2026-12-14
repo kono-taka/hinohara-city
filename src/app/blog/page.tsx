@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -19,7 +20,7 @@ export default function BlogIndexPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>Web担当者の奮闘ブログ</span>
+            <Link href="/">トップ</Link><span>›</span><span>Web担当者の奮闘ブログ</span>
           </div>
           <h1 className="page-title">日野原市役所Web担当者の奮闘ブログ</h1>
 

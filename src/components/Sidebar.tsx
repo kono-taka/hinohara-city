@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SectionSidebarNav from "./SectionSidebarNav";
 import WebTantoAvatar from "./WebTantoAvatar";
 import { posts, formatDate } from "@/app/blog/posts";
@@ -69,13 +70,13 @@ export default function Sidebar() {
       {/* Web担当者の奮闘ブログ */}
       <div className="sidebar-box">
         <div className="sidebar-title">Web担当者の奮闘ブログ</div>
-        <a href="/blog" style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", textDecoration: "none", color: "inherit" }}>
+        <Link href="/blog" style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", textDecoration: "none", color: "inherit" }}>
           <WebTantoAvatar size={52} />
           <span style={{ fontSize: 12, lineHeight: 1.6, minWidth: 0 }}>
             <small style={{ display: "block", color: "#666" }}>最新記事　{formatDate(latest.date)}</small>
             <strong style={{ color: "var(--link-color)" }}>{latest.title}</strong>
           </span>
-        </a>
+        </Link>
       </div>
 
       {/* 行政キャンペーン */}

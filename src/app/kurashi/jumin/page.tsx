@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function JuminPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/kurashi">くらし・手続き</a> › 住民登録・戸籍・マイナンバー
+            <Link href="/">トップ</Link> › <a href="/kurashi">くらし・手続き</a> › 住民登録・戸籍・マイナンバー
           </nav>
 
           <h1 className="page-title">住民登録・戸籍・マイナンバー</h1>

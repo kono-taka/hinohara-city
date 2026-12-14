@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageInfo from "@/components/PageInfo";
@@ -44,7 +45,7 @@ export default function InquiryPage() {
       <SiteHeader />
       <div style={{ maxWidth: 980, margin: "0 auto", padding: 16 }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><span>お問い合わせ</span>
+          <Link href="/">トップ</Link><span>›</span><span>お問い合わせ</span>
         </div>
         <h1 className="page-title">お問い合わせ</h1>
 
@@ -96,9 +97,9 @@ export default function InquiryPage() {
                 お時間をいただく場合がございます（概ね5営業日以内）。<br />
                 緊急の場合はお電話（0100-88-1111）でお問い合わせください。
               </p>
-              <a href="/" style={{ display: "inline-block", background: "var(--city-primary)", color: "#fff", padding: "8px 24px", fontSize: 13, borderRadius: 2, fontWeight: "bold" }}>
+              <Link href="/" style={{ display: "inline-block", background: "var(--city-primary)", color: "#fff", padding: "8px 24px", fontSize: 13, borderRadius: 2, fontWeight: "bold" }}>
                 トップページへ戻る
-              </a>
+              </Link>
             </div>
           ) : (
             <>

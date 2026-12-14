@@ -132,7 +132,7 @@ export default function JigyoshaPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/sangyo">産業・環境</a><span>›</span>
             <span>事業者向け情報</span>
           </div>

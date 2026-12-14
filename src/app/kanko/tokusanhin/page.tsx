@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function TokusanhinPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/kanko">観光・移住</a><span>›</span><span>日野原市の特産品</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/kanko">観光・移住</a><span>›</span><span>日野原市の特産品</span>
           </div>
           <h1 className="page-title">日野原市の特産品</h1>
 
