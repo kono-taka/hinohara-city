@@ -29,7 +29,7 @@ const units: Unit[] = [
     cs: ["S1", "S8"],
     aim: "学校の施設や、そこで働く人々を知り、安心して学校生活を送れるようにする。見付けたことを友達に伝える。",
     intro: [
-      { t: "p", text: "学校{がっこう}には、どんな へやが あるかな。だれが はたらいて いるかな。" },
+      { t: "say", who: "harasensei", text: "学校{がっこう}には、どんな へやが あるかな。だれが はたらいて いるかな。" },
       { t: "fig", fig: { k: "row", items: ["school", "book", "drum", "ball"] } },
     ],
     learn: [
@@ -121,7 +121,7 @@ const units: Unit[] = [
     cs: ["S7", "S8"],
     aim: "朝顔を育て、成長の様子を観察・記録する。植物も生きていることに気付き、大切に世話をする。",
     intro: [
-      { t: "p", text: "小{ちい}さな 種{たね}から、どんな ふうに そだつかな? よそうして みよう。" },
+      { t: "say", who: "harasensei", text: "小{ちい}さな 種{たね}から、どんな ふうに そだつかな? よそうして みよう。" },
       { t: "fig", fig: { k: "row", items: ["asagao", "water", "sun"] } },
     ],
     learn: [
@@ -156,7 +156,7 @@ const units: Unit[] = [
     cs: ["S5", "S6"],
     aim: "夏の自然や暮らしに親しみ、水や草花を使った遊びを工夫して楽しむ。",
     intro: [
-      { t: "p", text: "夏{なつ}に なると、まわりの ようすは どう かわるかな。" },
+      { t: "say", who: "harasensei", text: "夏{なつ}に なると、まわりの ようすは どう かわるかな。" },
       { t: "fig", fig: { k: "row", items: ["sun", "water", "bug"] } },
     ],
     learn: [
@@ -183,7 +183,7 @@ const units: Unit[] = [
     cs: ["S7"],
     aim: "身近な生き物を探して飼い、えさや住みかを考えて世話をする。生き物の命を大切にする気持ちをもつ。",
     intro: [
-      { t: "p", text: "公園{こうえん}や はらっぱには、どんな 生{い}きものが いるかな。" },
+      { t: "say", who: "harasensei", text: "公園{こうえん}や はらっぱには、どんな 生{い}きものが いるかな。" },
       { t: "fig", fig: { k: "row", items: ["bug", "fish", "rabbit"] } },
     ],
     learn: [
@@ -226,7 +226,7 @@ const units: Unit[] = [
     cs: ["S5", "S6", "S8"],
     aim: "秋の自然を見付け、木の実や落ち葉を使ったおもちゃを工夫してつくり、みんなで遊ぶ。",
     intro: [
-      { t: "p", text: "秋{あき}の 公園{こうえん}で、どんな ものが みつかるかな。" },
+      { t: "say", who: "harasensei", text: "秋{あき}の 公園{こうえん}で、どんな ものが みつかるかな。" },
       { t: "fig", fig: { k: "row", items: ["leaf", "tree", "bug"] } },
     ],
     learn: [
@@ -271,7 +271,7 @@ const units: Unit[] = [
     cs: ["S2", "S8"],
     aim: "家族がしている仕事に気付き、自分にできる仕事を決めて続ける。家族の一員としての役割を果たす。",
     intro: [
-      { t: "p", text: "おうちでは、だれが どんな 仕事{しごと}を して いるかな。" },
+      { t: "say", who: "harasensei", text: "おうちでは、だれが どんな 仕事{しごと}を して いるかな。" },
       { t: "fig", fig: { k: "row", items: ["home", "bento", "parent"] } },
     ],
     learn: [
@@ -324,11 +324,12 @@ const units: Unit[] = [
     cs: ["S5", "S6"],
     aim: "冬の自然の変化や行事に気付き、こま・けん玉・おはじきなど昔からの遊びを地域の人に教わって楽しむ。",
     intro: [
-      { t: "p", text: "さむく なると、外{そと}の ようすは どう かわる?" },
+      { t: "say", who: "harasensei", text: "さむく なると、外{そと}の ようすは どう かわる?" },
       { t: "fig", fig: { k: "row", items: ["snowman", "tree", "sun"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "parent", text: "おじいさん・おばあさんに きく" }, { icon: "hands", text: "やって みる" }, { icon: "think", text: "こつを みつける" }, { icon: "star", text: "できたら みんなに みせる" }] }, caption: "むかしあそびを おそわろう" },
+      { t: "say", who: "harasensei", text: "むかしあそびを おそわろう。" },
+      { t: "diagram", d: { k: "steps", items: [{ icon: "parent", text: "おじいさん・おばあさんに きく" }, { icon: "hands", text: "やって みる" }, { icon: "think", text: "こつを みつける" }, { icon: "star", text: "できたら みんなに みせる" }] } },
       { t: "key", text: "冬{ふゆ}の しるし: いきが 白{しろ}い、しもや こおり、木{き}の はが おちる。" },
       { t: "key", text: "むかしあそび: こま、けんだま、おはじき、あやとり、たこあげ。おじいさん・おばあさんに おそわろう。" },
       { t: "key", text: "おしょうがつ などの ぎょうじには、昔{むかし}から 続{つづ}く いみが ある。" },
@@ -366,7 +367,7 @@ const units: Unit[] = [
     cs: ["S9", "S8"],
     aim: "入学してからの1年間をふり返り、できるようになったことや支えてくれた人に気付いて感謝し、2年生への願いをもつ。",
     intro: [
-      { t: "p", text: "1ねんまえの 自分{じぶん}と 比{くら}べて、できるように なった ことは 何{なに}?" },
+      { t: "say", who: "harasensei", text: "1ねんまえの 自分{じぶん}と 比{くら}べて、できるように なった ことは 何{なに}?" },
       { t: "fig", fig: { k: "row", items: ["boy", "girl", "star"] } },
     ],
     learn: [

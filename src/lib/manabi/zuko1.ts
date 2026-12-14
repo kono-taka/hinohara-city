@@ -55,7 +55,7 @@ const units: Unit[] = [
     cs: ["Z1", "Z3", "ZK1"],
     aim: "絵の具を水に溶いて色水をつくり、混ぜると色が変わることを発見する。色の違いを楽しんで並べる。",
     intro: [
-      { t: "p", text: "赤{あか}と きいろを まぜると、なにいろに なるかな? よそうして みよう。" },
+      { t: "say", who: "harasensei", text: "赤{あか}と きいろを まぜると、なにいろに なるかな? よそうして みよう。" },
       { t: "fig", fig: { k: "row", items: ["water", "crayon", "flower"] } },
     ],
     learn: [
@@ -85,7 +85,7 @@ const units: Unit[] = [
     cs: ["Z1", "Z3", "ZK2"],
     aim: "身近な材料(紙コップ、石、落ち葉など)を並べたり、積んだり、つないだりして、思い付いた形を楽しむ。",
     intro: [
-      { t: "p", text: "かみコップを たくさん つむと、何{なに}が できるかな。" },
+      { t: "say", who: "harasensei", text: "かみコップを たくさん つむと、何{なに}が できるかな。" },
       { t: "fig", fig: { k: "row", items: ["leaf", "tree", "star"] } },
     ],
     learn: [
@@ -218,7 +218,7 @@ const units: Unit[] = [
     cs: ["Z5", "ZK1", "ZK2"],
     aim: "自分や友達の作品を見て、形や色の面白さ、工夫したところを見付けて伝え合う。1年間の作品をふり返る。",
     intro: [
-      { t: "p", text: "友達{ともだち}の 作品{さくひん}の「いいな」を 見{み}つけよう。" },
+      { t: "say", who: "harasensei", text: "友達{ともだち}の 作品{さくひん}の「いいな」を 見{み}つけよう。" },
       { t: "fig", fig: { k: "row", items: ["star", "heart", "crayon"] } },
     ],
     learn: [

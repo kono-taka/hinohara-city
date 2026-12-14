@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
 import Figure from "@/components/manabi/Figure";
-import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes, cursors } from "@/lib/manabi/design";
+import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes, cursors, kaiwa } from "@/lib/manabi/design";
 import MotionDemo from "./MotionDemo";
 import TapDemo from "./TapDemo";
 import NavDemo from "./NavDemo";
@@ -250,6 +250,38 @@ export default function DesignPage() {
         <span id="adult" />
         <H>大人向けの説明は、子どもの動線の外に</H>
         <p className="mx-sec-lead">「おうちのかた・先生へ」の欄(AdultZone)は、子どもの「おしまい・つぎの たんげんへ」より後ろに置き、最初はたたんでおきます。学習者が毎回、大人向けの説明をスクロールしなくてすむようにします。とじているときは1行だけ。開いても要点だけ(この単元のポイント2〜3文+ねらい、教え方の流れ)を見せ、つまずき・指導要領・出典は AdultMore でさらにたたみます。色は青灰色、文字はふつうのゴシック。#teach などのリンクで来たときは自動でひらきます。</p>
+
+        <span id="kaiwa" />
+        <H>なかまの 会話の 型</H>
+        <p className="mx-sec-lead">はら先生・のっぴー・ひのぽんが話すことで、子どもが入りやすくなるようにします。説明と、子どもへの問いかけ(〜かな・〜して みよう)は はら先生の仕事。のっぴーは読んでいる子と同じ目線でこまったり気づいたりし、ひのぽんはおうえんします。1画面ずつ、だれが何を言うかの順を決めています。</p>
+        <div className="mx-grid">
+          {kaiwa.roles.map((r) => (
+            <div key={r.id} className="mx-card flat" style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+              <TalkIcon id={r.id} face="happy" size={56} />
+              <span>
+                <b>{r.name}</b>
+                <br /><small>{r.does}</small>
+                <br /><small style={{ color: "var(--mx-ink-2)" }}>しない: {r.not}</small>
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="mx-grid" style={{ marginTop: 16 }}>
+          {kaiwa.scenes.map((sc) => (
+            <div key={sc.at} className="mx-card flat">
+              <h3 style={{ fontSize: 19 }}>{sc.at}</h3>
+              <ol style={{ margin: "8px 0 0", paddingLeft: 20, fontSize: 16 }}>
+                {sc.order.map((o) => <li key={o}>{o}</li>)}
+              </ol>
+              {sc.note && <p className="mx-spec" style={{ marginTop: 8 }}>{sc.note}</p>}
+            </div>
+          ))}
+        </div>
+        <div className="mx-rule" style={{ marginTop: 16 }}>
+          <h3>きまり</h3>
+          <ul>{kaiwa.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+        </div>
+        <p className="mx-spec" style={{ marginTop: 12 }}>つかい方: 文は単元ごとに書きます({"{ t: \"say\", who: \"harasensei\", text }"})。型から外れると npm run tenken(ビルドの前に自動)が止めます(src/lib/manabi/kaiwa.ts)。正本は src/lib/manabi/design.ts の kaiwa と docs/manabi-hensan.md 5章。</p>
 
         <span id="hook" />
         <H>なかまの ひとことは、単元ごとに</H>

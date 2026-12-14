@@ -30,12 +30,13 @@ const units: Unit[] = [
     cs: ["K1", "M6"],
     aim: "音楽に合わせて歩いたり手拍子をしたりして、拍(一定のリズムの刻み)を感じ取る。",
     intro: [
-      { t: "p", text: "とけいの「チク タク」、歩{ある}く「トン トン」。同{おな}じ はやさで くりかえす 音{おと}が あるね。" },
+      { t: "say", who: "harasensei", text: "ほうほう、とけいの「チク タク」、歩{ある}く「トン トン」。同{おな}じ はやさで くりかえす 音{おと}が あるね。ほかにも さがして みよう。" },
       { t: "fig", fig: { k: "row", items: ["note", "drum", "run"] } },
     ],
     learn: [
       { t: "diagram", d: { k: "beat", pattern: "ta ta ta ta" }, caption: "しんぞうの ドキドキの ように、同{おな}じ はやさで 続{つづ}く「はく」" },
-      { t: "diagram", d: { k: "move", motion: "bounce", points: ["はくに あわせて ひざで はずむ", "からだで はくを かんじる"] }, caption: "体{からだ}で はくを とろう" },
+      { t: "say", who: "harasensei", text: "体{からだ}で はくを とろう。" },
+      { t: "diagram", d: { k: "move", motion: "bounce", points: ["はくに あわせて ひざで はずむ", "からだで はくを かんじる"] } },
       { t: "key", text: "おんがくには、しんぞうの ドキドキの ような「はく」が ある。" },
       { t: "try", steps: ["おんがくに あわせて、その ばで あしぶみ", "はくに あわせて てを たたく", "はやい きょく・ゆっくりな きょくで、あるく はやさを かえる"] },
     ],
@@ -67,7 +68,7 @@ const units: Unit[] = [
     cs: ["M3", "K2"],
     aim: "四分音符・八分音符・四分休符を「たん・たた・うん」で唱えながら、リズムを打つ。",
     intro: [
-      { t: "p", text: "名前{なまえ}を 手{て}で たたいて みよう。「ひ・の・は・ら」「ひ・の・ぽ・ん」。" },
+      { t: "say", who: "harasensei", text: "ほうほう、名前{なまえ}を 手{て}で たたいて みよう。「ひ・の・は・ら」「ひ・の・ぽ・ん」。" },
       { t: "fig", fig: { k: "row", items: ["drum", "note", "hands"] } },
     ],
     learn: [
@@ -193,7 +194,8 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "volume", items: [{ label: "よわく", level: 1 }, { label: "つよく", level: 5 }] }, caption: "たたく つよさで 音{おと}が かわる" },
-      { t: "diagram", d: { k: "compare", a: { title: "トライアングル", icon: "note", text: "ひびく 音{おと}。ながく のこる" }, b: { title: "カスタネット", icon: "hands", text: "みじかい 音{おと}。すぐ きえる" } }, caption: "がっきの ねいろを 比{くら}べよう" },
+      { t: "say", who: "harasensei", text: "がっきの ねいろを 比{くら}べよう。" },
+      { t: "diagram", d: { k: "compare", a: { title: "トライアングル", icon: "note", text: "ひびく 音{おと}。ながく のこる" }, b: { title: "カスタネット", icon: "hands", text: "みじかい 音{おと}。すぐ きえる" } } },
       { t: "key", text: "がっきには それぞれの「ねいろ(音{おと}の 色{いろ})」が ある。" },
       { t: "key", text: "トライアングルは ひびく 音{おと}。カスタネットは 短{みじか}い 音{おと}。" },
       { t: "key", text: "強{つよ}く たたくと 大{おお}きな 音{おと}、弱{よわ}く たたくと 小{ちい}さな 音{おと}。" },
@@ -259,7 +261,7 @@ const units: Unit[] = [
     cs: ["M6", "K1"],
     aim: "曲の速さや強弱、楽器の音色の変化に気付きながら、体を動かしたり言葉で表したりして聴く。",
     intro: [
-      { t: "p", text: "おんがくを 聞{き}いて、どんな ようすが うかんだ? 言葉{ことば}や 体{からだ}で あらわして みよう。" },
+      { t: "say", who: "harasensei", text: "おんがくを 聞{き}いて、どんな ようすが うかんだ? 言葉{ことば}や 体{からだ}で あらわして みよう。" },
       { t: "fig", fig: { k: "row", items: ["note", "rabbit", "bear"] } },
     ],
     learn: [

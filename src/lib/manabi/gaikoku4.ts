@@ -18,10 +18,11 @@ const units: Unit[] = [
     aim: "How's the weather? / It's sunny. / Let's play 〜. を使い、天気に合わせた遊びにさそい合う。",
     intro: [
       { t: "say", who: "hinopon", text: "今日{きょう}は晴{は}れ! 外{そと}で遊{あそ}ぼうって、英語{えいご}で言{い}ってみたいぽん。" },
+      { t: "say", who: "harasensei", text: "ほうほう、まず、天気{てんき}の聞{き}き方{かた}から言{い}ってみよう。晴{は}れの日{ひ}は、何{なに}をしてあそびたいかな。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "sunny(晴{は}れ)" }, { text: "rainy(雨{あめ})" }, { text: "cloudy(くもり)" }, { text: "snowy(雪{ゆき})" }] }, caption: "天気{てんき}の言{い}い方{かた}" },
-      { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "How's the weather?" }, { icon: "hinopon", text: "It's sunny." }, { icon: "noppy", text: "Let's play tag!" }, { icon: "hinopon", text: "Yes, let's!" }] }, caption: "天気{てんき}を聞{き}いて、さそう" },
+      { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "How's the weather?" }, { icon: "hinopon", text: "It's sunny." }, { icon: "noppy", text: "Let's play tag!" }, { icon: "hinopon", text: "Yes, let's!" }] }, caption: "天気{てんき}を聞{き}いて、あそびにさそう会話{かいわ}" },
       { t: "key", text: "How's the weather? で天気{てんき}を聞{き}き、Let's play tag! のようにさそう。" },
     ],
     practice: [
@@ -51,6 +52,7 @@ const units: Unit[] = [
     aim: "曜日の言い方に慣れ、What day is it? と聞いて答え合い、好きな曜日とその理由を伝える。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "英語{えいご}の曜日{ようび}、全部{ぜんぶ}言{い}えるかな?" },
+      { t: "say", who: "harasensei", text: "ほうほう、月曜日{げつようび}から順番{じゅんばん}に、声{こえ}に出{だ}して言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "cycle", items: [{ text: "Sunday" }, { text: "Monday" }, { text: "Tuesday" }, { text: "Wednesday" }, { text: "Thursday" }, { text: "Friday" }, { text: "Saturday" }], center: "7 days" }, caption: "曜日{ようび}はぐるっとくり返{かえ}す" },
@@ -84,6 +86,7 @@ const units: Unit[] = [
     aim: "What time is it? / It's 〜. を使って時こくをたずね合い、その時こくに何をするか伝える。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の友達{ともだち}に「今{いま}何時{なんじ}?」って聞{き}きたい。" },
+      { t: "say", who: "harasensei", text: "ほうほう、時計{とけい}を見{み}ながら、英語{えいご}で時{じ}こくを言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "What time is it?" }, { icon: "hinopon", text: "It's 7 o'clock." }, { icon: "noppy", text: "It's breakfast time!" }] }, caption: "時{じ}こくを聞{き}く" },
@@ -117,6 +120,7 @@ const units: Unit[] = [
     aim: "文ぼう具の言い方に慣れ、Do you have 〜? / I have 〜. を使って持ち物をたずね合う。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "けしゴムをわすれちゃった。英語{えいご}でかりるには?" },
+      { t: "say", who: "harasensei", text: "ほうほう、まず、持{も}っているかを聞{き}く言{い}い方{かた}を言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "pen(ペン)" }, { text: "pencil(えんぴつ)" }, { text: "eraser(けしゴム)" }, { text: "ruler(じょうぎ)" }] }, caption: "文{ぶん}ぼう具{ぐ}" },
@@ -150,6 +154,7 @@ const units: Unit[] = [
     aim: "アルファベットの小文字の形と読み方に親しみ、大文字と小文字を結び付ける。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "大文字{だいもんじ}の「A」と小文字{こもじ}の「a」、形{かたち}がちがうね。" },
+      { t: "say", who: "harasensei", text: "ほうほう、大文字{おおもじ}と小文字{こもじ}をならべて、形{かたち}をくらべてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "chips", parts: [{ text: "A a" }, { text: "B b" }, { text: "D d", hi: true }, { text: "G g" }] }, caption: "大文字{だいもんじ}と小文字{こもじ}" },
@@ -183,6 +188,7 @@ const units: Unit[] = [
     aim: "Go straight. / Turn right (left). / This is 〜. を使い、学校の中の好きな場所へ道案内をする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}から来{き}た友達{ともだち}を、音楽室{おんがくしつ}まで案内{あんない}したい。" },
+      { t: "say", who: "harasensei", text: "ほうほう、まっすぐ、右{みぎ}、左{ひだり}。この3つが言{い}えると、案内{あんない}できるよ。言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ text: "Go straight.(まっすぐ)" }, { text: "Turn right.(右{みぎ}へ)" }, { text: "Turn left.(左{ひだり}へ)" }, { text: "This is the music room.(ここが音楽室{おんがくしつ})" }] }, caption: "道案内{みちあんない}の言{い}い方{かた}" },
@@ -216,6 +222,7 @@ const units: Unit[] = [
     aim: "I wake up at 〜. / I go to school at 〜. を使って、自分の1日の生活を時こくといっしょに発表する。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "ぼくの1日{にち}を、英語{えいご}で紹介{しょうかい}してみたい。" },
+      { t: "say", who: "harasensei", text: "ほうほう、朝{あさ}起{お}きてからねるまで、何時{なんじ}に何{なに}をしているか思{おも}い出{だ}してみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "timeline", items: [{ text: "I wake up at 6.(6時{じ}に起{お}きる)" }, { text: "I go to school at 8.(8時{じ}に学校{がっこう}へ)" }, { text: "I go home at 3.(3時{じ}に帰{かえ}る)" }, { text: "I go to bed at 9.(9時{じ}にねる)" }] }, caption: "1日{にち}の流{なが}れ" },

@@ -31,6 +31,7 @@ const units: Unit[] = [
     aim: "Hello. / I'm 〇〇. / Nice to meet you. を使って、相手の目を見て笑顔であいさつし、名前を伝え合う。",
     intro: [
       { t: "say", who: "hinopon", text: "Hello! I'm Hinopon. きみの名前{なまえ}も教{おし}えてほしいぽん!" },
+      { t: "say", who: "harasensei", text: "ひのぽんにあいさつを返{かえ}してみよう。Hello! のあとに、自分{じぶん}の名前{なまえ}を言{い}えるかな。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "hinopon", text: "Hello! I'm Hinopon." }, { icon: "noppy", text: "Hello! I'm Noppy." }, { icon: "hinopon", text: "Nice to meet you." }, { icon: "noppy", text: "Nice to meet you, too." }] }, caption: "はじめて会{あ}ったときのあいさつ" },
@@ -65,6 +66,7 @@ const units: Unit[] = [
     aim: "How are you? / I'm happy (fine, sleepy, hungry). を使い、表情やジェスチャーを付けて気持ちを伝え合う。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "今日{きょう}はねむい。英語{えいご}で何{なん}て言{い}えばいいの?" },
+      { t: "say", who: "harasensei", text: "ほうほう、今{いま}の気持{きも}ちを、英語{えいご}で言{い}ってみよう。いろいろな気持{きも}ちの言{い}い方{かた}があるよ。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "happy(うれしい)" }, { text: "fine(元気{げんき})" }, { text: "sleepy(ねむい)" }, { text: "hungry(おなかがすいた)" }] }, caption: "気持{きも}ちを表{あらわ}す言葉{ことば}" },
@@ -98,6 +100,7 @@ const units: Unit[] = [
     aim: "1〜20の数の言い方に慣れ、How many 〜? を使って数をたずね合う。",
     intro: [
       { t: "say", who: "hinopon", text: "りんごはいくつかな? 英語{えいご}で数{かぞ}えてみようぽん!" },
+      { t: "say", who: "harasensei", text: "1つずつ指{さ}して、英語{えいご}で数{かぞ}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "chips", parts: [{ text: "one", label: "1" }, { text: "two", label: "2" }, { text: "three", label: "3" }, { text: "ten", label: "10", hi: true }, { text: "twenty", label: "20" }] }, caption: "数{かず}の言{い}い方{かた}" },
@@ -132,6 +135,7 @@ const units: Unit[] = [
     aim: "I like 〜. / Do you like 〜? / Yes, I do. No, I don't. を使って、好きな色や物を伝え合う。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "ぼくは青{あお}が好{す}き。英語{えいご}で友達{ともだち}に好{す}きな色{いろ}を聞{き}いてみたい。" },
+      { t: "say", who: "harasensei", text: "ほうほう、好{す}きな物{もの}の言{い}い方{かた}と、聞{き}き方{かた}があるよ。まずは自分{じぶん}の好{す}きな色{いろ}を言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "red(赤{あか})" }, { text: "blue(青{あお})" }, { text: "yellow(黄色{きいろ})" }, { text: "green(みどり)" }] }, caption: "色{いろ}の言{い}い方{かた}" },
@@ -165,6 +169,7 @@ const units: Unit[] = [
     aim: "アルファベットの大文字の読み方を聞いて、どの文字か分かり、身の回りの大文字を見つける。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "かんばんの「P」って、どういう意味{いみ}だろう?" },
+      { t: "say", who: "harasensei", text: "ほうほう、町{まち}のかんばんには、アルファベットがたくさんあるよ。どんな文字{もじ}があるか、さがしてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "chips", parts: [{ text: "A", label: "エイ" }, { text: "B", label: "ビー" }, { text: "C", label: "シー" }, { text: "P", label: "ピー", hi: true }] }, caption: "文字{もじ}には名前{なまえ}(読{よ}み方{かた})がある" },
@@ -199,6 +204,7 @@ const units: Unit[] = [
     aim: "What's this? / It's a 〜. を使って、ヒントを出しながらクイズを出し合う。",
     intro: [
       { t: "say", who: "hinopon", text: "かげだけ見{み}せるよ。What's this? 当{あ}ててみてぽん!" },
+      { t: "say", who: "harasensei", text: "かげの形{かたち}をよく見{み}て、何{なん}かを考{かんが}えてみよう。英語{えいご}で答{こた}えられるかな。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "hinopon", text: "What's this?" }, { icon: "noppy", text: "Hint, please." }, { icon: "hinopon", text: "It's red. It's a fruit." }, { icon: "noppy", text: "It's an apple!" }] }, caption: "クイズのやり取{と}り" },
@@ -232,6 +238,7 @@ const units: Unit[] = [
     aim: "This is 〜. / I like 〜. / It's 〜. を使い、写真や絵を見せながら日野原市の好きな物を短く紹介する。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}から来{き}た人{ひと}に、日野原市{ひのはらし}のいい所{ところ}を英語{えいご}で教{おし}えたい。" },
+      { t: "say", who: "harasensei", text: "ほうほう、日野原市{ひのはらし}のいい所{ところ}を、まず日本語{にほんご}で3つ考{かんが}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ text: "This is biwa.(これはびわです)" }, { text: "It's sweet.(あまいです)" }, { text: "I like biwa.(わたしはびわが好{す}き)" }] }, caption: "3つの文{ぶん}でしょうかい" },
