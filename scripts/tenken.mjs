@@ -76,6 +76,7 @@ const RULES = [
   ["warn", "子ども向けの文に「〜」を置かず、具体的な例文を書く(数のはんい 0〜4 はよい)", isManabi, /(text|q|say): "[^"]*(?<![0-9０-９])〜/, /「〜」の(しるし|記号)/],
   ["error", "えらぶ問題は「どれ?/どっち?/だれ?」でなく動作(〜を 選ぼう/タッチしよう)で終える", isManabi, /ch\("[^"]*(どっち|どれ|だれ|どちら)[?？]"/],
   ["error", "子どもへの問いかけ(〜かな?)は はら先生の ふきだしで(地の文・キャプションに書かない)", isManabi, /\{ t: "p", text: "[^"]*かな[?？]"|caption: "[^"]*かな[?？]"/],
+  ["error", "よろこぶ なかまは Cheer(ランダム)を通す。ひのぽん等を決めうちで出さない(Cheer.tsx の CheerAnim / CheerDone)", (p) => /components\/manabi\/(?!Cheer\.tsx)/.test(p), /<CharacterAnim[^>]*anim="(joy|laugh)"/],
   ["warn", "大人向けの文は「子ども」に統一(お子さん・お子様は使わない)", isManabi, /お子(さん|様)/],
   ["warn", "日付の「予定」「現在」「発令中」は期日が過ぎたら書き直す", isCity, /発令中/],
 ];
@@ -87,6 +88,10 @@ for (const f of files) {
   const text = readFileSync(f, "utf8");
   if (/scripts\/tenken|manabi\/design\.ts/.test(f)) continue; // design.ts は「よくまちがえる言いかた」の見本を持つ
   checkDow(f, text, push);
+  // 学びの流れ(ステップ・れんしゅう・えらぶ)を持つ ページは 1本道(UnitFlow)で 組む。
+  // 単元だけ 直して ばめんが 取りのこされた(2026-12-14 たか「昨日指摘したのに直っていない」)ので、ページの 種類で なく 部品で 見る
+  if (/src\/app\/manabi\/.*page\.tsx$/.test(f) && /<(Steps|Practice|Erabu)\b/.test(text) && !/<UnitFlow\b/.test(text))
+    push("error", "学びの流れを持つページは UnitFlow の1本道にする(ほかへのリンクは おしまいだけ)", f, 1, "UnitFlow なし");
   for (const [level, name, when, re, skip] of RULES) {
     if (!when(f)) continue;
     text.split("\n").forEach((line, i) => {

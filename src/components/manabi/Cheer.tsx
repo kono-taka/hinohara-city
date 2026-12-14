@@ -16,11 +16,11 @@ const POOL = CHARACTERS.filter((c) => c.cheer && c.appears.some((a) => a.place =
 let last: CharacterId | null = null;
 const any = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
-export function pickCheer(): { id: CharacterId; anim: AnimId; line: string } {
+export function pickCheer(): { id: CharacterId; name: string; anim: AnimId; line: string; done: string } {
   const pool = POOL.length > 1 ? POOL.filter((c) => c.id !== last) : POOL;
   const c = any(pool);
   last = c.id;
-  return { id: c.id, anim: any(c.cheer!.anims), line: any(c.cheer!.lines) };
+  return { id: c.id, name: c.name, anim: any(c.cheer!.anims), line: any(c.cheer!.lines), done: c.cheer!.done };
 }
 
 export default function Cheer({ size = 52, line }: { size?: number; /** ことばを 決めて いる ときだけ(れんぞく など) */ line?: string }) {
@@ -31,5 +31,22 @@ export default function Cheer({ size = 52, line }: { size?: number; /** こと�
       <CharacterAnim id={c.id} anim={c.anim} size={size} label="" />
       {bun(line ?? c.line)}
     </>
+  );
+}
+
+/** よろこぶ なかまの 動きだけ(ことばは 呼ぶ がわが 書く)。おしまい・ぜんぶ できた なども ここを 通す */
+export function CheerAnim({ size = 56, label = "" }: { size?: number; label?: string }) {
+  const [c] = useState(pickCheer);
+  return <CharacterAnim id={c.id} anim={c.anim} size={size} label={label} />;
+}
+
+/** ぜんぶ できた ときの ふきだし(だれが 出るかは ランダム) */
+export function CheerDone({ size = 72 }: { size?: number }) {
+  const [c] = useState(pickCheer);
+  return (
+    <div className="mn-say mn-cheer">
+      <span className="who"><CharacterAnim id={c.id} anim={c.anim} size={size} label="" /><small>{bun(c.name)}</small></span>
+      <p>{bun(c.done)}</p>
+    </div>
   );
 }

@@ -3,7 +3,8 @@
 
 /* えらぶ コマ: 押せる 見た目(白い 面・ふち・下の 厚み)。どれも 同じ 重さで ならべる */
 .mx .mn-erabu { margin: var(--mx-sp-5) 0 0; }
-.mx .mn-erabu-q { font-size: 20px; font-weight: 900; line-height: 1.7; margin: 0 0 var(--mx-sp-3); }
+.mx .mn-erabu-q { font-size: 20px; font-weight: 900; line-height: 1.7; margin: 0 0 var(--mx-sp-3); display: flex; align-items: center; gap: 12px; }
+.mx .mn-erabu-q > :first-child { flex: none; }
 .mx .mn-erabu-opts { display: grid; gap: 10px; }
 .mx .mn-erabu-opts button {
   min-height: 56px; padding: 12px 18px; text-align: left; font: inherit; font-size: 18px; font-weight: 900; line-height: 1.6; color: var(--mx-ink);
@@ -18,10 +19,6 @@
 .mx .mx-kids .mn-erabu-after p.mn-erabu-more { font-size: 16px; color: var(--mx-ink-2); margin: var(--mx-sp-3) 0 0; }
 
 /* であう コマ: 単元への 入口 */
-.mx .bm-deau { display: grid; gap: 4px; margin: var(--mx-sp-5) 0 0; padding: 16px 20px; border-radius: var(--mx-r-m); text-decoration: none; border: 2px solid var(--mx-subj); }
-.mx .bm-deau small { font-size: 14px; font-weight: 900; color: var(--mx-subj-deep); }
-.mx .bm-deau .t { font-size: 20px; font-weight: 900; line-height: 1.6; color: var(--mx-ink); }
-.mx .bm-deau .n { font-size: 16px; color: var(--mx-ink-2); line-height: 1.7; }
 
 .mx .mx-kids p.bm-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--mx-sp-5) 0 0; }
 
@@ -66,3 +63,7 @@
 .mx .gr-mono .gr-mono-lead { margin: var(--mx-sp-5) 0 var(--mx-sp-4); }
 .mx .gr-mono .bm-list { gap: 16px; }
 .mx .gr-mono .bm-card { min-height: 92px; }
+
+/* 単元への よりみち(ばめんから それすぎない ように 小さく) */
+.mx .bm-yorimichi { margin: var(--mx-sp-4) 0 0; font-size: 15px; color: var(--mx-ink-2); line-height: 1.9; }
+.mx .bm-yorimichi a { font-weight: 800; color: var(--mx-subj-deep); }

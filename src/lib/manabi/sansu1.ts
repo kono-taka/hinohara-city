@@ -209,10 +209,9 @@ const units: Unit[] = [
     cs: ["A2a", "A2b", "A2c", "A1a", "A2t"],
     aim: "求残(のこりは)と求差(ちがいは)の場面がひき算になることを理解し、式に表す。10までの数のひき算を確実にできるようにする。",
     intro: [
-      { t: "p", text: "みかんが 5こ あります。2こ 食{た}べました。のこりは 何{なん}こ?" },
-      { t: "fig", fig: { k: "take", n: 5, minus: 2, icon: "orange" }, caption: "食{た}べた 2こは うすく なって いるよ" },
-      { t: "p", text: "犬{いぬ}が 6ぴき、ねこが 4ひき います。どちらが 何{なん}びき 多{おお}いかな。" },
-      { t: "fig", fig: { k: "match", top: 6, bottom: 4, topIcons: ["dog"], bottomIcons: ["cat"] }, caption: "犬{いぬ}と ねこを 1ぴきずつ ならべると、犬{いぬ}が 2ひき あまる" },
+      { t: "photo", src: "/manabi/photo/senbei.webp", w: 2336, h: 1752, alt: "おさらに おせんべいが 3まい。となりに からの ふくろが 2つ" },
+      { t: "say", who: "harasensei", text: "ほうほう、ふくろが 2つ あるね。のっぴーは 2まい 食{た}べたんだね。" },
+      { t: "say", who: "harasensei", text: "おせんべいは はじめ 5まい あったよ。おさらには なんまい のこって いるかな。" },
     ],
     learn: [
       { t: "eq", text: "5 - 2 = 3" },

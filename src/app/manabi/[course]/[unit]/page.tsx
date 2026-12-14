@@ -18,6 +18,7 @@ import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone"
 import { HOOKS } from "@/lib/manabi/hooks";
 import { WAKES } from "@/lib/manabi/wakes";
 import { bamenForUnit } from "@/lib/manabi/bamen";
+import BackToBamen from "@/components/manabi/BackToBamen";
 import "@/components/manabi/bamen.css";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
@@ -237,7 +238,9 @@ export default async function UnitPage({ params }: { params: Params }) {
       </section>
 
       <div className="mx-wrap">
+        <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
         <UnitFlow stages={stages} />
+        <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
 
         <AdultZone>
           <AdultBlock title="この単元のポイント">
