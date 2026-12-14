@@ -138,7 +138,7 @@
 .mx .pq-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mx .pq-scroll { overflow-x: auto; border-radius: var(--mx-r-l); -webkit-overflow-scrolling: touch; }
 @media (max-width: 720px) { .mx .pq-scroll .pq-pic { width: 720px; max-width: none; } }
-.mx .pq-spot { position: absolute; transform: translate(-50%, -50%); width: 11%; min-width: 64px; height: 6%; min-height: 34px; padding: 0; border: 3px solid var(--g, #04b09b); border-radius: 999px; background: transparent; cursor: pointer; animation: pq-ring 2.4s ease-in-out infinite; }
+.mx .pq-spot { position: absolute; transform: translate(-50%, -50%); min-width: 56px; min-height: 34px; padding: 0; border: 3px solid var(--g, #04b09b); border-radius: 999px; background: transparent; cursor: pointer; animation: pq-ring 2.4s ease-in-out infinite; }
 @keyframes pq-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(4, 176, 155, 0.45); } 50% { box-shadow: 0 0 0 6px rgba(4, 176, 155, 0); } }
 .mx .pq-spot:hover, .mx .pq-spot:focus-visible { background: rgba(4, 176, 155, 0.12); }
 .mx .pq-spot.on { background: rgba(255, 210, 63, 0.35); border-color: #ff9f1c; animation: none; }

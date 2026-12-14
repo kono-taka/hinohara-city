@@ -43,7 +43,7 @@ export default function PicQuiz({ img, w, h, alt, spots }: { img: string; w: num
             key={sp.name}
             type="button"
             className={`pq-spot${cur === i ? " on" : ""}${seen.has(i) ? " seen" : ""}`}
-            style={{ left: `${sp.x}%`, top: `${sp.y}%` }}
+            style={{ left: `${sp.x}%`, top: `${sp.y}%`, width: `${sp.w ?? sp.name.length * 1.2 + 3}%`, height: `${sp.h ?? 5}%` }}
             onClick={() => pick(i)}
             aria-pressed={cur === i}
           >

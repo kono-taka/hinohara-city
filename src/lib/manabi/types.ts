@@ -89,8 +89,8 @@ export type Figure =
 
 export type ShapeKind = "sankaku" | "shikaku" | "chokaku-sankaku" | "seihoukei" | "chouhoukei" | "nitouhen" | "seisankaku" | "heikou" | "daikei" | "hishigata" | "en";
 
-/** 絵の 中の ばしょ。x・y は 絵の 幅・高さに たいする %(ラベルの まんなか) */
-export type Spot = { x: number; y: number; name: string; q?: string; a: string };
+/** x・y は 絵の 中の 名前の まん中(%)。w・h は わくの 大きさ(%)。ないときは 名前の 長さから 決める */
+export type Spot = { x: number; y: number; w?: number; h?: number; name: string; q?: string; a: string };
 
 export type Block =
   | { t: "p"; text: string }
