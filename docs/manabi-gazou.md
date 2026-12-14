@@ -25,11 +25,17 @@
 
 ## 作る → えらぶ → 入れる
 
+まとめて作るのは Batch(半額。返ってくるまで数時間〜24時間、48時間をこえると失効)。大きさはすべて 1K(挿絵なので十分。たか 12/14「2K にする必要は全然ない」)。候補は1まいずつ作り、数や字のまちがいがあったものだけ作り直します。
+
 ```
-npm run gazou -- gen-all A 2        # A のうち、まだのものを 2まいずつ作る(gazou-inbox/<id>/)
-npm run gazou -- sheet <id>         # 候補をならべた下見
+npm run gazou -- batch-okuru A        # A のうち、まだのものを Batch で送る
+npm run gazou -- batch-list           # ようすを見る
+npm run gazou -- batch-uketoru batches/…   # おわったら候補をおろす(gazou-inbox/<id>/)
+npm run gazou -- sheet <id>           # 候補をならべた下見(作り直したときに見くらべる)
 npm run gazou -- ireru <候補のファイル> <id>
 ```
+
+ためしに1つだけすぐ見たいときは `npm run gazou -- gen <id>`(通常の値段)。
 
 `ireru` がすること:
 
@@ -54,13 +60,14 @@ Gemini API(Nano Banana)を使います。キーは Google AI Studio で作り、
 
 - 環境変数 `GEMINI_API_KEY`、または Network secrets で `generativelanguage.googleapis.com` に `x-goog-api-key` を付ける
 - モデルは `GEMINI_IMAGE_MODEL` で変えられる(きまりは `gemini-3.1-flash-image`)。`npm run gazou -- models` で使えるモデルが見られる
-- 大きさは A・B が 2K、場面カードは画面で小さいので 1K(`GEMINI_IMAGE_SIZE` で変えられる)
+- 大きさは 1K(`GEMINI_IMAGE_SIZE` で変えられる)
 
-費用のめやす(Google の料金表、2026年10月時点。1ドル155円で計算):
+費用のめやす(Google の料金表、2026年10月時点。1K・Batch・候補1まい。1ドル155円で計算):
 
-| | 1まい | A+B を2まいずつ(76まい・2K) | 場面カードを2まいずつ(396まい・1K) | 合計 |
-| --- | --- | --- | --- | --- |
-| Nano Banana 2(gemini-3.1-flash-image) | 2K 0.101ドル/1K 0.067ドル | 約7.7ドル | 約26.5ドル | 約34ドル(約5,300円) |
-| Nano Banana 2.1 | 2K 0.050ドル/1K 0.034ドル | 約3.8ドル | 約13.5ドル | 約17ドル(約2,700円) |
+| | 1まい | 1年(236まい) | 6年分(約1,600まい: 場面カード1,221+導入約380) |
+| --- | --- | --- | --- |
+| Nano Banana 2(gemini-3.1-flash-image) | 0.034ドル | 約8ドル(約1,200円) | 約54ドル(約8,400円) |
+| Nano Banana 2.1 | 0.0168ドル | 約4ドル(約600円) | 約27ドル(約4,200円) |
 
+はじめに A をどちらのモデルでも作って見くらべ、モデルを決めます。
 作り直しが多いと増えます。無料枠はありません。
