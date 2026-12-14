@@ -12,7 +12,8 @@ const course = (slug) => courses.find((c) => c.slug === slug);
 const unit = (id) => {
   const [c, u] = id.split("/");
   const co = course(c);
-  const un = co?.units.find((x) => x.slug === u);
+  // 体験で 学ぶので 閉じた 単元(taiken.ts)も、学校で 習う ものとして タグに 使える。であうは 開いた 単元だけ
+  const un = co?.units.find((x) => x.slug === u) ?? co?.closedUnits?.find((x) => x.slug === u);
   return un ? { c: co, u: un } : undefined;
 };
 
@@ -43,6 +44,8 @@ test("新しい概念は1つずつ: 1つの場面に「であう」は1つまで
     assert.ok(d.length <= 1, `${b.slug}: であうが ${d.length} つ`);
     for (const k of d) {
       assert.equal(k.units.length, 1, `${b.slug}: であうコマの単元は1つ`);
+      const [dc, du] = k.units[0].split("/");
+      assert.ok(course(dc).units.some((x) => x.slug === du), `${b.slug}: であうの単元 ${k.units[0]} は閉じている(サイトで学べない)`);
       assert.ok(!k.check && !k.erabu, `${b.slug}: であうコマに問題を置かない(まだ習っていない)`);
       assert.ok(unit(k.units[0]).u.term >= b.term, `${b.slug}: であうの単元 ${k.units[0]} は場面より前の学期に習っている(つかうにする)`);
     }

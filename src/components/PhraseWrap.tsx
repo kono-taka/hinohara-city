@@ -130,12 +130,20 @@ function applyTo(root: Element, p: Parser) {
       if (OPENS.test(b) || CLOSES.test(a)) return ""; // かっこの前・句読点やとじかっこの後は、折れてよい
       return WJ; // 「2億4,800|万円」「0100-|88」「／|1」などを折らない
     };
+    // ふりがなを付けた語（ruby の親字）の中は1語なので折らない。Chrome は親字の中の WJ を無視して
+    // 「日｜野原市」と割ることがあるため、2字以上の親字は ruby ごと nowrap にする。nowrap の中の印は
+    // 効かないので、親字の後ろの印は次のノードの頭に置く
+    const nowrap = new Set<HTMLElement>();
+    nodes.forEach((node, i) => { const rb = rubyOf(node); if (rb instanceof HTMLElement && texts[i].length > 1) nowrap.add(rb); });
     let start = 0;
+    let lead = ""; // 前のノードとの境目の印（ふりがなの後などは、次のノードの頭に置かないと効かない）
     nodes.forEach((node, i) => {
       const s = texts[i];
-      let out = "";
+      let out = lead;
+      lead = "";
+      const rb = rubyOf(node);
       for (let k = 0; k < s.length; k++) {
-        if (k > 0) out += mark(start + k);
+        if (k > 0) out += rb ? "" : mark(start + k);
         out += s[k];
       }
       // 次のノードとの間の印は、このノードの終わりに入れる。要素の境目（リンク・ふりがな・強調など）は、
@@ -146,11 +154,19 @@ function applyTo(root: Element, p: Parser) {
         const m = mark(e);
         const a = whole[e - 1] ?? "", b = whole[e] ?? "";
         const keep = !cuts.has(e) && !/\s/.test(a) && !/\s/.test(b) && !OPENS.test(b) && !CLOSES.test(a);
-        out += m || (keep && (rubyOf(node) !== rubyOf(nodes[i + 1]) || node.parentElement !== nodes[i + 1].parentElement) ? WJ : "");
+        const next = rubyOf(nodes[i + 1]);
+        if (rb instanceof HTMLElement && nowrap.has(rb) && rb !== next) {
+          // nowrap の親字の後ろ: 境目なら次の頭で折れるようにし、境目でなければ次の頭に WJ を置く（「漢字|1字」を防ぐ）
+          // ふりがなの頭の ZWSP は Chrome が折り目にしないので、次もふりがなならこの親字を nowrap にせず、終わりに置く
+          if (m === ZWSP) { if (next) { nowrap.delete(rb); out += ZWSP; } else lead = ZWSP; }
+          else if (m || keep) lead = WJ;
+        } else if (m) out += m;
+        else if (keep && (rubyOf(node) !== rubyOf(nodes[i + 1]) || node.parentElement !== nodes[i + 1].parentElement)) { out += WJ; lead = WJ; }
       }
       if (out !== node.nodeValue) node.nodeValue = out;
       start += s.length;
     });
+    for (const rb of nowrap) rb.style.whiteSpace = "nowrap";
     const h = block as HTMLElement;
     h.dataset.phrased = "1";
     h.style.wordBreak = "keep-all";

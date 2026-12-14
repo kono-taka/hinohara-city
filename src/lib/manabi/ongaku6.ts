@@ -247,7 +247,7 @@ const units: Unit[] = [
 export const ongaku6: Course = {
   slug: "ongaku6",
   key: "ongaku",
-  lead: "雅楽・けしきの歌・合唱・世界の音楽・和音のばんそう・曲の変化・卒業の発表。音楽を味わいつくそう。",
+  lead: "雅楽・世界の音楽・曲の変化。聞きくらべて、音楽を味わいつくそう。",
   csTitle: "音楽 第5学年及び第6学年(第6学年)",
   grade: 6,
   subject: "音楽",

@@ -424,7 +424,7 @@ const units: Unit[] = [
 export const kokugo3: Course = {
   slug: "kokugo3",
   key: "kokugo",
-  lead: "辞典・ローマ字・段落・気持ちの変化・報告・俳句・毛筆。言葉の世界を広げよう。",
+  lead: "辞典・ローマ字・段落・気持ちの変化・報告・俳句。言葉の世界を広げよう。",
   csTitle: "国語 第3学年及び第4学年(第3学年)",
   grade: 3,
   subject: "国語",

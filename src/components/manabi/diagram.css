@@ -6,7 +6,7 @@
 .mx .dg-stage { position: relative; }
 .mx .dg-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: var(--mx-sp-3); font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .dg-cap span { flex: 1 1 auto; }
-.mx .dg-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 900; color: var(--mx-ink-2); background: var(--mx-sunken); border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.mx .dg-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 900; color: var(--mx-ink-2); background: var(--mx-sunken); border: 0; border-radius: 999px; padding: 6px 14px; cursor: var(--mx-cur-pointer, pointer); }
 .mx .dg-btn:hover { color: var(--mx-ink); }
 
 .mx .dg-fill-subj { fill: var(--mx-subj); }

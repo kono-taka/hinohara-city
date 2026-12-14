@@ -13,8 +13,9 @@ import {
 import {
   PickupIconIju, PickupIconZaisei, PickupIconFurusato,
   PickupIconCarbon, PickupIconMynumber, PickupIconToshi,
-  IconMapPin,
 } from "@/components/InlineIcons";
+import UpcomingEvents from "@/components/UpcomingEvents";
+import { todayInJst } from "@/lib/notice-period";
 
 /* ─── データ定義 ─────────────────────────────── */
 
@@ -110,11 +111,6 @@ const onlineServices = [
   { icon: "/images/icon/online_shisetsu.png", label: "施設の予約",         desc: "公共施設をオンライン予約", href: "/shisetsu" },
   { icon: "/images/icon/online_toshokan.png", label: "電子図書館",         desc: "電子書籍・雑誌を閲覧",   href: "/kyoiku/toshokan" },
   { icon: "/images/icon/online_myna.png",     label: "マイナポータル",     desc: "証明書取得・給付申請",   href: "https://myna.go.jp/" },
-];
-
-const events = [
-  { month: "12月", day: "3",  weekday: "木", title: "令和8年第4回 市議会定例会 開会",         place: "市役所4階 議場",               href: "/news/r8-gikai-4kai-teireikai" },
-  { month: "12月", day: "7",  weekday: "月", title: "令和8年度 献血実施（市役所前広場）",    place: "市役所 正面玄関前",             href: "/kenko" },
 ];
 
 const pickups = [
@@ -293,21 +289,7 @@ export default function Home() {
                 イベント情報
                 <a href="/kanko/event">一覧を見る &gt;&gt;</a>
               </div>
-              <div className="event-list">
-                {events.map((ev, i) => (
-                  <div key={i} className="event-item">
-                    <div className="event-date-block">
-                      <div className="month">{ev.month}</div>
-                      <div className="day">{ev.day}</div>
-                      <div className="weekday">（{ev.weekday}）</div>
-                    </div>
-                    <div className="event-info">
-                      <div className="event-title"><a href={ev.href}>{ev.title}</a></div>
-                      <div className="event-place"><IconMapPin /> {ev.place}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <UpcomingEvents builtOn={todayInJst()} />
             </div>
             <div>
               <div className="section-title">市長からのメッセージ</div>

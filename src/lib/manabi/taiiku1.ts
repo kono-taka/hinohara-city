@@ -415,7 +415,7 @@ const units: Unit[] = [
 export const taiiku1: Course = {
   slug: "taiiku1",
   key: "taiiku",
-  lead: "からだほぐし・おにあそび・かけっこ・みずあそび・ボール。うごく たのしさを みつけよう。",
+  lead: "うごきの おてほんを どうがで みよう。",
   csTitle: "体育 第1学年及び第2学年(1年で扱う内容)",
   grade: 1,
   subject: "体育",

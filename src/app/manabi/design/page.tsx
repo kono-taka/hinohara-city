@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
 import Figure from "@/components/manabi/Figure";
-import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes } from "@/lib/manabi/design";
+import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes, cursors } from "@/lib/manabi/design";
 import MotionDemo from "./MotionDemo";
 import TapDemo from "./TapDemo";
 import NavDemo from "./NavDemo";
@@ -224,6 +224,22 @@ export default function DesignPage() {
           </table>
         </div>
 
+        <span id="cursor" />
+        <H>カーソル</H>
+        <p className="mx-sec-lead">マウスで使うときのしるしです。押せるところに乗ると、白いやじるしが、きいろのゆびさしに変わります。色と形の両方が変わるので、押せる場所がひと目で分かります。まなびの中だけで使い、タッチの端末では出ません。</p>
+        <div className="mx-cur-demo">
+          {cursors.map((c) => (
+            <div key={c.key} className="mx-cur-tile" style={{ cursor: `var(${c.token})` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/manabi/cursors/${c.key}.svg`} width={64} height={64} alt="" />
+              <strong>{c.name}</strong>
+              <small>{c.use}</small>
+              <code>{c.token}</code>
+            </div>
+          ))}
+        </div>
+        <p className="mx-spec" style={{ marginTop: 12 }}>マウスをタイルに乗せると、そのカーソルになります。部品のCSSでは cursor: pointer と書かず、var(--mx-cur-pointer, pointer) を使います。当たる点は、やじるしの先・ゆびの先・えんぴつの先です(src/app/manabi/cursor.css)。絵を読めないブラウザでは、ふつうのカーソルになります。</p>
+
         <span id="nav" />
         <H>まえ・つぎ</H>
         <p className="mx-sec-lead">1つずつ見ていくもの(50音表の字、漢字一覧の字)は、くわしく見るまどの下に「まえ・つぎ」をおきます。ボタンには前と後の字も見せ、まん中に「いま何番目か」を出します。スマホではまどの下にとめ、PCは ← → キーでも動けます。</p>
@@ -237,6 +253,11 @@ export default function DesignPage() {
         <span id="hook" />
         <H>なかまの ひとことは、単元ごとに</H>
         <p className="mx-sec-lead">単元のはじめのひとことは、決まった文をくりかえさず、その場面の身近な疑問や思いちがいから入ります。のっぴーは疑問・思いちがい、ひのぽんはさそう役(〜ぽん)。すぐ下の「かんがえよう」の問いと同じことは言いません。正本は src/lib/manabi/hooks.ts。</p>
+
+        <span id="yutori" />
+        <H>みちみちに しない(文の量と すきま)</H>
+        <p className="mx-sec-lead">ひらいた ときに 文字が つまって 見えると、子どもは 読む前に「うっ」と なります。1つの まとまりの 地の文は 2文まで、ふきだしは 1回の やりとりで 1文ずつ。行間は 2くらい、まとまりの 間は 16px 以上 あけます。ふきだしの 名前は、その まとまりで はじめて 出た ときだけ 見せます(2回目からは 顔だけ。読み上げには のこす)。カードは 題と 小さな 見出しだけに して、問いや 説明は 開いた 先の ページで 書きます。</p>
+        <p className="mx-spec">つかい方: 名前は Blocks が 自動で 1回目だけ 出す。学年の はじめの ものがたり(.gr-mono)と カード(.bm-card)の すきまは src/components/manabi/bamen.css。</p>
 
         <span id="wake" />
         <H>まなぶ わけ: どこで つかう?</H>

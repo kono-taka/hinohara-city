@@ -282,7 +282,7 @@ const units: Unit[] = [
 export const ongaku3: Course = {
   slug: "ongaku3",
   key: "ongaku",
-  lead: "リコーダー・音ぷ・フレーズ・日本の歌・音楽づくり・音色・合奏。聞いて、ふいて、合わせよう。",
+  lead: "音ぷと休ふ・リズムづくり・がっきの音色。聞いて、たたいて、くらべよう。",
   csTitle: "音楽 第3学年及び第4学年(第3学年)",
   grade: 3,
   subject: "音楽",
