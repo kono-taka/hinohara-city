@@ -26,6 +26,16 @@ test("日本時間で日付を数える（UTC 15:00 で翌日）", () => {
   assert.equal(todayInJst(new Date("2026-12-13T15:00:00Z")), "2026-12-14");
 });
 
-test("2026-12-14 時点で、データの行事はすべて開催済み", () => {
-  assert.equal(splitEvents("2026-12-14", events).upcoming.length, 0);
+test("データの行事: 日付の形が正しく、終了日は開始日より後", () => {
+  for (const e of events) {
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/, e.title);
+    if (e.end) assert.ok(e.end > e.date, e.title);
+  }
+});
+
+test("2026-12-14 時点で、令和8年の行事は開催済み、これからの行事は令和9年以降", () => {
+  const { upcoming, past } = splitEvents("2026-12-14", events);
+  assert.ok(past.every((e) => e.date.startsWith("2026-")));
+  assert.ok(upcoming.length > 0);
+  assert.ok(upcoming.every((e) => e.date >= "2027-01-01"));
 });
