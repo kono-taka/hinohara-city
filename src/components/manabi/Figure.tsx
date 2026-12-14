@@ -353,17 +353,35 @@ function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: numbe
   );
 }
 
-function Row({ items, mark = [], pick }: { items: IllustName[]; mark?: number[]; pick?: Pick }) {
+function Row({ items, mark = [], pick, front }: { items: IllustName[]; mark?: number[]; pick?: Pick; front?: "left" | "right" }) {
+  // front を 書くと、まえの がわに「まえ」の やじるしを 出す(まえは 場面で かわる。左に 決めつけない)
   const s = 52;
-  const w = items.length * s + 8;
+  const sign = front ? 58 : 0;
+  const n = items.length;
+  const x0 = front === "left" ? sign + 4 : 4;
+  const w = n * s + 8 + sign;
+  const pos = (i: number) => (front === "right" ? n - 1 - i : i);
+  const ax = front === "left" ? 4 : x0 + n * s + 4;
   return (
-    <svg {...svgProps(w, s + 8, `${items.length}こ ならんで いる`)}>
-      {items.map((it, i) => (
-        <T key={i} v={ICON_NAME[it] ?? it} pick={pick} box={[4 + i * s, 2, s - 4, s + 4]}>
-          {mark.includes(i) && <rect x={4 + i * s} y={2} width={s - 4} height={s + 4} rx={12} fill="#ffd23f" stroke={INK} strokeWidth={2.5} />}
-          <IllustAt name={it} x={4 + i * s + 2} y={6} size={s - 8} />
-        </T>
-      ))}
+    <svg {...svgProps(w, s + 8, `${n}こ ならんで いる${front ? `。まえは ${front === "left" ? "ひだり" : "みぎ"}` : ""}`)}>
+      {front && (
+        <g aria-hidden="true">
+          <path
+            d={front === "left" ? `M${ax + 50} ${s / 2 + 4}H${ax + 10}M${ax + 20} ${s / 2 - 6}L${ax + 8} ${s / 2 + 4}L${ax + 20} ${s / 2 + 14}` : `M${ax} ${s / 2 + 4}H${ax + 40}M${ax + 30} ${s / 2 - 6}L${ax + 42} ${s / 2 + 4}L${ax + 30} ${s / 2 + 14}`}
+            fill="none" stroke={C2} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round"
+          />
+          <text x={ax + 25} y={s / 2 - 10} textAnchor="middle" fontSize={15} fontWeight={900} fill={C2}>まえ</text>
+        </g>
+      )}
+      {items.map((it, i) => {
+        const x = x0 + pos(i) * s;
+        return (
+          <T key={i} v={ICON_NAME[it] ?? it} pick={pick} box={[x, 2, s - 4, s + 4]}>
+            {mark.includes(i) && <rect x={x} y={2} width={s - 4} height={s + 4} rx={12} fill="#ffd23f" stroke={INK} strokeWidth={2.5} />}
+            <IllustAt name={it} x={x + 2} y={6} size={s - 8} />
+          </T>
+        );
+      })}
     </svg>
   );
 }
@@ -640,7 +658,7 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "clock": return <Clock h={fig.h} m={fig.m} />;
     case "bars": return <Bars items={fig.items} unit={fig.unit} pick={pick} />;
     case "line": return <NumLine from={fig.from} to={fig.to} marks={fig.marks} blank={fig.blank} />;
-    case "row": return <Row items={fig.items} mark={fig.mark} pick={pick} />;
+    case "row": return <Row items={fig.items} mark={fig.mark} pick={pick} front={fig.front} />;
     case "graph": return <Graph cols={fig.cols} pic={fig.pic} pick={pick} />;
     case "cups": return <Cups items={fig.items} pick={pick} />;
     case "grid": return <Grid items={fig.items} pick={pick} />;
