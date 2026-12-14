@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { bun, plain } from "@/components/manabi/bun";
 import Chizu, { type Michi } from "@/components/manabi/Chizu";
+import Machi from "@/components/manabi/Machi";
+import { gradeAreas } from "@/lib/manabi/machi-areas";
 import { bamenOf } from "@/lib/manabi/bamen";
 import { GRADES, gradeCourses, isGrade, kanjiHref, type Grade } from "@/lib/manabi/grades";
 import "@/components/manabi/chizu.css";
@@ -43,7 +45,7 @@ export default async function ChizuPage({ params }: { params: Params }) {
   const scenes = bamenOf(g);
   if (scenes.length > 0) {
     michi.push({
-      key: "seikatsu",
+      key: "bamen",
       name: "ものがたり",
       href: `/manabi/nen/${g}`,
       spots: scenes.map((b, i) => ({ id: `bamen/${b.slug}`, href: `/manabi/bamen/${b.slug}`, no: String(i + 1), title: plain(b.title) })),
@@ -59,6 +61,7 @@ export default async function ChizuPage({ params }: { params: Params }) {
             <Link key={x} href={`/manabi/chizu/${x}`} aria-current={x === g ? "page" : undefined}>{bun(gk(`${x}ねん`, g))}</Link>
           ))}
         </nav>
+        <Machi grade={g} areas={gradeAreas(g)} />
         <Chizu
           michi={michi}
           under={[...gradeCourses(g).map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]}

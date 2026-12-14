@@ -18,6 +18,7 @@ const units: Unit[] = [
     aim: "I'm good at 〇〇. / I can 〇〇. / My favorite 〇〇 is 〇〇. を使って、得意なことや好きなものをくわしく伝える自己紹介をする。",
     intro: [
       { t: "say", who: "hinopon", text: "6年生{ねんせい}のしょうかいは、もっとくわしく伝{つた}えよう!" },
+      { t: "say", who: "harasensei", text: "ほうほう、得意{とくい}なことと、一番{いちばん}好{す}きなもの。2つの言{い}い方{かた}を使{つか}って、自分{じぶん}を伝{つた}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Hi, I'm Noppy." }, { icon: "noppy", text: "I'm good at drawing." }, { icon: "noppy", text: "My favorite food is curry." }, { icon: "noppy", text: "I want to visit Canada." }] }, caption: "くわしい自己{じこ}紹介{しょうかい}" },
@@ -49,6 +50,7 @@ const units: Unit[] = [
     aim: "In spring, we have 〇〇. / You can 〇〇. / It's 〇〇. を使い、日本の季節の行事や食べ物を外国の人にしょうかいする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の人{ひと}に、日本{にほん}のよさをどう伝{つた}えたらいい?" },
+      { t: "say", who: "harasensei", text: "ほうほう、季節{きせつ}の行事{ぎょうじ}と、そこでできることを考{かんが}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "In spring, we have hanami.(春{はる}はお花見{はなみ}があります)" }, { text: "You can see cherry blossoms.(さくらが見{み}られます)" }, { text: "You can eat dango. It's sweet.(だんごが食{た}べられます。あまいです)" }] }, caption: "季節{きせつ}の行事{ぎょうじ}のしょうかい" },
@@ -80,6 +82,7 @@ const units: Unit[] = [
     aim: "I went to 〇〇. / I enjoyed 〇〇. / I ate 〇〇. / It was 〇〇. を使い、過去にしたことと感想を伝える。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "「海{うみ}に行{い}った」みたいに、前{まえ}のことは英語{えいご}でどう言{い}うの?" },
+      { t: "say", who: "harasensei", text: "ほうほう、前{まえ}のことを言{い}うときは、言葉{ことば}の形{かたち}が変{か}わるんだ。見{み}てみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "compare", a: { title: "今{いま}のこと", text: "I go to the sea. / I eat watermelon." }, b: { title: "前{まえ}のこと", text: "I went to the sea. / I ate watermelon." } }, caption: "過去{かこ}の言{い}い方{かた}" },
@@ -113,6 +116,7 @@ const units: Unit[] = [
     aim: "I want to go to 〇〇. / You can see 〇〇. / You can eat 〇〇. を使い、行きたい国とその理由を伝え合う。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "世界{せかい}の国{くに}で、どこに行{い}ってみたい?" },
+      { t: "say", who: "harasensei", text: "ほうほう、行{い}きたい国{くに}と、その理由{りゆう}を考{かんが}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Where do you want to go?" }, { icon: "hinopon", text: "I want to go to Italy." }, { icon: "hinopon", text: "You can eat pizza." }, { icon: "noppy", text: "Sounds nice!" }] }, caption: "行{い}きたい国{くに}を伝{つた}え合{あ}う" },
@@ -144,6 +148,7 @@ const units: Unit[] = [
     aim: "My best memory is 〇〇. / I 〇〇. / It was 〇〇. を使い、小学校の一番の思い出を発表し、例を見ながら英語で書く。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "6年間{ねんかん}の一番{いちばん}の思{おも}い出{で}、英語{えいご}で言{い}えるかな?" },
+      { t: "say", who: "harasensei", text: "ほうほう、6年間{ねんかん}をふり返{かえ}って、一番{いちばん}の思{おも}い出{で}を1つ選{えら}んでみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ text: "My best memory is our school trip." }, { text: "We went to Kyoto." }, { text: "We saw old temples." }, { text: "It was exciting." }] }, caption: "思{おも}い出{で}の発表{はっぴょう}の組{く}み立{た}て" },
@@ -176,6 +181,7 @@ const units: Unit[] = [
     aim: "I want to be 〇〇. / I like 〇〇. / I'm good at 〇〇. を使い、将来の夢とその理由を伝え合う。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "将来{しょうらい}の夢{ゆめ}、まだはっきり決{き}まっていないんだけど…。" },
+      { t: "say", who: "harasensei", text: "ほうほう、決{き}まっていなくても大丈夫{だいじょうぶ}。今{いま}「してみたいこと」を考{かんが}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ text: "I want to be a vet.(じゅう医{い}になりたい)" }, { text: "I like animals.(動物{どうぶつ}が好{す}き)" }, { text: "I want to help sick animals.(病気{びょうき}の動物{どうぶつ}を助{たす}けたい)" }] }, caption: "夢{ゆめ}と理由{りゆう}の伝{つた}え方{かた}" },
@@ -209,6 +215,7 @@ const units: Unit[] = [
     aim: "I want to join the 〇〇 club. / I want to study 〇〇 hard. を使い、中学校でがんばりたいことを伝え合う。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "中学校{ちゅうがっこう}で入{はい}りたい部活{ぶかつ}、もう決{き}めた?" },
+      { t: "say", who: "harasensei", text: "ほうほう、中学校{ちゅうがっこう}の部活{ぶかつ}には、どんなものがあるかな。入{はい}りたい部活{ぶかつ}を英語{えいご}で言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "What club do you want to join?" }, { icon: "hinopon", text: "I want to join the brass band." }, { icon: "noppy", text: "I want to study English hard." }] }, caption: "中学校{ちゅうがっこう}でしたいこと" },
@@ -240,6 +247,7 @@ const units: Unit[] = [
     aim: "アルファベットの文字には名前と音があることに気づき、c-a-t のように音をつなげて、簡単な単語を読む。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "「a」は「エイ」なのに、「cat」では「ア」みたいに聞{き}こえるのはなぜ?" },
+      { t: "say", who: "harasensei", text: "ほうほう、文字{もじ}には、名前{なまえ}と音{おと}があるんだ。音{おと}のほうを聞{き}いてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "compare", a: { title: "文字{もじ}の名前{なまえ}", text: "A(エイ)・B(ビー)・C(スィー)" }, b: { title: "文字{もじ}の音{おと}", text: "a(ア)・b(ブ)・c(ク)" } }, caption: "名前{なまえ}と音{おと}" },

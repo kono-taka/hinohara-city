@@ -53,7 +53,7 @@ export default function Chizu({ michi, under, more }: { michi: Michi[]; under: s
         const sel = m.spots.find((s) => s.id === pick[m.key]) ?? now ?? next ?? m.spots[0];
         const n = m.spots.filter(done).length;
         return (
-          <section key={m.key} className={`cz-michi mx-s-${m.key}`} aria-label={m.name}>
+          <section key={m.key} id={`cz-${m.key}`} className={`cz-michi mx-s-${m.key === "bamen" ? "okane" : m.key}`} aria-label={m.name}>
             <header>
               <h2>{m.name}</h2>
               <span>{m.spots.length}こ ちゅう {n}こ</span>

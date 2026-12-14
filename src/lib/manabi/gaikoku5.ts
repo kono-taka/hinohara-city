@@ -26,6 +26,7 @@ const units: Unit[] = [
     aim: "名前のつづりや好きなもの・ほしいものを伝える自己紹介をし、名前を大文字で書き写す。",
     intro: [
       { t: "say", who: "hinopon", text: "5年生{ねんせい}から、英語{えいご}は教科{きょうか}になるぽん。まずは自分{じぶん}のことを伝{つた}えよう!" },
+      { t: "say", who: "harasensei", text: "ほうほう、名前{なまえ}と、好{す}きなものを英語{えいご}で言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Hello. My name is Noppy." }, { icon: "noppy", text: "N-O-P-P-Y. Noppy." }, { icon: "noppy", text: "I like soccer." }, { icon: "noppy", text: "Thank you." }] }, caption: "自己{じこ}紹介{しょうかい}の流{なが}れ" },
@@ -58,6 +59,7 @@ const units: Unit[] = [
     aim: "月の名前と日にち(first, second, third…)を使い、たんじょう日を聞いたり答えたりする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "たんじょう日{ひ}を英語{えいご}で言{い}うと、「何月{なんがつ}何日{なんにち}」はどうなるの?" },
+      { t: "say", who: "harasensei", text: "ほうほう、月{つき}の言{い}い方{かた}と、日{ひ}にちの言{い}い方{かた}があるよ。まず自分{じぶん}のたんじょう日{ひ}を言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "1月{がつ} January / 2月{がつ} February / 3月{がつ} March …" }, { text: "4月1日{しがつついたち} April 1st(first) / 4月{がつ}2日{ふつか} April 2nd(second) / 4月{がつ}3日{みっか} April 3rd(third) …" }, { text: "My birthday is April 5th(fifth)." }] }, caption: "月{つき}と日{ひ}にちの言{い}い方{かた}" },
@@ -94,6 +96,7 @@ const units: Unit[] = [
     aim: "I can 〜. / Can you 〜? を使い、自分や友だちのできることを伝え合い、He / She can 〜. で人をしょうかいする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "「ぼくは速{はや}く走{はし}れるよ」って、英語{えいご}でどう言{い}うの?" },
+      { t: "say", who: "harasensei", text: "ほうほう、「できること」を伝{つた}える言{い}い方{かた}があるよ。自分{じぶん}ができることを考{かんが}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Can you swim?" }, { icon: "hinopon", text: "Yes, I can. I can swim fast." }, { icon: "noppy", text: "Can you cook?" }, { icon: "hinopon", text: "No, I can't." }] }, caption: "できることを聞{き}く・答{こた}える" },
@@ -127,6 +130,7 @@ const units: Unit[] = [
     aim: "Go straight. / Turn right (left). / It's on your right. などを使って、地図を見ながら道を聞いたり案内したりする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の人{ひと}に駅{えき}の場所{ばしょ}を聞{き}かれたら、どうしよう?" },
+      { t: "say", who: "harasensei", text: "ほうほう、場所{ばしょ}の聞{き}き方{かた}と、案内{あんない}の言{い}い方{かた}を言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ text: "Go straight.(まっすぐ進{すす}む)" }, { text: "Turn right at the second corner.(2つ目{め}の角{かど}を右{みぎ}に曲{ま}がる)" }, { text: "It's on your left.(左手{ひだりて}にある)" }] }, caption: "道案内{みちあんない}の言{い}い方{かた}" },
@@ -163,6 +167,7 @@ const units: Unit[] = [
     aim: "What would you like? / I'd like 〜. / How much? を使い、レストランやお店で注文したり値段を聞いたりする。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}のレストランで、ていねいに注文{ちゅうもん}するには?" },
+      { t: "say", who: "harasensei", text: "ほうほう、ていねいな頼{たの}み方{かた}があるよ。食{た}べたいものを英語{えいご}で言{い}ってみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "harasensei", text: "What would you like?" }, { icon: "noppy", text: "I'd like pizza and orange juice." }, { icon: "noppy", text: "How much?" }, { icon: "harasensei", text: "It's 800 yen." }] }, caption: "レストランでの注文{ちゅうもん}" },
@@ -195,6 +200,7 @@ const units: Unit[] = [
     aim: "I usually get up at 6:30. のように、1日の生活を時こくとともに伝え、always / usually / sometimes の使い分けに気づく。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の子{こ}は、朝{あさ}何時{なんじ}に起{お}きているのかな?" },
+      { t: "say", who: "harasensei", text: "ほうほう、自分{じぶん}の1日{にち}を思{おも}い出{だ}してみよう。何時{なんじ}に起{お}きているかな。" },
     ],
     learn: [
       { t: "diagram", d: { k: "timeline", items: [{ text: "6:30 get up(起{お}きる)" }, { text: "7:00 eat breakfast(朝{あさ}ごはん)" }, { text: "7:40 go to school(学校{がっこう}へ行{い}く)" }, { text: "9:00 go to bed(ねる)" }] }, caption: "1日{にち}の生活{せいかつ}" },
@@ -227,6 +233,7 @@ const units: Unit[] = [
     aim: "大文字と小文字を4線に正しく書き、音声で慣れ親しんだ語句(自分の名前や好きなもの)を書き写す。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "小文字{こもじ}の「p」と「q」、どっちが下{した}にはみ出{だ}すんだっけ?" },
+      { t: "say", who: "harasensei", text: "ほうほう、4本{ほん}の線{せん}のどこに書{か}くかを見{み}れば、わかるよ。たしかめてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "1階{かい}: a c e m n o r s u v w x z(まん中{なか}だけ)" }, { text: "2階{かい}まで: b d f h k l t(上{うえ}にのびる)" }, { text: "地下{ちか}まで: g j p q y(下{した}にのびる)" }] }, caption: "小文字{こもじ}の高{たか}さ(4本{ほん}の線{せん}で)" },
@@ -260,6 +267,7 @@ const units: Unit[] = [
     aim: "We have 〜. / We can 〜. を使い、日野原のよいところを英語で発表し、短い文を書き写してポスターにする。",
     intro: [
       { t: "say", who: "hinopon", text: "日野原{ひのはら}のいいところを、世界{せかい}の人{ひと}に伝{つた}えたいぽん!" },
+      { t: "say", who: "harasensei", text: "ほうほう、日野原{ひのはら}のいいところを、まず3つ考{かんが}えてみよう。" },
     ],
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ text: "This is Hinohara." }, { text: "We have a beautiful lake." }, { text: "We can eat loquats.(びわ)" }, { text: "Please come to Hinohara!" }] }, caption: "まちのしょうかい" },

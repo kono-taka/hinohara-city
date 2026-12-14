@@ -79,6 +79,9 @@ export default async function UnitPage({ params }: { params: Params }) {
   const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
 
   const hook = HOOKS[`${c.slug}/${u.slug}`];
+  // はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する)。ひとことが なければ はじめの のっぴーの ふきだし
+  const firstSay = u.intro.find((b): b is Extract<typeof b, { t: "say" }> => b.t === "say" && (b.who === "noppy" || b.who === "hinopon"));
+  const trouble = hook ? { who: hook.who, text: hook.text } : firstSay?.who === "noppy" ? { who: "noppy" as const, text: firstSay.text } : undefined;
   const scenes = bamenForUnit(`${c.slug}/${u.slug}`);
 
   // 単元の 1本道。1ばめんずつ 見せて、「つぎへ」で すすむ(UnitFlow)
@@ -183,6 +186,8 @@ export default async function UnitPage({ params }: { params: Params }) {
           prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
           up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: bun(gk(`${c.grade}ねんせいの きょうかへ`, c.grade)) }}
           map={c.extra ? undefined : `/manabi/chizu/${c.grade}`}
+          trouble={trouble}
+          gift={c.extra ? undefined : { grade: c.grade, key: c.key, i: u.no - 1, ids: c.units.map((x) => `${c.slug}/${x.slug}`) }}
           drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
         />

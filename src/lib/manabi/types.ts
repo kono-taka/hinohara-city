@@ -31,7 +31,7 @@ export type Figure =
   /** かずの線 */
   | { k: "line"; from: number; to: number; marks?: number[]; blank?: number[] }
   /** 絵をならべる(なんばんめ・なかまづくり) */
-  | { k: "row"; items: IllustName[]; mark?: number[] }
+  | { k: "row"; items: IllustName[]; mark?: number[]; /** 「まえ」の ある がわ(items[0] が まえ)。書くと やじるしの しるしが 出る。問題ごとに 左右を かえて よい */ front?: "left" | "right" }
   /** 絵グラフ */
   | { k: "graph"; cols: { icon: IllustName; n: number }[]; /** ○の かわりに 絵 そのものを つむ(1年) */ pic?: boolean }
   /** かさくらべ(入れもの) */

@@ -147,6 +147,8 @@ export default async function BamenPage({ params }: { params: Params }) {
           prev={prev ? { href: `/manabi/bamen/${prev.slug}`, title: prev.title } : undefined}
           next={next ? { href: `/manabi/bamen/${next.slug}`, title: next.title } : undefined}
           up={{ href: nen, title: bun(gk(`${b.grade}ねんせいの ページへ`, b.grade)) }}
+          map={`/manabi/chizu/${b.grade}`}
+          gift={{ grade: b.grade, key: "bamen", i: list.findIndex((x) => x.slug === b.slug), ids: list.map((x) => `bamen/${x.slug}`) }}
         />
       </>
     ) },

@@ -77,6 +77,7 @@ const RULES = [
   ["error", "えらぶ問題は「どれ?/どっち?/だれ?」でなく動作(〜を 選ぼう/タッチしよう)で終える", isManabi, /ch\("[^"]*(どっち|どれ|だれ|どちら)[?？]"/],
   ["error", "子どもへの問いかけ(〜かな?)は はら先生の ふきだしで(地の文・キャプションに書かない)", isManabi, /\{ t: "p", text: "[^"]*かな[?？]"|caption: "[^"]*かな[?？]"/],
   ["error", "よろこぶ なかまは Cheer(ランダム)を通す。ひのぽん等を決めうちで出さない(Cheer.tsx の CheerAnim / CheerDone)", (p) => /components\/manabi\/(?!Cheer\.tsx)/.test(p), /<CharacterAnim[^>]*anim="(joy|laugh)"/],
+  ["error", "「まえ」を左右で決めつけない(図の front で見せる)", isManabi, /前\{まえ\}(\(左|は 左)\{|前\{まえ\}は ひだりがわ|まえ\(ひだり\)|うしろ\(みぎ\)/],
   ["warn", "大人向けの文は「子ども」に統一(お子さん・お子様は使わない)", isManabi, /お子(さん|様)/],
   ["warn", "日付の「予定」「現在」「発令中」は期日が過ぎたら書き直す", isCity, /発令中/],
 ];
@@ -101,6 +102,19 @@ for (const f of files) {
   }
 }
 
+/* ---------- 4. まなび: なかまの 会話の 型(src/lib/manabi/kaiwa.ts、/manabi/design#kaiwa) ---------- */
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { checkKaiwa } = await jiti.import("../src/lib/manabi/kaiwa.ts");
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const { HOOKS } = await jiti.import("../src/lib/manabi/hooks.ts");
+  const { WAKES } = await jiti.import("../src/lib/manabi/wakes.ts");
+  const { BAMEN } = await jiti.import("../src/lib/manabi/bamen.ts");
+  for (const p of checkKaiwa(courses, HOOKS, WAKES, BAMEN))
+    found.push({ level: "error", name: `会話の型: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
+}
+
 const groups = new Map();
 for (const x of found) {
   const k = `${x.level}\t${x.name}`;
@@ -112,7 +126,7 @@ for (const [k, xs] of groups) {
   const [level, name] = k.split("\t");
   if (level === "error") errors += xs.length;
   console.log(`${level === "error" ? "✗" : "△"} ${name}: ${xs.length}件`);
-  if (level === "error" || verbose) for (const x of xs.slice(0, 40)) console.log(`    ${x.path}:${x.line}  ${x.hit}`);
+  if (level === "error" || verbose) for (const x of xs.slice(0, 40)) console.log(`    ${x.path}${x.line === "" ? "" : ":" + x.line}  ${x.hit}`);
 }
 if (!groups.size) console.log("点検: 問題は見つかりませんでした");
 process.exit(errors ? 1 : 0);

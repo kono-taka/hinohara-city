@@ -121,23 +121,25 @@ const units: Unit[] = [
     cs: ["A1b", "B1c"],
     aim: "「いくつ」(集合数)と「なんばんめ」(順序数)の違いを知り、前後・左右・上下などの言葉で位置を表せるようにする。",
     intro: [
-      { t: "p", text: "動物{どうぶつ}が ならんで います。前{まえ}は ひだりがわだよ。" },
-      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"] } },
-      { t: "p", text: "前{まえ}から 3ばんめは だれかな。前{まえ}から 3びきは だれと だれかな。" },
+      { t: "say", who: "harasensei", text: "ほうほう、どうぶつが 1れつに ならんで いるね。「まえ」の やじるしが ある ほうが 前{まえ}だよ。" },
+      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"], front: "left" } },
+      { t: "say", who: "harasensei", text: "前{まえ}から 3ばんめは だれかな。前{まえ}から 3びきは だれと だれかな。" },
     ],
     learn: [
-      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"], mark: [2] }, caption: "前{まえ}から 3ばんめ(1ぴきだけ)" },
-      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"], mark: [0, 1, 2] }, caption: "前{まえ}から 3びき(3びき ぜんぶ)" },
+      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"], mark: [2], front: "left" }, caption: "前{まえ}から 3ばんめ(1ぴきだけ)" },
+      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"], mark: [0, 1, 2], front: "left" }, caption: "前{まえ}から 3びき(3びき ぜんぶ)" },
       { t: "key", text: "「3ばんめ」は 1ぴきだけ。「3びき」は ぜんぶで 3びき。" },
       { t: "p", text: "前{まえ}・後{うし}ろ、右{みぎ}・左{ひだり}、上{うえ}・下{した}の 言葉{ことば}で 場所{ばしょ}を 言{い}えるよ。" },
     ],
     practice: [
-      { q: "前{まえ}(左{ひだり})から 2ばんめを タッチしよう", a: "ねこ", choices: ["いぬ", "ねこ", "うさぎ"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
-      { q: "後{うし}ろ(右{みぎ})から 1ばんめを タッチしよう", a: "パンダ", choices: ["いぬ", "くま", "パンダ"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
-      { q: "うさぎは 前{まえ}から なんばんめ?", a: "3", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
-      { q: "うさぎは 後{うし}ろから なんばんめ?", a: "3", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
-      { q: "色{いろ}の ついた 車{くるま}は、前{まえ}から 何台{なんだい}?", a: "4", fig: { k: "row", items: ["car", "car", "car", "car", "car", "car"], mark: [0, 1, 2, 3] } },
-      { q: "くまの すぐ 左{ひだり}に いる どうぶつを タッチしよう", a: "うさぎ", choices: ["うさぎ", "パンダ", "いぬ"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
+      { q: "前{まえ}から 2ばんめを タッチしよう", a: "ねこ", choices: ["いぬ", "ねこ", "うさぎ"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" } },
+      { q: "後{うし}ろから 1ばんめを タッチしよう", a: "パンダ", choices: ["いぬ", "くま", "パンダ"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "left" } },
+      { q: "くまは 前{まえ}から なんばんめ?", a: "4", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" } },
+      { q: "くまは 後{うし}ろから なんばんめ?", a: "2", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" } },
+      { q: "色{いろ}の ついた 車{くるま}は、前{まえ}から 何台{なんだい}?", a: "4", fig: { k: "row", items: ["car", "car", "car", "car", "car", "car"], mark: [0, 1, 2, 3], front: "left" } },
+      { q: "くまの すぐ 前{まえ}に いる どうぶつを タッチしよう", a: "うさぎ", choices: ["うさぎ", "パンダ", "いぬ"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" } },
+      { q: "ねこの すぐ 後{うし}ろに いる どうぶつを タッチしよう", a: "うさぎ", choices: ["うさぎ", "いぬ", "くま"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "left" } },
+      { q: "きみから 見{み}て、一番{いちばん} 右{みぎ}に いる どうぶつを タッチしよう", a: "パンダ", choices: ["いぬ", "くま", "パンダ"], fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
     ],
     home: "「前から3人」と「前から3番目」の違いは、大人が思う以上につまずきやすいところです。並んで待つときに「前から何番目かな」と声をかけてみてください。左右はまだ迷って当然です。お箸を持つ手など、本人の目印を決めると覚えやすくなります。",
   },
@@ -151,11 +153,12 @@ const units: Unit[] = [
     aim: "10までの数を「いくつといくつ」に分けたり合わせたりして、数を他の数と関係付けてみる。特に10の合成・分解を確実にし、繰り上がり・繰り下がりの計算に備える。",
     intro: [
       { t: "say", who: "noppy", face: "think", text: "青{あお}い ●が 5こ あるよ。2つに 分{わ}けると、どんな わけかたが あるかな?" },
+      { t: "say", who: "harasensei", text: "ほうほう、●と ●の あいだを タッチすると、2つに 分{わ}けられるよ。いろいろ ためして みよう。" },
       { t: "play", w: { k: "split", n: 5 } },
     ],
     learn: [
       { t: "key", text: "5は 1と4、2と3、3と2、4と1。" },
-      { t: "p", text: "10は とくに 大切{たいせつ}。10の わくで 覚{おぼ}えよう。" },
+      { t: "say", who: "harasensei", text: "10は とくに 大切{たいせつ}。10の わくで 覚{おぼ}えよう。" },
       { t: "fig", fig: { k: "tenframe", n: 7, focus: "empty" }, caption: "●が 7こ。空{あ}いて いる ますが 3こ。7と 3で 10" },
       { t: "key", text: "10に なる くみあわせ: 1と9、2と8、3と7、4と6、5と5。" },
     ],
@@ -181,9 +184,9 @@ const units: Unit[] = [
     cs: ["A2a", "A2b", "A2c", "A2t", "W1"],
     aim: "合併(あわせて)と増加(ふえると)の場面がたし算になることを理解し、式に表す。和が10までのたし算を確実にできるようにする。",
     intro: [
-      { t: "p", text: "赤{あか}い きんぎょが 3びき、黒{くろ}い きんぎょが 2ひき います。あわせて 何{なん}びき?" },
+      { t: "say", who: "harasensei", text: "赤{あか}い きんぎょが 3びき、黒{くろ}い きんぎょが 2ひき います。あわせて 何{なん}びき?" },
       { t: "fig", fig: { k: "groups", parts: [3, 2], icons: ["kingyo", "kingyoKuro"] } },
-      { t: "p", text: "公園{こうえん}で 4にんが 遊{あそ}んで います。2にん きました。ぜんぶで なんにんに なったかな。" },
+      { t: "say", who: "harasensei", text: "公園{こうえん}で 4にんが 遊{あそ}んで います。2にん きました。ぜんぶで なんにんに なったかな。" },
       { t: "fig", fig: { k: "groups", parts: [4, 2], icons: ["boy", "girl"] } },
     ],
     learn: [
@@ -233,7 +236,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "長さを、はしをそろえて直接比べたり、テープなどに写して間接的に比べたりする。身の回りのもののいくつ分かで長さを表し、比べる。",
     intro: [
-      { t: "p", text: "えんぴつと クレヨン、どちらが 長{なが}いかな。どう やって 比{くら}べる?" },
+      { t: "say", who: "harasensei", text: "えんぴつと クレヨン、どちらが 長{なが}いかな。どう やって 比{くら}べる?" },
     ],
     learn: [
       { t: "key", text: "はしを そろえて 比{くら}べる。" },
@@ -258,11 +261,11 @@ const units: Unit[] = [
     cs: ["D1a", "D1t"],
     aim: "ものの個数を、種類ごとに絵を並べた簡単なグラフに表し、多い少ないを読み取る。",
     intro: [
-      { t: "p", text: "くだものが ばらばらに あります。どれが 一番{いちばん} 多{おお}いか、すぐに 分{わ}かるかな。" },
+      { t: "say", who: "harasensei", text: "くだものが ばらばらに あります。どれが 一番{いちばん} 多{おお}いか、すぐに 分{わ}かるかな。" },
       { t: "fig", fig: { k: "row", items: ["apple", "orange", "banana", "apple", "orange", "apple", "banana", "apple", "orange"] } },
     ],
     learn: [
-      { t: "p", text: "しゅるいごとに、下{した}から たかさを そろえて 並{なら}べよう。" },
+      { t: "say", who: "harasensei", text: "しゅるいごとに、下{した}から たかさを そろえて 並{なら}べよう。" },
       { t: "fig", fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "orange", n: 3 }, { icon: "banana", n: 2 }] } },
       { t: "key", text: "たかさを そろえて 並{なら}べると、多{おお}い すくないが ひとめで 分{わ}かる。" },
     ],
@@ -283,7 +286,7 @@ const units: Unit[] = [
     cs: ["A1e", "A1g", "A1c", "A1h", "A1t"],
     aim: "20程度までの数を「10といくつ」として捉え、読み書きする。数の線を使って大小や順序を考える。",
     intro: [
-      { t: "p", text: "どんぐりを 拾{ひろ}いました。いくつ あるかな。かぞえやすく するには どう する?" },
+      { t: "say", who: "harasensei", text: "どんぐりを 拾{ひろ}いました。いくつ あるかな。かぞえやすく するには どう する?" },
       { t: "fig", fig: { k: "row", items: Array.from({ length: 13 }, () => "donguri" as const) } },
     ],
     learn: [
@@ -317,7 +320,7 @@ const units: Unit[] = [
     cs: ["C2a", "C2t"],
     aim: "日常生活の中で「何時」「何時半」の時刻を読む。",
     intro: [
-      { t: "p", text: "朝{あさ} おきるのは なんじかな。とけいを 見{み}て みよう。" },
+      { t: "say", who: "harasensei", text: "朝{あさ} おきるのは なんじかな。とけいを 見{み}て みよう。" },
       { t: "fig", fig: { k: "clock", h: 7, m: 0 } },
     ],
     learn: [
@@ -344,7 +347,7 @@ const units: Unit[] = [
     cs: ["A2b", "A2c"],
     aim: "ふえる・へるが続く場面を、3つの数の1つの式に表し、左から順に計算する。",
     intro: [
-      { t: "p", text: "バスに 3にん のって います。4にん のって、次{つぎ}に 2にん のりました。なんにんに なったかな。" },
+      { t: "say", who: "harasensei", text: "バスに 3にん のって います。4にん のって、次{つぎ}に 2にん のりました。なんにんに なったかな。" },
       { t: "fig", fig: { k: "groups", parts: [3, 4, 2], icons: ["boy", "girl", "boy"] } },
     ],
     learn: [
@@ -373,7 +376,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "入れものに入る水などのかさを、直接比べたり、同じ大きさのコップの何杯分かで比べたりする。",
     intro: [
-      { t: "p", text: "ペットボトルと すいとう、水{みず}が たくさん 入{はい}るのは どちらかな。" },
+      { t: "say", who: "harasensei", text: "ペットボトルと すいとう、水{みず}が たくさん 入{はい}るのは どちらかな。" },
     ],
     learn: [
       { t: "fig", fig: { k: "cups", items: [{ label: "あ", level: 7 }, { label: "い", level: 4 }] }, caption: "同{おな}じ いれものなら、高{たか}い 方{ほう}が 多{おお}い" },
@@ -396,7 +399,7 @@ const units: Unit[] = [
     cs: ["A2c", "A1d"],
     aim: "1位数どうしで和が10をこえるたし算を、10のまとまりをつくる考え(加数分解・被加数分解)で計算し、確実にできるようにする。",
     intro: [
-      { t: "p", text: "9 + 4 は いくつかな。10の まとまりを 作{つく}って 考{かんが}えよう。" },
+      { t: "say", who: "harasensei", text: "9 + 4 は いくつかな。10の まとまりを 作{つく}って 考{かんが}えよう。" },
       { t: "fig", fig: { k: "groups", parts: [9, 4] } },
     ],
     learn: [
@@ -419,7 +422,7 @@ const units: Unit[] = [
     cs: ["B1a", "B1t"],
     aim: "身の回りの箱や筒、ボールなどの立体を仲間分けし、平ら・丸い・転がるなどの形の特徴を知る。",
     intro: [
-      { t: "p", text: "いろいろな はこや つつを 集{あつ}めて、仲間{なかま}に 分{わ}けて みよう。" },
+      { t: "say", who: "harasensei", text: "いろいろな はこや つつを 集{あつ}めて、仲間{なかま}に 分{わ}けて みよう。" },
       { t: "fig", fig: { k: "solids", items: ["hako", "saikoro", "tsutsu", "ball"] } },
     ],
     learn: [
@@ -444,7 +447,7 @@ const units: Unit[] = [
     cs: ["A2c", "A1d"],
     aim: "十いくつから1位数をひく繰り下がりのあるひき算を、10のまとまりからひく考え(減加法・減減法)で計算し、確実にできるようにする。",
     intro: [
-      { t: "p", text: "13 - 9 は いくつかな。3から 9は ひけないね。どう する?" },
+      { t: "say", who: "harasensei", text: "13 - 9 は いくつかな。3から 9は ひけないね。どう する?" },
       { t: "fig", fig: { k: "tens", tens: 1, ones: 3 } },
     ],
     learn: [
@@ -466,7 +469,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "広さを、重ねて直接比べたり、同じ大きさのますのいくつ分かで比べたりする。",
     intro: [
-      { t: "p", text: "2まいの かみ、どちらが 広{ひろ}いかな。かさねて みよう。" },
+      { t: "say", who: "harasensei", text: "2まいの かみ、どちらが 広{ひろ}いかな。かさねて みよう。" },
     ],
     learn: [
       { t: "key", text: "かさねて 比{くら}べる。かさねられない ときは、同{おな}じ 大{おお}きさの ますが いくつ あるかで 比{くら}べる。" },
@@ -488,7 +491,7 @@ const units: Unit[] = [
     cs: ["A1e", "A1f", "A1g", "A1c", "A2d", "W1"],
     aim: "100までの数と、120程度までの簡単な3位数を、10のまとまりの数とばらの数で表す。何十どうしや、2位数と1位数の簡単なたし算・ひき算の仕方を知る。",
     intro: [
-      { t: "p", text: "ストローが たくさん あります。10ぽんずつ たばに すると、いくつかな。" },
+      { t: "say", who: "harasensei", text: "ストローが たくさん あります。10ぽんずつ たばに すると、いくつかな。" },
       { t: "fig", fig: { k: "tens", tens: 3, ones: 4 } },
     ],
     learn: [
@@ -524,7 +527,7 @@ const units: Unit[] = [
     cs: ["C2a", "C2t"],
     aim: "長い針の目もりを読み、「何時何分」の時刻を読む。",
     intro: [
-      { t: "p", text: "学校{がっこう}に つくのは 8じ はんより すこし 前{まえ}。何{なん}じ なんぷんかな。" },
+      { t: "say", who: "harasensei", text: "学校{がっこう}に つくのは 8じ はんより すこし 前{まえ}。何{なん}じ なんぷんかな。" },
       { t: "fig", fig: { k: "clock", h: 8, m: 25 } },
     ],
     learn: [
@@ -549,7 +552,7 @@ const units: Unit[] = [
     cs: ["A2b", "A2a", "A2t"],
     aim: "順番(順序数)の入った場面や、異なるものの数を比べる場面を、図に表して考え、たし算・ひき算の式に表す。",
     intro: [
-      { t: "p", text: "子{こ}どもが 1れつに ならんで います。ゆいさんは 前{まえ}から 4ばんめ。ゆいさんの 後{うし}ろに 3にん います。みんなで 何{なん}にん?" },
+      { t: "say", who: "harasensei", text: "子{こ}どもが 1れつに ならんで います。ゆいさんは 前{まえ}から 4ばんめ。ゆいさんの 後{うし}ろに 3にん います。みんなで 何{なん}にん?" },
       { t: "fig", fig: { k: "row", items: ["boy", "boy", "boy", "girl", "boy", "boy", "boy"], mark: [3] } },
     ],
     learn: [
@@ -574,7 +577,7 @@ const units: Unit[] = [
     cs: ["B1b", "B1t"],
     aim: "色板や棒を並べて形をつくったり、つくった形を分解したりして、図形の構成・分解を体験する。",
     intro: [
-      { t: "p", text: "さんかくの いろいたを 並{なら}べて、いろいろな 形{かたち}を 作{つく}ろう。" },
+      { t: "say", who: "harasensei", text: "さんかくの いろいたを 並{なら}べて、いろいろな 形{かたち}を 作{つく}ろう。" },
       { t: "fig", fig: { k: "tiles", cells: [[0, 0, 0], [0, 0, 2]] }, caption: "2まいで しかく" },
     ],
     learn: [
@@ -598,7 +601,7 @@ const units: Unit[] = [
     cs: ["A1e", "A2c", "A2d", "C1a", "C2a", "D1a"],
     aim: "1年間の学習を振り返り、特に10の合成・分解、繰り上がり・繰り下がりの計算、時刻の読み方を確かめる。",
     intro: [
-      { t: "p", text: "1ねんかんで、たくさんの ことが できるように なったね。ふりかえって みよう。" },
+      { t: "say", who: "harasensei", text: "1ねんかんで、たくさんの ことが できるように なったね。ふりかえって みよう。" },
     ],
     learn: [
       { t: "key", text: "10の まとまりで 考{かんが}えると、大{おお}きい 数{かず}も けいさんも わかりやすい。" },
