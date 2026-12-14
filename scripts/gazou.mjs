@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { CHUMON as BASE, MAEOKI, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU } from "./gazou/chumon.mjs";
+import { CHUMON as BASE, CHUMON_D, MAEOKI, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU } from "./gazou/chumon.mjs";
 import { courses } from "../src/lib/manabi/courses";
 import { WAKES } from "../src/lib/manabi/wakes";
 
@@ -44,7 +44,7 @@ const WAKE_ORDERS = courses
       ).filter(Boolean);
     }),
   );
-const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...WAKE_ORDERS];
+const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...WAKE_ORDERS];
 for (const c of CHUMON) {
   if (!MAEOKI[c.style]) throw new Error(`絵柄が ない: ${c.id} ${c.style}`);
   if (c.kata === "photocount" && !HAKKIRI.includes(c.style)) throw new Error(`数える 画像は ${HAKKIRI.join("・")}: ${c.id}`);

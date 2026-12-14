@@ -81,6 +81,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
 
   const hook = HOOKS[`${c.slug}/${u.slug}`];
+  const wakeHook = wake?.scenes.find((s) => s.photo);
   // はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する)。ひとことが なければ はじめの のっぴーの ふきだし
   const firstSay = u.intro.find((b): b is Extract<typeof b, { t: "say" }> => b.t === "say" && (b.who === "noppy" || b.who === "hinopon"));
   const trouble = hook ? { who: hook.who, text: hook.text } : firstSay?.who === "noppy" ? { who: "noppy" as const, text: firstSay.text } : undefined;
@@ -97,6 +98,16 @@ export default async function UnitPage({ params }: { params: Params }) {
   stages.push({ id: "intro", label: L.intro, node: (
         <section className="mx-sec mx-kids">
           <SecHead icon="idea" title={L.intro} />
+          {/* さいしょに「どこで つかう?」を 1まいだけ 見せる(たか 12/14「最初にも あった方が いい」)。ぜんぶは さいごの ばめんで */}
+          {wakeHook?.photo && (
+            <figure className="mn-wake-hook">
+              <Image src={wakeHook.photo} alt="" width={836} height={1056} sizes="160px" quality={90} />
+              <figcaption>
+                <small>こんな ときに つかうよ</small>
+                <span>{bun(wakeHook.text)}</span>
+              </figcaption>
+            </figure>
+          )}
           {hook && !(u.intro[0]?.t === "say" && u.intro[0].who !== "harasensei") && u.intro[0]?.t !== "story" && (
             <div className="mn-say mn-guide">
               <span className="who"><Who name={hook.who} face={hook.face} /><small>{hook.who === "hinopon" ? "ひのぽん" : "のっぴー"}</small></span>

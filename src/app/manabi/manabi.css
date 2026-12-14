@@ -805,3 +805,10 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 
 /* 単元から ばめんへ もどる */
 .mx .bm-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; margin: var(--mx-sp-4) 0 0; border-radius: 22px; background: #fff; box-shadow: var(--mx-sh-1); font-weight: 800; color: var(--mx-ink); text-decoration: none; }
+
+/* 単元の はじめの「こんな ときに つかうよ」(どこで つかう? の 1まいめ) */
+.mx .mn-wake-hook { display: flex; align-items: center; gap: 16px; margin: 0 0 var(--mx-sp-4); padding: 10px; border-radius: var(--mx-r-l); background: #fff; border: 1.5px solid var(--mx-line-soft); max-width: 560px; }
+.mx .mn-wake-hook img { flex: none; width: 120px; height: auto; aspect-ratio: 836 / 1056; object-fit: cover; border-radius: 12px; }
+.mx .mn-wake-hook figcaption { display: grid; gap: 4px; font-weight: 800; font-size: 17px; line-height: 1.8; }
+.mx .mn-wake-hook small { font-size: 14px; color: var(--mx-subj-deep); font-weight: 900; }
+@media (max-width: 420px) { .mx .mn-wake-hook img { width: 96px; } .mx .mn-wake-hook figcaption { font-size: 16px; } }
