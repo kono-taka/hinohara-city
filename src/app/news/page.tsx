@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "お知らせ・新着情報", description: "日野原市からの最新のお知らせ、行政情報、イベント情報、緊急・重要情報を掲載しています。" };
 
 const allNews = [
+  { date: "2026.12.14", tag: "event", label: "イベント", text: "令和9年1月〜3月の行事予定を掲載しました（二十歳を祝う会、梅まつりなど）", dept: "観光振興課", href: "/kanko/event" },
   { date: "2026.12.13", tag: "info", label: "お知らせ", text: "Web学習教材「まなびのはらっぱ」（試作版）を公開しました", dept: "学校教育課", href: "/manabi" },
   { date: "2026.12.13", tag: "info", label: "お知らせ", text: "市の無料ツールの特設サイト「ひのはらコモンズ」を開設し、家計の見直しシートを公開しました", dept: "企画政策課", href: "/commons" },
   { date: "2026.12.13", tag: "info", label: "お知らせ", text: "公共SaaS推進顧問に HINOHARAHIRO を招きました", dept: "企画政策課", href: "/news/r8-suishin-komon" },
