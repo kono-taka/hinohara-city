@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Who, { charName } from "@/components/manabi/Who";
 import { bun, plain } from "@/components/manabi/bun";
+import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
 import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
 import GameBox from "@/components/manabi/Games";
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { course, unit } = await params;
   const f = findCourseUnit(course, unit);
   if (!f) return {};
-  return { title: f.c.extra ? `${f.u.title}(${f.c.subjectKana})` : `${f.u.title}(${f.c.grade}ねん ${f.c.subjectKana} ${f.u.no})`, description: f.u.aim };
+  return { title: f.c.extra ? `${f.u.title}(${f.c.subjectKana})` : `${f.u.title}(${gkPlain(`${f.c.grade}ねん ${f.c.subjectKana}`, f.c.grade)} ${f.u.no})`, description: f.u.aim };
 }
 
 function SecHead({ icon, title }: { icon: IllustName; title: ReactNode }) {
@@ -53,7 +54,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (!f) notFound();
   const { c, u } = f;
   const units = c.units;
-  const name = c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`;
+  const name = c.extra ? c.subjectKana : gkPlain(`${c.grade}ねん ${c.subjectKana}`, c.grade);
   // 3つの力は 学年で 区切らない。文の 書き方は 単元の めやすの 学年に 合わせる
   const level = u.meyasu ?? c.grade;
   const michi = c.extra ? michiOf(c.slug, u.slug) : undefined;
@@ -170,7 +171,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           hasPractice={u.practice.length > 0}
           toc={`/manabi/${c.slug}`}
           prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
-          up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: `${c.grade}ねんせいの きょうかへ` }}
+          up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: bun(gk(`${c.grade}ねんせいの きょうかへ`, c.grade)) }}
           map={c.extra ? undefined : `/manabi/chizu/${c.grade}`}
           drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
@@ -202,14 +203,14 @@ export default async function UnitPage({ params }: { params: Params }) {
         <div className="mx-wrap">
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
-            {!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{c.grade}ねんせい</Link><span>›</span></>}
-            <Link href={`/manabi/${c.slug}`}>{c.subjectKana}</Link><span>›</span>
+            {!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{bun(gk(`${c.grade}ねんせい`, c.grade))}</Link><span>›</span></>}
+            <Link href={`/manabi/${c.slug}`}>{bun(c.extra ? c.subjectKana : gk(c.subjectKana, c.grade))}</Link><span>›</span>
             <span>{c.extra ? u.title : u.no}</span>
           </nav>
           {michi ? (
             <span className="mx-chip glass mx-in">{michi.m.title} ・ めやす {michi.x.meyasu}ねん〜</span>
           ) : (
-            <span className="mx-chip glass mx-in">たんげん {u.no}</span>
+            <span className="mx-chip glass mx-in">{bun(gk("たんげん", c.grade))} {u.no}</span>
           )}
           <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(u.title)}</h1>
           {mae.length > 0 && (

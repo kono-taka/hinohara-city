@@ -39,6 +39,8 @@ export type Diagram =
   /** 2つを くらべる。good を つけると、そちらに まる */
   | { k: "compare"; a: DItem & { title: string }; b: DItem & { title: string }; good?: "a" | "b" }
   /** ことばの くみたて。read は よみかた、label は やくわり */
+  /** 短歌・俳句。句ごとに たて書きで ならべ、1音を 1ますで 見せる(5・7・5 の 長さの ちがいが 目で わかる)。ku は かなで書く */
+  | { k: "uta"; ku: string[] }
   | { k: "chips"; parts: { text: string; label?: string; read?: string; hi?: boolean }[] }
   /** あいうえおの くちの かたち */
   | { k: "mouth" }
