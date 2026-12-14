@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import Link from "next/link";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { Illust } from "@/components/manabi/Illust";
@@ -9,10 +10,11 @@ import "./eigo.css";
 
 /* えいごで はなそう(/manabi/eigo)。場面の いちらん。学年で 区切らず、めやすの 学年の じゅんに ならべる */
 
-export const metadata: Metadata = {
-  title: "えいごで はなそう",
+export const metadata: Metadata = manabiMeta({
+  path: "/manabi/eigo",
+  title: "えいごで はなそう(小学生の英会話練習)",
   description: "あいさつ、お店での注文、道案内。生活の場面で、英語を聞いて、まねして、AIの相手と話して身につける、日野原市の無料の英会話練習。1年生から。",
-};
+});
 
 export default function EigoTop() {
   return (

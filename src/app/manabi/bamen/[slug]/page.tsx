@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import { bun, plain } from "@/components/manabi/bun";
 import Blocks from "@/components/manabi/Blocks";
 import Steps from "@/components/manabi/Steps";
@@ -26,7 +27,7 @@ type Params = Promise<{ slug: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const b = findBamen((await params).slug);
   if (!b) return {};
-  return { title: `${b.title}(${b.grade}ねん ばめん)`, description: b.aim };
+  return manabiMeta({ title: `${b.title}｜小学${b.grade}年 くらしの場面で学ぶ`, description: `${b.aim}学校や家の場面を物語で進めながら、習ったことを使って考える日野原市の無料Web教材。`, path: `/manabi/bamen/${b.slug}` });
 }
 
 const YAKU = { deau: "であう", tsukau: "つかう", erabu: "えらぶ" } as const;

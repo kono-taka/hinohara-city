@@ -1,9 +1,10 @@
 import { Resume } from "@/components/manabi/Marks";
-import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
+import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses } from "@/lib/manabi/courses";
 import { EIGO } from "@/lib/manabi/eigo";
@@ -25,10 +26,12 @@ type Params = Promise<{ g: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const g = Number((await params).g);
   if (!isGrade(g)) return {};
-  return {
-    title: gkPlain(`${g}ねんせい`, g),
-    description: `小学${g}年生の教科と漢字の一覧。日野原市が無料で公開するWeb教科書「まなびのはらっぱ」の${g}年生の入口です。`,
-  };
+  const subj = gradeCourses(g).filter((c) => c.units.length).map((c) => c.subject).join("・");
+  return manabiMeta({
+    title: `小学${g}年の教科・単元一覧`,
+    description: `小学${g}年生で習う${subj}の単元と、漢字${kanjiCount(g)}字の一覧。日野原市が無料で公開するWeb教科書「まなびのはらっぱ」の${g}年生の入口です。`,
+    path: `/manabi/nen/${g}`,
+  });
 }
 
 /* 教科カードの 大きさと、のせる イラスト(1年の ように 教科が そろった 学年で つかう) */

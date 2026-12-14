@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import Gojuon from "@/components/manabi/Gojuon";
 import { SRC } from "@/lib/manabi/refs";
 
-export const metadata: Metadata = {
-  title: "50おんひょう・ことばずかん",
-  description: "もじを タッチすると、その おとで はじまる ことばが 絵で たくさん でてくる 50音表。ひらがな・カタカナ・にごる おとも。",
-};
+export const metadata: Metadata = manabiMeta({
+  title: "50音表・ことば図鑑(ひらがな・カタカナ)",
+  description: "文字をタッチすると、その音で始まる言葉が絵でたくさん出てくる50音表。ひらがな・カタカナ・濁音・半濁音も。小学1年生のひらがなの学習に。",
+  path: "/manabi/kotoba",
+});
 
 export default function KotobaPage() {
   return (
