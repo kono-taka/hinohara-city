@@ -56,9 +56,10 @@ export const BAMEN: Bamen[] = [
         tags: ["sansu1:A1b"],
         units: ["sansu1/kazu-10"],
         body: [
+          { t: "photo", src: "/manabi/photo/isu-tomodachi.webp", w: 2336, h: 1752, alt: "いえの へやに、リュックを せおった 友だちが ならんで いる。テーブルには おやつと ジュース" },
           p("日曜日{にちようび}。のっぴーの 家{いえ}に、友達{ともだち}が 遊{あそ}びに 来{き}ました。"),
+          { t: "say", who: "noppy", face: "happy", text: "いらっしゃい! おやつに しよう。きょうは みどりの シャツの 子に へんしん して いるよ。" },
           { t: "fig", fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"] } },
-          { t: "say", who: "noppy", face: "happy", text: "いらっしゃい! おやつに しよう。" },
         ],
         check: q("友達{ともだち}は なんにん 来{き}た?", 5, { fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"] } }),
       },
@@ -68,7 +69,8 @@ export const BAMEN: Bamen[] = [
         tags: ["sansu1:A1a"],
         units: ["sansu1/kazu-10"],
         body: [
-          p("テーブルの いすは 4つ。ひとりが 1つずつ すわると、どう なるかな。"),
+          p("テーブルの いすは 4つ。"),
+          { t: "say", who: "harasensei", text: "ひとりが 1つずつ すわると、どう なるかな。" },
           { t: "say", who: "hinopon", face: "proud", text: "ひのぽんは びわの はこに すわるから、だいじょうぶぽん。" },
         ],
         check: ch("多{おお}い 方{ほう}を タッチしよう", "うえ", ["うえ", "した"], {
@@ -83,8 +85,13 @@ export const BAMEN: Bamen[] = [
         units: ["sansu1/hikizan-1"],
         body: [
           { t: "say", who: "noppy", face: "worried", text: "いすが たりない。あと いくつ もって くれば いいんだろう。" },
-          p("友達{ともだち}は 5人{にん}。いすは 4つ。ちがいは いくつかな。"),
+          { t: "fig", fig: { k: "match", top: 5, bottom: 4, topIcons: ["girl", "boy", "girl", "boy", "girl"], bottomIcons: ["isu"] }, caption: "友達{ともだち}は 5人{にん}。いすは 4つ" },
+          { t: "say", who: "harasensei", text: "いすに すわれない 人{ひと}は なんにん かな。その 人{ひと}の ぶんだけ、いすが いるね。" },
         ],
+        check: q("いすは あと いくつ いる?", 1, {
+          fig: { k: "match", top: 5, bottom: 4, topIcons: ["girl", "boy", "girl", "boy", "girl"], bottomIcons: ["isu"] },
+          hint: "いすに すわれない 人{ひと}を かぞえて みよう。",
+        }),
       },
       {
         title: "しきで たしかめる",
@@ -107,7 +114,11 @@ export const BAMEN: Bamen[] = [
         tags: ["doutoku1:B4", "doutoku1:C2"],
         chikara: ["aite"],
         units: ["doutoku1/nakayoku"],
-        body: [p("のっぴーは、となりの へやに いすを とりに 行{い}きました。もどるまで、ひとりは すわれません。")],
+        body: [
+          { t: "say", who: "noppy", face: "happy", text: "いすは あと 1つ。となりの へやから もって くるね!" },
+          p("のっぴーが もどるまで、いすは 4つの まま。友達{ともだち}は 5人{にん}なので、ひとりは すわれません。"),
+          { t: "fig", fig: { k: "match", top: 5, bottom: 4, topIcons: ["girl", "boy", "girl", "boy", "girl"], bottomIcons: ["isu"] }, caption: "のっぴーが もどるまで、ひとり すわれない" },
+        ],
         erabu: {
           q: "きみが 友達{ともだち}の ひとりなら、どう する?",
           options: [

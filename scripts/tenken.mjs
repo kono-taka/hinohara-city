@@ -89,6 +89,10 @@ for (const f of files) {
   const text = readFileSync(f, "utf8");
   if (/scripts\/tenken|manabi\/design\.ts/.test(f)) continue; // design.ts は「よくまちがえる言いかた」の見本を持つ
   checkDow(f, text, push);
+  // 学びの流れ(ステップ・れんしゅう・えらぶ)を持つ ページは 1本道(UnitFlow)で 組む。
+  // 単元だけ 直して ばめんが 取りのこされた(2026-12-14 たか「昨日指摘したのに直っていない」)ので、ページの 種類で なく 部品で 見る
+  if (/src\/app\/manabi\/.*page\.tsx$/.test(f) && /<(Steps|Practice|Erabu)\b/.test(text) && !/<UnitFlow\b/.test(text))
+    push("error", "学びの流れを持つページは UnitFlow の1本道にする(ほかへのリンクは おしまいだけ)", f, 1, "UnitFlow なし");
   for (const [level, name, when, re, skip] of RULES) {
     if (!when(f)) continue;
     text.split("\n").forEach((line, i) => {

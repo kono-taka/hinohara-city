@@ -344,12 +344,17 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "「のこりは」は ×で けす",
         body: [
-          { t: "p", text: "あめが 5こ。2こ 食{た}べたら、×を つける。×の ついて いない あめが のこり。" },
-          { t: "fig", fig: { k: "take", n: 5, minus: 2, icon: "candy" } },
-          { t: "p", text: "あめを ●に かえても おなじ。×の ついて いない ●が のこり。" },
-          { t: "fig", fig: { k: "take", n: 5, minus: 2 }, caption: "あめ 1こが ● 1こ" },
+          { t: "say", who: "harasensei", text: "あめが 5こ。2こ 食{た}べたよ。食{た}べた あめに ×を つけて みよう。" },
+          { t: "fig", fig: { k: "take", n: 5, minus: 2, icon: "candy" }, caption: "×の ついて いない あめが のこり" },
+          { t: "say", who: "harasensei", text: "こんどは、あめを ●に かえて 考{かんが}えて みよう。" },
+          { t: "fig", fig: { k: "take", n: 5, minus: 2 }, caption: "あめ 1こが ● 1こ。のこりは 3こ" },
         ],
         check: q("あめが 6こ。2こ 食{た}べると のこりは?", 4, { fig: { k: "take", n: 6, minus: 2 } }),
+        more: [
+          q("あめが 4こ。1こ 食{た}べると のこりは?", 3, { fig: { k: "take", n: 4, minus: 1 } }),
+          q("あめが 7こ。3こ 食{た}べると のこりは?", 4, { fig: { k: "take", n: 7, minus: 3 } }),
+          q("あめが 5こ。4こ 食{た}べると のこりは?", 1, { fig: { k: "take", n: 5, minus: 4 } }),
+        ],
       },
       {
         title: "しきに かく",

@@ -6,6 +6,7 @@ import Blocks from "@/components/manabi/Blocks";
 import Steps from "@/components/manabi/Steps";
 import Erabu from "@/components/manabi/Erabu";
 import UnitEnd from "@/components/manabi/UnitEnd";
+import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { BAMEN, CHIKARA, bamenOf, findBamen, related } from "@/lib/manabi/bamen";
@@ -38,7 +39,7 @@ const unitOf = (id: string) => {
 /** コマで 使った 教科(タグの 教科名。重なりは まとめる) */
 const subjectsOf = (k: Koma) => [...new Set(k.tags.map((t) => findCourse(t.split(":")[0])?.subjectKana).filter((x): x is string => !!x))];
 
-function KomaBody({ k }: { k: Koma }) {
+function KomaBody({ k, slug, n }: { k: Koma; slug: string; n: number }) {
   return (
     <>
       <Blocks blocks={k.body} />
@@ -47,12 +48,12 @@ function KomaBody({ k }: { k: Koma }) {
         k.units.map((id) => {
           const f = unitOf(id);
           if (!f) return null;
+          // わき道に それない: ばめんの 中で 考えられる ように し、単元は「わからない とき」の よりみち(もどり道つき)
           return (
-            <Link key={id} href={`/manabi/${id}`} className="mx-card bm-deau">
-              <small>たんげんで わかろう</small>
-              <span className="t">{bun(f.u.title)}</span>
-              <span className="n">おわったら、ここに もどって「つぎへ」を おそう。</span>
-            </Link>
+            <p key={id} className="bm-yorimichi">
+              {bun("わからない ときは、たんげんで ゆっくり たしかめられるよ。")}{" "}
+              <Link href={`/manabi/${id}?from=${slug}&step=${n}`}>{bun(f.u.title)}</Link>
+            </p>
           );
         })}
       <p className="bm-tags">
@@ -74,28 +75,15 @@ export default async function BamenPage({ params }: { params: Params }) {
   const unitIds = [...new Set(b.koma.flatMap((k) => k.units))];
   const nen = `/manabi/nen/${b.grade}`;
 
-  return (
-    <main className="mx-s-seikatsu bm" data-g={b.grade}>
-      <section className="mx-hero mx-unit-hero">
-        <div className="mx-hero-shape a" />
-        <div className="mx-hero-shape b" />
-        <div className="mx-wrap">
-          <nav className="mx-crumb">
-            <Link href="/manabi">まなび</Link><span>›</span>
-            <Link href={`${nen}#monogatari`}>{bun(gk(`${b.grade}ねんせい`, b.grade))}</Link><span>›</span>
-            <span>ばめん</span>
-          </nav>
-          <span className="mx-chip glass mx-in">{b.kisetsu} ・ {TERM[b.term]}</span>
-          <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{b.title}</h1>
-          <p className="mx-in bm-toi" style={{ ["--i" as string]: 2 }}>{b.toi}</p>
-        </div>
-      </section>
-
-      <div className="mx-wrap">
+  // 1本道(単元と 同じ UnitFlow): コマ → ふりかえろう → おしまい。ほかの ばめん・単元への リンクは おしまいだけに 置く(2026-12-14 たか)
+  const stages: Stage[] = [
+    { id: "koma", label: "ばめん", own: true, node: (
         <section className="mx-sec mx-kids">
-          <Steps id={`bamen/${b.slug}`} label="その" after="ふりかえりへ" steps={b.koma.map((k) => ({ title: k.title, body: <KomaBody k={k} />, check: k.check }))} />
+          <Steps id={`bamen/${b.slug}`} label="その" steps={b.koma.map((k, i) => ({ title: k.title, body: <KomaBody k={k} slug={b.slug} n={i + 1} />, check: k.check }))} />
         </section>
 
+    ) },
+    { id: "furikaeri", label: "ふりかえろう", node: (
         <section className="mx-sec mx-kids">
           <div className="mx-sec-h mx-reveal" id="learn">
             <span className="ic"><Illust name="idea" size={34} /></span>
@@ -104,11 +92,14 @@ export default async function BamenPage({ params }: { params: Params }) {
           <Blocks blocks={b.matome} />
         </section>
 
+    ) },
+    { id: "owari", label: "おしまい", end: true, node: (
+      <>
         {others.length > 0 && (
           <section className="mx-sec mx-kids">
             <div className="mx-sec-h mx-reveal" id="hoka">
               <span className="ic"><Illust name="play" size={34} /></span>
-              <h2>おなじ ことを つかう ばめん</h2>
+              <h2>まなんだ ことが やくに たつ ばめん</h2>
             </div>
             <div className="bm-list">
               {others.map((x) => (
@@ -157,6 +148,29 @@ export default async function BamenPage({ params }: { params: Params }) {
           next={next ? { href: `/manabi/bamen/${next.slug}`, title: next.title } : undefined}
           up={{ href: nen, title: bun(gk(`${b.grade}ねんせいの ページへ`, b.grade)) }}
         />
+      </>
+    ) },
+  ];
+
+  return (
+    <main className="mx-s-seikatsu bm" data-g={b.grade}>
+      <section className="mx-hero mx-unit-hero">
+        <div className="mx-hero-shape a" />
+        <div className="mx-hero-shape b" />
+        <div className="mx-wrap">
+          <nav className="mx-crumb">
+            <Link href="/manabi">まなび</Link><span>›</span>
+            <Link href={`${nen}#monogatari`}>{bun(gk(`${b.grade}ねんせい`, b.grade))}</Link><span>›</span>
+            <span>ばめん</span>
+          </nav>
+          <span className="mx-chip glass mx-in">{b.kisetsu} ・ {TERM[b.term]}</span>
+          <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{b.title}</h1>
+          <p className="mx-in bm-toi" style={{ ["--i" as string]: 2 }}>{b.toi}</p>
+        </div>
+      </section>
+
+      <div className="mx-wrap">
+        <UnitFlow stages={stages} />
 
         <AdultZone>
           <AdultBlock title="この場面のポイント">
