@@ -157,6 +157,7 @@ export const BAMEN: Bamen[] = [
         tags: ["seikatsu1:S1", "seikatsu1:S4"],
         units: ["seikatsu1/tsuugakuro"],
         body: [
+          { t: "photo", src: "/manabi/photo/bamen-tsuugakuro.webp", w: 1200, h: 896, alt: "朝{あさ}の つうがくろ。びわの 木{き}の 先{さき}に しんごうと おうだんほどう。みどりの シャツの 男{おとこ}の子{こ}が 立{た}ち止{ど}まって いる", caption: "みどりの シャツの 子{こ}が のっぴー" },
           p("朝{あさ}。のっぴーと ひのぽんは、歩{ある}いて 学校{がっこう}へ 行{い}きます。びわの はたけの 先{さき}に、しんごうの ある 道{みち}が あります。"),
           { t: "say", who: "hinopon", face: "happy", text: "あおに なった! 行{い}くぽん!" },
           { t: "say", who: "noppy", face: "worried", text: "まって、ひのぽん。" },
@@ -244,6 +245,7 @@ export const BAMEN: Bamen[] = [
         tags: ["seikatsu1:S7"],
         units: ["seikatsu1/asagao"],
         body: [
+          { t: "photo", src: "/manabi/photo/bamen-mizuyari.webp", w: 1200, h: 896, alt: "夏{なつ}の 朝{あさ}。あさがおの うえきばちが ならび、みどりの シャツの 男{おとこ}の子{こ}が じょうろで 水{みず}を やって いる", caption: "みどりの シャツの 子{こ}が のっぴー" },
           p("夏{なつ}の 朝{あさ}。1年生{ねんせい}は、じぶんの あさがおに 水{みず}を やります。土{つち}が かわいて いると、葉{は}が しょんぼり して きます。"),
           { t: "say", who: "hinopon", face: "think", text: "びわジュースを あげたら、あまい 花{はな}が さくぽん?" },
           { t: "say", who: "noppy", face: "laugh", text: "さかないよ! あさがおが びっくりしちゃう。" },
@@ -323,6 +325,7 @@ export const BAMEN: Bamen[] = [
         tags: ["taiiku1:T2"],
         units: ["taiiku1/ball"],
         body: [
+          { t: "photo", src: "/manabi/photo/bamen-tamaire.webp", w: 1200, h: 896, alt: "うんどうかいの 玉入{たまい}れ。赤{あか}い かごと 白{しろ}い かごに むかって、赤{あか}組{ぐみ}と 白{しろ}組{ぐみ}の 子{こ}どもが 玉{たま}を なげて いる" },
           p("秋{あき}の 運動会{うんどうかい}。1年生{ねんせい}は 玉入{たまい}れです。のっぴーは 赤組{あかぐみ}。ひのぽんは 白組{しろぐみ}。"),
           p("「よーい、どん!」みんなが かごを めがけて、玉{たま}を なげます。"),
           { t: "say", who: "hinopon", face: "surprise", text: "えいっ! …あれ、じぶんの あたまに おちて きたぽん。" },
@@ -448,6 +451,7 @@ export const BAMEN: Bamen[] = [
         tags: ["seikatsu1:S5", "seikatsu1:S6"],
         units: ["seikatsu1/aki"],
         body: [
+          { t: "photo", src: "/manabi/photo/bamen-omise.webp", w: 1200, h: 896, alt: "ねんどで つくった あきの こうえん。きりかぶの 上{うえ}に どろの ケーキが ならび、子{こ}どもが 3人{にん} おみせやさんごっこを して いる", caption: "みどりの シャツの 子{こ}が のっぴー" },
           p("秋{あき}の 公園{こうえん}。のっぴーたちは、どんぐりと おちばを あつめて、おみせやさんごっこを します。"),
           { t: "say", who: "noppy", face: "proud", text: "どろで つくった どんぐりケーキ、うりますよー!" },
         ],
@@ -535,6 +539,7 @@ export const BAMEN: Bamen[] = [
         tags: ["ongaku1:M3", "ongaku1:K1"],
         units: ["ongaku1/gakki-no-oto"],
         body: [
+          { t: "photo", src: "/manabi/photo/bamen-ongakukai.webp", w: 1200, h: 896, alt: "音楽室{おんがくしつ}の つくえに トライアングル、すず、タンバリン、小{こ}だいこ。みどりの シャツの 男{おとこ}の子{こ}が カスタネットを 手{て}に もって いる", caption: "みどりの シャツの 子{こ}が のっぴー" },
           p("もうすぐ 音楽会{おんがくかい}。1年生{ねんせい}は、歌{うた}に あわせて がっきを たたきます。"),
           p("のっぴーは カスタネット。ひのぽんは トライアングルを 選{えら}びました。"),
           { t: "say", who: "hinopon", face: "proud", text: "ちーんと のびる 音{おと}が すきぽん。" },
@@ -627,6 +632,7 @@ export const BAMEN: Bamen[] = [
         tags: ["seikatsu1:S5", "seikatsu1:S6"],
         units: ["seikatsu1/fuyu"],
         body: [
+          { t: "photo", src: "/manabi/photo/bamen-karuta.webp", w: 1200, h: 896, alt: "お正月{しょうがつ}の わしつで、おばあちゃんと みどりの ふくの 男{おとこ}の子{こ}が かるたを して いる", caption: "みどりの ふくの 子{こ}が のっぴー" },
           p("お正月{しょうがつ}。のっぴーと ひのぽんは、おばあちゃんの 家{いえ}で かるたを します。"),
           { t: "say", who: "parent", name: "おばあちゃん", text: "かるたは とくいだよ。てかげんは しないからね。" },
         ],
@@ -721,7 +727,10 @@ export const BAMEN: Bamen[] = [
         yaku: "tsukau",
         tags: ["doutoku1:B3"],
         units: ["doutoku1/aisatsu"],
-        body: [p("のっぴーは、だがしやさんに つきました。お店{みせ}の 人{ひと}が、こちらを 見{み}て います。")],
+        body: [
+          { t: "photo", src: "/manabi/photo/bamen-otsuri.webp", w: 1200, h: 896, alt: "ふゆの だがしやさん。たなに おかしが ならび、ジャンパーを きた 男{おとこ}の子{こ}が のぞきこんで いる", caption: "みどりの ジャンパーの 子{こ}が のっぴー" },
+          p("のっぴーは、だがしやさんに つきました。お店{みせ}の 人{ひと}が、こちらを 見{み}て います。"),
+        ],
         check: { q: "お店{みせ}に 入{はい}る とき、きみなら なんと 言{い}う?", a: "", choices: ["こんにちは", "おじゃまします", "ごめんください"], open: true },
       },
       {
@@ -758,7 +767,7 @@ export const BAMEN: Bamen[] = [
         units: ["sansu1/kazu-100", "sansu1/hikizan-1"],
         body: [
           p("お店{みせ}の 人{ひと}が、10円玉{えんだま}を 4まい くれました。"),
-          { t: "fig", fig: { k: "row", items: ["coin10", "coin10", "coin10", "coin10"] } },
+          { t: "photo", src: "/manabi/photo/otsuri-10en4.webp", w: 1200, h: 896, alt: "手{て}の ひらに 10円玉{えんだま}が 4まい" },
           { t: "say", who: "noppy", face: "surprise", text: "あれ? おつりは 30円{えん}の はずだよ。" },
         ],
         check: q("もらったのは 40円{えん}。おつりは 30円{えん}の はず。なんえん 多{おお}い?", 10, { hint: "10円玉{えんだま}が 4まいと 3まい。ちがいは なんまいかな。" }),
@@ -853,6 +862,7 @@ export const BAMEN: Bamen[] = [
         tags: ["zuko1:Z4"],
         units: ["zuko1/hasami"],
         body: [
+          { t: "photo", src: "/manabi/photo/bamen-kazari.webp", w: 1200, h: 896, alt: "きょうしつで、1ねんせいが おりがみの わっかを つないで かざりを つくって いる", caption: "みどりの シャツの 子{こ}が のっぴー" },
           p("3月{がつ}。6年生{ねんせい}を おくる 会{かい}が あります。1年生{ねんせい}は、体育館{たいいくかん}の かざりを 作{つく}ります。"),
           p("おりがみを 細{ほそ}く 切{き}って、わっかに して つなぎます。"),
           { t: "say", who: "hinopon", face: "happy", text: "のっぴー、はさみ かしてぽん。" },

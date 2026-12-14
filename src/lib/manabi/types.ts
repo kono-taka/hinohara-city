@@ -92,6 +92,8 @@ export type ShapeKind = "sankaku" | "shikaku" | "chokaku-sankaku" | "seihoukei" 
 /** x・y は 絵の 中の 名前の まん中(%)。w・h は わくの 大きさ(%)。ないときは 名前の 長さから 決める */
 /** 写真で かぞえる なかま。spots は 1つずつの まん中(%) */
 export type CountGroup = { name: string; unit: string; verb: "いる" | "ある"; spots: { x: number; y: number }[] };
+/** 写真で さがす もの。x,y は まん中(%)、w,h は 当たりの 大きさ(%、なければ 12×14)。q は はら先生の 問い(なければ「〜は どこかな」)、a は 見つけた あとの ひとこと */
+export type SagasuItem = { name: string; x: number; y: number; w?: number; h?: number; q?: string; a?: string };
 export type Spot = { x: number; y: number; w?: number; h?: number; name: string; q?: string; a: string };
 
 export type Block =
@@ -100,6 +102,8 @@ export type Block =
   | { t: "photocount"; src: string; w: number; h: number; alt: string; groups: CountGroup[]; compare?: boolean }
   /** 絵を しらべる: ばしょを タッチ → 「〜は なにを する ところ?」→「こたえ」で 答え。自分の ペースで すすむ(src/components/manabi/PicQuiz.tsx) */
   | { t: "picquiz"; img: string; w: number; h: number; alt: string; spots: Spot[] }
+  /** 写真で さがそう(ミッケ風): はら先生が「〜は どこかな?」→ 写真を タッチ → 見つけたら つぎへ(src/components/manabi/Sagasu.tsx) */
+  | { t: "sagasu"; src: string; w: number; h: number; alt: string; items: SagasuItem[] }
   | { t: "fig"; fig: Figure; caption?: string }
   /** たいせつなこと(まとめ) */
   | { t: "key"; text: string }
