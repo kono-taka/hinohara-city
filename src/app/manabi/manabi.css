@@ -546,7 +546,7 @@ body:has(.mx) > button[aria-label="ページの先頭へ戻る"] { display: none
 
 /* ---------- なかま(マスコット) ---------- */
 .mx-chars-grid { grid-template-columns: repeat(3, 1fr); }
-.mx-char-card { position: relative; overflow: hidden; text-align: center; padding-top: 28px; }
+.mx-char-card { position: relative; overflow: hidden; text-align: center; padding-top: 44px; }
 .mx-char-card .pic { display: inline-block; filter: drop-shadow(0 10px 12px rgba(30,34,70,0.12)); }
 .mx-char-card .kanji { position: absolute; right: 14px; top: 6px; font-size: 64px; font-weight: 900; color: var(--mx-sunken); line-height: 1; z-index: 0; }
 .mx-char-card .pic, .mx-char-card h3, .mx-char-card .mx-chip, .mx-char-card p { position: relative; z-index: 1; }
@@ -786,3 +786,6 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
   .mx-taiken { align-items: flex-start; padding: var(--mx-sp-4); }
   .mx-taiken .ic { width: 44px; height: 44px; }
 }
+.mx .mx-cast { position: relative; }
+.mx .mx-cast .mx-cast-hold { visibility: hidden; }
+.mx .mx-cast svg.mx-cast-anim { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; pointer-events: none; }

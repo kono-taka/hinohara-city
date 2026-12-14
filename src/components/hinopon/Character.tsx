@@ -60,13 +60,14 @@ export function CharacterIcon({ id, face = "normal", size = 64, label, className
 }
 
 /** アニメーションのパーツ(体の動き+表情の切りかえ)。種類は src/lib/hinopon/anim.ts */
-export function CharacterAnim({ id, anim, size = 120, label, className = "" }: { id: CharacterId; anim: AnimId; size?: number; label?: string; className?: string }) {
+export function CharacterAnim({ id, anim, size = 120, label, className = "", headroom = 0 }: { id: CharacterId; anim: AnimId; size?: number; label?: string; className?: string; headroom?: number }) {
   const name = label ?? `${byId(id).name} ${ANIMS[anim].name}`;
+  // headroom: ジャンプや漫符が上にはみ出す分の余白(絵の単位)。Safari は動いている絵を svg の枠で切るので、枠そのものを上に広げる(下をそろえて置くのは使う側)
   return (
     <svg
-      viewBox="-1 -1 50 50"
+      viewBox={`-1 ${-1 - headroom} 50 ${50 + headroom}`}
       width={size}
-      height={size}
+      height={(size * (50 + headroom)) / 50}
       className={`hp-anim hp-anim--${anim} hp-char--${id} ${className}`}
       style={{ "--hp-dur": `${ANIMS[anim].duration}s` } as React.CSSProperties}
       role={name ? "img" : undefined}
