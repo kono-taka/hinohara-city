@@ -187,7 +187,7 @@ export const WAKES: Record<string, W> = {
   "seikatsu1/ikimono": w(
     [
       { photo: "/manabi/photo/wake-seikatsu1-ikimono-1.webp", icon: "dog", text: "おうちの ペットの せわ。" },
-      { photo: "/manabi/photo/wake-seikatsu1-ikimono-2.webp", icon: "bug", text: "こうえんで 見{み}つけた 虫{むし}を、ずかんで しらべる。" },
+      { photo: "/manabi/photo/wake-seikatsu1-ikimono-2.webp", icon: "bug", text: "こうえんで 見{み}つけた 虫{むし}を、しゃしんに とって しらべる。" },
       { photo: "/manabi/photo/wake-seikatsu1-ikimono-3.webp", icon: "fish", text: "どうぶつえんや すいぞくかんの しいくいんさん。" },
     ],
     "生{い}きものに よって、すきな たべものや すみかが ちがうんだ。それを 知{し}ると、生{い}きものを 大切{たいせつ}に する ほうほうが わかるよ。",
