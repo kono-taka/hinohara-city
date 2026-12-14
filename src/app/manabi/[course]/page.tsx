@@ -1,5 +1,5 @@
 import { bun } from "@/components/manabi/bun";
-import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
+import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { notFound } from "next/navigation";
@@ -10,6 +10,7 @@ import { Resume, UnitMark } from "@/components/manabi/Marks";
 import { HASHIRA } from "@/lib/manabi/michi";
 import MichiMap from "@/components/manabi/MichiMap";
 import { TAIKEN_NOTE } from "@/lib/manabi/taiken";
+import { breadcrumbLd, courseDescription, courseLabel, courseLd, ldJson, manabiMeta } from "@/lib/manabi/seo";
 
 export const dynamicParams = false;
 
@@ -21,10 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ course: s
   const { course } = await params;
   const c = findCourse(course);
   if (!c) return {};
-  return {
-    title: c.extra ? c.subjectKana : gkPlain(`${c.grade}ねん ${c.subjectKana}`, c.grade),
-    description: `${c.extra ? "" : `小学${c.grade}年生の`}${c.subject}を、だれでも無料で学べるWeb教科書。${c.extra ? `日野原市独自の学び。全${c.units.length}単元。` : c.units.length ? `学習指導要領にそった全${c.units.length}単元。` : "運動のお手本の動画を紹介しています。"}`,
-  };
+  return manabiMeta({ title: c.extra ? `${c.subject}(3つの力)` : c.units.length ? `${courseLabel(c)}の単元一覧` : `${courseLabel(c)}(運動のお手本の動画)`, description: courseDescription(c), path: `/manabi/${c.slug}` });
 }
 
 const termName = { 1: "1がっき", 2: "2がっき", 3: "3がっき" } as const;
@@ -55,6 +53,19 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   );
   return (
     <main className={`mx-s-${c.key}`} data-g={c.grade}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ldJson(
+            ...(c.units.length ? [courseLd(c)] : []),
+            breadcrumbLd([
+              { name: "まなびのはらっぱ", path: "/manabi" },
+              ...(c.extra ? [] : [{ name: `小学${c.grade}年`, path: `/manabi/nen/${c.grade}` }]),
+              { name: courseLabel(c) },
+            ]),
+          ),
+        }}
+      />
       <section className="mx-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />

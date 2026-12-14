@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import { bun } from "@/components/manabi/bun";
 import CardBook from "@/components/manabi/CardBook";
 import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
@@ -19,7 +20,8 @@ type Params = Promise<{ g: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const g = Number((await params).g);
   if (!isGrade(g)) return {};
-  return { title: gkPlain(`${g}ねんせいの なかまカード`, g), description: `小学${g}年生のまちで、単元を終えるともらえる、ひのぽんと なかまたちのカード。` };
+  // 集めた カードを 見る ページ。検索には 出さない
+  return manabiMeta({ title: gkPlain(`${g}ねんせいの なかまカード`, g), description: `小学${g}年生のまちで、単元を終えるともらえる、ひのぽんと なかまたちのカード。`, path: `/manabi/card/${g}`, noindex: true });
 }
 
 /*

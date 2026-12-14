@@ -37,9 +37,18 @@ export default function KyoikuPage() {
           >
             <div style={{ fontWeight: "bold", fontSize: 16, color: "#1a6e5a" }}>まなびのはらっぱ（だれでも学べるWeb教科書）</div>
             <div style={{ fontSize: 13, lineHeight: 1.8, marginTop: 4 }}>
-              市がつくるWeb学習教材を、無料・登録不要で公開しています。小学1年の7教科（国語・算数・生活・音楽・図画工作・体育・道徳）に対応しています。（試作版）
+              市がつくるWeb教科書を、無料・登録不要で公開しています。小学1年から6年までの国語・算数・理科・社会などを、学習指導要領にそった単元ごとに学べます。家庭学習や復習にご利用ください。（試作版）
             </div>
           </Link>
+          <p style={{ fontSize: 14, margin: "-8px 0 24px" }}>
+            学年から選ぶ：
+            {[1, 2, 3, 4, 5, 6].map((g, i) => (
+              <span key={g}>
+                {i > 0 && "／"}
+                <Link href={`/manabi/nen/${g}`}>小学{g}年</Link>
+              </span>
+            ))}
+          </p>
 
           <div className="section-title">小学校・中学校一覧</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff", marginBottom: 16 }}>

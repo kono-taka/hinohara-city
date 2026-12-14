@@ -2,6 +2,10 @@ import { MetadataRoute } from "next";
 import { posts } from "./blog/posts";
 import { TOOLS, categoryPath, visibleCategories } from "@/lib/commons";
 import { GUIDES, guidePath } from "@/lib/commons-guides";
+import { courses } from "@/lib/manabi/courses";
+import { BAMEN } from "@/lib/manabi/bamen";
+import { EIGO } from "@/lib/manabi/eigo";
+import { GRADES } from "@/lib/manabi/grades";
 
 const BASE = "https://hinohara.city";
 
@@ -235,12 +239,31 @@ const commonsPages: PageDef[] = [
   ...visibleCategories().map((c): PageDef => ({ path: categoryPath(c.slug), freq: "monthly", priority: 0.6, lastmod: "2026-12-13" })),
 ];
 
+// まなびのはらっぱ も 教材の 一覧(src/lib/manabi)から 自動で 入れる。
+// ちず・なかまカード(進みぐあいを 見る ページ)と デザインシステムは noindex なので 入れない
+const MANABI_LASTMOD = "2026-12-14";
+const m = (path: string, priority: number, freq: Freq = "monthly"): PageDef => ({ path, freq, priority, lastmod: MANABI_LASTMOD });
+const manabiPages: PageDef[] = [
+  m("/manabi", 0.9, "weekly"),
+  m("/manabi/about", 0.6),
+  ...GRADES.map((g) => m(`/manabi/nen/${g}`, 0.8, "weekly")),
+  ...courses.map((c) => m(`/manabi/${c.slug}`, c.units.length ? 0.8 : 0.4)),
+  ...courses.flatMap((c) => c.units.map((u) => m(`/manabi/${c.slug}/${u.slug}`, 0.7))),
+  m("/manabi/kanji", 0.7),
+  ...GRADES.filter((g) => g > 1).map((g) => m(`/manabi/kanji/${g}`, 0.7)),
+  m("/manabi/kotoba", 0.6),
+  ...GRADES.map((g) => m(`/manabi/drill/${g}`, 0.6)),
+  ...BAMEN.map((b) => m(`/manabi/bamen/${b.slug}`, 0.6)),
+  m("/manabi/eigo", 0.7),
+  ...EIGO.map((x) => m(`/manabi/eigo/${x.slug}`, 0.6)),
+];
+
 const DEFAULT_LASTMOD = new Date("2026-06-10T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // /faq が重複しているので dedupe
   const seen = new Set<string>();
-  return [...pages, ...commonsPages, ...blogPages]
+  return [...pages, ...commonsPages, ...manabiPages, ...blogPages]
     .filter(({ path }) => {
       if (seen.has(path)) return false;
       seen.add(path);

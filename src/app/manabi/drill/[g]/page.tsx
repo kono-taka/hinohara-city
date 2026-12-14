@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
@@ -7,7 +8,7 @@ import { bun } from "@/components/manabi/bun";
 import { KANJI_GROUPS, type Kanji } from "@/lib/manabi/kanji1";
 import { GRADE_GROUPS } from "@/lib/manabi/kanji-grades";
 import { GRADES, isGrade, type Grade } from "@/lib/manabi/grades";
-import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
+import { gk } from "@/lib/manabi/gakunen-ji";
 
 /* れんしゅうドリル(/manabi/drill/1〜6)。計算は1〜3年、漢字は1〜6年 */
 
@@ -22,10 +23,11 @@ type Params = Promise<{ g: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const g = Number((await params).g);
   if (!isGrade(g)) return {};
-  return {
-    title: gkPlain(`${g}ねんせいの ドリル`, g),
-    description: `小学${g}年生の計算ドリルと漢字ドリル。1回10問、まちがえた問題はあとでもう一度出ます。記録はこの端末の中だけに残ります。`,
-  };
+  return manabiMeta({
+    title: `小学${g}年の計算ドリル・漢字ドリル`,
+    description: `小学${g}年生の計算ドリルと漢字ドリル。1回10問、まちがえた問題はあとでもう一度出ます。無料・登録不要で、記録はこの端末の中だけに残ります。`,
+    path: `/manabi/drill/${g}`,
+  });
 }
 
 const listOf = (g: Grade): Kanji[] => (g === 1 ? KANJI_GROUPS : GRADE_GROUPS[g]).flatMap((x) => x.list);
