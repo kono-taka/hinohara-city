@@ -57,7 +57,9 @@ export default function Cast({ id, anims, size = 160, every, label = "" }: { id:
         if ((e.target as Element).classList?.contains("hp-anim-body")) setPlay(null);
       }}
     >
-      {play ? <CharacterAnim key={n} id={id} anim={play} size={size} label={label} className="hp-once" /> : <Character id={id} size={size} motion="idle" label={label} />}
+      {/* 止まった絵で場所をとり、動く絵は その上に 下をそろえて重ねる(上に余白つき。頭が切れないように) */}
+      <Character id={id} size={size} motion={play ? "none" : "idle"} label={label} className={play ? "mx-cast-hold" : ""} />
+      {play && <CharacterAnim key={n} id={id} anim={play} size={size} label="" className="hp-once mx-cast-anim" headroom={18} />}
     </span>
   );
 }
