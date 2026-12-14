@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
-import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
+import { CharacterIcon } from "@/components/hinopon/Character";
 import { DISTRICTS, PIECE_NAME, pieceOf, type MachiGift } from "@/lib/manabi/machi";
 import { markDone, setLast, useProgress, useShowAll } from "@/lib/manabi/progress";
 import Burst from "./Burst";
+import { CheerAnim } from "./Cheer";
 import { MachiPiece } from "./Machi";
 import { bun } from "./bun";
 
 /*
  * 単元の おしまい。子どもの 道は ここで おわる(大人向けの 説明は この 下)。
- * - れんしゅうが ぜんぶ できて いたら、ひのぽんが 大きく よろこぶ(ごほうびの 山は ここに 1つ)
+ * - れんしゅうが ぜんぶ できて いたら、なかま(ランダム)が 大きく よろこぶ(ごほうびの 山は ここに 1つ)
  * - まだなら、せめずに「つづきは また こんどでも いいよ」と 言い、れんしゅうへ もどれる
  * - 大きな「つぎの たんげんへ」。まえ・もくじは 小さく
  * - できたら、学年の まちに ふえた もの(gift)を 見せて、まちへ さそう(Machi.tsx)
@@ -47,7 +48,7 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
     <section ref={ref} className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の おしまい`}>
       <div className="mn-end-top">
         {done ? (
-          <span className="mn-end-who"><Burst /><CharacterAnim id="hinopon" anim="joy" size={96} label="" /></span>
+          <span className="mn-end-who"><Burst /><CheerAnim size={96} /></span>
         ) : (
           <span className="mn-end-who"><CharacterIcon id="hinopon" face="happy" size={72} label="" /></span>
         )}
