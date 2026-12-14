@@ -58,7 +58,7 @@ export const BAMEN: Bamen[] = [
         body: [
           { t: "photo", src: "/manabi/photo/isu-tomodachi.webp", w: 2336, h: 1752, alt: "いえの へやに、リュックを せおった 友だちが ならんで いる。テーブルには おやつと ジュース" },
           p("日曜日{にちようび}。のっぴーの 家{いえ}に、友達{ともだち}が 遊{あそ}びに 来{き}ました。"),
-          { t: "say", who: "noppy", face: "happy", text: "いらっしゃい! おやつに しよう。きょうは みどりの シャツの 子に へんしん して いるよ。" },
+          { t: "say", who: "noppy", face: "happy", text: "いらっしゃい! おやつに しよう。きょうは みどりの シャツの 子{こ}に へんしん して いるよ。" },
           { t: "fig", fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"] } },
         ],
         check: q("友達{ともだち}は なんにん 来{き}た?", 5, { fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"] } }),
@@ -87,11 +87,8 @@ export const BAMEN: Bamen[] = [
           { t: "say", who: "noppy", face: "worried", text: "いすが たりない。あと いくつ もって くれば いいんだろう。" },
           { t: "fig", fig: { k: "match", top: 5, bottom: 4, topIcons: ["girl", "boy", "girl", "boy", "girl"], bottomIcons: ["isu"] }, caption: "友達{ともだち}は 5人{にん}。いすは 4つ" },
           { t: "say", who: "harasensei", text: "いすに すわれない 人{ひと}は なんにん かな。その 人{ひと}の ぶんだけ、いすが いるね。" },
+          { t: "say", who: "noppy", face: "happy", text: "すわれないのは 1人{ひとり}。いすを 1つ もって くるね!" },
         ],
-        check: q("いすは あと いくつ いる?", 1, {
-          fig: { k: "match", top: 5, bottom: 4, topIcons: ["girl", "boy", "girl", "boy", "girl"], bottomIcons: ["isu"] },
-          hint: "いすに すわれない 人{ひと}を かぞえて みよう。",
-        }),
       },
       {
         title: "しきで たしかめる",
@@ -174,12 +171,12 @@ export const BAMEN: Bamen[] = [
         tags: ["sansu1:A1b", "sansu1:B1c"],
         units: ["sansu1/nanbanme"],
         body: [
-          p("道{みち}の てまえで、1年生{ねんせい}が 1れつに ならんで まちます。前{まえ}は 左{ひだり}がわです。"),
+          p("道{みち}の てまえで、1年生{ねんせい}が 1れつに ならんで まちます。"),
           p("色{いろ}が ついて いる 子{こ}が、のっぴーの 前{まえ}に いる ゆいちゃんです。"),
         ],
-        check: q("ゆいちゃんは 前{まえ}(左{ひだり})から なんばんめ?", 4, {
-          fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy"], mark: [3] },
-          hint: "左{ひだり}から 1、2、3 … と 数{かぞ}えよう。",
+        check: q("ゆいちゃんは 前{まえ}から なんばんめ?", 4, {
+          fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy"], mark: [3], front: "right" },
+          hint: "「まえ」の やじるしの がわから 1、2、3 … と 数{かぞ}えよう。",
         }),
       },
       {
@@ -260,9 +257,9 @@ export const BAMEN: Bamen[] = [
         units: ["sansu1/nanbanme"],
         body: [
           p("じょうろは 2つしか ありません。みんなで 1れつに ならびます。"),
-          { t: "fig", fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"], mark: [2] }, caption: "まるの ついた 子{こ}は、左{ひだり}から 3ばんめ" },
+          { t: "fig", fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"], mark: [2], front: "left" }, caption: "まるの ついた 子{こ}は、前{まえ}から 3ばんめ" },
         ],
-        check: q("まるの ついた 子{こ}は、左{ひだり}から なんばんめ?", 4, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl"], mark: [3] }, hint: "左{ひだり}から「1ばんめ、2ばんめ」と かぞえよう。" }),
+        check: q("まるの ついた 子{こ}は、前{まえ}から なんばんめ?", 4, { fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl"], mark: [3], front: "right" }, hint: "「まえ」の やじるしの がわから「1ばんめ、2ばんめ」と かぞえよう。" }),
       },
       {
         title: "かんさつカード",
@@ -305,10 +302,10 @@ export const BAMEN: Bamen[] = [
       },
     ],
     matome: [
-      { t: "key", text: "じゅんばんは、「左{ひだり}から なんばんめ」のように 言{い}える。" },
+      { t: "key", text: "じゅんばんは、「前{まえ}から なんばんめ」のように 言{い}える。" },
       { t: "say", who: "harasensei", face: "happy", text: "生{い}きものの せわは、だれかが わすれると つづかない。気{き}づいた ときに どう つたえるかも、せわの うちだね。" },
     ],
-    aim: "栽培の世話の場面で、順番を「左から何番目」で表し、主語と述語のある文で観察を書く。友達の失敗に気づいたときの伝え方を考える。",
+    aim: "栽培の世話の場面で、順番を「前から何番目」で表し、主語と述語のある文で観察を書く。友達の失敗に気づいたときの伝え方を考える。",
     home: "「何番目」は、数える向き(左から・前から)をそろえないと伝わりません。買い物の列やくつ箱で「左から何番目?」と聞いてみてください。最後の問いは、友達のまちがいにどう関わるかです。どれにもよいところと気がかりがあります。",
   },
   {
