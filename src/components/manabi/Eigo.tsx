@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CharacterAnim } from "@/components/hinopon/Character";
 import type { EigoLine, EigoScene } from "@/lib/manabi/eigo";
 import Burst from "./Burst";
 import { bun } from "./bun";
 import { Illust } from "./Illust";
 import TalkIcon from "./TalkIcon";
 import { useFlow } from "./UnitFlow";
+import { CheerAnim } from "./Cheer";
 
 /*
  * えいごで はなそう の 3つの ばめん(きく・いってみよう・はなそう)。
@@ -311,7 +311,7 @@ export function Mane({ s }: { s: EigoScene }) {
           <p className="eg-mic-say">{bun(hear.state === "on" ? (kids ? "きいて いるよ。いって みて" : "聞{き}いているよ。言{い}ってみて") : kids ? "おして、こえに だして いおう" : "おして、声{こえ}に出{だ}して言{い}おう")}</p>
           {hear.state === "done" && (
             <div className={`eg-result ${score >= 0.6 ? "good" : "again"}`} role="status">
-              {score >= 0.6 ? <span className="eg-good-who"><Burst /><CharacterAnim id="hinopon" anim="joy" size={64} label="" /></span> : null}
+              {score >= 0.6 ? <span className="eg-good-who"><Burst /><CheerAnim size={64} /></span> : null}
               <p>{bun(score >= 0.6 ? (kids ? "つたわったよ!" : "伝{つた}わったよ!") : kids ? "おしい! もう 一度{いちど} きいてから いって みよう。" : "おしい! もう一度{いちど}聞{き}いてから言{い}ってみよう。")}</p>
               <p className="eg-heard">{bun(kids ? "きこえた ことば" : "聞{き}こえた言葉{ことば}")}: <span lang="en">{hear.heard[0]}</span></p>
             </div>
@@ -505,7 +505,7 @@ export function Hanasu({ s }: { s: EigoScene }) {
             </div>
           ) : (
             <div className="eg-result good eg-fin" role="status">
-              <span className="eg-good-who"><Burst /><CharacterAnim id="hinopon" anim="joy" size={72} label="" /></span>
+              <span className="eg-good-who"><Burst /><CheerAnim size={72} /></span>
               <p>{bun(kids ? "さいごまで はなせたね!" : "最後{さいご}まで話{はな}せたね!")}</p>
               <button type="button" className="mx-btn ghost sm" onClick={begin}>もう いちど はなす</button>
             </div>
