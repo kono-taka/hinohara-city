@@ -58,7 +58,7 @@ export const BAMEN: Bamen[] = [
         body: [
           { t: "photo", src: "/manabi/photo/isu-tomodachi.webp", w: 2336, h: 1752, alt: "いえの へやに、リュックを せおった 友だちが ならんで いる。テーブルには おやつと ジュース" },
           p("日曜日{にちようび}。のっぴーの 家{いえ}に、友達{ともだち}が 遊{あそ}びに 来{き}ました。"),
-          { t: "say", who: "noppy", face: "happy", text: "いらっしゃい! おやつに しよう。きょうは みどりの シャツの 子に へんしん して いるよ。" },
+          { t: "say", who: "noppy", face: "happy", text: "いらっしゃい! おやつに しよう。きょうは みどりの シャツの 子{こ}に へんしん して いるよ。" },
           { t: "fig", fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"] } },
         ],
         check: q("友達{ともだち}は なんにん 来{き}た?", 5, { fig: { k: "row", items: ["girl", "boy", "girl", "boy", "girl"] } }),
@@ -87,11 +87,8 @@ export const BAMEN: Bamen[] = [
           { t: "say", who: "noppy", face: "worried", text: "いすが たりない。あと いくつ もって くれば いいんだろう。" },
           { t: "fig", fig: { k: "match", top: 5, bottom: 4, topIcons: ["girl", "boy", "girl", "boy", "girl"], bottomIcons: ["isu"] }, caption: "友達{ともだち}は 5人{にん}。いすは 4つ" },
           { t: "say", who: "harasensei", text: "いすに すわれない 人{ひと}は なんにん かな。その 人{ひと}の ぶんだけ、いすが いるね。" },
+          { t: "say", who: "noppy", face: "happy", text: "すわれないのは 1人{ひとり}。いすを 1つ もって くるね!" },
         ],
-        check: q("いすは あと いくつ いる?", 1, {
-          fig: { k: "match", top: 5, bottom: 4, topIcons: ["girl", "boy", "girl", "boy", "girl"], bottomIcons: ["isu"] },
-          hint: "いすに すわれない 人{ひと}を かぞえて みよう。",
-        }),
       },
       {
         title: "しきで たしかめる",
