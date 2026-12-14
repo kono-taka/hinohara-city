@@ -27,14 +27,14 @@ export default function KoreishaPage() {
             <table className="content-table">
               <thead><tr><th>項目</th><th>数値</th><th>備考</th></tr></thead>
               <tbody>
-                <tr><td>総人口</td><td>47,320人</td><td rowSpan={4} style={{ verticalAlign: "middle", fontSize: 12, color: "#555" }}>令和8年5月1日現在</td></tr>
-                <tr><td>65歳以上人口</td><td>16,183人</td></tr>
-                <tr><td>75歳以上人口</td><td>8,612人</td></tr>
+                <tr><td>総人口</td><td>35,200人</td><td rowSpan={4} style={{ verticalAlign: "middle", fontSize: 12, color: "#555" }}>令和7年5月1日現在</td></tr>
+                <tr><td>65歳以上人口</td><td>12,038人</td></tr>
+                <tr><td>75歳以上人口</td><td>6,406人</td></tr>
                 <tr><td><strong>高齢化率</strong></td><td><strong>34.2%</strong></td></tr>
               </tbody>
             </table>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8, lineHeight: 1.8 }}>
-              日野原市の高齢化率は千葉県平均（31.8%）を上回っています。
+              日野原市の高齢化率は、千葉県全体の高齢化率を上回っています。
             </p>
           </div>
 

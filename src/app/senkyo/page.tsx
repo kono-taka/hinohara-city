@@ -9,11 +9,11 @@ import Glyph from "@/components/Glyph";
 export const metadata: Metadata = { title: "選挙情報", description: "日野原市の選挙に関する情報です。選挙日程、投票所一覧、期日前投票、選挙人名簿登録などをご案内します。" };
 
 const pastElections = [
-  { name: "日野原市議会議員選挙", date: "令和5年4月23日", eligible: "39,821人", turnout: "54.32%", seats: 16 },
-  { name: "日野原市長選挙", date: "令和5年4月23日", eligible: "39,821人", turnout: "54.32%", seats: 1 },
-  { name: "千葉県議会議員選挙（日野原市選挙区）", date: "令和5年4月9日", eligible: "39,540人", turnout: "42.18%", seats: 1 },
-  { name: "日野原市議会議員選挙", date: "令和元年4月21日", eligible: "41,033人", turnout: "57.89%", seats: 16 },
-  { name: "日野原市長選挙", date: "令和元年4月21日", eligible: "41,033人", turnout: "57.89%", seats: 1 },
+  { name: "日野原市議会議員選挙", date: "令和5年4月23日", eligible: "32,296人", turnout: "54.32%", seats: 16 },
+  { name: "日野原市長選挙", date: "令和5年4月23日", eligible: "32,296人", turnout: "54.32%", seats: 1 },
+  { name: "千葉県議会議員選挙（日野原市選挙区）", date: "令和5年4月9日", eligible: "32,310人", turnout: "42.18%", seats: 1 },
+  { name: "日野原市議会議員選挙", date: "令和元年4月21日", eligible: "34,412人", turnout: "57.89%", seats: 16 },
+  { name: "日野原市長選挙", date: "令和元年4月21日", eligible: "34,412人", turnout: "57.89%", seats: 1 },
 ];
 
 const polling = [
@@ -70,7 +70,7 @@ export default function SenkyoPage() {
                 </tr>
                 <tr>
                   <th>名簿登録者数</th>
-                  <td>34,208人（令和8年3月1日現在）</td>
+                  <td>31,342人（令和8年3月1日現在）</td>
                 </tr>
               </tbody>
             </table>

@@ -46,11 +46,20 @@ export default function Page() {
             </table>
           </div>
           <div className="content-box">
+            <h3>帯状疱疹予防接種（定期）</h3>
+            <table className="content-table">
+              <tbody>
+                <tr><th>対象</th><td>令和8年度中に65・70・75・80・85・90・95・100歳になる方と、60〜64歳でHIVによる免疫の機能に重い障害のある方（個別通知します）</td></tr>
+                <tr><th>費用</th><td>生ワクチン 1回2,500円・組換えワクチン 1回6,500円（2回接種）。市民税非課税世帯の方は無料</td></tr>
+                <tr><th>接種方法</th><td>通知書を持参し市指定医療機関で接種。くわしくは<a href="/news/r8-taijo-yobo">令和8年度のご案内</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="content-box">
             <h3>その他の予防接種（任意）</h3>
             <table className="content-table">
               
               <tbody>
-                <tr><th>帯状疱疹ワクチン</th><td>65歳以上が対象。費用の一部を助成します（生ワクチン4,000円・不活化ワクチン1回10,000円。<a href="/news/r8-taijo-yobo">令和8年度のお知らせ</a>）</td></tr>
                 <tr><th>成人麻疹（はしか）</th><td>麻疹の免疫が不十分な方への任意接種（助成なし・実費）</td></tr>
               </tbody>
             </table>
