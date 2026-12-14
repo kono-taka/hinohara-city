@@ -121,9 +121,11 @@ const units: Unit[] = [
     cs: ["A1b", "B1c"],
     aim: "「いくつ」(集合数)と「なんばんめ」(順序数)の違いを知り、前後・左右・上下などの言葉で位置を表せるようにする。",
     intro: [
-      { t: "say", who: "harasensei", text: "ほうほう、どうぶつが 1れつに ならんで いるね。「まえ」の やじるしが ある ほうが 前{まえ}だよ。" },
-      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"], front: "left" } },
-      { t: "say", who: "harasensei", text: "前{まえ}から 3ばんめは だれかな。前{まえ}から 3びきは だれと だれかな。" },
+      { t: "say", who: "harasensei", text: "ほうほう、どうぶつが 1れつに ならんで いるね。みんなが かおを むけて いる ひだりが 前{まえ}だよ。" },
+      { t: "sagasu", src: "/manabi/photo/sansu-nanbanme.webp", w: 1200, h: 896, alt: "たなの 上{うえ}に ぬいぐるみが 5つ、ひだりを むいて ならんで いる。ひだりから うさぎ、いぬ、ねこ、くま、ぶた", items: [
+        { name: "ねこ", x: 51, y: 52, w: 12, h: 30, q: "前{まえ}から 3ばんめは だれかな。タッチしよう。", a: "前{まえ}から うさぎ、いぬ、ねこ。3ばんめは ねこだね。" },
+      ] },
+      { t: "say", who: "harasensei", text: "では、前{まえ}から 3びきは だれと だれかな。" },
     ],
     learn: [
       { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda", "pig"], mark: [2], front: "left" }, caption: "前{まえ}から 3ばんめ(1ぴきだけ)" },
@@ -184,7 +186,11 @@ const units: Unit[] = [
     cs: ["A2a", "A2b", "A2c", "A2t", "W1"],
     aim: "合併(あわせて)と増加(ふえると)の場面がたし算になることを理解し、式に表す。和が10までのたし算を確実にできるようにする。",
     intro: [
-      { t: "say", who: "harasensei", text: "赤{あか}い きんぎょが 3びき、黒{くろ}い きんぎょが 2ひき います。あわせて 何{なん}びき?" },
+      { t: "photocount", src: "/manabi/photo/sansu-kingyo.webp", w: 1200, h: 896, alt: "まどべの きんぎょばちに、赤{あか}い きんぎょが 3びき、黒{くろ}い きんぎょが 2ひき", groups: [
+        { name: "赤{あか}い きんぎょ", unit: "ひき", verb: "いる", spots: [{ x: 48, y: 52 }, { x: 65, y: 48 }, { x: 31, y: 64 }] },
+        { name: "黒{くろ}い きんぎょ", unit: "ひき", verb: "いる", spots: [{ x: 36, y: 58 }, { x: 57, y: 65 }] },
+      ] },
+      { t: "say", who: "harasensei", text: "赤{あか}い きんぎょが 3びき、黒{くろ}い きんぎょが 2ひき。あわせて 何{なん}びき?" },
       { t: "fig", fig: { k: "groups", parts: [3, 2], icons: ["kingyo", "kingyoKuro"] } },
       { t: "say", who: "harasensei", text: "公園{こうえん}で 4にんが 遊{あそ}んで います。2にん きました。ぜんぶで なんにんに なったかな。" },
       { t: "fig", fig: { k: "groups", parts: [4, 2], icons: ["boy", "girl"] } },
@@ -236,6 +242,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "長さを、はしをそろえて直接比べたり、テープなどに写して間接的に比べたりする。身の回りのもののいくつ分かで長さを表し、比べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-nagasa.webp", w: 1200, h: 896, alt: "つくえの 上{うえ}に えんぴつと クレヨンが ずらして おいて ある" },
       { t: "say", who: "harasensei", text: "えんぴつと クレヨン、どちらが 長{なが}いかな。どう やって 比{くら}べる?" },
     ],
     learn: [
@@ -262,7 +269,11 @@ const units: Unit[] = [
     aim: "ものの個数を、種類ごとに絵を並べた簡単なグラフに表し、多い少ないを読み取る。",
     intro: [
       { t: "say", who: "harasensei", text: "くだものが ばらばらに あります。どれが 一番{いちばん} 多{おお}いか、すぐに 分{わ}かるかな。" },
-      { t: "fig", fig: { k: "row", items: ["apple", "orange", "banana", "apple", "orange", "apple", "banana", "apple", "orange"] } },
+      { t: "photocount", src: "/manabi/photo/sansu-seiri.webp", w: 1200, h: 896, alt: "テーブルに みかんが 5こ、りんごが 3こ、ももが 2こ、ばらばらに おいて ある", compare: true, groups: [
+        { name: "みかん", unit: "こ", verb: "ある", spots: [{ x: 28, y: 47 }, { x: 22, y: 55.5 }, { x: 37, y: 55.5 }, { x: 32, y: 74 }, { x: 66, y: 71.5 }] },
+        { name: "りんご", unit: "こ", verb: "ある", spots: [{ x: 42, y: 44 }, { x: 53.5, y: 52.5 }, { x: 62.5, y: 44.5 }] },
+        { name: "もも", unit: "こ", verb: "ある", spots: [{ x: 45, y: 63 }, { x: 76, y: 53 }] },
+      ] },
     ],
     learn: [
       { t: "say", who: "harasensei", text: "しゅるいごとに、下{した}から たかさを そろえて 並{なら}べよう。" },
@@ -286,15 +297,18 @@ const units: Unit[] = [
     cs: ["A1e", "A1g", "A1c", "A1h", "A1t"],
     aim: "20程度までの数を「10といくつ」として捉え、読み書きする。数の線を使って大小や順序を考える。",
     intro: [
-      { t: "say", who: "harasensei", text: "どんぐりを 拾{ひろ}いました。いくつ あるかな。かぞえやすく するには どう する?" },
-      { t: "fig", fig: { k: "row", items: Array.from({ length: 13 }, () => "donguri" as const) } },
+      { t: "say", who: "harasensei", text: "どんぐりを 拾{ひろ}いました。いくつ あるかな。" },
+      { t: "photocount", src: "/manabi/photo/sansu-donguri.webp", w: 1200, h: 896, alt: "テーブルに どんぐりが 12こ、ばらばらに おいて ある。そばに 小{ちい}さな はこ", groups: [
+        { name: "どんぐり", unit: "こ", verb: "ある", spots: [{ x: 17.5, y: 53 }, { x: 30.5, y: 47.5 }, { x: 39, y: 45.5 }, { x: 37, y: 55 }, { x: 49, y: 51.5 }, { x: 22.5, y: 60.5 }, { x: 44.5, y: 61 }, { x: 31, y: 67.5 }, { x: 62.5, y: 58 }, { x: 72.5, y: 66 }, { x: 56, y: 70.5 }, { x: 41.5, y: 77.5 }] },
+      ] },
+      { t: "say", who: "harasensei", text: "12こ あったね。もっと たくさん ひろったら、かぞえやすく するには どう する?" },
     ],
     learn: [
-      { t: "key", text: "10の まとまりを 作{つく}ると かぞえやすい。13は 10と 3。" },
-      { t: "fig", fig: { k: "groups", parts: [10, 3], icons: ["donguri"] }, caption: "どんぐりを 10こ まとめると、10と 3で 13(じゅうさん)" },
+      { t: "key", text: "10の まとまりを 作{つく}ると かぞえやすい。12は 10と 2。" },
+      { t: "fig", fig: { k: "groups", parts: [10, 2], icons: ["donguri"] }, caption: "どんぐりを 10こ まとめると、10と 2で 12(じゅうに)" },
       { t: "fig", fig: { k: "tens", tens: 1, ones: 6 }, caption: "10の たばと 6で 16" },
       { t: "p", text: "数{かず}の せんでは、右{みぎ}へ いくほど 数{かず}が 大{おお}きく なるよ。" },
-      { t: "fig", fig: { k: "line", from: 0, to: 20, marks: [13] } },
+      { t: "fig", fig: { k: "line", from: 0, to: 20, marks: [12] } },
       { t: "p", text: "たくさん あるときは、2ずつ・5ずつ まとめて 数{かぞ}えると はやいよ。2、4、6、8、10。" },
       { t: "fig", fig: { k: "groups", parts: [2, 2, 2, 2, 2, 2], icons: ["donguri"] }, caption: "2ずつ 数{かぞ}えると 12" },
     ],
@@ -376,6 +390,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "入れものに入る水などのかさを、直接比べたり、同じ大きさのコップの何杯分かで比べたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-kasa.webp", w: 1200, h: 896, alt: "テーブルに ペットボトルと すいとう、おなじ コップが 5こ ならんで いる" },
       { t: "say", who: "harasensei", text: "ペットボトルと すいとう、水{みず}が たくさん 入{はい}るのは どちらかな。" },
     ],
     learn: [
@@ -423,7 +438,7 @@ const units: Unit[] = [
     aim: "身の回りの箱や筒、ボールなどの立体を仲間分けし、平ら・丸い・転がるなどの形の特徴を知る。",
     intro: [
       { t: "say", who: "harasensei", text: "いろいろな はこや つつを 集{あつ}めて、仲間{なかま}に 分{わ}けて みよう。" },
-      { t: "fig", fig: { k: "solids", items: ["hako", "saikoro", "tsutsu", "ball"] } },
+      { t: "photo", src: "/manabi/photo/sansu-katachi.webp", w: 1200, h: 896, alt: "ゆかに ティッシュの はこ、さいころ、つつ、かん、ボール、みかん、ぎゅうにゅうパック、トイレットペーパーの しんが ならんで いる" },
     ],
     learn: [
       { t: "key", text: "たいらな ところが ある 形{かたち}は つみやすい。まるい ところが ある 形{かたち}は ころがる。" },

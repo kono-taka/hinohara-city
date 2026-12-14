@@ -73,7 +73,12 @@ const units: Unit[] = [
     aim: "通学路の様子や危ない場所を知り、安全を守ってくれる人々に気付く。交通のきまりを守って登下校する。",
     intro: [
       { t: "say", who: "harasensei", text: "学校{がっこう}までの 道{みち}で、気{き}を つける ところは どこかな?" },
-      { t: "fig", fig: { k: "row", items: ["bag", "car", "school"] } },
+      { t: "sagasu", src: "/manabi/zukan/seikatsu-tsuugakuro.webp", w: 1200, h: 896, alt: "いえから 学校{がっこう}までの 道{みち}を 上{うえ}から 見{み}た え。しんごう、おうだんほどう、まがりかどの かがみ、ちゅうしゃじょう、こうじを して いる ところが ある", items: [
+        { name: "ちゅうしゃじょうの でぐち", x: 77, y: 57, w: 16, h: 12, q: "車{くるま}が きゅうに 出{で}て くる かも しれない ところが あるよ。どこかな。", a: "ちゅうしゃじょうの でぐち。車{くるま}が 出{で}て こないか 見{み}てから とおろう。" },
+        { name: "まがりかどの かがみ", x: 62, y: 41, w: 8, h: 16, q: "かどの むこうが 見{み}えない ところに、かがみが あるよ。どこかな。", a: "かがみで、むこうから くる 車{くるま}や 人{ひと}を たしかめられるね。" },
+        { name: "こうじを して いる ところ", x: 90, y: 64, w: 20, h: 20, q: "こうじを して いる ところは どこかな。", a: "こうじの ところは、ちかづかないで とおろう。" },
+        { name: "みまもりの 人{ひと}", x: 42, y: 33, w: 8, h: 14, q: "きいろい はたを もって、みんなを まもって くれる 人{ひと}が いるよ。どこかな。" },
+      ] },
     ],
     learn: [
       { t: "diagram", d: { k: "crossing" }, caption: "止{と}まる → 右{みぎ}・左{ひだり}・右{みぎ} → 手{て}を あげて わたる" },
@@ -122,7 +127,7 @@ const units: Unit[] = [
     aim: "朝顔を育て、成長の様子を観察・記録する。植物も生きていることに気付き、大切に世話をする。",
     intro: [
       { t: "say", who: "harasensei", text: "小{ちい}さな 種{たね}から、どんな ふうに そだつかな? よそうして みよう。" },
-      { t: "fig", fig: { k: "row", items: ["asagao", "water", "sun"] } },
+      { t: "photo", src: "/manabi/photo/kokugo-asagao-4-1.webp", w: 1200, h: 896, alt: "うえきばちの 土{つち}の 上{うえ}に、あさがおの 黒{くろ}い 種{たね}が 3つぶ" },
     ],
     learn: [
       { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "たね" }, { icon: "leaf", text: "ふたば" }, { icon: "leaf", text: "ほんば" }, { icon: "asagao", text: "つぼみ・はな" }, { icon: "star", text: "また たね" }], center: "あさがおの いちねん" }, caption: "種{たね}から 種{たね}へ、命{いのち}が つながる" },
@@ -184,7 +189,14 @@ const units: Unit[] = [
     aim: "身近な生き物を探して飼い、えさや住みかを考えて世話をする。生き物の命を大切にする気持ちをもつ。",
     intro: [
       { t: "say", who: "harasensei", text: "公園{こうえん}や はらっぱには、どんな 生{い}きものが いるかな。" },
-      { t: "fig", fig: { k: "row", items: ["bug", "fish", "rabbit"] } },
+      { t: "sagasu", src: "/manabi/photo/seikatsu-ikimono-mikke.webp", w: 1200, h: 896, alt: "こうえんの はらっぱ。まるた、石{いし}、花{はな}だんの あいだに 生{い}きものが かくれて いる", items: [
+        { name: "カタツムリ", x: 36.5, y: 40.5, w: 8, h: 8 },
+        { name: "チョウ", x: 89, y: 34.5, w: 10, h: 10 },
+        { name: "テントウムシ", x: 78.5, y: 53.5, w: 7, h: 7 },
+        { name: "ダンゴムシ", x: 50.5, y: 58.5, w: 8, h: 7 },
+        { name: "アリ", x: 49, y: 82, w: 26, h: 9, q: "アリが 1れつに ならんで いるよ。どこかな。" },
+        { name: "バッタ", x: 18.5, y: 26, w: 9, h: 8, a: "くさと おなじ 色{いろ}だから、見{み}つけにくいね。" },
+      ] },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ icon: "bug", text: "そっと さわる" }, { icon: "book", text: "ずかんで しらべる" }, { icon: "leaf", text: "せわが できなければ もとの ばしょへ" }, { icon: "hands", text: "さわったら てを あらう" }] }, caption: "生{い}きものと なかよく する 約束{やくそく}" },
@@ -227,7 +239,14 @@ const units: Unit[] = [
     aim: "秋の自然を見付け、木の実や落ち葉を使ったおもちゃを工夫してつくり、みんなで遊ぶ。",
     intro: [
       { t: "say", who: "harasensei", text: "秋{あき}の 公園{こうえん}で、どんな ものが みつかるかな。" },
-      { t: "fig", fig: { k: "row", items: ["leaf", "tree", "bug"] } },
+      { t: "sagasu", src: "/manabi/photo/seikatsu-aki-mikke.webp", w: 1200, h: 896, alt: "あきの こうえんの じめん。おちばの 上{うえ}に どんぐり、まつぼっくり、いちょうの はっぱ、もみじ、くりの いが、きのこが ある", items: [
+        { name: "どんぐり", x: 29, y: 36, w: 12, h: 18 },
+        { name: "まつぼっくり", x: 51.5, y: 37, w: 16, h: 22 },
+        { name: "いちょうの はっぱ", x: 76, y: 37, w: 24, h: 28 },
+        { name: "もみじ", x: 24, y: 65, w: 26, h: 26 },
+        { name: "くりの いが", x: 52.5, y: 67, w: 20, h: 26 },
+        { name: "きのこ", x: 78, y: 67, w: 14, h: 24 },
+      ] },
     ],
     learn: [
       { t: "diagram", d: { k: "cycle", items: [{ icon: "flower", text: "はる" }, { icon: "sun", text: "なつ" }, { icon: "leaf", text: "あき" }, { icon: "snowman", text: "ふゆ" }], center: "きせつは めぐる" }, caption: "季節{きせつ}は めぐって、また 春{はる}が くる" },
@@ -298,7 +317,13 @@ const units: Unit[] = [
     aim: "地域の公園・図書館・児童館などみんなで使う場所を知り、きまりを守って使う。地域で働く人に親しむ。",
     intro: [
       { t: "say", who: "harasensei", text: "公園{こうえん}や 図書館{としょかん}は、だれの ものかな?" },
-      { t: "fig", fig: { k: "row", items: ["tree", "book", "home"] } },
+      { t: "sagasu", src: "/manabi/zukan/seikatsu-machi.webp", w: 1200, h: 896, alt: "山{やま}と 川{かわ}の ある まちを 上{うえ}から 見{み}た え。えき、こうえん、ゆうびんきょく、こうばん、しょうぼうしょ、びょういん、としょかん、市役所{しやくしょ}が ある", items: [
+        { name: "こうえん", x: 48, y: 57, w: 20, h: 14 },
+        { name: "としょかん", x: 59, y: 75, w: 22, h: 20, q: "本{ほん}が たくさん ならんで いる たてものが あるよ。としょかんは どこかな。" },
+        { name: "えき", x: 24, y: 55, w: 26, h: 14 },
+        { name: "しょうぼうしょ", x: 93, y: 58, w: 14, h: 16 },
+        { name: "ゆうびんきょく", x: 67, y: 58, w: 15, h: 16 },
+      ] },
     ],
     learn: [
       { t: "diagram", d: { k: "cycle", items: [{ icon: "parent", text: "みんなが ぜいきんを おさめる" }, { icon: "school", text: "まちが つくる" }, { icon: "play", text: "みんなで つかう" }, { icon: "heart", text: "たいせつに まもる" }], center: "みんなの ばしょ" }, caption: "公園{こうえん}や 図書館{としょかん}は みんなの もの" },

@@ -135,8 +135,15 @@ const units: Unit[] = [
     aim: "身近なものの名前を集め、なかま(意味のまとまり)に分ける。しりとりなどの言葉遊びで、語彙を増やす。",
     intro: [
       { t: "say", who: "harasensei", text: "教室{きょうしつ}に ある ものの 名前{なまえ}を、いくつ 言{い}えるかな?" },
-      { t: "fig", fig: { k: "row", items: ["pencil", "notebook", "bag", "crayon", "scissors"] } },
-      { t: "say", who: "noppy", name: "のっぴー", text: "ぼくは 5つ 見{み}つけたよ。きみは?" },
+      { t: "sagasu", src: "/manabi/photo/kokugo-kyoushitsu.webp", w: 1200, h: 896, alt: "だれも いない 教室{きょうしつ}。こくばん、とけい、ランドセルの たな、本{ほん}だな、ごみばこ、つくえと いすが ある", items: [
+        { name: "こくばん", x: 72, y: 34, w: 46, h: 28 },
+        { name: "とけい", x: 71, y: 9, w: 9, h: 12 },
+        { name: "ランドセル", x: 35, y: 45, w: 22, h: 26 },
+        { name: "ごみばこ", x: 49, y: 62, w: 9, h: 14 },
+        { name: "こくばんけし", x: 79, y: 47.5, w: 9, h: 7 },
+        { name: "まど", x: 9, y: 25, w: 18, h: 34 },
+      ] },
+      { t: "say", who: "noppy", name: "のっぴー", text: "ほかにも いっぱい ある! つくえ、いす、本{ほん}…。" },
     ],
     learn: [
       { t: "diagram", d: { k: "chips", parts: [{ text: "りんご", label: "「ご」で おわる" }, { text: "ごりら", label: "「ご」から" }, { text: "らっぱ", label: "「ら」から" }, { text: "ぱんだ", label: "「ぱ」から" }] }, caption: "しりとりは、最後{さいご}の 文字{もじ}から つなぐ" },
@@ -397,9 +404,10 @@ const units: Unit[] = [
     aim: "時間の順序を表す言葉に着目して、説明的な文章の内容の大体を捉え、大事な言葉を選び出す。",
     intro: [
       { t: "say", who: "harasensei", text: "種{たね}を まいてから、花{はな}が さくまで、どんな 順番{じゅんばん}で そだつかな?" },
-      { t: "fig", fig: { k: "row", items: ["asagao", "sun", "water"] } },
+      { t: "photo", src: "/manabi/photo/kokugo-asagao-4-1.webp", w: 1200, h: 896, alt: "うえきばちの 土{つち}の 上{うえ}に、あさがおの 黒{くろ}い 種{たね}が 3つぶ" },
     ],
     learn: [
+      { t: "photo", src: "/manabi/photo/kokugo-asagao-4.webp", w: 2416, h: 1808, alt: "あさがおが そだつ じゅんばんの 写真{しゃしん} 4まい。種{たね}、ふたば、つるが のびた ところ、青{あお}い 花{はな}が さいた ところ", caption: "たね → ふたば → つる → はな" },
       { t: "diagram", d: { k: "steps", items: [{ icon: "hands", text: "まず ねが でる" }, { icon: "leaf", text: "つぎに ふたばが でる" }, { icon: "asagao", text: "それから つるが のびる" }, { icon: "star", text: "そして はなが ひらく" }] }, caption: "順番{じゅんばん}を あらわす 言葉{ことば}に ちゅうもく" },
       {
         t: "story",
@@ -499,10 +507,14 @@ const units: Unit[] = [
     cs: ["K1d", "K3c"],
     aim: "漢字が物の形から生まれたことを知り、1年生で習う漢字を読み、書き順に気を付けて書く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo-kanji-hajimari-1.webp", w: 1200, h: 896, alt: "みねが 3つ ならんだ 山{やま}。まん中{なか}の みねが いちばん 高{たか}い" },
       { t: "say", who: "harasensei", text: "山{やま}の 形{かたち}を せんで 書{か}くと、どんな 形{かたち}に なるかな?" },
       { t: "chars", chars: ["山", "川", "木", "日", "月"], caption: "ものの 形{かたち}から できた 漢字{かんじ}" },
     ],
     learn: [
+      { t: "photo", src: "/manabi/photo/kokugo-kanji-hajimari-2.webp", w: 1200, h: 896, alt: "高{たか}い ところから 見{み}た 川{かわ}。3本{ぼん}の ながれに わかれて いる", caption: "かわ → 川" },
+      { t: "photo", src: "/manabi/photo/kokugo-kanji-hajimari-3.webp", w: 1200, h: 896, alt: "1本{ぽん}の 大{おお}きな 木{き}。みきと、左右{さゆう}に のびる えだ", caption: "き → 木" },
+      { t: "photo", src: "/manabi/photo/kokugo-kanji-hajimari-4.webp", w: 1200, h: 896, alt: "青空{あおぞら}に まるい おひさま", caption: "おひさま → 日" },
       { t: "diagram", d: { k: "kanji", chars: ["山", "川", "木", "日"] }, caption: "ものの 形{かたち}から できた 漢字{かんじ}" },
       { t: "diagram", d: { k: "kanji", chars: ["月", "火", "水", "田"] }, caption: "これも ものの 形{かたち}から" },
       { t: "key", text: "漢字{かんじ}は、ものの かたちから できた ものが ある。やま → 山、かわ → 川、き → 木。" },
