@@ -84,7 +84,7 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
         </div>
       </section>
       <div className="mx-wrap mx-kids" style={{ paddingTop: 24, paddingBottom: 64 }}>
-        <nav className="kj-tabs" aria-label="がくねん">
+        <nav className="kj-tabs mx-run-hide" aria-label="がくねん">
           {GRADES.map((g) => (
             <Link key={g} href={kanjiHref(g)} aria-current={g === grade ? "page" : undefined} className={g === grade ? "on" : ""}>
               {bun(gk(`${g}ねん`, grade))}<small>{GRADE_COUNT[g]}じ</small>

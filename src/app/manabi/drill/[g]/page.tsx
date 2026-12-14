@@ -56,7 +56,7 @@ export default async function DrillPage({ params }: { params: Params }) {
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
             {bun(g <= 2 ? "1回{かい} 10もん。まちがえた もんだいは、あとで もう 一度{いちど} 出{で}るよ。" : "1回{かい}10問{もん}。まちがえた問題{もんだい}は、あとでもう一度{いちど}出{で}るよ。")}
           </p>
-          <nav className="dr-tabs" aria-label="がくねん">
+          <nav className="dr-tabs mx-run-hide" aria-label="がくねん">
             {GRADES.map((x) => (
               <Link key={x} href={`/manabi/drill/${x}`} className={x === g ? "on" : ""} aria-current={x === g ? "page" : undefined}>
                 {bun(gk(`${x}ねん`, g))}

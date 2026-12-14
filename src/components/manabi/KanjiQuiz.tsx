@@ -5,6 +5,7 @@ import type { Kanji } from "@/lib/manabi/kanji1";
 import type { Part } from "@/lib/manabi/kanji-parts";
 import { record, type Mem } from "@/lib/manabi/kanji-memory";
 import { bun } from "./bun";
+import { useRunTop } from "./useRunTop";
 
 /*
  * おもいだす れんしゅう。ことばの 中で 字を 思い出し、3つから えらぶ(5もんで 1まわり)。
@@ -88,6 +89,7 @@ export default function KanjiQuiz({
   const [got, setGot] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const q = qs[i];
+  const top = useRunTop<HTMLDivElement>(qs);
 
   const answer = (c: string) => {
     if (got) return;
@@ -108,7 +110,7 @@ export default function KanjiQuiz({
   };
 
   return (
-    <div className="kj-quiz" role="dialog" aria-modal="false" aria-label="おもいだす れんしゅう">
+    <div className="kj-quiz mx-run" ref={top} role="dialog" aria-modal="false" aria-label="おもいだす れんしゅう">
       <div className="kj-quiz-top">
         <span>
           {Math.min(i + 1, qs.length)} / {qs.length}
