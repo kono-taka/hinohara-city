@@ -26,9 +26,69 @@ const useCan = (key: "speechSynthesis" | "SpeechRecognition") =>
     () => false,
   );
 
-function enVoice(): SpeechSynthesisVoice | undefined {
+/*
+ * 英語の 声を えらぶ。
+ * - 声の 一覧は あとから とどく(Chrome・iPhone は さいしょ 空)。とどくのを まってから えらぶ
+ * - 声を 決めないと、端末の きほんの 声(日本語)が 英語を よみ、日本語の 発音に なる(2026-12 たか「日本語すぎる」)
+ * - 自然な 声(Premium・Enhanced・Natural・Google)を 先に、おもしろ声(Albert・Zarvox など)は つかわない
+ */
+const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Pipe Organ|Fred|Junior|Ralph|Kathy|Princess|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
+
+function score(v: SpeechSynthesisVoice): number {
+  if (!v.lang.toLowerCase().replace("_", "-").startsWith("en")) return -1;
+  if (NOVELTY.test(v.name)) return -1;
+  let n = 0;
+  const lang = v.lang.replace("_", "-");
+  if (lang === "en-US") n += 30;
+  else if (lang === "en-GB" || lang === "en-AU" || lang === "en-CA") n += 20;
+  else n += 10;
+  if (/Premium|Enhanced|Natural|Neural|Online/i.test(v.name)) n += 40;
+  if (/Google US English|Google UK English Female/i.test(v.name)) n += 35;
+  if (/Samantha|Ava|Allison|Susan|Zoe|Nicky|Aria|Jenny|Emma|Ana|Michelle|Serena|Karen|Daniel|Moira|Tessa/i.test(v.name)) n += 20;
+  return n;
+}
+
+let best: SpeechSynthesisVoice | null | undefined;
+function pick(): SpeechSynthesisVoice | null | undefined {
   const vs = window.speechSynthesis.getVoices();
-  return vs.find((v) => v.lang === "en-US" && /Samantha|Google US|Aria|Jenny/.test(v.name)) ?? vs.find((v) => v.lang === "en-US") ?? vs.find((v) => v.lang.startsWith("en"));
+  if (vs.length === 0) return undefined;
+  const ranked = vs.map((v) => ({ v, n: score(v) })).filter((x) => x.n >= 0).sort((a, b) => b.n - a.n);
+  return ranked[0]?.v ?? null;
+}
+
+/** 声の 一覧が とどくまで まつ(さいだい 1.5秒) */
+function voiceReady(): Promise<SpeechSynthesisVoice | null> {
+  if (best !== undefined) return Promise.resolve(best);
+  best = pick();
+  if (best !== undefined) return Promise.resolve(best);
+  return new Promise((done) => {
+    const s = window.speechSynthesis;
+    const fin = () => {
+      s.removeEventListener("voiceschanged", on);
+      const v = pick();
+      if (v !== undefined) best = v;
+      done(v ?? null);
+    };
+    const on = () => {
+      if (pick() !== undefined) fin();
+    };
+    s.addEventListener("voiceschanged", on);
+    window.setTimeout(fin, 1500);
+  });
+}
+
+/** この 端末に 英語の 声が あるか(null=まだ わからない) */
+export function useHasEnVoice(): boolean | null {
+  const [has, setHas] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    let off = false;
+    void voiceReady().then((v) => !off && setHas(!!v));
+    return () => {
+      off = true;
+    };
+  }, []);
+  return has;
 }
 
 /** 英語を よむ。slow は ききとりやすい はやさ */
@@ -39,16 +99,31 @@ export function sayEn(text: string, slow = false, onEnd?: () => void) {
   }
   const s = window.speechSynthesis;
   s.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/\.\.\./g, ","));
-  u.lang = "en-US";
-  u.rate = slow ? 0.62 : 0.88;
-  const v = enVoice();
-  if (v) u.voice = v;
-  if (onEnd) {
-    u.onend = onEnd;
-    u.onerror = onEnd;
-  }
-  s.speak(u);
+  const go = (v: SpeechSynthesisVoice | null | undefined) => {
+    const u = new SpeechSynthesisUtterance(text.replace(/\.\.\./g, ","));
+    u.lang = v?.lang ?? "en-US";
+    if (v) u.voice = v;
+    u.rate = slow ? 0.7 : 0.92;
+    if (onEnd) {
+      u.onend = onEnd;
+      u.onerror = onEnd;
+    }
+    s.speak(u);
+  };
+  // 声が もう 決まって いれば すぐ よむ(iPhone は タップの すぐ あとで ないと よまない ことが ある)
+  if (best !== undefined) go(best);
+  else void voiceReady().then(go);
+}
+
+/** 英語の 声が ない 端末への 案内(大人向けの ことばで 1行) */
+export function NoVoiceNote() {
+  const has = useHasEnVoice();
+  if (has !== false) return null;
+  return (
+    <p className="eg-novoice" role="note">
+      この端末には英語の読み上げ音声が入っていないため、日本語の声で読まれます。iPhone・iPadは「設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語」、Macは「システム設定 → アクセシビリティ → 読み上げコンテンツ」から英語の声(Samantha など)を追加してください。
+    </p>
+  );
 }
 
 /* ---------- 英語の 文字を 見せるか(1・2年の 場面は はじめ かくす) ---------- */
@@ -526,6 +601,7 @@ export function EigoText({ s, children }: { s: EigoScene; children: React.ReactN
   const [show, setShow] = useState(s.meyasu >= 3);
   return (
     <TextCtx.Provider value={show}>
+      <NoVoiceNote />
       <div className="eg-textsw">
         <button type="button" className={`eg-sw ${show ? "on" : ""}`} onClick={() => setShow(!show)} aria-pressed={show}>
           <span className="eg-sw-dot" aria-hidden="true" />
