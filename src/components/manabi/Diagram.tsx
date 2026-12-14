@@ -63,6 +63,21 @@ function useClock(still: number) {
   return { bind: setEl, t: reduced ? still : t, playing, reduced, toggle: () => setPlaying((p) => !p) };
 }
 
+/**
+ * 低学年(1・2年)は 自動で ながさず、子どもが「つぎ」を おして 1つずつ ひらく(12/14 たか「この速さでは1年生は読めない。家で1人で学ぶ前提」)。
+ * 学年は ページの main[data-g]。DS: /manabi/design#pace
+ */
+function usePace(n: number) {
+  const [low, setLow] = useState(false);
+  const [k, setK] = useState(0);
+  useEffect(() => {
+    const g = Number(document.querySelector("main[data-g]")?.getAttribute("data-g"));
+    setLow(g > 0 && g <= 2);
+  }, []);
+  const last = k >= n - 1;
+  return { low, k, manual: low ? { label: last ? "はじめから" : "つぎ ▶", onClick: () => setK(last ? 0 : k + 1) } : undefined };
+}
+
 /* ---------- 小さな道具 ---------- */
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = (x: number) => {
@@ -80,19 +95,24 @@ function Frame({
   caption,
   children,
   wide,
+  manual,
 }: {
   clock: ReturnType<typeof useClock>;
   label: string;
   caption?: string;
   children: ReactNode;
   wide?: boolean;
+  /** 自分の ペースで すすめる(低学年)。うごかす/とめる の かわりに「つぎ」 */
+  manual?: { label: string; onClick: () => void };
 }) {
   return (
     <figure ref={bind} className={`dg mx-reveal ${wide ? "dg-wide" : ""}`} aria-label={label}>
       <div className="dg-stage">{children}</div>
       <figcaption className="dg-cap">
         {caption && <span>{bun(caption)}</span>}
-        {!clock.reduced && (
+        {manual ? (
+          <button type="button" className="dg-btn dg-next" onClick={manual.onClick}>{bun(manual.label)}</button>
+        ) : !clock.reduced && (
           <button type="button" className="dg-btn" onClick={clock.toggle} aria-pressed={!clock.playing}>
             <svg viewBox="0 0 16 16" width={14} height={14} aria-hidden>
               {clock.playing ? <path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" /> : <path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor" />}
@@ -120,11 +140,12 @@ const STEP = 1.7;
 /** ながれの 図(フロー図)。番号では なく 矢印で つなぐ。せまい 画面と 5つ いじょうは たてに ならべる。 */
 function Steps({ items, caption }: { items: DItem[]; caption?: string }) {
   const clock = useClock(items.length * STEP);
+  const pace = usePace(items.length);
   const total = items.length * STEP + 1.2;
-  const now = clock.reduced ? -1 : Math.floor((clock.t % total) / STEP);
-  const seen = (i: number) => clock.reduced || now < 0 || i <= now;
+  const now = pace.low ? pace.k : clock.reduced ? -1 : Math.floor((clock.t % total) / STEP);
+  const seen = (i: number) => (pace.low ? i <= pace.k : clock.reduced || now < 0 || i <= now);
   return (
-    <Frame clock={clock} label={plain(items.map((x) => x.text).join(" → "))} caption={caption} wide>
+    <Frame clock={clock} label={plain(items.map((x) => x.text).join(" → "))} caption={caption} wide manual={pace.manual}>
       <ol className={`dg-chain ${items.length > 4 ? "tall" : ""}`}>
         {items.map((x, i) => (
           <Fragment key={i}>
@@ -153,14 +174,15 @@ function Steps({ items, caption }: { items: DItem[]; caption?: string }) {
 
 function Flow({ items, arrows = [], caption }: { items: DItem[]; arrows?: { go?: string; back?: string }[]; caption?: string }) {
   const clock = useClock(items.length * STEP);
+  const pace = usePace(items.length);
   const total = items.length * STEP + 1.2;
-  const now = clock.reduced ? -1 : Math.floor((clock.t % total) / STEP);
-  const seen = (i: number) => clock.reduced || now < 0 || i <= now;
+  const now = pace.low ? pace.k : clock.reduced ? -1 : Math.floor((clock.t % total) / STEP);
+  const seen = (i: number) => (pace.low ? i <= pace.k : clock.reduced || now < 0 || i <= now);
   const label = items
     .map((x, i) => (i < items.length - 1 ? `${x.text} → ${[arrows[i]?.go, arrows[i]?.back && `(反対向きに ${arrows[i]?.back})`].filter(Boolean).join(" ")} → ` : x.text))
     .join("");
   return (
-    <Frame clock={clock} label={plain(label)} caption={caption} wide>
+    <Frame clock={clock} label={plain(label)} caption={caption} wide manual={pace.manual}>
       <div className="dg-flow">
         {items.map((x, i) => (
           <Fragment key={i}>

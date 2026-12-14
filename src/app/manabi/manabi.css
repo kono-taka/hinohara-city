@@ -15,6 +15,8 @@
   /* 色 */
   --mx-ink: #1e2246;
   --mx-ink-2: #555a7c;
+  /* ふりがなの こさ: 本文の 色を この わりあいで うすく(12/14 たか「ふりがなが本文と同じ濃さで読みづらい」)。本文 #1e2246 なら 地 #faf8f4 に たいして 約5:1 */
+  --mx-rt-ink: 66%;
   --mx-ink-3: #8a8ea8;
   --mx-bg: #faf8f4;
   --mx-surface: #ffffff;
@@ -660,7 +662,7 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx-q { display: inline-block; max-width: 100%; text-indent: 0; }
 .mx-kanji .mx-q, .mx-adult .mx-q { display: inline; }
 /* ふりがな(bun.tsx の 位{くらい})。サイト全体の「ふりがなを隠す」は .mx の外だけ(globals.css)。display は さわらない(ブラウザ本来の ruby) */
-.mx ruby rt { font-size: 0.5em; font-weight: 700; letter-spacing: 0; }
+.mx ruby rt { font-size: 0.5em; font-weight: 700; letter-spacing: 0; color: #6d7090; color: color-mix(in srgb, currentColor var(--mx-rt-ink), transparent); }
 
 /* ===== おうちのかた・先生へ(AdultZone)=====
    子ども向けと はっきり わける: 帯の 見出し・しずかな 青灰色・ふつうの ゴシック。2026-12 たか「明確にセクションをわけよう」 */
