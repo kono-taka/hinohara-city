@@ -1,6 +1,7 @@
 import TalkIcon from "@/components/manabi/TalkIcon";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
 import Figure from "@/components/manabi/Figure";
 import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes, cursors, kaiwa } from "@/lib/manabi/design";
@@ -10,11 +11,12 @@ import NavDemo from "./NavDemo";
 import Diagram from "@/components/manabi/Diagram";
 import { bun } from "@/components/manabi/bun";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = manabiMeta({
   title: "つくる人のための決まり(デザインシステム)",
   description: "まなびのはらっぱ のデザインシステム。色・文字・余白・かたち・うごき・イラスト・部品の決まり。",
-  robots: { index: false },
-};
+  path: "/manabi/design",
+  noindex: true,
+});
 
 function H({ children }: { children: React.ReactNode }) {
   return <h2 className="mx-sec-title mx-reveal" style={{ marginBottom: 20 }}>{children}</h2>;

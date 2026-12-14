@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
@@ -25,7 +26,7 @@ type Params = Promise<{ slug: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const s = eigoScene((await params).slug);
   if (!s) return {};
-  return { title: `${s.en} ${s.title}(えいごで はなそう)`, description: `「${s.point.en}」を、聞いて、まねして、相手と話して身につける英会話の場面練習。` };
+  return manabiMeta({ title: `${s.en} ${s.title}｜小学生の英会話練習`, description: `「${s.point.en}」を、聞いて、まねして、相手と話して身につける英会話の場面練習。小学${s.meyasu}年生ごろから。日野原市の無料Web教材。`, path: `/manabi/eigo/${s.slug}` });
 }
 
 export default async function EigoScenePage({ params }: { params: Params }) {

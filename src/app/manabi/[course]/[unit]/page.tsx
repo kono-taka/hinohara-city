@@ -25,6 +25,7 @@ import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
 import Blocks from "@/components/manabi/Blocks";
 import Image from "next/image";
+import { breadcrumbLd, courseLabel, ldJson, manabiMeta, plainText, unitDescription, unitLd, unitTitle } from "@/lib/manabi/seo";
 
 export const dynamicParams = false;
 
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { course, unit } = await params;
   const f = findCourseUnit(course, unit);
   if (!f) return {};
-  return { title: f.c.extra ? `${f.u.title}(${f.c.subjectKana})` : `${f.u.title}(${gkPlain(`${f.c.grade}ねん ${f.c.subjectKana}`, f.c.grade)} ${f.u.no})`, description: f.u.aim };
+  // 見出しは 子ども向けの ひらがな。検索に 出す 題と 説明は 大人向けに 漢字で(seo.ts)
+  return manabiMeta({ title: unitTitle(f.c, f.u), description: unitDescription(f.c, f.u), path: `/manabi/${f.c.slug}/${f.u.slug}` });
 }
 
 function SecHead({ icon, title }: { icon: IllustName; title: ReactNode }) {
@@ -212,6 +214,20 @@ export default async function UnitPage({ params }: { params: Params }) {
 
   return (
     <main className={`mx-s-${c.key}${level >= 3 ? " mx-kanji" : ""}`} data-g={level}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ldJson(
+            unitLd(c, u),
+            breadcrumbLd([
+              { name: "まなびのはらっぱ", path: "/manabi" },
+              ...(c.extra ? [] : [{ name: `小学${c.grade}年`, path: `/manabi/nen/${c.grade}` }]),
+              { name: courseLabel(c), path: `/manabi/${c.slug}` },
+              { name: plainText(u.title) },
+            ]),
+          ),
+        }}
+      />
       <section className="mx-hero mx-unit-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />

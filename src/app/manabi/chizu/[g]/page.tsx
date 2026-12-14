@@ -2,6 +2,7 @@ import Link from "next/link";
 import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import { bun, plain } from "@/components/manabi/bun";
 import Chizu, { type Michi } from "@/components/manabi/Chizu";
 import Machi from "@/components/manabi/Machi";
@@ -21,7 +22,8 @@ type Params = Promise<{ g: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const g = Number((await params).g);
   if (!isGrade(g)) return {};
-  return { title: gkPlain(`${g}ねんせいの ちず`, g), description: `小学${g}年生の単元・ものがたり・ドリルを1枚で見渡す地図。どこまで進んだか、次はどこかが分かります。` };
+  // 進みぐあいを 見る ページ(中身は 学年ページと おなじ)。検索には 出さない
+  return manabiMeta({ title: gkPlain(`${g}ねんせいの ちず`, g), description: `小学${g}年生の単元・ものがたり・ドリルを1枚で見渡す地図。どこまで進んだか、次はどこかが分かります。`, path: `/manabi/chizu/${g}`, noindex: true });
 }
 
 /*

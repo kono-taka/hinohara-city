@@ -1,12 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { manabiMeta } from "@/lib/manabi/seo";
 import { Illust } from "@/components/manabi/Illust";
 import { characters } from "@/lib/manabi/characters";
 
-export const metadata: Metadata = {
-  title: "おうちのかた・先生へ",
-  description: "まなびのはらっぱ の考え方と使い方。学習指導要領にそった、無料・登録不要・広告なしの副教材です。",
-};
+export const metadata: Metadata = manabiMeta({
+  title: "おうちのかた・先生へ(使い方と考え方)",
+  description: "まなびのはらっぱ の考え方と使い方。小学1〜6年の学習指導要領にそった、無料・登録不要・広告なしのWeb教材です。家庭学習や授業での使い方、記録の扱いを説明しています。",
+  path: "/manabi/about",
+});
 
 export default function AboutPage() {
   return (

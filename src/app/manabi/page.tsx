@@ -1,6 +1,7 @@
 import { bun } from "@/components/manabi/bun";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ldJson, manabiMeta, siteLd } from "@/lib/manabi/seo";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import GradePicker from "@/components/manabi/GradePicker";
 import Diagram from "@/components/manabi/Diagram";
@@ -16,11 +17,13 @@ const CAST: Record<string, AnimId[]> = {
   harasensei: ["think", "joy", "surprise"],
 };
 
-export const metadata: Metadata = {
-  title: { absolute: "まなびのはらっぱ｜だれでも学べるWeb教科書" },
+export const metadata: Metadata = manabiMeta({
+  title: "まなびのはらっぱ｜だれでも学べるWeb教科書(小学1〜6年・無料)",
+  absolute: true,
   description:
-    "日野原市が無料で公開するWeb教科書。学習指導要領にそった単元を、さわって試せる図やミニゲームで楽しく学べます。登録不要・広告なし。",
-};
+    "日野原市が無料で公開するWeb教科書。小学1〜6年の国語・算数・理科・社会などを、学習指導要領にそった単元ごとに、さわって試せる図や練習問題、ミニゲームで学べます。登録不要・広告なし。",
+  path: "/manabi",
+});
 
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
   { name: "hinopon", left: "26%", top: "26%", size: "44%" },
@@ -34,6 +37,7 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
 export default function ManabiHome() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(siteLd()) }} />
       <section className="mx-hero mx-home-hero">
         <div className="mx-wrap">
           <div>
