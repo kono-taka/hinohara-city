@@ -205,7 +205,7 @@ const units: Unit[] = [
 export const zuko6: Course = {
   slug: "zuko6",
   key: "zuko",
-  lead: "空間の造形遊び・木版画・動くしくみ・日本の美術・12さいの自分・卒業の記念制作。",
+  lead: "日本の美術。むかしの作品をじっくり味わおう。",
   csTitle: "図画工作 第5学年及び第6学年(第6学年)",
   grade: 6,
   subject: "図画工作",

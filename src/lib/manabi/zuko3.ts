@@ -224,7 +224,7 @@ const units: Unit[] = [
 export const zuko3: Course = {
   slug: "zuko3",
   key: "zuko",
-  lead: "色づくり・くぎ・のこぎり・光とかげ・ねん土・かんしょう。道具を使って、思いを形に。",
+  lead: "色づくり・かんしょう。色のしくみと、見るたのしさを知ろう。",
   csTitle: "図画工作 第3学年及び第4学年(第3学年)",
   grade: 3,
   subject: "図画工作",

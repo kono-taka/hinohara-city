@@ -30,7 +30,10 @@ export default async function ChizuPage({ params }: { params: Params }) {
   const n = Number((await params).g);
   if (!isGrade(n)) notFound();
   const g: Grade = n;
-  const michi: Michi[] = gradeCourses(g).map((c) => ({
+  const michi: Michi[] = gradeCourses(g)
+    // 単元を ぜんぶ 閉じた 教科(1・2年の たいいく)は ちずに 道を ださない
+    .filter((c) => c.units.length > 0)
+    .map((c) => ({
     key: c.key,
     name: c.subjectKana,
     href: `/manabi/${c.slug}`,

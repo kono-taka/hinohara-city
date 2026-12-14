@@ -345,7 +345,7 @@ const units: Unit[] = [
 export const kokugo6: Course = {
   slug: "kokugo6",
   key: "kokugo",
-  lead: "熟語・言葉の移り変わり・論語・主張・情景・パネルディスカッション・随筆・提案・短歌と俳句・書写。",
+  lead: "熟語・言葉の移り変わり・論語・主張・情景・パネルディスカッション・随筆・提案・短歌と俳句。",
   csTitle: "国語 第5学年及び第6学年(第6学年)",
   grade: 6,
   subject: "国語",

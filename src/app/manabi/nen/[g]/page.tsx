@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 const look: Record<string, { size: "main" | "wide" | "std"; art: IllustName[] }> = {
   kokugo: { size: "main", art: ["book", "pencil", "notebook"] },
   sansu: { size: "main", art: ["apple", "orange", "candy"] },
-  taiiku: { size: "wide", art: ["ball", "rope"] },
   doutoku: { size: "wide", art: ["heart", "hands"] },
 };
 
@@ -135,7 +134,7 @@ export default async function GradePage({ params }: { params: Params }) {
                 <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
                 <span>
                   <h3>{c.subjectKana}</h3>
-                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length}たんげん</span>
+                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? `${c.units.length}たんげん` : "どうが"}</span>
                 </span>
                 {lk.art.length > 0 && (
                   <span className="mx-subject-art" aria-hidden="true">

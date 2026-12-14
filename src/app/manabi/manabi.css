@@ -773,3 +773,16 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 /* 全身の なかま(Cast)。タップで うごく */
 .mx .mx-cast { display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mx .mx-stage-item .mx-cast svg { width: 100%; height: auto; overflow: visible; }
+
+/* 教科の 入口の「これは 学校や おうちで」(体験で 学ぶ 単元を 閉じた 教科。taiken.ts) */
+.mx-taiken { display: flex; align-items: center; gap: var(--mx-sp-3); margin: var(--mx-sp-6) 0 0; padding: var(--mx-sp-4) var(--mx-sp-5); background: var(--mx-subj-soft); border-radius: var(--mx-r-m); }
+.mx-taiken .ic { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--mx-surface); display: grid; place-items: center; }
+.mx-taiken p { margin: 0; font-size: var(--mx-fs-body); font-weight: 700; line-height: var(--mx-lh-kid); color: var(--mx-ink); }
+.mx-taiken-links { margin-top: var(--mx-sp-4); }
+.mx-taiken-links p { margin: 0; }
+.mx-taiken-links a { font-weight: 700; color: var(--mx-subj-deep); text-decoration: underline; }
+.mx-taiken-links small { display: block; color: var(--mx-ink-2); font-size: 14px; }
+@media (max-width: 480px) {
+  .mx-taiken { align-items: flex-start; padding: var(--mx-sp-4); }
+  .mx-taiken .ic { width: 44px; height: 44px; }
+}

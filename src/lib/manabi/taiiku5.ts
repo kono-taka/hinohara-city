@@ -428,7 +428,7 @@ const units: Unit[] = [
 export const taiiku5: Course = {
   slug: "taiiku5",
   key: "taiiku",
-  lead: "体のやわらかさ・そくてん・鉄ぼう・とび箱・リレー・はばとび・水泳・ボール運動・おどり・心の健康・けがの防止。",
+  lead: "心の健康・けがの防止(ほけん)。心と体を自分で守ろう。",
   csTitle: "体育 第5学年及び第6学年(第5学年)",
   grade: 5,
   subject: "体育",

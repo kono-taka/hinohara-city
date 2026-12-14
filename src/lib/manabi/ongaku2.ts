@@ -271,7 +271,7 @@ const units: Unit[] = [
 export const ongaku2: Course = {
   slug: "ongaku2",
   key: "ongaku",
-  lead: "たかさ・よびかけ・けんばん・きせつの うた。きいて、ひいて、つくろう。",
+  lead: "おとの たかさ・よびかけ・ようすを きく。きいて、たたいて、くらべよう。",
   csTitle: "音楽 第1学年及び第2学年(第2学年)",
   grade: 2,
   subject: "音楽",
