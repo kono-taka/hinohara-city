@@ -3,11 +3,11 @@
 import { bun, plain } from "./bun";
 import { useEffect, useRef, useState } from "react";
 import type { Motion } from "@/lib/manabi/diagram";
-import { CharacterAnim } from "@/components/hinopon/Character";
 import Burst from "./Burst";
 import Diagram from "./Diagram";
 import Runner, { type RunFocus } from "./Runner";
 import Mover, { MOVER_MOTIONS, type MoverHi, type MoverMotion } from "./Mover";
+import { CheerAnim } from "./Cheer";
 
 /*
  * うごきの コーチ(たいいく)
@@ -138,7 +138,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
               ))}
             </div>
             {allDone ? (
-              <div className="mn-res ok"><Burst /><CharacterAnim id="noppy" anim="joy" size={56} label="" />ぜんぶ できたね! まえの じぶんより きっと じょうずに なって いるよ。</div>
+              <div className="mn-res ok"><Burst /><CheerAnim size={56} />ぜんぶ できたね! まえの じぶんより きっと じょうずに なって いるよ。</div>
             ) : (
               <p className="mn-cap">できなかった コツは、もういちど「コツ」を みて やって みよう。</p>
             )}
