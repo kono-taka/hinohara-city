@@ -27,6 +27,7 @@ import {
 import Burst from "./Burst";
 import { bun } from "./bun";
 import "./drill.css";
+import { CheerAnim } from "./Cheer";
 
 /*
  * れんしゅうドリル。学年の ドリルを えらぶ → 10もんの ラウンド → けっかと スタンプ。
@@ -303,7 +304,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
     const tired = round >= 3;
     return (
       <div className={`dr-run dr-end mx-run mx-s-${subj}`}>
-        <CharacterAnim id="hinopon" anim="joy" size={120} label="ひのぽん よろこぶ" />
+        <CheerAnim size={120} label="なかまが よろこぶ" />
         <h2>{bun("おしまい! よく がんばったね。")}</h2>
         <ul className="dr-stats">
           <li>
