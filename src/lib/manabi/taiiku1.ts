@@ -67,7 +67,7 @@ const units: Unit[] = [
     cs: ["T2", "T8"],
     aim: "片足立ち、ケンケン、転がる、運ぶ、押す・引くなど、多様な動きを楽しみながら身に付ける。",
     intro: [
-      { t: "p", text: "かた足{あし}で なんびょう 立{た}って いられるかな?" },
+      { t: "say", who: "harasensei", text: "かた足{あし}で なんびょう 立{た}って いられるかな?" },
       { t: "fig", fig: { k: "row", items: ["run", "ball", "rope"] } },
     ],
     learn: [

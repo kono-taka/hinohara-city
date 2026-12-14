@@ -71,16 +71,20 @@ const units: Unit[] = [
     cs: ["A1a", "A1b", "A1t"],
     aim: "ものを仲間に分け、1対1に対応させて多い少ないを比べる。10までの数を、数える・読む・書くの3つで確実に表せるようにする。",
     intro: [
-      { t: "photo", src: "/manabi/photo/mikan.webp", alt: "ざるの 中と 外に みかんが 8こ", w: 1400, h: 1050, caption: "この たんげんで、まちがえずに かぞえられるように なろう。" },
-      { t: "p", text: "動物{どうぶつ}が いるね。りんごも あるね。どちらが 多{おお}いかな?" },
-      { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
-      { t: "fig", fig: { k: "row", items: ["apple", "apple", "apple", "apple"] } },
-      { t: "p", text: "1ぴきに 1こずつ りんごを くばって みよう。" },
-      { t: "play", w: { k: "kubaru", who: ["dog", "cat", "rabbit", "bear", "panda"], item: "apple", n: 4 } },
+      { t: "say", who: "harasensei", text: "ほうほう、どこまで かぞえたか 分{わ}からなく なったんだね。いっしょに かぞえて みよう。" },
+      { t: "photocount", src: "/manabi/photo/mikan.webp", w: 1400, h: 1050, alt: "ざるの 中{なか}に みかんが 7こ、ざるの 外{そと}に 1こ", groups: [
+        { name: "みかん", unit: "こ", verb: "ある", spots: [{ x: 30.6, y: 28.4 }, { x: 49, y: 23.2 }, { x: 62.9, y: 36.1 }, { x: 43.8, y: 41.3 }, { x: 24.1, y: 47.2 }, { x: 58.2, y: 55.6 }, { x: 38.5, y: 61.4 }, { x: 81.5, y: 76.3 }] },
+      ] },
+      { t: "say", who: "harasensei", text: "この たんげんでは、くらべる ことと かぞえる ことを 1つずつ やって いこう。" },
+    ],
+    stepsLead: [
+      { t: "photo", src: "/manabi/photo/ball.webp", alt: "ゆかに あか・あお・きいろの ボールが ころがって いる", w: 1400, h: 1050 },
+      { t: "say", who: "harasensei", text: "ボールが いっぱい あるね。あか・あお・きいろ、どの いろが いちばん 多{おお}いかな。" },
+      { t: "say", who: "harasensei", text: "まずは、かぞえないで くらべる ことから はじめよう。さいごに この 写真{しゃしん}で たしかめるよ。" },
     ],
     learn: [
-      { t: "fig", fig: { k: "match", top: 5, bottom: 4, topIcons: ["dog", "cat", "rabbit", "bear", "panda"], bottomIcons: ["apple"] }, caption: "パンダには りんごが ない" },
-      { t: "key", text: "りんごを もらえない どうぶつが いた。だから、どうぶつの 方{ほう}が 多{おお}い。かぞえなくても、くばれば 分{わ}かる。" },
+      { t: "fig", fig: { k: "match", top: 4, bottom: 3, topIcons: ["dog"], bottomIcons: ["apple"] }, caption: "りんごを もらえない いぬが 1ぴき" },
+      { t: "key", text: "りんごを もらえない いぬが いた。だから、いぬの 方{ほう}が 多{おお}い。かぞえなくても、くばれば 分{わ}かる。" },
       { t: "p", text: "数{かず}は ●で あらわせるよ。" },
       { t: "fig", fig: { k: "dots", n: 1 }, caption: "1(いち)" },
       { t: "fig", fig: { k: "dots", n: 3 }, caption: "3(さん)" },
@@ -90,7 +94,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "take", n: 3, minus: 3, icon: "orange" }, caption: "みかんを 3こ ぜんぶ 食{た}べたら、1こも のこって いない" },
       { t: "fig", fig: { k: "tenframe", n: 0 }, caption: "わくに ●が 1こも ない" },
       { t: "key", text: "1こも ない ことも 数{かず}で あらわせる。0(れい)と 書{か}くよ。" },
-      { t: "p", text: "おうよう: 庭{にわ}の 写真{しゃしん}で かぞえて みよう。" },
+      { t: "say", who: "harasensei", text: "おうようだよ。庭{にわ}の 写真{しゃしん}でも かぞえて みよう。" },
       { t: "photocount", src: "/manabi/photo/inu-ringo-niwa.webp", w: 1400, h: 1050, alt: "にわで 子いぬが あそんで いる。りんごが ばらばらに おちて いる", compare: true, groups: [
         { name: "いぬ", unit: "ひき", verb: "いる", spots: [{ x: 14.5, y: 41.3 }, { x: 40, y: 37.3 }, { x: 39.5, y: 67 }, { x: 50, y: 58.7 }, { x: 65.5, y: 48 }, { x: 84.5, y: 42.7 }] },
         { name: "りんご", unit: "こ", verb: "ある", spots: [{ x: 23, y: 42.5 }, { x: 58, y: 43.2 }, { x: 17.3, y: 61.7 }, { x: 90.4, y: 62 }, { x: 66.1, y: 66.7 }, { x: 43.5, y: 77.7 }, { x: 80, y: 77 }, { x: 15.8, y: 84 }] },
