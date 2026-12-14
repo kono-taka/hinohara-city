@@ -409,6 +409,7 @@ const units: Unit[] = [
     cs: ["D3"],
     aim: "身の回りの美しいものに触れて心を動かし、すがすがしい心をもつ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku1-kirei-dana.webp", w: 1200, h: 896, alt: "ゆうやけの そらを 見あげる ねこの みい" },
       { t: "say", who: "harasensei", text: "学校{がっこう}の かえりみちの おはなしだよ。みいが 何{なに}を 見{み}たのか、思{おも}いうかべながら 読{よ}んで みよう。" },
       {
         t: "story",

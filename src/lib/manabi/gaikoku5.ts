@@ -25,6 +25,7 @@ const units: Unit[] = [
     cs: ["S2", "W1", "K2"],
     aim: "名前のつづりや好きなもの・ほしいものを伝える自己紹介をし、名前を大文字で書き写す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-my-name.webp", w: 1200, h: 896, alt: "5年生が、みんなの前で自こしょうかいをしている" },
       { t: "say", who: "hinopon", text: "5年生{ねんせい}から、英語{えいご}は教科{きょうか}になるぽん。まずは自分{じぶん}のことを伝{つた}えよう!" },
       { t: "say", who: "harasensei", text: "ほうほう、名前{なまえ}と、好{す}きなものを英語{えいご}で言{い}ってみよう。" },
     ],
@@ -58,6 +59,7 @@ const units: Unit[] = [
     cs: ["S1", "L1", "K1"],
     aim: "月の名前と日にち(first, second, third…)を使い、たんじょう日を聞いたり答えたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-birthday.webp", w: 1200, h: 896, alt: "たんじょう日のケーキをかこむ5年生" },
       { t: "say", who: "noppy", face: "think", text: "たんじょう日{ひ}を英語{えいご}で言{い}うと、「何月{なんがつ}何日{なんにち}」はどうなるの?" },
       { t: "say", who: "harasensei", text: "ほうほう、月{つき}の言{い}い方{かた}と、日{ひ}にちの言{い}い方{かた}があるよ。まず自分{じぶん}のたんじょう日{ひ}を言{い}ってみよう。" },
     ],
@@ -95,6 +97,7 @@ const units: Unit[] = [
     cs: ["S2", "S1", "K2"],
     aim: "I can 〜. / Can you 〜? を使い、自分や友だちのできることを伝え合い、He / She can 〜. で人をしょうかいする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-i-can.webp", w: 1200, h: 896, alt: "校庭で、5年生がそれぞれ得意なことをしている" },
       { t: "say", who: "noppy", face: "think", text: "「ぼくは速{はや}く走{はし}れるよ」って、英語{えいご}でどう言{い}うの?" },
       { t: "say", who: "harasensei", text: "ほうほう、「できること」を伝{つた}える言{い}い方{かた}があるよ。自分{じぶん}ができることを考{かんが}えてみよう。" },
     ],
@@ -129,6 +132,7 @@ const units: Unit[] = [
     cs: ["S1", "L1", "K2"],
     aim: "Go straight. / Turn right (left). / It's on your right. などを使って、地図を見ながら道を聞いたり案内したりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-where-is.webp", w: 1200, h: 896, alt: "外国の旅行者に、5年生が道を聞かれている" },
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の人{ひと}に駅{えき}の場所{ばしょ}を聞{き}かれたら、どうしよう?" },
       { t: "say", who: "harasensei", text: "ほうほう、場所{ばしょ}の聞{き}き方{かた}と、案内{あんない}の言{い}い方{かた}を言{い}ってみよう。" },
     ],
@@ -166,6 +170,7 @@ const units: Unit[] = [
     cs: ["S1", "K2", "L1"],
     aim: "What would you like? / I'd like 〜. / How much? を使い、レストランやお店で注文したり値段を聞いたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-order.webp", w: 1200, h: 896, alt: "レストランで、5年生がメニューを指さして注文している" },
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}のレストランで、ていねいに注文{ちゅうもん}するには?" },
       { t: "say", who: "harasensei", text: "ほうほう、ていねいな頼{たの}み方{かた}があるよ。食{た}べたいものを英語{えいご}で言{い}ってみよう。" },
     ],
@@ -199,6 +204,7 @@ const units: Unit[] = [
     cs: ["S2", "L1", "R1"],
     aim: "I usually get up at 6:30. のように、1日の生活を時こくとともに伝え、always / usually / sometimes の使い分けに気づく。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-daily-routine.webp", w: 1200, h: 896, alt: "朝、5年生が歯みがきをしている" },
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の子{こ}は、朝{あさ}何時{なんじ}に起{お}きているのかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、自分{じぶん}の1日{にち}を思{おも}い出{だ}してみよう。何時{なんじ}に起{お}きているかな。" },
     ],
@@ -266,6 +272,7 @@ const units: Unit[] = [
     cs: ["S2", "W1", "K2"],
     aim: "We have 〜. / We can 〜. を使い、日野原のよいところを英語で発表し、短い文を書き写してポスターにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-my-town.webp", w: 1200, h: 896, alt: "海と山の見えるおかで、5年生がまちのポスターをかかげている" },
       { t: "say", who: "hinopon", text: "日野原{ひのはら}のいいところを、世界{せかい}の人{ひと}に伝{つた}えたいぽん!" },
       { t: "say", who: "harasensei", text: "ほうほう、日野原{ひのはら}のいいところを、まず3つ考{かんが}えてみよう。" },
     ],

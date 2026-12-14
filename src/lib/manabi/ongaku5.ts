@@ -68,6 +68,7 @@ const units: Unit[] = [
     cs: ["M5", "M3", "K1"],
     aim: "同じリズムをくり返すパート(オスティナート)と、変化するパートを重ねて、全体のまとまりを考えてリズムアンサンブルをつくる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku5-rizumu-kasane.webp", w: 1200, h: 896, alt: "5年生が輪になって、リズムを打っている" },
       { t: "say", who: "noppy", face: "think", text: "みんなでちがうリズムを打{う}ったら、ぐちゃぐちゃにならない?" },
       { t: "say", who: "harasensei", text: "ほうほう、ぐちゃぐちゃにならないコツがあるんだ。土台{どだい}になるリズムをさがしてみよう。" },
     ],
@@ -104,6 +105,7 @@ const units: Unit[] = [
     cs: ["KY5", "K1", "KR", "M1"],
     aim: "共通教材「子もり歌」を通して、日本の音階のひびきを感じ取り、ふしの感じに合った声で歌う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku5-komoriuta.webp", w: 1200, h: 896, alt: "夕ぐれの村で、女の子が赤ちゃんをせおって歌っている" },
       { t: "say", who: "noppy", face: "think", text: "「子{こ}もり歌{うた}」って、ドレミの歌{うた}と少{すこ}しちがう感{かん}じがする。" },
       { t: "say", who: "harasensei", text: "ほうほう、使{つか}っている音{おと}がちがうのかな。2つを聞{き}きくらべてみよう。" },
     ],
@@ -174,6 +176,7 @@ const units: Unit[] = [
     cs: ["M6", "K1"],
     aim: "オーケストラの楽器を弦楽器・木管楽器・金管楽器・打楽器に分けて音色を聞き分け、楽器の重なりで曲の感じが変わることを味わう。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku5-gakki-neiro.webp", w: 1200, h: 896, alt: "コンサートホールで演そうするオーケストラ" },
       { t: "say", who: "noppy", face: "think", text: "オーケストラって、どうしてあんなに楽器{がっき}が多{おお}いの?" },
       { t: "say", who: "harasensei", text: "ほうほう、楽器{がっき}をなかまに分{わ}けて、音色{ねいろ}を聞{き}いてみよう。" },
     ],

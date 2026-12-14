@@ -28,6 +28,7 @@ const units: Unit[] = [
     cs: ["RA1", "Rhow"],
     aim: "ものが燃え続けるには新しい空気が必要なこと、燃えると空気中の酸素が使われ二酸化炭素ができることを、石灰水や気体検知管で調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-nenshou.webp", w: 1200, h: 896, alt: "びんの中で燃えるろうそく" },
       { t: "say", who: "noppy", face: "think", text: "びんの中{なか}のろうそくに、ふたをしたら火{ひ}が消{き}えちゃった。なぜ?" },
       { t: "say", who: "harasensei", text: "ほうほう、ふたをすると、びんの中{なか}の空気{くうき}はどう変{か}わるのかな。調{しら}べてみよう。" },
     ],
@@ -62,6 +63,7 @@ const units: Unit[] = [
     cs: ["RB1"],
     aim: "呼吸・消化と吸収・血液のじゅんかんのしくみを調べ、体の中の臓器がつながって命を支えていることをとらえる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-karada-6.webp", w: 1200, h: 896, alt: "給食のごはんを食べる6年生" },
       { t: "say", who: "noppy", face: "think", text: "食{た}べたごはんは、体{からだ}の中{なか}でどうなるの?" },
       { t: "say", who: "harasensei", text: "ほうほう、口{くち}から入{はい}った食{た}べ物{もの}の通{とお}り道{みち}を、順番{じゅんばん}にたどってみよう。" },
     ],
@@ -97,6 +99,7 @@ const units: Unit[] = [
     cs: ["RB2", "Rhow"],
     aim: "日光が当たった葉にでんぷんができること、根から吸い上げた水がくきを通って葉から出ていく(蒸散)ことを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-shokubutsu-6.webp", w: 1200, h: 896, alt: "夏の日差しの中で大きくのびるヒマワリ" },
       { t: "say", who: "noppy", face: "think", text: "植物{しょくぶつ}は、何{なん}も食{た}べないのに、どうやって大{おお}きくなるの?" },
       { t: "say", who: "harasensei", text: "ほうほう、葉{は}に日光{にっこう}が当{あ}たると、何{なに}ができるのかな。調{しら}べてみよう。" },
     ],
@@ -130,6 +133,7 @@ const units: Unit[] = [
     cs: ["RB3"],
     aim: "食べる・食べられるの関係(食物連鎖)、空気や水を通した生き物のつながりを調べ、人が環境を守るためにしている工夫を考える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-seibutsu-kankyou.webp", w: 1200, h: 896, alt: "田んぼのわきの小川。メダカ、カエル、サギ" },
       { t: "say", who: "noppy", face: "think", text: "もし、メダカがいなくなったら、ほかの生{い}き物{もの}にもえいきょうがある?" },
       { t: "say", who: "harasensei", text: "ほうほう、食{た}べる・食{た}べられるのつながりを、たどってみよう。" },
     ],
@@ -197,6 +201,7 @@ const units: Unit[] = [
     cs: ["RB4", "Rhow"],
     aim: "がけや地層の観察から、地層がれき・砂・どろ・火山灰でできていること、流れる水のはたらきや火山のふん火でできること、地震や火山で土地が変化することを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-tochi.webp", w: 1200, h: 896, alt: "しまもようの地層のがけを、6年生と先生が見上げている" },
       { t: "say", who: "noppy", face: "think", text: "がけにしましもようがあるのは、なぜ?" },
       { t: "say", who: "harasensei", text: "ほうほう、しまもようの1つずつのつぶに目{め}をつけてみよう。" },
     ],
@@ -231,6 +236,7 @@ const units: Unit[] = [
     cs: ["RA3", "Rhow"],
     aim: "てこの支点・力点・作用点を知り、てこがつり合うきまり(おもりの重さ×支点からのきょりが左右で等しい)を実験で見つけ、身の回りの道具に生かされていることを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-teko.webp", w: 1200, h: 896, alt: "大きな石と長いぼうを前に、考える6年生" },
       { t: "say", who: "noppy", face: "think", text: "重{おも}い石{いし}も、長{なが}いぼうを使{つか}うと楽{らく}に動{うご}かせるって本当{ほんとう}?" },
       { t: "say", who: "harasensei", text: "ほうほう、本当{ほんとう}かどうか、ぼうを使{つか}ってためしてみよう。どこを持{も}つと楽{らく}かな。" },
     ],
@@ -265,6 +271,7 @@ const units: Unit[] = [
     cs: ["RA4", "Rhow"],
     aim: "手回し発電機や光電池で電気をつくり、コンデンサーにためて、光・音・熱・運動に変えて使えることを調べ、電気を効率よく使う工夫を考える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-denki-6.webp", w: 1200, h: 896, alt: "手回し発電機を回す6年生" },
       { t: "say", who: "noppy", face: "think", text: "電気{でんき}って、自分{じぶん}でつくれるの?" },
       { t: "say", who: "harasensei", text: "ほうほう、つくれるよ。手回{てまわ}し発電機{はつでんき}を回{まわ}して、たしかめてみよう。" },
     ],
@@ -299,6 +306,7 @@ const units: Unit[] = [
     cs: ["RA2", "Rhow"],
     aim: "リトマス紙で水溶液を酸性・中性・アルカリ性に分け、気体がとけた水溶液や金属を変化させる水溶液があることを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-suiyoueki.webp", w: 1200, h: 896, alt: "見た目が同じ、すき通った水よう液のビーカー" },
       { t: "say", who: "noppy", face: "think", text: "とうめいな水{すい}よう液{えき}は、見{み}た目{め}では区別{くべつ}できないよ。" },
       { t: "say", who: "harasensei", text: "ほうほう、見{み}た目{め}でわからないときは、どうやって調{しら}べたらいいかな。" },
     ],

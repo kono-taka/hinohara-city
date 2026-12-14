@@ -367,6 +367,7 @@ const units: Unit[] = [
     cs: ["TG1"],
     aim: "心は経験を通して発達すること、心と体はえいきょうし合っていること、不安やなやみへのいろいろな対処の仕方を知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/taiiku5-kokoro-kenkou.webp", w: 1200, h: 896, alt: "発表の前に、むねに手を当ててきんちょうする5年生" },
       { t: "say", who: "noppy", face: "think", text: "発表{はっぴょう}の前{まえ}になると、おなかがいたくなるんだ。" },
       { t: "say", who: "harasensei", text: "ほうほう、心{こころ}と体{からだ}はつながっているんだ。きんちょうしたとき、体{からだ}にどんなことが起{お}きるかな。" },
     ],
@@ -401,6 +402,7 @@ const units: Unit[] = [
     cs: ["TG2"],
     aim: "交通事故や身の回りのけがは、人の行動とまわりの環境が原因で起こることを知り、防ぎ方と簡単な手当を身に付ける。",
     intro: [
+      { t: "photo", src: "/manabi/photo/taiiku5-kega-boushi.webp", w: 1200, h: 896, alt: "ろうかの曲がり角に、走ってくる子と歩いてくる子" },
       { t: "say", who: "noppy", face: "think", text: "ろう下{か}を走{はし}ってぶつかって、ひざをすりむいちゃった。" },
       { t: "say", who: "harasensei", text: "ほうほう、どうしてぶつかったのか、行動{こうどう}と場所{ばしょ}の両方{りょうほう}から考{かんが}えてみよう。" },
     ],

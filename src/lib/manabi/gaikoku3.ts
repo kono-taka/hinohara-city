@@ -30,6 +30,7 @@ const units: Unit[] = [
     cs: ["E2a", "E3b", "EK1"],
     aim: "Hello. / I'm 〇〇. / Nice to meet you. を使って、相手の目を見て笑顔であいさつし、名前を伝え合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku3-hello.webp", w: 1200, h: 896, alt: "向かい合って、えがおであいさつする3年生" },
       { t: "say", who: "hinopon", text: "Hello! I'm Hinopon. きみの名前{なまえ}も教{おし}えてほしいぽん!" },
       { t: "say", who: "harasensei", text: "ひのぽんにあいさつを返{かえ}してみよう。Hello! のあとに、自分{じぶん}の名前{なまえ}を言{い}えるかな。" },
     ],
@@ -65,6 +66,7 @@ const units: Unit[] = [
     cs: ["E2b", "E1b"],
     aim: "How are you? / I'm happy (fine, sleepy, hungry). を使い、表情やジェスチャーを付けて気持ちを伝え合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku3-how-are-you.webp", w: 1200, h: 896, alt: "ねむい子、元気な子、おなかがすいた子" },
       { t: "say", who: "noppy", face: "think", text: "今日{きょう}はねむい。英語{えいご}で何{なん}て言{い}えばいいの?" },
       { t: "say", who: "harasensei", text: "ほうほう、今{いま}の気持{きも}ちを、英語{えいご}で言{い}ってみよう。いろいろな気持{きも}ちの言{い}い方{かた}があるよ。" },
     ],
@@ -99,6 +101,7 @@ const units: Unit[] = [
     cs: ["E1a", "E2c", "EK1"],
     aim: "1〜20の数の言い方に慣れ、How many 〜? を使って数をたずね合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku3-numbers.webp", w: 1200, h: 896, alt: "かごのりんごを指でさす3年生" },
       { t: "say", who: "hinopon", text: "りんごはいくつかな? 英語{えいご}で数{かぞ}えてみようぽん!" },
       { t: "say", who: "harasensei", text: "1つずつ指{さ}して、英語{えいご}で数{かぞ}えてみよう。" },
     ],
@@ -134,6 +137,7 @@ const units: Unit[] = [
     cs: ["E2b", "E2c", "E3b"],
     aim: "I like 〜. / Do you like 〜? / Yes, I do. No, I don't. を使って、好きな色や物を伝え合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku3-i-like.webp", w: 1200, h: 896, alt: "青い色えんぴつを見せて話す3年生" },
       { t: "say", who: "noppy", face: "think", text: "ぼくは青{あお}が好{す}き。英語{えいご}で友達{ともだち}に好{す}きな色{いろ}を聞{き}いてみたい。" },
       { t: "say", who: "harasensei", text: "ほうほう、好{す}きな物{もの}の言{い}い方{かた}と、聞{き}き方{かた}があるよ。まずは自分{じぶん}の好{す}きな色{いろ}を言{い}ってみよう。" },
     ],
@@ -168,6 +172,7 @@ const units: Unit[] = [
     cs: ["E1c", "EK1"],
     aim: "アルファベットの大文字の読み方を聞いて、どの文字か分かり、身の回りの大文字を見つける。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku3-abc.webp", w: 1200, h: 896, alt: "町のかんばんを指さす3年生" },
       { t: "say", who: "noppy", face: "think", text: "かんばんの「P」って、どういう意味{いみ}だろう?" },
       { t: "say", who: "harasensei", text: "ほうほう、町{まち}のかんばんには、アルファベットがたくさんあるよ。どんな文字{もじ}があるか、さがしてみよう。" },
     ],
@@ -203,6 +208,7 @@ const units: Unit[] = [
     cs: ["E2c", "E3a", "E1b"],
     aim: "What's this? / It's a 〜. を使って、ヒントを出しながらクイズを出し合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku3-whats-this.webp", w: 1200, h: 896, alt: "スクリーンのかげを見て考える3年生" },
       { t: "say", who: "hinopon", text: "かげだけ見{み}せるよ。What's this? 当{あ}ててみてぽん!" },
       { t: "say", who: "harasensei", text: "かげの形{かたち}をよく見{み}て、何{なん}かを考{かんが}えてみよう。英語{えいご}で答{こた}えられるかな。" },
     ],
@@ -237,6 +243,7 @@ const units: Unit[] = [
     cs: ["E3c", "E3a", "EK2"],
     aim: "This is 〜. / I like 〜. / It's 〜. を使い、写真や絵を見せながら日野原市の好きな物を短く紹介する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku3-hinohara-intro-3.webp", w: 1200, h: 896, alt: "外国から来た人に町をあんないする3年生" },
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}から来{き}た人{ひと}に、日野原市{ひのはらし}のいい所{ところ}を英語{えいご}で教{おし}えたい。" },
       { t: "say", who: "harasensei", text: "ほうほう、日野原市{ひのはらし}のいい所{ところ}を、まず日本語{にほんご}で3つ考{かんが}えてみよう。" },
     ],

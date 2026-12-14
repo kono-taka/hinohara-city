@@ -53,6 +53,7 @@ const units: Unit[] = [
     cs: ["B1a", "B1t"],
     aim: "線対称・点対称な図形の意味と性質を理解し、かいたり見分けたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-taishou.webp", w: 1200, h: 896, alt: "花にとまって羽を開いたアゲハチョウ" },
       { t: "say", who: "noppy", face: "think", text: "ちょうちょの形{かたち}を2つにおると、ぴったり重{かさ}なったよ。ほかにも、こういう形{かたち}はあるかな。" },
       { t: "say", who: "harasensei", text: "おり目{め}に目{め}をつけて、ほかの形{かたち}もためしてみよう。" },
       { t: "fig", fig: { k: "shapes", items: ["nitouhen", "seihoukei", "heikou", "hishigata"] } },
@@ -113,6 +114,7 @@ const units: Unit[] = [
     cs: ["A2a", "A2t"],
     aim: "数量を表す□、△などの代わりに a、x などの文字を用いて式に表したり、文字に数をあてはめて調べたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-moji-to-shiki.webp", w: 1200, h: 896, alt: "文ぼう具店で、えんぴつを手に取って考える6年生" },
       { t: "say", who: "noppy", face: "think", text: "1本{ぽん}80円{えん}のえんぴつを何本{なんぼん}か買{か}う。本数{ほんすう}がかわっても使{つか}える式{しき}を、1つで書{か}けるかな。" },
       { t: "say", who: "harasensei", text: "本数{ほんすう}のところを、何{なん}かの記号{きごう}にしてみたらどうかな。" },
     ],
@@ -165,6 +167,7 @@ const units: Unit[] = [
     cs: ["A1a", "A1t"],
     aim: "分数の乗法の意味を理解し、その計算ができるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-bunsu-kakezan.webp", w: 1200, h: 896, alt: "木のへいに、ペンキをぬっている6年生" },
       { t: "say", who: "noppy", face: "think", text: "1dLで2/5m²ぬれるペンキ。3dLでは何{なん}m²ぬれるかな。" },
       { t: "say", who: "harasensei", text: "2/5を、1/5のいくつ分{ぶん}と見{み}たらどうかな。" },
       { t: "fig", fig: { k: "frac", d: 5, n: 2 }, caption: "1dLで 2/5m²" },
@@ -232,6 +235,7 @@ const units: Unit[] = [
     cs: ["A1a", "A1t"],
     aim: "分数の除法の意味を理解し、その計算ができるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-bunsu-warizan.webp", w: 1200, h: 896, alt: "ペンキのかんとはけ、ぬりかけの板" },
       { t: "say", who: "noppy", face: "think", text: "3/4dLで2/5m²ぬれるペンキ。1dLでは何{なん}m²ぬれるかな。" },
       { t: "say", who: "harasensei", text: "1dLあたりを考{かんが}えるには、どんな式{しき}になるかな。" },
     ],
@@ -289,6 +293,7 @@ const units: Unit[] = [
     cs: ["C2a"],
     aim: "比の意味や表し方を理解し、等しい比をつくったり、比を用いて問題を解決したりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-hi.webp", w: 1200, h: 896, alt: "6年生が、計量スプーンでドレッシングを作っている" },
       { t: "say", who: "noppy", face: "think", text: "ドレッシングを、す2はい・油{あぶら}3ばいでつくったら、おいしかった。量{りょう}をふやしても同{おな}じ味{あじ}にするには?" },
       { t: "say", who: "harasensei", text: "量{りょう}をふやしても味{あじ}を同{おな}じにするには、何{なに}をそろえるといいかな。" },
     ],
@@ -353,6 +358,7 @@ const units: Unit[] = [
     cs: ["B1a", "B1t"],
     aim: "拡大図・縮図の意味と性質を理解し、かいたり、縮図を用いて実際の長さを求めたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-kakudai-shukuzu.webp", w: 1200, h: 896, alt: "スマートフォンの写真を、2本の指で大きくしている" },
       { t: "say", who: "noppy", face: "think", text: "スマホの写真{しゃしん}を2本{ほん}の指{ゆび}で大{おお}きくしても、形{かたち}はかわらないね。合同{ごうどう}とはどうちがうのかな。" },
       { t: "say", who: "harasensei", text: "大{おお}きくした図{ず}と元{もと}の図{ず}で、辺{へん}の長{なが}さと角{かく}の大{おお}きさをくらべてみよう。" },
     ],
@@ -405,6 +411,7 @@ const units: Unit[] = [
     cs: ["B3a"],
     aim: "円の面積の求め方を考え、公式を用いて円の面積を求める。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-en-no-menseki.webp", w: 1200, h: 896, alt: "まだ切っていない、まるいピザ" },
       { t: "say", who: "noppy", face: "think", text: "まるいピザの面積{めんせき}。四角{しかく}い形{かたち}ならたて×よこだけど、まるい形{かたち}はどうするの?" },
       { t: "say", who: "harasensei", text: "円{えん}を細{こま}かく切{き}ってならべかえたら、知{し}っている形{かたち}になるかな。" },
       { t: "fig", fig: { k: "frac", d: 8, n: 8, shape: "circle" }, caption: "円{えん}を8つに切{き}ったところ" },
@@ -453,6 +460,7 @@ const units: Unit[] = [
     cs: ["B4a"],
     aim: "角柱・円柱の体積の求め方を理解し、底面積×高さで体積を求める。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-kakuchu-taiseki.webp", w: 1200, h: 896, alt: "三角柱のブロック、円柱のかん、直方体の箱" },
       { t: "say", who: "noppy", face: "think", text: "直方体{ちょくほうたい}の体積{たいせき}はたて×よこ×高{たか}さ。三角柱{さんかくちゅう}や円柱{えんちゅう}は、どう計算{けいさん}するのかな。" },
       { t: "say", who: "harasensei", text: "直方体{ちょくほうたい}のたて×よこは、何{なん}の面積{めんせき}かな。そこから考{かんが}えてみよう。" },
     ],
@@ -501,6 +509,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1t"],
     aim: "比例の関係の意味や性質を理解し、式・表・グラフに表して問題解決に用いる。反比例の関係を知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-hirei-hanpirei.webp", w: 1200, h: 896, alt: "画用紙の大きなたばを前に、困った顔の6年生" },
       { t: "say", who: "noppy", face: "think", text: "画用紙{がようし}100まいを数{かぞ}えるのは大変{たいへん}。重{おも}さをはかれば、まい数{すう}がわかるって本当{ほんとう}?" },
       { t: "say", who: "harasensei", text: "まい数{すう}と重{おも}さの関係{かんけい}を、表{ひょう}にしてみよう。" },
     ],
@@ -564,6 +573,7 @@ const units: Unit[] = [
     cs: ["D2a"],
     aim: "起こりうる場合を、図や表を用いて落ちや重なりがないように順序よく整理して調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-narabekata.webp", w: 1200, h: 896, alt: "リレーの順番を相談する6年生3人" },
       { t: "say", who: "noppy", face: "think", text: "ひのぽん・はら先生{せんせい}・ぼくの3人{にん}でリレーの順番{じゅんばん}を決{き}めるよ。何通{なんとお}りあるかな。" },
       { t: "say", who: "harasensei", text: "もれや重{かさ}なりがないように数{かぞ}えるには、どうしたらいいかな。" },
     ],
@@ -616,6 +626,7 @@ const units: Unit[] = [
     cs: ["D1a", "D1t"],
     aim: "代表値の意味や求め方、度数分布を表す表やグラフの特徴を理解し、目的に応じてデータを分析し判断する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-data-no-shirabekata.webp", w: 1200, h: 896, alt: "テストが返されて、いろいろな表情の6年生" },
       { t: "say", who: "noppy", face: "think", text: "クラスで10点{てん}満点{まんてん}の計算{けいさん}テスト。ぼくの7点{てん}は、クラスの中{なか}で高{たか}いほう?ひくいほう?" },
       { t: "say", who: "harasensei", text: "平均{へいきん}だけでなく、点数{てんすう}の散{ち}らばり方{かた}も見{み}てみよう。" },
     ],
@@ -685,6 +696,7 @@ const units: Unit[] = [
     cs: ["B2a"],
     aim: "身の回りにある形について、その概形をとらえ、およその面積や体積を求める。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu6-oyoso-no-katachi.webp", w: 1200, h: 896, alt: "上から見た、でこぼこした形の湖" },
       { t: "say", who: "noppy", face: "think", text: "日野原市{ひのはらし}の形{かたち}はでこぼこ。面積{めんせき}は、どうやってはかったんだろう。" },
       { t: "say", who: "harasensei", text: "でこぼこの形{かたち}を、知{し}っている形{かたち}とみたらどうかな。" },
     ],

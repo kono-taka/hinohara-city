@@ -154,6 +154,7 @@ const units: Unit[] = [
     cs: ["A1d"],
     aim: "10までの数を「いくつといくつ」に分けたり合わせたりして、数を他の数と関係付けてみる。特に10の合成・分解を確実にし、繰り上がり・繰り下がりの計算に備える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu1-ikutsu-to-ikutsu.webp", w: 1200, h: 896, alt: "あおい おはじきを 2つの おさらに わけて いる 手" },
       { t: "say", who: "noppy", face: "think", text: "青{あお}い ●が 5こ あるよ。2つに 分{わ}けると、どんな わけかたが あるかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、●と ●の あいだを タッチすると、2つに 分{わ}けられるよ。いろいろ ためして みよう。" },
       { t: "play", w: { k: "split", n: 5 } },

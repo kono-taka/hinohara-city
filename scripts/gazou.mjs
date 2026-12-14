@@ -19,8 +19,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { CHUMON as BASE, CHUMON_D, MAEOKI, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU } from "./gazou/chumon.mjs";
+import { CHUMON as BASE, CHUMON_D, MAEOKI, nenOf, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU } from "./gazou/chumon.mjs";
 import { courses } from "../src/lib/manabi/courses";
+import { CHUMON_E } from "./gazou/chumon-e.mjs";
 import { WAKES } from "../src/lib/manabi/wakes";
 
 /** C: 1年の「どこで つかう?」場面カード。まだ 写真の ない 場面を 文から 注文に する */
@@ -44,7 +45,7 @@ const WAKE_ORDERS = courses
       ).filter(Boolean);
     }),
   );
-const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...WAKE_ORDERS];
+const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...WAKE_ORDERS];
 for (const c of CHUMON) {
   if (!MAEOKI[c.style]) throw new Error(`絵柄が ない: ${c.id} ${c.style}`);
   if (c.kata === "photocount" && !HAKKIRI.includes(c.style)) throw new Error(`数える 画像は ${HAKKIRI.join("・")}: ${c.id}`);
@@ -70,7 +71,7 @@ function find(id, n) {
 
 function promptOf(c, part) {
   const body = part ? `${c.prompt}\nこの1まい: ${c.parts[part - 1]}` : c.prompt;
-  return `${MAEOKI[c.style]}\n${body}\n画面: ${SIZE[c.size]}`;
+  return `${nenOf(MAEOKI[c.style], c.nen)}\n${body}\n画面: ${SIZE[c.size]}`;
 }
 
 function outPath(c, file) {

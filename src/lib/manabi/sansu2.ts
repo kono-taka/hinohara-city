@@ -65,6 +65,7 @@ const units: Unit[] = [
     cs: ["D1a", "D1t"],
     aim: "身の回りの数量を分類整理し、簡単な表やグラフ(○を積み上げたもの)に表したり読み取ったりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-hyou-to-graph.webp", w: 1200, h: 896, alt: "すきな くだものの カードを 見せ合う 2年生" },
       { t: "say", who: "noppy", face: "think", text: "クラスの 10人{にん}に、すきな くだものを 1つずつ きいたよ。どの くだものが 人気{にんき}かな。" },
       { t: "say", who: "harasensei", text: "ばらばらの ままだと 分{わ}かりにくいね。カードを くだものごとに ならべて みよう。" },
       { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true }, caption: "カード 1まいが 1人{ひとり}の こたえ" },
@@ -142,6 +143,7 @@ const units: Unit[] = [
     cs: ["A2a", "A2c", "A2t"],
     aim: "2位数の加法を、位ごとに分けて1位数の計算を基にして考え、筆算の仕方を理解する。繰り上がりのある計算もできるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-tashizan-hissan.webp", w: 1200, h: 896, alt: "友だちから シールを もらう 手" },
       { t: "say", who: "noppy", face: "think", text: "シールを 25まい もって いて、32まい もらったよ。ぜんぶで 何{なん}まいかな。" },
       { t: "say", who: "harasensei", text: "たばと ばらに 分{わ}けて みたよ。たばは たば、ばらは ばらで あわせると いくつかな。" },
       { t: "fig", fig: { k: "tens", tens: 2, ones: 5 }, caption: "もって いた 25まい(10まいの たばが 2つと ばらが 5まい)" },
@@ -208,6 +210,7 @@ const units: Unit[] = [
     cs: ["A2a", "A2d", "A2t"],
     aim: "2位数の減法を位ごとに考え、筆算の仕方を理解する。繰り下がりのある計算もできるようにし、加法との関係を使って確かめる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-hikizan-hissan.webp", w: 1200, h: 896, alt: "おりがみの たばと、つるを おる 手" },
       { t: "say", who: "noppy", face: "think", text: "いろがみが 48まい あるよ。15まい つかうと、のこりは 何{なん}まいかな。" },
       { t: "say", who: "harasensei", text: "ばらから ばらを、たばから たばを とって みよう。のこりは 何{なん}まいかな。" },
       { t: "fig", fig: { k: "tens", tens: 4, ones: 8 } },
@@ -272,6 +275,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "W1"],
     aim: "長さの単位cm、mmを知り、ものさしで測ったり、直線をひいたりする。1cm = 10mm の関係を理解する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-nagasa-cm-mm.webp", w: 1200, h: 896, alt: "えんぴつの よこに 大きさの ちがう けしゴムを ならべて いる" },
       { t: "say", who: "noppy", face: "think", text: "けしゴム いくつぶんで 長{なが}さを はかると、けしゴムの 大{おお}きさで 数{かず}が かわっちゃう。だれが はかっても おなじに なる やりかたは ないかな。" },
       { t: "say", who: "harasensei", text: "だれが はかっても 同{おな}じ 数{かず}に なる やり方{かた}は ないかな。いっしょに 考{かんが}えて みよう。" },
     ],
@@ -348,6 +352,7 @@ const units: Unit[] = [
     cs: ["A1b", "A1c", "A1t", "W1"],
     aim: "3位数の表し方(百の位)を理解し、数の大小や順序、数直線を用いた表し方を知る。10や100を単位とした数の見方ができるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-kazu-1000.webp", w: 1200, h: 896, alt: "どんぐりを ふくろに 入れて はこに しまう" },
       { t: "say", who: "noppy", face: "think", text: "どんぐりを 10こずつ ふくろに 入{い}れて、10ふくろで 1はこに したよ。はこが 2つ、ふくろが 4つ、ばらが 3こ。ぜんぶで いくつかな。" },
       { t: "say", who: "harasensei", text: "ボタンで 243を つくって みよう。" },
       { t: "play", w: { k: "place", max: 999 } },
@@ -432,6 +437,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "かさの単位L、dL、mLを知り、それらの関係(1L = 10dL、1L = 1000mL)を理解して、かさを測ったり表したりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-kasa-l-dl-ml.webp", w: 1200, h: 896, alt: "テーブルに やかんと 水とう、大きさの ちがう コップ" },
       { t: "say", who: "noppy", face: "think", text: "やかんと 水{すい}とう、水{みず}が たくさん 入{はい}るのは どっちかな。ちがう コップで はかったら、くらべられないね。" },
       { t: "say", who: "harasensei", text: "コップの 大{おお}きさが ちがうと、くらべられないね。どう すれば いいかな。" },
       { t: "fig", fig: { k: "cups", items: [{ label: "やかん", level: 8 }, { label: "水とう", level: 5 }] } },
@@ -506,6 +512,7 @@ const units: Unit[] = [
     cs: ["C2a", "C2t"],
     aim: "時刻と時間の違いを知り、日・時・分の関係(1時間 = 60分、1日 = 24時間)を理解して、日常生活に生かす。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-jikoku-to-jikan.webp", w: 1200, h: 896, alt: "朝、家を 出て 学校へ むかう 2年生" },
       { t: "say", who: "noppy", face: "think", text: "8時{じ}に 家{いえ}を 出{で}て、8時{じ}20分{ぷん}に 学校{がっこう}に ついたよ。家{いえ}から 学校{がっこう}まで、どのくらい かかったかな。" },
       { t: "say", who: "harasensei", text: "とけいの 長{なが}い はりが どれだけ 動{うご}いたか、見{み}て みよう。" },
       { t: "fig", fig: { k: "clock", h: 8, m: 20 } },
@@ -577,6 +584,7 @@ const units: Unit[] = [
     cs: ["A2b", "A2c", "A2t"],
     aim: "加法の結合法則や( )の使い方を知り、計算を工夫する。簡単な3位数の加減計算の仕方を知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-keisan-no-kufuu.webp", w: 1200, h: 896, alt: "おかしを 3つ 手に のせて 考える 2年生" },
       { t: "say", who: "noppy", face: "think", text: "27 + 15 + 5 を 計算{けいさん}しよう。どこから たすと らくかな。" },
       { t: "say", who: "harasensei", text: "ほうほう、たす じゅんばんを かえても いいんだ。どれと どれを 先{さき}に たすと、きりの いい 数{かず}に なるかな。" },
     ],
@@ -637,6 +645,7 @@ const units: Unit[] = [
     cs: ["B1a", "B1b", "B1t", "W1"],
     aim: "三角形・四角形の意味を知り、辺・頂点・直角を理解する。正方形、長方形、直角三角形について知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-sankaku-shikaku.webp", w: 1200, h: 896, alt: "こうえんの 三角の やね、四角い すなば、まるい ふた" },
       { t: "say", who: "noppy", face: "think", text: "まっすぐな 線{せん}だけで かこまれた 形{かたち}と、まるい 形{かたち}。どこが ちがうかな。" },
       { t: "say", who: "harasensei", text: "まわりの 線{せん}を 指{ゆび}で なぞって みよう。まっすぐかな、まがって いるかな。" },
       { t: "fig", fig: { k: "shapes", items: ["sankaku", "shikaku", "en"] } },
@@ -736,6 +745,7 @@ const units: Unit[] = [
     cs: ["A3a", "A3b", "A3c", "A3d", "W1"],
     aim: "同じ数のいくつ分を求める場面から乗法の意味を理解し、式に表す。2・5・3・4の段の九九を構成し、確実に唱えられるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-kakezan-1.webp", w: 1200, h: 896, alt: "りんごが 同じ 数ずつ 入った かごが ならんで いる" },
       { t: "say", who: "noppy", face: "think", text: "1さらに りんごが 3こずつ。さらが 4まい。りんごは ぜんぶで いくつかな。" },
       { t: "say", who: "harasensei", text: "1こずつ 数{かぞ}えても いいけど、もっと はやい 数{かぞ}え方{かた}が あるよ。さらごとに 見{み}て みよう。" },
       { t: "fig", fig: { k: "groups", parts: [3, 3, 3, 3], icons: ["apple"], plate: true }, caption: "1さらに 3こずつ、4さらぶん" },
@@ -811,6 +821,7 @@ const units: Unit[] = [
     cs: ["A3c", "A3d", "A3t"],
     aim: "6・7・8・9・1の段の九九を、乗法のきまり(交換法則、分配のきまり)を使って構成し、確実に唱えられるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-kakezan-2.webp", w: 1200, h: 896, alt: "6こ 入りの たまごパックが いくつか ある" },
       { t: "say", who: "noppy", face: "think", text: "6のだんを、まだ 知{し}らない ときは どう やって もとめる?" },
       { t: "say", who: "harasensei", text: "ほうほう、知{し}って いる だんを 使{つか}えば もとめられるよ。●の ならびを 動{うご}かして ためして みよう。" },
       { t: "play", w: { k: "array", a: 6, b: 4 } },
@@ -874,6 +885,7 @@ const units: Unit[] = [
     cs: ["A1b", "A1c", "A1d"],
     aim: "4位数の表し方(千の位)と1万を知り、数の大小・順序や、100を単位とした数の相対的な大きさを理解する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-kazu-10000.webp", w: 1200, h: 896, alt: "ちょ金ばこを あけて お金を 分けようと して いる 手" },
       { t: "say", who: "noppy", face: "think", text: "1000円{えん}さつが 2まい、100円{えん}玉{たま}が 3こ、10円{えん}玉{たま}が 5こ、1円{えん}玉{たま}が 4こ。いくらかな。" },
       { t: "say", who: "harasensei", text: "お金{かね}の しゅるいごとに 数{かぞ}えて みよう。1000円{えん}が いくつ、100円{えん}が いくつかな。" },
       { t: "fig", fig: { k: "place", cols: ["千のくらい", "百のくらい", "十のくらい", "一のくらい"], digits: ["2", "3", "5", "4"] } },
@@ -932,6 +944,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "長さの単位mを知り、1m = 100cmの関係を理解して、長いものの長さを測ったり見当をつけたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-nagai-nagasa.webp", w: 1200, h: 896, alt: "こくばんの 長さを ものさしで はかろうと して いる 2年生" },
       { t: "say", who: "noppy", face: "think", text: "こくばんの よこの 長{なが}さを 30cmの ものさしで はかると、何回{なんかい}も はからないと いけないね。" },
       { t: "say", who: "harasensei", text: "何回{なんかい}も はかると、たいへんだし まちがえやすいね。もっと 長{なが}い ものさしで はかって みよう。" },
     ],
@@ -985,6 +998,7 @@ const units: Unit[] = [
     cs: ["A2d", "A2t"],
     aim: "加法と減法の相互関係を理解し、テープ図を使って数量の関係を表し、どちらの計算を使えばよいかを考える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-tape-zu.webp", w: 1200, h: 896, alt: "友だちから あめを もらって びんに 入れる 2年生" },
       { t: "say", who: "noppy", face: "think", text: "あめが 何{なん}こか ありました。8こ もらったので、ぜんぶで 23こに なりました。はじめは 何{なん}こ?" },
       { t: "say", who: "harasensei", text: "「もらった」から たし算{ざん}かな? テープの 図{ず}に して、たしかめて みよう。" },
     ],
@@ -1040,6 +1054,7 @@ const units: Unit[] = [
     cs: ["A1f"],
     aim: "具体物を同じ大きさに2つ、4つ、3つに分けた1つ分の大きさを1/2、1/4、1/3と表すことを知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-bunsu-2.webp", w: 1200, h: 896, alt: "おりがみを 半分に おって いる 手" },
       { t: "say", who: "noppy", face: "think", text: "おりがみを 半分{はんぶん}に おったよ。おなじ 大{おお}きさに 2つに わけた 1つぶんは、どう いえば いいかな。" },
       { t: "say", who: "harasensei", text: "いくつに わけるかを かえて、ピースを タッチしよう。" },
       { t: "play", w: { k: "frac", d: 2 } },
@@ -1109,6 +1124,7 @@ const units: Unit[] = [
     cs: ["B1c", "B1t", "W1"],
     aim: "箱の形について、面・辺・頂点の数や形を調べ、箱を構成したり分解したりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu2-hako-no-katachi.webp", w: 1200, h: 896, alt: "おかしの あきばこを ひらこうと して いる 手" },
       { t: "say", who: "noppy", face: "think", text: "はこを ひらくと、どんな 形{かたち}が いくつ あるかな。" },
       { t: "say", who: "harasensei", text: "はこを ひらいて、形{かたち}を 見{み}て みよう。どんな 形{かたち}が いくつ あるかな。" },
       { t: "fig", fig: { k: "solids", items: ["hako", "saikoro"] } },
