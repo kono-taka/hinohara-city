@@ -1,5 +1,6 @@
 "use client";
 
+import Cheer from "./Cheer";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
 import type { Kanji } from "@/lib/manabi/kanji1";
@@ -403,8 +404,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
       <div className="dr-msg" aria-live="polite">
         {phase === "ok" && (
           <p className="ok">
-            <CharacterAnim id="hinopon" anim="laugh" size={44} label="" />
-            {streak >= 5 && streak % 5 === 0 ? bun(`${streak}もん れんぞく!`) : "せいかい!"}
+            <Cheer size={44} line={streak >= 5 && streak % 5 === 0 ? `${streak}もん れんぞく!` : undefined} />
           </p>
         )}
         {phase === "retry" && (

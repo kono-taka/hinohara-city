@@ -67,6 +67,7 @@ const RULES = [
   ["error", "学年・教科の名前は gk(文, 学年) を通す(習った漢字は漢字で書く)", (p) => /src\/(app|components)\/manabi/.test(p) && !/design/.test(p), /(?<!\$)\{(g|grade|x|c\.grade|b\.grade)\}ねん|>\s*(こくご|さんすう|しゃかい|りか|きょうか)\s*<|(?<!\$)\{(s\.kana|c!?\.subjectKana)\}/],
   ["error", "進め方の決まり文句を置かない(「1つずつ すすもう…もどって いいよ」は画面のボタンで分かる)", isManabi, /まえの ステップに もどって|1つずつ すすもう/],
   ["error", "数え方を指定しない(「ゆびで さして」「1つ さわったら 1つ 言う」は不要。「かぞえて みよう」でよい)", isManabi, /ゆびで さ(して|しながら)|1つ さわったら 1つ/],
+  ["error", "多い・少ないは「線で むすぶ」でなく、くばる・ならべる で比べる(Play kubaru・Figure match)", (p) => /manabi\/(sansu1|bamen|scaffold|wakes)/.test(p), /せんで むす|むすばれ|ずつ むす/],
   // コモンズ: docs/commons-kakikata.md の点検表
   ["error", "コモンズで使わない言葉", isCommons, /あなた|3分で|責任を持|保証します|ずっと(〜|続)/, /公共SaaS推進顧問/],
   // 目で確かめるもの

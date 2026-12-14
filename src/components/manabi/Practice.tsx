@@ -5,9 +5,10 @@ import { Fragment, useEffect, useState } from "react";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
 import type { Exercise, Figure as Fig } from "@/lib/manabi/types";
-import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
+import { CharacterAnim } from "@/components/hinopon/Character";
 import TalkIcon from "./TalkIcon";
 import Burst from "./Burst";
+import Cheer from "./Cheer";
 import Figure, { pickValues } from "./Figure";
 import { Speak } from "./Speak";
 import { markDone, useShowAll } from "@/lib/manabi/progress";
@@ -266,7 +267,7 @@ export function ExItem({
           <span className="mn-kbd" aria-hidden="true">Enterで こたえあわせ</span>
         </form>
       )}
-      {s.result === "ok" && <div className="mn-res ok"><Burst /><CharacterAnim id="hinopon" anim="laugh" size={52} label="" />せいかい!</div>}
+      {s.result === "ok" && <div className="mn-res ok"><Burst /><Cheer /></div>}
       {s.result === "ng" && <div className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" /><span>{bun(retryLine(ex, s.value, s.miss))}</span></div>}
       {s.result === "open" && (
         <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
@@ -423,6 +424,32 @@ export function StepCheck({ ex, n, onDone }: { ex: Exercise; n: number; onDone?:
         }}
       />
     </ol>
+  );
+}
+
+/** ステップの たしかめを 1もんずつ。できたら「つぎの もんだい」。ぜんぶ できたら onDone */
+export function StepChecks({ exs, n, onDone }: { exs: Exercise[]; n: number; onDone?: () => void }) {
+  const [k, setK] = useState(0);
+  const [ok, setOk] = useState(false);
+  const many = exs.length > 1;
+  return (
+    <div className="mn-step-checks">
+      {many && <p className="mn-step-checks-n" aria-live="polite">{exs.length}もん ちゅう {k + 1}もんめ</p>}
+      <StepCheck
+        key={k}
+        ex={exs[k]}
+        n={n}
+        onDone={() => {
+          setOk(true);
+          if (k === exs.length - 1) onDone?.();
+        }}
+      />
+      {many && ok && k < exs.length - 1 && (
+        <button type="button" className="mx-btn sun mn-step-checks-next" onClick={() => { setK(k + 1); setOk(false); }}>
+          つぎの もんだい
+        </button>
+      )}
+    </div>
   );
 }
 

@@ -136,6 +136,8 @@ export type PlayW =
   | { k: "mul"; a: number; b: number }
   /** わり算: n こを d 人に 1こずつ くばる(あまりも 見える) */
   | { k: "share"; n: number; d: number; /** くばる ものの 絵(題材が ある とき) */ icon?: IllustName }
+  /** 1つずつ くばって くらべる: who に item を 1こずつ。たりない/あまるで 多い・少ないが 分かる(線で むすばない) */
+  | { k: "kubaru"; who: IllustName[]; item: IllustName; n: number }
   /** 小数: 0.1Lを ふやして、1Lの ますに ためる */
   | { k: "deci"; max?: number }
   /** 分度器: 角を ひらいて、分度器の めもりで 何度かを よむ */
@@ -178,6 +180,8 @@ export type Step = {
   title: string;
   body: Block[];
   check?: Exercise;
+  /** check の あとに 1もんずつ 出す 例題(1もんだけで 終わらせない。4〜5もんが めやす) */
+  more?: Exercise[];
 };
 
 /** 教える人へ(先生・おうちのかた)。だれが教えても 同じ順で すすめられるように */

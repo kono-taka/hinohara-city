@@ -92,7 +92,7 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
     case "tens":
       return "たばは 1つで 10。たばを 10、20、30…と かぞえてから、ばらを たそう。";
     case "match":
-      return "せんで むすばれて いない ●を かぞえて みよう。";
+      return "あいてが いなくて あまって いる ●を かぞえて みよう。";
     case "line":
       return "かずの せんの めもりを かぞえて みよう。";
     case "dots":

@@ -438,6 +438,47 @@ function SharePlay({ n: n0, d, icon }: { n: number; d: number; icon?: IllustName
   );
 }
 
+/* ---------- 1つずつ くばって くらべる(1対1の 対応。数えずに 多い・少ないが 分かる) ---------- */
+function KubaruPlay({ who, item, n }: { who: IllustName[]; item: IllustName; n: number }) {
+  const [got, setGot] = useState<boolean[]>(() => who.map(() => false));
+  const given = got.filter(Boolean).length;
+  const left = n - given;
+  const done = left === 0 || given === who.length;
+  const whoName = ICON_NAME[who[0]] && who.every((w) => w === who[0]) ? ICON_NAME[who[0]] : "どうぶつ";
+  const itemName = ICON_NAME[item] ?? "もの";
+  const give = (i: number) => { if (got[i] || left === 0) return; setGot((g) => g.map((v, j) => (j === i ? true : v))); };
+  return (
+    <div className="pl">
+      <div className="pl-kb-pile" aria-label={`${itemName} のこり ${left}こ`}>
+        {Array.from({ length: left }, (_, i) => <Illust key={i} name={item} size={34} />)}
+        {left === 0 && <span className="pl-kb-empty">{itemName}は もう ないよ</span>}
+      </div>
+      <div className="pl-kb-row">
+        {who.map((w, i) => (
+          <button key={i} type="button" className={`pl-kb-who${got[i] ? " got" : done && !got[i] ? " none" : ""}`} onClick={() => give(i)} disabled={got[i] || left === 0} aria-label={`${ICON_NAME[w] ?? "どうぶつ"}に くばる`}>
+            <Illust name={w} size={44} />
+            <span className="pl-kb-slot">{got[i] && <span className="pl-pop"><Illust name={item} size={32} /></span>}</span>
+          </button>
+        ))}
+      </div>
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide ghost" onClick={() => setGot(who.map(() => false))} disabled={given === 0}>はじめから</button>
+      </div>
+      {given === 0 ? (
+        <Line who="harasensei">{`${whoName}を タッチして、${itemName}を 1こずつ くばろう。`}</Line>
+      ) : !done ? (
+        <Line who="noppy">{`${given}こ くばったよ。`}</Line>
+      ) : left === 0 && given < who.length ? (
+        <Line who="noppy" face="surprise">{`${itemName}が たりない! もらえない ${whoName}が いるよ。${whoName}の ほうが おおいね。`}</Line>
+      ) : left > 0 ? (
+        <Line who="noppy" face="surprise">{`${itemName}が あまったよ。${itemName}の ほうが おおいね。`}</Line>
+      ) : (
+        <Line who="hinopon" face="happy">ぴったり! どちらも おなじ かずぽん。</Line>
+      )}
+    </div>
+  );
+}
+
 /* ---------- 小数: 1Lを 10に 分けた 1つ分が 0.1L ---------- */
 function DeciPlay({ max = 20 }: { max?: number }) {
   const [n, setN] = useState(3);
@@ -956,6 +997,7 @@ export default function Play({ w }: { w: PlayW }) {
     case "mul": return <MulPlay a={w.a} b={w.b} />;
     case "protractor": return <ProtractorPlay deg={w.deg} />;
     case "share": return <SharePlay n={w.n} d={w.d} icon={w.icon} />;
+    case "kubaru": return <KubaruPlay who={w.who} item={w.item} n={w.n} />;
     case "deci": return <DeciPlay max={w.max} />;
     case "circle": return <CirclePlay />;
     case "make10": return <Make10Play a={w.a} b={w.b} />;

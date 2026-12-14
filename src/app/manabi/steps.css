@@ -294,3 +294,15 @@
 .mx .pl-step.col b { min-width: 76px; white-space: nowrap; }
 .mx .pl-flow { max-width: 560px; }
 .mx .pl-flow .pl-flow-item { display: grid; place-items: center; min-width: 30px; min-height: 30px; }
+
+/* くばって くらべる(KubaruPlay) */
+.mx .pl-kb-pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 40px; align-items: center; }
+.mx .pl-kb-empty { font-weight: 800; font-size: 15px; color: var(--mx-ink-2); }
+.mx .pl-kb-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.mx .pl-kb-who { display: grid; justify-items: center; gap: 4px; padding: 8px 6px 6px; min-width: 52px; border-radius: 16px; border: 2px solid var(--mx-line); background: #fff; box-shadow: 0 4px 0 var(--mx-edge, #d9d3c4); cursor: var(--mx-cur-pointer, pointer); font: inherit; }
+.mx .pl-kb-who:disabled { cursor: default; box-shadow: none; }
+.mx .pl-kb-who.got { background: #fff6d6; border-color: #ffd23f; }
+.mx .pl-kb-who.none { border-style: dashed; border-color: var(--mx-red, #ff4d4d); background: #fff0ee; }
+.mx .pl-kb-slot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mx-surface-2, #f3f0ea); }
+.mx .mn-step-checks-n { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--mx-ink-2); }
+.mx .mn-step-checks-next { margin-top: 12px; }
