@@ -1,0 +1,114 @@
+/* えいごで はなそう(/manabi/eigo)。.mx の 中だけ。色は 教科の 色(--mx-subj = 外国語) */
+
+/* ---- 一覧 ---- */
+.mx .eg-list { list-style: none; padding: 0; margin: var(--mx-sp-5) 0; display: grid; gap: 12px; }
+.mx .eg-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; text-decoration: none; color: inherit; }
+.mx .eg-item-ic { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--mx-subj-soft); display: grid; place-items: center; }
+.mx .eg-item-t { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.mx .eg-item-en { font-size: 22px; line-height: 1.25; font-weight: 900; color: var(--mx-subj-deep); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; }
+.mx .eg-item-ja { font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .eg-item .arrow { color: var(--mx-subj); font-weight: 900; }
+@media (max-width: 480px) { .mx .eg-item .mx-chip { display: none; } }
+
+/* ---- 見出し ---- */
+.mx .eg-h1-ja { display: block; font-size: 0.45em; margin-top: 6px; }
+.mx [lang="en"] { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; }
+
+/* ---- 英語の 文字の 出し入れ ---- */
+.mx .eg-textsw { display: flex; justify-content: flex-end; margin: var(--mx-sp-4) 0 -8px; }
+.mx .eg-sw { font: inherit; font-size: 14px; font-weight: 900; min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 22px; border: 0; background: #fff; box-shadow: inset 0 -3px 0 var(--mx-line), var(--mx-sh-1); color: var(--mx-ink-2); cursor: pointer; }
+.mx .eg-sw-dot { width: 34px; height: 20px; border-radius: 10px; background: #d6d3ca; position: relative; transition: background var(--mx-dur-2); }
+.mx .eg-sw-dot::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .eg-sw.on .eg-sw-dot { background: var(--mx-subj); }
+.mx .eg-sw.on .eg-sw-dot::after { transform: translateX(14px); }
+
+/* ---- はじめ: 今日の ことば ---- */
+.mx .eg-point { display: flex; gap: 18px; align-items: center; background: #fff; border-radius: var(--mx-r-l); padding: 22px 24px; box-shadow: var(--mx-sh-2); border-top: 6px solid var(--mx-subj); margin: var(--mx-sp-4) 0; }
+.mx .eg-point-ic { flex: none; width: 76px; height: 76px; border-radius: 22px; background: var(--mx-subj-soft); display: grid; place-items: center; }
+.mx .eg-point small { font-size: 14px; font-weight: 900; color: var(--mx-ink-2); }
+.mx .mx-kids .eg-point .eg-point-en { font-size: 32px; font-weight: 900; color: var(--mx-subj-deep); margin: 2px 0; line-height: 1.25; }
+.mx .mx-kids .eg-point .eg-point-ja { margin: 0; font-size: 18px; }
+
+/* ---- 会話の ふきだし ---- */
+.mx .eg-talk { display: grid; gap: 12px; margin: var(--mx-sp-4) 0; }
+.mx .eg-talk.small { margin-bottom: 0; }
+.mx .eg-line { display: flex; gap: 10px; align-items: flex-start; }
+.mx .eg-line.me { flex-direction: row-reverse; }
+.mx .eg-who { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mx .eg-who small { font-size: 13px; font-weight: 900; color: var(--mx-ink-2); }
+.mx .eg-bubble { font: inherit; text-align: left; position: relative; display: grid; gap: 4px; max-width: min(520px, 78%); background: #fff; border: 0; border-radius: 22px; padding: 14px 48px 14px 18px; box-shadow: var(--mx-sh-1); color: var(--mx-ink); cursor: pointer; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .eg-bubble.static { cursor: default; padding-right: 18px; }
+.mx button.eg-bubble:hover { transform: translateY(-2px); }
+.mx .eg-line.me .eg-bubble { background: var(--mx-subj-soft); }
+.mx .eg-now .eg-bubble { box-shadow: 0 0 0 3px var(--mx-subj), var(--mx-sh-1); }
+.mx .eg-en { font-size: 22px; font-weight: 800; line-height: 1.4; }
+.mx .eg-en.hidden { color: var(--mx-subj); display: inline-flex; align-items: center; min-height: 30px; }
+.mx .mx-kids .eg-ja, .mx .eg-ja { font-size: 15px; font-weight: 700; color: var(--mx-ink-2); line-height: 1.7; margin: 0; }
+.mx .eg-play { position: absolute; right: 12px; top: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--mx-subj-soft); color: var(--mx-subj-deep); }
+.mx .eg-line.me .eg-play { background: #fff; }
+.mx .eg-bubble-en { font: inherit; text-align: left; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.mx .eg-bubble-en svg { color: var(--mx-subj); flex: none; }
+.mx .eg-ja-btn, .mx .eg-slow { font: inherit; font-size: 13px; font-weight: 900; border: 0; border-radius: 22px; background: var(--mx-sunken); color: var(--mx-ink-2); cursor: pointer; justify-self: start; min-height: 44px; padding: 0 12px; }
+.mx .eg-slow { width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--mx-subj-soft); color: var(--mx-subj-deep); }
+.mx .eg-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mx .eg-typing { display: flex; gap: 6px; padding: 18px 22px; }
+.mx .eg-typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--mx-subj); animation: eg-dot 1s var(--mx-ease-inout) infinite; }
+.mx .eg-typing i:nth-child(2) { animation-delay: 0.15s; }
+.mx .eg-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes eg-dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+
+.mx .eg-all { margin: var(--mx-sp-2) 0; gap: 8px; }
+
+/* ---- いってみよう ---- */
+.mx .eg-card { background: #fff; border-radius: var(--mx-r-l); padding: 22px 24px; box-shadow: var(--mx-sh-2); border-top: 6px solid var(--mx-subj); margin: var(--mx-sp-4) 0; text-align: center; }
+.mx .mx-kids .eg-card .eg-card-ja { margin: 0; font-size: 18px; color: var(--mx-ink-2); }
+.mx .mx-kids .eg-card .eg-card-en { margin: 6px 0 14px; }
+.mx .eg-card .eg-en { font-size: 30px; }
+.mx .eg-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.mx .eg-row .mx-btn { gap: 6px; }
+
+.mx .eg-mic { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; margin: var(--mx-sp-4) 0; }
+.mx .eg-mic-btn { width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--mx-subj); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: inset 0 -5px 0 var(--mx-subj-deep), 0 10px 24px -12px var(--mx-subj); transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .eg-mic-btn:hover { transform: scale(1.05); }
+.mx .eg-mic-btn:disabled { opacity: 0.5; cursor: default; }
+.mx .eg-mic-btn.on { background: var(--mx-retry); box-shadow: inset 0 -5px 0 #b8431f; animation: eg-pulse 1.2s var(--mx-ease-inout) infinite; }
+@keyframes eg-pulse { 0%, 100% { box-shadow: inset 0 -5px 0 #b8431f, 0 0 0 0 color-mix(in srgb, var(--mx-retry) 45%, transparent); } 50% { box-shadow: inset 0 -5px 0 #b8431f, 0 0 0 16px transparent; } }
+.mx .mx-kids .eg-mic-say { margin: 0; font-size: 17px; font-weight: 800; color: var(--mx-ink-2); text-align: center; }
+.mx .eg-result { width: 100%; border-radius: var(--mx-r-m); padding: 14px 18px; text-align: center; }
+.mx .eg-result.good { background: var(--mx-good-soft); }
+.mx .eg-result.again { background: var(--mx-retry-soft); }
+.mx .mx-kids .eg-result p { margin: 0; font-weight: 800; }
+.mx .mx-kids .eg-result .eg-heard { font-size: 14px; color: var(--mx-ink-2); margin-top: 4px; }
+.mx .eg-good-who { position: relative; display: inline-block; }
+.mx .eg-fin { display: grid; justify-items: center; gap: 8px; margin: var(--mx-sp-4) 0; }
+
+/* ---- はなそう ---- */
+.mx .eg-goal { display: flex; gap: 14px; align-items: center; background: var(--mx-subj-soft); border-radius: var(--mx-r-m); padding: 14px 18px; margin: var(--mx-sp-3) 0; }
+.mx .mx-kids .eg-goal p { margin: 0; font-size: 17px; }
+.mx .mx-kids .eg-goal .eg-goal-who { font-weight: 900; font-size: 18px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.mx .eg-goal-who small { font-size: 14px; color: var(--mx-ink-2); }
+.mx .eg-start { display: grid; justify-items: center; gap: 12px; margin: var(--mx-sp-5) 0; }
+.mx .mx-kids .eg-start .eg-mode { margin: 0; text-align: center; }
+.mx .eg-begin { min-height: 60px; font-size: 20px; padding: 0 40px; }
+.mx .eg-chat { display: grid; gap: 12px; margin: var(--mx-sp-4) 0; padding: 4px; max-height: 56vh; overflow-y: auto; }
+.mx .eg-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.mx .eg-replies { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mx .mx-kids .eg-replies .eg-replies-h { width: 100%; text-align: center; font-size: 14px; color: var(--mx-ink-2); margin: 0; }
+.mx .eg-reply { font: inherit; font-size: 18px; font-weight: 800; min-height: 52px; padding: 0 20px; border-radius: 26px; border: 0; background: #fff; color: var(--mx-subj-deep); box-shadow: inset 0 -4px 0 var(--mx-edge, #d9d4c8), var(--mx-sh-1); cursor: pointer; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .eg-reply:hover { transform: translateY(-2px); }
+.mx .eg-reply:disabled { opacity: 0.5; }
+.mx .eg-type { display: flex; gap: 8px; margin-top: 8px; }
+.mx .eg-type input { flex: 1; min-width: 0; min-height: 48px; border-radius: 24px; border: 2px solid var(--mx-line); padding: 0 18px; font-size: 17px; font-family: system-ui, -apple-system, sans-serif; }
+.mx .eg-type input:focus { outline: none; border-color: var(--mx-subj); }
+
+@media (max-width: 480px) {
+  .mx .eg-bubble { max-width: 82%; }
+  .mx .eg-en { font-size: 20px; }
+  .mx .eg-card .eg-en { font-size: 26px; }
+  .mx .mx-kids .eg-point .eg-point-en { font-size: 26px; }
+  .mx .eg-point { padding: 18px; gap: 14px; }
+  .mx .eg-point-ic { width: 60px; height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx .eg-mic-btn.on, .mx .eg-typing i { animation: none; }
+}

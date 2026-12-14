@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { CLOSED } from "./src/lib/manabi/taiken";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options",      value: "nosniff" },
@@ -31,6 +32,10 @@ const nextConfig: NextConfig = {
       // まなび おかねは 学年で 区切らない 道すじに した(2026-12)
       { source: "/manabi/okane3", destination: "/manabi/okane", permanent: true },
       { source: "/manabi/okane3/:unit", destination: "/manabi/okane/:unit", permanent: true },
+      // まなび: 体験で 学ぶ 単元を 閉じた(2026-12-14)。前の URL は 教科の ページへ(また 開く かもしれないので 一時的な 転送)
+      ...Object.entries(CLOSED).flatMap(([course, units]) =>
+        units.map((u) => ({ source: `/manabi/${course}/${u}`, destination: `/manabi/${course}`, permanent: false })),
+      ),
     ];
   },
   async headers() {
@@ -38,6 +43,11 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        // まなび「えいごで はなそう」だけ、マイク(声に出す練習)を使えるようにする。ほかのページは使わない
+        source: "/manabi/eigo/:path*",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" }],
       },
       {
         // 背景を消すAIモデル（約46MB）。名前を変えない限り中身は変わらないので、長く使い回してもらう

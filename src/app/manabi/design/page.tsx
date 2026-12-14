@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Illust, illusts, type IllustName } from "@/components/manabi/Illust";
 import Figure from "@/components/manabi/Figure";
-import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes } from "@/lib/manabi/design";
+import { colors, subjectColors, type as typeScale, motion, principles, voices, wording, flow, sizes, cursors } from "@/lib/manabi/design";
 import MotionDemo from "./MotionDemo";
 import TapDemo from "./TapDemo";
 import NavDemo from "./NavDemo";
@@ -225,6 +225,22 @@ export default function DesignPage() {
           </table>
         </div>
 
+        <span id="cursor" />
+        <H>カーソル</H>
+        <p className="mx-sec-lead">マウスで使うときのしるしです。押せるところに乗ると、白いやじるしが、きいろのゆびさしに変わります。色と形の両方が変わるので、押せる場所がひと目で分かります。まなびの中だけで使い、タッチの端末では出ません。</p>
+        <div className="mx-cur-demo">
+          {cursors.map((c) => (
+            <div key={c.key} className="mx-cur-tile" style={{ cursor: `var(${c.token})` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/manabi/cursors/${c.key}.svg`} width={64} height={64} alt="" />
+              <strong>{c.name}</strong>
+              <small>{c.use}</small>
+              <code>{c.token}</code>
+            </div>
+          ))}
+        </div>
+        <p className="mx-spec" style={{ marginTop: 12 }}>マウスをタイルに乗せると、そのカーソルになります。部品のCSSでは cursor: pointer と書かず、var(--mx-cur-pointer, pointer) を使います。当たる点は、やじるしの先・ゆびの先・えんぴつの先です(src/app/manabi/cursor.css)。絵を読めないブラウザでは、ふつうのカーソルになります。</p>
+
         <span id="nav" />
         <H>まえ・つぎ</H>
         <p className="mx-sec-lead">1つずつ見ていくもの(50音表の字、漢字一覧の字)は、くわしく見るまどの下に「まえ・つぎ」をおきます。ボタンには前と後の字も見せ、まん中に「いま何番目か」を出します。スマホではまどの下にとめ、PCは ← → キーでも動けます。</p>
@@ -243,6 +259,11 @@ export default function DesignPage() {
         <H>自分の ペースで ひらく(低学年は 自動で ながさない)</H>
         <p className="mx-sec-lead">家で 1人で 学ぶ ことを 前に して 作ります。1・2年の ページでは、順番の 図(Steps・Flow)は 自動で すすめず、「つぎ ▶」を おして 1つずつ ひらきます。名前と やくめを 覚える ものは「〜は なにを する ところ?」と きいて、タップで 答えが 出る 形(PicQuiz)に します。3年から上は これまでどおり 自動で うごき、「とめる」で とめられます。</p>
         <p className="mx-spec">つかい方: 学年は main[data-g] から 自動で 決まる(Diagram の usePace)。絵を しらべる ブロックは {"{ t: \"picquiz\", img, w, h, alt, spots: [{ x, y, name, a }] }"}。見本は 1年生活「がっこう たんけん」。</p>
+
+        <span id="yutori" />
+        <H>みちみちに しない(文の量と すきま)</H>
+        <p className="mx-sec-lead">ひらいた ときに 文字が つまって 見えると、子どもは 読む前に「うっ」と なります。1つの まとまりの 地の文は 2文まで、ふきだしは 1回の やりとりで 1文ずつ。行間は 2くらい、まとまりの 間は 16px 以上 あけます。ふきだしの 名前は、その まとまりで はじめて 出た ときだけ 見せます(2回目からは 顔だけ。読み上げには のこす)。カードは 題と 小さな 見出しだけに して、問いや 説明は 開いた 先の ページで 書きます。</p>
+        <p className="mx-spec">つかい方: 名前は Blocks が 自動で 1回目だけ 出す。学年の はじめの ものがたり(.gr-mono)と カード(.bm-card)の すきまは src/components/manabi/bamen.css。</p>
 
         <span id="wake" />
         <H>まなぶ わけ: どこで つかう?</H>

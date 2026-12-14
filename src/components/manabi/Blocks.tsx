@@ -29,6 +29,8 @@ function Dot({ text }: { text: string }) {
 /* となりあう 図は よこに ならべて、くらべやすく する */
 export default function Blocks({ blocks }: { blocks: Block[] }) {
   const out: ReactNode[] = [];
+  // ふきだしの 名前は、この まとまりで はじめて 出た ときだけ 見せる(2回目からは 読み上げ用に のこす。DS: /manabi/design#yutori)
+  const named = new Set<string>();
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     if (b.t === "fig") {
@@ -45,13 +47,17 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
     else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
     else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal"><Dot text={b.text} /></div>);
     else if (b.t === "eq") out.push(<div key={i}><span className="mn-eq">{b.text}</span></div>);
-    else if (b.t === "say")
+    else if (b.t === "say") {
+      const nm = b.name ?? charName(b.who);
+      const again = named.has(b.who);
+      named.add(b.who);
       out.push(
-        <div key={i} className="mn-say mx-reveal">
-          <span className="who"><Who name={b.who} face={b.face} />{(b.name ?? charName(b.who)) && <small>{bun(b.name ?? charName(b.who))}</small>}</span>
+        <div key={i} className={`mn-say mx-reveal${again ? " again" : ""}`}>
+          <span className="who"><Who name={b.who} face={b.face} />{nm && <small className={again ? "mx-sr" : undefined}>{bun(nm)}</small>}</span>
           <p><Dot text={b.text} /></p>
         </div>,
       );
+    }
     else if (b.t === "play")
       out.push(
         <figure key={i} className="mn-play mx-reveal">

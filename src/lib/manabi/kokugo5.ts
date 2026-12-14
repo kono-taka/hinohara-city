@@ -422,7 +422,7 @@ const units: Unit[] = [
 export const kokugo5: Course = {
   slug: "kokugo5",
   key: "kokugo",
-  lead: "敬語・言葉のなかま・古文・漢字の成り立ち・要旨・人物像・意見文・話し合い・方言・たとえ・書写。",
+  lead: "敬語・言葉のなかま・古文・漢字の成り立ち・要旨・人物像・意見文・話し合い・方言・たとえ。",
   csTitle: "国語 第5学年及び第6学年(第5学年)",
   grade: 5,
   subject: "国語",

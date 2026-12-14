@@ -9,6 +9,7 @@ import { BAMEN } from "@/lib/manabi/bamen";
 import "./manabi.css";
 import "./steps.css";
 import "./flow.css";
+import "./cursor.css";
 
 /*
  * まなびのはらっぱ は、市サイト(hinohara.city)の中にある独自の専門サイト。
