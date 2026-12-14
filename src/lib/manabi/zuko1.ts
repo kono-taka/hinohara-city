@@ -55,8 +55,8 @@ const units: Unit[] = [
     cs: ["Z1", "Z3", "ZK1"],
     aim: "絵の具を水に溶いて色水をつくり、混ぜると色が変わることを発見する。色の違いを楽しんで並べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/zuko-iromizu.webp", w: 1200, h: 896, alt: "あかい いろみずと きいろい いろみず、からの コップ" },
       { t: "say", who: "harasensei", text: "赤{あか}と きいろを まぜると、なにいろに なるかな? よそうして みよう。" },
-      { t: "fig", fig: { k: "row", items: ["water", "crayon", "flower"] } },
     ],
     learn: [
       { t: "diagram", d: { k: "mix", a: "#ff5a4e", b: "#ffd23f", out: "#ff9a2e", names: ["あか", "きいろ", "だいだい"] } },
@@ -86,7 +86,7 @@ const units: Unit[] = [
     aim: "身近な材料(紙コップ、石、落ち葉など)を並べたり、積んだり、つないだりして、思い付いた形を楽しむ。",
     intro: [
       { t: "say", who: "harasensei", text: "かみコップを たくさん つむと、何{なに}が できるかな。" },
-      { t: "fig", fig: { k: "row", items: ["leaf", "tree", "star"] } },
+      { t: "photo", src: "/manabi/photo/zuko-cup.webp", w: 1200, h: 896, alt: "たいいくかんで かみコップを つみかさねて、おしろを つくる 子{こ}どもたち" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ icon: "hands", text: "ならべる" }, { icon: "star", text: "つむ" }, { icon: "rope", text: "つなぐ" }, { icon: "leaf", text: "かさねる" }] }, caption: "手{て}を うごかしながら 考{かんが}える" },

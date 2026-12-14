@@ -778,7 +778,7 @@ const units: Unit[] = [
     aim: "いろいろな本に親しみ、好きな本を選んで紹介する。友達の紹介を聞いて、よいところを伝え合う。",
     intro: [
       { t: "say", who: "harasensei", text: "ほうほう、としょしつには、どんな 本{ほん}が あるかな。お話{はなし}、ずかん、うたの 本{ほん} …。" },
-      { t: "fig", fig: { k: "row", items: ["book", "notebook", "star"] } },
+      { t: "photo", src: "/manabi/photo/kokugo-toshoshitsu.webp", w: 1200, h: 896, alt: "としょしつ。本{ほん}だなに えほんや ずかんが ならび、1年生{ねんせい}が 本{ほん}を 読{よ}んで いる" },
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ icon: "book", text: "だいめい" }, { icon: "idea", text: "どんな はなしか" }, { icon: "heart", text: "すきな ところ" }, { icon: "think", text: "どうして すきか" }] }, caption: "本{ほん}の しょうかいの 順番{じゅんばん}" },

@@ -416,6 +416,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "compare", a: { title: "いそいで いると", icon: "run", text: "きづかずに とおりすぎる" }, b: { title: "たちどまると", icon: "flower", text: "うつくしい ものに きづく" } }, caption: "きづく 心{こころ}" },
       { t: "say", who: "harasensei", text: "みいは、どうして たちどまったのかな。" },
+      { t: "photo", src: "/manabi/photo/doutoku-kirei.webp", w: 1200, h: 896, alt: "ゆうやけの たんぼと にじ。あぜみちで 子{こ}どもが 2人{ふたり}、空{そら}を 見{み}あげて いる" },
       { t: "key", text: "美{うつく}しい ものを 見{み}ると、心{こころ}が すっと する。" },
       { t: "key", text: "同{おな}じ ものでも、きづく 人{ひと}と きづかない 人{ひと}が いる。" },
     ],

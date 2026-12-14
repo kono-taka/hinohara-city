@@ -334,8 +334,8 @@ const units: Unit[] = [
     cs: ["C2a", "C2t"],
     aim: "日常生活の中で「何時」「何時半」の時刻を読む。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-tokei-asa.webp", w: 1200, h: 896, alt: "あさの へや。めざましどけいが 7じを さして いる" },
       { t: "say", who: "harasensei", text: "朝{あさ} おきるのは なんじかな。とけいを 見{み}て みよう。" },
-      { t: "fig", fig: { k: "clock", h: 7, m: 0 } },
     ],
     learn: [
       { t: "key", text: "短{みじか}い はりで「なんじ」、長{なが}い はりで「ちょうど」か「はん」かを 読{よ}む。" },
@@ -361,6 +361,7 @@ const units: Unit[] = [
     cs: ["A2b", "A2c"],
     aim: "ふえる・へるが続く場面を、3つの数の1つの式に表し、左から順に計算する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu-bus.webp", w: 1200, h: 896, alt: "まちの バスが バスていに とまって、ひとが のりこんで いる" },
       { t: "say", who: "harasensei", text: "バスに 3にん のって います。4にん のって、次{つぎ}に 2にん のりました。なんにんに なったかな。" },
       { t: "fig", fig: { k: "groups", parts: [3, 4, 2], icons: ["boy", "girl", "boy"] } },
     ],
@@ -484,7 +485,8 @@ const units: Unit[] = [
     cs: ["C1a", "C1b", "C1t"],
     aim: "広さを、重ねて直接比べたり、同じ大きさのますのいくつ分かで比べたりする。",
     intro: [
-      { t: "say", who: "harasensei", text: "2まいの かみ、どちらが 広{ひろ}いかな。かさねて みよう。" },
+      { t: "photo", src: "/manabi/photo/sansu-hirosa.webp", w: 1200, h: 896, alt: "しばふに あおい シートと きいろい シートが しいて ある" },
+      { t: "say", who: "harasensei", text: "あおい シートと きいろい シート、どちらが 広{ひろ}いかな。かさねて みよう。" },
     ],
     learn: [
       { t: "key", text: "かさねて 比{くら}べる。かさねられない ときは、同{おな}じ 大{おお}きさの ますが いくつ あるかで 比{くら}べる。" },
@@ -507,7 +509,7 @@ const units: Unit[] = [
     aim: "100までの数と、120程度までの簡単な3位数を、10のまとまりの数とばらの数で表す。何十どうしや、2位数と1位数の簡単なたし算・ひき算の仕方を知る。",
     intro: [
       { t: "say", who: "harasensei", text: "ストローが たくさん あります。10ぽんずつ たばに すると、いくつかな。" },
-      { t: "fig", fig: { k: "tens", tens: 3, ones: 4 } },
+      { t: "photo", src: "/manabi/photo/sansu-straw.webp", w: 1200, h: 896, alt: "10ぽんずつ たばねた ストローが 3たばと、ばらの ストローが 4ほん" },
     ],
     learn: [
       { t: "key", text: "10が 3つで 30。30と 4で 34(さんじゅうよん)。" },

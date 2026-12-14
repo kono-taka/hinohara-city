@@ -128,7 +128,7 @@ export default async function UnitPage({ params }: { params: Params }) {
               {wake.scenes.map((s, i) => (
                 <li key={i} className={`mx-reveal${s.photo ? " has-photo" : ""}`} style={{ ["--i" as string]: i }}>
                   {s.photo ? (
-                    <Image className="ph" src={s.photo} alt="" width={836} height={1056} sizes="(max-width: 760px) 100vw, 240px" quality={90} />
+                    <Image className="ph" src={s.photo} alt="" width={836} height={1056} sizes="(max-width: 760px) 100vw, 360px" quality={90} />
                   ) : (
                     <span className="ic"><Illust name={s.icon} size={56} /></span>
                   )}
