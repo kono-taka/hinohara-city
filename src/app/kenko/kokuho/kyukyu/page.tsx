@@ -50,9 +50,9 @@ export default function Page() {
             救急か否か迷ったときは「#7119（救急安心センター）」にご相談ください。不要不急の救急要請はお控えください。
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　健康推進課　<Glyph name="phone" /> 0100-88-1122
+            <strong>お問い合わせ</strong>　健康推進課　<Glyph name="phone" /> 0100-88-1165
           </div>
-          <PageInfo department="健康推進課" tel="0100-88-1165（内線 165）" updated="令和5年4月1日" />
+          <PageInfo department="健康推進課" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

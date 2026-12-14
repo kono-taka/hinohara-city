@@ -151,7 +151,7 @@ export default function KurashiPage() {
             ※毎月第2・第4土曜日は午前8時30分〜正午まで住民票・印鑑証明の発行のみ対応<br />
             電話：0100-88-1113　メール：shimin@city.hinohara.lg.jp
           </div>
-          <PageInfo department="市民課" division="窓口班" tel="0100-88-1113（内線 212）" updated="令和8年4月1日" />
+          <PageInfo department="市民課" division="窓口班" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

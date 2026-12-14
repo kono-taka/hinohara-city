@@ -43,13 +43,13 @@ const committees = [
     name: "日野原市農業委員会",
     desc: "農地の権利移転・転用許可、農業者年金等の農業行政を担います。",
     kaisu: "毎月第3木曜日（定例）",
-    jimukyoku: "農林振興課",
+    jimukyoku: "農林課",
   },
   {
     name: "日野原市介護保険運営協議会",
     desc: "介護保険事業計画の策定・評価に関して審議します。",
     kaisu: "年3回程度",
-    jimukyoku: "高齢者支援課",
+    jimukyoku: "介護保険課",
   },
   {
     name: "日野原市社会教育委員会議",
@@ -129,7 +129,7 @@ export default function ShingikaiPage() {
             審議会・委員会に関するお問い合わせは、各担当課または総務課行政係までお願いします。<br />
             総務課　<Glyph name="phone" /> 0100-88-1111（代表）　内線 2102
           </div>
-          <PageInfo department="総務課" division="庶務係" tel="0100-88-1121（内線 123）" updated="令和6年10月1日" />
+          <PageInfo department="総務課" division="庶務係" updated="令和6年10月1日" />
         </main>
         <Sidebar />
       </div>

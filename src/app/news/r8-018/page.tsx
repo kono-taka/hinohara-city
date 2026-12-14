@@ -23,7 +23,7 @@ export default function Page() {
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span>発信日：2026年5月22日</span>
-            <span>担当課：財政課（契約検査係）</span>
+            <span>担当課：契約検査課</span>
             <span className="news-tag bid" style={{ fontSize: 11 }}>入札・契約</span>
           </div>
 
@@ -60,7 +60,7 @@ export default function Page() {
 
           <div style={{ border: "1px solid var(--border-light)", padding: "12px 16px", background: "#f4f8ff", fontSize: 13, lineHeight: 1.8 }}>
             <strong>このページに関するお問い合わせ</strong>
-            <p style={{ margin: "6px 0 0" }}>財政課（契約検査係）　<Glyph name="phone" /> 0100-88-1117（平日 8:30〜17:15）</p>
+            <p style={{ margin: "6px 0 0" }}>契約検査課　<Glyph name="phone" /> 0100-88-1122（平日 8:30〜17:15）</p>
           </div>
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>

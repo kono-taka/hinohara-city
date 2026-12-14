@@ -24,7 +24,7 @@ export default function Page() {
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span>発信日：2026年7月24日</span>
-            <span>担当課：観光振興課</span>
+            <span>担当課：産業振興課</span>
             <span className="news-tag event" style={{ fontSize: 11 }}>イベント</span>
           </div>
 
@@ -138,14 +138,14 @@ export default function Page() {
             <div style={{ background: "#f0f4ff", border: "1px solid #b0c4e8", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>お問い合わせ先</strong>
               <p style={{ margin: "6px 0 0" }}>
-                ・観光振興課（<Glyph name="phone" /> 0100-88-1283　内線 283）平日 8:30〜17:15<br />
+                ・産業振興課（<Glyph name="phone" /> 0100-88-1141　内線 141）平日 8:30〜17:15<br />
                 ・当日のお問い合わせ：会場案内所（開場時間中 随時対応）<br />
-                ・交通規制に関するお問い合わせ：建設課（<Glyph name="phone" /> 0100-88-1261　内線 261）
+                ・交通規制に関するお問い合わせ：建設課（<Glyph name="phone" /> 0100-88-1181　内線 181）
               </p>
             </div>
           </div>
 
-          <PageInfo department="観光振興課" tel="0100-88-1283（内線 283）" updated="令和8年7月24日" />
+          <PageInfo department="産業振興課" updated="令和8年7月24日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

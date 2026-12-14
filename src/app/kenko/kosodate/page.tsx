@@ -173,8 +173,8 @@ export default function KosodatePage() {
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            子育て支援課（市役所1階）<br />
-            <Glyph name="phone" /> 0100-88-1123　受付時間：平日 8:30〜17:15
+            子育て支援課（市役所3階）<br />
+            <Glyph name="phone" /> 0100-88-1172　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>子育て・保育 関連情報</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
@@ -191,7 +191,7 @@ export default function KosodatePage() {
               </div>
             ))}
           </div>
-          <PageInfo department="子育て支援課" tel="0100-88-1172（内線 172）" updated="令和8年4月1日" />
+          <PageInfo department="子育て支援課" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

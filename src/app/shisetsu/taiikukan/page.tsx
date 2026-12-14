@@ -89,7 +89,7 @@ export default function Page() {
             <strong>お問い合わせ・ご予約</strong>　日野原市総合体育館　<Glyph name="phone" /> 0100-53-0010<br />
             受付時間：開館時間中（午前9時〜午後9時・火曜除く）
           </div>
-          <PageInfo department="生涯学習課" division="スポーツ振興係" tel="0100-88-8311（内線 311）" updated="令和6年4月1日" />
+          <PageInfo department="生涯学習課" division="スポーツ振興係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

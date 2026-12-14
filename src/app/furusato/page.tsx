@@ -186,7 +186,7 @@ export default function FurusatoPage() {
             電話：0100-88-1114　メール：furusato@city.hinohara.lg.jp<br />
             受付時間：平日 午前8時30分〜午後5時15分
           </div>
-          <PageInfo department="ふるさと納税推進室" tel="0100-88-1115（内線 115）" updated="令和8年4月1日" />
+          <PageInfo department="企画政策課" division="ふるさと納税推進室" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

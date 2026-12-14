@@ -97,7 +97,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="健康づくり係" tel="0100-88-1161（内線 161）" updated="令和8年7月17日" />
+          <PageInfo department="健康推進課" division="健康づくり係" updated="令和8年7月17日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

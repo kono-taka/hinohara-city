@@ -92,13 +92,13 @@ export default function Page() {
               <strong>水難事故・救急に関する問い合わせ先</strong><br />
               <span style={{ display: "block", marginTop: 6 }}>
                 ・緊急の場合　<Glyph name="phone" /> <strong>119</strong>（救急・火災）<br />
-                ・日野原市消防本部 予防課　<Glyph name="phone" /> 0100-88-1119（内線 291）　平日 8:30〜17:15<br />
+                ・日野原市消防本部 予防課　<Glyph name="phone" /> 0100-88-1190　平日 8:30〜17:15<br />
                 ・千葉県水難事故防止キャンペーン情報　千葉県防災安全部（代表 043-223-2110）
               </span>
             </div>
           </div>
 
-          <PageInfo department="消防本部 予防課" tel="0100-88-1119（内線 291）" updated="令和8年6月9日" />
+          <PageInfo department="消防本部 予防課" tel="0100-88-1190" updated="令和8年6月9日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

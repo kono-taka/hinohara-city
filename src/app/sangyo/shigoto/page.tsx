@@ -107,7 +107,7 @@ export default function ShigotoPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="産業振興課" division="雇用推進係" tel="0100-88-1141（内線 141）" updated="令和5年4月1日" />
+          <PageInfo department="産業振興課" division="雇用推進係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

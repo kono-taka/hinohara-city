@@ -110,7 +110,7 @@ export default function Page() {
               </tbody>
             </table>
             <p style={{ marginTop: 8, color: "#666", fontSize: 12 }}>
-              ※ 集団健診は事前予約制です。健康推進課（電話 0100-88-1163）または市ホームページ予約フォームからお申し込みください。<br />
+              ※ 集団健診は事前予約制です。健康推進課（電話 0100-88-1165）または市ホームページ予約フォームからお申し込みください。<br />
               ※ 健診当日は朝食を抜いてご来場ください（水・お茶は可）。
             </p>
 
@@ -130,7 +130,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="健康づくり係" tel="0100-88-1163（内線 163）" updated="令和8年7月21日" />
+          <PageInfo department="健康推進課" division="健康づくり係" updated="令和8年7月21日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

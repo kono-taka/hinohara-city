@@ -137,10 +137,10 @@ export default function KoreishaPage() {
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            高齢者支援課（市役所1階）<br />
-            <Glyph name="phone" /> 0100-88-1121　受付時間：平日 8:30〜17:15
+            介護保険課（市役所3階）<br />
+            <Glyph name="phone" /> 0100-88-1162　受付時間：平日 8:30〜17:15
           </div>
-          <PageInfo department="高齢者支援課" division="高齢支援係" tel="0100-88-1121" updated="令和6年4月1日" />
+          <PageInfo department="介護保険課" division="高齢支援係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -50,9 +50,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　子育て支援課　<Glyph name="phone" /> 0100-88-1123
+            <strong>お問い合わせ</strong>　子育て支援課　<Glyph name="phone" /> 0100-88-1172
           </div>
-          <PageInfo department="子育て支援課" division="放課後係" tel="0100-88-1174（内線 174）" updated="令和6年4月1日" />
+          <PageInfo department="子育て支援課" division="放課後係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

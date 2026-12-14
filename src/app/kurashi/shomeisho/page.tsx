@@ -154,7 +154,6 @@ export default function ShomeishoPage() {
           <PageInfo
             department="市民課"
             division="窓口班"
-            tel="0100-88-1113（内線 212）"
             updated="令和7年4月1日"
           />
         </main>

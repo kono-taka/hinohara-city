@@ -240,7 +240,7 @@ export default function KankoPage() {
             </div>
           </div>
 
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和8年6月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和8年6月1日" />
         </main>
         <Sidebar />
       </div>

@@ -154,7 +154,7 @@ export default function SportPage() {
                   <td>陸上競技・バレーボール・バドミントン・卓球・ソフトボール・剣道・柔道・弓道 等</td>
                 </tr>
                 <tr><td>申込受付</td><td>令和8年8月1日（土）〜8月22日（土）</td></tr>
-                <tr><td>申込先</td><td>生涯学習課体育振興係（<Glyph name="phone" /> 0100-88-1141）または各種目競技団体</td></tr>
+                <tr><td>申込先</td><td>生涯学習課体育振興係（<Glyph name="phone" /> 0100-88-8311）または各種目競技団体</td></tr>
                 <tr><td>参加資格</td><td>市内在住・在勤・在学の方（在学は中学生以上）</td></tr>
               </tbody>
             </table>
@@ -163,11 +163,11 @@ export default function SportPage() {
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            生涯学習課 体育振興係（市役所2階）<br />
-            <Glyph name="phone" /> 0100-88-1141　受付時間：平日 8:30〜17:15<br />
+            生涯学習課 体育振興係（教育委員会棟）<br />
+            <Glyph name="phone" /> 0100-88-8311　受付時間：平日 8:30〜17:15<br />
             施設の利用申込・体育祭に関するお問い合わせは市総合体育館（<Glyph name="phone" /> 0100-53-0010）でも受け付けています
           </div>
-          <PageInfo department="生涯学習課" division="スポーツ振興係" tel="0100-88-8311（内線 311）" updated="令和6年4月1日" />
+          <PageInfo department="生涯学習課" division="スポーツ振興係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

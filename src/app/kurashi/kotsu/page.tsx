@@ -204,7 +204,7 @@ export default function KotsuPage() {
                 </tr>
                 <tr>
                   <th>通院支援</th>
-                  <td>介護認定を受けた方の通院に、福祉有償運送サービスが利用できます。詳しくは福祉課（<Glyph name="phone" /> 0100-88-1120）へ。</td>
+                  <td>介護認定を受けた方の通院に、福祉有償運送サービスが利用できます。詳しくは福祉課（<Glyph name="phone" /> 0100-88-1161）へ。</td>
                 </tr>
               </tbody>
             </table>
@@ -223,7 +223,7 @@ export default function KotsuPage() {
             </dl>
           </div>
 
-          <PageInfo department="建設課" division="交通政策係" tel="0100-88-1181（内線 181）" updated="令和8年4月1日" />
+          <PageInfo department="建設課" division="交通政策係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

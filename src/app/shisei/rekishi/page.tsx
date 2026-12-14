@@ -367,7 +367,7 @@ export default function RekishiPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="企画政策課" tel="0100-88-1114（内線 101）" updated="令和8年6月1日" />
+          <PageInfo department="企画政策課" updated="令和8年6月1日" />
         </main>
         <Sidebar />
       </div>

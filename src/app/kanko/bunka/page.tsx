@@ -58,7 +58,7 @@ export default function BunkaPage() {
                 <tr><th>所在地</th><td>日野原市下原字本村456</td></tr>
                 <tr><th>指定</th><td>市指定有形文化財（建造物）</td></tr>
                 <tr><th>特徴</th><td>寄棟造り・茅葺き屋根（房総の伝統的な農家建築）・囲炉裏・農具蔵・庭園が当時の姿をよく伝える</td></tr>
-                <tr><th>見学</th><td>要事前予約（教育委員会文化財係 <Glyph name="phone" />0100-88-1125）。無料</td></tr>
+                <tr><th>見学</th><td>要事前予約（生涯学習課 文化財・歴史係 <Glyph name="phone" />0100-88-8311）。無料</td></tr>
               </tbody>
             </table>
           </div>
@@ -95,7 +95,7 @@ export default function BunkaPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和5年4月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

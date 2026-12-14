@@ -79,6 +79,7 @@ const RULES = [
   ["error", "よろこぶ なかまは Cheer(ランダム)を通す。ひのぽん等を決めうちで出さない(Cheer.tsx の CheerAnim / CheerDone)", (p) => /components\/manabi\/(?!Cheer\.tsx)/.test(p), /<CharacterAnim[^>]*anim="(joy|laugh)"/],
   ["error", "「まえ」を左右で決めつけない(図の front で見せる)", isManabi, /前\{まえ\}(\(左|は 左)\{|前\{まえ\}は ひだりがわ|まえ\(ひだり\)|うしろ\(みぎ\)/],
   ["warn", "大人向けの文は「子ども」に統一(お子さん・お子様は使わない)", isManabi, /お子(さん|様)/],
+  ["error", "部署名の旧い書き方(src/lib/busho.ts の名前にする)", isCity, /高齢者支援課|農林振興課|観光振興課|学校教育課|都市建設課|出納室|市民課[（ ]国保係|総務課 ?契約検査係|建設課 ?住宅係|財政課（契約検査係）/],
   ["warn", "日付の「予定」「現在」「発令中」は期日が過ぎたら書き直す", isCity, /発令中/],
 ];
 
@@ -115,7 +116,25 @@ for (const f of files) {
     found.push({ level: "error", name: `会話の型: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
 }
 
-/* ---------- 5. sitemap(src/app/sitemap.ts)に載っていないページ ---------- */
+/* ---------- 5. 部署名・電話番号・内線は部署マスタ(src/lib/busho.ts)に合わせる ---------- */
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { BUSHO, MADOGUCHI } = await jiti.import("../src/lib/busho.ts");
+  const known = new Set([...BUSHO.map((b) => b.tel), ...MADOGUCHI.map((x) => x.tel)]);
+  const extOf = new Map(BUSHO.map((b) => [b.tel, b.ext]));
+  for (const f of files) {
+    if (!isCity(f) || /src\/lib\/busho\.ts$/.test(f)) continue;
+    readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+      for (const m of line.matchAll(/0100-88-(?:1\d{3}|83\d\d)/g))
+        if (!known.has(m[0])) push("error", "部署マスタ(src/lib/busho.ts)にない市役所の電話番号", f, i + 1, m[0]);
+      for (const m of line.matchAll(/(0100-88-\d{4})[^0-9\n<]{0,4}内線 ?(\d+)/g))
+        if (extOf.has(m[1]) && m[1] !== "0100-88-1111" && extOf.get(m[1]) !== m[2]) push("error", "内線が部署マスタ(src/lib/busho.ts)とちがう", f, i + 1, m[0]);
+    });
+  }
+}
+
+/* ---------- 6. sitemap(src/app/sitemap.ts)に載っていないページ ---------- */
 // 公開ページを足したら sitemap にも足す。[slug] などの自動生成と noindex のページは見ない
 {
   const { createJiti } = await import("jiti");

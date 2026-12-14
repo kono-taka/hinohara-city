@@ -23,7 +23,7 @@ export default function Page() {
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span>発信日：2026年5月23日</span>
-            <span>担当課：高齢者支援課</span>
+            <span>担当課：介護保険課</span>
             <span className="news-tag info" style={{ fontSize: 11 }}>お知らせ</span>
           </div>
 
@@ -44,13 +44,13 @@ export default function Page() {
             </p>
             <h3 style={{ fontSize: 13, marginTop: 16, marginBottom: 4 }}>紛失した場合</h3>
             <p>
-              負担割合証を紛失した場合は、高齢者支援課窓口にて再発行いたします。来庁の際は本人確認書類（マイナンバーカード・運転免許証等）をお持ちください。
+              負担割合証を紛失した場合は、介護保険課窓口にて再発行いたします。来庁の際は本人確認書類（マイナンバーカード・運転免許証等）をお持ちください。
             </p>
           </div>
 
           <div style={{ border: "1px solid var(--border-light)", padding: "12px 16px", background: "#f4f8ff", fontSize: 13, lineHeight: 1.8 }}>
             <strong>このページに関するお問い合わせ</strong>
-            <p style={{ margin: "6px 0 0" }}>高齢者支援課　<Glyph name="phone" /> 0100-88-1121（平日 8:30〜17:15）</p>
+            <p style={{ margin: "6px 0 0" }}>介護保険課　<Glyph name="phone" /> 0100-88-1162（平日 8:30〜17:15）</p>
           </div>
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>

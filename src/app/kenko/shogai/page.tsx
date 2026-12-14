@@ -181,8 +181,8 @@ export default function ShogaiPage() {
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            福祉課 障がい係（市役所1階）<br />
-            <Glyph name="phone" /> 0100-88-1120　受付時間：平日 8:30〜17:15
+            福祉課 障がい係（市役所3階）<br />
+            <Glyph name="phone" /> 0100-88-1161　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>障がい福祉 関連情報</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
@@ -198,7 +198,7 @@ export default function ShogaiPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="福祉課" division="障がい福祉係" tel="0100-88-1120" updated="令和6年4月1日" />
+          <PageInfo department="福祉課" division="障がい福祉係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

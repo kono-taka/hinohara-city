@@ -140,12 +140,12 @@ export default function MichiNoEkiPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>道の駅直通</th><td><Glyph name="phone" /> <strong>0100-55-8000</strong>（9:00〜17:00）</td></tr>
-                <tr><th>管理・運営</th><td>日野原市産業振興公社　（産業振興課 <Glyph name="phone" /> 0100-88-1144）</td></tr>
+                <tr><th>管理・運営</th><td>日野原市産業振興公社　（産業振興課 <Glyph name="phone" /> 0100-88-1141）</td></tr>
               </tbody>
             </table>
           </div>
 
-          <PageInfo department="産業振興課" division="地域産業係" tel="0100-88-1144（内線 144）" updated="令和8年4月1日" />
+          <PageInfo department="産業振興課" division="地域産業係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

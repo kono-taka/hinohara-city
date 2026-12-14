@@ -221,7 +221,7 @@ export default function GomiPage() {
               <tbody>
                 <tr>
                   <th>窓口</th>
-                  <td>環境対策課（市役所2階）</td>
+                  <td>環境対策課（市役所4階）</td>
                 </tr>
                 <tr>
                   <th>電話番号</th>
@@ -234,7 +234,7 @@ export default function GomiPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="環境対策課" division="廃棄物対策係" tel="0100-88-1136（内線 152）" updated="令和8年4月1日" />
+          <PageInfo department="環境対策課" division="廃棄物対策係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

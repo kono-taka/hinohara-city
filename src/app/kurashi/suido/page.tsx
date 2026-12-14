@@ -189,7 +189,7 @@ export default function SuidoPage() {
             </table>
           </div>
 
-          <PageInfo department="上下水道課" tel="0100-88-1170（内線 170）" updated="令和8年4月1日" />
+          <PageInfo department="上下水道課" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

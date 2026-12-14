@@ -125,12 +125,12 @@ export default function BiwaPage() {
               <tbody>
                 <tr><th>日野原市観光案内所</th><td><Glyph name="phone" /> <strong>0100-88-1150</strong></td></tr>
                 <tr><th>開館時間</th><td>9:00〜17:00（年中無休）</td></tr>
-                <tr><th>産業振興課 観光係</th><td><Glyph name="phone" /> <strong>0100-88-1144</strong>（内線 144）</td></tr>
+                <tr><th>産業振興課 観光係</th><td><Glyph name="phone" /> <strong>0100-88-1141</strong>（内線 144）</td></tr>
               </tbody>
             </table>
           </div>
 
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和8年4月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

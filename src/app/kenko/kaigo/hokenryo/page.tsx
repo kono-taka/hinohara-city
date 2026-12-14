@@ -45,14 +45,14 @@ export default function Page() {
                 <tr><th>特別徴収（年金天引き）</th><td>老齢・退職・障害・遺族年金が年額18万円以上の方</td></tr>
                 <tr><th>普通徴収（口座振替・納付書）</th><td>年金額が18万円未満の方・年度途中に65歳になった方</td></tr>
                 <tr><th>口座振替手続き</th><td>市役所または金融機関窓口で手続き。毎月27日（金融機関休業日の場合は翌営業日）に引落</td></tr>
-                <tr><th>減額申請</th><td>災害・失業・所得減少など特別な事情がある場合は高齢者支援課へご相談ください</td></tr>
+                <tr><th>減額申請</th><td>災害・失業・所得減少など特別な事情がある場合は介護保険課へご相談ください</td></tr>
               </tbody>
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　高齢者支援課　<Glyph name="phone" /> 0100-88-1121
+            <strong>お問い合わせ</strong>　介護保険課　<Glyph name="phone" /> 0100-88-1162
           </div>
-          <PageInfo department="高齢者支援課" division="保険料係" tel="0100-88-1121" updated="令和8年4月1日" />
+          <PageInfo department="介護保険課" division="保険料係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

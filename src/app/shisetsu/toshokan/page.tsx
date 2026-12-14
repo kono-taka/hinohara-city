@@ -101,7 +101,7 @@ export default function Page() {
             <strong>お問い合わせ</strong>　日野原市立中央図書館　<Glyph name="phone" /> 0100-88-4500<br />
             インターネット予約・利用状況確認：「日野原市図書館蔵書検索システム」（市ウェブトップページよりアクセス）
           </div>
-          <PageInfo department="生涯学習課" division="図書館係" tel="0100-88-8311（内線 311）" updated="令和6年4月1日" />
+          <PageInfo department="生涯学習課" division="図書館係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

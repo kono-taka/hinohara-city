@@ -439,7 +439,7 @@ export default function GaiyouPage() {
             </div>
           </div>
 
-          <PageInfo department="企画政策課" tel="0100-88-1114（内線 101）" updated="令和8年6月11日" />
+          <PageInfo department="企画政策課" updated="令和8年6月11日" />
         </main>
         <Sidebar />
       </div>

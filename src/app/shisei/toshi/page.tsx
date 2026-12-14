@@ -26,12 +26,12 @@ const procedures = [
   {
     title: "開発許可申請",
     desc: "市街化区域で1,000m² 以上、市街化調整区域では規模を問わず、土地の区画形質を変更する場合に必要です。",
-    dept: "都市建設課（開発許可係）",
+    dept: "都市計画課（開発許可係）",
   },
   {
     title: "建築確認申請",
     desc: "建築物の新築・増改築・用途変更を行う場合、建築基準法に基づく確認が必要です。市内建築は千葉県建築指導課または指定確認検査機関が窓口です。",
-    dept: "都市建設課（建築指導係）",
+    dept: "都市計画課（建築指導係）",
   },
   {
     title: "農地転用許可",
@@ -41,7 +41,7 @@ const procedures = [
   {
     title: "都市計画変更の提案",
     desc: "土地権利者・NPO等が用途地域などの都市計画変更を市に提案できる制度です（都市計画法 第21条の2）。",
-    dept: "都市建設課（都市計画係）",
+    dept: "都市計画課（都市計画係）",
   },
 ];
 
@@ -158,7 +158,7 @@ export default function ToshiPage() {
               <li>日野原市景観計画（令和3年3月改定）</li>
             </ul>
             <p style={{ fontSize: 12, color: "#666", marginTop: 4 }}>
-              各資料は都市建設課窓口でも配布しています（無料）。
+              各資料は都市計画課窓口でも配布しています（無料）。
             </p>
           </div>
 
@@ -167,16 +167,16 @@ export default function ToshiPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>担当課</th><td>都市建設課（都市計画係）</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /> <strong>0100-88-1130</strong>（内線210）</td></tr>
+                <tr><th>担当課</th><td>都市計画課（都市計画係）</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /> <strong>0100-88-1185</strong>（内線210）</td></tr>
                 <tr><th>メール</th><td>toshi@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日8:30〜17:15（祝日・年末年始を除く）</td></tr>
-                <tr><th>窓口場所</th><td>市役所本庁舎2階　都市建設課</td></tr>
+                <tr><th>窓口場所</th><td>市役所本庁舎4階　都市計画課</td></tr>
               </tbody>
             </table>
           </div>
 
-          <PageInfo department="都市建設課" division="都市計画係" tel="0100-88-1130（内線210）" updated="令和6年4月1日" />
+          <PageInfo department="都市計画課" division="都市計画係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

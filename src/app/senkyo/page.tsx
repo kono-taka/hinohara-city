@@ -173,7 +173,6 @@ export default function SenkyoPage() {
 
           <PageInfo
             department="選挙管理委員会事務局"
-            tel="0100-88-8340（内線 340）"
             updated="令和8年4月1日"
           />
         </main>

@@ -112,7 +112,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="環境対策課" division="廃棄物対策係" tel="0100-88-1293（内線 293）" updated="令和8年7月28日" />
+          <PageInfo department="環境対策課" division="廃棄物対策係" updated="令和8年7月28日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

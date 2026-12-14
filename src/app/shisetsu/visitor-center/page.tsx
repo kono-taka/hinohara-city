@@ -61,9 +61,9 @@ export default function Page() {
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
             <strong>お問い合わせ</strong>　白嶺高原ビジターセンター　<Glyph name="phone" /> 0100-58-2100<br />
-            ※冬季（11月下旬〜4月下旬）は閉館のため、市役所 観光振興課（<Glyph name="phone" /> 0100-88-1138）へお問い合わせください。
+            ※冬季（11月下旬〜4月下旬）は閉館のため、市役所 産業振興課（<Glyph name="phone" /> 0100-88-1141）へお問い合わせください。
           </div>
-          <PageInfo department="観光振興課" tel="0100-88-1138" updated="令和5年4月1日" />
+          <PageInfo department="産業振興課" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -207,7 +207,7 @@ export default function OnsenPage() {
             <a href="/kanko/access">アクセス情報 →</a>
           </div>
 
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和8年4月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

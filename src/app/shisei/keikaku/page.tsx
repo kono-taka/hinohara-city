@@ -117,7 +117,7 @@ export default function KeikakuPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="企画政策課" division="総合計画係" tel="0100-88-1114（内線 101）" updated="令和5年3月31日" />
+          <PageInfo department="企画政策課" division="総合計画係" updated="令和5年3月31日" />
         </main>
         <Sidebar />
       </div>

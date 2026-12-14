@@ -210,7 +210,7 @@ export default function ZeiPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="税務課" division="市民税係" tel="0100-88-1116（内線 221）" updated="令和8年4月1日" />
+          <PageInfo department="税務課" division="市民税係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

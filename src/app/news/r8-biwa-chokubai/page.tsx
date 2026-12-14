@@ -23,7 +23,7 @@ export default function Page() {
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span>発信日：2026年6月3日</span>
-            <span>担当課：農林振興課</span>
+            <span>担当課：農林課</span>
             <span className="news-tag info" style={{ fontSize: 11 }}>お知らせ</span>
           </div>
 
@@ -73,13 +73,13 @@ export default function Page() {
 
             <div style={{ background: "#fffbf0", border: "1px solid #e8d9a0", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>びわ農業に関心のある方へ</strong><br />
-              農林振興課では、びわ農園の後継者確保や新規就農希望者への支援を行っています。見学・相談を希望される方は農林振興課までお気軽にご連絡ください。
+              農林課では、びわ農園の後継者確保や新規就農希望者への支援を行っています。見学・相談を希望される方は農林課までお気軽にご連絡ください。
             </div>
           </div>
 
           <div style={{ border: "1px solid var(--border-light)", padding: "12px 16px", background: "#f4f8ff", fontSize: 13, lineHeight: 1.8 }}>
             <strong>このページに関するお問い合わせ</strong>
-            <p style={{ margin: "6px 0 0" }}>農林振興課　<Glyph name="phone" /> 0100-88-1271（内線 271）（平日 8:30〜17:15）</p>
+            <p style={{ margin: "6px 0 0" }}>農林課　<Glyph name="phone" /> 0100-88-1143（内線 143）（平日 8:30〜17:15）</p>
           </div>
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>

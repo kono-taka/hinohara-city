@@ -96,7 +96,7 @@ export default function KankyoPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="環境対策課" tel="0100-88-1136（内線 152）" updated="令和6年4月1日" />
+          <PageInfo department="環境対策課" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

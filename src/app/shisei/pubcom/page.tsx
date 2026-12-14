@@ -169,7 +169,6 @@ export default function PubComPage() {
           <PageInfo
             department="企画政策課"
             division="政策企画係"
-            tel="0100-88-1114（内線 101）"
             updated="令和8年6月1日"
           />
         </main>

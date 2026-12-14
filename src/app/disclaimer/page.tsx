@@ -52,12 +52,12 @@ export default function DisclaimerPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>企画政策課 広報広聴係</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1115</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1114</td></tr>
                 <tr><th>メール</th><td>koho@city.hinohara.lg.jp</td></tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="企画政策課" division="広報広聴係" tel="0100-88-1115" updated="令和元年5月1日" />
+          <PageInfo department="企画政策課" division="広報広聴係" updated="令和元年5月1日" />
         </main>
         <Sidebar />
       </div>

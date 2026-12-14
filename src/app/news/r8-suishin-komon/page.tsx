@@ -62,7 +62,7 @@ export default function Page() {
             </p>
           </div>
 
-          <PageInfo department="企画政策課" tel="0100-88-1114（内線 114）" updated="令和8年12月13日" />
+          <PageInfo department="企画政策課" updated="令和8年12月13日" />
         </main>
         <Sidebar />
       </div>

@@ -27,9 +27,9 @@ export default function Page() {
             <table className="content-table">
               
               <tbody>
-                <tr><th>身体障害者手帳</th><td>視覚・聴覚・肢体不自由・内部障害など。申請：市役所1階 福祉課</td></tr>
-                <tr><th>療育手帳（知的障害）</th><td>知的障害のある方。申請：市役所1階 福祉課（千葉県による判定）</td></tr>
-                <tr><th>精神障害者保健福祉手帳</th><td>精神疾患（うつ病・統合失調症等）のある方。申請：市役所1階 福祉課</td></tr>
+                <tr><th>身体障害者手帳</th><td>視覚・聴覚・肢体不自由・内部障害など。申請：市役所3階 福祉課</td></tr>
+                <tr><th>療育手帳（知的障害）</th><td>知的障害のある方。申請：市役所3階 福祉課（千葉県による判定）</td></tr>
+                <tr><th>精神障害者保健福祉手帳</th><td>精神疾患（うつ病・統合失調症等）のある方。申請：市役所3階 福祉課</td></tr>
               </tbody>
             </table>
           </div>
@@ -50,9 +50,9 @@ export default function Page() {
             手帳の等級により受けられる支援が異なります。詳細はお気軽に窓口へお問い合わせください。
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1120
+            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1161
           </div>
-          <PageInfo department="福祉課" division="障がい福祉係" tel="0100-88-1120" updated="令和6年4月1日" />
+          <PageInfo department="福祉課" division="障がい福祉係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

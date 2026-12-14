@@ -42,7 +42,7 @@ export default function Page() {
               <tbody>
                 <tr><th>対象</th><td>身体障害者手帳1・2級または療育手帳A判定を持つ方（所得制限あり）</td></tr>
                 <tr><th>助成内容</th><td>健康保険適用の医療費の自己負担分を助成（入院・通院・調剤）</td></tr>
-                <tr><th>手続き</th><td>市役所1階 福祉課（医療費助成受給者証の申請が必要）</td></tr>
+                <tr><th>手続き</th><td>市役所3階 福祉課（医療費助成受給者証の申請が必要）</td></tr>
               </tbody>
             </table>
           </div>
@@ -57,9 +57,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　市民課（国保係）　<Glyph name="phone" /> 0100-88-1113
+            <strong>お問い合わせ</strong>　健康推進課（国保係）　<Glyph name="phone" /> 0100-88-1165
           </div>
-          <PageInfo department="健康推進課" division="国保係" tel="0100-88-1165（内線 165）" updated="令和6年10月1日" />
+          <PageInfo department="健康推進課" division="国保係" updated="令和6年10月1日" />
         </main>
         <Sidebar />
       </div>

@@ -153,7 +153,6 @@ export default function ReikiPage() {
           <PageInfo
             department="総務課"
             division="庶務係"
-            tel="0100-88-1121（内線 121）"
             updated="令和8年4月1日"
           />
         </main>

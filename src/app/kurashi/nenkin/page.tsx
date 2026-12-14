@@ -194,7 +194,7 @@ export default function NenkinPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>日野原市役所 市民課</th><td><Glyph name="phone" /> 0100-88-1102（内線 102）　市役所1階</td></tr>
+                <tr><th>日野原市役所 市民課</th><td><Glyph name="phone" /> 0100-88-1113（内線 212）　市役所1階</td></tr>
                 <tr><th>受付時間</th><td>平日 8:30〜17:15</td></tr>
                 <tr><th>年金事務所</th><td>お近くの年金事務所は、日本年金機構の「<a href="https://www.nenkin.go.jp/section/soudan/index.html" target="_blank" rel="noopener noreferrer">全国の相談・手続き窓口</a>」で確かめられます</td></tr>
                 <tr><th>年金ナビダイヤル</th><td><Glyph name="phone" /> 0570-05-1165（平日 8:30〜17:15）</td></tr>
@@ -202,7 +202,7 @@ export default function NenkinPage() {
             </table>
           </div>
 
-          <PageInfo department="市民課" division="年金係" tel="0100-88-1102（内線 102）" updated="令和8年4月1日" />
+          <PageInfo department="市民課" division="年金係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

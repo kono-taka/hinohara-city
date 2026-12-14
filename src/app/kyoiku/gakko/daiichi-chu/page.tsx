@@ -89,7 +89,7 @@ export default function Page() {
             <h3>アクセス・通学区域</h3>
             <table className="content-table">
               <tbody>
-                <tr><th>通学区域</th><td>中央地区・東部地区の一部（詳細は学校教育課へお問い合わせください）</td></tr>
+                <tr><th>通学区域</th><td>中央地区・東部地区の一部（詳細は教育総務課へお問い合わせください）</td></tr>
                 <tr><th>最寄りバス停</th><td>市営ひのはらバス「中央小学校前」停留所より徒歩5分（最寄り鉄道駅：JR君津駅）</td></tr>
                 <tr><th>スクールバス</th><td>なし（徒歩・自転車通学）</td></tr>
                 <tr><th>駐車場</th><td>来校者用駐車場あり（8台）。行事の際は混雑します。できる限り公共交通機関をご利用ください。</td></tr>
@@ -101,9 +101,9 @@ export default function Page() {
             <strong>お問い合わせ</strong><br />
             日野原市立第一中学校　<Glyph name="phone" /> 0100-88-3100<br />
             受付時間：平日 午前8時〜午後5時<br />
-            学校に関する全般的なお問い合わせは、学校教育課（<Glyph name="phone" /> 0100-88-1140）へもどうぞ。
+            学校に関する全般的なお問い合わせは、教育総務課（<Glyph name="phone" /> 0100-88-8301）へもどうぞ。
           </div>
-          <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和5年4月1日" />
+          <PageInfo department="教育総務課" division="学校教育係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

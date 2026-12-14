@@ -166,7 +166,7 @@ export default function JuminPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="市民課" division="窓口班" tel="0100-88-1113（内線 212）" updated="令和7年10月1日" />
+          <PageInfo department="市民課" division="窓口班" updated="令和7年10月1日" />
         </main>
         <Sidebar />
       </div>

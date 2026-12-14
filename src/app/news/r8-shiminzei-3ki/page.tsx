@@ -100,7 +100,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="税務課" division="収税係" tel="0100-88-1212（内線 212）" updated="令和8年11月13日" />
+          <PageInfo department="収納課" updated="令和8年11月13日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

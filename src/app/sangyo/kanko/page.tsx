@@ -92,14 +92,14 @@ export default function SangyoKankoPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>担当課</th><td>観光振興課（観光政策係・誘客促進係）</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1138</strong></td></tr>
+                <tr><th>担当課</th><td>産業振興課（観光政策係・誘客促進係）</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1141</strong></td></tr>
                 <tr><th>メール</th><td>kanko@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和6年4月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -39,7 +39,7 @@ export default function Page() {
             <table className="content-table">
               
               <tbody>
-                <tr><th>① 申請</th><td>市役所1階 高齢者支援課 または地域包括支援センターで申請書を提出</td></tr>
+                <tr><th>① 申請</th><td>市役所3階 介護保険課 または地域包括支援センターで申請書を提出</td></tr>
                 <tr><th>② 認定調査</th><td>調査員が自宅等に訪問し、心身の状況を調査（申請後おおむね2週間以内）</td></tr>
                 <tr><th>③ 主治医意見書</th><td>市が主治医に意見書作成を依頼します（費用は市が負担）</td></tr>
                 <tr><th>④ 審査・判定</th><td>介護認定審査会（医療・保健・福祉の専門家）が審査</td></tr>
@@ -49,9 +49,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　高齢者支援課　<Glyph name="phone" /> 0100-88-1121
+            <strong>お問い合わせ</strong>　介護保険課　<Glyph name="phone" /> 0100-88-1162
           </div>
-          <PageInfo department="高齢者支援課" tel="0100-88-1121" updated="令和6年4月1日" />
+          <PageInfo department="介護保険課" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

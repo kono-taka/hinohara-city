@@ -98,7 +98,7 @@ export default function KeikaiPage() {
           </p>
           <p style={{ fontSize: 13, textAlign: "center", color: "#555" }}>防災行政無線の放送が聞き取れなかった場合は、上記番号に電話すると直近の放送内容を自動音声で確認できます。</p>
         </div>
-        <PageInfo department="総務課" division="防災係" tel="0100-88-1112" updated="令和8年12月13日" />
+        <PageInfo department="総務課" division="防災係" updated="令和8年12月13日" />
       </div>
       <SiteFooter />
     </>

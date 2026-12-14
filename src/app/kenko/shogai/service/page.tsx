@@ -43,7 +43,7 @@ export default function Page() {
             <table className="content-table">
               
               <tbody>
-                <tr><th>① 申請</th><td>市役所1階 福祉課 障がい係（窓口または郵送）</td></tr>
+                <tr><th>① 申請</th><td>市役所3階 福祉課 障がい係（窓口または郵送）</td></tr>
                 <tr><th>② 障害支援区分認定</th><td>認定調査員が訪問・コンピュータ判定・審査会での判定</td></tr>
                 <tr><th>③ サービス等利用計画作成</th><td>相談支援事業所がサービスの計画を作成</td></tr>
                 <tr><th>④ サービス利用開始</th><td>事業所との契約後、サービス開始</td></tr>
@@ -52,9 +52,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1120
+            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1161
           </div>
-          <PageInfo department="福祉課" division="障がい福祉係" tel="0100-88-1120" updated="令和5年4月1日" />
+          <PageInfo department="福祉課" division="障がい福祉係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -97,7 +97,7 @@ export default function TokusanhinPage() {
             <p style={{ fontSize: 13, lineHeight: 1.7 }}>主な認定品: 白嶺こうじ味噌 / ぽんなわびわ / 房州びわ（房州早生・大房） / 白嶺牛乳 / ひのはら落花生（煎り・ゆで・バター）/ 棚田米コシヒカリ / 房総里芋 / ひのはら天然はちみつ / 菜種油「ひのはらの花」/ 干しきのこセット（エリンギ・なめこ）/ 白嶺バター / ひのはら地酒「白嶺の雫」（3種）/ びわゼリー・びわジャム / 落花生ドライフルーツ / 房総本染め（日野原更紗）/ 木工クラフト「白嶺の森」/ ほか</p>
             <p style={{ fontSize: 12, color: "#666" }}>認定品の詳細一覧は産業振興課 観光係・観光協会の窓口でパンフレットを配布しています。</p>
           </div>
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和6年4月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

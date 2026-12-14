@@ -23,7 +23,7 @@ export default function Page() {
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span>発信日：2026年7月17日</span>
-            <span>担当課：農林振興課</span>
+            <span>担当課：農林課</span>
             <span className="news-tag info" style={{ fontSize: 11 }}>お知らせ</span>
           </div>
 
@@ -74,11 +74,11 @@ export default function Page() {
 
             <div style={{ background: "#fffbf0", border: "1px solid #e8d9a0", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>びわ農業の後継者・新規就農についてのご相談</strong><br />
-              農林振興課では、びわ農家の後継者育成や新規就農希望者を支援しています。見学・相談をご希望の方はお気軽にお問い合わせください。
+              農林課では、びわ農家の後継者育成や新規就農希望者を支援しています。見学・相談をご希望の方はお気軽にお問い合わせください。
             </div>
           </div>
 
-          <PageInfo department="農林振興課" division="農業振興係" tel="0100-88-1271（内線 271）" updated="令和8年7月17日" />
+          <PageInfo department="農林課" division="農業振興係" updated="令和8年7月17日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

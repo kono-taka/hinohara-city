@@ -156,7 +156,7 @@ export default function ToshokanPage() {
             <Glyph name="phone" /> 0100-88-4500　開館時間内にお電話ください<br />
             貸出延長・予約も電話で受け付けています
           </div>
-          <PageInfo department="生涯学習課" division="図書館係" tel="0100-88-8311（内線 311）" updated="令和6年4月1日" />
+          <PageInfo department="生涯学習課" division="図書館係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>
