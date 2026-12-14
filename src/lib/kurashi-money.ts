@@ -217,3 +217,108 @@ export function weeklyHoursFor(target: number, hourly: number): number {
   if (hourly <= 0) return 0;
   return Math.floor((target / (hourly * WEEKS_PER_YEAR)) * 10 + 1e-9) / 10;
 }
+
+// ---------- 老後資金（65歳から、年金で足りない分） ----------
+/**
+ * 公的年金の例（令和8年度の月額。厚生労働省「令和8年度の年金額改定について」）。
+ * 多様な例は、令和6年度に65歳になった方の平均的な加入期間から出した概算
+ */
+export const NENKIN_REI = {
+  kokuminMangaku: 70_608, // 国民年金（老齢基礎年金）を40年納めた1人分
+  fuufu: 237_279, // 会社員として40年働いた人と、その間ずっと扶養に入っていた配偶者の、夫婦2人分
+  kaishaOtoko: 176_793, // 会社員の期間が中心の男性
+  kaishaOnna: 134_640, // 会社員の期間が中心の女性
+  jieiOtoko: 63_513, // 自営業など（国民年金だけ）の期間が中心の男性
+  jieiOnna: 61_771, // 自営業など（国民年金だけ）の期間が中心の女性
+} as const;
+
+/** 65歳以上の無職世帯の、1か月の消費支出（総務省「家計調査（家計収支編）」2025年平均） */
+export const ROUGO_SEIKATSUHI = { fuufu: 263_979, hitori: 148_445 } as const;
+
+/**
+ * 年金から引かれる税金と保険料（介護保険料・住民税など）の割合の目安。
+ * 家計調査（2025年）で、65歳以上の無職世帯の実収入に対する非消費支出は、夫婦で約13%・ひとりで約10%
+ */
+export const NENKIN_HIKARERU = 0.1;
+
+export type RougoInput = {
+  pension: number; // 年金の見込み（月額・額面。世帯の合計）
+  living: number; // 老後の生活費（月額）
+  age: number; // いまの年齢
+  until: number; // 何歳までの分を考えるか
+  savings: number; // 老後に使える貯え（いまの貯金・退職金の見込みなど）
+};
+
+export const ROUGO_START = 65;
+
+/** 年金の手取りで生活費をまかなえない分を、65歳（いまが65歳以上なら、いま）から until 歳まで足し合わせる */
+export function rougo({ pension, living, age, until, savings }: RougoInput) {
+  const net = Math.round(pension * (1 - NENKIN_HIKARERU));
+  const gapMonthly = Math.max(0, living - net);
+  const from = Math.max(age, ROUGO_START);
+  const years = Math.max(0, until - from);
+  const need = gapMonthly * 12 * years;
+  const toPrepare = Math.max(0, need - savings);
+  const yearsToStart = Math.max(0, ROUGO_START - age);
+  return { net, gapMonthly, years, need, toPrepare, yearsToStart };
+}
+
+// ---------- 教育費（子どもひとり分） ----------
+export type Setchi = "kou" | "shi"; // 公立 / 私立
+export type Gakko = "youchien" | "shou" | "chuu" | "kou";
+
+/**
+ * 学校ごとの学習費の合計（円）。文部科学省「令和5年度 子供の学習費調査」の、学年ごとの平均を足した額。
+ * 学校に払うお金・給食費・塾や習いごとの費用を含み、食費などの生活費は含まない
+ */
+export const GAKUSHUHI: Record<Gakko, { label: string; from: number; years: number; kou: number; shi: number }> = {
+  youchien: { label: "幼稚園", from: 3, years: 3, kou: 532_177, shi: 1_038_087 },
+  shou: { label: "小学校", from: 6, years: 6, kou: 2_017_378, shi: 10_974_394 },
+  chuu: { label: "中学校", from: 12, years: 3, kou: 1_626_213, shi: 4_671_589 },
+  kou: { label: "高校", from: 15, years: 3, kou: 1_787_328, shi: 3_077_235 },
+};
+
+/** 小学校から高校までの進み方 */
+export const SHINRO: { key: string; label: string; shou: Setchi; chuu: Setchi; kou: Setchi }[] = [
+  { key: "kou", label: "小・中・高とも公立", shou: "kou", chuu: "kou", kou: "kou" },
+  { key: "kou-shi", label: "高校だけ私立", shou: "kou", chuu: "kou", kou: "shi" },
+  { key: "chuu-shi", label: "中学から私立", shou: "kou", chuu: "shi", kou: "shi" },
+  { key: "shou-shi", label: "小学校から私立", shou: "shi", chuu: "shi", kou: "shi" },
+];
+
+/**
+ * 大学の4年間に、学校に納めるお金（入学料＋（授業料＋施設設備費）× 4年）。
+ * 国立は国の省令の標準額、私立は文部科学省「私立大学等の令和7年度入学者に係る学生納付金等調査」の平均
+ */
+export const DAIGAKU: { key: string; label: string; nyugaku: number; nenkan: number }[] = [
+  { key: "kokuritsu", label: "国立大学", nyugaku: 282_000, nenkan: 535_800 },
+  { key: "bunkei", label: "私立大学（文科系）", nyugaku: 219_951, nenkan: 850_392 + 141_892 },
+  { key: "rikei", label: "私立大学（理科系）", nyugaku: 245_362, nenkan: 1_195_313 + 161_378 },
+];
+export const DAIGAKU_NEN = 4;
+export const daigakuTotal = (d: { nyugaku: number; nenkan: number }) => d.nyugaku + d.nenkan * DAIGAKU_NEN;
+
+/** その学校のうち、いまの年齢から先にかかる分（年数で割り振る） */
+export function gakkoRest(g: Gakko, setchi: Setchi, age: number): number {
+  const s = GAKUSHUHI[g];
+  const left = Math.min(s.years, Math.max(0, s.from + s.years - Math.max(age, s.from)));
+  return Math.round((s[setchi] * left) / s.years);
+}
+
+/** いまの年齢から高校卒業までの学習費（youchien が null なら幼稚園の分は入れない） */
+export function gakushuhiRest(age: number, shinro: { shou: Setchi; chuu: Setchi; kou: Setchi }, youchien: Setchi | null = null): number {
+  return (youchien ? gakkoRest("youchien", youchien, age) : 0)
+    + gakkoRest("shou", shinro.shou, age) + gakkoRest("chuu", shinro.chuu, age) + gakkoRest("kou", shinro.kou, age);
+}
+
+/**
+ * 児童手当（令和6年10月からの制度）を、いまの年齢から高校卒業まで受け取る額の目安。
+ * 3歳未満は月15,000円、3歳から高校生年代までは月10,000円。第3子以降は、どの年齢でも月30,000円。
+ * 年齢は誕生日で区切り、高校卒業は18歳の誕生日までとして数える（実際は18歳になった年度の3月まで）
+ */
+export function jidouTeate(age: number, daisanshi = false): number {
+  const a = Math.max(0, age);
+  const under3 = Math.max(0, 3 - a) * 12;
+  const over3 = Math.max(0, 18 - Math.max(a, 3)) * 12;
+  return daisanshi ? (under3 + over3) * 30_000 : under3 * 15_000 + over3 * 10_000;
+}

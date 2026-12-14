@@ -92,6 +92,16 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、毎月の積立額と年数を入れてみましょう。つぎに、増える割合を0%と3%で比べてみてください。実際の投資では、値下がりする年もあります。" },
     { who: "hinopon", face: "happy", text: "いくつかの割合で比べてみるぽん!" },
   ],
+  rougo: [
+    { who: "hinopon", face: "think", text: "老後のお金って、みんな同じだけいるぽん?" },
+    { who: "kurumisensei", face: "normal", text: "いいえ、年金と生活費で、世帯ごとに違います。まず、ねんきん定期便で年金の見込みを確かめましょう。つぎに、いまの1か月の生活費と比べてみてください。" },
+    { who: "hinopon", face: "happy", text: "定期便、引き出しから探してみるぽん!" },
+  ],
+  kyouikuhi: [
+    { who: "hinopon", face: "think", text: "教育費は、いつたくさん要るぽん?" },
+    { who: "kurumisensei", face: "normal", text: "まとまったお金が一度に要るのは、多くの場合、大学に入るときです。まず、子どもの年齢を入れて、18歳までの年数を見てみましょう。つぎに、児童手当をためておくと、入学のときの備えになります。" },
+    { who: "hinopon", face: "happy", text: "18歳の春に向けて、少しずつだぽん!" },
+  ],
   ideco: [
     { who: "hinopon", face: "think", text: "老後のために積み立てると、税金も安くなるぽん?" },
     { who: "kurumisensei", face: "normal", text: "まず、iDeCoの掛金は、全額が所得から差し引かれます。つぎに、そのお金は原則60歳まで引き出せません。それまでに使うお金は、別に分けておきましょう。" },

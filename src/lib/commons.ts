@@ -8,7 +8,7 @@ export const COMMONS = {
   nameEn: "HINOHARA COMMONS",
   tagline: "日野原市の無料ウェブツール",
   description:
-    "日野原市が提供している無料のウェブツールです。手取り・ふるさと納税・相続税・医療費控除・年収の壁・住宅ローンの計算、ライフプラン、家計の見直し、請求書づくり、写真の整理やQRコードづくりに使えます。登録は要りません。入力した内容は市に送られず、お使いの端末の中だけに保存されます。市外の方もお使いいただけます。",
+    "日野原市が提供している無料のウェブツールです。手取り・ふるさと納税・相続税・医療費控除・年収の壁・住宅ローン・老後資金・教育費の計算、ライフプラン、家計の見直し、請求書づくり、写真の整理やQRコードづくりに使えます。登録は要りません。入力した内容は市に送られず、お使いの端末の中だけに保存されます。市外の方もお使いいただけます。",
   base: "/commons",
   origin: "https://hinohara.city",
   department: "企画政策課",
@@ -31,7 +31,7 @@ export type Category = {
 // カテゴリーは少なく保つ（12/13 たか「カテゴリーおおすぎない？」）。ツールが1つもないカテゴリーは出さない（visibleCategories）
 export const CATEGORIES: Category[] = [
   { slug: "okane", title: "お金と税金", short: "お金", icon: "coin", tone: "money",
-    lead: "手取り・ふるさと納税・相続税・医療費控除・年収の壁・住宅ローン・つみたての計算や、ライフプラン・家計の見直しなど、暮らしのお金を確かめるためのツールです。年収などを入れると目安がわかります。" },
+    lead: "手取り・ふるさと納税・相続税・医療費控除・年収の壁・住宅ローン・つみたて・老後資金・教育費の計算や、ライフプラン・家計の見直しなど、暮らしのお金を確かめるためのツールです。年収などを入れると目安がわかります。" },
   { slug: "shorui", title: "書類と写真", short: "書類", icon: "photo", tone: "work",
     lead: "申請に出す写真やPDFをととのえたり、請求書やQRコードをつくったりするためのツールです。写真やPDFの処理は、すべてお使いの端末の中で行います。" },
   { slug: "anshin", title: "くらしの安心", short: "安心", icon: "shield", tone: "safe",
@@ -102,6 +102,20 @@ export const TOOLS: CommonsTool[] = [
     who: "通院や出産で医療費が多かった方", icon: "shield", tone: "money", category: "okane",
     audience: ["personal"], maker: "city", isNew: true,
     keywords: ["医療費控除", "10万円", "確定申告", "セルフメディケーション税制", "いくら戻る"],
+  },
+  {
+    slug: "rougo", title: "老後資金の目安", catch: "年金で足りない分と、今から備える額がわかります。",
+    desc: "ねんきん定期便に書いてある年金の見込みを入れて使います。生活費・年齢・いまの貯えも変えられます。毎月の額は、増え方0%・3%・5%の3つで並べます。",
+    who: "老後のお金が気になりはじめた方", icon: "wallet", tone: "life", category: "okane",
+    audience: ["personal"], maker: "city", isNew: true,
+    keywords: ["老後資金", "年金", "いくら必要", "老後 生活費", "ねんきん定期便", "2000万円"],
+  },
+  {
+    slug: "kyouikuhi", title: "教育費の目安", catch: "公立・私立の進路ごとに、子どもひとりにかかるお金がわかります。",
+    desc: "子どもの年齢を入れて使います。高校までと大学を分けて並べ、児童手当で受け取れる額と、大学の入学までに毎月ためる額もわかります。",
+    who: "子育て中の方・これから子どもを迎える方", icon: "book", tone: "life", category: "okane",
+    audience: ["personal"], maker: "city", isNew: true,
+    keywords: ["教育費", "学費", "公立 私立", "大学 費用", "子供の学習費調査", "児童手当", "いくら必要"],
   },
   {
     slug: "ideco", title: "iDeCoで安くなる税金", catch: "掛金で税金がいくら安くなるかわかります。",
@@ -212,8 +226,6 @@ export const TOOLS: CommonsTool[] = [
 
 // これからつくるもの（日付は決めていない）。カテゴリーごとに表示する
 export const UPCOMING: { title: string; desc: string; category: string; audience: Audience[] }[] = [
-  { title: "老後資金の目安", desc: "年金の見込みと、今から毎月いくら備えればいいか。", category: "okane", audience: ["personal"] },
-  { title: "教育費の目安", desc: "公立・私立の進路ごとに、子どもひとりにかかるお金。", category: "okane", audience: ["personal"] },
   { title: "あやしい連絡チェッカー", desc: "届いたメールやSMSが詐欺の手口に似ていないか、落ち着いて確かめる。", category: "anshin", audience: ["personal"] },
   { title: "スマホ安心ガイド", desc: "設定・パスワード・家族の見守りなど、スマホを安心して使う基本。", category: "anshin", audience: ["personal"] },
 ];
