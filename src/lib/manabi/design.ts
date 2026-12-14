@@ -151,6 +151,16 @@ export const wording = [
 /**
  * 数の基準。「大きな」「押しやすい」を 数で 決めて、点検で 測れるように する。
  */
+/* カーソル(マウスの しるし)。絵は public/manabi/cursors/、決まりは src/app/manabi/cursor.css */
+export const cursors = [
+  { key: "default", name: "ふだん", token: "--mx-cur", hot: "やじるしの先", use: "押せないところ。白いやじるし" },
+  { key: "pointer", name: "押せる", token: "--mx-cur-pointer", hot: "ゆびの先", use: "ボタン・リンク・えらぶカード・絵のタッチ。きいろのゆびさしで、色と形の両方が変わる" },
+  { key: "text", name: "文字を入れる", token: "--mx-cur-text", hot: "まん中", use: "キーボードで文字を入れるらん(数字ボタンで入れるらんは、ふだんのまま)" },
+  { key: "grab", name: "つかめる", token: "--mx-cur-grab", hot: "手のひら", use: "スライダーなど、つかんで動かすもの" },
+  { key: "grabbing", name: "つかんでいる", token: "--mx-cur-grabbing", hot: "手のひら", use: "つかんで動かしているあいだ" },
+  { key: "pencil", name: "かく", token: "--mx-cur-pencil", hot: "えんぴつの先", use: "字をなぞる・かくところ" },
+] as const;
+
 export const sizes = [
   { name: "押せるもの", value: "44px 以上", note: "番号・読み上げ・小さなボタンもふくむ。主なボタン(こたえあわせ・つぎへ)は 52px 以上" },
   { name: "子どもが読む文", value: "16px 以上", note: "本文は 21px(スマホ 19px)。ふりがなは別" },

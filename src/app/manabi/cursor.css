@@ -1,0 +1,31 @@
+/*
+ * まなびの カーソル(マウスの しるし)。.mx の 中だけに 効く(市の サイトは 変えない)。タッチの 端末では 出ない。
+ * - ふだん: 白い やじるし。押せる ところ: きいろの ゆびさし(色と 形の 両方が 変わる)
+ * - 当たる 点(ホットスポット)は、やじるしの 先・ゆびの 先・えんぴつの 先。絵を 変えたら ここの 数字も 合わせる
+ * - 絵が 読めない ブラウザでは、うしろに 書いた ふつうの カーソルに なる
+ * 部品の CSS では cursor: pointer と 書かず、var(--mx-cur-pointer, pointer) を 使う。
+ */
+.mx {
+  --mx-cur: url("/manabi/cursors/default.svg") 6 4, default;
+  --mx-cur-pointer: url("/manabi/cursors/pointer.svg") 14 4, pointer;
+  --mx-cur-text: url("/manabi/cursors/text.svg") 16 16, text;
+  --mx-cur-grab: url("/manabi/cursors/grab.svg") 16 14, grab;
+  --mx-cur-grabbing: url("/manabi/cursors/grabbing.svg") 16 16, grabbing;
+  --mx-cur-pencil: url("/manabi/cursors/pencil.svg") 5 27, crosshair;
+  cursor: var(--mx-cur);
+}
+.mx :is(a[href], button, summary, select, label[for], [role="button"], [role="tab"], input[type="checkbox"], input[type="radio"]) { cursor: var(--mx-cur-pointer); }
+.mx label:has(input) { cursor: var(--mx-cur-pointer); }
+.mx :is(button, input, select):disabled, .mx [aria-disabled="true"] { cursor: var(--mx-cur); }
+.mx :is(input:not([type]), input[type="text"], input[type="search"], input[type="number"], textarea):not(:disabled):not([inputmode="none"]) { cursor: var(--mx-cur-text); }
+.mx input[type="range"] { cursor: var(--mx-cur-grab); }
+.mx input[type="range"]:active { cursor: var(--mx-cur-grabbing); }
+
+/* DSページの 見本 */
+.mx .mx-cur-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.mx .mx-cur-tile { background: var(--mx-surface); border-radius: var(--mx-r-m); box-shadow: var(--mx-sh-1); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-height: 150px; }
+.mx .mx-cur-tile img { display: block; }
+.mx .mx-cur-tile strong { font-size: 16px; }
+.mx .mx-cur-tile small { font-size: 14px; line-height: 1.5; color: var(--mx-ink-2); }
+.mx .mx-cur-tile code { font-size: 12px; color: var(--mx-ink-2); margin-top: auto; }
+.mx input[inputmode="none"] { cursor: var(--mx-cur); }
