@@ -35,8 +35,8 @@ export const WAKE_STYLES = ["shashin", "ehon", "shashin", "iroenpitsu", "shashin
 export const NOPPY = "緑のTシャツにジーンズ、短い黒髪の男の子(6さい)";
 
 export const SIZE = {
-  "4:3": "横長 4:3(できれば 2336×1752 以上)",
-  "4:5": "たて長 4:5(どこで つかう? の 場面カード。836×1056 くらい)",
+  "4:3": "横長 4:3",
+  "4:5": "たて長 4:5",
 };
 
 export const CHUMON = [

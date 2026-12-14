@@ -3,8 +3,11 @@
  *
  *   npm run gazou -- list [A|B|C]          注文の 一覧(C は 1年の「どこで つかう?」場面カード、wakes から 自動)
  *   npm run gazou -- prompt <id>           生成に つかう プロンプト(共通の 前置き つき)
- *   npm run gazou -- gen <id> [まい数]      API で 候補を 作る(gazou-inbox/<id>/。入れるのは 見て えらんでから)
- *   npm run gazou -- gen-all <A|B|C> [まい数]  まだ 候補も ない 注文を まとめて 作る
+ *   npm run gazou -- batch-okuru <A|B|C|all>   まだの 注文を Batch で 送る(半額。数時間〜24時間で 返る)
+ *   npm run gazou -- batch-list            送った Batch の ようす
+ *   npm run gazou -- batch-uketoru <batches/…>  おわった Batch を 候補として おろす(gazou-inbox/<id>/)
+ *   npm run gazou -- gen <id> [まい数]      すぐに 候補を 作る(ためし用。ふつうは Batch)
+ *   npm run gazou -- gen-all <A|B|C> [まい数]  まだ 候補も ない 注文を すぐに まとめて 作る
  *   npm run gazou -- sheet <id>            候補を 1まいに ならべた 下見(/tmp/gazou-<id>-sheet.jpg)
  *   npm run gazou -- ireru <file> <id>     えらんだ 画像を 入れる(元の 大きさの まま WebP q90。WebP は そのまま コピー)
  *   npm run gazou -- models                API で つかえる 画像の モデルを 見る
@@ -132,7 +135,7 @@ async function ireru(input, id) {
   await grid(out, g);
   console.log(`入れた: ${path.relative(ROOT, out)}  ${w}×${h}  ${kb}KB(元: ${meta.format} ${meta.width}×${meta.height})`);
   if (Math.abs(w / h - want) > 0.08) console.log(`! 形が 注文(${c.size})と ちがう。トリミングは しないので、ブロックの w/h は この ままで よいか 見る`);
-  if (w < 1000) console.log("! 横が 1000px より 小さい。元の 大きい 画像が あれば そちらを");
+  if (w < 800) console.log("! 横が 800px より 小さい。元の 大きい 画像が あれば そちらを");
   console.log(`ます目つきの 下見: ${g}`);
   if (c.kazu?.length) console.log(`\n数え直す こと:\n${c.kazu.map((k) => `  - ${k}`).join("\n")}`);
   if (c.slot && wakeInsert(c, file)) return;
@@ -173,19 +176,17 @@ async function api(pathname, body) {
 }
 
 const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image";
+/** 挿絵なので 1K で 足りる(たか 12/14「2K にする必要は全然ない」) */
+const SIZE_PX = process.env.GEMINI_IMAGE_SIZE || "1K";
 const inbox = (file) => path.join(ROOT, "gazou-inbox", file);
 const candidates = (file) => (fs.existsSync(inbox(file)) ? fs.readdirSync(inbox(file)).filter((f) => /\.(png|jpe?g|webp)$/.test(f)).map((f) => path.join(inbox(file), f)) : []);
 
-/** 候補を k まい 作る。場面カード(4:5、画面では 小さい)は 1K、ほかは 2K */
-async function gen(id, k = 2) {
+/** 候補を k まい すぐに 作る(ためしに 1つ 見る とき。まとめて 作るのは batch で 半額) */
+async function gen(id, k = 1) {
   const { c, part, file } = find(id);
-  const size = process.env.GEMINI_IMAGE_SIZE || (c.kata === "wake" ? "1K" : "2K");
   fs.mkdirSync(inbox(file), { recursive: true });
   for (let i = 0; i < Number(k); i++) {
-    const j = await api(`models/${MODEL}:generateContent`, {
-      contents: [{ parts: [{ text: promptOf(c, part) }] }],
-      generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: c.size, imageSize: size } },
-    });
+    const j = await api(`models/${MODEL}:generateContent`, requestOf(c, part));
     const img = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
     if (!img) { console.log(`! ${file}: 画像が かえって こなかった ${JSON.stringify(j).slice(0, 300)}`); continue; }
     const raw = path.join(inbox(file), `${Date.now()}.${img.mimeType.split("/")[1] || "png"}`);
@@ -194,10 +195,80 @@ async function gen(id, k = 2) {
   }
 }
 
-async function genAll(yuusen, k = 2) {
-  const todo = CHUMON.filter((c) => c.yuusen === yuusen && !c.id.includes("<"))
-    .flatMap((c) => (c.parts ? c.parts.map((_, i) => ({ c, file: `${c.id}-${i + 1}` })) : [{ c, file: c.id }]))
+/** まだ 入って いなくて、候補も ない 注文(parts は 1まいずつ に ひらく) */
+function todoOf(yuusen) {
+  return CHUMON.filter((c) => (yuusen === "all" || c.yuusen === yuusen) && !c.id.includes("<"))
+    .flatMap((c) => (c.parts ? c.parts.map((_, i) => ({ c, part: i + 1, file: `${c.id}-${i + 1}` })) : [{ c, file: c.id }]))
     .filter(({ c, file }) => !fs.existsSync(outPath(c, file)) && candidates(file).length === 0);
+}
+
+const requestOf = (c, part) => ({
+  contents: [{ parts: [{ text: promptOf(c, part) }] }],
+  generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: c.size, imageSize: SIZE_PX } },
+});
+
+/**
+ * Batch(半額。返って くるまで 数時間〜24時間、48時間 こえると 失効)。
+ * まだの 注文を JSONL に して 送る。key は 注文の id(parts は -1〜)。
+ */
+async function batchOkuru(yuusen = "A") {
+  const todo = todoOf(yuusen);
+  if (!todo.length) return console.log("送る ものが ない(もう 入って いるか、候補が ある)");
+  const jsonl = todo.map(({ c, part, file }) => JSON.stringify({ key: file, request: requestOf(c, part) })).join("\n") + "\n";
+  const bytes = Buffer.byteLength(jsonl);
+  const key = process.env.GEMINI_API_KEY;
+  const auth = key ? { "x-goog-api-key": key } : {};
+  const start = await fetch("https://generativelanguage.googleapis.com/upload/v1beta/files", {
+    method: "POST",
+    headers: { ...auth, "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start", "X-Goog-Upload-Header-Content-Length": String(bytes), "X-Goog-Upload-Header-Content-Type": "application/jsonl", "content-type": "application/json" },
+    body: JSON.stringify({ file: { display_name: `manabi-gazou-${yuusen}-${Date.now()}` } }),
+  });
+  const url = start.headers.get("x-goog-upload-url");
+  if (!url) throw new Error(`アップロードを はじめられない: ${start.status} ${(await start.text()).slice(0, 300)}`);
+  const up = await fetch(url, { method: "POST", headers: { ...auth, "Content-Length": String(bytes), "X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize" }, body: jsonl });
+  const f = await up.json();
+  const name = f.file?.name;
+  if (!name) throw new Error(`アップロード しっぱい: ${JSON.stringify(f).slice(0, 300)}`);
+  const job = await api(`models/${MODEL}:batchGenerateContent`, { batch: { display_name: `manabi-gazou-${yuusen}`, input_config: { file_name: name } } });
+  console.log(`送った: ${job.name}(${todo.length}まい、${MODEL}、${SIZE_PX})\nうけとる: npm run gazou -- batch-uketoru ${job.name}`);
+}
+
+async function batchList() {
+  const j = await api("batches?pageSize=50");
+  for (const b of j.batches ?? j.operations ?? []) {
+    const m = b.metadata ?? b;
+    console.log(`${b.name}  ${m.state ?? ""}  ${m.displayName ?? m.display_name ?? ""}  ${m.createTime ?? ""}`);
+  }
+}
+
+/** おわった Batch の 結果を gazou-inbox/<id>/ に 候補として おろす */
+async function batchUketoru(name) {
+  const b = await api(name);
+  const m = b.metadata ?? b;
+  const state = m.state ?? b.state;
+  if (state !== "JOB_STATE_SUCCEEDED" && state !== "BATCH_STATE_SUCCEEDED") return console.log(`まだ: ${state}`);
+  const file = b.response?.responsesFile ?? m.output?.responsesFile ?? b.dest?.fileName ?? m.dest?.fileName;
+  if (!file) throw new Error(`結果の ファイルが 見つからない: ${JSON.stringify(b).slice(0, 400)}`);
+  const key = process.env.GEMINI_API_KEY;
+  const res = await fetch(`https://generativelanguage.googleapis.com/download/v1beta/${file}:download?alt=media`, { headers: key ? { "x-goog-api-key": key } : {} });
+  if (!res.ok) throw new Error(`おろせない: ${res.status}`);
+  const lines = (await res.text()).split("\n").filter(Boolean);
+  let ok = 0;
+  const ng = [];
+  for (const line of lines) {
+    const r = JSON.parse(line);
+    const img = r.response?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+    if (!img) { ng.push(`${r.key}: ${JSON.stringify(r.error ?? r.response?.candidates?.[0]?.finishReason ?? "画像なし").slice(0, 120)}`); continue; }
+    fs.mkdirSync(inbox(r.key), { recursive: true });
+    fs.writeFileSync(path.join(inbox(r.key), `${Date.now()}-${ok}.${img.mimeType.split("/")[1] || "png"}`), Buffer.from(img.data, "base64"));
+    ok++;
+  }
+  console.log(`おろした: ${ok}まい → gazou-inbox/<id>/`);
+  if (ng.length) console.log(`できなかった ${ng.length}件(もう一度 batch-okuru で 送られる):\n${ng.join("\n")}`);
+}
+
+async function genAll(yuusen, k = 1) {
+  const todo = todoOf(yuusen);
   console.log(`${todo.length}件 × ${k}まい を 作る(${MODEL})`);
   const queue = [...todo];
   const worker = async () => { for (let t; (t = queue.shift()); ) await gen(t.file, k).catch((e) => console.log(`! ${t.file}: ${e.message}`)); };
@@ -231,8 +302,11 @@ try {
   else if (cmd === "gen") await gen(args[0], args[1]);
   else if (cmd === "gen-all") await genAll(args[0], args[1]);
   else if (cmd === "sheet") await sheet(args[0]);
+  else if (cmd === "batch-okuru") await batchOkuru(args[0]);
+  else if (cmd === "batch-list") await batchList();
+  else if (cmd === "batch-uketoru") await batchUketoru(args[0]);
   else if (cmd === "models") await models();
-  else console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(2, 17).join("\n"));
+  else console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(2, 20).join("\n"));
 } catch (e) {
   console.error(e.message);
   process.exit(1);
