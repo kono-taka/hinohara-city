@@ -71,7 +71,8 @@ const units: Unit[] = [
     cs: ["A1a", "A1b", "A1t"],
     aim: "ものを仲間に分け、1対1に対応させて多い少ないを比べる。10までの数を、数える・読む・書くの3つで確実に表せるようにする。",
     intro: [
-      { t: "p", text: "動物{どうぶつ}と りんごが います。どちらが 多{おお}いかな?" },
+      { t: "photo", src: "/manabi/photo/mikan.webp", alt: "ざるの 中と 外に みかんが 8こ", w: 1400, h: 1050, caption: "この たんげんで、まちがえずに かぞえられるように なろう。" },
+      { t: "p", text: "動物{どうぶつ}が いるね。りんごも あるね。どちらが 多{おお}いかな?" },
       { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
       { t: "fig", fig: { k: "row", items: ["apple", "apple", "apple", "apple"] } },
       { t: "p", text: "1ぴきに 1こずつ りんごを くばると、どうなるかな。せんで むすんで みよう。" },
