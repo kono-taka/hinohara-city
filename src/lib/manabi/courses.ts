@@ -1,4 +1,5 @@
 import type { Course } from "./types";
+import { CLOSED } from "./taiken";
 import { sansu1 } from "./sansu1";
 import { kokugo1 } from "./kokugo1";
 import { seikatsu1 } from "./seikatsu1";
@@ -57,7 +58,20 @@ import { doutoku6 } from "./doutoku6";
  * まなびのはらっぱ の 教科の一覧。ならびは 時間割の ならび(指導要領の教科の順)。
  * 新しい教科・学年は ここに足すと、もくじ・単元ページが自動でできる。
  */
-export const courses: Course[] = [kokugo1, sansu1, seikatsu1, ongaku1, zuko1, taiiku1, doutoku1, kokugo2, sansu2, seikatsu2, ongaku2, zuko2, taiiku2, doutoku2, kokugo3, shakai3, sansu3, rika3, ongaku3, zuko3, taiiku3, gaikoku3, doutoku3, kokugo4, shakai4, sansu4, rika4, ongaku4, zuko4, taiiku4, gaikoku4, doutoku4, kokugo5, shakai5, sansu5, rika5, ongaku5, zuko5, katei5, taiiku5, gaikoku5, doutoku5, kokugo6, shakai6, sansu6, rika6, ongaku6, zuko6, katei6, taiiku6, gaikoku6, doutoku6, okane];
+const all: Course[] = [kokugo1, sansu1, seikatsu1, ongaku1, zuko1, taiiku1, doutoku1, kokugo2, sansu2, seikatsu2, ongaku2, zuko2, taiiku2, doutoku2, kokugo3, shakai3, sansu3, rika3, ongaku3, zuko3, taiiku3, gaikoku3, doutoku3, kokugo4, shakai4, sansu4, rika4, ongaku4, zuko4, taiiku4, gaikoku4, doutoku4, kokugo5, shakai5, sansu5, rika5, ongaku5, zuko5, katei5, taiiku5, gaikoku5, doutoku5, kokugo6, shakai6, sansu6, rika6, ongaku6, zuko6, katei6, taiiku6, gaikoku6, doutoku6, okane];
+
+/**
+ * 体験で 学ぶ 単元は 閉じる(taiken.ts)。閉じた 単元は closedUnits に うつし、のこりの 番号を 1から ふりなおす。
+ */
+export const courses: Course[] = all.map((c) => {
+  const shut = CLOSED[c.slug];
+  if (!shut) return c;
+  return {
+    ...c,
+    units: c.units.filter((u) => !shut.includes(u.slug)).map((u, i) => ({ ...u, no: i + 1 })),
+    closedUnits: c.units.filter((u) => shut.includes(u.slug)),
+  };
+});
 
 export function findCourse(slug: string) {
   return courses.find((c) => c.slug === slug);

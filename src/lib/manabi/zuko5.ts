@@ -214,7 +214,7 @@ const units: Unit[] = [
 export const zuko5: Course = {
   slug: "zuko5",
   key: "zuko",
-  lead: "色の組み合わせ・糸のこ・はり金・遠近・デザイン・名画の鑑賞。表し方を工夫しよう。",
+  lead: "色の組み合わせ・遠近・名画の鑑賞。表し方のしくみを見つけよう。",
   csTitle: "図画工作 第5学年及び第6学年(第5学年)",
   grade: 5,
   subject: "図画工作",

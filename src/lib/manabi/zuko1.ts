@@ -243,7 +243,7 @@ const units: Unit[] = [
 export const zuko1: Course = {
   slug: "zuko1",
   key: "zuko",
-  lead: "かく・まぜる・ならべる・つくる・みる。てを うごかして かんがえよう。",
+  lead: "いろを まぜる・ならべる・みる。いろと かたちの ふしぎを みつけよう。",
   csTitle: "図画工作 第1学年及び第2学年(1年で扱う内容)",
   grade: 1,
   subject: "図画工作",

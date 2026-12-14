@@ -408,7 +408,7 @@ const units: Unit[] = [
 export const taiiku6: Course = {
   slug: "taiiku6",
   key: "taiiku",
-  lead: "持続する力・マットの組み合わせ・台上前転・ハードル・高とび・命を守る水泳・ソフトバレー・ベースボール型・表現・病気の予防。",
+  lead: "命を守る水泳・病気の予防・たばこや薬物のきけん。自分の命と体を守ろう。",
   csTitle: "体育 第5学年及び第6学年(第6学年)",
   grade: 6,
   subject: "体育",

@@ -288,6 +288,8 @@ export type Course = {
   /** 学習指導要領のコード → 内容 */
   cs: Record<string, string>;
   units: Unit[];
+  /** 体験で 学ぶので このサイトでは 閉じた 単元(taiken.ts)。指導要領との 対応表と ばめんの タグだけに 使う */
+  closedUnits?: Unit[];
 };
 
 /* ---- ばめん(生活の 場面。docs/manabi-hensan.md 4.7) ---- */

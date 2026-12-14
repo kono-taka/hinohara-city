@@ -270,7 +270,7 @@ const units: Unit[] = [
 export const ongaku5: Course = {
   slug: "ongaku5",
   key: "ongaku",
-  lead: "和音・リズムの重なり・日本の音階・合奏・オーケストラ・ふしづくり・けしきの歌。音の重なりを味わおう。",
+  lead: "和音・リズムの重なり・日本の音階・オーケストラ。音の重なりを味わおう。",
   csTitle: "音楽 第5学年及び第6学年(第5学年)",
   grade: 5,
   subject: "音楽",

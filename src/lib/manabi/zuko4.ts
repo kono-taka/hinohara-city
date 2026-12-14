@@ -213,7 +213,7 @@ const units: Unit[] = [
 export const zuko4: Course = {
   slug: "zuko4",
   key: "zuko",
-  lead: "小刀・はん画・動くおもちゃ・空間・想像の絵・名画。思いを形に、しくみも工夫しよう。",
+  lead: "名画を見る。よく見て、思ったことを言葉にしよう。",
   csTitle: "図画工作 第3学年及び第4学年(第4学年)",
   grade: 4,
   subject: "図画工作",

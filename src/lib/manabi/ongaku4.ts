@@ -257,7 +257,7 @@ const units: Unit[] = [
 export const ongaku4: Course = {
   slug: "ongaku4",
   key: "ongaku",
-  lead: "強弱・高いド・日本のひびき・拍子・音の重なり・ふしづくり・曲の山。音楽のしくみを感じよう。",
+  lead: "強弱・日本のひびき・拍子・曲の山。音楽のしくみを感じよう。",
   csTitle: "音楽 第3学年及び第4学年(第4学年)",
   grade: 4,
   subject: "音楽",
