@@ -309,6 +309,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "しきに かく",
         body: [
+          { t: "say", who: "harasensei", text: "とる ことも、しきで 書{か}けるよ。" },
           { t: "fig", fig: { k: "take", n: 5, minus: 2 }, caption: "5こから 2こ とって 3こ。これを しきに すると…" },
           { t: "eq", text: "5 - 2 = 3" },
           { t: "key", text: "「-」は とる しるし。「5 ひく 2 は 3」と 読{よ}む。" },
@@ -318,7 +319,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "おおきい 数{かず}でも おなじ",
         body: [
-          { t: "p", text: "8こから 5こ とる。とった 5こに ×を つける。×の ついて いない ●を 数{かぞ}えよう。" },
+          { t: "say", who: "harasensei", text: "8こから 5こ とる。とった 5こに ×を つける。×の ついて いない ●を 数{かぞ}えよう。" },
           { t: "fig", fig: { k: "take", n: 8, minus: 5 }, caption: "×の ついて いない ●は 3こ。8 - 5 = 3" },
         ],
         check: q("9 - 6 =", 3, { fig: { k: "take", n: 9, minus: 6 } }),
@@ -326,14 +327,14 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "「ちがいは」は ならべて あまり",
         body: [
-          { t: "p", text: "2つの 数{かず}を 比{くら}べる ときは、1つずつ ならべる。あいてが いなくて あまった 分{ぶん}が ちがい。" },
+          { t: "say", who: "harasensei", text: "2つの 数{かず}を 比{くら}べる ときは、1つずつ ならべる。あいてが いなくて あまった 分{ぶん}が ちがい。" },
           { t: "fig", fig: { k: "match", top: 6, bottom: 4, topIcons: ["flower"], bottomIcons: ["flower"] }, caption: "ちがいは 2" },
         ],
         check: q("赤{あか}い 花{はな}が 7ほん、白{しろ}い 花{はな}が 4ほん。ちがいは なんぼん?", 3, { fig: { k: "match", top: 7, bottom: 4, topIcons: ["flower"], bottomIcons: ["flower"] } }),
       },
       {
         title: "ぜんぶ とると 0",
-        body: [{ t: "p", text: "ぜんぶ 食{た}べたら、のこりは 何{なに}も ない。0。" }],
+        body: [{ t: "say", who: "harasensei", text: "ぜんぶ 食{た}べたら、のこりは 何{なに}も ない。0。" }],
         check: q("4 - 4 =", 0, { fig: { k: "take", n: 4, minus: 4 } }),
       },
     ],
