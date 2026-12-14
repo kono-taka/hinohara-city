@@ -12,6 +12,7 @@ import { BAMEN, CHIKARA, bamenOf, findBamen, related } from "@/lib/manabi/bamen"
 import { findCourse, findCourseUnit } from "@/lib/manabi/courses";
 import type { Koma } from "@/lib/manabi/types";
 import "@/components/manabi/bamen.css";
+import { gk } from "@/lib/manabi/gakunen-ji";
 
 export const dynamicParams = false;
 
@@ -81,7 +82,7 @@ export default async function BamenPage({ params }: { params: Params }) {
         <div className="mx-wrap">
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
-            <Link href={`${nen}#monogatari`}>{b.grade}ねんせい</Link><span>›</span>
+            <Link href={`${nen}#monogatari`}>{bun(gk(`${b.grade}ねんせい`, b.grade))}</Link><span>›</span>
             <span>ばめん</span>
           </nav>
           <span className="mx-chip glass mx-in">{b.kisetsu} ・ {TERM[b.term]}</span>
@@ -135,7 +136,7 @@ export default async function BamenPage({ params }: { params: Params }) {
               return (
                 <li key={id}>
                   <Link href={`/manabi/${id}`} className={`mx-s-${f.c.key}`}>
-                    <span className="mx-chip subj">{f.c.subjectKana}</span>
+                    <span className="mx-chip subj">{bun(f.c.extra ? f.c.subjectKana : gk(f.c.subjectKana, b.grade))}</span>
                     <span>{bun(f.u.title)}</span>
                   </Link>
                 </li>
@@ -154,7 +155,7 @@ export default async function BamenPage({ params }: { params: Params }) {
           toc={`${nen}#monogatari`}
           prev={prev ? { href: `/manabi/bamen/${prev.slug}`, title: prev.title } : undefined}
           next={next ? { href: `/manabi/bamen/${next.slug}`, title: next.title } : undefined}
-          up={{ href: nen, title: `${b.grade}ねんせいの ページへ` }}
+          up={{ href: nen, title: bun(gk(`${b.grade}ねんせいの ページへ`, b.grade)) }}
         />
 
         <AdultZone>

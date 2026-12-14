@@ -7,6 +7,7 @@ import { bun } from "@/components/manabi/bun";
 import { KANJI_GROUPS, type Kanji } from "@/lib/manabi/kanji1";
 import { GRADE_GROUPS } from "@/lib/manabi/kanji-grades";
 import { GRADES, isGrade, type Grade } from "@/lib/manabi/grades";
+import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
 
 /* れんしゅうドリル(/manabi/drill/1〜6)。計算は1〜3年、漢字は1〜6年 */
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const g = Number((await params).g);
   if (!isGrade(g)) return {};
   return {
-    title: `${g}ねんせいの ドリル`,
+    title: gkPlain(`${g}ねんせいの ドリル`, g),
     description: `小学${g}年生の計算ドリルと漢字ドリル。1回10問、まちがえた問題はあとでもう一度出ます。記録はこの端末の中だけに残ります。`,
   };
 }
@@ -39,7 +40,7 @@ export default async function DrillPage({ params }: { params: Params }) {
     .join("");
 
   return (
-    <main className={`mx-s-sansu${g >= 3 ? " mx-kanji" : ""}`}>
+    <main className={`mx-s-sansu${g >= 3 ? " mx-kanji" : ""}`} data-g={g}>
       <section className="mx-hero">
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
@@ -47,18 +48,18 @@ export default async function DrillPage({ params }: { params: Params }) {
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link>
             <span>›</span>
-            <Link href={`/manabi/nen/${g}`}>{g}ねんせい</Link>
+            <Link href={`/manabi/nen/${g}`}>{bun(gk(`${g}ねんせい`, g))}</Link>
             <span>›</span>
             <span>ドリル</span>
           </nav>
-          <h1 className="mx-in">{g}ねんせいの ドリル</h1>
+          <h1 className="mx-in">{bun(gk(`${g}ねんせいの ドリル`, g))}</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
             {bun(g <= 2 ? "1回{かい} 10もん。まちがえた もんだいは、あとで もう 一度{いちど} 出{で}るよ。" : "1回{かい}10問{もん}。まちがえた問題{もんだい}は、あとでもう一度{いちど}出{で}るよ。")}
           </p>
           <nav className="dr-tabs" aria-label="がくねん">
             {GRADES.map((x) => (
               <Link key={x} href={`/manabi/drill/${x}`} className={x === g ? "on" : ""} aria-current={x === g ? "page" : undefined}>
-                {x}ねん
+                {bun(gk(`${x}ねん`, g))}
               </Link>
             ))}
           </nav>

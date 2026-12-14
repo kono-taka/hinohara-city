@@ -330,6 +330,40 @@ function Branch({ scene, options, caption }: { scene: string; options: { text: s
 /* =========================================================
    2. こくご
    ========================================================= */
+/** 短歌・俳句(たて書き)。右から 1句ずつ、1音ずつ ますが 光る。小さい「ゃゅょ」は まえの 字と 1音 */
+const SMALL = /[ゃゅょぁぃぅぇぉャュョァィゥェォ]/;
+const moras = (s: string) => [...s].reduce<string[]>((o, c) => (SMALL.test(c) && o.length ? [...o.slice(0, -1), o[o.length - 1] + c] : [...o, c]), []);
+const KANSUJI = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+function Uta({ ku, caption }: { ku: string[]; caption?: string }) {
+  const M = 0.3; // 1音の 時間(秒)
+  const ms = ku.map(moras);
+  const starts = ms.reduce<number[]>((o, m, i) => [...o, i ? o[i - 1] + ms[i - 1].length * M + 0.45 : 0.3], []);
+  const total = starts[starts.length - 1] + ms[ms.length - 1].length * M;
+  const clock = useClock(total + 0.6);
+  const tt = clock.t % (total + 3);
+  const sum = ms.reduce((a, m) => a + m.length, 0);
+  return (
+    <Frame clock={clock} label={plain(`${ku.join("、")}(${ms.map((m) => m.length).join("・")}、${sum}音{おん})`)} caption={caption} wide>
+      <div className="dg-uta">
+        {ms.map((m, i) => {
+          const lit = tt >= starts[i];
+          const done = tt >= starts[i] + m.length * M;
+          return (
+            <div key={i} className={`uta-ku${lit && !done ? " on" : ""}${done ? " done" : ""}`}>
+              <ol className="uta-cells">
+                {m.map((c, j) => (
+                  <li key={j} className={tt >= starts[i] + j * M ? "lit" : ""}><span>{c}</span></li>
+                ))}
+              </ol>
+              <span className="uta-n" style={{ opacity: done ? 1 : 0.25 }}>{KANSUJI[m.length] ?? m.length}</span>
+            </div>
+          );
+        })}
+      </div>
+    </Frame>
+  );
+}
+
 function Chips({ parts, caption }: { parts: { text: string; label?: string; read?: string; hi?: boolean }[]; caption?: string }) {
   const clock = useClock(parts.length * 0.5 + 1);
   const tt = clock.t % (parts.length * 0.5 + 3.5);
@@ -1069,6 +1103,7 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "timeline": return <Timeline items={d.items} caption={caption} />;
     case "compare": return <Compare a={d.a} b={d.b} good={d.good} caption={caption} />;
     case "branch": return <Branch scene={d.scene} options={d.options} caption={caption} />;
+    case "uta": return <Uta ku={d.ku} caption={caption} />;
     case "chips": return <Chips parts={d.parts} caption={caption} />;
     case "mouth": return <Mouth caption={caption} />;
     case "kanji": return <Kanji chars={d.chars} caption={caption} />;

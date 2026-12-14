@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { plain } from "@/components/manabi/bun";
+import { bun, plain } from "@/components/manabi/bun";
 import Chizu, { type Michi } from "@/components/manabi/Chizu";
 import { bamenOf } from "@/lib/manabi/bamen";
 import { GRADES, gradeCourses, isGrade, kanjiHref, type Grade } from "@/lib/manabi/grades";
@@ -18,7 +19,7 @@ type Params = Promise<{ g: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const g = Number((await params).g);
   if (!isGrade(g)) return {};
-  return { title: `${g}ねんせいの ちず`, description: `小学${g}年生の単元・ものがたり・ドリルを1枚で見渡す地図。どこまで進んだか、次はどこかが分かります。` };
+  return { title: gkPlain(`${g}ねんせいの ちず`, g), description: `小学${g}年生の単元・ものがたり・ドリルを1枚で見渡す地図。どこまで進んだか、次はどこかが分かります。` };
 }
 
 /*
@@ -32,7 +33,7 @@ export default async function ChizuPage({ params }: { params: Params }) {
   const g: Grade = n;
   const michi: Michi[] = gradeCourses(g).map((c) => ({
     key: c.key,
-    name: c.subjectKana,
+    name: gk(c.subjectKana, g),
     href: `/manabi/${c.slug}`,
     spots: c.units.map((u) => ({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, no: String(u.no), title: plain(u.title) })),
   }));
@@ -48,11 +49,11 @@ export default async function ChizuPage({ params }: { params: Params }) {
   return (
     <main className="mx-s-sansu" data-g={g}>
       <div className="mx-wrap cz-wrap">
-        <nav className="mx-crumb cz-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href={`/manabi/nen/${g}`}>{g}ねんせい</Link><span>›</span><span>ちず</span></nav>
-        <h1 className="cz-h1">{g}ねんせいの ちず</h1>
+        <nav className="mx-crumb cz-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href={`/manabi/nen/${g}`}>{bun(gk(`${g}ねんせい`, g))}</Link><span>›</span><span>{bun(gk("ちず", g))}</span></nav>
+        <h1 className="cz-h1">{bun(gk(`${g}ねんせいの ちず`, g))}</h1>
         <nav className="cz-grades" aria-label="がくねんを えらぶ">
           {GRADES.map((x) => (
-            <Link key={x} href={`/manabi/chizu/${x}`} aria-current={x === g ? "page" : undefined}>{x}ねん</Link>
+            <Link key={x} href={`/manabi/chizu/${x}`} aria-current={x === g ? "page" : undefined}>{bun(gk(`${x}ねん`, g))}</Link>
           ))}
         </nav>
         <Chizu
@@ -60,7 +61,7 @@ export default async function ChizuPage({ params }: { params: Params }) {
           under={[...gradeCourses(g).map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]}
           more={[
             { href: `/manabi/drill/${g}`, title: "ドリル", text: "けいさんと かんじを くりかえす" },
-            { href: kanjiHref(g), title: "かんじ", text: `${g}ねんせいの かんじを しらべる` },
+            { href: kanjiHref(g), title: gk("かんじ", g), text: gk(`${g}ねんせいの かんじを しらべる`, g) },
           ]}
         />
       </div>

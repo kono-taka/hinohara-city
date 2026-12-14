@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/manabi/progress";
+import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
+import { bun } from "./bun";
 
 /*
  * ヘッダーの「ひとつ 上へ もどる」。どの ページでも、同じ 場所から 1つ 上の ページへ もどれる。
@@ -16,7 +18,7 @@ function up(path: string, courses: CourseInfo, bamen: Record<string, number>): {
   const seg = path.replace(/\/+$/, "").split("/").slice(2); // ["sansu1", "kazu-10"]
   if (seg.length === 0) return null;
   const home = { href: "/manabi", label: "ホーム" };
-  const nen = (g: number | string) => ({ href: `/manabi/nen/${g}`, label: `${g}ねんせい` });
+  const nen = (g: number | string) => ({ href: `/manabi/nen/${g}`, label: gk(`${g}ねんせい`, Number(g)) });
   const [a, b] = seg;
   if (a === "nen") return home;
   if (a === "chizu") return nen(b && /^[1-6]$/.test(b) ? b : 1);
@@ -46,19 +48,21 @@ export default function HeaderNav({ courses, bamen = {} }: { courses: CourseInfo
   const { last } = useProgress();
   // 学年が わからない ページ(ホームなど)では、さいごに ひらいた 単元の 学年。それも なければ 1ねん
   const g = gradeOf(path, courses, bamen) ?? (last ? gradeOf(last.path, courses, bamen) : undefined) ?? 1;
+  // 見出しの 漢字は、いま 見て いる ページの 学年で きめる(学年が ない ページは かなのまま)
+  const pg = gradeOf(path, courses, bamen) ?? 0;
   const onMap = path.startsWith("/manabi/chizu");
   return (
     <nav aria-label="まなびのメニュー">
       {to && (
         <Link href={to.href} className="mx-up">
           <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
-          {to.label}
+          {bun(to.label)}
         </Link>
       )}
       {!onMap && (
-        <Link href={`/manabi/chizu/${g}`} className="mx-up mx-map" aria-label={`${g}ねんせいの ちず`}>
+        <Link href={`/manabi/chizu/${g}`} className="mx-up mx-map" aria-label={gkPlain(`${g}ねんせいの ちず`, g)}>
           <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Zm0 0v13m6-10.5v13" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
-          ちず
+          {bun(gk("ちず", pg))}
         </Link>
       )}
       <Link href="/manabi/about" className="hide-sm">おうちのかた・先生へ</Link>
