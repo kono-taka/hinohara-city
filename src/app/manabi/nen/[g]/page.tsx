@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses } from "@/lib/manabi/courses";
+import { EIGO } from "@/lib/manabi/eigo";
 import { HASHIRA, startHere } from "@/lib/manabi/michi";
 import Blocks from "@/components/manabi/Blocks";
 import { MONOGATARI, bamenOf } from "@/lib/manabi/bamen";
@@ -150,8 +151,7 @@ export default async function GradePage({ params }: { params: Params }) {
           })}
         </div>
 
-        {extra.length > 0 && (
-          <>
+        <>
             <h2 className="mx-sec-title mx-reveal">きょうかの ほかに</h2>
             <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>
             <div className="mx-grid subjects">
@@ -165,9 +165,16 @@ export default async function GradePage({ params }: { params: Params }) {
                   <span className="arrow" aria-hidden="true">→</span>
                 </Link>
               ))}
+              <Link href="/manabi/eigo" className="mx-card mx-subject std mx-s-gaikoku mx-in" style={{ ["--i" as string]: extra.length }}>
+                <span className="icon mx-wiggle"><Illust name="s-gaikoku" size={36} /></span>
+                <span>
+                  <h3>えいごで はなそう</h3>
+                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{`${g}ねんから: ${EIGO.filter((x) => x.meyasu <= g).length}この ばめん`}</span>
+                </span>
+                <span className="arrow" aria-hidden="true">→</span>
+              </Link>
             </div>
-          </>
-        )}
+        </>
 
         <h2 className="mx-sec-title mx-reveal">れんしゅう ドリル</h2>
         <div className="gr-words">

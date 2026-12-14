@@ -40,6 +40,11 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // まなび「えいごで はなそう」だけ、マイク(声に出す練習)を使えるようにする。ほかのページは使わない
+        source: "/manabi/eigo/:path*",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" }],
+      },
+      {
         // 背景を消すAIモデル（約46MB）。名前を変えない限り中身は変わらないので、長く使い回してもらう
         source: "/commons/models/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

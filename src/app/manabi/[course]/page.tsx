@@ -48,6 +48,9 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           </div>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : `${c.lead}ぜんぶで ${c.units.length}たんげん。`)}</p>
           <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>
+          {c.key === "gaikoku" && (
+            <Link href="/manabi/eigo" className="mx-btn ghost mx-in" style={{ marginTop: 12, marginLeft: 10, ["--i" as string]: 3 }}>えいごで はなそう</Link>
+          )}
         </div>
       </section>
 
