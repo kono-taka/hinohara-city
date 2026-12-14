@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, type ReactNode } from "react";
-import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
+import { CharacterIcon } from "@/components/hinopon/Character";
 import { setLast, useProgress } from "@/lib/manabi/progress";
 import Burst from "./Burst";
+import { CheerAnim } from "./Cheer";
 
 /*
  * 単元の おしまい。子どもの 道は ここで おわる(大人向けの 説明は この 下)。
- * - れんしゅうが ぜんぶ できて いたら、ひのぽんが 大きく よろこぶ(ごほうびの 山は ここに 1つ)
+ * - れんしゅうが ぜんぶ できて いたら、なかま(ランダム)が 大きく よろこぶ(ごほうびの 山は ここに 1つ)
  * - まだなら、せめずに「つづきは また こんどでも いいよ」と 言い、れんしゅうへ もどれる
  * - 大きな「つぎの たんげんへ」。まえ・もくじは 小さく
  * ひらいた 単元は「つづきから」の ために 端末に おぼえて おく。
@@ -25,7 +26,7 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
     <section className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の おしまい`}>
       <div className="mn-end-top">
         {done ? (
-          <span className="mn-end-who"><Burst /><CharacterAnim id="hinopon" anim="joy" size={96} label="" /></span>
+          <span className="mn-end-who"><Burst /><CheerAnim size={96} /></span>
         ) : (
           <span className="mn-end-who"><CharacterIcon id="hinopon" face="happy" size={72} label="" /></span>
         )}
