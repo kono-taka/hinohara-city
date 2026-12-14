@@ -155,7 +155,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "key", text: "5は 1と4、2と3、3と2、4と1。" },
-      { t: "p", text: "10は とくに 大切{たいせつ}。10の わくで 覚{おぼ}えよう。" },
+      { t: "say", who: "harasensei", text: "10は とくに 大切{たいせつ}。10の わくで 覚{おぼ}えよう。" },
       { t: "fig", fig: { k: "tenframe", n: 7, focus: "empty" }, caption: "●が 7こ。空{あ}いて いる ますが 3こ。7と 3で 10" },
       { t: "key", text: "10に なる くみあわせ: 1と9、2と8、3と7、4と6、5と5。" },
     ],
@@ -263,7 +263,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["apple", "orange", "banana", "apple", "orange", "apple", "banana", "apple", "orange"] } },
     ],
     learn: [
-      { t: "p", text: "しゅるいごとに、下{した}から たかさを そろえて 並{なら}べよう。" },
+      { t: "say", who: "harasensei", text: "しゅるいごとに、下{した}から たかさを そろえて 並{なら}べよう。" },
       { t: "fig", fig: { k: "graph", pic: true, cols: [{ icon: "apple", n: 4 }, { icon: "orange", n: 3 }, { icon: "banana", n: 2 }] } },
       { t: "key", text: "たかさを そろえて 並{なら}べると、多{おお}い すくないが ひとめで 分{わ}かる。" },
     ],
@@ -397,7 +397,7 @@ const units: Unit[] = [
     cs: ["A2c", "A1d"],
     aim: "1位数どうしで和が10をこえるたし算を、10のまとまりをつくる考え(加数分解・被加数分解)で計算し、確実にできるようにする。",
     intro: [
-      { t: "p", text: "9 + 4 は いくつかな。10の まとまりを 作{つく}って 考{かんが}えよう。" },
+      { t: "say", who: "harasensei", text: "9 + 4 は いくつかな。10の まとまりを 作{つく}って 考{かんが}えよう。" },
       { t: "fig", fig: { k: "groups", parts: [9, 4] } },
     ],
     learn: [

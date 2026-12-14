@@ -73,7 +73,8 @@ const units: Unit[] = [
         title: "先{さき}に買{か}ってくる = 仕入{しい}れる",
         body: [
           { t: "say", who: "harasensei", text: "お店{みせ}は、売{う}る品物{しなもの}を農家{のうか}から先{さき}に買{か}ってくる。これを「仕入{しい}れる」というよ。" },
-          { t: "play", w: { k: "shop", mode: "shiire", buy: 60, sell: 100, item: "りんご" }, caption: "ボタンを押{お}して、りんごとお金{かね}の動{うご}きを見{み}よう" },
+          { t: "say", who: "harasensei", text: "ボタンを押{お}して、りんごとお金{かね}の動{うご}きを見{み}よう。" },
+          { t: "play", w: { k: "shop", mode: "shiire", buy: 60, sell: 100, item: "りんご" } },
         ],
         check: ch("お店{みせ}が、売{う}る品物{しなもの}を先{さき}に買{か}ってくることを何{なん}という? 選{えら}ぼう", "仕入れる", ["仕入れる", "売る", "育てる"]),
       },
@@ -148,7 +149,8 @@ const units: Unit[] = [
         body: [
           { t: "say", who: "harasensei", text: "売{う}る値段{ねだん}から、仕入{しい}れた値段{ねだん}を引{ひ}いた残{のこ}り。これを「もうけ」というよ。" },
           { t: "eq", text: "100 − 60 = 40" },
-          { t: "play", w: { k: "shop", mode: "mouke", buy: 60, sell: 100, item: "りんご" }, caption: "2つの値段{ねだん}を変{か}えて、もうけがどう変{か}わるか見{み}よう" },
+          { t: "say", who: "harasensei", text: "2つの値段{ねだん}を変{か}えて、もうけがどう変{か}わるか見{み}よう。" },
+          { t: "play", w: { k: "shop", mode: "mouke", buy: 60, sell: 100, item: "りんご" } },
         ],
         check: mouke("りんご", 60, 100, 1),
       },

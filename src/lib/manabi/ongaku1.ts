@@ -194,7 +194,8 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "volume", items: [{ label: "よわく", level: 1 }, { label: "つよく", level: 5 }] }, caption: "たたく つよさで 音{おと}が かわる" },
-      { t: "diagram", d: { k: "compare", a: { title: "トライアングル", icon: "note", text: "ひびく 音{おと}。ながく のこる" }, b: { title: "カスタネット", icon: "hands", text: "みじかい 音{おと}。すぐ きえる" } }, caption: "がっきの ねいろを 比{くら}べよう" },
+      { t: "say", who: "harasensei", text: "がっきの ねいろを 比{くら}べよう。" },
+      { t: "diagram", d: { k: "compare", a: { title: "トライアングル", icon: "note", text: "ひびく 音{おと}。ながく のこる" }, b: { title: "カスタネット", icon: "hands", text: "みじかい 音{おと}。すぐ きえる" } } },
       { t: "key", text: "がっきには それぞれの「ねいろ(音{おと}の 色{いろ})」が ある。" },
       { t: "key", text: "トライアングルは ひびく 音{おと}。カスタネットは 短{みじか}い 音{おと}。" },
       { t: "key", text: "強{つよ}く たたくと 大{おお}きな 音{おと}、弱{よわ}く たたくと 小{ちい}さな 音{おと}。" },

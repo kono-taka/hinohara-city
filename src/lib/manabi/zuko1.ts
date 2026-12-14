@@ -218,7 +218,7 @@ const units: Unit[] = [
     cs: ["Z5", "ZK1", "ZK2"],
     aim: "自分や友達の作品を見て、形や色の面白さ、工夫したところを見付けて伝え合う。1年間の作品をふり返る。",
     intro: [
-      { t: "p", text: "友達{ともだち}の 作品{さくひん}の「いいな」を 見{み}つけよう。" },
+      { t: "say", who: "harasensei", text: "友達{ともだち}の 作品{さくひん}の「いいな」を 見{み}つけよう。" },
       { t: "fig", fig: { k: "row", items: ["star", "heart", "crayon"] } },
     ],
     learn: [
