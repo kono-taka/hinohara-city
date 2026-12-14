@@ -1,4 +1,5 @@
 import { Resume } from "@/components/manabi/Marks";
+import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const g = Number((await params).g);
   if (!isGrade(g)) return {};
   return {
-    title: `${g}ねんせい`,
+    title: gkPlain(`${g}ねんせい`, g),
     description: `小学${g}年生の教科と漢字の一覧。日野原市が無料で公開するWeb教科書「まなびのはらっぱ」の${g}年生の入口です。`,
   };
 }
@@ -56,7 +57,7 @@ export default async function GradePage({ params }: { params: Params }) {
           <Link href={kanjiHref(g)} className="mx-card gr-word mx-reveal">
             <span className="big" aria-hidden="true">字</span>
             <span>
-              <h3>{g}ねんせいの かんじ</h3>
+              <h3>{bun(gk(`${g}ねんせいの かんじ`, g))}</h3>
               <p>{kanjiCount(g)}じ。よみかた・かきじゅん・つかいかた</p>
             </span>
           </Link>
@@ -79,13 +80,13 @@ export default async function GradePage({ params }: { params: Params }) {
         <div className="mx-hero-shape a" />
         <div className="mx-hero-shape b" />
         <div className="mx-wrap">
-          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{g}ねんせい</span></nav>
-          <h1 className="mx-in"><span className="n">{g}</span>ねんせい</h1>
+          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{bun(gk(`${g}ねんせい`, g))}</span></nav>
+          <h1 className="mx-in"><span className="n">{g}</span>{bun(gk(`${g}ねんせい`, g).replace(/^\d+/, ""))}</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1, marginTop: 8 }}>
             {open.length === 0
-              ? "きょうかは じゅんびちゅう。かんじは もう まなべるよ。"
+              ? bun(gk("きょうかは じゅんびちゅう。かんじは もう まなべるよ。", g))
               : g <= 2
-              ? `${open.length}つの きょうかを まなべるよ。${soon > 0 ? "ほかの きょうかは じゅんびちゅう。" : ""}`
+              ? bun(gk(`${open.length}つの きょうかを まなべるよ。${soon > 0 ? "ほかの きょうかは じゅんびちゅう。" : ""}`, g))
               : bun(`${open.length}つの教科{きょうか}を学{まな}べるよ。${soon > 0 ? "ほかの教科{きょうか}はじゅんびちゅう。" : ""}`)}
           </p>
           <GradePicker current={g} compact />
@@ -94,7 +95,7 @@ export default async function GradePage({ params }: { params: Params }) {
 
       <div className="mx-wrap">
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
-        <p style={{ margin: "12px 0 0" }}><Link href={`/manabi/chizu/${g}`} className="mx-btn ghost sm">{g}ねんせいの ちずを みる</Link></p>
+        <p style={{ margin: "12px 0 0" }}><Link href={`/manabi/chizu/${g}`} className="mx-btn ghost sm">{bun(gk(`${g}ねんせいの ちずを みる`, g))}</Link></p>
         {mono && scenes.length > 0 && (
           <section className="gr-mono mx-kids mx-reveal" id="monogatari">
             <h2>{mono.title}</h2>
@@ -115,7 +116,7 @@ export default async function GradePage({ params }: { params: Params }) {
           </section>
         )}
         {open.length < 3 && wordsBlock}
-        <h2 className="mx-sec-title mx-reveal">きょうか</h2>
+        <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうか", g))}</h2>
         <div className="mx-grid subjects">
           {SUBJECTS[g].map((s, i) => {
             const c = open.find((x) => x.key === s.key);
@@ -124,7 +125,7 @@ export default async function GradePage({ params }: { params: Params }) {
                 <div key={s.key} className="mx-card mx-subject std soon mx-in" style={{ ["--i" as string]: i }}>
                   <span className="icon"><span className="gr-mark" aria-hidden="true">{s.mark}</span></span>
                   <span>
-                    <h3>{s.kana}</h3>
+                    <h3>{bun(gk(s.kana, g))}</h3>
                     <span className="mx-chip" style={{ marginTop: 8 }}>じゅんびちゅう</span>
                   </span>
                 </div>
@@ -134,8 +135,8 @@ export default async function GradePage({ params }: { params: Params }) {
               <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject ${lk.size} mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
                 <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
                 <span>
-                  <h3>{c.subjectKana}</h3>
-                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? `${c.units.length}たんげん` : "どうが"}</span>
+                  <h3>{bun(gk(c.subjectKana, g))}</h3>
+                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
                 </span>
                 {lk.art.length > 0 && (
                   <span className="mx-subject-art" aria-hidden="true">
@@ -151,14 +152,14 @@ export default async function GradePage({ params }: { params: Params }) {
         </div>
 
         <>
-            <h2 className="mx-sec-title mx-reveal">きょうかの ほかに</h2>
+            <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうかの ほかに", g))}</h2>
             <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>
             <div className="mx-grid subjects">
               {extra.map(({ h, c, here }, i) => (
                 <Link key={h.key} href={`/manabi/${c!.slug}`} className={`mx-card mx-subject std mx-s-${c!.key} mx-in`} style={{ ["--i" as string]: i }}>
                   <span className="icon mx-wiggle"><Illust name={`s-${c!.key}` as IllustName} size={36} /></span>
                   <span>
-                    <h3>{c!.subjectKana}</h3>
+                    <h3>{bun(gk(c!.subjectKana, g))}</h3>
                     <span className="mx-chip subj" style={{ marginTop: 8 }}>{here.length > 0 ? `${g}ねんから: ${here.map((x) => x.title).join("・")}` : "どこからでも はじめられる"}</span>
                   </span>
                   <span className="arrow" aria-hidden="true">→</span>
