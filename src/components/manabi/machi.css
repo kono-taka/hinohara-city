@@ -26,3 +26,12 @@
 .mx .mc-card-link .t { font-size: 17px; }
 .mx .mc-card-link .n { font-size: 15px; color: #9a6b00; }
 .mx .mc-card-link b { font-size: 20px; }
+/* おしまいの「はじめの こまりごと → かいけつ」 */
+.mx .mn-end-kaiketsu { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--mx-r-l); background: var(--mx-good-soft); }
+.mx .mn-end-kaiketsu svg { flex: none; }
+.mx .mn-end-kaiketsu p { margin: 0; min-width: 0; font-size: 16px; line-height: 1.7; font-weight: 700; color: var(--mx-ink-2); }
+.mx .mn-end-kaiketsu small { display: block; font-size: 14px; color: var(--mx-good); font-weight: 900; }
+.mx .mn-end-kaiketsu .ic { flex: none; display: grid; justify-items: center; }
+.mx .mn-end-kaiketsu .stamp { margin-top: -6px; white-space: nowrap; padding: 1px 7px; border: 3px solid #e5484d; border-radius: 10px; color: #e5484d; background: #fff; font-size: 14px; font-weight: 900; transform: rotate(-8deg); animation: mc-stamp 600ms var(--mx-ease-spring) 400ms both; }
+@keyframes mc-stamp { 0% { transform: rotate(-8deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-8deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mx .mn-end-kaiketsu .stamp { animation: none; } }
