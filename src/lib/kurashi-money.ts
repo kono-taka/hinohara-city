@@ -201,3 +201,19 @@ export function shohizei(sales10: number, sales8: number, gyoushu: Gyoushu, year
   const round = (n: number) => Math.floor(Math.round(n) / 100) * 100;
   return { uriageTax: tax, tokurei: round(tax * ratio), tokureiRatio: ratio, kani: round(tax * (1 - MINASHI[gyoushu])) };
 }
+
+// ---------- 時給・月給から年収へ（年収の壁チェック） ----------
+/** 1年は52週として、時給 × 1日の時間 × 週の日数 × 52 */
+export const WEEKS_PER_YEAR = 52;
+export function annualFromHourly(hourly: number, hoursPerDay: number, daysPerWeek: number): number {
+  return Math.round(hourly * hoursPerDay * daysPerWeek * WEEKS_PER_YEAR);
+}
+/** 月給 × 12 ＋ 賞与（1年の合計） */
+export function annualFromMonthly(monthly: number, bonus = 0): number {
+  return Math.round(monthly * 12 + bonus);
+}
+/** 時給で、年収 target 円以下に収めるための週の時間の上限（0.1時間きざみで切り捨て） */
+export function weeklyHoursFor(target: number, hourly: number): number {
+  if (hourly <= 0) return 0;
+  return Math.floor((target / (hourly * WEEKS_PER_YEAR)) * 10 + 1e-9) / 10;
+}
