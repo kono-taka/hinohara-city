@@ -14,6 +14,7 @@ import Figure, { pickValues } from "./Figure";
 import { Speak } from "./Speak";
 import { markDone, useShowAll } from "@/lib/manabi/progress";
 import { useFlow } from "./UnitFlow";
+import { CheerDone } from "./Cheer";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
@@ -399,10 +400,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
         </p>
       )}
       {!allOpen && finished && (
-        <div className="mn-say mn-cheer">
-          <span className="who"><CharacterAnim id="hinopon" anim="joy" size={72} label="" /><small>ひのぽん</small></span>
-          <p>ぜんぶ できたぽん! やったー!</p>
-        </div>
+        <CheerDone />
       )}
       {(finished || all || !flow.inFlow) && more}
     </div>
