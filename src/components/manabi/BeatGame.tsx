@@ -157,6 +157,11 @@ export default function BeatGame({ songs }: { songs: Song[] }) {
   const score = Math.round(((great * 2 + good) / (notes.length * 2)) * 100);
   const stars = score >= 85 ? 3 : score >= 60 ? 2 : score >= 30 ? 1 : 0;
   const count = mode !== "idle" && mode !== "done" && now < 0 ? Math.ceil(-now) : 0;
+  const countRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (count <= 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    countRef.current?.animate([{ transform: "scale(0.6)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
+  }, [count]);
   const W = 640;
   const view = (b: number) => HITX + (b - now) * PX;
 
@@ -200,7 +205,8 @@ export default function BeatGame({ songs }: { songs: Song[] }) {
             );
           })}
         </svg>
-        {count > 0 && <div className="bg-count" key={count}>{count}</div>}
+        {/* 「4・3・2・1」は 出しっぱなしの 1つの 箱で 中身だけ かえる。箱を 消す 作りだと iPhone の Safari で さいごの「1」の 絵が のこった(12/14 たか「1が消えない」) */}
+        <div ref={countRef} className={`bg-count${count > 0 ? "" : " off"}`}>{count > 0 ? count : ""}</div>
         {flash && mode === "play" && (
           <div className={`bg-flash ${flash.j}`} key={flash.n}>
             {flash.j === "great" ? "ぴったり!" : "おしい!"}
