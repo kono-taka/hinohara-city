@@ -789,3 +789,5 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx .mx-cast { position: relative; }
 .mx .mx-cast .mx-cast-hold { visibility: hidden; }
 .mx .mx-cast svg.mx-cast-anim { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; pointer-events: none; }
+/* 見えないが 読み上げる(2回目からの ふきだしの 名前など) */
+.mx .mx-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
