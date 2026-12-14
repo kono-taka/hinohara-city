@@ -115,6 +115,22 @@ for (const f of files) {
     found.push({ level: "error", name: `会話の型: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
 }
 
+/* ---------- 5. sitemap(src/app/sitemap.ts)に載っていないページ ---------- */
+// 公開ページを足したら sitemap にも足す。[slug] などの自動生成と noindex のページは見ない
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { default: sitemap } = await jiti.import("../src/app/sitemap.ts");
+  const listed = new Set(sitemap().map((u) => new URL(u.url).pathname));
+  for (const f of files) {
+    if (!/\/page\.tsx$/.test(f)) continue;
+    const route = rel(f).replace(/^src\/app/, "").replace(/\/page\.tsx$/, "").replace(/\/\([^)]*\)/g, "") || "/";
+    if (/\[/.test(route)) continue;
+    if (/robots:\s*\{[^}]*index:\s*false|noindex/.test(readFileSync(f, "utf8"))) continue;
+    if (!listed.has(route)) push("warn", "sitemap(src/app/sitemap.ts)に載っていないページ", f, "", route);
+  }
+}
+
 const groups = new Map();
 for (const x of found) {
   const k = `${x.level}\t${x.name}`;
