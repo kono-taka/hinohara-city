@@ -145,8 +145,13 @@
   .mx .mx-header:has(nav a.mx-up:not(.mx-map)) .mx-logo-text { display: none; }
 }
 
+<<<<<<< HEAD
 /* ---- ひと回りの 練習(ドリル・漢字・50音。.mx-run): 始めたら おわるまで その練習だけ ----
  * 練習が 出ている 間は、まわりの 入口(学年の切りかえ・一覧・ほかの練習)を かくす。
  * おわる・もう1回・えらびなおす は 練習の 中に ある。点検: npm run check:flow */
 .mx main:has(.mx-run) .mx-run-hide { display: none; }
 .mx .mx-run { scroll-margin-top: calc(var(--mx-header-h) + 8px); }
+=======
+/* 数の こたえは 自動で たしかめる。「こたえあわせ」は、けたの 多い こたえを とちゅうで やめた ときだけ 見せる(場所は とって おく) */
+.mx .mn-answer button[type="submit"].mn-answer-idle { visibility: hidden; }
+>>>>>>> origin/main

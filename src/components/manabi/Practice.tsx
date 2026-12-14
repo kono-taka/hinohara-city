@@ -1,7 +1,7 @@
 "use client";
 
 import { bun, plain } from "./bun";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { canGenerate, generate } from "@/lib/manabi/gen";
 import { helpFigure, hintFor } from "@/lib/manabi/scaffold";
@@ -160,6 +160,9 @@ export function retryLine(ex: Exercise, value: string, miss: number): string {
   return "おしい! もういちど やって みよう。";
 }
 
+/** ちがう 数を 入れた あと、返すまでに まつ 時間(つづきの 数字を 入れる 間) */
+const WAIT = 1100;
+
 /** かずの こたえは、がめんの すうじボタンで 入れる(キーボードが 図を かくさない) */
 function NumPad({ onDigit, onBack, disabled }: { onDigit: (d: string) => void; onBack: () => void; disabled?: boolean }) {
   return (
@@ -208,6 +211,27 @@ export function ExItem({
   };
   const tap = tapFig(ex);
   const numeric = /^[0-9]+$/.test(ex.a);
+  /*
+   * 数の こたえは、押した ときに すぐ たしかめる(「こたえあわせ」を 押さなくて いい)。
+   * - あって いたら、その場で「せいかい」
+   * - ちがう ときは すぐ ×に しない。つづきの 数字を 入れるかも しれないので、ひと呼吸(WAIT)まってから やさしく 返す
+   * - こたえより けたが 少ない ときは、まだ 入れて いる とちゅうかも しれないので 自動では 返さない(「こたえあわせ」を 出す)
+   */
+  const want = normalize(ex.a);
+  const latest = useRef(check);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    latest.current = check;
+  });
+  useEffect(() => () => window.clearTimeout(timer.current), [hidden]);
+  const enter = (value: string, el?: Element | null) => {
+    window.clearTimeout(timer.current);
+    const v = normalize(value);
+    if (numeric && v === want) return check(value, el);
+    onChange({ value, result: null });
+    if (numeric && v.length >= want.length) timer.current = window.setTimeout(() => latest.current(value, el), WAIT);
+  };
+  const short = numeric && !!s.value && s.result === null && normalize(s.value).length < want.length;
   const help = s.miss > 0 && s.result !== "ok" ? helpFigure(ex) : undefined;
   const showHelpFig = help && (ex.photo || !(ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help)));
   return (
@@ -258,17 +282,24 @@ export function ExItem({
             maxLength={numeric ? 5 : undefined}
             aria-label={`${label}の こたえ`}
             value={s.value}
-            onChange={(e) => onChange({ value: e.target.value, result: null })}
+            onChange={(e) => enter(e.target.value, e.currentTarget)}
           />
           {numeric && (
             <NumPad
               disabled={s.result === "ok"}
-              onDigit={(d) => onChange({ value: (s.result === "ng" ? "" : s.value).slice(0, 4) + d, result: null })}
-              onBack={() => onChange({ value: s.result === "ng" ? "" : s.value.slice(0, -1), result: null })}
+              onDigit={(d) => enter((s.result === "ng" ? "" : s.value).slice(0, 4) + d)}
+              onBack={() => enter(s.result === "ng" ? "" : s.value.slice(0, -1))}
             />
           )}
-          <button type="submit" disabled={numeric && !s.value}>こたえあわせ</button>
-          <span className="mn-kbd" aria-hidden="true">Enterで こたえあわせ</span>
+          {numeric ? (
+            // 数の こたえは 自動で たしかめる。けたが 多い こたえで、とちゅうで やめた ときだけ 出す(場所は とって おき、がめんを 動かさない)
+            want.length > 1 && <button type="submit" className={short ? "" : "mn-answer-idle"} disabled={!short} aria-hidden={!short}>こたえあわせ</button>
+          ) : (
+            <>
+              <button type="submit">こたえあわせ</button>
+              <span className="mn-kbd" aria-hidden="true">Enterで こたえあわせ</span>
+            </>
+          )}
         </form>
       )}
       {s.result === "ok" && <div className="mn-res ok"><Burst /><Cheer /></div>}
