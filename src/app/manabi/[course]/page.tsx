@@ -1,4 +1,5 @@
 import { bun } from "@/components/manabi/bun";
+import { gk, gkPlain } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ course: s
   const c = findCourse(course);
   if (!c) return {};
   return {
-    title: c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`,
+    title: c.extra ? c.subjectKana : gkPlain(`${c.grade}ねん ${c.subjectKana}`, c.grade),
     description: `${c.extra ? "" : `小学${c.grade}年生の`}${c.subject}を、だれでも無料で学べるWeb教科書。${c.extra ? `日野原市独自の学び。全${c.units.length}単元。` : c.units.length ? `学習指導要領にそった全${c.units.length}単元。` : "運動のお手本の動画を紹介しています。"}`,
   };
 }
@@ -33,7 +34,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const c = findCourse(course);
   if (!c) notFound();
   const total = c.units.reduce((a, u) => a + u.hours, 0);
-  const name = c.extra ? c.subjectKana : `${c.grade}ねん ${c.subjectKana}`;
+  const name = c.extra ? c.subjectKana : gk(`${c.grade}ねん ${c.subjectKana}`, c.grade);
   const hashira = c.extra ? HASHIRA.find((h) => h.course === c.slug) : undefined;
   // 体験で 学ぶ 単元を 閉じた 教科は、入口に「これは 学校や おうちで」の ひとことを そえる(taiken.ts)
   const taiken = c.closedUnits?.length ? TAIKEN_NOTE[c.key] : undefined;
@@ -59,12 +60,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         <div className="mx-hero-shape b" />
         <div className="mx-hero-shape c" />
         <div className="mx-wrap">
-          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span>{!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{c.grade}ねんせい</Link><span>›</span></>}<span>{c.subjectKana}</span></nav>
+          <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span>{!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{bun(gk(`${c.grade}ねんせい`, c.grade))}</Link><span>›</span></>}<span>{bun(c.extra ? c.subjectKana : gk(c.subjectKana, c.grade))}</span></nav>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>
-            <h1 className="mx-in">{name}</h1>
+            <h1 className="mx-in">{bun(name)}</h1>
           </div>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : `${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`)}</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
           {c.units.length > 0 && <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>}
           {c.key === "gaikoku" && (
             <Link href="/manabi/eigo" className="mx-btn ghost mx-in" style={{ marginTop: 12, marginLeft: 10, ["--i" as string]: 3 }}>えいごで はなそう</Link>
@@ -131,7 +132,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         {c.units.length > 0 && links}
         {!c.extra && (
           <p className="mn-back-up">
-            <Link className="mx-btn ghost" href={`/manabi/nen/${c.grade}`}>← {c.grade}ねんせいの ほかの きょうか</Link>
+            <Link className="mx-btn ghost" href={`/manabi/nen/${c.grade}`}>← {bun(gk(`${c.grade}ねんせいの ほかの きょうか`, c.grade))}</Link>
           </p>
         )}
 

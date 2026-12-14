@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { GRADES, gradeSummary } from "@/lib/manabi/grades";
 import "./grades.css";
+import { gk } from "@/lib/manabi/gakunen-ji";
+import { bun } from "./bun";
 
 /*
  * 「なんねんせい?」の 入口。トップの ファーストビューと 学年ページの 上に おく。
@@ -18,8 +20,8 @@ export default function GradePicker({ current, compact = false }: { current?: nu
           aria-current={current === g ? "page" : undefined}
         >
           <span className="n">{g}</span>
-          <span className="t">{compact ? "ねん" : "ねんせい"}</span>
-          {!compact && <span className="s">{gradeSummary(g)}</span>}
+          <span className="t">{bun(gk(`${g}${compact ? "ねん" : "ねんせい"}`, g).replace(/^\d+/, ""))}</span>
+          {!compact && <span className="s">{bun(gk(gradeSummary(g), g))}</span>}
         </Link>
       ))}
     </nav>

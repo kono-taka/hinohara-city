@@ -6,6 +6,7 @@ import { GRADE_COUNT, GRADE_GROUPS } from "@/lib/manabi/kanji-grades";
 import { PARTS, type Part } from "@/lib/manabi/kanji-parts";
 import { RADICALS, radicalOf, type Radical } from "@/lib/manabi/kanji-radicals";
 import KanjiBoard, { type Board } from "./KanjiBoard";
+import { gk } from "@/lib/manabi/gakunen-ji";
 
 /* 1〜6年の かんじ一覧ページ(/manabi/kanji と /manabi/kanji/2 〜 6)の なかみ */
 
@@ -68,11 +69,11 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link>
             <span>›</span>
-            <Link href={`/manabi/nen/${grade}`}>{grade}ねんせい</Link>
+            <Link href={`/manabi/nen/${grade}`}>{bun(gk(`${grade}ねんせい`, grade))}</Link>
             <span>›</span>
-            <span>かんじ</span>
+            <span>{bun(gk("かんじ", grade))}</span>
           </nav>
-          <h1 className="mx-in">{grade}ねんせいの かんじ {n}じ</h1>
+          <h1 className="mx-in">{bun(gk(`${grade}ねんせいの かんじ`, grade))} {n}じ</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
             {grade === 1
               ? "なかまごとに ならべたよ。かんじを タッチして、みる・わける・かく の じゅんに ためそう。"
@@ -86,7 +87,7 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
         <nav className="kj-tabs" aria-label="がくねん">
           {GRADES.map((g) => (
             <Link key={g} href={kanjiHref(g)} aria-current={g === grade ? "page" : undefined} className={g === grade ? "on" : ""}>
-              {g}ねん<small>{GRADE_COUNT[g]}じ</small>
+              {bun(gk(`${g}ねん`, grade))}<small>{GRADE_COUNT[g]}じ</small>
             </Link>
           ))}
         </nav>

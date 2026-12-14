@@ -11,6 +11,7 @@ import KanjiQuiz from "./KanjiQuiz";
 import StepNav from "./StepNav";
 import { bun } from "./bun";
 import "./gojuon.css";
+import { gk } from "@/lib/manabi/gakunen-ji";
 
 /*
  * がくねんの かんじ。丸あんきに しないように、1字を 3つの 見かたで 学ぶ(1つの タブに 1つの こと)。
@@ -265,7 +266,7 @@ function Wakeru({
                 <li key={c}>
                   <span title={`${g}ねんで ならった 字`}>
                     {c}
-                    <small>{g}ねん</small>
+                    <small>{bun(gk(`${g}ねん`, g))}</small>
                   </span>
                 </li>
               ),
