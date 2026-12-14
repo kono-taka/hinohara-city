@@ -9,10 +9,14 @@ import type { SagasuItem } from "@/lib/manabi/types";
 
 /*
  * 写真で さがそう(ミッケ風)。はら先生が「〜は どこかな?」と きき、子どもは 写真の その ばしょを タッチする。
- * 見つけたら しるしが つき、なかまが よろこぶ →「つぎへ」で つぎの もの(自分の ペース)。
+ * 見つけたら しるしが つき、なかまが よろこぶ → ひと呼吸 おいて 自動で つぎの ものへ(ボタンを 押させない。
+ *   せつめい a が ある ときは 読める だけ 長めに まつ)。
  * ちがう ところを タッチしたら やさしく 返す。2かい ちがったら、ばしょの まわりが ひかって ヒントに なる。
  * 見つけた しるしは のこるので、さいごに ぜんぶ 見わたせる。
  */
+const NEXT = 1600; // せいかいを 見せてから つぎへ うつるまで(ms)
+const NEXT_LONG = 3400; // せつめい a を 読む ぶん
+
 export default function Sagasu({ src, w, h, alt, items }: { src: string; w: number; h: number; alt: string; items: SagasuItem[] }) {
   const [n, setN] = useState(0);
   const [found, setFound] = useState(false);
@@ -32,6 +36,18 @@ export default function Sagasu({ src, w, h, alt, items }: { src: string; w: numb
     el.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [hint, cur]);
 
+  // 見つけたら ボタンを 押させずに つぎへ(たか 12/14「次に 進んで いいなら 次に 行っちゃおう」)
+  useEffect(() => {
+    if (!found || !cur) return;
+    const t = window.setTimeout(() => {
+      setN((v) => v + 1);
+      setFound(false);
+      setMiss(0);
+      setTap(null);
+    }, cur.a ? NEXT_LONG : NEXT);
+    return () => window.clearTimeout(t);
+  }, [found, cur]);
+
   const hit = (it: SagasuItem, x: number, y: number) => {
     const hw = (it.w ?? 12) / 2 + 2;
     const hh = (it.h ?? 14) / 2 + 2;
@@ -46,13 +62,6 @@ export default function Sagasu({ src, w, h, alt, items }: { src: string; w: numb
     if (hit(cur, x, y)) setFound(true);
     else setMiss((m) => m + 1);
   };
-  const next = () => {
-    setN(n + 1);
-    setFound(false);
-    setMiss(0);
-    setTap(null);
-  };
-
   return (
     <figure className="sg mx-reveal">
       <div ref={scroller} className="sg-scroll">
@@ -84,7 +93,6 @@ export default function Sagasu({ src, w, h, alt, items }: { src: string; w: numb
               <>
                 <p className="sg-a ok"><Cheer size={44} /></p>
                 {cur.a && <p className="sg-n">{bun(cur.a)}</p>}
-                <button type="button" className="mx-btn sun sg-next" onClick={next}>{n < items.length - 1 ? "つぎへ" : "おしまい"}</button>
               </>
             ) : miss > 0 ? (
               <p className="sg-n">{bun(miss >= 2 ? "ひかって いる あたりを よく 見{み}て みよう。" : "そこでは ない みたい。もう いちど さがして みよう。")}</p>

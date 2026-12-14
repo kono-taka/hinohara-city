@@ -203,6 +203,5 @@
 .mx .sg-q { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 900; font-size: 18px; line-height: 1.9; }
 .mx .sg-a { margin: 12px 0 0; font-weight: 900; font-size: 20px; line-height: 1.9; }
 .mx .sg-n { margin: 10px 0 0; font-weight: 800; line-height: 1.9; }
-.mx .sg-next { margin-top: 12px; }
 .mx .sg-count { margin: 12px 0 0; font-size: 13px; font-weight: 800; color: var(--mx-ink-2); }
 @media (prefers-reduced-motion: reduce) { .mx .sg-mark, .mx .sg-hint, .mx .sg-tap { animation: none; } }
