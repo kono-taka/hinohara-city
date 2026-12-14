@@ -22,7 +22,7 @@ export default function MotionDemo() {
           key={d.name}
           type="button"
           className="mx-card"
-          style={{ border: "none", textAlign: "left", font: "inherit", cursor: "pointer" }}
+          style={{ border: "none", textAlign: "left", font: "inherit", cursor: "var(--mx-cur-pointer, pointer)" }}
           onClick={() => setN((v) => v.map((x, k) => (k === i ? x + 1 : x)))}
         >
           <div key={n[i]} className="mx-motion-demo" style={{ animation: d.anim }} />
@@ -31,7 +31,7 @@ export default function MotionDemo() {
           <div className="mx-spec" style={{ marginTop: 4 }}>押すと再生</div>
         </button>
       ))}
-      <button type="button" className="mx-card" style={{ border: "none", textAlign: "left", font: "inherit", cursor: "pointer" }} onClick={() => setBurst((b) => b + 1)}>
+      <button type="button" className="mx-card" style={{ border: "none", textAlign: "left", font: "inherit", cursor: "var(--mx-cur-pointer, pointer)" }} onClick={() => setBurst((b) => b + 1)}>
         <div style={{ height: 72, display: "grid", placeItems: "center" }}>
           <span key={burst} style={{ display: "inline-flex", alignItems: "center", fontWeight: 900, color: "var(--mx-good)", fontSize: 20 }}>
             {burst > 0 && <Burst />}せいかい!

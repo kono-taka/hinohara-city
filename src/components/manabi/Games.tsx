@@ -42,7 +42,7 @@ function Make10() {
           const isBase = i < base;
           const isAdded = added.includes(i);
           return (
-            <g key={i} onClick={() => toggle(i)} style={{ cursor: isBase ? "default" : "pointer" }} role={isBase ? undefined : "button"} aria-label={isBase ? undefined : `ます${i + 1}`}>
+            <g key={i} onClick={() => toggle(i)} style={{ cursor: isBase ? "var(--mx-cur, default)" : "var(--mx-cur-pointer, pointer)" }} role={isBase ? undefined : "button"} aria-label={isBase ? undefined : `ます${i + 1}`}>
               <rect x={x} y={y} width={cell} height={cell} fill="#fff" stroke="#1e2246" strokeWidth={2.5} />
               {isBase || isAdded ? (
                 <circle className={isAdded ? "mx-drop" : undefined} cx={x + cell / 2} cy={y + cell / 2} r={17} fill={isBase ? "#3a5bff" : "#ff5a4e"} stroke="#1e2246" strokeWidth={2.5} />
