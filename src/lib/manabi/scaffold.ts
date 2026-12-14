@@ -98,7 +98,7 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
     case "dots":
       return "●を かぞえて みよう。";
     case "row":
-      return "まえ(ひだり)から かぞえて みよう。";
+      return "「まえ」の やじるしの がわから かぞえて みよう。";
     case "clock":
       return "みじかい はりが「なんじ」、ながい はりが「なんぷん」だよ。";
     case "bars":

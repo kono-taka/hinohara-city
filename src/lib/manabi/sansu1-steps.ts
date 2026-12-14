@@ -109,39 +109,93 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "まえは どっち?",
         body: [
-          { t: "p", text: "この ページでは 左{ひだり}が 前{まえ}だよ。" },
-          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } },
+          { t: "say", who: "harasensei", text: "「まえ」の やじるしを 見{み}て みよう。やじるしが ある ほうが 前{まえ}だよ。" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "left" }, caption: "いぬが 一番{いちばん} 前{まえ}" },
+          { t: "say", who: "harasensei", text: "れつに よって、前{まえ}は 右{みぎ}に なる ことも あるよ。" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" }, caption: "こんどは 右{みぎ}が 前{まえ}。いぬが 一番{いちばん} 前{まえ}" },
         ],
-        check: ch("一番{いちばん} 前{まえ}を タッチしよう", "いぬ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
+        check: ch("一番{いちばん} 前{まえ}を タッチしよう", "パンダ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["panda", "bear", "rabbit", "cat", "dog"], front: "right" }, hint: "「まえ」の やじるしの すぐ となりが 一番{いちばん} 前{まえ}だよ。" }),
+        more: [
+          ch("一番{いちばん} 前{まえ}を タッチしよう", "くま", ["くま", "うさぎ"], { fig: { k: "row", items: ["bear", "cat", "dog", "rabbit"], front: "left" }, hint: "「まえ」の やじるしの すぐ となりが 一番{いちばん} 前{まえ}だよ。" }),
+          ch("一番{いちばん} 後{うし}ろを タッチしよう", "ねこ", ["ねこ", "いぬ"], { fig: { k: "row", items: ["dog", "rabbit", "panda", "cat"], front: "right" }, hint: "「まえ」の やじるしから 一番{いちばん} とおいのが 後{うし}ろだよ。" }),
+          ch("一番{いちばん} 前{まえ}を タッチしよう", "うさぎ", ["うさぎ", "パンダ"], { fig: { k: "row", items: ["rabbit", "dog", "bear", "panda"], front: "right" } }),
+        ],
       },
       {
         title: "「なんばんめ」は 1つだけ",
         body: [
-          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [2] }, caption: "前{まえ}から 3ばんめ" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [2], front: "left" }, caption: "前{まえ}から 3ばんめ" },
           { t: "key", text: "「3ばんめ」は、3つめの 1ぴきだけ。" },
         ],
-        check: ch("前{まえ}から 2ばんめを タッチしよう", "ねこ", ["いぬ", "ねこ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] } }),
+        check: ch("前{まえ}から 2ばんめを タッチしよう", "ねこ", ["いぬ", "ねこ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "left" } }),
+        more: [
+          ch("前{まえ}から 3ばんめを タッチしよう", "うさぎ", ["ねこ", "うさぎ", "くま"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" } }),
+          ch("前{まえ}から 4ばんめを タッチしよう", "パンダ", ["くま", "パンダ", "ぶた"], { fig: { k: "row", items: ["cat", "bear", "dog", "panda", "pig"], front: "left" } }),
+          ch("前{まえ}から 1ばんめを タッチしよう", "ぶた", ["ぶた", "いぬ"], { fig: { k: "row", items: ["pig", "rabbit", "cat", "dog"], front: "right" } }),
+        ],
       },
       {
         title: "「いくつ」は ぜんぶ",
         body: [
-          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [0, 1, 2] }, caption: "前{まえ}から 3びき" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [0, 1, 2], front: "left" }, caption: "前{まえ}から 3びき" },
           { t: "key", text: "「3びき」は、1ばんめから 3ばんめまで ぜんぶ。" },
         ],
-        check: q("色{いろ}の ついた 車{くるま}は 何台{なんだい}?", 2, { fig: { k: "row", items: ["car", "car", "car", "car", "car"], mark: [0, 1] } }),
+        check: q("色{いろ}の ついた 車{くるま}は 何台{なんだい}?", 2, { fig: { k: "row", items: ["car", "car", "car", "car", "car"], mark: [0, 1], front: "left" } }),
+        more: [
+          q("色{いろ}の ついた 車{くるま}は 何台{なんだい}?", 4, { fig: { k: "row", items: ["car", "car", "car", "car", "car"], mark: [0, 1, 2, 3], front: "right" } }),
+          q("色{いろ}の ついた 車{くるま}は 何台{なんだい}?", 3, { fig: { k: "row", items: ["car", "car", "car", "car", "car", "car"], mark: [0, 1, 2], front: "right" } }),
+          q("色{いろ}の ついた 車{くるま}は 何台{なんだい}?", 1, { fig: { k: "row", items: ["car", "car", "car", "car"], mark: [0], front: "left" } }),
+        ],
       },
       {
         title: "うしろから かぞえる",
-        body: [{ t: "p", text: "後{うし}ろ(右{みぎ})から 数{かぞ}える ときは、右{みぎ}の はしから 1、2、3。" }],
-        check: ch("後{うし}ろから 2ばんめを タッチしよう", "くま", ["くま", "ねこ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] }, hint: "右{みぎ}の はしが 1ばんめ。そこから 左{ひだり}へ 数{かぞ}えよう。" }),
+        body: [
+          { t: "say", who: "harasensei", text: "後{うし}ろから かぞえる ときは、「まえ」の やじるしと はんたいの はしから 1、2、3。" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [3], front: "left" }, caption: "後{うし}ろから 2ばんめは くま" },
+        ],
+        check: ch("後{うし}ろから 2ばんめを タッチしよう", "くま", ["くま", "ねこ", "パンダ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "left" }, hint: "「まえ」と はんたいの はしが 後{うし}ろの 1ばんめ。" }),
+        more: [
+          ch("後{うし}ろから 1ばんめを タッチしよう", "いぬ", ["いぬ", "パンダ"], { fig: { k: "row", items: ["panda", "bear", "rabbit", "cat", "dog"], front: "right" }, hint: "「まえ」と はんたいの はしが 後{うし}ろの 1ばんめ。" }),
+          ch("後{うし}ろから 3ばんめを タッチしよう", "うさぎ", ["うさぎ", "ねこ", "くま"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" } }),
+          ch("後{うし}ろから 2ばんめを タッチしよう", "ねこ", ["ねこ", "いぬ", "ぶた"], { fig: { k: "row", items: ["pig", "dog", "cat", "rabbit"], front: "left" } }),
+        ],
+      },
+      {
+        title: "すぐ まえ・すぐ うしろ",
+        body: [
+          { t: "say", who: "harasensei", text: "となりに いる なかまは、「すぐ 前{まえ}」「すぐ 後{うし}ろ」で 言{い}えるよ。「まえ」の やじるしの ほうに いるのが すぐ 前{まえ}。" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [2], front: "left" }, caption: "くまの すぐ 前{まえ}は うさぎ" },
+        ],
+        check: ch("くまの すぐ 前{まえ}に いる どうぶつを タッチしよう", "うさぎ", ["うさぎ", "パンダ", "ねこ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "right" }, hint: "「まえ」の やじるしの ほうへ 1つ すすんだ ところ。" }),
+        more: [
+          ch("くまの すぐ 後{うし}ろに いる どうぶつを タッチしよう", "パンダ", ["パンダ", "うさぎ", "いぬ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], front: "left" } }),
+          ch("ねこの すぐ 前{まえ}に いる どうぶつを タッチしよう", "うさぎ", ["うさぎ", "いぬ", "ぶた"], { fig: { k: "row", items: ["pig", "rabbit", "cat", "dog"], front: "right" } }),
+          ch("いぬの すぐ 後{うし}ろに いる どうぶつを タッチしよう", "ぶた", ["ぶた", "ねこ", "くま"], { fig: { k: "row", items: ["cat", "dog", "pig", "bear"], front: "left" } }),
+        ],
+      },
+      {
+        title: "きみから 見て 右・左",
+        body: [
+          { t: "say", who: "harasensei", text: "右{みぎ}と 左{ひだり}は、だれから 見{み}るかで かわるんだ。どうぶつから 見{み}た 右{みぎ}は、きみから 見{み}ると 左{ひだり}に なるよ。" },
+          { t: "say", who: "harasensei", text: "だから ここでは、いつも「きみから 見{み}て」で きくよ。" },
+          { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [0] }, caption: "きみから 見{み}て 一番{いちばん} 左{ひだり}は いぬ" },
+        ],
+        check: ch("きみから 見{み}て、一番{いちばん} 右{みぎ}に いる どうぶつを タッチしよう", "パンダ", ["パンダ", "いぬ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] }, hint: "きみの 右手{みぎて}の ほうだよ。" }),
+        more: [
+          ch("きみから 見{み}て、一番{いちばん} 左{ひだり}に いる どうぶつを タッチしよう", "ぶた", ["ぶた", "くま", "ねこ"], { fig: { k: "row", items: ["pig", "cat", "bear"] } }),
+          ch("きみから 見{み}て、一番{いちばん} 右{みぎ}に いる どうぶつを タッチしよう", "うさぎ", ["うさぎ", "いぬ", "パンダ"], { fig: { k: "row", items: ["panda", "dog", "rabbit"] } }),
+          ch("きみから 見{み}て、一番{いちばん} 左{ひだり}に いる どうぶつを タッチしよう", "ねこ", ["ねこ", "いぬ", "くま"], { fig: { k: "row", items: ["cat", "bear", "dog", "pig"] } }),
+        ],
       },
     ],
     teach: {
       flow: [
-        "最初に「どちらが前か」を必ず決めます(この教材では左が前)。",
+        "最初に「どちらが前か」を、絵の「まえ」の矢印で確かめます。前は左とは限りません。問題ごとに左右を変え、並びの向きを読み取ること自体を練習します(実際の行列も、向きで前が変わります)。",
         "「3ばんめ」は1つだけ、「3ひき」はぜんぶ、を色の付き方で見比べさせます。",
         "実際に家族や人形を並べて「前から2番目は?」「前から2人は?」とクイズにします。",
-        "最後に「うしろから」。向きを変えると番号が変わることを、指でたどって確かめます。",
+        "「うしろから」で、向きを変えると番号が変わることを確かめます。",
+        "となりは「すぐ前・すぐ後ろ」で問います。「くまのすぐ左」は、見る人から見た左か、くまから見た左かで答えが変わるので使いません。",
+        "左右は最後に別の段で、「きみから見て」と視点をはっきりさせて扱います。",
       ],
       stuck: [
         ["「なんばんめ」と「いくつ」が混ざる", "「〜ばんめ」は1つだけ指さす、「〜こ」は手で囲む、と動作を分けます。"],

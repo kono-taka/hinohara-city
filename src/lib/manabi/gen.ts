@@ -265,22 +265,25 @@ const nanbanme: Maker[] = [
     const row = shuffle(r, ANIMALS).slice(0, 5);
     const k = int(r, 0, 4);
     const fromBack = chance(r, 0.4);
+    const front = chance(r, 0.5) ? "left" : "right";
     const target = fromBack ? row[4 - k] : row[k];
     const others = shuffle(r, row.filter((x) => x !== target)).slice(0, 2);
     return choose(
-      `${fromBack ? "うしろ(みぎ)" : "まえ(ひだり)"}から ${k + 1}ばんめを タッチしよう`,
+      `${fromBack ? "うしろ" : "まえ"}から ${k + 1}ばんめを タッチしよう`,
       target.name,
       shuffle(r, [target, ...others]).map((x) => x.name),
-      { k: "row", items: row.map((x) => x.k) },
+      { k: "row", items: row.map((x) => x.k), front },
     );
   },
   (r) => {
     const row = shuffle(r, ANIMALS).slice(0, 5);
     const i = int(r, 0, 4);
     const fromBack = chance(r, 0.4);
+    const front = chance(r, 0.5) ? "left" : "right";
     return eq(`${row[i].name}は ${fromBack ? "うしろ" : "まえ"}から なんばんめ?`, fromBack ? 5 - i : i + 1, {
       k: "row",
       items: row.map((x) => x.k),
+      front,
     });
   },
   (r) => {
@@ -290,17 +293,20 @@ const nanbanme: Maker[] = [
       k: "row",
       items: Array.from({ length: n }, () => "car" as IllustName),
       mark: Array.from({ length: k }, (_, i) => i),
+      front: chance(r, 0.5) ? "left" : "right",
     });
   },
   (r) => {
     const row = shuffle(r, ANIMALS).slice(0, 5);
+    // となりは「すぐ まえ・すぐ うしろ」で きく(「すぐ ひだり」は 見る 人で 答えが かわる)
     const i = int(r, 1, 3);
-    const left = chance(r, 0.5);
-    const ans = left ? row[i - 1] : row[i + 1];
+    const ahead = chance(r, 0.5);
+    const ans = ahead ? row[i - 1] : row[i + 1];
     const others = shuffle(r, row.filter((x) => x !== ans && x !== row[i])).slice(0, 2);
-    return choose(`${row[i].name}の ${left ? "ひだりどなり" : "みぎどなり"}を タッチしよう`, ans.name, shuffle(r, [ans, ...others]).map((x) => x.name), {
+    return choose(`${row[i].name}の すぐ ${ahead ? "まえ" : "うしろ"}に いる どうぶつを タッチしよう`, ans.name, shuffle(r, [ans, ...others]).map((x) => x.name), {
       k: "row",
       items: row.map((x) => x.k),
+      front: chance(r, 0.5) ? "left" : "right",
     });
   },
 ];
