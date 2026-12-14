@@ -96,6 +96,19 @@ for (const f of files) {
   }
 }
 
+/* ---------- 4. まなび: なかまの 会話の 型(src/lib/manabi/kaiwa.ts、/manabi/design#kaiwa) ---------- */
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { checkKaiwa } = await jiti.import("../src/lib/manabi/kaiwa.ts");
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const { HOOKS } = await jiti.import("../src/lib/manabi/hooks.ts");
+  const { WAKES } = await jiti.import("../src/lib/manabi/wakes.ts");
+  const { BAMEN } = await jiti.import("../src/lib/manabi/bamen.ts");
+  for (const p of checkKaiwa(courses, HOOKS, WAKES, BAMEN))
+    found.push({ level: "error", name: `会話の型: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
+}
+
 const groups = new Map();
 for (const x of found) {
   const k = `${x.level}\t${x.name}`;
@@ -107,7 +120,7 @@ for (const [k, xs] of groups) {
   const [level, name] = k.split("\t");
   if (level === "error") errors += xs.length;
   console.log(`${level === "error" ? "✗" : "△"} ${name}: ${xs.length}件`);
-  if (level === "error" || verbose) for (const x of xs.slice(0, 40)) console.log(`    ${x.path}:${x.line}  ${x.hit}`);
+  if (level === "error" || verbose) for (const x of xs.slice(0, 40)) console.log(`    ${x.path}${x.line === "" ? "" : ":" + x.line}  ${x.hit}`);
 }
 if (!groups.size) console.log("点検: 問題は見つかりませんでした");
 process.exit(errors ? 1 : 0);

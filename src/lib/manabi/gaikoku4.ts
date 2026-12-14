@@ -22,7 +22,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "steps", items: [{ text: "sunny(晴{は}れ)" }, { text: "rainy(雨{あめ})" }, { text: "cloudy(くもり)" }, { text: "snowy(雪{ゆき})" }] }, caption: "天気{てんき}の言{い}い方{かた}" },
-      { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "How's the weather?" }, { icon: "hinopon", text: "It's sunny." }, { icon: "noppy", text: "Let's play tag!" }, { icon: "hinopon", text: "Yes, let's!" }] }, caption: "天気{てんき}を聞{き}いて、さそう" },
+      { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "How's the weather?" }, { icon: "hinopon", text: "It's sunny." }, { icon: "noppy", text: "Let's play tag!" }, { icon: "hinopon", text: "Yes, let's!" }] }, caption: "天気{てんき}を聞{き}いて、あそびにさそう会話{かいわ}" },
       { t: "key", text: "How's the weather? で天気{てんき}を聞{き}き、Let's play tag! のようにさそう。" },
     ],
     practice: [

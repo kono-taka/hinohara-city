@@ -67,6 +67,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "10と 0",
         body: [
+          { t: "say", who: "harasensei", text: "わくが いっぱいの ときと、1こも ない ときを 見{み}て みよう。" },
           { t: "fig", fig: { k: "tenframe", n: 10 }, caption: "わくが いっぱいで 10" },
           { t: "fig", fig: { k: "take", n: 3, minus: 3, icon: "orange" }, caption: "みかんを 3こ ぜんぶ 食{た}べたら、1こも のこって いない" },
           { t: "fig", fig: { k: "tenframe", n: 0 }, caption: "わくに ●が 1こも ない。これが 0(れい)" },
