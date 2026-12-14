@@ -9,14 +9,15 @@ const w = (scenes: W["scenes"], wow: string, who?: W["who"]): W => ({ scenes, wo
 
 export const WAKES_KYOUIKU: Record<string, W> = {
   /* ---------- さんすう 1ねん ---------- */
-  "sansu1/kazu-10": w(
-    [
-      { icon: "bento", text: "おべんとうの とき、みんなに おはしが 1つずつ あるかな。" },
-      { icon: "isu", text: "いすとりゲームで、いすと 人{ひと}の どちらが 多{おお}いかな。" },
-      { icon: "candy", text: "あめを 友{とも}だちと 1つずつ わける とき。" },
+  "sansu1/kazu-10": {
+    scenes: [
+      { icon: "bento", photo: "/manabi/photo/wake-ohashi.webp", text: "おべんとうの とき、みんなに おはしが 1つずつ あるか たしかめる。" },
+      { icon: "isu", photo: "/manabi/photo/wake-isutori.webp", text: "いすとりゲームで、いすと 人{ひと}の かずを くらべる。" },
+      { icon: "candy", photo: "/manabi/photo/wake-ame.webp", text: "あめを 友{とも}だちと 1つずつ わける。" },
     ],
-    "ほうほう、「いち、に、さん」の ことばが なかった ころ、人{ひと}は 石{いし}と ひつじを 1つずつ ならべて、ひつじが みんな いるか たしかめたと いわれて いるよ。1つずつ ならべるのは、数{かず}の はじまりなんだ。",
-  ),
+    photo: { src: "/manabi/photo/hitsuji-ishi.webp", w: 2336, h: 1752, alt: "ひつじかいが、ひつじ 5ひきの まえに いしを 1こずつ ならべて いる" },
+    wow: "ほうほう、「いち、に、さん」の ことばが なかった ころ、人{ひと}は ひつじ 1ぴきに 石{いし}を 1こずつ ならべて、ひつじが みんな いるか たしかめたと いわれて いるよ。1つずつ ならべるのは、数{かず}の はじまりなんだ。",
+  },
   "sansu1/nanbanme": w(
     [
       { icon: "school", text: "せいれつの とき、「前{まえ}から 3ばんめ」が じぶんの ばしょ。" },
