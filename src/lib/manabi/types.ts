@@ -266,7 +266,7 @@ export type Unit = {
    * まなぶ わけ(まとめの すぐ後)。この 単元で わかった ことが、くらしや 社会の どこで つかわれて いるか(場面 3つ)と、
    * 人が なぜ それを 大切に して きたか・どこが おもしろいか(なかまの ひとこと 1つ)。新しい ことばは 出さない。
    */
-  wake?: { scenes: { icon: IllustName; text: string }[]; wow: string; who?: "harasensei" | "hinopon" | "noppy" };
+  wake?: { scenes: { icon: IllustName; text: string; photo?: string }[]; wow: string; who?: "harasensei" | "hinopon" | "noppy"; photo?: { src: string; w: number; h: number; alt: string } };
   /** なぜ?を かんがえよう(答えが一つでない問い。丸暗記にしないため) */
   think?: string[];
   /** あそんで まなぶ */

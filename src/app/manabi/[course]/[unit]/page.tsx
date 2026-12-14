@@ -23,6 +23,7 @@ import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
 import Blocks from "@/components/manabi/Blocks";
+import Image from "next/image";
 
 export const dynamicParams = false;
 
@@ -119,12 +120,21 @@ export default async function UnitPage({ params }: { params: Params }) {
             <SecHead icon="idea" title="どこで つかう?" />
             <ul className="mn-wake">
               {wake.scenes.map((s, i) => (
-                <li key={i} className="mx-reveal" style={{ ["--i" as string]: i }}>
-                  <span className="ic"><Illust name={s.icon} size={56} /></span>
+                <li key={i} className={`mx-reveal${s.photo ? " has-photo" : ""}`} style={{ ["--i" as string]: i }}>
+                  {s.photo ? (
+                    <Image className="ph" src={s.photo} alt="" width={836} height={1056} sizes="(max-width: 760px) 100vw, 240px" quality={90} />
+                  ) : (
+                    <span className="ic"><Illust name={s.icon} size={56} /></span>
+                  )}
                   <span>{bun(s.text)}</span>
                 </li>
               ))}
             </ul>
+            {wake.photo && (
+              <figure className="mn-photo mx-reveal">
+                <Image src={wake.photo.src} alt={wake.photo.alt} width={wake.photo.w} height={wake.photo.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+              </figure>
+            )}
             <div className="mn-say mn-wow">
               <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
               <p>{bun(wake.wow)}</p>
