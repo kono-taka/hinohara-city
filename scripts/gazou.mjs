@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { CHUMON as BASE, CHUMON_D, MAEOKI, nenOf, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU } from "./gazou/chumon.mjs";
+import { CHUMON as BASE, CHUMON_D, MAEOKI, nenOf, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU, shuyakuOf } from "./gazou/chumon.mjs";
 import { courses } from "../src/lib/manabi/courses";
 import { CHUMON_E } from "./gazou/chumon-e.mjs";
 import { WAKES } from "../src/lib/manabi/wakes";
@@ -28,6 +28,7 @@ import { WAKES } from "../src/lib/manabi/wakes";
 const WAKE_GRADES = (process.env.GAZOU_WAKE_GRADES || "1").split(",").map(Number);
 const kanji = (t) => t.replace(/\{[^}]*\}/g, "");
 let nth = 0;
+let nin = 0; // 主役の 男の子・女の子を 交互に
 const WAKE_ORDERS = courses
   .filter((c) => WAKE_GRADES.includes(c.grade) && !c.extra)
   .flatMap((c) =>
@@ -37,8 +38,8 @@ const WAKE_ORDERS = courses
       return (w?.scenes ?? []).map((s, i) =>
         s.photo ? null : {
           id: `wake-${c.slug}-${u.slug}-${i + 1}`, yuusen: "C", page: `/manabi/${c.slug}/${u.slug}`, basho: `どこで つかう? ${i + 1}「${kanji(s.text)}」`,
-          kata: "wake", style, size: "4:5",
-          prompt: `次の場面を、ひと目でわかる1まいの画像にする: 「${kanji(s.text)}」。場面の主役(人・もの)を画面の中心に大きく。日本の家・学校・まちの日常。コマわりや 写真の ならべは しない(1まいの 場面)。かんばん・本の 表紙・ポスター・ふきだし・カードにも 字を 書かない。${WAKE_HOSOKU[`wake-${c.slug}-${u.slug}-${i + 1}`] ?? ""}`,
+          kata: "wake", style, size: "4:5", nen: c.grade,
+          prompt: `次の場面を、ひと目でわかる1まいの画像にする: 「${kanji(s.text)}」。場面の主役(人・もの)を画面の中心に大きく。日本の家・学校・まちの日常。コマわりや 写真の ならべは しない(1まいの 場面)。かんばん・本の 表紙・ポスター・ふきだし・カードにも 字を 書かない。${shuyakuOf(nin++)}${WAKE_HOSOKU[`wake-${c.slug}-${u.slug}-${i + 1}`] ?? ""}`,
           kazu: ["場面の 文と 写真が 合って いるか", "字が 写って いないか"],
           alt: "", slot: { key: `${c.slug}/${u.slug}`, i },
         },
