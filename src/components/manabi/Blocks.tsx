@@ -90,7 +90,18 @@ export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この �
     else if (b.t === "photo")
       out.push(
         <figure key={i} className="mn-photo mx-reveal">
-          <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+          {b.labels ? (
+            <div className="mn-photo-pic">
+              <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+              {b.labels.map((l, j) => (
+                <span key={j} className="mn-photo-lb" style={{ left: `${l.x}%`, top: `${l.y}%` }}>
+                  {bun(l.text)}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+          )}
           {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
         </figure>,
       );
