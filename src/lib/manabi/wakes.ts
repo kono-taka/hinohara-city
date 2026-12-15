@@ -71,7 +71,7 @@ export const WAKES: Record<string, W> = {
   ),
   "kokugo1/kuten-kagi": w(
     [
-      { photo: "/manabi/photo/wake-kokugo1-kuten-kagi-1.webp", icon: "book", text: "えほんの「 」を 見{み}ると、だれが 話{はな}して いるか わかる。" },
+      { photo: "/manabi/photo/wake-kokugo1-kuten-kagi-1.webp", icon: "book", text: "えほんを 読{よ}む とき、「 」の ところは 話{はな}す 人{ひと}に なりきって 読{よ}む。" },
       { photo: "/manabi/photo/wake-kokugo1-kuten-kagi-2.webp", icon: "notebook", text: "てがみや にっきを、読{よ}みやすく 書{か}く とき。" },
       { photo: "/manabi/photo/wake-kokugo1-kuten-kagi-3.webp", icon: "school", text: "まんがの ふきだしも、「 」と 同{おな}じ やくめ。" },
     ],
@@ -179,8 +179,8 @@ export const WAKES: Record<string, W> = {
   "seikatsu1/natsu": w(
     [
       { photo: "/manabi/photo/wake-seikatsu1-natsu-1.webp", icon: "sun", text: "夏{なつ}まつりで、うちわで あおいで すずむ。" },
-      { photo: "/manabi/photo/wake-seikatsu1-natsu-2.webp", icon: "water", text: "プールや 川{かわ}あそびで、水{みず}の 力{ちから}を かんじる。" },
-      { photo: "/manabi/photo/wake-seikatsu1-natsu-3.webp", icon: "bug", text: "せみの なき声{ごえ}で、夏{なつ}が 来{き}たと わかる。" },
+      { photo: "/manabi/photo/wake-seikatsu1-natsu-2.webp", icon: "water", text: "プールや 川{かわ}あそびで、水{みず}を かけあって あそぶ。" },
+      { photo: "/manabi/photo/wake-seikatsu1-natsu-3.webp", icon: "bug", text: "せみの なき声{ごえ}を たよりに、木{き}に とまった せみを さがす。" },
     ],
     "ほうほう、きせつの しるしに 気{き}づけると、あつさに そなえたり、その きせつの あそびを たのしんだり できるんだ。むかしの 人{ひと}も、虫{むし}や 草{くさ}で きせつを 知{し}ったんだよ。",
   ),
@@ -344,7 +344,7 @@ export const WAKES: Record<string, W> = {
   "doutoku1/shinsetsu": w(
     [
       { photo: "/manabi/photo/wake-doutoku1-shinsetsu-1.webp", icon: "school", text: "ころんだ 友{とも}だちに「だいじょうぶ?」と 声{こえ}を かける。" },
-      { photo: "/manabi/photo/wake-doutoku1-shinsetsu-2.webp", icon: "car", text: "バスで、こまって いる 人{ひと}に きづく。" },
+      { photo: "/manabi/photo/wake-doutoku1-shinsetsu-2.webp", icon: "car", text: "バスで、こまって いる 人{ひと}に せきを ゆずる。" },
       { photo: "/manabi/photo/wake-doutoku1-shinsetsu-3.webp", icon: "parent", text: "自分{じぶん}だけで むずかしい ときは、大人{おとな}に しらせる。" },
     ],
     "ほうほう、しんせつは、大{おお}きな ことじゃ なくても いいんだ。相手{あいて}の 気持{きも}ちを そうぞうして、自分{じぶん}に できる ことを 1つ する。それが まちを あたたかく するよ。",
@@ -376,7 +376,7 @@ export const WAKES: Record<string, W> = {
   "doutoku1/kirei-dana": w(
     [
       { photo: "/manabi/photo/wake-doutoku1-kirei-dana-1.webp", icon: "sun", text: "ゆうやけの 空{そら}を 見{み}て、立{た}ち止{ど}まる。" },
-      { photo: "/manabi/photo/wake-doutoku1-kirei-dana-2.webp", icon: "flower", text: "道{みち}ばたの 小{ちい}さな 花{はな}に 気{き}づく。" },
+      { photo: "/manabi/photo/wake-doutoku1-kirei-dana-2.webp", icon: "flower", text: "道{みち}ばたの 小{ちい}さな 花{はな}を、ふまないように よけて あるく。" },
       { photo: "/manabi/photo/wake-doutoku1-kirei-dana-3.webp", icon: "note", text: "すきな 歌{うた}を 聞{き}いて、心{こころ}が すっと する。" },
     ],
     "きれいな ものは、いつも まわりに あるのに、気{き}づく 人{ひと}だけが 見{み}られるんだ。気{き}づける 心{こころ}は、毎日{まいにち}を すこし ゆたかに するよ。",
