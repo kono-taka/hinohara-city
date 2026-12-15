@@ -33,7 +33,7 @@ const { renderToStaticMarkup } = req("react-dom/server");
 const React = req("react");
 const mod = req(path.join(tmp, "index.js"));
 const E = mod.default;
-const all = Object.keys({ ...req(path.join(tmp, "e3.js")).E3, ...req(path.join(tmp, "e4.js")).E4, ...req(path.join(tmp, "e5.js")).E5, ...req(path.join(tmp, "e6.js")).E6, ...req(path.join(tmp, "chizu.js")).CHIZU });
+const all = Object.keys({ ...req(path.join(tmp, "e3.js")).E3, ...req(path.join(tmp, "e4.js")).E4, ...req(path.join(tmp, "e5.js")).E5, ...req(path.join(tmp, "e6.js")).E6, ...req(path.join(tmp, "chizu.js")).CHIZU, ...[1, 2, 3, 4, 5, 6].reduce((o, g) => ({ ...o, ...req(path.join(tmp, `e-sansu${g}.js`))[`S${g}`] }), {}) });
 const list = ids.length ? ids : all;
 const bad = list.filter((id) => !all.includes(id));
 if (bad.length) console.error("ない id:", bad.join(", "));
