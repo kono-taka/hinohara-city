@@ -53,6 +53,7 @@ import { katei6 } from "./katei6";
 import { taiiku6 } from "./taiiku6";
 import { gaikoku6 } from "./gaikoku6";
 import { doutoku6 } from "./doutoku6";
+import { withHints } from "./hints";
 
 /*
  * まなびのはらっぱ の 教科の一覧。ならびは 時間割の ならび(指導要領の教科の順)。
@@ -63,7 +64,8 @@ const all: Course[] = [kokugo1, sansu1, seikatsu1, ongaku1, zuko1, taiiku1, dout
 /**
  * 体験で 学ぶ 単元は 閉じる(taiken.ts)。閉じた 単元は closedUnits に うつし、のこりの 番号を 1から ふりなおす。
  */
-export const courses: Course[] = all.map((c) => {
+export const courses: Course[] = all.map((c0) => {
+  const c: Course = { ...c0, units: c0.units.map((u) => withHints(`${c0.slug}/${u.slug}`, u)) };
   const shut = CLOSED[c.slug];
   if (!shut) return c;
   return {
