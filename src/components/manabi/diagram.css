@@ -30,6 +30,9 @@
 .mx .dg-cmp-card { background: var(--mx-sunken); border-radius: var(--mx-r-m); padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border: 3px solid transparent; }
 .mx .dg-cmp-card.good { border-color: color-mix(in srgb, var(--mx-good) 50%, #fff); background: var(--mx-good-soft); }
 .mx .dg-cmp-card .hd { display: flex; align-items: center; gap: 6px; font-size: 18px; min-height: 34px; }
+.mx .dg-kinds { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 12px; align-items: stretch; }
+.mx .dg-kinds ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; width: 100%; }
+.mx .dg-kinds li { font-size: 16px; font-weight: 700; line-height: 1.6; background: var(--mx-surface); border-radius: 10px; padding: 6px 10px; }
 .mx .dg-cmp-card p { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
 
 /* えらぶ */
@@ -64,7 +67,7 @@
 
 @media (max-width: 640px) {
   .mx .dg { padding: var(--mx-sp-4) var(--mx-sp-3) var(--mx-sp-3); margin-left: calc(var(--mx-sp-2) * -1); margin-right: calc(var(--mx-sp-2) * -1); }
-      .mx .dg-cmp { grid-template-columns: 1fr; }
+      .mx .dg-cmp, .mx .dg-kinds { grid-template-columns: 1fr; }
   .mx .dg-cmp .vs { transform: rotate(90deg); }
   .mx .dg-move { grid-template-columns: 1fr; }
   .mx .dg-time { height: 190px; gap: 6px; }

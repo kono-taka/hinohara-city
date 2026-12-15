@@ -409,5 +409,5 @@ export const gaikoku5: Course = {
   standardHours: 70,
   cs,
   units,
-  labels: { intro: "Let's try!", learn: "わかったこと", practice: "たしかめよう" },
+  labels: { intro: "Let's try!", learn: "まなぼう", practice: "たしかめよう" },
 };
