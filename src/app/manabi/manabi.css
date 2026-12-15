@@ -733,17 +733,20 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 :is(button, a, label) ruby[data-k] { text-decoration: none; cursor: inherit; }
 
 /* どこで つかう?(まなぶ わけ): くらし・社会の 場面 3つ + なかまの ひとこと */
-.mn-wake { list-style: none; margin: 0 0 var(--mx-sp-4); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.mn-wake li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border-radius: var(--mx-r-m); box-shadow: var(--mx-sh-1); font-size: 18px; font-weight: 700; line-height: 1.9; }
-.mn-wake .ic { flex: none; width: 64px; height: 64px; border-radius: 20px; background: var(--mx-subj-soft); display: grid; place-items: center; }
+/* どこで つかう?: 1つの リストの カードは 同じ かたち。絵(写真 か アイコン)の わくは 同じ 大きさ(DS #wake) */
+.mn-wake { list-style: none; margin: 0 0 var(--mx-sp-4); padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.mn-wake li { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 12px; background: #fff; border-radius: var(--mx-r-m); box-shadow: var(--mx-sh-1); font-size: 18px; font-weight: 700; line-height: 1.9; }
+.mn-wake .ic, .mn-wake .ph { flex: none; width: 96px; height: 96px; border-radius: 20px; }
+.mn-wake .ic { background: var(--mx-subj-soft); display: grid; place-items: center; }
+.mn-wake .ph { display: block; object-fit: cover; }
 .mn-wow p { background: var(--mx-sun-soft, #fff6d8); }
-@media (max-width: 480px) { .mn-wake li { font-size: 17px; } }
-.mn-wake li.has-photo { flex-direction: column; align-items: stretch; padding: 0 0 14px; overflow: hidden; }
-.mn-wake li.has-photo .ph { display: block; width: 100%; height: auto; aspect-ratio: 836 / 1056; object-fit: cover; }
-.mn-wake li.has-photo > span { padding: 0 16px; }
-@media (max-width: 480px) {
-  .mn-wake li.has-photo { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 14px; padding: 0; }
-  .mn-wake li.has-photo > span { padding: 12px 14px 12px 0; }
+@media (max-width: 480px) { .mn-wake li { font-size: 17px; } .mn-wake .ic, .mn-wake .ph { width: 84px; height: 84px; } }
+/* 写真が 3まい そろう ときは、広い 画面で たての 写真カードを 3つ ならべる */
+@media (min-width: 481px) {
+  .mn-wake.all-photo { grid-template-columns: repeat(3, 1fr); }
+  .mn-wake.all-photo li { flex-direction: column; align-items: stretch; gap: 12px; padding: 0 0 14px; overflow: hidden; }
+  .mn-wake.all-photo .ph { width: 100%; height: auto; aspect-ratio: 836 / 1056; border-radius: 0; }
+  .mn-wake.all-photo li > span { padding: 0 16px; }
 }
 /* 3つの力の 道すじ(学年で 区切らない) */
 .mx-michi-lead { margin: 0 0 14px; color: var(--mx-ink-2); font-weight: 700; }
