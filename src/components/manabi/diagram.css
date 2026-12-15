@@ -4,6 +4,10 @@
 .mx .dg { margin: var(--mx-sp-5) 0; background: var(--mx-surface); border-radius: var(--mx-r-l); box-shadow: var(--mx-sh-1); padding: var(--mx-sp-5) var(--mx-sp-4) var(--mx-sp-3); max-width: 560px; }
 .mx .dg.dg-wide { max-width: none; }
 .mx .dg-stage { position: relative; }
+/* めぐる図(cycle): ことばは まるの 下に HTML で。図の はばに あわせて 文字も 大きさを かえる */
+.mx .dg-cyc { position: relative; width: 100%; margin: 0 auto; container-type: inline-size; }
+.mx .dg-cyc-tx { position: absolute; transform: translateX(-50%); text-align: center; font-weight: 900; color: var(--mx-ink, #2b2f4a); font-size: clamp(12px, 4.3cqw, 17px); line-height: 1.45; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+.mx .dg-cyc-tx[data-nophrase] .mx-bun { white-space: nowrap; }
 .mx .dg-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: var(--mx-sp-3); font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .dg-cap span { flex: 1 1 auto; }
 .mx .dg-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 900; color: var(--mx-ink-2); background: var(--mx-sunken); border: 0; border-radius: 999px; padding: 6px 14px; cursor: var(--mx-cur-pointer, pointer); }
