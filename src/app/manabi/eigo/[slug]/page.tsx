@@ -64,7 +64,7 @@ export default async function EigoScenePage({ params }: { params: Params }) {
     { id: "hanasu", label: "はなそう", own: true, node: <section className="mx-sec mx-kids"><Hanasu s={s} /></section> },
     {
       id: "owari",
-      label: "おしまい",
+      label: "ゴール",
       end: true,
       node: (
         <UnitEnd
