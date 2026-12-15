@@ -94,7 +94,7 @@ export default async function BamenPage({ params }: { params: Params }) {
         </section>
 
     ) },
-    { id: "owari", label: "おしまい", end: true, node: (
+    { id: "owari", label: "ゴール", end: true, node: (
       <>
         {others.length > 0 && (
           <section className="mx-sec mx-kids">

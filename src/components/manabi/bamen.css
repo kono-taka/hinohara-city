@@ -35,6 +35,17 @@
 
 .mx .mn-photo { margin: var(--mx-sp-4) 0; }
 .mx .mn-photo img { display: block; width: 100%; height: auto; border-radius: var(--mx-r-m); }
+.mx .mn-photo-pic { position: relative; }
+.mx .mn-photo-lb {
+  position: absolute; transform: translate(-50%, -50%);
+  padding: 2px 8px; border-radius: 999px;
+  background: rgb(255 255 255 / 0.92); color: var(--mx-ink);
+  border: 1.5px solid var(--mx-ink);
+  font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap; width: max-content;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+@media (max-width: 560px) { .mx .mn-photo-lb { font-size: 11px; padding: 1px 6px; border-width: 1px; } }
 
 .mx .bm-table { overflow-x: auto; }
 .mx .bm-table table { border-collapse: collapse; width: 100%; font-size: 14px; table-layout: fixed; }

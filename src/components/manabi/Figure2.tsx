@@ -101,7 +101,8 @@ export function Place({ cols, digits }: { cols: string[]; digits: string[] }) {
 
 export function Scale({ from, to, step, every = 10, marks = [], blank = [], unit = "" }: { from: number; to: number; step: number; every?: number; marks?: number[]; blank?: number[]; unit?: string }) {
   const n = Math.round((to - from) / step);
-  const gap = Math.min(40, Math.max(12, 600 / n));
+  // めもりが 少ない ときも、スマホの はば(360px)に おさまる ように 30まで(2026-12-15 子ども役レビュー「260が 見えない」)
+  const gap = Math.min(30, Math.max(12, 600 / n));
   const w = n * gap + 48;
   const near = (a: number, b: number) => Math.abs(a - b) < step / 2;
   const props = svgProps(w, 68, `${fmt(from)}から${fmt(to)}までの めもり`);

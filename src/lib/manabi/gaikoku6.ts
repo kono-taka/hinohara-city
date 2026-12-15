@@ -68,7 +68,7 @@ const units: Unit[] = [
       { t: "say", who: "harasensei", text: "ほうほう、季節{きせつ}の行事{ぎょうじ}と、そこでできることを考{かんが}えてみよう。" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ text: "In spring, we have hanami.(春{はる}はお花見{はなみ}があります)" }, { text: "You can see cherry blossoms.(さくらが見{み}られます)" }, { text: "You can eat dango. It's sweet.(だんごが食{た}べられます。あまいです)" }] }, caption: "季節{きせつ}の行事{ぎょうじ}のしょうかい" },
+      { t: "diagram", d: { k: "list", items: [{ text: "In spring, we have hanami.(春{はる}はお花見{はなみ}があります)" }, { text: "You can see cherry blossoms.(さくらが見{み}られます)" }, { text: "You can eat dango. It's sweet.(だんごが食{た}べられます。あまいです)" }] }, caption: "季節{きせつ}の行事{ぎょうじ}のしょうかい" },
       { t: "key", text: "In 季節{きせつ}, we have 行事{ぎょうじ}. / You can 〇〇. で、日本{にほん}の行事{ぎょうじ}をしょうかいできる。" },
     ],
     practice: [

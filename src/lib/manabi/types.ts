@@ -132,8 +132,9 @@ export type Block =
   /**
    * 写真(public/manabi/photo/ に 置く)。数える 問題に 使う ときは、写って いる 数を 人が 数えて 確かめてから 載せる。
    * alt は 写って いる ものを そのまま 書く(答えの 数は 書かない)。w・h は 元の 画像の 大きさ(px)。
+   * labels: 字の ない 絵に、サイトで 名前を 重ねる(x・y は ラベルの 中心の %。ふりがな 可。短く)。
    */
-  | { t: "photo"; src: string; alt: string; w: number; h: number; caption?: string };
+  | { t: "photo"; src: string; alt: string; w: number; h: number; caption?: string; labels?: { x: number; y: number; text: string }[] };
 
 /** さわって ためす 図の しゅるい */
 export type PlayW =
@@ -182,7 +183,17 @@ export type PlayW =
    * お店の 図。shiire=しいれて うる 流れを 1つずつ 見る(品物と お金の 向き)、
    * mouke=しいれた ねだんと 売る ねだんを かえると、もうけが 見える
    */
-  | { k: "shop"; mode: "shiire" | "mouke"; buy: number; sell: number; item?: string };
+  | { k: "shop"; mode: "shiire" | "mouke"; buy: number; sell: number; item?: string }
+  /** かいもの: さいふの お金(money)で、品物を かごに 入れる。のこりが へり、たりない ものは 買えない */
+  | { k: "kaimono"; money: number; items: { name: string; icon: IllustName; price: number }[] }
+  /** ちょきん: ボタン 1回で per 円 たまる。goal の 品物に とどくと 買える */
+  | { k: "chokin"; per: number; goal: { name: string; icon: IllustName; price: number } }
+  /** ぎんこうに あずける: start 円を あずけ、1年ごとに 100円に つき rate 円 ふえる(たとえばの 数) */
+  | { k: "ginko"; start: number; rate: number; years?: number }
+  /** かかる お金: もうけ(gain)から、costs を 1つずつ はらうと のこりが へる */
+  | { k: "hiyou"; gain: number; costs: { name: string; yen: number }[] }
+  /** ねだんの きまり方: とれた 量と 買いたい 人の 多さを かえると、ねだんが 動く(たとえばの 数) */
+  | { k: "nedan"; item: string; icon: IllustName; base: number };
 
 export type Exercise = {
   q: string;

@@ -34,7 +34,7 @@ export default async function CardPage({ params }: { params: Params }) {
   return (
     <main className="mx-s-okane" data-g={g}>
       <div className="mx-wrap cz-wrap">
-        <nav className="mx-crumb cz-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href={`/manabi/nen/${g}`}>{bun(gk(`${g}ねんせい`, g))}</Link><span>›</span><Link href={`/manabi/chizu/${g}`}>{bun(gk("ちず", g))}</Link><span>›</span><span>なかまカード</span></nav>
+        <nav className="mx-crumb cz-crumb"><Link href="/manabi">まなび</Link><span>›</span><Link href={`/manabi/nen/${g}`}>{bun(gk(`${g}ねんせい`, g))}</Link><span>›</span><span>なかまカード</span></nav>
         <h1 className="cz-h1">{bun(gk(`${g}ねんせいの なかまカード`, g))}</h1>
         <nav className="cz-grades" aria-label="がくねんを えらぶ">
           {GRADES.map((x) => (

@@ -35,10 +35,24 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
 const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
 const { BAMEN } = await jiti.import("../src/lib/manabi/bamen.ts");
+const { findMichiUnit, michiOf } = await jiti.import("../src/lib/manabi/michi.ts");
+
+/** 3つの力(道すじ)の 単元: 学年は めやす、習った ことは 道すじの「前に やって おく 単元」を さかのぼった もの */
+const michiBefore = (c, u) => {
+  const m = michiOf(c.slug, u.slug);
+  if (!m) return [];
+  const seen = new Set();
+  const walk = (code) => { for (const x of findMichiUnit(code)?.mae ?? []) if (!seen.has(x)) { seen.add(x); walk(x); } };
+  walk(m.x.code);
+  return [...seen].map((code) => findMichiUnit(code)).filter(Boolean).map((x) => `${x.code} ${plain(x.title)}(めやす${x.meyasu}年)`);
+};
 
 const plain = (x) => String(x).replace(/\{[^}]*\}/g, "");
 const targets = [
-  ...courses.flatMap((c) => c.units.map((u, i) => ({
+  ...courses.flatMap((c) => c.units.map((u, i) => c.extra ? ({
+    id: `${c.slug}/${u.slug}`, grade: u.meyasu ?? c.grade, title: `めやす${u.meyasu ?? c.grade}年 ${c.subject}「${plain(u.title)}」`, term: u.term,
+    before: [`道すじで 前に やって おく 単元: ${michiBefore(c, u).join("、") || "なし"}`],
+  }) : ({
     id: `${c.slug}/${u.slug}`, grade: c.grade, title: `${c.grade}年 ${c.subject}「${plain(u.title)}」`, term: u.term,
     // この 単元 までに 習った 単元(同じ 教科の 前の 学年と、この 学年の 前の 単元)。レビュー係が「知って いる こと」を 決める ために 使う
     before: [
@@ -117,6 +131,9 @@ function look(vw) {
   const sel = (q) => [...stage.querySelectorAll(q)];
   const words = len([stage]) - len(sel("rt")) - len(sel(".mx-adult, .mx-adult-zone, .mn-pager, .mn-steps-bar, button"));
   if (!figs && words > 150) out.warn.push(`絵も 図も ない 文だけの 画面(${words}字)`);
+  // ふりがなの 書き方「漢字{よみ}」が 文字の まま 出て いる(図の 中・ふりがなを 通さない 所。2026-12-15 レビュー係)
+  const raw = (stage.innerText || "").match(/[^\s{}]{1,6}\{[ぁ-んァ-ヶー]+\}/);
+  if (raw) out.error.push(`ふりがなの 書き方が そのまま 出て いる: 「${raw[0]}」`);
 
   const at = stage.id || "";
   const step = [...document.querySelectorAll(".mn-stage:not([hidden]) [aria-current=step] span")].map((e) => e.textContent).join(".");

@@ -102,7 +102,7 @@ const units: Unit[] = [
       { t: "photo", src: "/manabi/photo/zuko-cup.webp", w: 1200, h: 896, alt: "たいいくかんで かみコップを つみかさねて、おしろを つくる 子{こ}どもたち" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "hands", text: "ならべる" }, { icon: "star", text: "つむ" }, { icon: "rope", text: "つなぐ" }, { icon: "leaf", text: "かさねる" }] }, caption: "手{て}を うごかしながら 考{かんが}える" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "hands", text: "ならべる" }, { icon: "star", text: "つむ" }, { icon: "rope", text: "つなぐ" }, { icon: "leaf", text: "かさねる" }] }, caption: "手{て}を うごかしながら 考{かんが}える" },
       { t: "key", text: "並{なら}べる・つむ・つなぐ・かさねる。手{て}を うごかしながら 考{かんが}える。" },
       { t: "key", text: "同{おな}じ ものを くりかえし 並{なら}べると、もようが うまれる。" },
       { t: "key", text: "とちゅうで「なにかに 見{み}えて きた」ら、それを どんどん ふくらませよう。" },
@@ -142,7 +142,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["clay", "hands"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "clay", text: "まるめる: まるく する" }, { icon: "hands", text: "のばす: ほそながく する" }, { icon: "hands", text: "ちぎる: 2つに わける" }, { icon: "clay", text: "くっつける: 1つに する" }, { icon: "star", text: "へこませる: ゆびで おす" }] }, caption: "ねんどの 5つの わざ" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "clay", text: "まるめる: まるく する" }, { icon: "hands", text: "のばす: ほそながく する" }, { icon: "hands", text: "ちぎる: 2つに わける" }, { icon: "clay", text: "くっつける: 1つに する" }, { icon: "star", text: "へこませる: ゆびで おす" }] }, caption: "ねんどの 5つの わざ" },
       { t: "key", text: "まるめる・のばす・ちぎる・くっつける・へこませる。ねんどの 5つの わざ。" },
       { t: "key", text: "くっつける ところは、すこし 水{みず}を つけて なでると とれにくい。" },
       { t: "try", steps: ["ねんどを よく こねて やわらかく する", "おおきな かたちから つくる", "こまかい ところ(め・みみ)を つける", "いろいろな むきから みて なおす"] },
@@ -168,7 +168,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["scissors", "star", "heart"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "scissors", text: "はの おくの ほうで きる" }, { icon: "hands", text: "かみの ほうを うごかす" }, { icon: "scissors", text: "わたす ときは、はを とじて、もつ ところを あいてに むける" }] }, caption: "はさみの 使{つか}い方{かた}" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "scissors", text: "はの おくの ほうで きる" }, { icon: "hands", text: "かみの ほうを うごかす" }, { icon: "scissors", text: "わたす ときは、はを とじて、もつ ところを あいてに むける" }] }, caption: "はさみの 使{つか}い方{かた}" },
       { t: "key", text: "はさみは、はの おくの 方{ほう}で 切{き}る。紙{かみ}の 方{ほう}を うごかすと きりやすい。" },
       { t: "key", text: "人{ひと}に わたす ときは、はを とじて、持{も}つ ところを 相手{あいて}に むける。" },
       { t: "diagram", d: { k: "fold" }, caption: "折{お}って 切{き}って ひらくと、同{おな}じ 形{かたち}が 2つ" },
