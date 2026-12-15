@@ -21,6 +21,7 @@ const units: Unit[] = [
     cs: ["K1", "M1", "M6"],
     aim: "旋律の上がり下がりを聴き取り、それが生み出す感じを体の動きや手の高さで表す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku2-oto-no-takasa.webp", w: 1200, h: 896, alt: "音楽室で もっきんを たたく 2年生" },
       { t: "say", who: "noppy", face: "think", text: "ドレミファソって、だんだん 上{うえ}に のぼって いく かんじが するね。" },
       { t: "say", who: "harasensei", text: "ほうほう、よく 聞{き}いて いるね。音{おと}が 上{あ}がる ところと 下{さ}がる ところを、手{て}で あらわして みよう。" },
     ],

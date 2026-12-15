@@ -944,6 +944,7 @@ const units: Unit[] = [
     cs: ["A4a", "A4t"],
     aim: "小数×整数、小数÷整数の計算の仕方を、整数の計算をもとに理解する。小数の倍の意味を知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-shosu-kake-wari.webp", w: 1200, h: 896, alt: "同じジュースのびんが3本と、空のピッチャー" },
       { t: "say", who: "noppy", face: "think", text: "1本{ぽん}0.4Lのジュースが3本{ぼん}。ぜんぶで何{なん}Lかな。小数{しょうすう}のかけ算{ざん}って、どうやるの?" },
       { t: "say", who: "harasensei", text: "0.4を0.1のいくつ分{ぶん}と見{み}たら、知{し}っているかけ算{ざん}が使{つか}えるかな。" },
     ],

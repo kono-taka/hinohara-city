@@ -443,6 +443,7 @@ const units: Unit[] = [
     cs: ["D1", "D2"],
     aim: "生き物の生命の営みに触れ、生きていることのすばらしさを感じ、生命を大切にしようとする心情を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku2-inochi-2.webp", w: 1200, h: 896, alt: "メダカの 水そうを のぞく まな" },
       { t: "say", who: "harasensei", text: "クラスの 水{すい}そうで おきた ことだよ。小{ちい}さな たまごの 中{なか}で、何{なに}が おきて いるのかな。" },
       { t: "story", title: "メダカの たまご", by: BY, lines: [
         "クラスの 水{すい}そうで、メダカが たまごを うみました。",

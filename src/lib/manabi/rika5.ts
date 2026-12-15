@@ -372,6 +372,7 @@ const units: Unit[] = [
     cs: ["RA3", "Rhow"],
     aim: "コイルに電流を流すと鉄心が磁石になること、電流の向きで極が変わること、電流の大きさやまき数で強さが変わることを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika5-denjishaku.webp", w: 1200, h: 896, alt: "クレーンの電じ石が、鉄くずをつり上げている" },
       { t: "say", who: "noppy", face: "think", text: "スイッチで、くっついたりはなれたりする磁石{じしゃく}ってあるの?" },
       { t: "say", who: "harasensei", text: "ほうほう、あるよ。電流{でんりゅう}を流{なが}すと磁石{じしゃく}になるものを作{つく}って、調{しら}べてみよう。" },
     ],

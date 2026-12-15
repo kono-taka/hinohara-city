@@ -313,6 +313,7 @@ const units: Unit[] = [
     cs: ["W1", "R1", "K1"],
     aim: "大文字と小文字を4線に正しく書き、音声で慣れ親しんだ語句(自分の名前や好きなもの)を書き写す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku5-writing-5.webp", w: 1200, h: 896, alt: "4本線のノートに、書きはじめようとしている手もと" },
       { t: "say", who: "noppy", face: "think", text: "小文字{こもじ}の「p」と「q」、どっちが下{した}にはみ出{だ}すんだっけ?" },
       { t: "say", who: "harasensei", text: "ほうほう、4本{ほん}の線{せん}のどこに書{か}くかを見{み}れば、わかるよ。たしかめてみよう。" },
     ],

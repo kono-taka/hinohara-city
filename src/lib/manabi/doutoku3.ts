@@ -468,6 +468,7 @@ const units: Unit[] = [
     cs: ["C7", "C2"],
     aim: "外国の人々や文化のちがいに関心をもち、ちがいを楽しみながら親しもうとする態度を育てる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/doutoku3-kokusai.webp", w: 1200, h: 896, alt: "フォークできゅう食を食べるアナさん" },
       { t: "say", who: "noppy", face: "think", text: "転校生{てんこうせい}のアナさんは、お昼{ひる}にはしを使{つか}わないんだって。へんなの。" },
       { t: "say", who: "harasensei", text: "ほうほう、「へん」かな? それとも「ちがう」かな?" },
     ],
