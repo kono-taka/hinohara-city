@@ -29,10 +29,10 @@ function Dot({ text }: { text: string }) {
 }
 
 /* となりあう 図は よこに ならべて、くらべやすく する */
-export default function Blocks({ blocks }: { blocks: Block[] }) {
+export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この 前に 名前を 出した なかま(ステップを いくつかに 分けて 見せる とき) */ seen?: string[] }) {
   const out: ReactNode[] = [];
   // ふきだしの 名前は、この まとまりで はじめて 出た ときだけ 見せる(2回目からは 読み上げ用に のこす。DS: /manabi/design#yutori)
-  const named = new Set<string>();
+  const named = new Set<string>(seen);
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     if (b.t === "fig") {
