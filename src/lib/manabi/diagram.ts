@@ -1,4 +1,5 @@
 import type { IllustName } from "@/components/manabi/Illust";
+import type { EId } from "@/components/manabi/e";
 
 /*
  * 図解と説明アニメーション(国語・生活・音楽・図工・体育・道徳)
@@ -67,4 +68,6 @@ export type Diagram =
   /** こころの おもさ(まえ → あと) */
   | { k: "heart"; before: string; act: string; after: string }
   /** どうする? えらぶと どうなる?(こたえは 1つでは ない) */
+  /** 名前を指した絵(実物の形・つなぎ方・位置。components/manabi/e/ に SVG で描く) */
+  | { k: "e"; id: EId }
   | { k: "branch"; scene: string; options: { text: string; then: string }[] };
