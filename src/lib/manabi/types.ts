@@ -132,8 +132,9 @@ export type Block =
   /**
    * 写真(public/manabi/photo/ に 置く)。数える 問題に 使う ときは、写って いる 数を 人が 数えて 確かめてから 載せる。
    * alt は 写って いる ものを そのまま 書く(答えの 数は 書かない)。w・h は 元の 画像の 大きさ(px)。
+   * labels: 字の ない 絵に、サイトで 名前を 重ねる(x・y は ラベルの 中心の %。ふりがな 可。短く)。
    */
-  | { t: "photo"; src: string; alt: string; w: number; h: number; caption?: string };
+  | { t: "photo"; src: string; alt: string; w: number; h: number; caption?: string; labels?: { x: number; y: number; text: string }[] };
 
 /** さわって ためす 図の しゅるい */
 export type PlayW =
