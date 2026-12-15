@@ -24,10 +24,28 @@ import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
 import Blocks from "@/components/manabi/Blocks";
+import type { Block } from "@/lib/manabi/types";
 import Image from "next/image";
 import { breadcrumbLd, courseLabel, ldJson, manabiMeta, plainText, unitDescription, unitLd, unitTitle } from "@/lib/manabi/seo";
 
 export const dynamicParams = false;
+
+/*
+ * ステップの 中を 上から じゅんに 出す ための 分け方(DS: /manabi/design#susumu、docs/manabi-hensan.md 4.6)。
+ * 子どもが 手を うごかす もの(やって みる・写真で かぞえる・絵を タッチ・さがす)の あとで 切る。
+ * こたえの 図や まとめの ことばは、やって みた あとの まとまりに 入り、「つぎへ」で はじめて 出る。
+ */
+const HANDS_ON = new Set<Block["t"]>(["play", "photocount", "picquiz", "sagasu"]);
+/* おわった ことを しらせる「やって みる」(useStepPartDone)。おわるまで「つぎへ」を 光らせない */
+const WAIT_PLAY = new Set<string>(["kubaru"]);
+function stepParts(blocks: Block[]): Block[][] {
+  const out: Block[][] = [[]];
+  blocks.forEach((b, i) => {
+    out[out.length - 1].push(b);
+    if (HANDS_ON.has(b.t) && i < blocks.length - 1) out.push([]);
+  });
+  return out;
+}
 
 export function generateStaticParams() {
   return courses.flatMap((c) => c.units.map((u) => ({ course: c.slug, unit: u.slug })));
@@ -120,8 +138,20 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (u.steps && u.steps.length > 0) stages.push({ id: "steps", label: "やって みよう", own: true, node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="practice" title="すこしずつ やって みよう" />
-            {u.stepsLead && <Blocks blocks={u.stepsLead} />}
-            <Steps id={`${c.slug}/${u.slug}`} steps={u.steps.map((st) => ({ title: st.title, body: <Blocks blocks={st.body} />, check: st.check, more: st.more }))} />
+            <Steps
+              id={`${c.slug}/${u.slug}`}
+              lead={u.stepsLead && <Blocks blocks={u.stepsLead} />}
+              steps={u.steps.map((st) => {
+                const parts = stepParts(st.body);
+                return {
+                  title: st.title,
+                  body: parts.map((p, k) => <Blocks key={k} blocks={p} seen={parts.slice(0, k).flat().flatMap((b) => (b.t === "say" ? [b.who] : []))} />),
+                  wait: parts.map((p) => p.some((b) => b.t === "play" && WAIT_PLAY.has(b.w.k))),
+                  check: st.check,
+                  more: st.more,
+                };
+              })}
+            />
           </section>
   ) });
   stages.push({ id: "learn", label: u.steps?.length ? "まとめ" : L.learn, node: (
