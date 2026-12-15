@@ -28,6 +28,30 @@ function Dot({ text }: { text: string }) {
   return <>{bun(text)}</>;
 }
 
+/*
+ * まとめ(たいせつ)は なかまが 言う(たか 12/16「まとめにも ひのぽん達が 出ると 飽きがこないし 伝わりやすい」)。
+ * だれが 言うかは 文で 決める(サーバーと 画面で 同じに なる)。
+ */
+const KEY_TALK = [
+  { who: "hinopon", face: "proud", lead: "ここが たいせつだぽん!" },
+  { who: "noppy", face: "happy", lead: "わかった! つまり、こういう ことだね。" },
+  { who: "harasensei", face: "happy", lead: "ほうほう、ここが たいせつ。" },
+] as const;
+function KeyTalk({ text }: { text: string }) {
+  let h = 0;
+  for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const k = KEY_TALK[h % KEY_TALK.length];
+  return (
+    <div className="mn-key with-char mx-reveal">
+      <div className="mn-key-who">
+        <Who name={k.who} face={k.face} size={48} />
+        <span><small>{bun(charName(k.who) ?? "")}</small>{k.lead}</span>
+      </div>
+      <Dot text={text} />
+    </div>
+  );
+}
+
 /* となりあう 図は よこに ならべて、くらべやすく する */
 export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この 前に 名前を 出した なかま(ステップを いくつかに 分けて 見せる とき) */ seen?: string[] }) {
   const out: ReactNode[] = [];
@@ -49,7 +73,7 @@ export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この �
     else if (b.t === "sagasu") out.push(<Sagasu key={i} src={b.src} w={b.w} h={b.h} alt={b.alt} items={b.items} />);
     else if (b.t === "picquiz") out.push(<PicQuiz key={i} img={b.img} w={b.w} h={b.h} alt={b.alt} spots={b.spots} />);
     else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
-    else if (b.t === "key") out.push(<div key={i} className="mn-key mx-reveal"><Dot text={b.text} /></div>);
+    else if (b.t === "key") out.push(<KeyTalk key={i} text={b.text} />);
     else if (b.t === "eq") out.push(<div key={i}><span className="mn-eq">{b.text}</span></div>);
     else if (b.t === "say") {
       const nm = b.name ?? charName(b.who);
