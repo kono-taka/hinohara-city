@@ -25,6 +25,21 @@ import { CheerDone } from "./Cheer";
 type State = { value: string; result: "ok" | "ng" | "open" | null; miss: number; shown: boolean };
 const blank = (): State => ({ value: "", result: null, miss: 0, shown: false });
 
+/**
+ * えらぶ ボタンの ならび。データは こたえを 1ばんめに 書いて いる ことが 多く(995問中 854問)、
+ * 中身を 読まずに「1」を 押しても あたって しまう(2026-12-15 子ども役レビュー「3問とも 1ばんが 答えだ」)。
+ * 数だけの ときは 小さい じゅん、ほかは 問題文で きまる ぶんだけ ずらす(サーバーと 画面で 同じ ならびに なる)。
+ */
+function orderChoices(ex: Exercise): string[] {
+  const cs = ex.choices ?? [];
+  if (cs.length < 2 || ex.open) return cs;
+  if (cs.every((c) => /^[0-9]+(\.[0-9]+)?$/.test(c))) return [...cs].sort((a, b) => Number(a) - Number(b));
+  let h = 0;
+  for (const ch of ex.q + cs.join("")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const k = h % cs.length;
+  return [...cs.slice(k), ...cs.slice(0, k)];
+}
+
 function normalize(s: string) {
   // 全角数字・空白を半角にそろえる
   return s
@@ -266,7 +281,7 @@ export function ExItem({
       )}
       {tap ? null : ex.choices ? (
         <div className="mn-choices">
-          {ex.choices.map((c, i) => (
+          {orderChoices(ex).map((c, i) => (
             <button key={c} type="button" data-v={c} className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
               {!digitNames && i < 9 && <span className="mn-choice-n" aria-hidden="true">{i + 1}</span>}
               {c}

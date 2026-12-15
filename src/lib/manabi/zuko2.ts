@@ -248,7 +248,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-zuko2-machi-no-katachi-1.webp", icon: "car", text: "どうろの ひょうしきは、色{いろ}と 形{かたち}で いみが 分{わ}かる。" },
+        { photo: "/manabi/photo/wake-zuko2-machi-no-katachi-1.webp", icon: "car", text: "どうろの ひょうしきを 色{いろ}と 形{かたち}で 見{み}わけて、あんぜんに あるく。" },
         { icon: "bread", text: "お店{みせ}の かんばんは、目立{めだ}つ 色{いろ}と 形{かたち}で えらばれて いる。" },
         { icon: "school", text: "日野原市{ひのはらし}の マークにも、こめられた いみが ある。" },
       ],

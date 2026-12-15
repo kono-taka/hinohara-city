@@ -325,9 +325,11 @@ function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: numbe
   const step = Math.min(40, Math.max(14, 640 / n));
   const w = n * step + 40;
   const props = svgProps(w, 64, `${from}から${to}までのかずの線`);
-  // 線が長いときは ちぢめず、よこに スクロールして よめる大きさを たもつ
+  // 線が長いときは ちぢめず、よこに スクロールして よめる大きさを たもつ。
+  // 10くらいまでは スマホの はばに ちぢめて 全部を 見せる(スクロールに 気づかず 8〜10が 見えなかった。2026-12-15 npm run kodomo)
+  const fit = n <= 12;
   return (
-    <svg {...props} width={w} style={{ ...props.style, maxWidth: "none" }}>
+    <svg {...props} {...(fit ? {} : { width: w, style: { ...props.style, maxWidth: "none" } })}>
       <line x1={20} y1={24} x2={20 + n * step} y2={24} stroke={INK} strokeWidth={2} />
       {Array.from({ length: n + 1 }, (_, i) => {
         const v = from + i;

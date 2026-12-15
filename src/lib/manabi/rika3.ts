@@ -56,7 +56,7 @@ const units: Unit[] = [
     home: "散歩の途中で「これとこれ、どこが違う?」と比べる問いかけが、理科の見方を育てます。",
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-rika3-shizen-kansatsu-1.webp", icon: "flower", text: "道{みち}ばたの草花{くさばな}の、季節{きせつ}によるちがいに気{き}づく。" },
+        { photo: "/manabi/photo/wake-rika3-shizen-kansatsu-1.webp", icon: "flower", text: "散歩{さんぽ}のとき、道{みち}ばたの草花{くさばな}を季節{きせつ}ごとにくらべる。" },
         { icon: "bug", text: "虫{むし}がどこにいるかを知{し}って、つかまえに行{い}く。" },
         { icon: "notebook", text: "日記{にっき}に、見{み}つけた生{い}き物{もの}を記録{きろく}する。" },
       ],
@@ -108,7 +108,7 @@ const units: Unit[] = [
       scenes: [
         { photo: "/manabi/photo/wake-rika3-shokubutsu-1.webp", icon: "leaf", text: "家庭菜園{かていさいえん}で、野菜{やさい}の育{そだ}ち方{かた}を知{し}って世話{せわ}をする。" },
         { icon: "asagao", text: "花{はな}の種{たね}をとって、次{つぎ}の年{とし}にまく。" },
-        { icon: "apple", text: "果物{くだもの}も、花{はな}がさいたあとの実{み}だと気{き}づく。" },
+        { icon: "apple", text: "果物{くだもの}の花{はな}を見{み}て、どこに実{み}ができるかを予想{よそう}する。" },
       ],
       wow: "1つぶの種{たね}の中{なか}に、次{つぎ}の命{いのち}がつまっているんだ。農家{のうか}の人{ひと}は、植物{しょくぶつ}の育{そだ}ち方{かた}を知{し}って作物{さくもつ}を育{そだ}てているよ。",
     },
@@ -210,7 +210,7 @@ const units: Unit[] = [
       scenes: [
         { photo: "/manabi/photo/wake-rika3-kage-taiyou-1.webp", icon: "sun", text: "夏{なつ}、日{ひ}かげを選{えら}んで休{やす}む。" },
         { icon: "home", text: "せんたく物{もの}を、日{ひ}なたにほす。" },
-        { icon: "tree", text: "木{き}のかげの向{む}きから、方位{ほうい}を知{し}る。" },
+        { icon: "tree", text: "道{みち}にまよったとき、かげの向{む}きから方位{ほうい}を考{かんが}える。" },
       ],
       wow: "むかしの人{ひと}は、かげの動{うご}きで時{じ}こくを知{し}っていたんだ。日時計{ひどけい}は、太陽{たいよう}とかげの関係{かんけい}を利用{りよう}した道具{どうぐ}だよ。",
     },
@@ -259,7 +259,7 @@ const units: Unit[] = [
     home: "「何を変えて、何を同じにした?」と聞くと、条件制御の考え方が身につきます。",
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-rika3-kaze-gomu-1.webp", icon: "play", text: "風車{かざぐるま}やたこあげで、風{かぜ}の力{ちから}を感{かん}じる。" },
+        { photo: "/manabi/photo/wake-rika3-kaze-gomu-1.webp", icon: "play", text: "風車{かざぐるま}やたこを、風{かぜ}がよく当{あ}たる所{ところ}で回{まわ}したりあげたりする。" },
         { icon: "home", text: "ゴムの力{ちから}でとまるヘアゴムや、パンツのゴム。" },
         { icon: "car", text: "大{おお}きな風車{ふうしゃ}で電気{でんき}を作{つく}っている町{まち}もある。" },
       ],
@@ -410,7 +410,7 @@ const units: Unit[] = [
     home: "家庭のコンセントは感電の危険があります。乾電池以外で実験しないよう、改めて伝えてください。",
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-rika3-denki-1.webp", icon: "home", text: "かい中{ちゅう}電灯{でんとう}のしくみが分{わ}かる。" },
+        { photo: "/manabi/photo/wake-rika3-denki-1.webp", icon: "home", text: "かい中{ちゅう}電灯{でんとう}がつかないとき、電池{でんち}の向{む}きやつなぎ方{かた}をたしかめる。" },
         { icon: "home", text: "コードのゴムは、電気{でんき}が外{そと}にもれないようにしている。" },
         { icon: "school", text: "スイッチは、電気{でんき}の通{とお}り道{みち}を開{あ}けたりとじたりしている。" },
       ],
@@ -463,7 +463,7 @@ const units: Unit[] = [
       scenes: [
         { photo: "/manabi/photo/wake-rika3-jishaku-1.webp", icon: "home", text: "冷{れい}ぞう庫{こ}のドアは、じしゃくでぴたっとしまる。" },
         { icon: "school", text: "かんのリサイクルで、じしゃくを使{つか}って鉄{てつ}とアルミを分{わ}ける。" },
-        { icon: "run", text: "方位{ほうい}じしんで北{きた}を知{し}る。" },
+        { icon: "run", text: "キャンプで、方位{ほうい}じしんを使{つか}って北{きた}をさがす。" },
       ],
       wow: "地球{ちきゅう}そのものが大{おお}きなじしゃくなんだ。だから方位{ほうい}じしんは北{きた}を指{さ}すよ。",
     },

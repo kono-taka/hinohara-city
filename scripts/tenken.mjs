@@ -121,6 +121,25 @@ for (const f of files) {
     found.push({ level: "error", name: `ヒント: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
 }
 
+/* ---------- 4b. まなび:「どこで つかう?」の 場面は、わかった ことを つかう 場面にする(DS #wake) ---------- */
+// 「〜を 知る/分かる/気づく/感じる/学ぶ/味わう/理解する」は 学ぶ めあてで、つかう 場面に ならない(2026-12-15 たか「どこで つかう? と中身が一致してない」)
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const { WAKES } = await jiti.import("../src/lib/manabi/wakes.ts");
+  const NOT_USE = /([をがとにで、 ]|か )(知る|しる|分かる|わかる|気づく|きづく|感じる|かんじる|学ぶ|まなぶ|味わう|あじわう|理解する)。?$/;
+  for (const c of courses) for (const u of c.units ?? []) {
+    const w = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
+    if (!w) continue;
+    for (const sc of w.scenes) {
+      const plain = sc.text.replace(/\{[^}]*\}/g, "");
+      if (NOT_USE.test(plain)) found.push({ level: "error", name: "「どこで つかう?」の 場面が、つかう 場面に なっていない(〜を 知る・分かる・気づく などは 学ぶ めあて。〜する とき/〜で 〜する に)", path: `${c.slug}/${u.slug}`, line: "", hit: plain });
+    }
+    if (w.scenes.length !== 3) found.push({ level: "error", name: "「どこで つかう?」の 場面は 3つ", path: `${c.slug}/${u.slug}`, line: "", hit: `${w.scenes.length}つ` });
+  }
+}
+
 /* ---------- 5. 部署名・電話番号・内線は部署マスタ(src/lib/busho.ts)に合わせる ---------- */
 {
   const { createJiti } = await import("jiti");
@@ -167,6 +186,27 @@ for (const f of files) {
           push(m[1].startsWith("/manabi/") || isManabi(f) ? "error" : "warn", "絵・写真の ファイルが public/ に ない", f, i + 1, m[1]);
     });
   }
+}
+
+/* ---------- 8. まなび: 直しきれて いない 型は 件数を ふやさない(scripts/kijun.json、docs/manabi-shiteki.md) ---------- */
+// 2026-12-15 たか「はら先生の ヒントが 決まり文句」。問題に hint が なく 図からも ヒントを 作れない ときの
+// 「もんだいを もういちど ゆっくり よんで…」は 何も 助けて いない。新しい 問題には その問題の ヒントを 書く。
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const { hintFor } = await jiti.import("../src/lib/manabi/scaffold.ts");
+  const kijun = JSON.parse(readFileSync(join(ROOT, "scripts/kijun.json"), "utf8"));
+  const FALLBACK = hintFor({ q: "", a: "" }, undefined);
+  const where = [];
+  for (const c of courses)
+    for (const u of c.units)
+      for (const ex of [...(u.steps ?? []).flatMap((s) => [s.check, ...(s.more ?? [])]), ...u.practice])
+        if (ex && !ex.open && hintFor(ex, ex.help ?? ex.fig) === FALLBACK) where.push(`${c.slug}/${u.slug}`);
+  const n = where.length;
+  if (n > kijun["hint-kimari"])
+    for (const w of where.slice(-(n - kijun["hint-kimari"]))) push("error", `はら先生の ヒントが 決まり文句(${n}件 > 基準 ${kijun["hint-kimari"]}件。新しい 問題には hint を 書く)`, "src/lib/manabi", "", w);
+  else if (n < kijun["hint-kimari"]) console.log(`△ ヒントの 決まり文句が ${n}件に へった。scripts/kijun.json の hint-kimari を ${n} に 下げる`);
 }
 
 const groups = new Map();

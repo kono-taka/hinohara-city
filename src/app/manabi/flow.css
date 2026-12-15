@@ -153,3 +153,10 @@
  * おわる・もう1回・えらびなおす は 練習の 中に ある。点検: npm run check:flow */
 .mx main:has(.mx-run) .mx-run-hide { display: none; }
 .mx .mx-run { scroll-margin-top: calc(var(--mx-header-h) + 8px); }
+
+/* ステップの 中も 上から じゅんに(12/15)。出てきた まとまりは ヘッダーの 下に そろえる。まだ 来て いない ステップの ばんごうは うすく */
+.mx .mn-stage { scroll-margin-top: calc(var(--mx-header-h) + 8px); }
+.mx .mn-step-part { scroll-margin-top: calc(var(--mx-header-h) + 12px); }
+.mx .mn-step-part + .mn-step-part { margin-top: var(--mx-sp-4); }
+.mx .mn-steps-bar button:disabled { cursor: default; }
+.mx .mn-steps-bar button:disabled span { opacity: 0.4; }
