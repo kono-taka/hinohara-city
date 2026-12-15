@@ -177,7 +177,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   /* ---------- さんすう 2ねん ---------- */
   "sansu2/hyou-to-graph": w(
     [
-      { icon: "school", text: "クラスで すきな あそびを しらべて、ひょうに まとめる。" },
+      { photo: "/manabi/photo/wake-sansu2-hyou-to-graph-1.webp", icon: "school", text: "クラスで すきな あそびを しらべて、ひょうに まとめる。" },
       { icon: "bento", text: "きゅう食{しょく}で 人気{にんき}の メニューを グラフに する。" },
       { icon: "sun", text: "1か月{げつ}の 晴{は}れ・くもり・雨{あめ}の 日{ひ}を かぞえる。" },
     ],
@@ -185,7 +185,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/tashizan-hissan": w(
     [
-      { icon: "bread", text: "パン 38円{えん}と ジュース 45円{えん}で、いくらかな?" },
+      { photo: "/manabi/photo/wake-sansu2-tashizan-hissan-1.webp", icon: "bread", text: "パン 38円{えん}と ジュース 45円{えん}で、いくらかな?" },
       { icon: "book", text: "きのう 26ページ、きょう 37ページ 読{よ}んだ。" },
       { icon: "school", text: "1組{くみ} 28人{にん}と 2組{くみ} 27人{にん}で、何人{なんにん}。" },
     ],
@@ -193,7 +193,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/hikizan-hissan": w(
     [
-      { icon: "candy", text: "50円{えん} もって いて、32円{えん}の おかしを かうと、のこりは いくらかな?" },
+      { photo: "/manabi/photo/wake-sansu2-hikizan-hissan-1.webp", icon: "candy", text: "50円{えん} もって いて、32円{えん}の おかしを かうと、のこりは いくらかな?" },
       { icon: "book", text: "64ページの 本{ほん}。いま 28ページまで 読{よ}んだ。あと 何{なん}ページかな?" },
       { icon: "run", text: "なわとび、きのうは 45回{かい}、きょうは 63回{かい}。何回{なんかい} ふえたかな?" },
     ],
@@ -201,7 +201,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/nagasa-cm-mm": w(
     [
-      { icon: "pencil", text: "えんぴつの 長{なが}さを ものさしで はかる。" },
+      { photo: "/manabi/photo/wake-sansu2-nagasa-cm-mm-1.webp", icon: "pencil", text: "えんぴつの 長{なが}さを ものさしで はかる。" },
       { icon: "bug", text: "見{み}つけた むしの 大{おお}きさを かんさつカードに 書{か}く。" },
       { icon: "notebook", text: "ノートに 5cmの 線{せん}を まっすぐ ひく。" },
     ],
@@ -209,7 +209,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/kazu-1000": w(
     [
-      { icon: "bread", text: "おみせの ねふだ。350円{えん}は 100円{えん}玉{たま} 3こと 10円{えん}玉{たま} 5こ。" },
+      { photo: "/manabi/photo/wake-sansu2-kazu-1000-1.webp", icon: "bread", text: "おみせの ねふだ。350円{えん}は 100円{えん}玉{たま} 3こと 10円{えん}玉{たま} 5こ。" },
       { icon: "book", text: "ぶあつい 本{ほん}の ページの 数{かず}を 読{よ}む。" },
       { icon: "school", text: "学校{がっこう}の 子{こ}どもの 人数{にんずう}を かぞえる。" },
     ],
@@ -217,7 +217,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/kasa-l-dl-ml": w(
     [
-      { icon: "juice", text: "牛{ぎゅう}にゅうパックは 1L、小{ちい}さい パックは 200mL。" },
+      { photo: "/manabi/photo/wake-sansu2-kasa-l-dl-ml-1.webp", icon: "juice", text: "牛{ぎゅう}にゅうパックは 1L、小{ちい}さい パックは 200mL。" },
       { icon: "water", text: "すいとうに 入{はい}る 水{みず}の かさを はかる。" },
       { icon: "home", text: "りょうりで 水{みず}を 2dL はかる。" },
     ],
@@ -225,7 +225,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/keisan-no-kufuu": w(
     [
-      { icon: "bread", text: "かいもので 48円{えん}、35円{えん}、52円{えん}を たす とき、48と 52を 先{さき}に たす。" },
+      { photo: "/manabi/photo/wake-sansu2-keisan-no-kufuu-1.webp", icon: "bread", text: "かいもので 48円{えん}、35円{えん}、52円{えん}を たす とき、48と 52を 先{さき}に たす。" },
       { icon: "candy", text: "ふくろの あめが 17こ、8こ、3こ。17と 3を 先{さき}に たすと 20。" },
       { icon: "school", text: "クラスの 本{ほん}の 数{かず}を、組{くみ}ごとに まとめて たす。" },
     ],
@@ -234,7 +234,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/sankaku-shikaku": w(
     [
-      { icon: "home", text: "やねの 三角形{さんかくけい}、まどの 四角形{しかくけい}を さがして みよう。" },
+      { photo: "/manabi/photo/wake-sansu2-sankaku-shikaku-1.webp", icon: "home", text: "やねの 三角形{さんかくけい}、まどの 四角形{しかくけい}を さがして みよう。" },
       { icon: "school", text: "こくばんや つくえの 形{かたち}は 何{なん}かな。" },
       { icon: "car", text: "どうろの ひょうしきにも 三角形{さんかくけい}や 四角形{しかくけい}が ある。" },
     ],
@@ -242,7 +242,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/kakezan-1": w(
     [
-      { icon: "candy", text: "1ふくろに あめが 5こずつ。3ふくろで 何{なん}こかな?" },
+      { photo: "/manabi/photo/wake-sansu2-kakezan-1-1.webp", icon: "candy", text: "1ふくろに あめが 5こずつ。3ふくろで 何{なん}こかな?" },
       { icon: "isu", text: "いすが 1れつに 4つずつ、5れつ ならぶ。" },
       { icon: "car", text: "車{くるま}の タイヤは 1だいに 4つ。3だいで いくつかな?" },
     ],
@@ -250,7 +250,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/kakezan-2": w(
     [
-      { icon: "donguri", text: "どんぐりを 6こずつ 7人{にん}に くばるには、何{なん}こ いるかな?" },
+      { photo: "/manabi/photo/wake-sansu2-kakezan-2-1.webp", icon: "donguri", text: "どんぐりを 6こずつ 7人{にん}に くばるには、何{なん}こ いるかな?" },
       { icon: "school", text: "1週間{しゅうかん}は 7日{なのか}。3週間{しゅうかん}で 何日{なんにち}かな?" },
       { icon: "bento", text: "おべんとうの おにぎり 8こ入{い}りが 4はこ。" },
     ],
@@ -259,7 +259,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/kazu-10000": w(
     [
-      { icon: "school", text: "日野原市{ひのはらし}の 小学生{しょうがくせい}は 1376人{にん}。" },
+      { photo: "/manabi/photo/wake-sansu2-kazu-10000-1.webp", icon: "school", text: "日野原市{ひのはらし}の 小学生{しょうがくせい}は 1376人{にん}。" },
       { icon: "book", text: "図書館{としょかん}の 本{ほん}の 数{かず}を 読{よ}む。" },
       { icon: "bread", text: "1000円{えん}さつ 3まいと 100円{えん}玉{たま} 5こで 3500円{えん}。" },
     ],
@@ -267,7 +267,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/nagai-nagasa": w(
     [
-      { icon: "run", text: "50mを 走{はし}る かけっこ。" },
+      { photo: "/manabi/photo/wake-sansu2-nagai-nagasa-1.webp", icon: "run", text: "50mを 走{はし}る かけっこ。" },
       { icon: "school", text: "ろうかや 教室{きょうしつ}の 長{なが}さを はかる。" },
       { icon: "tree", text: "木{き}の 高{たか}さは、何{なん}m くらい かな。" },
     ],
@@ -275,7 +275,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/tape-zu": w(
     [
-      { icon: "candy", text: "あめを いくつか もらって 12こに なった。はじめは 何{なん}こ。" },
+      { photo: "/manabi/photo/wake-sansu2-tape-zu-1.webp", icon: "candy", text: "あめを いくつか もらって 12こに なった。はじめは 何{なん}こ。" },
       { icon: "car", text: "バスから 何人{なんにん}か おりて 15人{にん}に なった。" },
       { icon: "book", text: "本{ほん}を 何{なん}ページか 読{よ}んで、のこりが 20ページ。" },
     ],
@@ -284,7 +284,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/bunsu-2": w(
     [
-      { icon: "bread", text: "パンを 2人{ふたり}で 同{おな}じ 大{おお}きさに 分{わ}ける。" },
+      { photo: "/manabi/photo/wake-sansu2-bunsu-2-1.webp", icon: "bread", text: "パンを 2人{ふたり}で 同{おな}じ 大{おお}きさに 分{わ}ける。" },
       { icon: "orange", text: "みかんを はんぶんこ する とき。" },
       { icon: "bento", text: "ケーキを 4人{にん}で 同{おな}じ 大{おお}きさに 切{き}る。" },
     ],
@@ -292,7 +292,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu2/hako-no-katachi": w(
     [
-      { icon: "bento", text: "おべんとうばこや ティッシュの はこ。" },
+      { photo: "/manabi/photo/wake-sansu2-hako-no-katachi-1.webp", icon: "bento", text: "おべんとうばこや ティッシュの はこ。" },
       { icon: "home", text: "ひっこしの だんボールを 組{く}み立{た}てる。" },
       { icon: "crayon", text: "はこを ひらいて、形{かたち}を 写{うつ}して つくる。" },
     ],
@@ -301,7 +301,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   /* ---------- 算数 3年 ---------- */
   "sansu3/kakezan-no-kimari": w(
     [
-      { icon: "ball", text: "玉入{たまい}れで、3点{てん}の玉{たま}が0こなら、3×0で0点{てん}。" },
+      { photo: "/manabi/photo/wake-sansu3-kakezan-no-kimari-1.webp", icon: "ball", text: "玉入{たまい}れで、3点{てん}の玉{たま}が0こなら、3×0で0点{てん}。" },
       { icon: "candy", text: "1ふくろ6こ入{い}りのあめが4ふくろ。6×4は、6×3に6をたせばいい。" },
       { icon: "school", text: "つくえが1れつ5台{だい}で8れつ。8×5と5×8は同{おな}じ。" },
     ],
@@ -309,7 +309,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/jikoku-to-jikan-3": w(
     [
-      { icon: "run", text: "50m走{そう}のタイムは、秒{びょう}ではかる。" },
+      { photo: "/manabi/photo/wake-sansu3-jikoku-to-jikan-3-1.webp", icon: "run", text: "50m走{そう}のタイムは、秒{びょう}ではかる。" },
       { icon: "car", text: "9時{じ}40分{ぷん}に出{で}て、35分{ふん}かかると何時{なんじ}何分{なんぷん}に着{つ}くかな。" },
       { icon: "home", text: "カップめんの3分{ぷん}、ゆで卵{たまご}の10分{ぷん}を数{かぞ}える。" },
     ],
@@ -317,7 +317,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/warizan": w(
     [
-      { icon: "candy", text: "あめ12こを3人{にん}で同{おな}じ数{かず}ずつ分{わ}ける。" },
+      { photo: "/manabi/photo/wake-sansu3-warizan-1.webp", icon: "candy", text: "あめ12こを3人{にん}で同{おな}じ数{かず}ずつ分{わ}ける。" },
       { icon: "orange", text: "みかん15こを、1人{ひとり}5こずつ配{くば}ると何人{なんにん}に配{くば}れるかな。" },
       { icon: "school", text: "24人{にん}を4人{にん}ずつのグループに分{わ}ける。" },
     ],
@@ -325,7 +325,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/hissan-3keta": w(
     [
-      { icon: "bread", text: "まとめ買{が}いで、358円{えん}と275円{えん}をたす。" },
+      { photo: "/manabi/photo/wake-sansu3-hissan-3keta-1.webp", icon: "bread", text: "まとめ買{が}いで、358円{えん}と275円{えん}をたす。" },
       { icon: "book", text: "432ページの本{ほん}。168ページまで読{よ}んだら、あと何{なん}ページかな。" },
       { icon: "school", text: "全校{ぜんこう}の人数{にんずう}を、学年{がくねん}ごとにたしていく。" },
     ],
@@ -333,7 +333,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/nagai-nagasa-km": w(
     [
-      { icon: "car", text: "となりの町{まち}まで、道{みち}のりは何{なん}kmかな。" },
+      { photo: "/manabi/photo/wake-sansu3-nagai-nagasa-km-1.webp", icon: "car", text: "となりの町{まち}まで、道{みち}のりは何{なん}kmかな。" },
       { icon: "run", text: "マラソン大会{たいかい}のコースは2km。" },
       { icon: "school", text: "家{いえ}から学校{がっこう}までの道{みち}のりときょりをくらべる。" },
     ],
@@ -341,7 +341,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/amari-no-aru-warizan": w(
     [
-      { icon: "car", text: "23人{にん}が4人{にん}乗{の}りの車{くるま}に乗{の}る。車{くるま}は何台{なんだい}いるかな。" },
+      { photo: "/manabi/photo/wake-sansu3-amari-no-aru-warizan-1.webp", icon: "car", text: "23人{にん}が4人{にん}乗{の}りの車{くるま}に乗{の}る。車{くるま}は何台{なんだい}いるかな。" },
       { icon: "school", text: "29人{にん}で4人{にん}ずつの班{はん}を作{つく}ると、1人{ひとり}あまる。その1人{ひとり}はどこかの班{はん}に入{はい}る。" },
       { icon: "book", text: "本{ほん}を1日{にち}5ページずつ読{よ}むと、32ページは何日{なんにち}で読{よ}み終{お}わるかな。" },
     ],
@@ -350,7 +350,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/ookii-kazu": w(
     [
-      { icon: "school", text: "日野原市{ひのはらし}の人口{じんこう}は、およそ35200人{にん}。" },
+      { photo: "/manabi/photo/wake-sansu3-ookii-kazu-1.webp", icon: "school", text: "日野原市{ひのはらし}の人口{じんこう}は、およそ35200人{にん}。" },
       { icon: "home", text: "テレビや新聞{しんぶん}に出{で}てくる、万{まん}のつく数{かず}。" },
       { icon: "bread", text: "1万{まん}円{えん}さつは、千{せん}円{えん}さつ10まい分{ぶん}。" },
     ],
@@ -358,7 +358,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/kakezan-hissan-1": w(
     [
-      { icon: "bread", text: "1こ128円{えん}のパンを3こ買{か}う。" },
+      { photo: "/manabi/photo/wake-sansu3-kakezan-hissan-1-1.webp", icon: "bread", text: "1こ128円{えん}のパンを3こ買{か}う。" },
       { icon: "school", text: "1クラス32人{にん}が4クラス。学年{がくねん}で何人{なんにん}かな。" },
       { icon: "book", text: "1日{にち}24ページずつ読{よ}むと、6日{むいか}で何{なん}ページ読{よ}めるかな。" },
     ],
@@ -366,7 +366,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/en-to-kyu": w(
     [
-      { icon: "ball", text: "ボールは、どこから見{み}ても円{えん}に見{み}える球{きゅう}の形{かたち}。" },
+      { photo: "/manabi/photo/wake-sansu3-en-to-kyu-1.webp", icon: "ball", text: "ボールは、どこから見{み}ても円{えん}に見{み}える球{きゅう}の形{かたち}。" },
       { icon: "car", text: "車{くるま}のタイヤは円{えん}。だからなめらかに転{ころ}がる。" },
       { icon: "school", text: "玉入{たまい}れで、かごからの長{なが}さが同{おな}じ所{ところ}に立{た}つと円{えん}になる。" },
     ],
@@ -374,7 +374,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/shosu": w(
     [
-      { icon: "juice", text: "牛{ぎゅう}にゅうを0.2Lずつコップに入{い}れる。" },
+      { photo: "/manabi/photo/wake-sansu3-shosu-1.webp", icon: "juice", text: "牛{ぎゅう}にゅうを0.2Lずつコップに入{い}れる。" },
       { icon: "run", text: "50m走{そう}のタイムは、9.5秒{びょう}のように小数{しょうすう}で表{あらわ}す。" },
       { icon: "sun", text: "体温計{たいおんけい}の36.5度{ど}。" },
     ],
@@ -382,7 +382,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/omosa": w(
     [
-      { icon: "bag", text: "ランドセルの重{おも}さは、何{なん}kgくらいかな。" },
+      { photo: "/manabi/photo/wake-sansu3-omosa-1.webp", icon: "bag", text: "ランドセルの重{おも}さは、何{なん}kgくらいかな。" },
       { icon: "apple", text: "りんご1こは、およそ300g。" },
       { icon: "car", text: "トラックに積{つ}める重{おも}さは、tで表{あらわ}す。" },
     ],
@@ -390,7 +390,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/bunsu-3": w(
     [
-      { icon: "bread", text: "ピザを5つに分{わ}けて、2切{き}れ食{た}べた。" },
+      { photo: "/manabi/photo/wake-sansu3-bunsu-3-1.webp", icon: "bread", text: "ピザを5つに分{わ}けて、2切{き}れ食{た}べた。" },
       { icon: "juice", text: "1Lのジュースを3つに同{おな}じ量{りょう}ずつ分{わ}ける。" },
       { icon: "rope", text: "1mのテープを4つに分{わ}けた1つ分{ぶん}。" },
     ],
@@ -398,7 +398,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/shikaku-no-shiki": w(
     [
-      { icon: "candy", text: "あめを何{なん}こかもらって、15こになった。" },
+      { photo: "/manabi/photo/wake-sansu3-shikaku-no-shiki-1.webp", icon: "candy", text: "あめを何{なん}こかもらって、15こになった。" },
       { icon: "bread", text: "いくらかのパンと120円{えん}のジュースで、300円{えん}だった。" },
       { icon: "book", text: "本{ほん}を何{なん}ページか読{よ}んで、のこりは40ページ。" },
     ],
@@ -407,7 +407,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/kakezan-hissan-2": w(
     [
-      { icon: "school", text: "遠足{えんそく}のバス代{だい}、1人{ひとり}350円{えん}が28人{にん}分{ぶん}。" },
+      { photo: "/manabi/photo/wake-sansu3-kakezan-hissan-2-1.webp", icon: "school", text: "遠足{えんそく}のバス代{だい}、1人{ひとり}350円{えん}が28人{にん}分{ぶん}。" },
       { icon: "bread", text: "1こ45円{えん}のパンを24こ注文{ちゅうもん}する。" },
       { icon: "candy", text: "1ふくろ36こ入{い}りのあめが15ふくろ。" },
     ],
@@ -415,7 +415,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/sankakkei-to-kado": w(
     [
-      { icon: "home", text: "家{いえ}の屋根{やね}や、テントの形{かたち}。" },
+      { photo: "/manabi/photo/wake-sansu3-sankakkei-to-kado-1.webp", icon: "home", text: "家{いえ}の屋根{やね}や、テントの形{かたち}。" },
       { icon: "school", text: "三角{さんかく}じょうぎの角{かく}をくらべる。" },
       { icon: "tree", text: "鉄{てっ}とうや橋{はし}の骨組{ほねぐ}みにも、三角形{さんかくけい}がならんでいる。" },
     ],
@@ -423,7 +423,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/bou-graph": w(
     [
-      { icon: "school", text: "クラスで好{す}きなきゅう食{しょく}を調{しら}べて、ぼうグラフにする。" },
+      { photo: "/manabi/photo/wake-sansu3-bou-graph-1.webp", icon: "school", text: "クラスで好{す}きなきゅう食{しょく}を調{しら}べて、ぼうグラフにする。" },
       { icon: "car", text: "学校{がっこう}の前{まえ}を通{とお}る車{くるま}の数{かず}を、時間{じかん}ごとに数{かぞ}える。" },
       { icon: "book", text: "1か月{げつ}に借{か}りた本{ほん}を、しゅるいごとにくらべる。" },
     ],
@@ -431,7 +431,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/soroban": w(
     [
-      { icon: "bread", text: "むかしのお店{みせ}では、そろばんで代金{だいきん}を計算{けいさん}していた。" },
+      { photo: "/manabi/photo/wake-sansu3-soroban-1.webp", icon: "bread", text: "むかしのお店{みせ}では、そろばんで代金{だいきん}を計算{けいさん}していた。" },
       { icon: "school", text: "そろばんで、たし算{ざん}やひき算{ざん}をする。" },
       { icon: "home", text: "家{いえ}にあるそろばんで、おうちの人{ひと}と計算{けいさん}くらべ。" },
     ],
@@ -439,7 +439,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu3/ookii-warizan": w(
     [
-      { icon: "crayon", text: "60まいの色紙{いろがみ}を3人{にん}で同{おな}じ数{かず}ずつ分{わ}ける。" },
+      { photo: "/manabi/photo/wake-sansu3-ookii-warizan-1.webp", icon: "crayon", text: "60まいの色紙{いろがみ}を3人{にん}で同{おな}じ数{かず}ずつ分{わ}ける。" },
       { icon: "school", text: "84人{にん}を4つのグループに分{わ}ける。" },
       { icon: "candy", text: "あめ48こを4ふくろに同{おな}じ数{かず}ずつ入{い}れる。" },
     ],
@@ -448,7 +448,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   /* ---------- 算数 4年 ---------- */
   "sansu4/ookii-kazu-4": w(
     [
-      { icon: "home", text: "日本{にほん}の人口{じんこう}は、およそ1億2000万人{にん}。" },
+      { photo: "/manabi/photo/wake-sansu4-ookii-kazu-4-1.webp", icon: "home", text: "日本{にほん}の人口{じんこう}は、およそ1億2000万人{にん}。" },
       { icon: "school", text: "国{くに}や市{し}のお金{かね}は、億{おく}や兆{ちょう}で表{あらわ}される。" },
       { icon: "sun", text: "地球{ちきゅう}から太陽{たいよう}までは、およそ1億{おく}5000万{まん}km。" },
     ],
@@ -456,7 +456,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/oresen-graph": w(
     [
-      { icon: "sun", text: "1日{にち}の気温{きおん}のかわり方{かた}を、1時間{じかん}ごとに記録{きろく}する。" },
+      { photo: "/manabi/photo/wake-sansu4-oresen-graph-1.webp", icon: "sun", text: "1日{にち}の気温{きおん}のかわり方{かた}を、1時間{じかん}ごとに記録{きろく}する。" },
       { icon: "asagao", text: "育{そだ}てているへちまの、のびたようす。" },
       { icon: "school", text: "日野原市{ひのはらし}の人口{じんこう}が、年{ねん}ごとにどうかわってきたか。" },
     ],
@@ -464,7 +464,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/warizan-hissan-1": w(
     [
-      { icon: "candy", text: "あめ76こを3人{にん}で分{わ}けると、1人{ひとり}何{なん}こで、何{なん}こあまるかな。" },
+      { photo: "/manabi/photo/wake-sansu4-warizan-hissan-1-1.webp", icon: "candy", text: "あめ76こを3人{にん}で分{わ}けると、1人{ひとり}何{なん}こで、何{なん}こあまるかな。" },
       { icon: "school", text: "96人{にん}を4つのチームに分{わ}ける。" },
       { icon: "bread", text: "パンを6こずつふくろにつめる。150こで何{なん}ふくろできるかな。" },
     ],
@@ -472,7 +472,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/kaku-no-ookisa": w(
     [
-      { icon: "home", text: "ドアがどれだけ開{ひら}いたかを、角度{かくど}で表{あらわ}す。" },
+      { photo: "/manabi/photo/wake-sansu4-kaku-no-ookisa-1.webp", icon: "home", text: "ドアがどれだけ開{ひら}いたかを、角度{かくど}で表{あらわ}す。" },
       { icon: "car", text: "坂道{さかみち}や、すべり台{だい}のかたむき。" },
       { icon: "run", text: "スケートやダンスの「1回転{かいてん}」は360°。" },
     ],
@@ -480,7 +480,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/shosu-no-shikumi": w(
     [
-      { icon: "run", text: "陸上{りくじょう}の記録{きろく}は、0.01秒{びょう}まではかる。" },
+      { photo: "/manabi/photo/wake-sansu4-shosu-no-shikumi-1.webp", icon: "run", text: "陸上{りくじょう}の記録{きろく}は、0.01秒{びょう}まではかる。" },
       { icon: "juice", text: "ペットボトルの量{りょう}は1.5L。" },
       { icon: "school", text: "体重計{たいじゅうけい}の32.45kgを読{よ}む。" },
     ],
@@ -488,7 +488,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/suichoku-heikou": w(
     [
-      { icon: "notebook", text: "ノートの線{せん}は、平行{へいこう}にならんでいる。" },
+      { photo: "/manabi/photo/wake-sansu4-suichoku-heikou-1.webp", icon: "notebook", text: "ノートの線{せん}は、平行{へいこう}にならんでいる。" },
       { icon: "car", text: "線路{せんろ}の2本{ほん}のレールは平行{へいこう}。" },
       { icon: "home", text: "柱{はしら}とゆかは垂直{すいちょく}に交{まじ}わっている。" },
     ],
@@ -496,7 +496,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/gaisuu": w(
     [
-      { icon: "school", text: "日野原市{ひのはらし}の人口{じんこう}は、およそ3万5千人{にん}。" },
+      { photo: "/manabi/photo/wake-sansu4-gaisuu-1.webp", icon: "school", text: "日野原市{ひのはらし}の人口{じんこう}は、およそ3万5千人{にん}。" },
       { icon: "bread", text: "買{か}い物{もの}の前{まえ}に、だいたいいくらになるか見積{みつ}もる。" },
       { icon: "home", text: "ニュースの「約{やく}2万{まん}人{にん}が参加{さんか}」。" },
     ],
@@ -504,7 +504,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/warizan-hissan-2": w(
     [
-      { icon: "school", text: "遠足{えんそく}で、168人{にん}を24人{にん}ずつのバスに分{わ}ける。" },
+      { photo: "/manabi/photo/wake-sansu4-warizan-hissan-2-1.webp", icon: "school", text: "遠足{えんそく}で、168人{にん}を24人{にん}ずつのバスに分{わ}ける。" },
       { icon: "candy", text: "あめ250こを12人{にん}で分{わ}ける。" },
       { icon: "book", text: "345ページの本{ほん}を1日{にち}15ページずつ読{よ}むと、何日{なんにち}かかるかな。" },
     ],
@@ -513,7 +513,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/keisan-no-kimari": w(
     [
-      { icon: "bread", text: "120円{えん}のパンと80円{えん}のジュースを3組{くみ}買{か}う。(120+80)×3。" },
+      { photo: "/manabi/photo/wake-sansu4-keisan-no-kimari-1.webp", icon: "bread", text: "120円{えん}のパンと80円{えん}のジュースを3組{くみ}買{か}う。(120+80)×3。" },
       { icon: "school", text: "1000円{えん}出{だ}して、350円{えん}と280円{えん}の物{もの}を買{か}ったおつり。" },
       { icon: "candy", text: "99×4を、100×4−4で計算{けいさん}するくふう。" },
     ],
@@ -521,7 +521,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/menseki": w(
     [
-      { icon: "home", text: "部屋{へや}の広{ひろ}さは、たたみの数{かず}やm²で表{あらわ}す。" },
+      { photo: "/manabi/photo/wake-sansu4-menseki-1.webp", icon: "home", text: "部屋{へや}の広{ひろ}さは、たたみの数{かず}やm²で表{あらわ}す。" },
       { icon: "school", text: "学校{がっこう}の花{か}だんに、何{なん}m²の土{つち}をしくか考{かんが}える。" },
       { icon: "tree", text: "日野原市{ひのはらし}の広{ひろ}さは、およそ312km²。" },
     ],
@@ -529,7 +529,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/kawarikata": w(
     [
-      { icon: "candy", text: "1こ30円{えん}のあめを買{か}う数{かず}と、代金{だいきん}。" },
+      { photo: "/manabi/photo/wake-sansu4-kawarikata-1.webp", icon: "candy", text: "1こ30円{えん}のあめを買{か}う数{かず}と、代金{だいきん}。" },
       { icon: "asagao", text: "水{すい}そうに水{みず}を入{い}れる時間{じかん}と、水{みず}の深{ふか}さ。" },
       { icon: "school", text: "まわりの長{なが}さが20cmの長方形{ちょうほうけい}の、たてとよこ。" },
     ],
@@ -537,7 +537,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/shosu-kake-wari": w(
     [
-      { icon: "juice", text: "1.2Lのお茶{ちゃ}を3本{ぼん}買{か}うと、全部{ぜんぶ}で何{なん}Lかな。" },
+      { photo: "/manabi/photo/wake-sansu4-shosu-kake-wari-1.webp", icon: "juice", text: "1.2Lのお茶{ちゃ}を3本{ぼん}買{か}うと、全部{ぜんぶ}で何{なん}Lかな。" },
       { icon: "rope", text: "2.4mのリボンを4人{にん}で同{おな}じ長{なが}さに分{わ}ける。" },
       { icon: "run", text: "1しゅう0.4kmのコースを5しゅう走{はし}る。" },
     ],
@@ -545,7 +545,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/bunsu-4": w(
     [
-      { icon: "bread", text: "4つに切{き}ったピザを、1まいと1切{き}れ食{た}べたら、1と1/4まい。" },
+      { photo: "/manabi/photo/wake-sansu4-bunsu-4-1.webp", icon: "bread", text: "4つに切{き}ったピザを、1まいと1切{き}れ食{た}べたら、1と1/4まい。" },
       { icon: "juice", text: "1/3Lのジュースを、2はい飲{の}んだ。" },
       { icon: "home", text: "料理{りょうり}のレシピの「1と1/2カップ」。" },
     ],
@@ -553,7 +553,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/chokuhoutai": w(
     [
-      { icon: "bento", text: "おべんとうばこや、ティッシュのはこ。" },
+      { photo: "/manabi/photo/wake-sansu4-chokuhoutai-1.webp", icon: "bento", text: "おべんとうばこや、ティッシュのはこ。" },
       { icon: "home", text: "ひっこしのだんボールを、どう積{つ}むか考{かんが}える。" },
       { icon: "school", text: "教室{きょうしつ}を、上{うえ}から見{み}た図{ず}や横{よこ}から見{み}た図{ず}にかく。" },
     ],
@@ -561,7 +561,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/kantan-na-wariai": w(
     [
-      { icon: "bread", text: "パンのねだんが、100円{えん}から200円{えん}になったら2倍{ばい}。" },
+      { photo: "/manabi/photo/wake-sansu4-kantan-na-wariai-1.webp", icon: "bread", text: "パンのねだんが、100円{えん}から200円{えん}になったら2倍{ばい}。" },
       { icon: "asagao", text: "へちまとあさがお、どちらがよくのびたか、何倍{なんばい}かでくらべる。" },
       { icon: "school", text: "ゴムののび方{かた}を、もとの長{なが}さの何倍{なんばい}かでくらべる。" },
     ],
@@ -569,7 +569,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu4/soroban-4": w(
     [
-      { icon: "bread", text: "お店{みせ}で、代金{だいきん}の合計{ごうけい}をそろばんで出{だ}す。" },
+      { photo: "/manabi/photo/wake-sansu4-soroban-4-1.webp", icon: "bread", text: "お店{みせ}で、代金{だいきん}の合計{ごうけい}をそろばんで出{だ}す。" },
       { icon: "school", text: "そろばんで、大{おお}きい数{かず}や小数{しょうすう}をおく。" },
       { icon: "home", text: "おうちの人{ひと}に、そろばんの使{つか}い方{かた}を教{おし}える。" },
     ],
@@ -578,7 +578,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   /* ---------- 算数 5年 ---------- */
   "sansu5/seisu-to-shosu": w(
     [
-      { icon: "bread", text: "1こ0.35kgのパンが100こで35kg。" },
+      { photo: "/manabi/photo/wake-sansu5-seisu-to-shosu-1.webp", icon: "bread", text: "1こ0.35kgのパンが100こで35kg。" },
       { icon: "school", text: "1mの1000分{ぶん}の1が1mm。" },
       { icon: "juice", text: "0.25Lのジュース10本{ぽん}で2.5L。" },
     ],
@@ -586,7 +586,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/taiseki": w(
     [
-      { icon: "water", text: "おふろの水{みず}は、およそ何{なん}Lかな。" },
+      { photo: "/manabi/photo/wake-sansu5-taiseki-1.webp", icon: "water", text: "おふろの水{みず}は、およそ何{なん}Lかな。" },
       { icon: "home", text: "冷{れい}ぞう庫{こ}や部屋{へや}の大{おお}きさを、体積{たいせき}でくらべる。" },
       { icon: "bento", text: "おべんとうばこに、どれだけ入{はい}るか。" },
     ],
@@ -594,7 +594,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/hirei-5": w(
     [
-      { icon: "candy", text: "あめを買{か}う数{かず}と代金{だいきん}。2倍{ばい}買{か}えば代金{だいきん}も2倍{ばい}。" },
+      { photo: "/manabi/photo/wake-sansu5-hirei-5-1.webp", icon: "candy", text: "あめを買{か}う数{かず}と代金{だいきん}。2倍{ばい}買{か}えば代金{だいきん}も2倍{ばい}。" },
       { icon: "water", text: "水{みず}を入{い}れる時間{じかん}と、たまった水{みず}の量{りょう}。" },
       { icon: "rope", text: "針金{はりがね}の長{なが}さと重{おも}さ。" },
     ],
@@ -602,7 +602,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/shosu-kakezan": w(
     [
-      { icon: "rope", text: "1mが80円{えん}のリボンを2.5m買{か}う。" },
+      { photo: "/manabi/photo/wake-sansu5-shosu-kakezan-1.webp", icon: "rope", text: "1mが80円{えん}のリボンを2.5m買{か}う。" },
       { icon: "juice", text: "1dLで0.6m²ぬれるペンキを、2.3dL使{つか}う。" },
       { icon: "apple", text: "1kg 500円{えん}のりんごを1.2kg買{か}う。" },
     ],
@@ -610,7 +610,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/shosu-warizan": w(
     [
-      { icon: "rope", text: "2.5mで200円{えん}のリボン。1mではいくら。" },
+      { photo: "/manabi/photo/wake-sansu5-shosu-warizan-1.webp", icon: "rope", text: "2.5mで200円{えん}のリボン。1mではいくら。" },
       { icon: "juice", text: "4.5Lのお茶{ちゃ}を0.3Lずつコップに分{わ}ける。" },
       { icon: "apple", text: "1.5kgで600円{えん}のりんご。1kgあたりは。" },
     ],
@@ -618,7 +618,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/goudou": w(
     [
-      { icon: "home", text: "ゆかのタイルは、同{おな}じ形{かたち}がぴったりならんでいる。" },
+      { photo: "/manabi/photo/wake-sansu5-goudou-1.webp", icon: "home", text: "ゆかのタイルは、同{おな}じ形{かたち}がぴったりならんでいる。" },
       { icon: "school", text: "工場{こうじょう}では、同{おな}じ形{かたち}の部品{ぶひん}をたくさんつくる。" },
       { icon: "notebook", text: "形{かたち}を写{うつ}しとって、同{おな}じ形{かたち}をかく。" },
     ],
@@ -626,7 +626,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/zukei-no-kaku": w(
     [
-      { icon: "home", text: "ゆかにしきつめたタイルの角{かく}が、1つの点{てん}に集{あつ}まる。" },
+      { photo: "/manabi/photo/wake-sansu5-zukei-no-kaku-1.webp", icon: "home", text: "ゆかにしきつめたタイルの角{かく}が、1つの点{てん}に集{あつ}まる。" },
       { icon: "school", text: "三角{さんかく}じょうぎを組{く}み合{あ}わせて、いろいろな角{かく}をつくる。" },
       { icon: "tree", text: "橋{はし}の骨組{ほねぐ}みの三角形{さんかくけい}。" },
     ],
@@ -634,7 +634,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/seisu-no-seishitsu": w(
     [
-      { icon: "school", text: "クラスを2チームに分{わ}けるとき、人数{にんずう}が偶数{ぐうすう}ならぴったり。" },
+      { photo: "/manabi/photo/wake-sansu5-seisu-no-seishitsu-1.webp", icon: "school", text: "クラスを2チームに分{わ}けるとき、人数{にんずう}が偶数{ぐうすう}ならぴったり。" },
       { icon: "car", text: "6分{ぷん}おきと8分{ぷん}おきに出{で}るバスが、つぎに同時{どうじ}に出{で}るのは何分{なんぷん}後{ご}。" },
       { icon: "bread", text: "パン12こと8こを、同{おな}じ数{かず}ずつあまりなくふくろに入{い}れる。" },
     ],
@@ -642,7 +642,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/bunsu-to-shosu": w(
     [
-      { icon: "bread", text: "2まいのピザを3人{にん}で分{わ}けると、1人{ひとり}2/3まい。" },
+      { photo: "/manabi/photo/wake-sansu5-bunsu-to-shosu-1.webp", icon: "bread", text: "2まいのピザを3人{にん}で分{わ}けると、1人{ひとり}2/3まい。" },
       { icon: "run", text: "1/4kmは0.25km。" },
       { icon: "juice", text: "3Lを4人{にん}で分{わ}けると、1人{ひとり}3/4L。" },
     ],
@@ -650,7 +650,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/bunsu-tashi-hiki": w(
     [
-      { icon: "juice", text: "1/2Lと1/3Lのジュースを合{あ}わせると何{なん}L。" },
+      { photo: "/manabi/photo/wake-sansu5-bunsu-tashi-hiki-1.webp", icon: "juice", text: "1/2Lと1/3Lのジュースを合{あ}わせると何{なん}L。" },
       { icon: "home", text: "レシピの1/4カップと1/3カップを合{あ}わせる。" },
       { icon: "rope", text: "3/4mのひもから1/6m切{き}りとる。" },
     ],
@@ -658,7 +658,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/heikin": w(
     [
-      { icon: "orange", text: "みかん5この重{おも}さから、1こあたりのおよその重{おも}さを出{だ}す。" },
+      { photo: "/manabi/photo/wake-sansu5-heikin-1.webp", icon: "orange", text: "みかん5この重{おも}さから、1こあたりのおよその重{おも}さを出{だ}す。" },
       { icon: "run", text: "歩{ほ}はばの平均{へいきん}から、家{いえ}から学校{がっこう}までの道{みち}のりを見積{みつ}もる。" },
       { icon: "school", text: "1日{にち}に読{よ}む本{ほん}のページ数{すう}の平均{へいきん}。" },
     ],
@@ -666,7 +666,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/tan-iryou": w(
     [
-      { icon: "school", text: "日野原市{ひのはらし}の人口密度{じんこうみつど}。人口{じんこう}÷面積{めんせき}で1km²あたりの人数{にんずう}を出{だ}す。" },
+      { photo: "/manabi/photo/wake-sansu5-tan-iryou-1.webp", icon: "school", text: "日野原市{ひのはらし}の人口密度{じんこうみつど}。人口{じんこう}÷面積{めんせき}で1km²あたりの人数{にんずう}を出{だ}す。" },
       { icon: "home", text: "部屋{へや}のこみぐあいを、1m²あたりの人数{にんずう}でくらべる。" },
       { icon: "bread", text: "大{だい}ぶくろと小{こ}ぶくろ、1gあたりどちらが安{やす}いか。" },
     ],
@@ -674,7 +674,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/hayasa": w(
     [
-      { icon: "car", text: "自動車{じどうしゃ}の時速{じそく}40km。1時間{じかん}に40km進{すす}む速{はや}さ。" },
+      { photo: "/manabi/photo/wake-sansu5-hayasa-1.webp", icon: "car", text: "自動車{じどうしゃ}の時速{じそく}40km。1時間{じかん}に40km進{すす}む速{はや}さ。" },
       { icon: "run", text: "かけっこの速{はや}さを、1秒{びょう}あたりに進{すす}む長{なが}さでくらべる。" },
       { icon: "school", text: "家{いえ}から駅{えき}まで、歩{ある}くと何分{なんぷん}かかるかを考{かんが}える。" },
     ],
@@ -682,7 +682,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/menseki-5": w(
     [
-      { icon: "home", text: "三角形{さんかくけい}の屋根{やね}に、何{なん}m²の板{いた}をはるか。" },
+      { photo: "/manabi/photo/wake-sansu5-menseki-5-1.webp", icon: "home", text: "三角形{さんかくけい}の屋根{やね}に、何{なん}m²の板{いた}をはるか。" },
       { icon: "school", text: "花{か}だんを平行四辺形{へいこうしへんけい}にしたときの広{ひろ}さ。" },
       { icon: "tree", text: "地図{ちず}の形{かたち}を三角形{さんかくけい}に分{わ}けて、土地{とち}の広{ひろ}さを見積{みつ}もる。" },
     ],
@@ -690,7 +690,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/wariai": w(
     [
-      { icon: "bread", text: "お店{みせ}の「30%引{ひ}き」。" },
+      { photo: "/manabi/photo/wake-sansu5-wariai-1.webp", icon: "bread", text: "お店{みせ}の「30%引{ひ}き」。" },
       { icon: "school", text: "シュートが10回{かい}中{ちゅう}7回{かい}入{はい}ると、成功{せいこう}の割合{わりあい}は70%。" },
       { icon: "juice", text: "ジュースの「果{か}じゅう100%」。" },
     ],
@@ -698,7 +698,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/obi-en-graph": w(
     [
-      { icon: "school", text: "日野原市{ひのはらし}の人口{じんこう}の年{ねん}れい別{べつ}の割合{わりあい}。" },
+      { photo: "/manabi/photo/wake-sansu5-obi-en-graph-1.webp", icon: "school", text: "日野原市{ひのはらし}の人口{じんこう}の年{ねん}れい別{べつ}の割合{わりあい}。" },
       { icon: "bento", text: "給食{きゅうしょく}で残{のこ}した物{もの}のしゅるいの割合{わりあい}。" },
       { icon: "home", text: "家{いえ}の1日{にち}の時間{じかん}の使{つか}い方{かた}。" },
     ],
@@ -706,7 +706,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/sei-takakkei": w(
     [
-      { icon: "home", text: "はちのすの正六角形{せいろっかっけい}。すき間{ま}なくならぶ。" },
+      { photo: "/manabi/photo/wake-sansu5-sei-takakkei-1.webp", icon: "home", text: "はちのすの正六角形{せいろっかっけい}。すき間{ま}なくならぶ。" },
       { icon: "car", text: "タイヤが1回転{かいてん}すると、円周{えんしゅう}の長{なが}さだけ進{すす}む。" },
       { icon: "tree", text: "木{き}のみきのまわりをはかって、直径{ちょっけい}を見積{みつ}もる。" },
     ],
@@ -714,7 +714,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu5/kakuchu-enchu": w(
     [
-      { icon: "juice", text: "かんジュースは円柱{えんちゅう}の形{かたち}。" },
+      { photo: "/manabi/photo/wake-sansu5-kakuchu-enchu-1.webp", icon: "juice", text: "かんジュースは円柱{えんちゅう}の形{かたち}。" },
       { icon: "pencil", text: "えんぴつは六角柱{ろっかくちゅう}。転{ころ}がりにくい。" },
       { icon: "crayon", text: "展開図{てんかいず}をかいて、つつやはこをつくる。" },
     ],
@@ -723,7 +723,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   /* ---------- 算数 6年 ---------- */
   "sansu6/taishou": w(
     [
-      { icon: "bug", text: "ちょうのはねは、線対称{せんたいしょう}な形{かたち}。" },
+      { photo: "/manabi/photo/wake-sansu6-taishou-1.webp", icon: "bug", text: "ちょうのはねは、線対称{せんたいしょう}な形{かたち}。" },
       { icon: "car", text: "車{くるま}のマークや、町{まち}の標識{ひょうしき}のデザイン。" },
       { icon: "flower", text: "花{はな}びらや雪{ゆき}の結晶{けっしょう}の形{かたち}。" },
     ],
@@ -731,7 +731,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/moji-to-shiki": w(
     [
-      { icon: "bread", text: "1こx円{えん}のパンを5こ買{か}うと、代金{だいきん}はx×5円{えん}。" },
+      { photo: "/manabi/photo/wake-sansu6-moji-to-shiki-1.webp", icon: "bread", text: "1こx円{えん}のパンを5こ買{か}うと、代金{だいきん}はx×5円{えん}。" },
       { icon: "school", text: "a人{にん}ずつ4つのはんに分{わ}かれると、全部{ぜんぶ}でa×4人{にん}。" },
       { icon: "run", text: "1しゅうxmのコースを3しゅう走{はし}る。" },
     ],
@@ -739,7 +739,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/bunsu-kakezan": w(
     [
-      { icon: "crayon", text: "1dLで4/5m²ぬれるペンキ。2/3dLでは何{なん}m²。" },
+      { photo: "/manabi/photo/wake-sansu6-bunsu-kakezan-1.webp", icon: "crayon", text: "1dLで4/5m²ぬれるペンキ。2/3dLでは何{なん}m²。" },
       { icon: "rope", text: "1mの重{おも}さが3/4kgのぼう。2/5mでは何{なん}kg。" },
       { icon: "home", text: "レシピの3/4倍{ばい}の量{りょう}でつくる。" },
     ],
@@ -747,7 +747,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/bunsu-warizan": w(
     [
-      { icon: "rope", text: "3/4mで3/5kgのぼう。1mでは何{なん}kg。" },
+      { photo: "/manabi/photo/wake-sansu6-bunsu-warizan-1.webp", icon: "rope", text: "3/4mで3/5kgのぼう。1mでは何{なん}kg。" },
       { icon: "juice", text: "2Lのジュースを1/4Lずつ分{わ}けると何{なん}ばい。" },
       { icon: "crayon", text: "2/3dLで4/5m²ぬれるペンキ。1dLでは何{なん}m²。" },
     ],
@@ -756,7 +756,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/hi": w(
     [
-      { icon: "juice", text: "ジュースのもとと水{みず}を1:4でまぜる。" },
+      { photo: "/manabi/photo/wake-sansu6-hi-1.webp", icon: "juice", text: "ジュースのもとと水{みず}を1:4でまぜる。" },
       { icon: "home", text: "ドレッシングのすとサラダ油{ゆ}を2:3でつくる。" },
       { icon: "school", text: "テレビやスマホの画面{がめん}のたてとよこ。" },
     ],
@@ -764,7 +764,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/kakudai-shukuzu": w(
     [
-      { icon: "school", text: "日野原市{ひのはらし}の地図{ちず}は、実際{じっさい}の長{なが}さを縮{ちぢ}めてかいた縮図{しゅくず}。" },
+      { photo: "/manabi/photo/wake-sansu6-kakudai-shukuzu-1.webp", icon: "school", text: "日野原市{ひのはらし}の地図{ちず}は、実際{じっさい}の長{なが}さを縮{ちぢ}めてかいた縮図{しゅくず}。" },
       { icon: "home", text: "家{いえ}の間取{まど}り図{ず}。" },
       { icon: "tree", text: "影{かげ}の長{なが}さから、木{き}の高{たか}さを求{もと}める。" },
     ],
@@ -772,7 +772,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/en-no-menseki": w(
     [
-      { icon: "bread", text: "ピザのMサイズとLサイズ、どれだけ広{ひろ}さがちがう。" },
+      { photo: "/manabi/photo/wake-sansu6-en-no-menseki-1.webp", icon: "bread", text: "ピザのMサイズとLサイズ、どれだけ広{ひろ}さがちがう。" },
       { icon: "flower", text: "円{まる}い花{か}だんに、何{なん}m²の土{つち}を入{い}れるか。" },
       { icon: "water", text: "スプリンクラーが水{みず}をまく円{えん}の広{ひろ}さ。" },
     ],
@@ -780,7 +780,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/kakuchu-taiseki": w(
     [
-      { icon: "juice", text: "かんジュースに入{はい}る量{りょう}を、底{てい}面積{めんせき}×高{たか}さで求{もと}める。" },
+      { photo: "/manabi/photo/wake-sansu6-kakuchu-taiseki-1.webp", icon: "juice", text: "かんジュースに入{はい}る量{りょう}を、底{てい}面積{めんせき}×高{たか}さで求{もと}める。" },
       { icon: "water", text: "円柱{えんちゅう}の水{すい}そうに入{はい}る水{みず}の量{りょう}。" },
       { icon: "home", text: "三角柱{さんかくちゅう}の形{かたち}のテントの中{なか}の広{ひろ}さ。" },
     ],
@@ -788,7 +788,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/hirei-hanpirei": w(
     [
-      { icon: "notebook", text: "紙{かみ}のたばの重{おも}さから、まい数{すう}を求{もと}める。" },
+      { photo: "/manabi/photo/wake-sansu6-hirei-hanpirei-1.webp", icon: "notebook", text: "紙{かみ}のたばの重{おも}さから、まい数{すう}を求{もと}める。" },
       { icon: "car", text: "同{おな}じ道{みち}のりを行{い}くとき、速{はや}さと時間{じかん}は反比例{はんぴれい}。" },
       { icon: "candy", text: "あめを分{わ}ける人数{にんずう}と、1人{ひとり}分{ぶん}の数{かず}。" },
     ],
@@ -796,7 +796,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/narabekata": w(
     [
-      { icon: "run", text: "リレーで4人{にん}の走{はし}るじゅん番{ばん}は、何通{なんとお}りあるかな。" },
+      { photo: "/manabi/photo/wake-sansu6-narabekata-1.webp", icon: "run", text: "リレーで4人{にん}の走{はし}るじゅん番{ばん}は、何通{なんとお}りあるかな。" },
       { icon: "bento", text: "給食{きゅうしょく}のおかず2品{ひん}の組{く}み合{あ}わせ。" },
       { icon: "school", text: "4チームで試合{しあい}をするとき、全部{ぜんぶ}で何{なん}試合{しあい}。" },
     ],
@@ -804,7 +804,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/data-no-shirabekata": w(
     [
-      { icon: "school", text: "クラスの通学{つうがく}時間{じかん}を調{しら}べて、ドットプロットにする。" },
+      { photo: "/manabi/photo/wake-sansu6-data-no-shirabekata-1.webp", icon: "school", text: "クラスの通学{つうがく}時間{じかん}を調{しら}べて、ドットプロットにする。" },
       { icon: "run", text: "ソフトボール投{な}げの記録{きろく}を、平均値{へいきんち}・中央値{ちゅうおうち}でくらべる。" },
       { icon: "sun", text: "日野原市{ひのはらし}の気温{きおん}の記録{きろく}から、ふだんの気温{きおん}を考{かんが}える。" },
     ],
@@ -812,7 +812,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
   ),
   "sansu6/oyoso-no-katachi": w(
     [
-      { icon: "tree", text: "日野原市{ひのはらし}の形{かたち}を、およその図形{ずけい}とみて広{ひろ}さを見積{みつ}もる。" },
+      { photo: "/manabi/photo/wake-sansu6-oyoso-no-katachi-1.webp", icon: "tree", text: "日野原市{ひのはらし}の形{かたち}を、およその図形{ずけい}とみて広{ひろ}さを見積{みつ}もる。" },
       { icon: "school", text: "校庭{こうてい}の広{ひろ}さを、長方形{ちょうほうけい}とみて求{もと}める。" },
       { icon: "bento", text: "おべんとうばこの容積{ようせき}を、直方体{ちょくほうたい}とみて見積{みつ}もる。" },
     ],

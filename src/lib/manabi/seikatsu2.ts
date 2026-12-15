@@ -51,7 +51,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "bread", text: "スーパーの やさいは、農家{のうか}の 人{ひと}が せわを して そだてた もの。" },
+        { photo: "/manabi/photo/wake-seikatsu2-yasai-sodate-1.webp", icon: "bread", text: "スーパーの やさいは、農家{のうか}の 人{ひと}が せわを して そだてた もの。" },
         { icon: "bento", text: "きゅう食{しょく}の やさいにも、そだてた 人{ひと}が いる。" },
         { icon: "home", text: "ベランダや 庭{にわ}で、家{か}ぞくで やさいを そだてる。" },
       ],
@@ -76,6 +76,14 @@ const units: Unit[] = [
       { t: "p", text: "パン屋{や}さんは、朝{あさ} 早{はや}くから パンを やいて いる。店{みせ}の 人{ひと}の くふうを 聞{き}くと、町{まち}の 見{み}え方{かた}が かわる。" },
       { t: "key", text: "町{まち}の 人{ひと}の はたらきが、わたしたちの くらしを ささえて いる。" },
       { t: "say", who: "hinopon", text: "聞{き}く 前{まえ}と 聞{き}いた あとは、かならず あいさつと おれいを 言{い}うぽん。" },
+      { t: "say", who: "harasensei", text: "町{まち}には、いろいろな しごとを する 人{ひと}が いるね。絵{え}の 中{なか}から さがして みよう。" },
+      { t: "sagasu", src: "/manabi/zukan/seikatsu2-machi-tanken-2-sagasu.webp", w: 1200, h: 896, alt: "町{まち}の しょうてんがいで はたらく 人{ひと}たち", items: [
+        { name: "パンを やく 人{ひと}", x: 27, y: 40, w: 10, h: 14, q: "パンを やいて いる 人{ひと}は どこかな。" },
+        { name: "花{はな}を ならべる 人{ひと}", x: 90, y: 42, w: 9, h: 14, q: "花{はな}を ならべて いる 人{ひと}は どこかな。" },
+        { name: "やさいを うる 人{ひと}", x: 59, y: 29, w: 9, h: 12, q: "やさいを うって いる 人{ひと}は どこかな。" },
+        { name: "はたを もつ 見{み}まもりの 人{ひと}", x: 23, y: 73, w: 10, h: 22, q: "きいろい はたで、みんなを まもって いる 人{ひと}は どこかな。" },
+        { name: "道{みち}を おしえる おまわりさん", x: 80, y: 82, w: 9, h: 22, q: "道{みち}を おしえて いる おまわりさんは どこかな。" },
+      ] },
     ],
     practice: [
       { q: "インタビューの さいしょに する ことは?", a: "あいさつ", choices: ["あいさつ", "メモ", "しゃしん"] },
@@ -100,7 +108,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "bread", text: "朝{あさ}の パン屋{や}さんで、やきたての パンを 買{か}う。" },
+        { photo: "/manabi/photo/wake-seikatsu2-machi-tanken-2-1.webp", icon: "bread", text: "朝{あさ}の パン屋{や}さんで、やきたての パンを 買{か}う。" },
         { icon: "book", text: "図書館{としょかん}で、本{ほん}を さがして もらう。" },
         { icon: "car", text: "バスの 運{うん}てん手{しゅ}さんが、毎日{まいにち} 同{おな}じ 時{じ}こくに 走{はし}らせて いる。" },
       ],
@@ -149,7 +157,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "dog", text: "家{いえ}で 犬{いぬ}や ねこを かう とき、その 生{い}きものに 合{あ}った せわを する。" },
+        { photo: "/manabi/photo/wake-seikatsu2-ikimono-kau-1.webp", icon: "dog", text: "家{いえ}で 犬{いぬ}や ねこを かう とき、その 生{い}きものに 合{あ}った せわを する。" },
         { icon: "kingyo", text: "金魚{きんぎょ}の 水{すい}そうの 水{みず}を、ときどき かえる。" },
         { icon: "school", text: "学校{がっこう}の うさぎ小屋{こや}の せわを する。" },
       ],
@@ -198,7 +206,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "car", text: "車{くるま}や 電車{でんしゃ}を つくる 人{ひと}も、ためして なおす ことを くりかえして いる。" },
+        { photo: "/manabi/photo/wake-seikatsu2-ugoku-omocha-1.webp", icon: "car", text: "車{くるま}や 電車{でんしゃ}を つくる 人{ひと}も、ためして なおす ことを くりかえして いる。" },
         { icon: "play", text: "友{とも}だちと、おもちゃで あそぶ ルールを 考{かんが}える。" },
         { icon: "home", text: "家{いえ}に ある ものを つかって、べんりな 道具{どうぐ}を 作{つく}る。" },
       ],
@@ -246,7 +254,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "図書館{としょかん}で 本{ほん}を かりて、きげんまでに かえす。" },
+        { photo: "/manabi/photo/wake-seikatsu2-minna-no-basho-1.webp", icon: "book", text: "図書館{としょかん}で 本{ほん}を かりて、きげんまでに かえす。" },
         { icon: "play", text: "公園{こうえん}の あそび道具{どうぐ}を じゅんばんに つかう。" },
         { icon: "car", text: "バスで おりる とき、ボタンで しらせる。" },
       ],
@@ -294,7 +302,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "snowman", text: "冬{ふゆ}に なると、あつい ふくや てぶくろを 出{だ}す。" },
+        { photo: "/manabi/photo/wake-seikatsu2-fuyu-2-1.webp", icon: "snowman", text: "冬{ふゆ}に なると、あつい ふくや てぶくろを 出{だ}す。" },
         { icon: "home", text: "お正月{しょうがつ}に、家{か}ぞくで あつまる。" },
         { icon: "tree", text: "木{き}の 葉{は}が おちた 枝{えだ}に、春{はる}の 芽{め}を 見{み}つける。" },
       ],
@@ -342,7 +350,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "学校{がっこう}たんけんで、1年生{ねんせい}を あんないする。" },
+        { photo: "/manabi/photo/wake-seikatsu2-annai-1nensei-1.webp", icon: "school", text: "学校{がっこう}たんけんで、1年生{ねんせい}を あんないする。" },
         { icon: "home", text: "家{いえ}に 来{き}た おきゃくさんに、家{いえ}の 中{なか}を あんないする。" },
         { icon: "play", text: "年下{としした}の 子{こ}に、あそびの ルールを 教{おし}える。" },
       ],
@@ -391,7 +399,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "家{か}ぞくと 写真{しゃしん}を 見{み}ながら、思{おも}い出{で}を 話{はな}す。" },
+        { photo: "/manabi/photo/wake-seikatsu2-ookiku-natta-1.webp", icon: "home", text: "家{か}ぞくと 写真{しゃしん}を 見{み}ながら、思{おも}い出{で}を 話{はな}す。" },
         { icon: "school", text: "はっぴょう会{かい}で、できるように なった ことを 見{み}せる。" },
         { icon: "heart", text: "ささえて くれた 人{ひと}に「ありがとう」を つたえる。" },
       ],

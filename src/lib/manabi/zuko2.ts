@@ -52,7 +52,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "crayon", text: "年{ねん}がじょうや カードに、えのぐで 色{いろ}を つける。" },
+        { photo: "/manabi/photo/wake-zuko2-enogu-1.webp", icon: "crayon", text: "年{ねん}がじょうや カードに、えのぐで 色{いろ}を つける。" },
         { icon: "home", text: "かべや 家具{かぐ}を ぬる ペンキも、うすめ方{かた}で 色{いろ}が かわる。" },
         { icon: "book", text: "えほんの 絵{え}には、にじませて かいた 絵{え}も ある。" },
       ],
@@ -167,7 +167,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "きょうかいや たてものの ステンドグラス。" },
+        { photo: "/manabi/photo/wake-zuko2-hikari-iro-1.webp", icon: "school", text: "きょうかいや たてものの ステンドグラス。" },
         { icon: "sun", text: "まどから さしこむ 光{ひかり}で、部屋{へや}の ふんいきが かわる。" },
         { icon: "home", text: "クリスマスの かざりや、色{いろ}の ついた 電気{でんき}。" },
       ],
@@ -248,7 +248,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "car", text: "どうろの ひょうしきは、色{いろ}と 形{かたち}で いみが 分{わ}かる。" },
+        { photo: "/manabi/photo/wake-zuko2-machi-no-katachi-1.webp", icon: "car", text: "どうろの ひょうしきは、色{いろ}と 形{かたち}で いみが 分{わ}かる。" },
         { icon: "bread", text: "お店{みせ}の かんばんは、目立{めだ}つ 色{いろ}と 形{かたち}で えらばれて いる。" },
         { icon: "school", text: "日野原市{ひのはらし}の マークにも、こめられた いみが ある。" },
       ],

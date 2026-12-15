@@ -365,7 +365,7 @@ const units: Unit[] = [
     home: "発育には個人差があります。他の子と比べず、変化を前向きに受け止められるよう声をかけてください。",
     wake: {
       scenes: [
-        { icon: "school", text: "身体{しんたい}測定{そくてい}で、自分{じぶん}ののびを知{し}る。" },
+        { photo: "/manabi/photo/wake-taiiku4-hatsuiku-1.webp", icon: "school", text: "身体{しんたい}測定{そくてい}で、自分{じぶん}ののびを知{し}る。" },
         { icon: "bento", text: "バランスのよい食事{しょくじ}で、体{からだ}を育{そだ}てる。" },
         { icon: "parent", text: "体{からだ}の変化{へんか}について、家族{かぞく}に相談{そうだん}する。" },
       ],

@@ -67,7 +67,7 @@ const units: Unit[] = [
     home: "正直に話したときは、失敗そのものより「話してくれたこと」を先に認めてあげてください。",
     wake: {
       scenes: [
-        { icon: "school", text: "物{もの}をこわしたとき、先生{せんせい}や持{も}ち主{ぬし}に正直{しょうじき}に話{はな}す。" },
+        { photo: "/manabi/photo/wake-doutoku3-shoujiki-3-1.webp", icon: "school", text: "物{もの}をこわしたとき、先生{せんせい}や持{も}ち主{ぬし}に正直{しょうじき}に話{はな}す。" },
         { icon: "home", text: "家{いえ}でのまちがいを、家族{かぞく}にかくさず伝{つた}える。" },
         { icon: "hands", text: "友達{ともだち}とのけんかで、自分{じぶん}の悪{わる}かったところをみとめる。" },
       ],
@@ -116,7 +116,7 @@ const units: Unit[] = [
     home: "子どものよさを具体的な場面とともに伝えてください(「〜してくれて助かった」など)。",
     wake: {
       scenes: [
-        { icon: "school", text: "学級{がっきゅう}で、1人{ひとり}1人{ひとり}の得意{とくい}なことを生{い}かして係{かかり}を決{き}める。" },
+        { photo: "/manabi/photo/wake-doutoku3-kosei-1.webp", icon: "school", text: "学級{がっきゅう}で、1人{ひとり}1人{ひとり}の得意{とくい}なことを生{い}かして係{かかり}を決{き}める。" },
         { icon: "star", text: "好{す}きなことを続{つづ}けて、とくいになる。" },
         { icon: "hands", text: "友達{ともだち}のよさを伝{つた}えて、おたがいに元気{げんき}になる。" },
       ],
@@ -171,7 +171,7 @@ const units: Unit[] = [
     home: "結果より、続けたこと自体を認める声かけが粘り強さを育てます。",
     wake: {
       scenes: [
-        { icon: "rope", text: "なわとびや楽器{がっき}の練習{れんしゅう}を続{つづ}ける。" },
+        { photo: "/manabi/photo/wake-doutoku3-doryoku-1.webp", icon: "rope", text: "なわとびや楽器{がっき}の練習{れんしゅう}を続{つづ}ける。" },
         { icon: "notebook", text: "毎日{まいにち}少{すこ}しずつ漢字{かんじ}を練習{れんしゅう}する。" },
         { icon: "run", text: "スポーツ選手{せんしゅ}も、毎日{まいにち}の練習{れんしゅう}を積{つ}み重{かさ}ねている。" },
       ],
@@ -227,7 +227,7 @@ const units: Unit[] = [
     home: "「知らない人にはついて行かない」と「困った人を助ける」の両立を、具体的な場面で話し合ってください。",
     wake: {
       scenes: [
-        { icon: "car", text: "電車{でんしゃ}やバスで、席{せき}をゆずる。" },
+        { photo: "/manabi/photo/wake-doutoku3-omoiyari-3-1.webp", icon: "car", text: "電車{でんしゃ}やバスで、席{せき}をゆずる。" },
         { icon: "school", text: "転校{てんこう}してきた友達{ともだち}に、学校{がっこう}を案内{あんない}する。" },
         { icon: "home", text: "重{おも}い荷物{にもつ}を持{も}つ家族{かぞく}を手伝{てつだ}う。" },
       ],
@@ -279,7 +279,7 @@ const units: Unit[] = [
     home: "「なぜそう思うの?」と理由を聞く習慣は、相手を理解する力の基礎になります。",
     wake: {
       scenes: [
-        { icon: "school", text: "学級会{がっきゅうかい}で、ちがう意見{いけん}の理由{りゆう}を聞{き}く。" },
+        { photo: "/manabi/photo/wake-doutoku3-sougo-rikai-1.webp", icon: "school", text: "学級会{がっきゅうかい}で、ちがう意見{いけん}の理由{りゆう}を聞{き}く。" },
         { icon: "home", text: "家族{かぞく}で、週末{しゅうまつ}の予定{よてい}を話{はな}し合{あ}う。" },
         { icon: "hands", text: "けんかのあと、相手{あいて}の気持{きも}ちを聞{き}く。" },
       ],
@@ -334,7 +334,7 @@ const units: Unit[] = [
     home: "きまりの理由を一緒に考えると、ただ守るだけでなく、納得して守る力が育ちます。",
     wake: {
       scenes: [
-        { icon: "play", text: "公園{こうえん}のきまりを守{まも}って、みんなで遊{あそ}ぶ。" },
+        { photo: "/manabi/photo/wake-doutoku3-kimari-3-1.webp", icon: "play", text: "公園{こうえん}のきまりを守{まも}って、みんなで遊{あそ}ぶ。" },
         { icon: "car", text: "交通{こうつう}ルールは、命{いのち}を守{まも}るためにある。" },
         { icon: "school", text: "学級{がっきゅう}のきまりを、みんなで話{はな}し合{あ}って決{き}める。" },
       ],
@@ -383,7 +383,7 @@ const units: Unit[] = [
     home: "お手伝いを「役割」として任せると、家族の一員としての自覚が育ちます。",
     wake: {
       scenes: [
-        { icon: "home", text: "家{いえ}の仕事{しごと}を分{ぶん}たんして、みんなでくらす。" },
+        { photo: "/manabi/photo/wake-doutoku3-kazoku-3-1.webp", icon: "home", text: "家{いえ}の仕事{しごと}を分{ぶん}たんして、みんなでくらす。" },
         { icon: "parent", text: "家族{かぞく}に「ありがとう」を伝{つた}える。" },
         { icon: "school", text: "学校{がっこう}の係{かかり}の仕事{しごと}も、家{いえ}の仕事{しごと}とにている。" },
       ],
@@ -438,7 +438,7 @@ const units: Unit[] = [
     home: "地域行事への参加は、世代を超えたつながりを実感する機会です。",
     wake: {
       scenes: [
-        { icon: "drum", text: "地域{ちいき}のおまつりに参加{さんか}する。" },
+        { photo: "/manabi/photo/wake-doutoku3-kyoudo-1.webp", icon: "drum", text: "地域{ちいき}のおまつりに参加{さんか}する。" },
         { icon: "parent", text: "お年{とし}よりから、むかしの行事{ぎょうじ}の話{はなし}を聞{き}く。" },
         { icon: "school", text: "学校{がっこう}で、地域{ちいき}の伝統{でんとう}を調{しら}べて発表{はっぴょう}する。" },
       ],
@@ -487,7 +487,7 @@ const units: Unit[] = [
     home: "異なる文化を「変」ではなく「違う」と捉える視点を、家庭でも大切にしてください。",
     wake: {
       scenes: [
-        { icon: "school", text: "外国{がいこく}から来{き}た友達{ともだち}と、おたがいの文化{ぶんか}を教{おし}え合{あ}う。" },
+        { photo: "/manabi/photo/wake-doutoku3-kokusai-1.webp", icon: "school", text: "外国{がいこく}から来{き}た友達{ともだち}と、おたがいの文化{ぶんか}を教{おし}え合{あ}う。" },
         { icon: "bento", text: "世界{せかい}の料理{りょうり}を食{た}べて、ちがいを楽{たの}しむ。" },
         { icon: "car", text: "旅行先{りょこうさき}で、その国{くに}のやり方{かた}を大切{たいせつ}にする。" },
       ],
@@ -537,7 +537,7 @@ const units: Unit[] = [
     home: "生まれた時の話や名前の由来を伝えると、自分の命が大切にされてきた実感につながります。",
     wake: {
       scenes: [
-        { icon: "parent", text: "家族{かぞく}に、生{う}まれた時{とき}の話{はなし}を聞{き}く。" },
+        { photo: "/manabi/photo/wake-doutoku3-inochi-3-1.webp", icon: "parent", text: "家族{かぞく}に、生{う}まれた時{とき}の話{はなし}を聞{き}く。" },
         { icon: "bug", text: "生{い}き物{もの}の世話{せわ}をして、命{いのち}の重{おも}さを感{かん}じる。" },
         { icon: "flower", text: "花{はな}や木{き}の命{いのち}も、季節{きせつ}をこえてつながっている。" },
       ],

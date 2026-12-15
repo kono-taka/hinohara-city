@@ -47,7 +47,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "中学校{ちゅうがっこう}の最初{さいしょ}の授業{じゅぎょう}で自己{じこ}紹介{しょうかい}する。" },
+        { photo: "/manabi/photo/wake-gaikoku6-this-is-me-1.webp", icon: "school", text: "中学校{ちゅうがっこう}の最初{さいしょ}の授業{じゅぎょう}で自己{じこ}紹介{しょうかい}する。" },
         { icon: "star", text: "海外{かいがい}の子{こ}とオンラインで交流{こうりゅう}する。" },
         { icon: "hands", text: "得意{とくい}なことを伝{つた}えて、仲間{なかま}を見{み}つける。" },
       ],
@@ -92,7 +92,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "star", text: "日本{にほん}に来{き}た観光客{かんこうきゃく}に、祭{まつ}りをしょうかいする。" },
+        { photo: "/manabi/photo/wake-gaikoku6-welcome-japan-1.webp", icon: "star", text: "日本{にほん}に来{き}た観光客{かんこうきゃく}に、祭{まつ}りをしょうかいする。" },
         { icon: "flower", text: "お花見{はなみ}を英語{えいご}で説明{せつめい}する。" },
         { icon: "school", text: "姉妹{しまい}校{こう}に、日本{にほん}の行事{ぎょうじ}のビデオを送{おく}る。" },
       ],
@@ -139,7 +139,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "water", text: "休{やす}みの思{おも}い出{で}を、英語{えいご}の日記{にっき}に書{か}く。" },
+        { photo: "/manabi/photo/wake-gaikoku6-summer-vacation-1.webp", icon: "water", text: "休{やす}みの思{おも}い出{で}を、英語{えいご}の日記{にっき}に書{か}く。" },
         { icon: "star", text: "外国{がいこく}の友{とも}だちに、旅行{りょこう}の話{はなし}をする。" },
         { icon: "school", text: "ALTの先生{せんせい}に、週末{しゅうまつ}のことを話{はな}す。" },
       ],
@@ -184,7 +184,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "star", text: "海外旅行{かいがいりょこう}の計画{けいかく}を立{た}てる。" },
+        { photo: "/manabi/photo/wake-gaikoku6-go-abroad-1.webp", icon: "star", text: "海外旅行{かいがいりょこう}の計画{けいかく}を立{た}てる。" },
         { icon: "book", text: "世界{せかい}の国{くに}の本{ほん}を読{よ}む。" },
         { icon: "school", text: "修学旅行{しゅうがくりょこう}で、外国{がいこく}の観光客{かんこうきゃく}と話{はな}す。" },
       ],
@@ -277,7 +277,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "parent", text: "家族{かぞく}の仕事{しごと}について話{はなし}を聞{き}く。" },
+        { photo: "/manabi/photo/wake-gaikoku6-my-dream-1.webp", icon: "parent", text: "家族{かぞく}の仕事{しごと}について話{はなし}を聞{き}く。" },
         { icon: "star", text: "世界{せかい}で活{かつ}やくする日本人{にほんじん}を知{し}る。" },
         { icon: "school", text: "職業{しょくぎょう}体験{たいけん}で、仕事{しごと}を知{し}る。" },
       ],
@@ -322,7 +322,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "中学校{ちゅうがっこう}の部活動{ぶかつどう}を見学{けんがく}する。" },
+        { photo: "/manabi/photo/wake-gaikoku6-junior-high-1.webp", icon: "school", text: "中学校{ちゅうがっこう}の部活動{ぶかつどう}を見学{けんがく}する。" },
         { icon: "ball", text: "新{あたら}しいスポーツにちょうせんする。" },
         { icon: "note", text: "吹奏楽{すいそうがく}部{ぶ}で楽器{がっき}を始{はじ}める。" },
       ],
@@ -370,7 +370,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "英語{えいご}の絵本{えほん}を、自分{じぶん}で読{よ}む。" },
+        { photo: "/manabi/photo/wake-gaikoku6-phonics-1.webp", icon: "book", text: "英語{えいご}の絵本{えほん}を、自分{じぶん}で読{よ}む。" },
         { icon: "home", text: "商品{しょうひん}の英語{えいご}の名前{なまえ}を読{よ}む。" },
         { icon: "school", text: "中学校{ちゅうがっこう}の教科書{きょうかしょ}を読{よ}む準備{じゅんび}をする。" },
       ],

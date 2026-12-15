@@ -81,7 +81,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "自分{じぶん}で丸{まる}つけをするとき、正直{しょうじき}に付{つ}ける。" },
+        { photo: "/manabi/photo/wake-doutoku5-seijitsu-1.webp", icon: "school", text: "自分{じぶん}で丸{まる}つけをするとき、正直{しょうじき}に付{つ}ける。" },
         { icon: "home", text: "こわしてしまった物{もの}のことを、正直{しょうじき}に話{はな}す。" },
         { icon: "star", text: "スポーツで、自分{じぶん}の反則{はんそく}を正直{しょうじき}に言{い}う。" },
       ],
@@ -134,7 +134,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "係{かかり}を決{き}めるとき、自分{じぶん}のよさを生{い}かす。" },
+        { photo: "/manabi/photo/wake-doutoku5-kosei-1.webp", icon: "school", text: "係{かかり}を決{き}めるとき、自分{じぶん}のよさを生{い}かす。" },
         { icon: "hands", text: "友{とも}だちのよさを見{み}つけて伝{つた}える。" },
         { icon: "star", text: "得意{とくい}なことをのばして、だれかの役{やく}に立{た}つ。" },
       ],
@@ -187,7 +187,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "1年生{ねんせい}のお世話{せわ}で、見守{みまも}る親切{しんせつ}をする。" },
+        { photo: "/manabi/photo/wake-doutoku5-omoiyari-5-1.webp", icon: "school", text: "1年生{ねんせい}のお世話{せわ}で、見守{みまも}る親切{しんせつ}をする。" },
         { icon: "hands", text: "こまっている人{ひと}に、まず声{こえ}をかける。" },
         { icon: "home", text: "家族{かぞく}に、手伝{てつだ}ってほしいことを聞{き}く。" },
       ],
@@ -239,7 +239,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "学級会{がっきゅうかい}で、ちがう意見{いけん}を組{く}み合{あ}わせる。" },
+        { photo: "/manabi/photo/wake-doutoku5-kanyou-1.webp", icon: "school", text: "学級会{がっきゅうかい}で、ちがう意見{いけん}を組{く}み合{あ}わせる。" },
         { icon: "home", text: "家族{かぞく}で、休日{きゅうじつ}の予定{よてい}を話{はな}し合{あ}う。" },
         { icon: "hands", text: "チームの作戦{さくせん}を、みんなで決{き}める。" },
       ],
@@ -292,7 +292,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "play", text: "公園{こうえん}のきまりの理由{りゆう}を考{かんが}える。" },
+        { photo: "/manabi/photo/wake-doutoku5-kisoku-1.webp", icon: "play", text: "公園{こうえん}のきまりの理由{りゆう}を考{かんが}える。" },
         { icon: "car", text: "交通{こうつう}ルールで、自分{じぶん}と人{ひと}の命{いのち}を守{まも}る。" },
         { icon: "school", text: "学級{がっきゅう}のきまりを、みんなで作{つく}り直{なお}す。" },
       ],
@@ -344,7 +344,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "flower", text: "委員会{いいんかい}で、花{か}だんの世話{せわ}をする。" },
+        { photo: "/manabi/photo/wake-doutoku5-kinrou-5-1.webp", icon: "flower", text: "委員会{いいんかい}で、花{か}だんの世話{せわ}をする。" },
         { icon: "school", text: "朝{あさ}早{はや}くから学校{がっこう}を開{あ}けてくれる人{ひと}がいる。" },
         { icon: "home", text: "家族{かぞく}の見{み}えない仕事{しごと}に気{き}づく。" },
       ],
@@ -396,7 +396,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "drum", text: "地域{ちいき}の祭{まつ}りで、おはやしやおどりに参加{さんか}する。" },
+        { photo: "/manabi/photo/wake-doutoku5-dentou-5-1.webp", icon: "drum", text: "地域{ちいき}の祭{まつ}りで、おはやしやおどりに参加{さんか}する。" },
         { icon: "parent", text: "家{いえ}に伝{つた}わる料理{りょうり}や行事{ぎょうじ}を受{う}けつぐ。" },
         { icon: "school", text: "地域{ちいき}の人{ひと}から、伝統{でんとう}を教{おそ}わる。" },
       ],
@@ -449,7 +449,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "bento", text: "外国{がいこく}から来{き}た友{とも}だちと、食{た}べ物{もの}の話{はなし}をする。" },
+        { photo: "/manabi/photo/wake-doutoku5-kokusai-5-1.webp", icon: "bento", text: "外国{がいこく}から来{き}た友{とも}だちと、食{た}べ物{もの}の話{はなし}をする。" },
         { icon: "school", text: "国際{こくさい}交流会{こうりゅうかい}で、おたがいの文化{ぶんか}をしょうかいする。" },
         { icon: "hands", text: "ちがいを笑{わら}わず、知{し}ろうとする。" },
       ],
@@ -502,7 +502,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "parent", text: "名前{なまえ}にこめられた思{おも}いを聞{き}く。" },
+        { photo: "/manabi/photo/wake-doutoku5-inochi-5-1.webp", icon: "parent", text: "名前{なまえ}にこめられた思{おも}いを聞{き}く。" },
         { icon: "heart", text: "自分{じぶん}の体{からだ}を大切{たいせつ}にする。" },
         { icon: "hands", text: "友{とも}だちの命{いのち}も、同{おな}じように大切{たいせつ}にする。" },
       ],
@@ -554,7 +554,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "rope", text: "なわとびで、あと1回{かい}ちょうせんする。" },
+        { photo: "/manabi/photo/wake-doutoku5-yoriyoku-1.webp", icon: "rope", text: "なわとびで、あと1回{かい}ちょうせんする。" },
         { icon: "school", text: "苦手{にがて}な勉強{べんきょう}を、少{すこ}しずつ続{つづ}ける。" },
         { icon: "star", text: "スポーツ選手{せんしゅ}も、弱{よわ}い心{こころ}と向{む}き合{あ}っている。" },
       ],

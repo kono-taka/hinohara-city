@@ -56,7 +56,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "スマホのグループで、送{おく}る前{まえ}に考{かんが}える。" },
+        { photo: "/manabi/photo/wake-doutoku6-jiyuu-sekinin-6-1.webp", icon: "home", text: "スマホのグループで、送{おく}る前{まえ}に考{かんが}える。" },
         { icon: "school", text: "学級{がっきゅう}でインターネットの使{つか}い方{かた}を話{はな}し合{あ}う。" },
         { icon: "hands", text: "こまっている友{とも}だちを守{まも}る行動{こうどう}をとる。" },
       ],
@@ -108,7 +108,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "notebook", text: "自由{じゆう}研究{けんきゅう}で、ふしぎを調{しら}べる。" },
+        { photo: "/manabi/photo/wake-doutoku6-shinri-1.webp", icon: "notebook", text: "自由{じゆう}研究{けんきゅう}で、ふしぎを調{しら}べる。" },
         { icon: "book", text: "科学者{かがくしゃ}の伝記{でんき}を読{よ}む。" },
         { icon: "leaf", text: "日野原{ひのはら}の自然{しぜん}を観察{かんさつ}し続{つづ}ける。" },
       ],
@@ -160,7 +160,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "bread", text: "食{た}べ物{もの}を作{つく}り、運{はこ}ぶ人{ひと}に感謝{かんしゃ}する。" },
+        { photo: "/manabi/photo/wake-doutoku6-kansha-6-1.webp", icon: "bread", text: "食{た}べ物{もの}を作{つく}り、運{はこ}ぶ人{ひと}に感謝{かんしゃ}する。" },
         { icon: "school", text: "給食{きゅうしょく}を作{つく}ってくれる人{ひと}にお礼{れい}の手紙{てがみ}を書{か}く。" },
         { icon: "car", text: "荷物{にもつ}を届{とど}けてくれる人{ひと}に「ありがとう」と言{い}う。" },
       ],
@@ -212,7 +212,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "職場{しょくば}体験{たいけん}で、お客{きゃく}さんに接{せっ}する。" },
+        { photo: "/manabi/photo/wake-doutoku6-reigi-6-1.webp", icon: "school", text: "職場{しょくば}体験{たいけん}で、お客{きゃく}さんに接{せっ}する。" },
         { icon: "parent", text: "地域{ちいき}の人{ひと}に、心{こころ}をこめてあいさつする。" },
         { icon: "home", text: "電話{でんわ}で、ていねいに受{う}け答{こた}えする。" },
       ],
@@ -264,7 +264,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "hands", text: "友{とも}だちに、言{い}いにくいことも伝{つた}える。" },
+        { photo: "/manabi/photo/wake-doutoku6-yuujou-6-1.webp", icon: "hands", text: "友{とも}だちに、言{い}いにくいことも伝{つた}える。" },
         { icon: "school", text: "男女{だんじょ}の別{べつ}なく、協力{きょうりょく}して活動{かつどう}する。" },
         { icon: "star", text: "中学校{ちゅうがっこう}でも、新{あたら}しい友{とも}だちと信頼{しんらい}を築{きず}く。" },
       ],
@@ -317,7 +317,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "転校生{てんこうせい}に、自分{じぶん}から話{はな}しかける。" },
+        { photo: "/manabi/photo/wake-doutoku6-kousei-6-1.webp", icon: "school", text: "転校生{てんこうせい}に、自分{じぶん}から話{はな}しかける。" },
         { icon: "hands", text: "うわさを広{ひろ}めず、本人{ほんにん}と話{はな}す。" },
         { icon: "book", text: "ニュースの情報{じょうほう}を、うのみにしない。" },
       ],
@@ -369,7 +369,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "家族{かぞく}がいそがしい時{とき}に、家{いえ}の仕事{しごと}を引{ひ}き受{う}ける。" },
+        { photo: "/manabi/photo/wake-doutoku6-kazokuai-6-1.webp", icon: "home", text: "家族{かぞく}がいそがしい時{とき}に、家{いえ}の仕事{しごと}を引{ひ}き受{う}ける。" },
         { icon: "parent", text: "家族{かぞく}の話{はなし}を、ゆっくり聞{き}く。" },
         { icon: "bento", text: "家庭科{かていか}で習{なら}った料理{りょうり}を作{つく}る。" },
       ],
@@ -421,7 +421,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "water", text: "川{かわ}や海{うみ}のごみ拾{ひろ}いに参加{さんか}する。" },
+        { photo: "/manabi/photo/wake-doutoku6-shizen-6-1.webp", icon: "water", text: "川{かわ}や海{うみ}のごみ拾{ひろ}いに参加{さんか}する。" },
         { icon: "leaf", text: "田{た}んぼや里山{さとやま}の生{い}き物{もの}を観察{かんさつ}する。" },
         { icon: "home", text: "家{いえ}の排水{はいすい}に気{き}をつける。" },
       ],
@@ -474,7 +474,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "sun", text: "朝日{あさひ}や夕日{ゆうひ}を、じっくりながめる。" },
+        { photo: "/manabi/photo/wake-doutoku6-ikei-1.webp", icon: "sun", text: "朝日{あさひ}や夕日{ゆうひ}を、じっくりながめる。" },
         { icon: "star", text: "星空{ほしぞら}を見上{みあ}げて、宇宙{うちゅう}の広{ひろ}さを感{かん}じる。" },
         { icon: "note", text: "音楽{おんがく}や芸術{げいじゅつ}にふれて、心{こころ}を動{うご}かす。" },
       ],
@@ -527,7 +527,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "notebook", text: "未来{みらい}の自分{じぶん}へ手紙{てがみ}を書{か}く。" },
+        { photo: "/manabi/photo/wake-doutoku6-sotsugyou-doutoku-1.webp", icon: "notebook", text: "未来{みらい}の自分{じぶん}へ手紙{てがみ}を書{か}く。" },
         { icon: "school", text: "中学校{ちゅうがっこう}へ、希望{きぼう}をもって進{すす}む。" },
         { icon: "star", text: "これからも、よりよい自分{じぶん}を目指{めざ}す。" },
       ],

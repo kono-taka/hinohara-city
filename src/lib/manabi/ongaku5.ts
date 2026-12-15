@@ -66,7 +66,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "note", text: "合唱{がっしょう}で、ちがう音{おと}を重{かさ}ねてひびかせる。" },
+        { photo: "/manabi/photo/wake-ongaku5-waon-1.webp", icon: "note", text: "合唱{がっしょう}で、ちがう音{おと}を重{かさ}ねてひびかせる。" },
         { icon: "home", text: "ギターのコードも、和音{わおん}のなかま。" },
         { icon: "play", text: "ゲームや映画{えいが}の音楽{おんがく}も、和音{わおん}で気持{きも}ちを作{つく}る。" },
       ],
@@ -116,7 +116,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "drum", text: "祭{まつ}りのたいこは、くり返{かえ}すリズムの上{うえ}に、かざりのリズムがのる。" },
+        { photo: "/manabi/photo/wake-ongaku5-rizumu-kasane-1.webp", icon: "drum", text: "祭{まつ}りのたいこは、くり返{かえ}すリズムの上{うえ}に、かざりのリズムがのる。" },
         { icon: "note", text: "バンドのドラムが、曲{きょく}の土台{どだい}を作{つく}る。" },
         { icon: "school", text: "運動会{うんどうかい}の応{おう}えんも、リズムを重{かさ}ねてもり上{あ}げる。" },
       ],
@@ -162,7 +162,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "parent", text: "小{ちい}さい子{こ}をねかせるとき、子{こ}もり歌{うた}を歌{うた}う。" },
+        { photo: "/manabi/photo/wake-ongaku5-komoriuta-1.webp", icon: "parent", text: "小{ちい}さい子{こ}をねかせるとき、子{こ}もり歌{うた}を歌{うた}う。" },
         { icon: "note", text: "祭{まつ}りばやしやわらべ歌{うた}にも、日本{にほん}の音階{おんかい}が使{つか}われる。" },
         { icon: "home", text: "おばあさんの歌{うた}を、次{つぎ}の世代{せだい}に伝{つた}える。" },
       ],
@@ -249,7 +249,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "note", text: "コンサートで、楽器{がっき}のなかまの位置{いち}を見{み}る。" },
+        { photo: "/manabi/photo/wake-ongaku5-gakki-neiro-1.webp", icon: "note", text: "コンサートで、楽器{がっき}のなかまの位置{いち}を見{み}る。" },
         { icon: "play", text: "映画{えいが}の音楽{おんがく}で、場面{ばめん}に合{あ}う楽器{がっき}を感{かん}じる。" },
         { icon: "school", text: "ブラスバンド部{ぶ}の楽器{がっき}を見学{けんがく}する。" },
       ],

@@ -279,6 +279,25 @@ export const CHUMON = [
  * (2026-12-14 1年の 198まいを 見て 足した)
  */
 export const WAKE_HOSOKU = {
+  /* 12/15 2〜6年の作り直し(字・2まいならび・ふしぎな物) */
+  "wake-doutoku3-omoiyari-3-1": "画面の下に説明の字を入れない。",
+  "wake-gaikoku6-best-memory-1": "1まいの絵だけ。コマわり・2まいならべ・説明の字は入れない。",
+  "wake-katei5-eiyou-5-1": "ポスターや表は写さない。給食の食べ物そのものを主役にし、字は一つも描かない。",
+  "wake-katei6-kondate-1": "1まいの絵だけ。コマわり・2まいならべ・説明の字は入れない。ホワイトボードやポスターは写さない。",
+  "wake-kokugo2-katakana-2-1": "1まいの絵だけ。コマわり・2まいならべ・説明の字は入れない。ふくろは色ともようだけで字なし。",
+  "wake-kokugo2-nakama-no-kotoba-1": "1まいの絵だけ。コマわり・2まいならべ・説明の字は入れない。",
+  "wake-kokugo4-shinbun-1": "新聞の紙面は写真と色のかたまりだけにし、字は読めないほど小さくぼかす。見出しの字も描かない。",
+  "wake-kokugo5-kanji-naritachi-1": "本のページは絵だけにし、字・矢印の説明を描かない。",
+  "wake-ongaku2-youso-wo-kiku-1": "1まいの絵だけ。コマわり・2まいならべ・説明の字は入れない。",
+  "wake-rika4-denryuu-1": "電池や部品をむき出しに描かない。ふつうの家の中の場面にする。",
+  "wake-rika5-denjishaku-1": "1まいの絵だけ。コマわり・2まいならべ・説明の字は入れない。",
+  "wake-sansu5-wariai-1": "ねふだ・ポスターの字や数字・%の記号は描かない。",
+  "wake-sansu6-data-no-shirabekata-1": "1まいの絵だけ。コマわり・2まいならべ・説明の字は入れない。",
+  "wake-zuko5-iro-kumiawase-1": "紙には色と形だけで、字は一つも描かない。",
+  "wake-shakai5-kougyou-1": "工場や看板の字は描かない。",
+  "wake-shakai5-suisangyou-1": "売り場の看板・ねふだの字は描かない。",
+  "wake-shakai5-shokuryou-1": "けいじ物やポスターの字は描かない。",
+  "wake-gaikoku3-hinohara-intro-3-1": "看板やのぼりには字を描かない。",
   "wake-kokugo1-kuten-kagi-3": "まんがの ふきだしの 中は、字の かわりに 小さな 絵(ボールや 花)だけ。",
   "wake-sansu1-kazu-20-1": "どんぐりを 10こずつ 2つの まとまりに ならべる(どちらも ちょうど 10こ。ぜんぶで 20こ)。",
   "wake-sansu1-kazu-20-2": "子ども 20人が、10人ずつ 2つの わに なって すわって いる。",

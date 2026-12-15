@@ -58,7 +58,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "ポスターで、伝{つた}えたい文字{もじ}を目立{めだ}たせる。" },
+        { photo: "/manabi/photo/wake-zuko5-iro-kumiawase-1.webp", icon: "school", text: "ポスターで、伝{つた}えたい文字{もじ}を目立{めだ}たせる。" },
         { icon: "home", text: "部屋{へや}のかざりを、にた色{いろ}でまとめる。" },
         { icon: "car", text: "道路{どうろ}の標識{ひょうしき}は、遠{とお}くからでも見{み}える色{いろ}。" },
       ],
@@ -169,7 +169,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "tree", text: "風景画{ふうけいが}で、遠{とお}くの山{やま}と近{ちか}くの木{き}をかき分{わ}ける。" },
+        { photo: "/manabi/photo/wake-zuko5-enkin-1.webp", icon: "tree", text: "風景画{ふうけいが}で、遠{とお}くの山{やま}と近{ちか}くの木{き}をかき分{わ}ける。" },
         { icon: "car", text: "まっすぐな道{みち}は、遠{とお}くほどせまく見{み}える。" },
         { icon: "play", text: "ゲームの画面{がめん}も、遠近{えんきん}の表{あらわ}し方{かた}を使{つか}っている。" },
       ],
@@ -247,7 +247,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "美術館{びじゅつかん}で、作品{さくひん}をじっくり見{み}る。" },
+        { photo: "/manabi/photo/wake-zuko5-kansho-5-1.webp", icon: "school", text: "美術館{びじゅつかん}で、作品{さくひん}をじっくり見{み}る。" },
         { icon: "book", text: "教科書{きょうかしょ}や本{ほん}の絵{え}を、問{と}いを持{も}って見{み}る。" },
         { icon: "home", text: "身{み}の回{まわ}りの写真{しゃしん}やポスターを見{み}くらべる。" },
       ],

@@ -90,7 +90,7 @@ const units: Unit[] = [
     home: "音符の長さは言葉(たん・たた・うん)で唱えると定着します。",
     wake: {
       scenes: [
-        { icon: "note", text: "楽{がく}ふが読{よ}めると、知{し}らない曲{きょく}も自分{じぶん}でひける。" },
+        { photo: "/manabi/photo/wake-ongaku3-onpu-kyuufu-1.webp", icon: "note", text: "楽{がく}ふが読{よ}めると、知{し}らない曲{きょく}も自分{じぶん}でひける。" },
         { icon: "drum", text: "たいこのリズムを、楽{がく}ふに書{か}いて友達{ともだち}に伝{つた}える。" },
         { icon: "school", text: "合奏{がっそう}で、休{きゅう}ふの所{ところ}をそろえると曲{きょく}が引{ひ}きしまる。" },
       ],
@@ -212,7 +212,7 @@ const units: Unit[] = [
     home: "反復と変化は音楽の基本的な仕組みです。CMソングなど身近な曲で探してみてください。",
     wake: {
       scenes: [
-        { icon: "note", text: "テレビのCMの音楽{おんがく}も、くり返{かえ}しで覚{おぼ}えやすくしている。" },
+        { photo: "/manabi/photo/wake-ongaku3-rhythm-tsukuri-1.webp", icon: "note", text: "テレビのCMの音楽{おんがく}も、くり返{かえ}しで覚{おぼ}えやすくしている。" },
         { icon: "drum", text: "おまつりのたいこは、くり返{かえ}しと変化{へんか}でもり上{あ}がる。" },
         { icon: "book", text: "お話{はなし}も、くり返{かえ}しと変化{へんか}でおもしろくなる。" },
       ],
@@ -264,7 +264,7 @@ const units: Unit[] = [
     home: "身近な物の音色を比べる遊びは、聴く力を育てます。",
     wake: {
       scenes: [
-        { icon: "note", text: "オーケストラで、たくさんの楽器{がっき}の音色{ねいろ}を聞{き}き分{わ}ける。" },
+        { photo: "/manabi/photo/wake-ongaku3-gakki-neiro-1.webp", icon: "note", text: "オーケストラで、たくさんの楽器{がっき}の音色{ねいろ}を聞{き}き分{わ}ける。" },
         { icon: "home", text: "台所{だいどころ}の音{おと}で、何{なに}をしているか分{わ}かる。" },
         { icon: "school", text: "チャイムの音色{ねいろ}で、時間{じかん}が分{わ}かる。" },
       ],

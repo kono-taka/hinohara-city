@@ -57,7 +57,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "note", text: "チャイムの ふしは、上{あ}がったり 下{さ}がったり して いる。" },
+        { photo: "/manabi/photo/wake-ongaku2-oto-no-takasa-1.webp", icon: "note", text: "チャイムの ふしは、上{あ}がったり 下{さ}がったり して いる。" },
         { icon: "school", text: "歌{うた}を 歌{うた}う とき、高{たか}い 音{おと}で 口{くち}を 大{おお}きく あける。" },
         { icon: "car", text: "きゅうきゅう車{しゃ}の サイレンも、高{たか}い 音{おと}と ひくい 音{おと}を くりかえす。" },
       ],
@@ -109,7 +109,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "運動会{うんどうかい}の おうえんで、「フレー フレー」と よびかけて こたえる。" },
+        { photo: "/manabi/photo/wake-ongaku2-yobikake-1.webp", icon: "school", text: "運動会{うんどうかい}の おうえんで、「フレー フレー」と よびかけて こたえる。" },
         { icon: "play", text: "わらべうたで、2組{くみ}に 分{わ}かれて 歌{うた}いあう。" },
         { icon: "drum", text: "おまつりの たいこで、2人{ふたり}が かわるがわる たたく。" },
       ],

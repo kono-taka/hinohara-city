@@ -38,7 +38,7 @@ const units: Unit[] = [
     home: "名前の漢字の意味を一緒に調べると、漢字辞典が身近になります。",
     wake: {
       scenes: [
-        { icon: "book", text: "本{ほん}で読{よ}めない漢字{かんじ}が出{で}てきたとき。" },
+        { photo: "/manabi/photo/wake-kokugo4-kanji-jiten-1.webp", icon: "book", text: "本{ほん}で読{よ}めない漢字{かんじ}が出{で}てきたとき。" },
         { icon: "home", text: "名前{なまえ}の漢字{かんじ}の意味{いみ}を知{し}るとき。" },
         { icon: "notebook", text: "作文{さくぶん}で、正{ただ}しい漢字{かんじ}を確{たし}かめるとき。" },
       ],
@@ -92,7 +92,7 @@ const units: Unit[] = [
     home: "要約は「大事なことだけを残す」練習です。ニュースを一言で言うとどうなるか、一緒に考えてみてください。",
     wake: {
       scenes: [
-        { icon: "book", text: "読{よ}んだ本{ほん}のあらすじを友達{ともだち}に紹介{しょうかい}する。" },
+        { photo: "/manabi/photo/wake-kokugo4-youyaku-1.webp", icon: "book", text: "読{よ}んだ本{ほん}のあらすじを友達{ともだち}に紹介{しょうかい}する。" },
         { icon: "school", text: "調{しら}べ学習{がくしゅう}で、資料{しりょう}の大事{だいじ}な所{ところ}だけノートに書{か}く。" },
         { icon: "home", text: "大人{おとな}も、会議{かいぎ}のメモや報告{ほうこく}で要約{ようやく}を使{つか}う。" },
       ],
@@ -146,7 +146,7 @@ const units: Unit[] = [
     home: "情景描写と心情の関係に気づくと、物語の読み方が深まります。感じ方の違いを話し合ってください。",
     wake: {
       scenes: [
-        { icon: "book", text: "小説{しょうせつ}やまんがで、景色{けしき}の絵{え}から気持{きも}ちを読{よ}み取{と}る。" },
+        { photo: "/manabi/photo/wake-kokugo4-joukei-1.webp", icon: "book", text: "小説{しょうせつ}やまんがで、景色{けしき}の絵{え}から気持{きも}ちを読{よ}み取{と}る。" },
         { icon: "school", text: "作文{さくぶん}で、気持{きも}ちを景色{けしき}で表{あらわ}す工夫{くふう}をする。" },
         { icon: "home", text: "映画{えいが}の雨{あめ}や夕日{ゆうひ}の場面{ばめん}に、気持{きも}ちがこめられている。" },
       ],
@@ -195,7 +195,7 @@ const units: Unit[] = [
     home: "新聞の見出しを一緒に読むと、要点を短く言う力が育ちます。",
     wake: {
       scenes: [
-        { icon: "book", text: "毎朝{まいあさ}とどく新聞{しんぶん}も、見出{みだ}しから読{よ}む。" },
+        { photo: "/manabi/photo/wake-kokugo4-shinbun-1.webp", icon: "book", text: "毎朝{まいあさ}とどく新聞{しんぶん}も、見出{みだ}しから読{よ}む。" },
         { icon: "school", text: "学級{がっきゅう}や委員会{いいんかい}のお知{し}らせを作{つく}る。" },
         { icon: "home", text: "市{し}の広報{こうほう}紙{し}も、同{おな}じつくりで書{か}かれている。" },
       ],
@@ -244,7 +244,7 @@ const units: Unit[] = [
     home: "日常会話の慣用句を取り上げて「どういう意味?」と聞いてみてください。",
     wake: {
       scenes: [
-        { icon: "home", text: "家族{かぞく}の会話{かいわ}で、慣用句{かんようく}の意味{いみ}が分{わ}かる。" },
+        { photo: "/manabi/photo/wake-kokugo4-kanyouku-1.webp", icon: "home", text: "家族{かぞく}の会話{かいわ}で、慣用句{かんようく}の意味{いみ}が分{わ}かる。" },
         { icon: "book", text: "物語{ものがたり}の人物{じんぶつ}の気持{きも}ちを、慣用句{かんようく}から読{よ}み取{と}る。" },
         { icon: "notebook", text: "作文{さくぶん}で、気持{きも}ちを短{みじか}く生{い}き生{い}きと表{あらわ}す。" },
       ],
@@ -292,7 +292,7 @@ const units: Unit[] = [
     home: "「どんな?」「どのように?」と聞き返すと、修飾語を使って詳しく話す力がつきます。",
     wake: {
       scenes: [
-        { icon: "notebook", text: "作文{さくぶん}で、様子{ようす}をくわしく書{か}く。" },
+        { photo: "/manabi/photo/wake-kokugo4-shuushokugo-1.webp", icon: "notebook", text: "作文{さくぶん}で、様子{ようす}をくわしく書{か}く。" },
         { icon: "school", text: "落{お}とし物{もの}の特{とく}ちょうを、くわしく伝{つた}える。" },
         { icon: "home", text: "電話{でんわ}で、場所{ばしょ}や様子{ようす}を正{ただ}しく伝{つた}える。" },
       ],
@@ -340,7 +340,7 @@ const units: Unit[] = [
     home: "百人一首のかるたは、遊びながら古典のリズムに親しめます。",
     wake: {
       scenes: [
-        { icon: "play", text: "お正月{しょうがつ}にかるた遊{あそ}びをする。" },
+        { photo: "/manabi/photo/wake-kokugo4-tanka-1.webp", icon: "play", text: "お正月{しょうがつ}にかるた遊{あそ}びをする。" },
         { icon: "book", text: "新聞{しんぶん}の歌{うた}のらんに、今{いま}も短歌{たんか}がのる。" },
         { icon: "school", text: "競技{きょうぎ}かるたは、全国大会{ぜんこくたいかい}もある。" },
       ],
@@ -388,7 +388,7 @@ const units: Unit[] = [
     home: "手書きの手紙は、受け取った人の心に残ります。年賀状や暑中見舞いでも練習できます。",
     wake: {
       scenes: [
-        { icon: "notebook", text: "見学{けんがく}先{さき}や、お世話{せわ}になった人{ひと}にお礼{れい}を伝{つた}える。" },
+        { photo: "/manabi/photo/wake-kokugo4-tegami-1.webp", icon: "notebook", text: "見学{けんがく}先{さき}や、お世話{せわ}になった人{ひと}にお礼{れい}を伝{つた}える。" },
         { icon: "home", text: "年賀状{ねんがじょう}や暑中{しょちゅう}見{み}まいを書{か}く。" },
         { icon: "parent", text: "遠{とお}くの家族{かぞく}に、近{きん}きょうを知{し}らせる。" },
       ],
@@ -436,7 +436,7 @@ const units: Unit[] = [
     home: "知らない熟語に出会ったら、1字ずつの意味から推測する習慣をつけると語彙が広がります。",
     wake: {
       scenes: [
-        { icon: "book", text: "知{し}らない熟語{じゅくご}の意味{いみ}を、1字{じ}ずつから考{かんが}える。" },
+        { photo: "/manabi/photo/wake-kokugo4-jukugo-1.webp", icon: "book", text: "知{し}らない熟語{じゅくご}の意味{いみ}を、1字{じ}ずつから考{かんが}える。" },
         { icon: "home", text: "ニュースのむずかしい言葉{ことば}を、組{く}み立{た}てから読{よ}む。" },
         { icon: "notebook", text: "作文{さくぶん}で、熟語{じゅくご}を使{つか}ってひきしまった文{ぶん}を書{か}く。" },
       ],
@@ -484,7 +484,7 @@ const units: Unit[] = [
     home: "意見を「分類する」「目的に照らす」経験は、話し合いの質を高めます。",
     wake: {
       scenes: [
-        { icon: "school", text: "学級会{がっきゅうかい}で、たくさんの意見{いけん}を整理{せいり}する。" },
+        { photo: "/manabi/photo/wake-kokugo4-matomeru-hanashiai-1.webp", icon: "school", text: "学級会{がっきゅうかい}で、たくさんの意見{いけん}を整理{せいり}する。" },
         { icon: "home", text: "家族{かぞく}の計画{けいかく}を話{はな}し合{あ}って決{き}める。" },
         { icon: "school", text: "会社{かいしゃ}や市{し}の会議{かいぎ}でも、意見{いけん}を整理{せいり}して決{き}める。" },
       ],

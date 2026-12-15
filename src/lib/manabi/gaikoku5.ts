@@ -56,7 +56,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "新{あたら}しいALTの先生{せんせい}に自己{じこ}紹介{しょうかい}する。" },
+        { photo: "/manabi/photo/wake-gaikoku5-my-name-1.webp", icon: "school", text: "新{あたら}しいALTの先生{せんせい}に自己{じこ}紹介{しょうかい}する。" },
         { icon: "star", text: "外国{がいこく}の友{とも}だちと、名前{なまえ}のつづりを教{おし}え合{あ}う。" },
         { icon: "home", text: "外国{がいこく}から来{き}た人{ひと}に、名前{なまえ}を伝{つた}える。" },
       ],
@@ -106,7 +106,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "star", text: "外国{がいこく}の友{とも}だちに、たんじょう日{にち}カードを書{か}く。" },
+        { photo: "/manabi/photo/wake-gaikoku5-birthday-1.webp", icon: "star", text: "外国{がいこく}の友{とも}だちに、たんじょう日{にち}カードを書{か}く。" },
         { icon: "school", text: "学級{がっきゅう}のたんじょう日{にち}カレンダーを作{つく}る。" },
         { icon: "home", text: "家族{かぞく}のお祝{いわ}いの日{ひ}を英語{えいご}で言{い}う。" },
       ],
@@ -154,7 +154,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "run", text: "クラブで、得意{とくい}なことを伝{つた}える。" },
+        { photo: "/manabi/photo/wake-gaikoku5-i-can-1.webp", icon: "run", text: "クラブで、得意{とくい}なことを伝{つた}える。" },
         { icon: "star", text: "友{とも}だちのよいところを、みんなにしょうかいする。" },
         { icon: "school", text: "外国{がいこく}の学校{がっこう}の子{こ}と、できることを伝{つた}え合{あ}う。" },
       ],
@@ -204,7 +204,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "car", text: "日野原{ひのはら}に来{き}た観光客{かんこうきゃく}に道{みち}を教{おし}える。" },
+        { photo: "/manabi/photo/wake-gaikoku5-where-is-1.webp", icon: "car", text: "日野原{ひのはら}に来{き}た観光客{かんこうきゃく}に道{みち}を教{おし}える。" },
         { icon: "star", text: "外国旅行{がいこくりょこう}で、地図{ちず}を見{み}ながら道{みち}を聞{き}く。" },
         { icon: "school", text: "校内{こうない}を、英語{えいご}で案内{あんない}する。" },
       ],
@@ -250,7 +250,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "bento", text: "外国{がいこく}のレストランで注文{ちゅうもん}する。" },
+        { photo: "/manabi/photo/wake-gaikoku5-order-1.webp", icon: "bento", text: "外国{がいこく}のレストランで注文{ちゅうもん}する。" },
         { icon: "juice", text: "カフェで、飲{の}み物{もの}をたのむ。" },
         { icon: "coin10", text: "お店{みせ}で、値段{ねだん}を聞{き}いて買{か}い物{もの}をする。" },
       ],
@@ -297,7 +297,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "sun", text: "朝{あさ}の生活{せいかつ}を英語{えいご}でしょうかいする。" },
+        { photo: "/manabi/photo/wake-gaikoku5-daily-routine-1.webp", icon: "sun", text: "朝{あさ}の生活{せいかつ}を英語{えいご}でしょうかいする。" },
         { icon: "school", text: "外国{がいこく}の学校{がっこう}の1日{にち}と、くらべる。" },
         { icon: "home", text: "家族{かぞく}の1日{にち}の予定{よてい}を英語{えいご}で言{い}う。" },
       ],
@@ -344,7 +344,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "notebook", text: "ノートに、英語{えいご}の名前{なまえ}を書{か}く。" },
+        { photo: "/manabi/photo/wake-gaikoku5-writing-5-1.webp", icon: "notebook", text: "ノートに、英語{えいご}の名前{なまえ}を書{か}く。" },
         { icon: "star", text: "外国{がいこく}の友{とも}だちに、カードを書{か}く。" },
         { icon: "book", text: "絵本{えほん}の英語{えいご}を書{か}き写{うつ}す。" },
       ],
@@ -389,7 +389,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "star", text: "外国{がいこく}の観光客{かんこうきゃく}に、まちのよさを伝{つた}える。" },
+        { photo: "/manabi/photo/wake-gaikoku5-my-town-1.webp", icon: "star", text: "外国{がいこく}の観光客{かんこうきゃく}に、まちのよさを伝{つた}える。" },
         { icon: "school", text: "姉妹{しまい}校{こう}に、まちのしょうかいビデオを送{おく}る。" },
         { icon: "tree", text: "日野原{ひのはら}の自然{しぜん}を英語{えいご}で発信{はっしん}する。" },
       ],
