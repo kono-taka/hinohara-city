@@ -191,7 +191,7 @@ export default async function UnitPage({ params }: { params: Params }) {
               <p>{bun(wake.wow)}</p>
             </div>
             {zukan && (
-              <Link className="zk-link" href={`/manabi/zukan#${zukan}`}>
+              <Link className="zk-link" href={`/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`}>
                 <Illust name={zukan === "kusa" ? "leaf" : "bug"} size={40} />
                 <span>{bun(zukan === "kusa" ? "みぢかな 草{くさ}花{ばな}の ずかんを 見{み}る" : "みぢかな 虫{むし}の ずかんを 見{み}る")}</span>
               </Link>
