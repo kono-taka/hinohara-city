@@ -114,6 +114,11 @@ for (const f of files) {
   const { BAMEN } = await jiti.import("../src/lib/manabi/bamen.ts");
   for (const p of checkKaiwa(courses, HOOKS, WAKES, BAMEN))
     found.push({ level: "error", name: `会話の型: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
+  // はら先生の ヒント(src/lib/manabi/hints.ts): どの 問題にも、中身の ある ヒントが 出る
+  const { checkHints } = await jiti.import("../src/lib/manabi/hints.ts");
+  const { helpFigure, hintFor } = await jiti.import("../src/lib/manabi/scaffold.ts");
+  for (const p of checkHints(courses, BAMEN, (ex) => hintFor(ex, helpFigure(ex) ?? ex.fig)))
+    found.push({ level: "error", name: `ヒント: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
 }
 
 /* ---------- 4b. まなび:「どこで つかう?」の 場面は、わかった ことを つかう 場面にする(DS #wake) ---------- */

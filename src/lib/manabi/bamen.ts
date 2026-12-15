@@ -1,4 +1,5 @@
 import type { Bamen, Block, Exercise } from "./types";
+import { withHints } from "./hints";
 
 /*
  * ばめん(生活の 場面)。docs/manabi-hensan.md 4.7
@@ -40,7 +41,7 @@ export const MONOGATARI: Record<number, { title: string; intro: Block[]; lead: s
   },
 };
 
-export const BAMEN: Bamen[] = [
+const BAMEN_SRC: Bamen[] = [
   {
     slug: "isu",
     title: "いすが たりない",
@@ -935,6 +936,9 @@ export const BAMEN: Bamen[] = [
     home: "折り紙の輪かざりは、10こずつつなぐと「10のまとまりがいくつ」で数えられます。ご家庭の行事のかざりでも試してみてください。最後の問いは、ひとりひとりのちがいをどう扱うかです。そろえるよさも、ちがいを残すよさもあります。選んだ理由を聞いてあげてください。",
   },
 ];
+
+/** ばめんの 問題に はら先生の ヒント(hints.ts)を つける */
+export const BAMEN: Bamen[] = BAMEN_SRC.map((b) => withHints(`bamen/${b.slug}`, b));
 
 export const bamenOf = (grade: number) => BAMEN.filter((b) => b.grade === grade).sort((a, b) => a.term - b.term);
 export const findBamen = (slug: string) => BAMEN.find((b) => b.slug === slug);

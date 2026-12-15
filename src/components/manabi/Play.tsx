@@ -10,6 +10,7 @@ import { bun } from "./bun";
 import "./diagram.css";
 import { IllustAt, type IllustName } from "./Illust";
 import { ICON_NAME } from "./Figure";
+import { useStepPartDone } from "./stepPart";
 import Taishou from "./Taishou";
 import Nenshou from "./Nenshou";
 import Karada from "./Karada";
@@ -447,6 +448,7 @@ function KubaruPlay({ who, item, n }: { who: IllustName[]; item: IllustName; n: 
   const given = got.filter(Boolean).length;
   const left = n - given;
   const done = left === 0 || given === who.length;
+  useStepPartDone(done);
   const whoName = ICON_NAME[who[0]] && who.every((w) => w === who[0]) ? ICON_NAME[who[0]] : "どうぶつ";
   const itemName = ICON_NAME[item] ?? "もの";
   const give = (i: number) => { if (got[i] || left === 0) return; setGot((g) => g.map((v, j) => (j === i ? true : v))); };
