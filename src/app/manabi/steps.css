@@ -258,6 +258,10 @@
 @media (max-width: 400px) { .mx .pl-frame { grid-template-columns: repeat(5, 50px); grid-template-rows: repeat(2, 50px); } .mx .pl-cell i { width: 36px; height: 36px; } }
 @media (prefers-reduced-motion: reduce) { .mx .pl-cell i.pop { animation: none; } }
 /* 円を かく(CirclePlay) */
+.mx .pl-ts-fold, .mx .pl-ts-turn { transform-box: view-box; transition: transform 1200ms cubic-bezier(.45,.05,.3,1); }
+.mx .pl-ts-flap { transition: fill 500ms 700ms, fill-opacity 500ms 700ms, stroke 500ms 700ms; }
+.mx .pl-ts-pick.on { border-color: var(--mx-subj); background: var(--mx-subj-soft); color: var(--mx-subj-deep); }
+@media (prefers-reduced-motion: reduce) { .mx .pl-ts-fold, .mx .pl-ts-turn, .mx .pl-ts-flap { transition: none; } }
 .mx .pl-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pl-draw 900ms var(--mx-ease-out, ease-out) forwards; }
 @keyframes pl-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .mx .pl-draw { animation: none; stroke-dashoffset: 0; } }

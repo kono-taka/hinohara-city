@@ -163,6 +163,8 @@ export type PlayW =
   | { k: "break10"; n: number; minus: number }
   /** なかまに わけて ならべる: ばらばら → ならべる →(dots)○に かえる →(table)ひょうに する。who=1人1まいの こたえカード */
   | { k: "graph"; items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean }
+  /** 対称な 図形(6年): sen=2つに おる、ten=180° まわす、jiku=対称の 軸を 1本ずつ かく。shapes は えらべる 形(Taishou.tsx) */
+  | { k: "taishou"; mode: "sen" | "ten" | "jiku"; shapes?: ("nitouhen" | "heikou")[] }
   /* ---- 3つの力: お金 ---- */
   /**
    * お店の 図。shiire=しいれて うる 流れを 1つずつ 見る(品物と お金の 向き)、
