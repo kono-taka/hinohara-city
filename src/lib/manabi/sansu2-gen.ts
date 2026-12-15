@@ -125,12 +125,12 @@ const jikan: Maker = (r) => {
 };
 
 /* ---------- 計算の くふう ---------- */
-const kufuu: Maker = (r, lv) => {
+const kufuu: Maker = (r) => {
   switch (int(r, 0, 3)) {
     case 0: { const a = int(r, 12, 59), b = int(r, 1, 9); return eq(`${a} + (${b} + ${10 - b}) =`, a + 10); }
     case 1: { const a = int(r, 1, 9), b = int(r, 12, 48), x = 10 * int(r, 1, 3) + 10 - a; return eq(`${x} + ${b} + ${a} =`, x + b + a, { hint: `${x} + ${a} を 先{さき}に すると、きりの いい 数{かず}に なるよ。` }); }
-    case 2: { const a = int(r, 5, 9) * 10, b = int(r, 5, 9) * 10; return eq(`${a} + ${b} =`, a + b, { ...(lv === 1 ? { fig: { k: "tape" as const, rows: [{ parts: [{ len: a, text: `${a}` }, { len: b, text: `${b}` }] }], total: "?" } } : {}), hint: `10が ${a / 10}こと ${b / 10}こで 10が いくつ?` }); }
-    default: { const a = int(r, 11, 18) * 10, b = int(r, 3, 9) * 10; return eq(`${a} - ${b} =`, a - b, { ...(lv === 1 ? { fig: { k: "tape" as const, rows: [{ parts: [{ len: b, text: `${b}` }, { len: a - b, text: "?", q: true }] }], total: `${a}` } } : {}), hint: `10が ${a / 10}こから ${b / 10}こを ひこう。` }); }
+    case 2: { const a = int(r, 5, 9) * 10, b = int(r, 5, 9) * 10; return eq(`${a} + ${b} =`, a + b, { hint: `10が ${a / 10}こと ${b / 10}こで 10が いくつ?` }); }
+    default: { const a = int(r, 11, 18) * 10, b = int(r, 3, 9) * 10; return eq(`${a} - ${b} =`, a - b, { hint: `10が ${a / 10}こから ${b / 10}こを ひこう。` }); }
   }
 };
 
@@ -219,8 +219,11 @@ const shapes: Maker = (r) => {
   if (chance(r, 0.3)) {
     return pick(r, [eq("三角形{さんかくけい}の ちょう点{てん}は いくつ?", 3), eq("四角形{しかくけい}の へんは 何本{なんぼん}?", 4), eq("長方形{ちょうほうけい}の 直角{ちょっかく}は いくつ?", 4), eq("三角形{さんかくけい}の へんは 何本{なんぼん}?", 3)]);
   }
-  const items = shuffle(r, SH).slice(0, 3);
-  const target = pick(r, items);
+  // 答えが 2つに ならないように、同じ なかまに なる 形は 同じ 図に 入れない(正方形は 長方形の なかま)
+  const target = pick(r, SH);
+  const clash: Partial<Record<ShapeKind, ShapeKind[]>> = { sankaku: ["chokaku-sankaku"], shikaku: ["chouhoukei", "seihoukei"], chouhoukei: ["seihoukei"], seihoukei: ["chouhoukei"] };
+  const rest = shuffle(r, SH.filter((k) => k !== target && !(clash[target] ?? []).includes(k)));
+  const items = shuffle(r, [target, ...rest.slice(0, 2)]);
   return ch(`${NAME[target]}を タッチしよう`, NAME[target]!, items.map((k) => NAME[k]!), { fig: { k: "shapes", items } });
 };
 

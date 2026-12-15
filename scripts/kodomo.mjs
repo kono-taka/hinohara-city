@@ -205,7 +205,7 @@ const browser = await chromium.launch();
 const report = [];
 let k = 0;
 async function worker() {
-  const ctx = await browser.newContext({ viewport: { width: W, height: 844 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+  const ctx = await browser.newContext({ viewport: { width: W, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, reducedMotion: "reduce" });
   const page = await ctx.newPage();
   while (k < targets.length) {
     const t = targets[k++];

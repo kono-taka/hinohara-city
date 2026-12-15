@@ -210,7 +210,9 @@
 
 /* 2年生からの 図: 表 */
 .mx .mn-ftable { border-collapse: collapse; font-size: 17px; background: #fff; }
-.mx .mn-ftable th, .mx .mn-ftable td { border: 2px solid var(--mx-ink); padding: 6px 14px; text-align: center; }
+.mx .mn-ftable { max-width: 100%; }
+.mx .mn-ftable th, .mx .mn-ftable td { border: 2px solid var(--mx-ink); padding: 6px clamp(4px, 2vw, 14px); text-align: center; }
+@media (max-width: 480px) { .mx .mn-ftable { font-size: 15px; } }
 .mx .mn-ftable th { background: var(--mx-subj-soft); font-weight: 900; }
 
 /* ---------- さわって ためす 図(Play) ---------- */

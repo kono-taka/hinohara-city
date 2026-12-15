@@ -102,15 +102,15 @@ function TaisekiTsumiki({ caption }: { caption?: string }) {
   const a = s * 0.866;
   const b = s * 0.5;
   const ox = 120;
-  const oy = 70;
+  const oy = 92;
   const P = (x: number, y: number, z: number) => [ox + (x - y) * a, oy + (x + y) * b - z * s];
   const top = P(1.5, 1, 2);
   const low = P(3, 1, 0.5);
   return (
-    <Pict w={340} h={190} label="積み木の箱。3こ・2このならびが、上と下の2だん。上のだんは6こ、下のだんも6こ。" caption={caption}>
+    <Pict w={340} h={205} label="積み木の箱。3こ・2このならびが、上と下の2だん。上のだんは6こ、下のだんも6こ。" caption={caption}>
       <Cubes w={3} d={2} h={2} s={s} ox={ox} oy={oy} colors={[SKY, YELLOW]} />
-      <Tag x={218} y={50} to={[top[0] + 6, top[1]]} hi>うえの だん 6こ</Tag>
-      <Tag x={218} y={150} to={[low[0] + 4, low[1] + 4]}>したの だん 6こ</Tag>
+      <Tag size={16} x={218} y={50} to={[top[0] + 6, top[1]]} hi>うえの だん 6こ</Tag>
+      <Tag size={17} x={218} y={150} to={[low[0] + 4, low[1] + 4]}>したの だん 6こ</Tag>
     </Pict>
   );
 }
@@ -118,19 +118,19 @@ function TaisekiTsumiki({ caption }: { caption?: string }) {
 function Taiseki1cm3({ caption }: { caption?: string }) {
   const s = 72;
   const a = s * 0.866;
-  const ox = 110;
-  const oy = 56;
+  const ox = 130;
+  const oy = 90;
   const P = (x: number, y: number, z: number) => [ox + (x - y) * a, oy + (x + y) * s * 0.5 - z * s];
   const r = P(1, 0.5, 0);
   const l = P(0.5, 1, 0);
   const v = P(0, 1, 0.5);
   return (
-    <Pict w={340} h={190} label="1辺が1cmの立方体。1cm³の大きさ。" caption={caption}>
+    <Pict w={340} h={200} label="1辺が1cmの立方体。1cm³の大きさ。" caption={caption}>
       <Cubes w={1} d={1} h={1} s={s} ox={ox} oy={oy} colors={[YELLOW]} />
-      <Tag x={r[0] + 40} y={r[1] + 20} to={[r[0], r[1]]}>1cm</Tag>
-      <Tag x={l[0] - 8} y={l[1] + 30} to={[l[0], l[1]]} anchor="end">1cm</Tag>
-      <Tag x={v[0] - 12} y={v[1] + 4} to={[v[0], v[1]]} anchor="end">1cm</Tag>
-      <T x={250} y={60} color={RED} size={20}>1cm³</T>
+      <Tag size={19} x={r[0] + 22} y={r[1] + 22} to={[r[0], r[1]]}>1cm</Tag>
+      <Tag size={19} x={l[0] - 8} y={l[1] + 30} to={[l[0], l[1]]} anchor="end">1cm</Tag>
+      <Tag size={19} x={v[0] - 12} y={v[1] + 4} to={[v[0], v[1]]} anchor="end">1cm</Tag>
+      <T x={262} y={60} color={RED} size={20}>1cm³</T>
     </Pict>
   );
 }
@@ -139,8 +139,8 @@ function TaisekiDan({ caption }: { caption?: string }) {
   const s = 24;
   const a = s * 0.866;
   const b = s * 0.5;
-  const ox = 90;
-  const oy = 60;
+  const ox = 110;
+  const oy = 138;
   const P = (x: number, y: number, z: number) => [ox + (x - y) * a, oy + (x + y) * b - z * s];
   const baseC = P(2, 2.2, 0.5);
   const hh = P(4, 3, 5);
@@ -149,6 +149,9 @@ function TaisekiDan({ caption }: { caption?: string }) {
       <Cubes w={4} d={3} h={5} s={s} ox={ox} oy={oy} colors={[YELLOW, PALE_B, PALE_B, PALE_B, PALE_B]} />
       <Tag x={210} y={196} to={[baseC[0] + 10, baseC[1] + 22]} hi>1だんに 3×4=12こ</Tag>
       <Tag x={228} y={90} to={[hh[0] + 4, hh[1] + 30]}>5だん</Tag>
+      {[1, 2, 3, 4, 5].map((k) => (
+        <T key={k} x={P(0, 3, k - 0.5)[0] - 8} y={P(0, 3, k - 0.5)[1] + 6} anchor="end" size={16}>{String(k)}</T>
+      ))}
     </Pict>
   );
 }
@@ -157,7 +160,7 @@ function Taiseki1m3({ caption }: { caption?: string }) {
   const s = 100;
   const a = s * 0.866;
   const ox = 150;
-  const oy = 70;
+  const oy = 110;
   const P = (x: number, y: number, z: number) => [ox + (x - y) * a, oy + (x + y) * s * 0.5 - z * s];
   const r = P(1, 0.5, 0);
   const l = P(0.5, 1, 0);
@@ -165,10 +168,23 @@ function Taiseki1m3({ caption }: { caption?: string }) {
   return (
     <Pict w={340} h={250} label="1辺が1m(100cm)の立方体。これが1m³。1だんに100×100こ、100だん。" caption={caption}>
       <Cubes w={1} d={1} h={1} s={s} ox={ox} oy={oy} colors={[PALE_B]} />
-      <Tag x={r[0] + 20} y={r[1] + 28} to={[r[0], r[1]]}>1m</Tag>
-      <Tag x={l[0] - 10} y={l[1] + 40} to={[l[0], l[1]]} anchor="end">1m</Tag>
-      <Tag x={v[0] - 12} y={v[1]} to={[v[0], v[1]]} anchor="end">1m</Tag>
-      <T x={170} y={232} anchor="middle" size={16}>1m=100cm。1だんに 100×100こ</T>
+      {Array.from({ length: 9 }, (_, i) => {
+        const t = (i + 1) / 10;
+        const p1 = P(t, 0, 1);
+        const p2 = P(t, 1, 1);
+        const q1 = P(0, t, 1);
+        const q2 = P(1, t, 1);
+        return (
+          <g key={i} stroke={INK} strokeWidth={0.8} opacity={0.5}>
+            <line x1={p1[0]} y1={p1[1]} x2={p2[0]} y2={p2[1]} />
+            <line x1={q1[0]} y1={q1[1]} x2={q2[0]} y2={q2[1]} />
+          </g>
+        );
+      })}
+      <Tag size={19} x={r[0] + 20} y={r[1] + 28} to={[r[0], r[1]]}>1m</Tag>
+      <Tag size={19} x={l[0] - 10} y={l[1] + 40} to={[l[0], l[1]]} anchor="end">1m</Tag>
+      <Tag size={19} x={v[0] - 12} y={v[1]} to={[v[0], v[1]]} anchor="end">1m</Tag>
+      <T x={170} y={244} anchor="middle" size={16}>1m=100cm。上の面は 100×100こ</T>
     </Pict>
   );
 }
@@ -177,7 +193,7 @@ function Taiseki1L({ caption }: { caption?: string }) {
   const s = 80;
   const a = s * 0.866;
   const ox = 135;
-  const oy = 62;
+  const oy = 96;
   const P = (x: number, y: number, z: number) => [ox + (x - y) * a, oy + (x + y) * s * 0.5 - z * s];
   const r = P(1, 0.5, 0);
   const l = P(0.5, 1, 0);
@@ -185,13 +201,44 @@ function Taiseki1L({ caption }: { caption?: string }) {
   return (
     <Pict w={340} h={230} label="1辺が10cmの立方体の入れもの。10×10×10=1000cm³。水がいっぱいで、ちょうど1L。" caption={caption}>
       <Cubes w={1} d={1} h={1} s={s} ox={ox} oy={oy} colors={[WATER]} />
-      <Tag x={r[0] + 24} y={r[1] + 24} to={[r[0], r[1]]}>10cm</Tag>
-      <Tag x={l[0] - 10} y={l[1] + 34} to={[l[0], l[1]]} anchor="end">10cm</Tag>
-      <Tag x={v[0] - 12} y={v[1]} to={[v[0], v[1]]} anchor="end">10cm</Tag>
+      <Tag size={19} x={r[0] + 24} y={r[1] + 24} to={[r[0], r[1]]}>10cm</Tag>
+      <Tag size={19} x={l[0] - 10} y={l[1] + 34} to={[l[0], l[1]]} anchor="end">10cm</Tag>
+      <Tag size={19} x={v[0] - 12} y={v[1]} to={[v[0], v[1]]} anchor="end">10cm</Tag>
       <T x={246} y={80} color={RED} size={22}>1L</T>
       <T x={246} y={106} size={16}>みずが</T>
       <T x={246} y={128} size={16}>いっぱい</T>
       <T x={170} y={212} anchor="middle" size={17}>10×10×10=1000cm³</T>
+    </Pict>
+  );
+}
+
+function TaisekiHako({ caption }: { caption?: string }) {
+  const s = 22;
+  const a = s * 0.866;
+  return (
+    <Pict w={340} h={245} label="形のちがう2つの箱。箱あは たて3cm・よこ4cm・高さ2cmでひらべったい。箱いは たて2cm・よこ2cm・高さ5cmで細長い。" caption={caption}>
+      <T x={170} y={22} anchor="middle" size={16}>どちらが おおきい?</T>
+      <Cubes w={4} d={3} h={2} s={s} ox={20 + 3 * a} oy={125} colors={[SKY]} />
+      <Cubes w={2} d={2} h={5} s={s} ox={200 + 2 * a} oy={150} colors={[YELLOW]} />
+      <T x={92} y={232} anchor="middle" size={22}>あ</T>
+      <T x={238} y={232} anchor="middle" size={22}>い</T>
+    </Pict>
+  );
+}
+
+function TaisekiMasuTsumiki({ caption }: { caption?: string }) {
+  const s = 24;
+  const a = s * 0.866;
+  return (
+    <Pict w={340} h={190} label="面積は、1cm²のますが4こ分。体積は、1cm³の積み木が4こ分。" caption={caption}>
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={26 + (i % 2) * 40} y={50 + Math.floor(i / 2) * 40} width={40} height={40} fill={PALE_Y} stroke={INK} strokeWidth={2} />
+      ))}
+      <T x={66} y={28} anchor="middle" size={16}>めんせき</T>
+      <T x={66} y={150} anchor="middle" size={16}>ますの 4こぶん</T>
+      <Cubes w={2} d={2} h={1} s={s} ox={250} oy={70} colors={[YELLOW]} />
+      <T x={250} y={28} anchor="middle" size={16}>たいせき</T>
+      <T x={250} y={150} anchor="middle" size={16}>つみきの 4こぶん</T>
     </Pict>
   );
 }
@@ -228,7 +275,7 @@ function Row({ s, end, y, color = INK, size = 30 }: { s: string; end: number; y:
 function KakezanHissan({ caption }: { caption?: string }) {
   const end = 190;
   return (
-    <Pict w={340} h={275} label="2.4×1.3の筆算。小数点をないものとして24×13=312。小数点の右の数字は1こと1こで2こ。答えの右から2つめに小数点をうつと3.12。" caption={caption}>
+    <Pict w={340} h={275} label="2.4×1.3の筆算。小数点をないものとして24×13=312。小数点の右の数字は1こと1こで2こ。答えの右から2けた(12)の左に小数点をうつと3.12。" caption={caption}>
       <rect x={end - 18} y={14} width={18} height={36} fill={BLUE} opacity={0.25} />
       <rect x={end - 18} y={52} width={18} height={36} fill={BLUE} opacity={0.25} />
       <rect x={end - 36} y={190} width={36} height={36} fill={RED} opacity={0.25} />
@@ -242,8 +289,8 @@ function KakezanHissan({ caption }: { caption?: string }) {
       <T x={208} y={40} color={BLUE}>点の右は 1こ</T>
       <T x={208} y={78} color={BLUE}>点の右は 1こ</T>
       <T x={208} y={206} color={RED}>あわせて 2こ</T>
-      <T x={208} y={228} color={RED}>右から 2つめ</T>
-      <T x={170} y={262} anchor="middle" size={16}>24×13=312 の 右から 2つめに 点</T>
+      <T x={208} y={228} color={RED}>その 左に 点</T>
+      <T x={170} y={262} anchor="middle" size={16}>312の 右から 2けた(12)の 左に 点</T>
     </Pict>
   );
 }
@@ -251,7 +298,7 @@ function KakezanHissan({ caption }: { caption?: string }) {
 function KakezanHissan0({ caption }: { caption?: string }) {
   const end = 190;
   return (
-    <Pict w={340} h={230} label="0.7×0.2の筆算。7×2=14。小数点の右は1こと1こで2こ。答えの右から2つめに点をうつと数字が足りないので、点の前に0を書いて0.14。" caption={caption}>
+    <Pict w={340} h={230} label="0.7×0.2の筆算。7×2=14。小数点の右は1こと1こで2こ。答えの右から2けたの左に点をうつと数字が足りないので、点の前に0を書いて0.14。" caption={caption}>
       <rect x={end - 18} y={14} width={18} height={36} fill={BLUE} opacity={0.25} />
       <rect x={end - 18} y={52} width={18} height={36} fill={BLUE} opacity={0.25} />
       <Row s="0.7" end={end} y={42} />
@@ -265,7 +312,7 @@ function KakezanHissan0({ caption }: { caption?: string }) {
       <T x={208} y={78} color={BLUE}>点の右は 1こ</T>
       <T x={208} y={166} color={RED}>前に 0を</T>
       <T x={208} y={188} color={RED}>書く</T>
-      <T x={170} y={218} anchor="middle" size={16}>右から 2つめに 点。足りない所は 0</T>
+      <T x={170} y={218} anchor="middle" size={16}>右から 2けたの 左に 点。足りない所は 0</T>
     </Pict>
   );
 }
@@ -326,6 +373,50 @@ function WarizanHissan({ caption }: { caption?: string }) {
         rows={[{ s: "24", end: 1, line: true }, { s: "48", end: 3 }, { s: "48", end: 3, line: true }, { s: "0", end: 3 }]}
         notes={["商の点は、", "わられる数の", "点の真上"]}
       />
+    </Pict>
+  );
+}
+
+function WarizanAmari({ caption }: { caption?: string }) {
+  const x0 = 110;
+  const cw = 18;
+  const col = (c: number) => x0 + c * cw;
+  return (
+    <Pict w={340} h={330} label="7.4÷1.8の筆算。点をうつして74÷18。商は4で、のこりは2。あまりの小数点は、もとの7.4の点の真下にそろえるので、あまりは0.2。" caption={caption}>
+      <Div
+        top={["7.4÷1.8 の点を うつして", "74÷18。商は4。"]}
+        divisor="18"
+        dividend="74"
+        quo={{ col: 1, s: "4" }}
+        rows={[{ s: "72", end: 1, line: true }, { s: "2", end: 1 }]}
+        notes={[]}
+      />
+      <circle cx={col(1)} cy={134} r={4} fill={RED} />
+      <T x={col(2) + 24} y={134} color={RED} size={16}>7.4の もとの点</T>
+      <line x1={col(1)} y1={140} x2={col(1)} y2={208} stroke={RED} strokeWidth={2} strokeDasharray="4 3" />
+      <circle cx={col(1)} cy={208} r={4} fill={RED} />
+      <Row s="0" end={col(1) - 8} y={214} color={RED} />
+      <T x={col(2) + 24} y={218} color={RED} size={16}>あまりは 0.2</T>
+      <T x={170} y={290} anchor="middle" size={16}>あまりの点は、もとの点の まっすぐ下</T>
+    </Pict>
+  );
+}
+
+function WarizanTen({ caption }: { caption?: string }) {
+  const x0 = 120;
+  const cw = 18;
+  return (
+    <Pict w={340} h={170} label="2.88÷0.8の筆算。わる数の0.8の点を右へ1つうつして8、わられる数の2.88の点も右へ1つうつして28.8。" caption={caption}>
+      <T x={14} y={22} size={16}>うつす まえ</T>
+      <path d={`M${x0 - 6} 80L${x0 - 6} 44Q${x0 - 6} 40 ${x0 - 2} 40H${x0 + 4 * cw + 6}`} fill="none" stroke={INK} strokeWidth={2} />
+      <Row s="0.8" end={x0 - 14} y={80} />
+      <Row s="2.88" end={x0 + 4 * cw} y={74} />
+      <T x={x0 - 41} y={50} anchor="middle" color={RED} size={22}>×</T>
+      <T x={x0 + 27} y={32} anchor="middle" color={RED} size={22}>×</T>
+      <T x={14} y={120} size={16}>うつした あと</T>
+      <Row s="8" end={x0 - 14} y={156} />
+      <Row s="28.8" end={x0 + 4 * cw} y={150} />
+      <T x={x0 + 4 * cw + 14} y={150} color={RED} size={16}>点は 右へ 1つ</T>
     </Pict>
   );
 }
@@ -397,31 +488,34 @@ function GoudouKaki1({ caption }: { caption?: string }) {
 }
 
 function GoudouKaki2({ caption }: { caption?: string }) {
-  const panel = (x0: number, step: number) => {
-    const base: number[][] = [[x0, 150], [x0 + 72, 150]];
-    const ray = [x0 + 48, 150 - 83.1];
-    return (
-      <g key={step}>
-        <line x1={base[0][0]} y1={150} x2={base[1][0]} y2={150} stroke={RED} strokeWidth={4} />
-        {step >= 2 && <line x1={x0} y1={150} x2={x0 + 60} y2={150 - 104} stroke={BLUE} strokeWidth={step === 2 ? 3 : 4} strokeDasharray={step === 2 ? "5 3" : undefined} />}
-        {step >= 2 && <path d={`M${x0 + 28} 150A28 28 0 0 0 ${x0 + 14} ${150 - 24.2}`} fill="none" stroke={ORANGE} strokeWidth={3} />}
-        {step === 3 && <line x1={x0 + 72} y1={150} x2={ray[0]} y2={ray[1]} stroke={GREEN} strokeWidth={4} />}
-        {step === 3 && <polygon points={pts([[x0, 150], [x0 + 72, 150], ray])} fill={PALE_B} opacity={0.6} />}
-        {step === 3 && <circle cx={ray[0]} cy={ray[1]} r={4} fill={RED} />}
-      </g>
-    );
-  };
+  /* 4コマ: 1 3cmの へん / 2 60°の せん / 3 4cmの てん / 4 むすぶ。1cm = 22 */
+  const U = 22;
+  const x0s = [12, 102, 192, 282];
+  const ex = U * 4 * Math.cos(Math.PI / 3);
+  const ey = U * 4 * Math.sin(Math.PI / 3);
   return (
-    <Pict w={340} h={215} label="辺3cmと辺4cm、その間の角60°の三角形のかき方。1: 3cmの辺をひく。2: 分度器で60°の線をひく。3: その線に4cmをはかって点をうつし、むすぶ。" caption={caption}>
-      {panel(15, 1)}
-      {panel(125, 2)}
-      {panel(235, 3)}
-      <T x={51} y={138} anchor="middle" color={RED} size={18}>3cm</T>
-      <T x={166} y={124} anchor="start" color={INK} size={18}>60°</T>
-      <T x={292} y={104} anchor="start" color={BLUE} size={18}>4cm</T>
-      <T x={51} y={190} anchor="middle" size={16}>1 3cmの へん</T>
-      <T x={161} y={190} anchor="middle" size={16}>2 60°の せん</T>
-      <T x={271} y={190} anchor="middle" size={16}>3 むすぶ</T>
+    <Pict w={360} h={232} label="辺3cmと辺4cm、その間の角60°の三角形のかき方。1: 3cmの辺をひく。2: 分度器で60°の線をひく。3: その線に4cmをはかって点をうつ。4: 点どうしをむすぶ。" caption={caption}>
+      {x0s.map((x0, k) => {
+        const step = k + 1;
+        return (
+          <g key={step}>
+            {step === 4 && <polygon points={pts([[x0, 150], [x0 + U * 3, 150], [x0 + ex, 150 - ey]])} fill={PALE_B} opacity={0.7} />}
+            <line x1={x0} y1={150} x2={x0 + U * 3} y2={150} stroke={RED} strokeWidth={4} />
+            {step >= 2 && <line x1={x0} y1={150} x2={step === 2 ? x0 + ex * 1.2 : x0 + ex} y2={step === 2 ? 150 - ey * 1.2 : 150 - ey} stroke={BLUE} strokeWidth={step === 2 ? 3 : 4} strokeDasharray={step === 2 ? "5 3" : undefined} />}
+            {step >= 2 && <path d={`M${x0 + 24} 150A24 24 0 0 0 ${x0 + 12} ${150 - 20.8}`} fill="none" stroke={ORANGE} strokeWidth={3} />}
+            {step >= 3 && <circle cx={x0 + ex} cy={150 - ey} r={4.5} fill={RED} />}
+            {step === 4 && <line x1={x0 + U * 3} y1={150} x2={x0 + ex} y2={150 - ey} stroke={GREEN} strokeWidth={4} />}
+            <T x={x0 + 33} y={196} anchor="middle" size={20}>{String(step)}</T>
+          </g>
+        );
+      })}
+      <T x={45} y={174} anchor="middle" color={RED} size={18}>3cm</T>
+      <T x={142} y={140} anchor="start" color={INK} size={18}>60°</T>
+      <T x={240} y={112} anchor="start" color={BLUE} size={18}>4cm</T>
+      <T x={45} y={218} anchor="middle" size={16}>3cmの へん</T>
+      <T x={135} y={218} anchor="middle" size={16}>60°の せん</T>
+      <T x={225} y={218} anchor="middle" size={16}>4cmの てん</T>
+      <T x={315} y={218} anchor="middle" size={16}>むすぶ</T>
     </Pict>
   );
 }
@@ -524,14 +618,14 @@ function KakuKiru({ caption }: { caption?: string }) {
 function KakuIroiro({ caption }: { caption?: string }) {
   const cols: { a: number; b: number; cx: number }[] = [
     { a: 40, b: 40, cx: 57 },
-    { a: 90, b: 60, cx: 170 },
+    { a: 90, b: 45, cx: 170 },
     { a: 70, b: 60, cx: 283 },
   ];
   return (
     <Pict w={340} h={215} label="細長い三角形、直角のある三角形、ふつうの三角形。どれも、3つの角を1つの点に集めると一直線になる。" caption={caption}>
       {cols.map(({ a, b, cx }) => {
         const c = 180 - a - b;
-        const t = triPts(a, b, 80, cx - 40, 84);
+        const t = triPts(a, b, 80, cx - 40, 98);
         return (
           <g key={cx}>
             <polygon points={pts([t.A, t.B, t.C])} fill="#fff" stroke={INK} strokeWidth={2} />
@@ -559,8 +653,14 @@ function KakuShikaku({ caption }: { caption?: string }) {
     <Pict w={340} h={225} label="四角形に対角線を1本ひくと、三角形が2つできる。三角形の角の和は180°ずつなので、四角形は180°+180°=360°。" caption={caption}>
       <polygon points={pts([A, B, C])} fill={PALE_B} stroke={INK} strokeWidth={2} />
       <polygon points={pts([A, C, D])} fill={PALE_Y} stroke={INK} strokeWidth={2} />
-      <T x={170} y={140} anchor="middle" size={18}>180°</T>
-      <T x={125} y={88} anchor="middle" size={18}>180°</T>
+      <Sector v={A} a={B} b={C} r={22} fill={ORANGE} />
+      <Sector v={B} a={A} b={C} r={22} fill={VIOLET} />
+      <Sector v={C} a={A} b={B} r={18} fill={PINK} />
+      <Sector v={A} a={C} b={D} r={22} fill={ORANGE} />
+      <Sector v={C} a={A} b={D} r={18} fill={VIOLET} />
+      <Sector v={D} a={A} b={C} r={22} fill={PINK} />
+      <T x={150} y={150} anchor="middle" size={18}>3つで 180°</T>
+      <T x={155} y={96} anchor="middle" size={18}>3つで 180°</T>
       <T x={170} y={212} anchor="middle" size={18}>180°+180°=360°</T>
     </Pict>
   );
@@ -599,14 +699,14 @@ function SeisuYakusu12({ caption }: { caption?: string }) {
     </g>
   );
   return (
-    <Pict w={340} h={215} label="12このならべ方。1×12、2×6、3×4。どのならべ方も、ならびの数が12の約数。" caption={caption}>
-      {grid(1, 12, 14, 8, BLUE, "a")}
-      {grid(2, 6, 14, 52, GREEN, "b")}
-      {grid(3, 4, 14, 124, ORANGE, "c")}
-      <T x={170} y={32} color={INK}>1×12</T>
-      <T x={170} y={96} color={INK}>2×6</T>
-      <T x={170} y={172} color={INK}>3×4</T>
-      <T x={170} y={206} size={16}>どれも 12こ</T>
+    <Pict w={340} h={282} label="12このならべ方。1×12、2×6、3×4。どのならべ方も、ならびの数が12の約数。" caption={caption}>
+      <T x={14} y={22} color={INK} size={20}>1×12</T>
+      {grid(1, 12, 14, 28, BLUE, "a")}
+      <T x={14} y={84} color={INK} size={20}>2×6</T>
+      {grid(2, 6, 14, 90, GREEN, "b")}
+      <T x={14} y={164} color={INK} size={20}>3×4</T>
+      {grid(3, 4, 14, 170, ORANGE, "c")}
+      <T x={170} y={268} anchor="middle" size={16}>どれも 12こ</T>
     </Pict>
   );
 }
@@ -621,7 +721,9 @@ function SeisuCard({ caption }: { caption?: string }) {
       {Array.from({ length: 6 }, (_, i) => (
         <rect key={i} x={x0 + (i % 2) * cw} y={y0 + Math.floor(i / 2) * ch} width={cw} height={ch} fill={(i + Math.floor(i / 2)) % 2 ? PALE_Y : PALE_B} stroke={INK} strokeWidth={2} />
       ))}
-      <T x={x0 + cw / 2} y={y0 + 32} anchor="middle">6cm×4cm</T>
+      <T x={x0 + cw / 2} y={y0 + 33} anchor="middle" size={16}>カード1まい</T>
+      <T x={x0 + cw * 2 + 8} y={y0 + 20} size={16} color={BLUE}>よこ 6cm</T>
+      <T x={x0 + cw * 2 + 8} y={y0 + 42} size={16} color={GREEN}>たて 4cm</T>
       <T x={208} y={80}>たて 4cm×3まい</T>
       <T x={208} y={104} color={RED}>=12cm</T>
       <T x={20} y={214} size={16}>よこ 6cm×2まい=12cm</T>
@@ -695,6 +797,36 @@ function TanHeya({ caption }: { caption?: string }) {
   );
 }
 
+function TanNarasu({ caption }: { caption?: string }) {
+  const cell = 48;
+  const x0 = 16;
+  const y0 = 56;
+  const half = (cx: number, cy: number) => <path d={`M${cx} ${cy - 8}A8 8 0 0 0 ${cx} ${cy + 8}Z`} fill={BLUE} stroke={INK} strokeWidth={1} />;
+  return (
+    <Pict w={340} h={215} label="6m²のへやの9人を、1m²に同じ人数になるようにならした図。1ますに1.5人。2ますで3人。" caption={caption}>
+      <T x={170} y={28} anchor="middle" size={18}>6m²に 9人を ならす</T>
+      {Array.from({ length: 6 }, (_, i) => {
+        const cx = x0 + (i % 3) * cell;
+        const cy = y0 + Math.floor(i / 3) * cell;
+        return (
+          <g key={i}>
+            <rect x={cx} y={cy} width={cell} height={cell} fill={i % 2 === 0 ? PALE_Y : "#fff"} stroke={SOFT} strokeWidth={1.5} />
+            <circle cx={cx + 14} cy={cy + 24} r={8} fill={BLUE} stroke={INK} strokeWidth={1} />
+            {half(cx + 32, cy + 24)}
+          </g>
+        );
+      })}
+      <rect x={x0} y={y0} width={cell * 3} height={cell * 2} fill="none" stroke={INK} strokeWidth={3} />
+      <path d={`M${x0} ${y0 + cell * 2 + 8}v8h${cell * 2}v-8`} fill="none" stroke={RED} strokeWidth={2.5} />
+      <T x={x0 + cell} y={y0 + cell * 2 + 38} anchor="middle" size={17} color={RED}>2ますで 3人</T>
+      <T x={x0 + cell * 3 + 20} y={y0 + 30} size={17}>1ますに</T>
+      <T x={x0 + cell * 3 + 20} y={y0 + 54} size={17} color={BLUE}>1.5人</T>
+      <T x={x0 + cell * 3 + 20} y={y0 + 90} size={16} color={SOFT}>(半分の 人も</T>
+      <T x={x0 + cell * 3 + 20} y={y0 + 112} size={16} color={SOFT}>いるつもり)</T>
+    </Pict>
+  );
+}
+
 /* ---------- 面積 ---------- */
 
 function MensekiTakasa({ caption }: { caption?: string }) {
@@ -721,10 +853,10 @@ function MensekiHeikou({ caption }: { caption?: string }) {
       <polygon points={pts([[20, 140], [120, 140], [150, 60], [50, 60]])} fill={PALE_B} stroke={INK} strokeWidth={2} />
       <polygon points={pts([[20, 140], [50, 140], [50, 60]])} fill={YELLOW} stroke={INK} strokeWidth={2} />
       <line x1={50} y1={60} x2={50} y2={140} stroke={RED} strokeWidth={2.5} strokeDasharray="5 3" />
-      <T x={56} y={108} size={18}>たかさ</T>
+      <T x={56} y={108} size={18} color={RED}>たかさ</T>
       <rect x={230} y={60} width={100} height={80} fill={PALE_B} stroke={INK} strokeWidth={2} />
       <polygon points={pts([[300, 140], [330, 140], [330, 60]])} fill={YELLOW} stroke={INK} strokeWidth={2} />
-      <T x={236} y={108} size={18}>たかさ</T>
+      <T x={236} y={108} size={18} color={RED}>たかさ</T>
       <line x1={166} y1={100} x2={212} y2={100} stroke={BLUE} strokeWidth={4} />
       <path d="M212 100l-9 -6v12z" fill={BLUE} />
       <T x={189} y={86} anchor="middle" size={16}>うつす</T>
@@ -740,17 +872,17 @@ function MensekiSankaku({ caption }: { caption?: string }) {
   const C = [80, 60];
   const A2 = [180, 60];
   return (
-    <Pict w={340} h={225} label="同じ三角形を2つ、1つはさかさまにしてならべると、平行四辺形になる。三角形は、その平行四辺形の半分。" caption={caption}>
+    <Pict w={340} h={236} label="同じ三角形を2つ、1つはさかさまにしてならべると、平行四辺形になる。三角形は、その平行四辺形の半分。" caption={caption}>
       <polygon points={pts([A, B, A2, C])} fill="none" stroke={INK} strokeWidth={2} />
       <polygon points={pts([A, B, C])} fill={PALE_B} stroke={INK} strokeWidth={2} />
       <polygon points={pts([A2, C, B])} fill={YELLOW} opacity={0.75} stroke={INK} strokeWidth={2} />
       <line x1={80} y1={60} x2={80} y2={140} stroke={RED} strokeWidth={2.5} strokeDasharray="5 3" />
-      <T x={86} y={112} size={16}>たかさ</T>
+      <T x={86} y={112} size={16} color={RED}>たかさ</T>
       <T x={90} y={168} anchor="middle" size={16}>ていへん</T>
-      <rect x={22} y={186} width={16} height={16} fill={PALE_B} stroke={INK} strokeWidth={1.5} />
-      <T x={46} y={200} size={16}>もとの さんかくけい</T>
-      <rect x={190} y={186} width={16} height={16} fill={YELLOW} stroke={INK} strokeWidth={1.5} />
-      <T x={214} y={200} size={16}>さかさまの</T>
+      <rect x={22} y={184} width={16} height={16} fill={PALE_B} stroke={INK} strokeWidth={1.5} />
+      <T x={46} y={198} size={16}>もとの さんかくけい</T>
+      <rect x={22} y={208} width={16} height={16} fill={YELLOW} stroke={INK} strokeWidth={1.5} />
+      <T x={46} y={222} size={16}>さかさまに した さんかくけい</T>
     </Pict>
   );
 }
@@ -767,7 +899,7 @@ function MensekiDaikei2({ caption }: { caption?: string }) {
       <polygon points={pts([A, B, C, D])} fill={PALE_B} stroke={INK} strokeWidth={2} />
       <polygon points={pts([B, D2, A2, C])} fill={YELLOW} opacity={0.75} stroke={INK} strokeWidth={2} />
       <line x1={50} y1={70} x2={50} y2={140} stroke={RED} strokeWidth={2.5} strokeDasharray="5 3" />
-      <T x={56} y={112} size={16}>たかさ</T>
+      <T x={56} y={112} size={16} color={RED}>たかさ</T>
       <path d="M30 152V162H190V152" fill="none" stroke={INK} strokeWidth={2} />
       <T x={110} y={186} anchor="middle" size={16}>かてい+じょうてい</T>
       <T x={110} y={210} anchor="middle" size={16} color={RED}>ていへんが ながくなる</T>
@@ -776,24 +908,27 @@ function MensekiDaikei2({ caption }: { caption?: string }) {
 }
 
 function MensekiHishi({ caption }: { caption?: string }) {
-  const x0 = 70;
+  const x0 = 100;
   const y0 = 25;
-  const w = 180;
-  const h = 120;
+  const w = 170;
+  const h = 110;
   const t = [x0 + w / 2, y0];
   const r = [x0 + w, y0 + h / 2];
   const b = [x0 + w / 2, y0 + h];
   const l = [x0, y0 + h / 2];
   return (
-    <Pict w={320} h={215} label="ひし形のまわりに、点線の長方形をかく。長方形のたてとよこは、ひし形の2つの対角線の長さと同じ。外の4つの三角形は、中の4つの三角形と同じ大きさ。" caption={caption}>
+    <Pict w={340} h={236} label="ひし形のまわりに、点線の長方形をかく。長方形のたてとよこは、ひし形の2つの対角線の長さと同じ。外の4つの三角形は、中の4つの三角形と同じ大きさ。対角線の長さは、はしからはしまでの寸法線で書いた。" caption={caption}>
       <rect x={x0} y={y0} width={w} height={h} fill={PALE_Y} stroke={INK} strokeWidth={2} strokeDasharray="6 4" />
       <polygon points={pts([t, r, b, l])} fill={PALE_B} stroke={INK} strokeWidth={2.5} />
       <line x1={l[0]} y1={l[1]} x2={r[0]} y2={r[1]} stroke={RED} strokeWidth={2} strokeDasharray="4 3" />
       <line x1={t[0]} y1={t[1]} x2={b[0]} y2={b[1]} stroke={GREEN} strokeWidth={2} strokeDasharray="4 3" />
-      <T x={x0 + w / 2 + 28} y={y0 + h / 2 - 8} color={RED} size={16}>6cm</T>
-      <T x={x0 + w / 2 + 6} y={y0 + 34} color={GREEN} size={16}>4cm</T>
-      <T x={160} y={176} anchor="middle" size={16}>そとの さんかくけい4つは、</T>
-      <T x={160} y={198} anchor="middle" size={16}>ひしがたの なかの 4つと おなじ</T>
+      <path d={`M${x0} ${y0 + h + 10}v8h${w}v-8M${x0} ${y0 + h + 14}H${x0 + w}`} fill="none" stroke={RED} strokeWidth={2.5} />
+      <T x={x0 + w / 2} y={y0 + h + 40} anchor="middle" color={RED} size={18}>よこの たいかくせん 6cm</T>
+      <path d={`M${x0 - 10} ${y0}h-8v${h}h8M${x0 - 14} ${y0}V${y0 + h}`} fill="none" stroke={GREEN} strokeWidth={2.5} />
+      <T x={x0 - 26} y={y0 + h / 2 - 8} anchor="end" color={GREEN} size={18}>たての</T>
+      <T x={x0 - 26} y={y0 + h / 2 + 12} anchor="end" color={GREEN} size={18}>4cm</T>
+      <T x={170} y={204} anchor="middle" size={16}>そとの さんかくけい4つは、</T>
+      <T x={170} y={226} anchor="middle" size={16}>ひしがたの なかの 4つと おなじ</T>
     </Pict>
   );
 }
@@ -829,6 +964,28 @@ function SeiEnKaku({ caption }: { caption?: string }) {
   );
 }
 
+function SeiKado({ caption }: { caption?: string }) {
+  const cx = 110;
+  const cy = 108;
+  const r = 82;
+  const v = Array.from({ length: 5 }, (_, i) => [cx + r * Math.sin((2 * Math.PI * i) / 5), cy - r * Math.cos((2 * Math.PI * i) / 5)]);
+  return (
+    <Pict w={340} h={215} label="円に入った正五角形。かどの角は108°。中心のまわりの角は、360÷5=72°。ちがう角。" caption={caption}>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={SOFT} strokeWidth={1.5} />
+      <polygon points={pts(v)} fill={PALE_Y} stroke={INK} strokeWidth={2.5} />
+      {v.map((p, i) => (
+        <line key={i} x1={cx} y1={cy} x2={p[0]} y2={p[1]} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 3" />
+      ))}
+      <Sector v={[cx, cy]} a={v[0]} b={v[1]} r={28} fill={ORANGE} />
+      <Sector v={v[2]} a={v[1]} b={v[3]} r={26} fill={VIOLET} />
+      <Tag x={214} y={44} to={[cx + 12, cy - 18]} hi size={15}>ちゅうしんの かく</Tag>
+      <T x={214} y={66} size={20} color={RED}>72°</T>
+      <Tag x={214} y={150} to={[v[2][0] - 2, v[2][1] - 12]} size={16}>かどの かく</Tag>
+      <T x={214} y={172} size={20}>108°</T>
+    </Pict>
+  );
+}
+
 function SeiEnshuu({ caption }: { caption?: string }) {
   return (
     <Pict w={340} h={200} label="円。円のまわりの長さが円周、中心を通ってはしからはしまでの線が直径。" caption={caption}>
@@ -836,7 +993,8 @@ function SeiEnshuu({ caption }: { caption?: string }) {
       <line x1={40} y1={100} x2={180} y2={100} stroke={BLUE} strokeWidth={4} />
       <circle cx={110} cy={100} r={4} fill={INK} />
       <Tag x={215} y={50} to={[159, 51]} hi>えんしゅう</Tag>
-      <Tag x={215} y={128} to={[150, 100]}>ちょっけい</Tag>
+      <line x1={211} y1={123} x2={152} y2={102} stroke={INK} strokeWidth={1.6} />
+      <T x={215} y={134} size={15}>ちょっけい</T>
     </Pict>
   );
 }
@@ -873,28 +1031,64 @@ function KakuTeimen({ caption }: { caption?: string }) {
   const top = Array.from({ length: 6 }, (_, i) => v(i, yt));
   const bot = Array.from({ length: 6 }, (_, i) => v(i, yb));
   return (
-    <Pict w={340} h={200} label="六角柱。上と下の六角形が底面、まわりの長方形の面が側面。" caption={caption}>
+    <Pict w={340} h={210} label="六角柱。上と下の六角形が底面、まわりの長方形の面が側面。" caption={caption}>
       <polygon points={pts(bot)} fill={YELLOW} opacity={0.6} stroke={INK} strokeWidth={1.5} />
       {[0, 1, 2].map((i) => (
         <polygon key={i} points={pts([top[i], top[i + 1], bot[i + 1], bot[i]])} fill={PALE_B} stroke={INK} strokeWidth={2} />
       ))}
       <polygon points={pts(top)} fill={YELLOW} stroke={INK} strokeWidth={2} />
+      <polygon points={pts(bot)} fill={YELLOW} fillOpacity={0.4} stroke={INK} strokeWidth={1.8} strokeDasharray="5 4" />
       <Tag x={215} y={46} to={[cx + 10, yt]} hi>ていめん(うえ)</Tag>
-      <Tag x={215} y={106} to={[cx + 30, 98]}>そくめん</Tag>
-      <Tag x={215} y={170} to={[cx, yb + ry - 2]} hi>ていめん(した)</Tag>
+      <Tag x={215} y={106} to={[cx + 50, 90]}>そくめん</Tag>
+      <Tag x={215} y={170} to={[cx, yb + 2]} hi>ていめん(した)</Tag>
+      <T x={215} y={192} size={16}>(かくれて いる)</T>
+    </Pict>
+  );
+}
+
+function KakuHen({ caption }: { caption?: string }) {
+  const A = [50, 100];
+  const B = [170, 100];
+  const C = [120, 64];
+  const sh = 90;
+  const dn = (p: number[]) => [p[0], p[1] + sh];
+  const A2 = dn(A);
+  const B2 = dn(B);
+  const C2 = dn(C);
+  const ln = (p: number[], q2: number[], c: string, dash?: boolean) => <line x1={p[0]} y1={p[1]} x2={q2[0]} y2={q2[1]} stroke={c} strokeWidth={4} strokeDasharray={dash ? "6 4" : undefined} strokeLinecap="round" />;
+  return (
+    <Pict w={340} h={250} label="三角柱の辺を3色にぬり分けた図。上の底面の辺3本、下の底面の辺3本、たての辺3本。あわせて9本。頂点は上に3こ、下に3こで6こ。" caption={caption}>
+      {ln(A2, C2, BLUE, true)}
+      {ln(B2, C2, BLUE, true)}
+      {ln(C, C2, GREEN, true)}
+      {ln(A2, B2, BLUE)}
+      {ln(A, A2, GREEN)}
+      {ln(B, B2, GREEN)}
+      {ln(A, B, RED)}
+      {ln(B, C, RED)}
+      {ln(A, C, RED)}
+      {[A, B, C, A2, B2, C2].map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r={6} fill={i < 3 ? YELLOW : "#fff"} stroke={INK} strokeWidth={2} />
+      ))}
+      <T x={200} y={72} color={RED} size={18}>うえの へん 3本</T>
+      <T x={200} y={132} color={GREEN} size={18}>たての へん 3本</T>
+      <T x={200} y={192} color={BLUE} size={18}>したの へん 3本</T>
+      <T x={170} y={236} anchor="middle" size={18}>3+3+3=9本。ちょうてんは 上3+下3=6こ</T>
     </Pict>
   );
 }
 
 function EnTeimen({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={200} label="円柱。上と下の円が底面、まわりの曲がった面が側面。" caption={caption}>
+    <Pict w={340} h={210} label="円柱。上と下の円が底面、まわりの曲がった面が側面。" caption={caption}>
       <path d="M50 50V130A60 18 0 0 0 170 130V50Z" fill={PALE_B} stroke={INK} strokeWidth={2} />
       <ellipse cx={110} cy={50} rx={60} ry={18} fill={YELLOW} stroke={INK} strokeWidth={2} />
+      <ellipse cx={110} cy={130} rx={60} ry={18} fill={YELLOW} fillOpacity={0.4} stroke={INK} strokeWidth={1.8} strokeDasharray="5 4" />
       <Tag x={200} y={40} to={[130, 50]} hi>ていめん(うえ)</Tag>
       <Tag x={200} y={96} to={[150, 92]}>そくめん</Tag>
       <T x={200} y={118} size={16}>(まがった めん)</T>
-      <Tag x={200} y={176} to={[120, 146]} hi>ていめん(した)</Tag>
+      <Tag x={200} y={176} to={[120, 134]} hi>ていめん(した)</Tag>
+      <T x={200} y={196} size={16}>(かくれて いる)</T>
     </Pict>
   );
 }
@@ -904,17 +1098,19 @@ function EnTenkai({ caption }: { caption?: string }) {
     <Pict w={360} h={215} label="円柱の側面をたてに切り開くと長方形になる。長方形のよこの長さは底面の円周と同じ。" caption={caption}>
       <path d="M30 80V130A30 10 0 0 0 90 130V80Z" fill={PALE_B} stroke={INK} strokeWidth={2} />
       <ellipse cx={60} cy={80} rx={30} ry={10} fill={YELLOW} stroke={INK} strokeWidth={2} />
-      <line x1={90} y1={80} x2={90} y2={130} stroke={RED} strokeWidth={3} strokeDasharray="5 3" />
-      <line x1={104} y1={105} x2={136} y2={105} stroke={BLUE} strokeWidth={4} />
-      <path d="M136 105l-9 -6v12z" fill={BLUE} />
+      <line x1={90} y1={80} x2={90} y2={130} stroke={INK} strokeWidth={3} strokeDasharray="5 3" />
+      <line x1={30} y1={80} x2={30} y2={130} stroke={BLUE} strokeWidth={5} />
+      <line x1={150} y1={84} x2={150} y2={146} stroke={BLUE} strokeWidth={5} />
+      <line x1={104} y1={105} x2={136} y2={105} stroke={SOFT} strokeWidth={4} />
+      <path d="M136 105l-9 -6v12z" fill={SOFT} />
+      <T x={96} y={152} size={16}>きる せん</T>
       <rect x={150} y={84} width={170} height={62} fill={PALE_B} stroke={INK} strokeWidth={2} />
       <circle cx={190} cy={57} r={27} fill={YELLOW} stroke={RED} strokeWidth={4} />
-      <circle cx={190} cy={173} r={27} fill={YELLOW} stroke={INK} strokeWidth={2} />
+      <circle cx={190} cy={173} r={27} fill={YELLOW} stroke={RED} strokeWidth={4} />
       <line x1={150} y1={84} x2={320} y2={84} stroke={RED} strokeWidth={5} />
       <T x={235} y={120} size={16}>よこ=えんしゅう</T>
       <T x={144} y={120} anchor="end" size={16}>たかさ</T>
       <Tag x={228} y={64} to={[214, 62]} hi>えんしゅう</Tag>
-      <T x={232} y={182} size={16}>おなじ ながさ</T>
     </Pict>
   );
 }
@@ -926,10 +1122,17 @@ export const S5 = {
   "taiseki-1m3": Taiseki1m3,
   "taiseki-1l": Taiseki1L,
   "taiseki-uchinori": TaisekiUchinori,
+  "taiseki-hako": TaisekiHako,
+  "tan-narasu": TanNarasu,
+  "kaku-hen": KakuHen,
+  "sei-kado": SeiKado,
+  "taiseki-masu-tsumiki": TaisekiMasuTsumiki,
   "kakezan-hissan": KakezanHissan,
   "kakezan-hissan-0": KakezanHissan0,
   "warizan-hissan": WarizanHissan,
   "warizan-susumu": WarizanSusumu,
+  "warizan-amari": WarizanAmari,
+  "warizan-ten": WarizanTen,
   "goudou-taiou": GoudouTaiou,
   "goudou-kaki1": GoudouKaki1,
   "goudou-kaki2": GoudouKaki2,

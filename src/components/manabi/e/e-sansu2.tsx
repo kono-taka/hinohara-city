@@ -100,7 +100,7 @@ function KasaMasu1L({ caption }: { caption?: string }) {
   const w = 100;
   const c = 19;
   return (
-    <Pict w={340} h={236} label="1Lの ますの 絵。1dLの 高さが 10こ つみかさなって、いっぱいで 1L。" caption={caption}>
+    <Pict w={340} h={236} label="1Lの ますの 絵。1dLの 10ぱいぶんで、いっぱいで 1L。" caption={caption}>
       {Array.from({ length: 10 }, (_, i) => (
         <g key={i}>
           <rect x={x} y={y + (9 - i) * c} width={w} height={c} fill={i % 2 ? "#b9dcf2" : WATER} stroke={INK} strokeWidth={1.2} />
@@ -168,6 +168,46 @@ function KasaKoppu({ caption }: { caption?: string }) {
       <Txt x={14} y={128} anchor="start" size={20}>すいとう</Txt>
       {[0, 1, 2].map((i) => big(20 + i * 62, 140))}
       <Txt x={14} y={206} anchor="start" size={19}>おおきい コップで 3ばい</Txt>
+    </Pict>
+  );
+}
+
+/** 1L + 3dL = 1L3dL: 1Lの ます 1こと 1dLの ます 3こ */
+function KasaTasu({ caption }: { caption?: string }) {
+  return (
+    <Pict w={340} h={204} label="1Lの ます 1こと、1dLの ます 3こを あわせると 1L3dL。" caption={caption}>
+      <rect x={16} y={24} width={80} height={112} fill={WATER} stroke={INK} strokeWidth={3.5} />
+      <Txt x={56} y={90} size={26}>1L</Txt>
+      <Txt x={56} y={162} size={18}>1Lの ます</Txt>
+      <text x={120} y={92} textAnchor="middle" fontSize={34} fontWeight={900} fill={INK}>+</text>
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <path d={`M${138 + i * 66} 50h52l-5 62h-42z`} fill={WATER} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <Txt x={164 + i * 66} y={88} size={18}>1dL</Txt>
+        </g>
+      ))}
+      <Txt x={236} y={138} size={18}>1dLの ます 3こ(3dL)</Txt>
+      <Txt x={170} y={192} size={21} color={RED}>1Lと 3dLで 1L3dL</Txt>
+    </Pict>
+  );
+}
+
+/** 1L - 3dL: 1Lを 10dLに わけて 3dLを とる */
+function KasaHiku({ caption }: { caption?: string }) {
+  const x0 = 16;
+  const c = 30;
+  return (
+    <Pict w={340} h={150} label="1Lの ますを 1dLずつ 10こに わけると 10dL。そこから 3dLを とると、のこりは 7dL。" caption={caption}>
+      <Txt x={170} y={24} size={20}>1L = 10dL(1dLの ます 10こぶん)</Txt>
+      {Array.from({ length: 10 }, (_, i) => (
+        <g key={i}>
+          <rect x={x0 + i * c} y={38} width={c} height={44} fill={i < 3 ? "#ececec" : WATER} stroke={INK} strokeWidth={2.5} />
+          {i < 3 && <path d={`M${x0 + i * c + 6} 46l${c - 12} 28M${x0 + i * c + c - 6} 46l${12 - c} 28`} stroke={RED} strokeWidth={3} strokeLinecap="round" />}
+        </g>
+      ))}
+      <Txt x={x0 + c * 1.5} y={108} size={19}>3dL とる</Txt>
+      <Txt x={x0 + c * 6.5} y={108} size={20} color={RED}>のこり 7dL</Txt>
+      <Txt x={170} y={138} size={19}>10dL - 3dL = 7dL</Txt>
     </Pict>
   );
 }
@@ -266,6 +306,33 @@ function HakoNet({ colored, caption }: { colored?: boolean; caption?: string }) 
   );
 }
 
+/** はこと ひらいた 形の ばんごうを そろえる: 1=まえ 2=ひだり 3=みぎ 4=うしろ 5=うえ 6=した */
+function HakoBango({ caption }: { caption?: string }) {
+  const c = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const front: Pt = [104, 134];
+  const top = c(P1, Q2);
+  const side = c(P2, Q3);
+  const num = (p: Pt, n: number) => <text x={p[0]} y={p[1] + 8} textAnchor="middle" fontSize={24} fontWeight={900} fill={INK}>{n}</text>;
+  return (
+    <Pict w={340} h={206} label="はこの 見取図に ばんごうを つけた 絵。まえの 面が 1、うえの 面が 5、みぎの 面が 3。うしろ・ひだり・したの 面は 見えない。" caption={caption}>
+      <polygon points={poly(P1, P2, P3, P4)} fill={PALE_BLUE} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+      <polygon points={poly(P1, P2, Q2, Q1)} fill={PALE_YELLOW} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+      <polygon points={poly(P2, P3, Q3, Q2)} fill={PALE_GREEN} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+      <HakoLine a={P4} b={Q4} dash color={SOFT} w={2.5} />
+      <HakoLine a={Q4} b={Q3} dash color={SOFT} w={2.5} />
+      <HakoLine a={Q4} b={Q1} dash color={SOFT} w={2.5} />
+      {num(front, 1)}
+      {num(top, 5)}
+      {num(side, 3)}
+      <Txt x={214} y={100} anchor="start" size={19}>まえが 1</Txt>
+      <Txt x={214} y={124} anchor="start" size={19}>うえが 5</Txt>
+      <Txt x={214} y={148} anchor="start" size={19}>みぎが 3</Txt>
+      <Txt x={214} y={176} anchor="start" size={17}>みえない 面は</Txt>
+      <Txt x={214} y={198} anchor="start" size={17}>2・4・6</Txt>
+    </Pict>
+  );
+}
+
 /** へん: 12本を 3くみ(たて・よこ・おくゆき)の いろで 見せる */
 function HakoHen({ caption }: { caption?: string }) {
   const T = RED; // たて
@@ -293,6 +360,7 @@ function HakoHen({ caption }: { caption?: string }) {
       <Txt x={214} y={100} anchor="start" size={19} color={T}>たて</Txt>
       <Txt x={214} y={126} anchor="start" size={19} color={Y}>よこ</Txt>
       <Txt x={214} y={152} anchor="start" size={19} color={O}>おくゆき</Txt>
+      <Txt x={214} y={174} anchor="start" size={17} color={O}>おくへ のびる</Txt>
     </Pict>
   );
 }
@@ -348,7 +416,7 @@ function HakoMukai({ caption }: Cap) { return <HakoNet colored caption={caption}
 /** 直線: 2つの 点を ものさしで むすぶ */
 function SkChokusen({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={216} label="2つの 点を むすぶ せん。ものさしで ひいた まっすぐな せんが 直線。手で かいた まがった せんは 直線では ない。" caption={caption}>
+    <Pict w={340} h={234} label="2つの 点を むすぶ せん。ものさしで ひいた まっすぐな せんが 直線。手で かいた まがった せんは 直線では ない。" caption={caption}>
       <Txt x={14} y={24} anchor="start" size={19}>ものさしで ひく</Txt>
       <rect x={30} y={52} width={280} height={22} rx={3} fill={PALE_YELLOW} stroke={INK} strokeWidth={2} />
       {Array.from({ length: 15 }, (_, i) => <line key={i} x1={40 + i * 18} x2={40 + i * 18} y1={52} y2={i % 2 ? 60 : 66} stroke={INK} strokeWidth={1.2} />)}
@@ -356,11 +424,11 @@ function SkChokusen({ caption }: { caption?: string }) {
       <circle cx={46} cy={78} r={6} fill={RED} stroke={INK} strokeWidth={2} />
       <circle cx={294} cy={78} r={6} fill={RED} stroke={INK} strokeWidth={2} />
       <Tag size={19} x={170} y={104} anchor="middle" hi>ちょくせん</Tag>
-      <Txt x={14} y={140} anchor="start" size={19}>てで かく</Txt>
+      <Txt x={14} y={132} anchor="start" size={19}>てで かく</Txt>
       <path d="M46 176Q100 138 150 176T294 176" fill="none" stroke={BLUE} strokeWidth={4} strokeLinecap="round" />
       <circle cx={46} cy={176} r={6} fill={RED} stroke={INK} strokeWidth={2} />
       <circle cx={294} cy={176} r={6} fill={RED} stroke={INK} strokeWidth={2} />
-      <Txt x={170} y={206} size={18}>まがって いるので ちょくせん では ない</Txt>
+      <Txt x={170} y={226} size={18}>まがって いるので ちょくせん では ない</Txt>
     </Pict>
   );
 }
@@ -394,6 +462,30 @@ function SkHenTen({ caption }: { caption?: string }) {
       <Tag size={19} x={196} y={44} to={[pts[1][0] + 7, pts[1][1] - 2]} anchor="start">ちょうてん</Tag>
       <Txt x={196} y={152} anchor="start" size={18}>へんは 4つ</Txt>
       <Txt x={196} y={176} anchor="start" size={18}>ちょうてんも 4つ</Txt>
+    </Pict>
+  );
+}
+
+/** 正方形: 4つの へんが おなじ ながさ、4つの かどが ちょっかく */
+function SkSeihou({ caption }: { caption?: string }) {
+  const x = 110;
+  const y = 28;
+  const z = 120;
+  const m = 14;
+  return (
+    <Pict w={340} h={200} label="正方形。4つの へんの 長さが ぜんぶ おなじ(おなじ しるしが 4つ)。4つの かどが ぜんぶ 直角(赤い しるしが 4つ)。" caption={caption}>
+      <rect x={x} y={y} width={z} height={z} fill={PALE_BLUE} stroke={INK} strokeWidth={3} />
+      <line x1={x + z / 2 - 6} y1={y - 8} x2={x + z / 2 + 6} y2={y + 8} stroke={GREEN} strokeWidth={4} />
+      <line x1={x + z / 2 - 6} y1={y + z - 8} x2={x + z / 2 + 6} y2={y + z + 8} stroke={GREEN} strokeWidth={4} />
+      <line x1={x - 8} y1={y + z / 2 - 6} x2={x + 8} y2={y + z / 2 + 6} stroke={GREEN} strokeWidth={4} />
+      <line x1={x + z - 8} y1={y + z / 2 - 6} x2={x + z + 8} y2={y + z / 2 + 6} stroke={GREEN} strokeWidth={4} />
+      <path d={`M${x + m} ${y}v${m}h${-m}`} fill="none" stroke={RED} strokeWidth={3} />
+      <path d={`M${x + z - m} ${y}v${m}h${m}`} fill="none" stroke={RED} strokeWidth={3} />
+      <path d={`M${x} ${y + z - m}h${m}v${m}`} fill="none" stroke={RED} strokeWidth={3} />
+      <path d={`M${x + z} ${y + z - m}h${-m}v${m}`} fill="none" stroke={RED} strokeWidth={3} />
+      <Txt x={64} y={90} size={18} color={GREEN} anchor="middle">おなじ</Txt>
+      <Txt x={278} y={90} size={18} color={GREEN} anchor="middle">おなじ</Txt>
+      <Txt x={170} y={182} size={19}>4つの かどが ちょっかく</Txt>
     </Pict>
   );
 }
@@ -526,7 +618,7 @@ function Jikoku1Mawari({ caption }: { caption?: string }) {
 /** 1にちの 帯: ごぜん12じかん + ごご12じかん */
 function JikokuObi({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={262} label="1日の 帯。夜中の 0時から ひるの 12時までが 午前で 12時間。ひるの 12時から 夜中の 0時までが 午後で 12時間。ぜんぶで 24時間。" caption={caption}>
+    <Pict w={340} h={246} label="1日の 帯。夜中の 0時から ひるの 12時までが 午前で 12時間。ひるの 12時から 夜中の 12時(0時ともいう)までが 午後で 12時間。ぜんぶで 24時間。" caption={caption}>
       <rect x={20} y={64} width={150} height={64} fill="#cdd9ff" stroke={INK} strokeWidth={3} />
       <rect x={170} y={64} width={150} height={64} fill="#ffe3b0" stroke={INK} strokeWidth={3} />
       <Txt x={95} y={93} size={21}>ごぜん</Txt>
@@ -540,12 +632,33 @@ function JikokuObi({ caption }: { caption?: string }) {
       <circle cx={316} cy={30} r={11} fill="#fff" />
       <Txt x={20} y={152} anchor="start" size={19}>0じ</Txt>
       <Txt x={170} y={152} size={19}>12じ</Txt>
-      <Txt x={320} y={152} anchor="end" size={19}>24じ</Txt>
+      <Txt x={320} y={152} anchor="end" size={19}>12じ</Txt>
       <Txt x={20} y={176} anchor="start" size={18}>よなか</Txt>
       <Txt x={170} y={176} size={18}>ひる</Txt>
       <Txt x={320} y={176} anchor="end" size={18}>よなか</Txt>
-      <Txt x={170} y={212} size={19}>みじかい はりは 1にちで 2まわり</Txt>
-      <Txt x={170} y={240} size={21} color={RED}>12 + 12 = 24 じかん</Txt>
+      <Txt x={320} y={198} anchor="end" size={17}>(0じとも いう)</Txt>
+      <Txt x={170} y={236} size={21} color={RED}>12 + 12 = 24 じかん</Txt>
+    </Pict>
+  );
+}
+
+/** みじかい はりは 1にちで 2まわり: よなか → ひる → よなか */
+function JikokuHari({ caption }: { caption?: string }) {
+  const cs = [52, 180, 308];
+  const names = ["よなか", "ひる", "よなか"];
+  return (
+    <Pict w={360} h={214} label="よなかの 12時から ひるの 12時まで、みじかい はりは 1まわり。ひるの 12時から よなかの 12時まで、もう 1まわり。1日で 2まわり。" caption={caption}>
+      {cs.map((x, i) => (
+        <g key={i}>
+          <Clk cx={x} cy={58} r={40} h={12} m={0} />
+          <Txt x={x} y={122} size={19}>{names[i]}</Txt>
+        </g>
+      ))}
+      <path d="M52 134v8H180v-8" fill="none" stroke={RED} strokeWidth={3} />
+      <path d="M180 134v8H308v-8" fill="none" stroke={RED} strokeWidth={3} />
+      <Txt x={116} y={166} size={19} color={RED}>1まわり</Txt>
+      <Txt x={244} y={166} size={19} color={RED}>もう 1まわり</Txt>
+      <Txt x={180} y={200} size={19}>1にちで 2まわり</Txt>
     </Pict>
   );
 }
@@ -611,7 +724,7 @@ function KazuHyaku({ caption }: { caption?: string }) {
   );
 }
 
-/** 100の はこを あけると 10の ふくろが 10こずつ */
+/** 100の はこを あけると 10の ふくろが 10こずつ。450 = はこ 4つぶん + ふくろ 5こ */
 function KazuHyakuAke({ caption }: { caption?: string }) {
   const box = (bx: number, by: number, total: number) => (
     <g key={total}>
@@ -621,11 +734,14 @@ function KazuHyakuAke({ caption }: { caption?: string }) {
     </g>
   );
   return (
-    <Pict w={340} h={236} label="100の はこを 1つずつ あけると、10の ふくろが 10こずつ 出て くる。4はこで 10の ふくろが 40こ。" caption={caption}>
+    <Pict w={340} h={340} label="100の はこを 1つずつ あけると、10の ふくろが 10こずつ 出て くる。4はこで 10の ふくろが 40こ。ばらの ふくろ 5こを たすと 45こ。" caption={caption}>
       {box(6, 8, 10)}
       {box(178, 8, 20)}
       {box(6, 124, 30)}
       {box(178, 124, 40)}
+      {Array.from({ length: 5 }, (_, i) => <Pouch key={i} x={92 + i * 33} y={238} w={29} h={30} label="10" size={16} />)}
+      <Txt x={170} y={296} size={21} color={RED}>ふくろ 5こ</Txt>
+      <Txt x={170} y={326} size={21} color={RED}>ぜんぶで 10の ふくろ 45こ</Txt>
     </Pict>
   );
 }
@@ -765,6 +881,45 @@ function NagasaMCm({ caption }: { caption?: string }) {
   );
 }
 
+/** 1m50cm + 20cm: 1m50cm の 長さに 20cm を つなぐ */
+function NagasaTasu({ caption }: { caption?: string }) {
+  const x0 = 20;
+  const k = 1.5;
+  const X = (c: number) => x0 + c * k;
+  return (
+    <Pict w={340} h={196} label="1m50cmの 長さに 20cmの 長さを つなぐ。ぜんぶの 長さが ?。" caption={caption}>
+      <path d={`M${X(0)} 40V32H${X(170)}V40`} fill="none" stroke={INK} strokeWidth={3} />
+      <Txt x={(X(0) + X(170)) / 2} y={22} size={20}>ぜんぶで ?</Txt>
+      <rect x={X(0)} y={46} width={X(150) - X(0)} height={28} fill={PALE_BLUE} stroke={INK} strokeWidth={2.5} />
+      <rect x={X(150)} y={46} width={X(170) - X(150)} height={28} fill={PALE_YELLOW} stroke={INK} strokeWidth={2.5} />
+      <path d={`M${X(0)} 90V98H${X(150)}V90`} fill="none" stroke={BLUE} strokeWidth={3} />
+      <Txt x={(X(0) + X(150)) / 2} y={124} size={21} color={BLUE}>1m50cm</Txt>
+      <path d={`M${X(150)} 90V98H${X(170)}V90`} fill="none" stroke={RED} strokeWidth={3} />
+      <Txt x={X(160) + 14} y={124} size={21} color={RED}>20cm</Txt>
+      <Txt x={170} y={170} size={19}>50cm + 20cm = 70cm だから 1m70cm</Txt>
+    </Pict>
+  );
+}
+
+/** 3m - 80cm: 3mを 300cmと みて 80cmを とる */
+function NagasaHiku({ caption }: { caption?: string }) {
+  const x0 = 20;
+  const X = (c: number) => x0 + c;
+  return (
+    <Pict w={340} h={196} label="3mは 300cm。そこから 80cmを とる。のこりの 長さが ?。" caption={caption}>
+      <path d={`M${X(0)} 40V32H${X(300)}V40`} fill="none" stroke={INK} strokeWidth={3} />
+      <Txt x={170} y={22} size={20}>3m = 300cm</Txt>
+      <rect x={X(0)} y={46} width={X(220) - X(0)} height={28} fill={PALE_BLUE} stroke={INK} strokeWidth={2.5} />
+      <rect x={X(220)} y={46} width={X(300) - X(220)} height={28} fill="#ffd0c8" stroke={INK} strokeWidth={2.5} />
+      <path d={`M${X(0)} 90V98H${X(220)}V90`} fill="none" stroke={BLUE} strokeWidth={3} />
+      <Txt x={(X(0) + X(220)) / 2} y={124} size={21} color={BLUE}>のこり ?</Txt>
+      <path d={`M${X(220)} 90V98H${X(300)}V90`} fill="none" stroke={RED} strokeWidth={3} />
+      <Txt x={(X(220) + X(300)) / 2} y={124} size={21} color={RED}>とる 80cm</Txt>
+      <Txt x={170} y={170} size={19}>300cm から 80cm を ひく</Txt>
+    </Pict>
+  );
+}
+
 /* ================= ひょうと グラフ ================= */
 
 const FRUITS = [
@@ -833,22 +988,35 @@ function BunsuTate({ caption }: { caption?: string }) {
   );
 }
 
+/** たての 分数(上=いくつぶん、下=いくつに わけたか)。x は まん中、y は 線の 高さ */
+function FracT({ x, y, top, bottom, size = 19, color = INK }: { x: number; y: number; top: string; bottom: string; size?: number; color?: string }) {
+  return (
+    <g>
+      <text x={x} y={y - 4} textAnchor="middle" fontSize={size} fontWeight={900} fill={color}>{top}</text>
+      <line x1={x - size * 0.6} y1={y} x2={x + size * 0.6} y2={y} stroke={color} strokeWidth={3} strokeLinecap="round" />
+      <text x={x} y={y + size} textAnchor="middle" fontSize={size} fontWeight={900} fill={color}>{bottom}</text>
+    </g>
+  );
+}
+
 /** 大きさが ちがう わけかた(1/2では ない)と おなじ わけかた */
 function BunsuChigau({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={206} label="円を 2つに わけても、大きさが ちがうと 1/2では ない。おなじ 大きさに わけると 1/2。" caption={caption}>
+    <Pict w={340} h={236} label="円を 2つに わけても、大きさが ちがうと 2分の1では ない。おなじ 大きさに わけると 2分の1。" caption={caption}>
       <circle cx={84} cy={72} r={54} fill="#fff" stroke={INK} strokeWidth={3} />
       <path d="M46 34A54 54 0 1 1 46 110Z" fill="#a9bcff" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
       <line x1={46} y1={34} x2={46} y2={110} stroke={INK} strokeWidth={3} />
       <Txt x={84} y={156} size={19} color={RED}>おおきさが</Txt>
-      <Txt x={84} y={180} size={19} color={RED}>ちがう</Txt>
-      <Txt x={84} y={202} size={19} color={RED}>1/2 では ない</Txt>
+      <Txt x={84} y={178} size={19} color={RED}>ちがう</Txt>
+      <FracT x={48} y={206} top="1" bottom="2" color={RED} />
+      <Txt x={64} y={220} anchor="start" size={19} color={RED}>では ない</Txt>
       <circle cx={256} cy={72} r={54} fill="#fff" stroke={INK} strokeWidth={3} />
       <path d="M256 18A54 54 0 0 1 256 126Z" fill="#a9bcff" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
       <line x1={256} y1={18} x2={256} y2={126} stroke={INK} strokeWidth={3} />
       <Txt x={256} y={156} size={19} color={GREEN}>おなじ</Txt>
-      <Txt x={256} y={180} size={19} color={GREEN}>おおきさ</Txt>
-      <Txt x={256} y={202} size={19} color={GREEN}>1/2 に なる</Txt>
+      <Txt x={256} y={178} size={19} color={GREEN}>おおきさ</Txt>
+      <FracT x={226} y={206} top="1" bottom="2" color={GREEN} />
+      <Txt x={242} y={220} anchor="start" size={19} color={GREEN}>に なる</Txt>
     </Pict>
   );
 }
@@ -870,8 +1038,11 @@ export const S2 = {
   "kasa-1dl": Kasa1dL,
   "kasa-koppu": KasaKoppu,
   "kasa-mono": KasaMono,
+  "kasa-tasu": KasaTasu,
+  "kasa-hiku": KasaHiku,
   "hako-men": HakoMen,
   "hako-hiraku": HakoHiraku,
+  "hako-bango": HakoBango,
   "hako-mukai": HakoMukai,
   "hako-hen": HakoHen,
   "hako-ten": HakoTen,
@@ -880,11 +1051,13 @@ export const S2 = {
   "sk-kakomu": SkKakomu,
   "sk-hen-ten": SkHenTen,
   "sk-orikata": SkOrikata,
+  "sk-seihou": SkSeihou,
   "sk-chokaku-chou": SkChokakuChou,
   "sk-chokaku-san": SkChokakuSan,
   "jikoku-2tokei": JikokuNiTokei,
   "jikoku-1mawari": Jikoku1Mawari,
   "jikoku-obi": JikokuObi,
+  "jikoku-hari": JikokuHari,
   "jikoku-ato-1": JikokuAto1,
   "jikoku-ato-2": JikokuAto2,
   "kazu-donguri": KazuDonguri,
@@ -896,6 +1069,8 @@ export const S2 = {
   "nagasa-mm": NagasaMm,
   "nagasa-1m": Nagasa1m,
   "nagasa-m-cm": NagasaMCm,
+  "nagasa-tasu": NagasaTasu,
+  "nagasa-hiku": NagasaHiku,
   "hyou-card": HyouCard,
   "hyou-hyou": HyouHyou,
   "bunsu-tate": BunsuTate,

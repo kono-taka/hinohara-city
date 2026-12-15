@@ -601,6 +601,7 @@ function SplitPlay({ n }: { n: number }) {
     setFound((f) => (f.includes(k) ? f : [...f, k].sort((a, b) => a - b)));
   };
   const all = found.length === n - 1;
+  useStepPartDone(all);
   return (
     <div className="pl">
       <svg viewBox={`0 0 ${w} ${s + 16}`} width="100%" style={{ maxWidth: w }} role="img" aria-label={cut ? `${cut}と ${n - cut}` : `ぜんぶで ${n}こ`}>
@@ -667,6 +668,7 @@ function HidePlay({ n, show }: { n: number; show: number }) {
 function FillPlay({ n }: { n: number }) {
   const [add, setAdd] = useState(0);
   const full = n + add === 10;
+  useStepPartDone(full);
   return (
     <div className="pl">
       <div className="pl-frame" role="group" aria-label={`10の わく。●が ${n + add}こ`}>

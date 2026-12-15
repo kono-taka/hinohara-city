@@ -678,7 +678,15 @@ function Palette({ colors, pick }: { colors: string[]; pick?: Pick }) {
   );
 }
 
-export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
+/** 図(SVG)の中は ふりがなが 出せないので、「漢字{よみ}」は よみ(ひらがな)に する。表(table)は ふりがなを 出す */
+const yomi = (v: unknown): unknown =>
+  typeof v === "string" ? v.replace(/[\p{Script=Han}々〆ヶ]+\{([^{}]+)\}/gu, "$1")
+  : Array.isArray(v) ? v.map(yomi)
+  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, yomi(x)]))
+  : v;
+
+export default function Figure({ fig: raw, pick }: { fig: Fig; pick?: Pick }) {
+  const fig = (raw.k === "table" ? raw : yomi(raw)) as Fig;
   switch (fig.k) {
     case "dots": return <Dots n={fig.n} cols={fig.cols} />;
     case "groups": return <Groups parts={fig.parts} icons={fig.icons} plate={fig.plate} />;

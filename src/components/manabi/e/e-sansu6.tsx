@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Pict, INK, RED, BLUE, GREEN } from "./kit";
+import { Pict, Arrow, INK, RED, BLUE, GREEN } from "./kit";
 
 /* 6年 算数の 名前を指した絵。id は「単元-何の絵か」。字は ひらがな(数と単位は そのまま)、16 以上 */
 
@@ -24,6 +24,17 @@ function Fr({ x, y, n, d, size = 20, color = INK }: { x: number; y: number; n: s
       <text x={x} y={y - 4} textAnchor="middle" fontSize={size} fontWeight={900} fill={color}>{n}</text>
       <line x1={x - w / 2} y1={y} x2={x + w / 2} y2={y} stroke={color} strokeWidth={2} />
       <text x={x} y={y + size + 1} textAnchor="middle" fontSize={size} fontWeight={900} fill={color}>{d}</text>
+    </g>
+  );
+}
+
+/** たての分数のあとに 単位 */
+function FrU({ x, y, n, d, unit, size = 20, color = INK }: { x: number; y: number; n: string; d: string; unit: string; size?: number; color?: string }) {
+  const w = Math.max(n.length, d.length) * size * 0.62 + 8;
+  return (
+    <g>
+      <Fr x={x} y={y} n={n} d={d} size={size} color={color} />
+      <T x={x + w / 2 + 4} y={y + size * 0.4} anchor="start" size={size} color={color}>{unit}</T>
     </g>
   );
 }
@@ -75,6 +86,42 @@ function TaishouTen({ caption }: { caption?: string }) {
   );
 }
 
+function TaishouSankaku({ caption }: { caption?: string }) {
+  const tri = (cx: number): [number, number][] => [[cx, 44], [cx - 60, 148], [cx + 60, 148]];
+  const L = tri(80);
+  const R = tri(256);
+  const cyR = (44 + 148 + 148) / 3;
+  const rot = R.map(([x, y]) => [256 + (256 - x), cyR + (cyR - y)] as [number, number]);
+  const pts = (a: [number, number][]) => a.map((q) => q.join(",")).join(" ");
+  const axes = L.map((v, i) => {
+    const a = L[(i + 1) % 3];
+    const b = L[(i + 2) % 3];
+    const m: [number, number] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const dx = m[0] - v[0];
+    const dy = m[1] - v[1];
+    const l = Math.hypot(dx, dy);
+    return [[v[0] - (dx / l) * 14, v[1] - (dy / l) * 14], [m[0] + (dx / l) * 14, m[1] + (dy / l) * 14]];
+  });
+  return (
+    <Pict w={340} h={286} label="正三角形には 対称の 軸が 3本ある。180°まわすと さかさまの 三角形になり、もとの 三角形から はみだす ところが できるので 重ならない。" caption={caption}>
+      <T x={80} y={26}>じくは 3ほん</T>
+      <polygon points={pts(L)} fill={PALE_BLUE} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+      {axes.map(([p, q], i) => (
+        <line key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={GREEN} strokeWidth={2.5} strokeDasharray="7 5" />
+      ))}
+      <T x={256} y={26}>180°まわす</T>
+      <polygon points={pts(rot)} fill="#ffc9c5" stroke={RED} strokeWidth={2.5} strokeDasharray="7 5" strokeLinejoin="round" />
+      <polygon points={pts(R)} fill={PALE_BLUE} fillOpacity={0.85} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+      <circle cx={256} cy={cyR} r={5} fill={GREEN} stroke="#fff" strokeWidth={1.5} />
+      <T x={80} y={196}>おって かさなる</T>
+      <T x={80} y={222}>せんが 3ほん</T>
+      <T x={256} y={196} color={RED}>あかい ところが</T>
+      <T x={256} y={222} color={RED}>はみだす</T>
+      <T x={170} y={266}>さかさまに なって かさならない</T>
+    </Pict>
+  );
+}
+
 /* ---------- 3 分数のかけ算 ---------- */
 
 function KakeSeisuu({ caption }: { caption?: string }) {
@@ -109,15 +156,17 @@ function KakeMenseki({ mode, caption }: { mode: 1 | 2; caption?: string }) {
   const CH = 44;
   const bottom = Y0 + 3 * CH;
   return (
-    <Pict w={340} h={mode === 1 ? 268 : 314} label={mode === 1 ? "1m²の 正方形を よこに 5つに 切り、4つ ぶんを ぬる。これが 1dLで ぬれる 4/5m²。" : "1m²の 正方形を よこ 5つ・たて 3つの 15こに 切る。4/5と 2/3が かさなった ところは 8こ。"} caption={caption}>
-      {[0, 1, 2].map((r) =>
-        [0, 1, 2, 3, 4].map((c) => {
-          const blue = c < 4;
-          const yellow = mode === 2 && r < 2;
-          const fill = blue && yellow ? PALE_GREEN : blue ? PALE_BLUE : yellow ? PALE_YELLOW : "#fff";
-          return <rect key={`${r}-${c}`} x={X0 + c * CW} y={Y0 + r * CH} width={CW} height={CH} fill={fill} stroke={INK} strokeWidth={1.4} />;
-        }),
-      )}
+    <Pict w={340} h={mode === 1 ? 268 : 314} label={mode === 1 ? "1m²の 正方形を たての 線で よこに 5つに 切り、4つ ぶんを ぬる。これが 1dLで ぬれる 4/5m²。" : "1m²の 正方形を よこ 5つ・たて 3つの 15こに 切る。4/5と 2/3が かさなった ところは 8こ。"} caption={caption}>
+      {mode === 1
+        ? [0, 1, 2, 3, 4].map((c) => <rect key={c} x={X0 + c * CW} y={Y0} width={CW} height={3 * CH} fill={c < 4 ? PALE_BLUE : "#fff"} stroke={INK} strokeWidth={1.4} />)
+        : [0, 1, 2].map((r) =>
+            [0, 1, 2, 3, 4].map((c) => {
+              const blue = c < 4;
+              const yellow = r < 2;
+              const fill = blue && yellow ? PALE_GREEN : blue ? PALE_BLUE : yellow ? PALE_YELLOW : "#fff";
+              return <rect key={`${r}-${c}`} x={X0 + c * CW} y={Y0 + r * CH} width={CW} height={CH} fill={fill} stroke={INK} strokeWidth={1.4} />;
+            }),
+          )}
       <rect x={X0} y={Y0} width={5 * CW} height={3 * CH} fill="none" stroke={INK} strokeWidth={3} />
       <T x={X0 + 26} y={38}>1dLで</T>
       <Fr x={X0 + 82} y={32} n="4" d="5" />
@@ -230,6 +279,56 @@ function WariTape({ caption }: { caption?: string }) {
   );
 }
 
+function WariGyaku({ caption }: { caption?: string }) {
+  return (
+    <Pict w={340} h={392} label="2/5を 3/4で わる。3で わって 4を かけると 8/15。これを 1つに まとめると 4/3を かけること。4/3は 3/4の 逆数。" caption={caption}>
+      <T x={170} y={24}>3でわって、4をかける</T>
+      <Fr x={36} y={84} n="2" d="5" size={24} />
+      <Arrow from={[68, 80]} to={[132, 80]} />
+      <T x={100} y={62} color={BLUE}>÷3</T>
+      <Fr x={168} y={84} n="2" d="15" size={24} />
+      <Arrow from={[204, 80]} to={[268, 80]} color={RED} />
+      <T x={236} y={62} color={RED}>×4</T>
+      <Fr x={304} y={84} n="8" d="15" size={24} />
+      <T x={170} y={152}>1つに まとめると</T>
+      <T x={150} y={216} color="#1f8a3f" size={24}>×</T>
+      <Fr x={180} y={212} n="4" d="3" size={24} color="#1f8a3f" />
+      <Fr x={36} y={262} n="2" d="5" size={24} />
+      <Arrow from={[68, 258]} to={[268, 258]} color="#1f8a3f" width={4} />
+      <Fr x={304} y={262} n="8" d="15" size={24} />
+      <Fr x={36} y={334} n="4" d="3" size={22} />
+      <T x={64} y={342} anchor="start">は</T>
+      <Fr x={112} y={334} n="3" d="4" size={22} />
+      <T x={140} y={342} anchor="start">の ぎゃくすう</T>
+      <T x={170} y={380}>わる かずの ぎゃくすうを かける</T>
+    </Pict>
+  );
+}
+
+function WariOokiku({ caption }: { caption?: string }) {
+  const X0 = 20;
+  const W = 150;
+  return (
+    <Pict w={340} h={300} label="1/2dLで 3/4m²ぬれる ペンキ。1dLは 1/2dLの 2つぶん。ぬれる 広さも 2つぶんで 3/4×2=3/2m²。" caption={caption}>
+      <FrU x={42} y={30} n="1" d="2" unit="dLで" size={20} />
+      <rect x={X0} y={64} width={W} height={60} fill={PALE_BLUE} stroke={INK} strokeWidth={2.2} />
+      <rect x={X0 + W} y={64} width={W} height={60} fill="#fff" stroke={INK} strokeWidth={2.2} />
+      <FrU x={X0 + 56} y={88} n="3" d="4" unit="m²" size={20} />
+      <T x={20} y={176} anchor="start">1dLは</T>
+      <Fr x={96} y={170} n="1" d="2" size={20} />
+      <T x={116} y={176} anchor="start">dLの 2つぶん</T>
+      <rect x={X0} y={194} width={W} height={60} fill={PALE_BLUE} stroke={INK} strokeWidth={2.2} />
+      <rect x={X0 + W} y={194} width={W} height={60} fill={PALE_BLUE} stroke={INK} strokeWidth={2.2} />
+      <FrU x={X0 + 56} y={218} n="3" d="4" unit="m²" size={20} />
+      <FrU x={X0 + W + 56} y={218} n="3" d="4" unit="m²" size={20} />
+      <Fr x={40} y={276} n="3" d="4" size={20} />
+      <T x={70} y={284} anchor="start">× 2 =</T>
+      <Fr x={146} y={276} n="3" d="2" size={20} />
+      <T x={172} y={284} anchor="start">m²</T>
+    </Pict>
+  );
+}
+
 /* ---------- 5 比 ---------- */
 
 function Spoons({ x, y, n, fill, mark }: { x: number; y: number; n: number; fill: string; mark?: number }) {
@@ -247,30 +346,36 @@ function Spoons({ x, y, n, fill, mark }: { x: number; y: number; n: number; fill
 
 function HiSupuun({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={190} label="す2はいと あぶら3ばいの 比は 2:3。す2つを 2、あぶら3つを 3と 書く。" caption={caption}>
-      <T x={20} y={44} anchor="start">す</T>
-      <Spoons x={120} y={38} n={2} fill="#f6e27a" />
-      <T x={20} y={94} anchor="start">あぶら</T>
-      <Spoons x={120} y={88} n={3} fill="#ffc2a0" />
-      <line x1={132} y1={56} x2={158} y2={130} stroke={INK} strokeWidth={1.6} />
-      <line x1={150} y1={106} x2={188} y2={130} stroke={INK} strokeWidth={1.6} />
-      <T x={170} y={168} size={28}>2 : 3</T>
-      <T x={250} y={168} anchor="start">2たい3</T>
+    <Pict w={340} h={214} label="す2はいと あぶら3ばいの 比は 2:3。す2つを 2、あぶら3つを 3と 書く。" caption={caption}>
+      <T x={72} y={28}>す</T>
+      <Spoons x={50} y={62} n={2} fill="#f6e27a" />
+      <path d="M32 86v8h58v-8" fill="none" stroke={BLUE} strokeWidth={2.5} />
+      <T x={61} y={124} size={28} color={BLUE}>2</T>
+      <T x={238} y={28}>あぶら</T>
+      <Spoons x={190} y={62} n={3} fill="#ffc2a0" />
+      <path d="M172 86v8h88v-8" fill="none" stroke={RED} strokeWidth={2.5} />
+      <T x={216} y={124} size={28} color={RED}>3</T>
+      <T x={170} y={186} size={28}>2 : 3</T>
+      <T x={260} y={186} anchor="start">2たい3</T>
     </Pict>
   );
 }
 
 function HiBai({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={250} label="す2・あぶら3と、その 2倍の す4・あぶら6は 同じ 味。どちらも 比は 2:3と 等しい。" caption={caption}>
+    <Pict w={340} h={282} label="す2・あぶら3と、その 2倍の す4・あぶら6は 同じ 味。す4は 2こずつ 2つぶん、あぶら6は 3こずつ 2つぶん。どちらも 比は 2:3と 等しい。" caption={caption}>
       <T x={20} y={26} anchor="start">す2・あぶら3</T>
       <Spoons x={40} y={58} n={2} fill="#f6e27a" />
       <Spoons x={130} y={58} n={3} fill="#ffc2a0" />
       <T x={20} y={116} anchor="start">す4・あぶら6</T>
-      <Spoons x={40} y={148} n={4} fill="#f6e27a" mark={2} />
-      <Spoons x={170} y={148} n={6} fill="#ffc2a0" mark={2} />
-      <T x={170} y={206} size={26}>2 : 3 = 4 : 6</T>
-      <T x={170} y={240}>どちらも おなじ あじ</T>
+      <Spoons x={30} y={148} n={4} fill="#f6e27a" mark={2} />
+      <Spoons x={170} y={148} n={6} fill="#ffc2a0" mark={3} />
+      <T x={72} y={186}>2こずつ</T>
+      <T x={72} y={210}>2つぶん</T>
+      <T x={242} y={186}>3こずつ</T>
+      <T x={242} y={210}>2つぶん</T>
+      <T x={170} y={250} size={26}>2 : 3 = 4 : 6</T>
+      <T x={170} y={276}>どちらも おなじ あじ</T>
     </Pict>
   );
 }
@@ -291,6 +396,26 @@ function HiBaiX({ caption }: { caption?: string }) {
       <T x={52} y={116} color={BLUE} anchor="end">×3</T>
       <T x={250} y={116} color={BLUE} anchor="start">×3</T>
       <T x={170} y={202}>3×3=9 だから □は 9</T>
+    </Pict>
+  );
+}
+
+function HiKantan({ caption }: { caption?: string }) {
+  return (
+    <Pict w={340} h={232} label="6:9の 6も 9も 3で わると 2:3。りょうほうを おなじ 数で わる。" caption={caption}>
+      <T x={110} y={64} size={30}>6</T>
+      <T x={150} y={64} size={30}>:</T>
+      <T x={190} y={64} size={30}>9</T>
+      <T x={110} y={162} size={30}>2</T>
+      <T x={150} y={162} size={30}>:</T>
+      <T x={190} y={162} size={30}>3</T>
+      <path d="M82 52Q58 108 82 154" fill="none" stroke={BLUE} strokeWidth={3} />
+      <path d="M218 52Q242 108 218 154" fill="none" stroke={BLUE} strokeWidth={3} />
+      <path d="M76 146l8 8l2-12" fill="none" stroke={BLUE} strokeWidth={3} />
+      <path d="M224 146l-8 8l-2-12" fill="none" stroke={BLUE} strokeWidth={3} />
+      <T x={52} y={116} color={BLUE} anchor="end">÷3</T>
+      <T x={250} y={116} color={BLUE} anchor="start">÷3</T>
+      <T x={170} y={206}>6も 9も 3で わる</T>
     </Pict>
   );
 }
@@ -405,23 +530,28 @@ function Shukushaku({ caption }: { caption?: string }) {
 }
 
 function KageTree({ caption }: { caption?: string }) {
-  const G = 172;
+  const G = 190;
+  const TH = 120;
   return (
-    <Pict w={340} h={250} label="同じ 時こくの かげ。身長1.5mの 人の かげは 2m。木の かげは 8m。かげが 4倍だから 木の 高さも 4倍の 6m。" caption={caption}>
-      <T x={170} y={24} color="#c58a00">おひさまの ひかり</T>
+    <Pict w={340} h={266} label="同じ 時こくの かげ。身長1.5mの 人の かげは 2m。木の かげは 8m。ひかりの 線は 平行で、2つの 三角形は 同じ 形。かげが 4倍だから 木の 高さも 4倍の 6m。" caption={caption}>
+      <T x={170} y={22} color="#c58a00">おひさまの ひかりは へいこう</T>
       <rect x={0} y={G} width={340} height={8} fill="#e9d8b8" />
-      <line x1={56} y1={G} x2={56} y2={G - 120} stroke="#7a5a34" strokeWidth={8} />
-      <circle cx={56} cy={G - 134} r={26} fill="#6fbf73" stroke="#3f9a52" strokeWidth={2} />
-      <line x1={56} y1={G - 120} x2={216} y2={G} stroke="#f2a900" strokeWidth={2.5} strokeDasharray="6 4" />
-      <line x1={56} y1={G} x2={216} y2={G} stroke={INK} strokeWidth={5} opacity={0.35} />
-      <T x={136} y={G + 34}>かげ 8m</T>
-      <T x={36} y={G - 60} anchor="end" color={RED}>?m</T>
-      <line x1={250} y1={G} x2={250} y2={G - 30} stroke={INK} strokeWidth={5} strokeLinecap="round" />
-      <circle cx={250} cy={G - 38} r={8} fill="#ffd9b3" stroke={INK} strokeWidth={2} />
-      <line x1={250} y1={G - 30} x2={290} y2={G} stroke="#f2a900" strokeWidth={2.5} strokeDasharray="6 4" />
+      <polygon points={`70,${G} 70,${G - TH} 230,${G}`} fill={PALE_YELLOW} fillOpacity={0.7} />
+      <polygon points={`250,${G} 250,${G - 30} 290,${G}`} fill={PALE_YELLOW} fillOpacity={0.7} />
+      <line x1={70} y1={G} x2={70} y2={G - TH + 24} stroke="#7a5a34" strokeWidth={8} />
+      <circle cx={70} cy={G - TH + 26} r={26} fill="#6fbf73" stroke="#3f9a52" strokeWidth={2} />
+      <line x1={30} y1={G - TH - 30} x2={230} y2={G} stroke="#f2a900" strokeWidth={2.5} strokeDasharray="6 4" />
+      <line x1={70} y1={G} x2={230} y2={G} stroke={INK} strokeWidth={5} opacity={0.35} />
+      <T x={150} y={G + 36}>かげ 8m</T>
+      <path d={`M20 ${G}v${-TH}`} stroke={RED} strokeWidth={3} />
+      <path d={`M14 ${G - TH + 8}l6 -8l6 8M14 ${G - 8}l6 8l6 -8`} fill="none" stroke={RED} strokeWidth={3} />
+      <T x={28} y={G - TH / 2 + 56} anchor="start" color={RED}>?m</T>
+      <line x1={250} y1={G} x2={250} y2={G - 14} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <circle cx={250} cy={G - 22} r={8} fill="#ffd9b3" stroke={INK} strokeWidth={2} />
+      <line x1={210} y1={G - 30 - 30} x2={290} y2={G} stroke="#f2a900" strokeWidth={2.5} strokeDasharray="6 4" />
       <line x1={250} y1={G} x2={290} y2={G} stroke={INK} strokeWidth={5} opacity={0.35} />
-      <T x={282} y={G + 34}>かげ 2m</T>
-      <T x={240} y={G - 56} anchor="end">1.5m</T>
+      <T x={286} y={G + 36}>かげ 2m</T>
+      <T x={236} y={G - 8} anchor="end">1.5m</T>
     </Pict>
   );
 }
@@ -461,8 +591,8 @@ function EnNarabe({ n, caption }: { n: number; caption?: string }) {
       <T x={170} y={140}>ならべかえる</T>
       <path d={`M${X0 - 8} ${T0}v${h}`} stroke={RED} strokeWidth={3} />
       <T x={X0 - 14} y={T0 + h / 2 + 6} anchor="end" color={RED}>はんけい</T>
-      <path d={`M${X0} ${T0 + h + 10}h${width}`} stroke={BLUE} strokeWidth={3} />
-      <T x={X0 + width / 2} y={T0 + h + 38} color={BLUE}>えんしゅうの はんぶん</T>
+      <path d={`M${X0} ${T0 + h + 10}h${half * c}`} stroke={BLUE} strokeWidth={3} />
+      <T x={X0 + (half * c) / 2} y={T0 + h + 38} color={BLUE}>えんしゅうの はんぶん</T>
     </Pict>
   );
 }
@@ -473,6 +603,36 @@ function EnNarabe8({ caption }: { caption?: string }) {
 
 function EnNarabe32({ caption }: { caption?: string }) {
   return <EnNarabe n={32} caption={caption} />;
+}
+
+function EnShiki({ caption }: { caption?: string }) {
+  return (
+    <Pict w={340} h={252} label="円を ならべかえた 長方形。たては 半径。よこは 円周の 半分で、半径×3.14。面積は たて×よこで 半径×半径×3.14。" caption={caption}>
+      <rect x={104} y={44} width={200} height={90} fill={PALE_BLUE} stroke={INK} strokeWidth={2.5} />
+      <T x={96} y={96} anchor="end" color={RED}>たて</T>
+      <T x={96} y={120} anchor="end" color={RED}>はんけい</T>
+      <path d="M104 144h200" stroke={BLUE} strokeWidth={3} />
+      <T x={204} y={174} color={BLUE}>よこ</T>
+      <T x={204} y={200} color={BLUE}>はんけい × 3.14</T>
+      <T x={170} y={28}>えんしゅうの はんぶん</T>
+      <T x={170} y={240}>はんけい × はんけい × 3.14</T>
+    </Pict>
+  );
+}
+
+function EnHanen({ caption }: { caption?: string }) {
+  const cx = 170;
+  const cy = 130;
+  const r = 110;
+  return (
+    <Pict w={340} h={190} label="半径4cmの 半円。中心から まるい ふちまでが 半径4cm。" caption={caption}>
+      <path d={`M${cx - r} ${cy}A${r} ${r} 0 0 1 ${cx + r} ${cy}Z`} fill={PALE_BLUE} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+      <line x1={cx} y1={cy} x2={cx + r} y2={cy} stroke={RED} strokeWidth={4} />
+      <circle cx={cx} cy={cy} r={5.5} fill={INK} />
+      <T x={cx + r / 2} y={cy - 12} color={RED}>はんけい 4cm</T>
+      <T x={cx} y={cy + 32}>ちゅうしん</T>
+    </Pict>
+  );
 }
 
 /* ---------- 8 角柱と円柱の体積 ---------- */
@@ -509,6 +669,91 @@ function KakuchuTsumi({ caption }: { caption?: string }) {
   );
 }
 
+function KakuchuEnchu({ caption }: { caption?: string }) {
+  const cx = 130;
+  const top = 64;
+  const H = 160;
+  const rx = 48;
+  const ry = 14;
+  return (
+    <Pict w={340} h={288} label="半径3cm・高さ10cmの 円柱。たて長の 形。" caption={caption}>
+      <path d={`M${cx - rx} ${top}v${H}a${rx} ${ry} 0 0 0 ${2 * rx} 0v${-H}`} fill="#e2f6e6" stroke={INK} strokeWidth={2.4} />
+      <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill={PALE_GREEN} stroke={INK} strokeWidth={2.4} />
+      <line x1={cx} y1={top} x2={cx + rx} y2={top} stroke={RED} strokeWidth={3.5} />
+      <circle cx={cx} cy={top} r={4} fill={RED} />
+      <T x={cx + rx + 12} y={top - 8} anchor="start" color={RED}>はんけい</T>
+      <T x={cx + rx + 12} y={top + 16} anchor="start" color={RED}>3cm</T>
+      <path d={`M${cx + rx + 90} ${top + 40}V${top + H}`} stroke={BLUE} strokeWidth={3} />
+      <path d={`M${cx + rx + 84} ${top + 48}l6 -8l6 8M${cx + rx + 84} ${top + H - 8}l6 8l6 -8`} fill="none" stroke={BLUE} strokeWidth={3} />
+      <T x={cx + rx + 80} y={top + 96} anchor="end" color={BLUE}>たかさ</T>
+      <T x={cx + rx + 80} y={top + 120} anchor="end" color={BLUE}>10cm</T>
+      <T x={cx} y={top + H + 56}>ていめんは えん</T>
+    </Pict>
+  );
+}
+
+/** 底面が 直角三角形(底辺6・三角形の高さ5)の 三角柱。柱の高さ8 */
+function KakuchuSankaku({ caption }: { caption?: string }) {
+  const A: [number, number] = [88, 220];
+  const B: [number, number] = [208, 220];
+  const C: [number, number] = [88, 120];
+  const dx = 44;
+  const dy = -30;
+  const sh = (p: [number, number]): [number, number] => [p[0] + dx, p[1] + dy];
+  const A2 = sh(A);
+  const B2 = sh(B);
+  const C2 = sh(C);
+  return (
+    <Pict w={340} h={330} label="底面が 直角三角形の 三角柱。底辺6cmと 三角形の 高さ5cmは 底面の 辺。柱の 高さ8cmは 底面と 底面の あいだの 長さ。" caption={caption}>
+      <polygon points={`${C[0]},${C[1]} ${C2[0]},${C2[1]} ${B2[0]},${B2[1]} ${B[0]},${B[1]}`} fill="#e6efff" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+      <polygon points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}`} fill={PALE_BLUE} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+      <path d={`M${A[0]} ${A[1]}L${A2[0]} ${A2[1]}L${B2[0]} ${B2[1]}M${A2[0]} ${A2[1]}L${C2[0]} ${C2[1]}`} fill="none" stroke={INK} strokeWidth={1.8} strokeDasharray="6 5" />
+      <path d={`M${A[0]} ${A[1] - 12}h12v12`} fill="none" stroke={GREEN} strokeWidth={2} />
+      <path d={`M${A[0]} ${A[1] + 16}H${B[0]}`} stroke={BLUE} strokeWidth={3} />
+      <T x={148} y={A[1] + 44} color={BLUE}>ていへん 6cm</T>
+      <path d={`M${A[0] - 14} ${C[1]}V${A[1]}`} stroke={GREEN} strokeWidth={3} />
+      <T x={A[0] - 22} y={156} anchor="end" color={GREEN} size={16}>三角形の</T>
+      <T x={A[0] - 22} y={178} anchor="end" color={GREEN} size={16}>たかさ</T>
+      <T x={A[0] - 22} y={200} anchor="end" color={GREEN} size={16}>5cm</T>
+      <path d={`M${B[0] + 14} ${B[1] + 4}L${B2[0] + 14} ${B2[1] + 4}`} stroke={RED} strokeWidth={3} />
+      <T x={B2[0] + 20} y={B2[1] - 14} anchor="start" color={RED} size={16}>はしらの</T>
+      <T x={B2[0] + 20} y={B2[1] + 8} anchor="start" color={RED} size={16}>たかさ</T>
+      <T x={B2[0] + 20} y={B2[1] + 30} anchor="start" color={RED} size={16}>8cm</T>
+      <T x={170} y={310}>みどりと あおが ていめん</T>
+    </Pict>
+  );
+}
+
+/** 15cm²の 板を 6まい 重ねる */
+function KakuchuTakasa({ caption }: { caption?: string }) {
+  const n = 6;
+  const sh = 22;
+  const BASE = 230;
+  return (
+    <Pict w={340} h={318} label="底面積15cm²の 板を 6まい 重ねると 体積90cm³。高さは 板の まい数と 同じ 6cm。" caption={caption}>
+      <T x={20} y={26} anchor="start">1まいの ていめんせき</T>
+      <T x={20} y={52} anchor="start">15cm²</T>
+      {Array.from({ length: n }, (_, i) => {
+        const y = BASE - (i + 1) * sh;
+        const last = i === n - 1;
+        return (
+          <g key={i}>
+            <rect x={40} y={y} width={110} height={sh} fill={i % 2 ? PALE_YELLOW : PALE_BLUE} stroke={INK} strokeWidth={1.8} />
+            <polygon points={`150,${y} 180,${y - 14} 180,${y + sh - 14} 150,${y + sh}`} fill={i % 2 ? "#f0d27c" : "#9fc0f0"} stroke={INK} strokeWidth={1.8} />
+            {last && <polygon points={`40,${y} 150,${y} 180,${y - 14} 70,${y - 14}`} fill="#e6efff" stroke={INK} strokeWidth={1.8} />}
+          </g>
+        );
+      })}
+      <path d={`M198 ${BASE - n * sh}v${n * sh}`} stroke={RED} strokeWidth={3} />
+      <path d={`M192 ${BASE - n * sh + 8}l6 -8l6 8M192 ${BASE - 8}l6 8l6 -8`} fill="none" stroke={RED} strokeWidth={3} />
+      <T x={212} y={BASE - 78} anchor="start" color={RED}>6まいで</T>
+      <T x={212} y={BASE - 54} anchor="start" color={RED}>たかさ 6cm</T>
+      <T x={170} y={BASE + 30}>15 × 6 = 90cm³</T>
+      <T x={170} y={BASE + 58}>90 ÷ 15 = 6cm</T>
+    </Pict>
+  );
+}
+
 /* ---------- 9 比例と反比例 ---------- */
 
 function HireiGraph3({ caption }: { caption?: string }) {
@@ -531,25 +776,32 @@ function HireiGraph3({ caption }: { caption?: string }) {
 }
 
 function HanpireiRect({ caption }: { caption?: string }) {
+  const k = 14;
   const rects: { a: number; b: number }[] = [
-    { a: 1, b: 24 },
     { a: 2, b: 12 },
     { a: 3, b: 8 },
     { a: 4, b: 6 },
+    { a: 6, b: 4 },
   ];
-  const tops = [20, 84, 154, 238];
+  const tops = [16, 82, 160, 254];
   return (
-    <Pict w={340} h={380} label="面積が 24cm²の 長方形。たてが 1、2、3、4cmと 長くなるほど、よこは 24、12、8、6cmと 短くなり、形が かわる。" caption={caption}>
+    <Pict w={340} h={440} label="面積が 24cm²の 長方形。たてが 2、3、4、6cmと 長くなるほど、よこは 12、8、6、4cmと 短くなり、形が かわる。たても よこも 同じ ものさしで 描き、1cm²の マスが どれも 24こ。" caption={caption}>
       {rects.map((r, i) => (
         <g key={r.a}>
-          <rect x={56} y={tops[i]} width={r.b * 6} height={r.a * 10} fill={i % 2 ? PALE_YELLOW : PALE_BLUE} stroke={INK} strokeWidth={2.2} />
-          <T x={50} y={tops[i] + (r.a * 10) / 2 + 7} anchor="end">{`${r.a}cm`}</T>
-          <T x={56 + (r.b * 6) / 2} y={tops[i] + r.a * 10 + 26}>{`${r.b}cm`}</T>
-          <T x={216} y={tops[i] + (r.a * 10) / 2 + 8} anchor="start" size={22}>{`${r.a}×${r.b}=24`}</T>
+          <rect x={56} y={tops[i]} width={r.b * k} height={r.a * k} fill={i % 2 ? PALE_YELLOW : PALE_BLUE} stroke={INK} strokeWidth={2.2} />
+          {Array.from({ length: r.b - 1 }, (_, j) => (
+            <line key={`v${j}`} x1={56 + (j + 1) * k} y1={tops[i]} x2={56 + (j + 1) * k} y2={tops[i] + r.a * k} stroke={INK} strokeWidth={0.8} opacity={0.45} />
+          ))}
+          {Array.from({ length: r.a - 1 }, (_, j) => (
+            <line key={`h${j}`} x1={56} y1={tops[i] + (j + 1) * k} x2={56 + r.b * k} y2={tops[i] + (j + 1) * k} stroke={INK} strokeWidth={0.8} opacity={0.45} />
+          ))}
+          <T x={50} y={tops[i] + (r.a * k) / 2 + 7} anchor="end">{`${r.a}cm`}</T>
+          <T x={56 + (r.b * k) / 2} y={tops[i] + r.a * k + 22}>{`${r.b}cm`}</T>
+          <T x={236} y={tops[i] + (r.a * k) / 2 + 8} anchor="start" size={20}>{`${r.a}×${r.b}=24`}</T>
         </g>
       ))}
-      <T x={170} y={340}>ひだりの すうが たて</T>
-      <T x={170} y={366}>したの すうが よこ</T>
+      <T x={170} y={396}>ひだりの すうが たて</T>
+      <T x={170} y={422}>したの すうが よこ</T>
     </Pict>
   );
 }
@@ -560,8 +812,8 @@ function HanpireiGraph({ caption }: { caption?: string }) {
   const ux = 19;
   const uy = 7;
   const pts: string[] = [];
-  for (let x = 1; x <= 12.01; x += 0.5) pts.push(`${OX + x * ux},${OY - (24 / x) * uy}`);
-  const dots = [1, 2, 3, 4, 6, 8, 12];
+  for (let x = 1; x <= 12.001; x += 0.1) pts.push(`${OX + x * ux},${OY - (24 / x) * uy}`);
+  const dots = [1, 2, 3, 4, 6];
   return (
     <Pict w={340} h={290} label="たて×よこ=24の 反比例の グラフ。点を つなぐと、まっすぐでは なく なめらかに 曲がった 線に なる。" caption={caption}>
       <path d={`M${OX} 40V${OY}H${OX + 12.8 * ux}`} fill="none" stroke={INK} strokeWidth={2} />
@@ -664,6 +916,31 @@ function JuukeiCoin({ caption }: { caption?: string }) {
   );
 }
 
+/** A・B・C から 2人。じゅんばんを くべつすると 6とおり、同じ ペアを 1つに すると 3とおり */
+function KumiAbc({ caption }: { caption?: string }) {
+  const pairs = [["AB", "BA"], ["AC", "CA"], ["BC", "CB"]];
+  return (
+    <Pict w={340} h={316} label="A・B・Cの 3人から 2人を えらぶ。じゅんばんを くべつすると AB・BA・AC・CA・BC・CBの 6とおり。ABとBAのように 同じ ペアは 1つに 数えるので 3とおり。" caption={caption}>
+      <T x={170} y={26}>じゅんばんを くべつすると 6とおり</T>
+      {pairs.map(([a, b], i) => {
+        const y = 80 + i * 52;
+        return (
+          <g key={a}>
+            <rect x={20} y={y - 20} width={62} height={38} rx={9} fill={PALE_BLUE} stroke={INK} strokeWidth={2.2} />
+            <T x={51} y={y + 7} size={22}>{a}</T>
+            <T x={101} y={y + 7} size={22}>=</T>
+            <rect x={120} y={y - 20} width={62} height={38} rx={9} fill={PALE_YELLOW} stroke={INK} strokeWidth={2.2} />
+            <T x={151} y={y + 7} size={22}>{b}</T>
+            <T x={200} y={y + 7} anchor="start" color={RED}>おなじ ペア</T>
+          </g>
+        );
+      })}
+      <T x={170} y={248}>おなじ ペアは 1つに かぞえる</T>
+      <T x={170} y={282} color={RED} size={24}>くみあわせは 3とおり</T>
+    </Pict>
+  );
+}
+
 /* ---------- 11 データの調べ方 ---------- */
 
 /** 小さい じゅんに ならべた カード。mid の カードを めだたせる */
@@ -726,23 +1003,124 @@ function DataHazure({ caption }: { caption?: string }) {
   );
 }
 
+const SC = [3, 5, 6, 6, 7, 7, 7, 8, 8, 9, 10];
+
+/** 11人の 点数の ドットプロット。mode=saihin: 7点を 目立たせる、kaikyu: 2点ずつの 階級を かこむ */
+function DataDot({ mode, caption }: { mode: "saihin" | "kaikyu"; caption?: string }) {
+  const X0 = 30;
+  const U = 28;
+  const AY = 168;
+  const x = (v: number) => X0 + v * U;
+  const COL = ["#bcd7ff", "#ffe9a8", "#bde8c5"];
+  const bands: [number, number][] = [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 10]];
+  const colorOf = (v: number) => (mode === "kaikyu" ? COL[Math.floor(v / 2) % 3] : v === 7 ? "#ff9d96" : "#bcd7ff");
+  const seen: Record<number, number> = {};
+  return (
+    <Pict w={340} h={mode === "kaikyu" ? 312 : 232} label={mode === "kaikyu" ? "11人の 点数の ドットプロット。0〜2、2〜4、4〜6、6〜8、8〜10の 2点ずつの はばに わける。6点と7点は 同じ はばに、8点と9点は つぎの はばに 入る。10点は 10の ところ。" : "11人の 点数の ドットプロット。いちばん 高く つまれた 7点の 3つの ●を 赤く して、さいひん値と 指す。"} caption={caption}>
+      <line x1={X0 - 14} y1={AY} x2={x(10) + 14} y2={AY} stroke={INK} strokeWidth={2} />
+      {Array.from({ length: 11 }, (_, v) => (
+        <g key={v}>
+          <line x1={x(v)} y1={AY} x2={x(v)} y2={AY + 6} stroke={INK} strokeWidth={2} />
+          <T x={x(v)} y={AY + 28} size={16}>{String(v)}</T>
+        </g>
+      ))}
+      {SC.map((v, i) => {
+        seen[v] = (seen[v] ?? 0) + 1;
+        return <circle key={i} cx={x(v)} cy={AY - 12 - (seen[v] - 1) * 23} r={10} fill={colorOf(v)} stroke={mode === "saihin" && v === 7 ? RED : INK} strokeWidth={mode === "saihin" && v === 7 ? 2.6 : 1.8} />;
+      })}
+      {mode === "saihin" && (
+        <>
+          <line x1={x(7)} y1={66} x2={x(7)} y2={AY - 12 - 46 - 14} stroke={RED} strokeWidth={2.5} />
+          <T x={x(7)} y={32} color={RED}>いちばん たかい</T>
+          <T x={x(7)} y={58} color={RED}>さいひんち 7てん</T>
+        </>
+      )}
+      {mode === "kaikyu" &&
+        bands.map(([a, b], i) => {
+          const x1 = x(a) - 11;
+          const x2 = x(b) + 11;
+          const lab = i === 5 ? "10" : `${a}〜${a + 2}`;
+          return (
+            <g key={i}>
+              <path d={`M${x1} ${AY + 44}v8h${x2 - x1}v-8`} fill="none" stroke={i % 2 ? "#c58a00" : BLUE} strokeWidth={2.5} />
+              <T x={(x1 + x2) / 2} y={AY + 76} size={19} color={i % 2 ? "#a06f00" : BLUE}>{lab}</T>
+            </g>
+          );
+        })}
+      {mode === "kaikyu" && (
+        <>
+          <T x={170} y={AY + 104} size={16}>6と7は おなじ はば</T>
+          <T x={170} y={AY + 126} size={16}>8は つぎの はば</T>
+        </>
+      )}
+    </Pict>
+  );
+}
+
+function DataSaihin({ caption }: { caption?: string }) {
+  return <DataDot mode="saihin" caption={caption} />;
+}
+
+function DataKaikyu({ caption }: { caption?: string }) {
+  return <DataDot mode="kaikyu" caption={caption} />;
+}
+
+/** 柱状グラフ: はしらが くっついている */
+function DataHashira({ caption }: { caption?: string }) {
+  const labels = ["0〜2", "2〜4", "4〜6", "6〜8", "8〜10", "10"];
+  const ns = [0, 1, 1, 5, 3, 1];
+  const X0 = 36;
+  const BW = 48;
+  const AY = 190;
+  const K = 24;
+  return (
+    <Pict w={340} h={290} label="柱状グラフ。0〜2は0人、2〜4は1人、4〜6は1人、6〜8は5人、8〜10は3人、10は1人。柱が すきまなく くっついている。" caption={caption}>
+      <T x={X0} y={22} anchor="start">にんずう(人)</T>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <g key={n}>
+          <line x1={X0} y1={AY - n * K} x2={X0 + 6 * BW} y2={AY - n * K} stroke={INK} strokeWidth={1} opacity={0.25} />
+          <T x={X0 - 6} y={AY - n * K + 6} anchor="end" size={18}>{String(n)}</T>
+        </g>
+      ))}
+      {ns.map((n, i) => (
+        <rect key={i} x={X0 + i * BW} y={AY - n * K} width={BW} height={n * K} fill={i === 3 ? "#9fc0f0" : PALE_BLUE} stroke={INK} strokeWidth={2} />
+      ))}
+      <line x1={X0} y1={AY} x2={X0 + 6 * BW} y2={AY} stroke={INK} strokeWidth={2.5} />
+      <line x1={X0} y1={AY} x2={X0} y2={AY - 5 * K - 8} stroke={INK} strokeWidth={2.5} />
+      {labels.map((t, i) => (
+        <T key={t} x={X0 + i * BW + BW / 2} y={AY + 24} size={15}>{t}</T>
+      ))}
+      <T x={170} y={250} color={BLUE}>はばが つながっているから</T>
+      <T x={170} y={276} color={BLUE}>はしらも くっつける</T>
+    </Pict>
+  );
+}
+
 /* ---------- 12 およその形と大きさ ---------- */
 
 function OyosoShi({ caption }: { caption?: string }) {
+  const D = "M100 62C112 44 122 34 150 32C180 30 196 44 226 40C246 38 258 52 256 84C254 112 262 132 244 150C226 166 196 156 168 150C140 146 118 160 100 150C84 142 90 120 90 100C90 84 92 70 100 62Z";
   return (
-    <Pict w={340} h={262} label="でこぼこの 市の 形に、たて15km・よこ20kmの 長方形を かさねる。はみ出す ところと 足りない ところが だいたい 同じに なる。" caption={caption}>
-      <path d="M100 50C130 36 170 56 200 42C230 30 266 52 254 90C246 120 264 140 236 158C200 170 170 150 140 162C110 172 84 146 92 120C98 100 78 70 100 50Z" fill="#cfe9c4" stroke={INK} strokeWidth={2.5} />
-      <rect x={90} y={40} width={160} height={120} fill="none" stroke={RED} strokeWidth={3} strokeDasharray="8 5" />
-      <T x={14} y={24} anchor="start">はみでる ぶん</T>
-      <line x1={64} y1={32} x2={84} y2={76} stroke={INK} strokeWidth={1.6} />
-      <circle cx={84} cy={76} r={3} fill={INK} />
-      <T x={326} y={214} anchor="end">たりない ぶん</T>
-      <line x1={290} y1={196} x2={246} y2={156} stroke={INK} strokeWidth={1.6} />
-      <circle cx={246} cy={156} r={3} fill={INK} />
-      <T x={170} y={192}>よこ 20km</T>
-      <T x={268} y={92} anchor="start">たて</T>
-      <T x={268} y={116} anchor="start">15km</T>
-      <T x={170} y={252} color={RED}>あかい はこ → ちょうほうけい</T>
+    <Pict w={340} h={316} label="でこぼこの 市の 形に、たて15km・よこ20kmの 長方形を かさねる。長方形から はみ出す ところは 赤、長方形の 中で 足りない ところは 青。赤と 青が だいたい 同じに なる。" caption={caption}>
+      <defs>
+        <mask id="oyoso-out">
+          <rect x={0} y={0} width={340} height={286} fill="#fff" />
+          <rect x={90} y={40} width={160} height={120} fill="#000" />
+        </mask>
+      </defs>
+      <g transform="translate(-45 -10) scale(1.3)">
+        <rect x={90} y={40} width={160} height={120} fill="#7fb4ff" />
+        <path d={D} fill="#cfe9c4" stroke={INK} strokeWidth={2} />
+        <path d={D} fill="#ff8d86" mask="url(#oyoso-out)" />
+        <rect x={90} y={40} width={160} height={120} fill="none" stroke={INK} strokeWidth={2.4} strokeDasharray="7 4" />
+      </g>
+      <T x={170} y={232}>よこ 20km</T>
+      <T x={288} y={110} anchor="start">たて</T>
+      <T x={288} y={134} anchor="start">15km</T>
+      <T x={14} y={268} anchor="start" color={RED}>あか</T>
+      <T x={56} y={268} anchor="start">はみでる ぶん</T>
+      <T x={14} y={298} anchor="start" color={BLUE}>あお</T>
+      <T x={56} y={298} anchor="start">たりない ぶん</T>
     </Pict>
   );
 }
@@ -768,27 +1146,27 @@ function OyosoSankakuEn({ caption }: { caption?: string }) {
 
 function OyosoHako({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={296} label="ティッシュの 箱を 直方体と みる(たて20cm・よこ10cm・高さ10cm)。ジュースの かんを 円柱と みる(半径3cm・高さ12cm)。" caption={caption}>
-      <g transform="translate(44 0)">
-        <polygon points="24,86 124,86 144,66 44,66" fill="#fff6dc" stroke={INK} strokeWidth={2.2} />
-        <polygon points="24,86 124,86 124,146 24,146" fill="#ffe9a8" stroke={INK} strokeWidth={2.2} />
-        <polygon points="124,86 144,66 144,126 124,146" fill="#f0d27c" stroke={INK} strokeWidth={2.2} />
-        <T x={74} y={174}>20cm</T>
-        <T x={20} y={124} anchor="end">10cm</T>
-        <T x={140} y={50} anchor="start">10cm</T>
-        <T x={84} y={34}>はこ</T>
+    <Pict w={340} h={410} label="ティッシュの 箱を 直方体と みる(たて20cm・よこ10cm・高さ10cm)。ジュースの かんを 円柱と みる(半径3cm・高さ12cm。たて長)。" caption={caption}>
+      <T x={170} y={26}>はこ → ちょくほうたい</T>
+      <g transform="translate(64 0)">
+        <polygon points="0,86 100,86 124,66 24,66" fill="#fff6dc" stroke={INK} strokeWidth={2.2} />
+        <polygon points="0,86 100,86 100,136 0,136" fill="#ffe9a8" stroke={INK} strokeWidth={2.2} />
+        <polygon points="100,86 124,66 124,116 100,136" fill="#f0d27c" stroke={INK} strokeWidth={2.2} />
+        <T x={50} y={164}>20cm</T>
+        <T x={-8} y={118} anchor="end">10cm</T>
+        <T x={134} y={80} anchor="start">10cm</T>
       </g>
-      <g transform="translate(14 0)">
-        <path d="M218 78v66a40 12 0 0 0 80 0v-66" fill="#dff1ff" stroke={INK} strokeWidth={2.2} />
-        <ellipse cx={258} cy={78} rx={40} ry={12} fill="#f5fbff" stroke={INK} strokeWidth={2.2} />
-        <line x1={258} y1={78} x2={298} y2={78} stroke={RED} strokeWidth={2.4} />
-        <T x={278} y={108} color={RED}>3cm</T>
-        <T x={258} y={186}>12cm</T>
-        <T x={258} y={34}>かん</T>
-      </g>
-      <T x={170} y={228}>20×10×10 = 2000cm³</T>
-      <T x={170} y={260}>3×3×3.14×12 = 339.12</T>
-      <T x={170} y={286}>→ やく 340cm³</T>
+      <T x={170} y={216}>かん → えんちゅう</T>
+      <path d="M100 252v130a40 12 0 0 0 80 0v-130" fill="#dff1ff" stroke={INK} strokeWidth={2.2} />
+      <ellipse cx={140} cy={252} rx={40} ry={12} fill="#f5fbff" stroke={INK} strokeWidth={2.2} />
+      <line x1={140} y1={252} x2={180} y2={252} stroke={RED} strokeWidth={3} />
+      <circle cx={140} cy={252} r={3.5} fill={RED} />
+      <T x={192} y={246} anchor="start" color={RED}>はんけい</T>
+      <T x={192} y={270} anchor="start" color={RED}>3cm</T>
+      <path d="M214 290V382" stroke={BLUE} strokeWidth={3} />
+      <path d="M208 298l6 -8l6 8M208 374l6 8l6 -8" fill="none" stroke={BLUE} strokeWidth={3} />
+      <T x={226} y={330} anchor="start" color={BLUE}>たかさ</T>
+      <T x={226} y={354} anchor="start" color={BLUE}>12cm</T>
     </Pict>
   );
 }
@@ -796,15 +1174,19 @@ function OyosoHako({ caption }: { caption?: string }) {
 export const S6 = {
   "taishou-sen": TaishouSen,
   "taishou-ten": TaishouTen,
+  "taishou-sankaku": TaishouSankaku,
   "kake-seisuu": KakeSeisuu,
   "kake-menseki-1": KakeMenseki1,
   "kake-menseki-2": KakeMenseki2,
   "kake-yakubun": KakeYakubun,
   "wari-seisuu": WariSeisuu,
   "wari-tape": WariTape,
+  "wari-gyaku": WariGyaku,
+  "wari-ookiku": WariOokiku,
   "hi-supuun": HiSupuun,
   "hi-bai": HiBai,
   "hi-bai-x": HiBaiX,
+  "hi-kantan": HiKantan,
   "hi-wakeru": HiWakeru,
   "kakudai-sankaku": KakudaiSankaku,
   "kakudai-dame": KakudaiDame,
@@ -812,14 +1194,23 @@ export const S6 = {
   "kage-ki": KageTree,
   "en-narabe-8": EnNarabe8,
   "en-narabe-32": EnNarabe32,
+  "en-shiki": EnShiki,
+  "en-hanen": EnHanen,
   "kakuchu-tsumi": KakuchuTsumi,
+  "kakuchu-enchu": KakuchuEnchu,
+  "kakuchu-sankaku": KakuchuSankaku,
+  "kakuchu-takasa": KakuchuTakasa,
   "hirei-graph-3": HireiGraph3,
   "hanpirei-rect": HanpireiRect,
   "hanpirei-graph": HanpireiGraph,
   "juukei-nin": JuukeiNin,
   "juukei-coin": JuukeiCoin,
+  "kumi-abc": KumiAbc,
   "data-narabe": DataNarabe,
   "data-chuo-even": DataChuoEven,
+  "data-saihin": DataSaihin,
+  "data-kaikyu": DataKaikyu,
+  "data-hashira": DataHashira,
   "data-hazure": DataHazure,
   "oyoso-shi": OyosoShi,
   "oyoso-sankaku-en": OyosoSankakuEn,

@@ -86,17 +86,16 @@ function Clock({ cx, cy, r = 34, h, m, arc, color = RED }: { cx: number; cy: num
 
 function KkKago({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={214} label="玉入れ。3点の かごには 玉が 1こも 入って いない。0点の かごには 玉が 5こ 入って いる。" caption={caption}>
+    <Pict w={340} h={214} label="3点の かごには 玉が 1こも 入って いない。1こ 0円の おまけが 5こ ある。" caption={caption}>
       <Txt x={90} y={26}>3点の かご</Txt>
       <Kago x={90} y={44} />
       <Txt x={90} y={92} size={16} color={SOFT}>からっぽ</Txt>
       <Txt x={90} y={146}>3点が 0こ分</Txt>
       <Txt x={90} y={176} size={22}>3×0=0</Txt>
-      <Txt x={250} y={26}>0点の かご</Txt>
-      <Kago x={250} y={44} />
-      {[0, 1, 2].map((i) => <g key={i}><circle cx={218 + i * 32} cy={72} r={13} fill={YELLOW} stroke={INK} strokeWidth={1.6} /><text x={218 + i * 32} y={78} textAnchor="middle" fontSize={16} fontWeight={900} fill={INK}>0</text></g>)}
-      {[0, 1].map((i) => <g key={i}><circle cx={234 + i * 32} cy={98} r={13} fill={YELLOW} stroke={INK} strokeWidth={1.6} /><text x={234 + i * 32} y={104} textAnchor="middle" fontSize={16} fontWeight={900} fill={INK}>0</text></g>)}
-      <Txt x={250} y={146}>0点が 5こ分</Txt>
+      <Txt x={250} y={26}>1こ 0円の おまけ</Txt>
+      {[0, 1, 2, 3, 4].map((i) => <g key={i}><circle cx={190 + i * 30} cy={78} r={13} fill={ORANGE} stroke={INK} strokeWidth={1.6} /><text x={190 + i * 30} y={84} textAnchor="middle" fontSize={16} fontWeight={900} fill={INK}>0</text></g>)}
+      <Txt x={250} y={116} size={16} color={SOFT}>おまけが 5こ</Txt>
+      <Txt x={250} y={146}>0円が 5こ分</Txt>
       <Txt x={250} y={176} size={22}>0×5=0</Txt>
     </Pict>
   );
@@ -193,16 +192,16 @@ function JkSusumeru({ caption }: { caption?: string }) {
 function JkModosu({ caption }: { caption?: string }) {
   return (
     <Pict w={340} h={150} label="1時15分から 15分もどって 1時。そこから 15分もどって 12時45分。" caption={caption}>
-      <Clock cx={56} cy={50} r={40} h={1} m={15} />
+      <Clock cx={56} cy={50} r={40} h={12} m={45} arc={[45, 0]} color={BLUE} />
       <Clock cx={170} cy={50} r={40} h={1} m={0} arc={[0, 15]} />
-      <Clock cx={284} cy={50} r={40} h={12} m={45} arc={[45, 0]} color={BLUE} />
-      <Arrow from={[124, 50]} to={[100, 50]} color={RED} />
-      <Arrow from={[238, 50]} to={[214, 50]} color={BLUE} />
-      <Txt x={56} y={120}>1:15</Txt>
+      <Clock cx={284} cy={50} r={40} h={1} m={15} />
+      <Arrow from={[238, 50]} to={[214, 50]} color={RED} />
+      <Arrow from={[124, 50]} to={[100, 50]} color={BLUE} />
+      <Txt x={56} y={120}>12:45</Txt>
       <Txt x={170} y={120}>1:00</Txt>
-      <Txt x={284} y={120}>12:45</Txt>
-      <Txt x={113} y={144} color={RED}>15分前</Txt>
-      <Txt x={227} y={144} color={BLUE}>15分前</Txt>
+      <Txt x={284} y={120}>1:15</Txt>
+      <Txt x={113} y={144} color={BLUE}>15分前</Txt>
+      <Txt x={227} y={144} color={RED}>15分前</Txt>
     </Pict>
   );
 }
@@ -254,12 +253,12 @@ function WzSara({ caption }: { caption?: string }) {
         );
       })}
       <Txt x={170} y={186} size={30}>12 ÷ 3 = 4</Txt>
-      <Pt from={[92, 220]} to={[96, 194]} />
+      <Pt from={[92, 220]} to={[96, 203]} />
       <Txt x={92} y={238}>あめ ぜんぶ</Txt>
       <Txt x={192} y={238}>人数</Txt>
-      <Pt from={[192, 222]} to={[183, 194]} />
+      <Pt from={[192, 222]} to={[183, 203]} />
       <Txt x={284} y={238}>1人分</Txt>
-      <Pt from={[284, 222]} to={[270, 194]} />
+      <Pt from={[284, 222]} to={[270, 203]} />
     </Pict>
   );
 }
@@ -701,7 +700,7 @@ function Kh23({ caption }: { caption?: string }) {
 function Kh67({ caption }: { caption?: string }) {
   return (
     <Pict w={340} h={300} label="67×8 の ひっ算。7×8=56 で 6を 書いて 5を くり上げ、6×8=48 と 5で 53。答えは 536。" caption={caption}>
-      <Kake head="くり上がりが 2回 ある ひっ算" top={["6", "7"]} m="8" carry={["5", ""]} ans={["5", "3", "6"]} notes={["① 7×8=56。6を 書いて、5を くり上げる", "② 6×8=48。くり上げた 5を たして 53", "53を そのまま 左に 書く"]} />
+      <Kake head="67×8 の ひっ算" top={["6", "7"]} m="8" carry={["5", ""]} ans={["5", "3", "6"]} notes={["① 7×8=56。6を 書いて、5を くり上げる", "② 6×8=48。くり上げた 5を たして 53", "53を そのまま 左に 書く"]} />
     </Pict>
   );
 }
@@ -765,8 +764,8 @@ function EnHankei({ caption }: { caption?: string }) {
         <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos((a * Math.PI) / 180)} y2={cy + r * Math.sin((a * Math.PI) / 180)} stroke={i === 0 ? RED : BLUE} strokeWidth={3} />
       ))}
       <circle cx={cx} cy={cy} r={6} fill={RED} stroke={INK} strokeWidth={1.8} />
-      <Txt x={cx - 4} y={cy + 28} anchor="end" size={16}>中心</Txt>
-      <Pt from={[cx - 40, cy + 22]} to={[cx - 5, cy + 3]} />
+      <Txt x={cx} y={16} size={16}>中心</Txt>
+      <Pt from={[cx, 22]} to={[cx, cy - 6]} />
       <Txt x={170} y={236} size={17}>どの 向きでも 同じ 長さ。これが 半径</Txt>
     </Pict>
   );
@@ -787,8 +786,10 @@ function EnChokkei({ caption }: { caption?: string }) {
       <line x1={cx - r} y1={cy} x2={cx + r} y2={cy} stroke={BLUE} strokeWidth={4} />
       <line x1={cx} y1={cy} x2={cx + r} y2={cy} stroke={RED} strokeWidth={4} />
       <circle cx={cx} cy={cy} r={6} fill={RED} stroke={INK} strokeWidth={1.8} />
-      <Txt x={cx - 42} y={cy + 24} color={BLUE} size={16}>ちょっけい</Txt>
-      <Txt x={cx + 44} y={cy + 24} color={RED} size={16}>はんけい</Txt>
+      <Arrow from={[cx - r + 6, cy + 18]} to={[cx + r - 6, cy + 18]} color={BLUE} width={2.6} />
+      <Arrow from={[cx + r - 6, cy + 18]} to={[cx - r + 6, cy + 18]} color={BLUE} width={2.6} />
+      <Txt x={cx} y={cy + 42} color={BLUE} size={16}>ちょっけい(はしから はしまで)</Txt>
+      <Txt x={cx + 44} y={cy - 12} color={RED} size={16}>はんけい</Txt>
       <Txt x={170} y={218} size={16} color={SOFT}>はいいろの 線は 中心を 通らない</Txt>
       <Txt x={170} y={242} size={17}>中心を 通る 線が いちばん 長い</Txt>
     </Pict>
@@ -807,16 +808,18 @@ function EnKyu({ caption }: { caption?: string }) {
       <circle cx={58} cy={92} r={46} fill="url(#en-kyu-g)" stroke={INK} strokeWidth={2.4} />
       <Txt x={58} y={170}>ボール(球)</Txt>
       <Arrow from={[112, 92]} to={[160, 92]} color={BLUE} />
-      <Txt x={136} y={72} size={16}>半分に きる</Txt>
+      <Txt x={136} y={62} size={16}>半分に</Txt>
+      <Txt x={136} y={80} size={16}>きる</Txt>
       <circle cx={246} cy={92} r={70} fill="#ffd7dc" stroke={INK} strokeWidth={2.6} />
       <line x1={176} y1={92} x2={316} y2={92} stroke={BLUE} strokeWidth={3.4} />
       <line x1={246} y1={92} x2={246 + 49.5} y2={92 - 49.5} stroke={RED} strokeWidth={3.4} />
       <circle cx={246} cy={92} r={6} fill={RED} stroke={INK} strokeWidth={1.8} />
-      <Txt x={246} y={190}>きり口は 円</Txt>
-      <Pt from={[230, 222]} to={[246, 96]} />
+      <Txt x={246} y={206}>きり口は 円</Txt>
+      <Pt from={[246, 184]} to={[246, 98]} />
       <Txt x={170} y={244} size={16}>中心・半径・直径は 円と 同じ</Txt>
-      <Txt x={206} y={116} size={16} color={BLUE}>ちょっけい</Txt>
-      <Txt x={304} y={30} size={16} color={RED}>はんけい</Txt>
+      <Txt x={210} y={82} size={16} color={BLUE}>ちょっけい</Txt>
+      <Txt x={296} y={14} size={16} color={RED}>はんけい</Txt>
+      <Pt from={[290, 20]} to={[272, 66]} color={RED} />
     </Pict>
   );
 }
@@ -894,8 +897,8 @@ function ShTateTasu({ caption }: { caption?: string }) {
 
 function ShTateHiku1({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={262} label="3.2−1.5 の ひっ算。一の位の 2から 5は ひけないので、整数の 3から 1かりて 12−5=7。答えは 1.7。" caption={caption}>
-      <ShTate op="−" top={["3", ".", "2"]} neu={["2", "", "12"]} cross={[true, false, true]} sub={["1", ".", "5"]} ans={["1", ".", "7"]} notes={["2から 5は ひけない。3から 1かりて 12", "12−5=7、2−1=1。小数点は そのまま"]} />
+    <Pict w={340} h={290} label="3.2−1.5 の ひっ算。小数点の 右の 2から 5は ひけないので、左の 3から 1かりて 12−5=7。答えは 1.7。" caption={caption}>
+      <ShTate op="−" top={["3", ".", "2"]} neu={["2", "", "12"]} cross={[true, false, true]} sub={["1", ".", "5"]} ans={["1", ".", "7"]} notes={["小数点の 右の 2から 5は ひけない", "左の 3から 1かりて 12", "12−5=7、2−1=1。小数点は そのまま"]} />
     </Pict>
   );
 }
@@ -1096,13 +1099,13 @@ function BnIchi({ caption }: { caption?: string }) {
       <Txt x={165} y={22}>小さい テープを 5こ あつめる</Txt>
       {Array.from({ length: 5 }, (_, i) => (
         <g key={i}>
-          <rect x={20 + i * 62} y={36} width={56} height={56} fill={RB[i % 5]} stroke={INK} strokeWidth={2} opacity={0.9} />
-          <F x={48 + i * 62} y={66} n="1" d="5" size={19} color="#fff" />
+          <rect x={20 + i * 62} y={36} width={56} height={56} fill={RB[i % 5]} fillOpacity={0.35} stroke={INK} strokeWidth={2} />
+          <F x={48 + i * 62} y={66} n="1" d="5" size={19} />
         </g>
       ))}
       <Arrow from={[170, 100]} to={[170, 126]} color={BLUE} />
-      <rect x={20} y={134} width={300} height={44} fill={BLUE} stroke={INK} strokeWidth={3} opacity={0.9} />
-      <Txt x={170} y={163} color="#fff">もとの 1m</Txt>
+      <rect x={20} y={134} width={300} height={44} fill={BLUE} fillOpacity={0.35} stroke={INK} strokeWidth={3} />
+      <Txt x={170} y={163}>もとの 1m</Txt>
       <F x={120} y={222} n="5" d="5" size={24} />
       <Txt x={170} y={226} size={26}>=</Txt>
       <Txt x={206} y={226} size={26}>1</Txt>
@@ -1136,7 +1139,7 @@ function BnHikuBase({ d, a, b, one, caption }: { d: number; a: number; b: number
       <F x={304} y={32} n={String(a)} d={String(d)} size={20} />
       {one && <Txt x={20} y={76} anchor="start" size={16}>1と おなじ</Txt>}
       <Txt x={170} y={86} size={26}>−</Txt>
-      <TapeRow x={20} y={98} w={250} d={d} n={a} color={BLUE} dash={b} />
+      <TapeRow x={20} y={98} w={250} d={d} n={b} color={RED} />
       <F x={304} y={114} n={String(b)} d={String(d)} size={20} color={RED} />
       <Txt x={170} y={170} size={26}>=</Txt>
       <TapeRow x={20} y={182} w={250} d={d} n={r} color={BLUE} />
@@ -1482,9 +1485,9 @@ function SrKeta({ caption }: { caption?: string }) {
     <Pict w={340} h={270} label="5本の ぼうの そろばん。左の けたほど 大きい 位。定位点の ある けたが 一の 位で、左へ 十の 位、百の 位。" caption={caption}>
       <Txt x={120} y={20} size={16}>左ほど 大きい 位</Txt>
       <Soroban x={10} y={34} digits={[0, 0, 0, 3, 6]} pw={44} tei={4} />
-      <Txt x={106} y={236} size={18}>百</Txt>
-      <Txt x={150} y={236} size={18}>十</Txt>
-      <Txt x={194} y={236} size={18}>一</Txt>
+      <Txt x={128} y={236} size={18}>百</Txt>
+      <Txt x={172} y={236} size={18}>十</Txt>
+      <Txt x={216} y={236} size={18}>一</Txt>
       <Pt from={[250, 70]} to={[222, 90]} />
       <Txt x={244} y={66} anchor="start" size={17}>ていいてん</Txt>
       <Txt x={250} y={94} anchor="start" size={16}>(はりの 点)</Txt>
@@ -1584,18 +1587,21 @@ function OwWake1({ caption }: { caption?: string }) {
 
 function OwWake2({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={270} label="6たばと 9まいを 3人で 分けると、1人 2たばと 3まい。20+3=23。69÷3=23。" caption={caption}>
+    <Pict w={340} h={374} label="69まいは、6たばと ばら9まい。3人で 分けると、1人 2たばと 3まい。20+3=23。69÷3=23。" caption={caption}>
+      <Txt x={170} y={22}>69まい = 6たば と ばら9まい</Txt>
+      {[0, 1, 2, 3, 4, 5].map((i) => <Taba key={i} x={16 + i * 40} y={42} w={32} h={26} />)}
+      {Array.from({ length: 9 }, (_, k) => <rect key={k} x={262 + (k % 3) * 20} y={40 + Math.floor(k / 3) * 22} width={16} height={19} fill="#ff8fa3" stroke={INK} strokeWidth={1.4} />)}
+      <Arrow from={[170, 112]} to={[170, 132]} color={BLUE} />
       {["Aさん", "Bさん", "Cさん"].map((n, i) => (
         <g key={n}>
-          <Txt x={56 + i * 114} y={24}>{n}</Txt>
-          <Taba x={26 + i * 114} y={78} />
-          <Taba x={26 + i * 114} y={134} />
-          {[0, 1, 2].map((k) => <rect key={k} x={28 + i * 114 + k * 22} y={162} width={18} height={24} fill="#ff8fa3" stroke={INK} strokeWidth={1.4} />)}
-          <Txt x={56 + i * 114} y={214} size={16}>20+3=23</Txt>
+          <Txt x={56 + i * 114} y={152}>{n}</Txt>
+          <Taba x={26 + i * 114} y={188} />
+          <Taba x={26 + i * 114} y={244} />
+          {[0, 1, 2].map((k) => <rect key={k} x={28 + i * 114 + k * 22} y={292} width={18} height={24} fill="#ff8fa3" stroke={INK} strokeWidth={1.4} />)}
+          <Txt x={56 + i * 114} y={338} size={16}>20+3=23</Txt>
         </g>
       ))}
-      <Txt x={170} y={248} size={16}>たばは 20まい分、ばらは 3まい</Txt>
-      <Txt x={170} y={266} size={16}>60÷3=20 と 9÷3=3</Txt>
+      <Txt x={170} y={364} size={16}>60÷3=20 と 9÷3=3</Txt>
     </Pict>
   );
 }

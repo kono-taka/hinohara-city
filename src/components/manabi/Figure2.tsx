@@ -1,5 +1,6 @@
 import type { ShapeKind } from "@/lib/manabi/types";
 import { T, type Pick } from "./Figure";
+import { bun } from "./bun";
 
 /*
  * 2年生から使う図。1年の図(Figure.tsx)と同じ色・線の太さで描く。
@@ -319,10 +320,10 @@ export function BarGraph({ cols, unit = "", max, tick = 1, pick }: { cols: { lab
 export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <table className="mn-ftable">
-      <thead><tr>{head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+      <thead><tr>{head.map((h, i) => <th key={i}>{bun(h)}</th>)}</tr></thead>
       <tbody>
         {rows.map((r, i) => (
-          <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
+          <tr key={i}>{r.map((c, j) => <td key={j}>{bun(c)}</td>)}</tr>
         ))}
       </tbody>
     </table>
