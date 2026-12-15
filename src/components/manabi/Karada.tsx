@@ -64,13 +64,16 @@ const SHAPE: Record<Organ, { el: React.ReactNode; label: [number, number]; name:
 /** かさねる 順(うしろ → まえ) */
 const ORDER: Organ[] = ["jinzou", "shokudou", "hai", "shinzou", "kanzou", "i", "daichou", "shouchou", "kuchi"];
 
-function Body({ show, hi, children, label, grow }: { show: Organ[]; hi?: Organ | null; children?: React.ReactNode; label: string; /** はいの 大きさ(息) */ grow?: number }) {
+function Body({ show, hi, children, label, grow, names }: { show: Organ[]; hi?: Organ | null; children?: React.ReactNode; label: string; /** はいの 大きさ(息) */ grow?: number; /** いつも 名前を 出す 臓器(絵の どこが 何かを わかる ように) */ names?: Organ[] }) {
   return (
     <svg viewBox="0 0 220 320" width="100%" style={{ maxWidth: 300 }} role="img" aria-label={label}>
       <circle cx={110} cy={36} r={26} fill={SKIN} stroke={INK} strokeWidth={2} />
       <path d="M98 60V72Q62 76 50 98L46 314H174L170 98Q158 76 122 72V60" fill={SKIN} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
       {ORDER.filter((o) => show.includes(o)).map((o) => (
         <g key={o} className="pl-kd-organ" style={{ opacity: hi && hi !== o ? 0.3 : 1, transformOrigin: "110px 132px", transform: o === "hai" && grow ? `scale(${grow})` : undefined }}>{SHAPE[o].el}</g>
+      ))}
+      {(names ?? []).filter((o) => o !== hi).map((o) => (
+        <text key={`n-${o}`} x={SHAPE[o].label[0]} y={SHAPE[o].label[1]} fontSize={14} fontWeight={900} fill={INK} stroke="#fff" strokeWidth={4} paintOrder="stroke">{SHAPE[o].name}</text>
       ))}
       {hi && (
         <text key={hi} className="pl-pop" x={SHAPE[hi].label[0]} y={SHAPE[hi].label[1]} fontSize={15} fontWeight={900} fill={INK} stroke="#fff" strokeWidth={4} paintOrder="stroke">{SHAPE[hi].name}</text>
@@ -93,7 +96,8 @@ function KokyuPlay() {
   const go = (k: "suu" | "haku") => { setIki(k); setN((v) => v + 1); setBoth((s) => new Set(s).add(k)); };
   return (
     <div className="pl">
-      <Body show={["hai", "shinzou"]} hi={iki ? "hai" : null} label={iki === "suu" ? "息を すって、はいが ふくらむ" : iki === "haku" ? "息を はいて、はいが ちぢむ" : "体の 中の はい"} grow={iki === "suu" ? 1.1 : iki === "haku" ? 0.94 : 1}>
+      <Body show={["hai"]} names={["hai"]} hi={iki ? "hai" : null} label={iki === "suu" ? "息を すって、はいが ふくらむ" : iki === "haku" ? "息を はいて、はいが ちぢむ" : "体の 中の はい"} grow={iki === "suu" ? 1.1 : iki === "haku" ? 0.94 : 1}>
+        <text x={118} y={84} fontSize={14} fontWeight={900} fill={INK} stroke="#fff" strokeWidth={4} paintOrder="stroke">きかん</text>
         {iki && (
           <g key={`a${n}`} className="pl-pop">
             {iki === "suu" ? (
@@ -142,7 +146,7 @@ function ShoukaPlay() {
   const end = i === MICHI.length - 1;
   return (
     <div className="pl">
-      <Body show={["shokudou", "kanzou", "i", "daichou", "shouchou", "kuchi"]} hi={cur?.o ?? null} label={cur ? `食べ物が ${SHAPE[cur.o].name}に ある` : "食べ物の 通り道"}>
+      <Body show={["shokudou", "i", "daichou", "shouchou", "kuchi"]} names={["kuchi", "shokudou", "i", "shouchou", "daichou"]} hi={cur?.o ?? null} label={cur ? `食べ物が ${SHAPE[cur.o].name}に ある` : "食べ物の 通り道"}>
         {cur && (
           <g className="pl-kd-food" style={{ transform: `translate(${cur.at[0]}px, ${cur.at[1]}px)` }}>
             <circle r={7} fill="#fff7c2" stroke={INK} strokeWidth={2} />
@@ -241,10 +245,8 @@ const ZOUKI: { o: Organ; name: string; text: string }[] = [
   { o: "hai", name: "はい", text: "空気{くうき}の中{なか}の酸素{さんそ}を取{と}り入{い}れ、二酸化炭素{にさんかたんそ}を出{だ}す。" },
   { o: "shinzou", name: "心臓{しんぞう}", text: "ポンプのように、血液{けつえき}を全身{ぜんしん}に送{おく}り出{だ}す。" },
   { o: "i", name: "胃{い}", text: "胃液{いえき}で、食{た}べ物{もの}を消化{しょうか}する。" },
-  { o: "kanzou", name: "かん臓{ぞう}", text: "小腸{しょうちょう}で吸収{きゅうしゅう}した養分{ようぶん}の一部{いちぶ}を、たくわえる。" },
   { o: "shouchou", name: "小腸{しょうちょう}", text: "消化{しょうか}された養分{ようぶん}を吸収{きゅうしゅう}する。" },
   { o: "daichou", name: "大腸{だいちょう}", text: "水分{すいぶん}を吸収{きゅうしゅう}する。" },
-  { o: "jinzou", name: "じん臓{ぞう}", text: "血液{けつえき}の中{なか}のいらないものをこし取{と}って、にょうをつくる。" },
 ];
 
 function ZoukiPlay() {
@@ -252,7 +254,7 @@ function ZoukiPlay() {
   const cur = ZOUKI.find((z) => z.o === o);
   return (
     <div className="pl">
-      <Body show={["jinzou", "shokudou", "hai", "shinzou", "kanzou", "i", "daichou", "shouchou"]} hi={o} label={cur ? `${SHAPE[cur.o].name}の 場所` : "体の 中の 臓器"} />
+      <Body show={["shokudou", "hai", "shinzou", "i", "daichou", "shouchou"]} names={["hai", "shinzou", "i", "shouchou", "daichou"]} hi={o} label={cur ? `${SHAPE[cur.o].name}の 場所` : "体の 中の 臓器"} />
       <div className="pl-ctrl" role="group" aria-label="臓器を えらぶ">
         {ZOUKI.map((z) => (
           <button key={z.o} type="button" className={`pl-btn pl-ts-pick${o === z.o ? " on" : ""}`} aria-pressed={o === z.o} onClick={() => setO(z.o)}>{bun(z.name)}</button>
