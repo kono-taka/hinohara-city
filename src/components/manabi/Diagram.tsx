@@ -227,6 +227,31 @@ function Cycle({ items, center, caption }: { items: DItem[]; center?: string; ca
   };
   const [dx, dy] = at(pos);
   const active = clock.reduced ? -1 : Math.round(pos) % n;
+  // 円の まわりに 1行で おける のは 7字 くらいまで。長い ことばは 円に すると かさなったり、画面から はみ出したり する
+  // (じゅんかんの 円図、2026-12-15 たか・npm run kodomo)ので、たての 流れに して「はじめに もどる」を そえる
+  if (items.some((x) => plain(x.text).length > 7)) {
+    return (
+      <Frame clock={clock} label={plain(`${items.map((x) => x.text).join(" → ")} → ${items[0].text}(くりかえす)`)} caption={caption} wide>
+        <div className="dg-flow dg-cycle-list">
+          {items.map((x, i) => (
+            <Fragment key={i}>
+              <div className={`dg-flow-node seen${i === active ? " on" : ""}`}>
+                {x.icon ? <span className="ic"><Illust name={x.icon} size={52} /></span> : <span className="dg-cycle-n">{i + 1}</span>}
+                <span className="tx">{bun(x.text)}</span>
+              </div>
+              <div className="dg-flow-arrow seen" aria-hidden="true">
+                <span className="go">
+                  {i === n - 1 && <small>1に もどって くりかえす</small>}
+                  <i className="line"><b className="dot" /></i>
+                </span>
+              </div>
+            </Fragment>
+          ))}
+          {center && <p className="dg-cycle-center">{bun(center)}</p>}
+        </div>
+      </Frame>
+    );
+  }
   return (
     <Frame clock={clock} label={plain(`${items.map((x) => x.text).join(" → ")} → ${items[0].text}(くりかえす)`)} caption={caption}>
       <svg {...svgBox(W, W)}>
@@ -690,15 +715,24 @@ function Mix({ a, b, out, names, caption }: { a: string; b: string; out: string;
   const tt = clock.t % 5;
   const m = span(tt, 0.3, 1.6);
   const r = span(tt, 1.6, 2.6);
+  // 「あかい セロハン + あおい セロハン = …」のように 長いと 1行に 入らない(npm run kodomo)ので 2行に する
+  const long = `${names[0]} + ${names[1]} = ${names[2]}`.length > 16;
   return (
     <Frame clock={clock} label={`${names[0]} と ${names[1]} を まぜると ${names[2]}`} caption={caption}>
-      <svg {...svgBox(340, 170)}>
+      <svg {...svgBox(340, long ? 196 : 170)}>
         <circle cx={lerp(70, 140, m)} cy={76} r={46} fill={a} opacity={0.92} />
         <circle cx={lerp(270, 200, m)} cy={76} r={46} fill={b} opacity={0.92} />
         <circle cx={170} cy={76} r={44 * r} fill={out} stroke="#fff" strokeWidth={4 * r} />
         <text x={lerp(70, 120, m)} y={152} textAnchor="middle" fontSize={16} fontWeight={900} fill={INK} opacity={1 - r}>{names[0]}</text>
         <text x={lerp(270, 220, m)} y={152} textAnchor="middle" fontSize={16} fontWeight={900} fill={INK} opacity={1 - r}>{names[1]}</text>
-        <text x={170} y={152} textAnchor="middle" fontSize={18} fontWeight={900} fill={INK} opacity={r}>{`${names[0]} + ${names[1]} = ${names[2]}`}</text>
+        {long ? (
+          <text x={170} y={150} textAnchor="middle" fontSize={17} fontWeight={900} fill={INK} opacity={r}>
+            <tspan x={170}>{`${names[0]} + ${names[1]}`}</tspan>
+            <tspan x={170} dy={28}>{`= ${names[2]}`}</tspan>
+          </text>
+        ) : (
+          <text x={170} y={152} textAnchor="middle" fontSize={18} fontWeight={900} fill={INK} opacity={r}>{`${names[0]} + ${names[1]} = ${names[2]}`}</text>
+        )}
       </svg>
     </Frame>
   );
@@ -1093,6 +1127,24 @@ function Move({ motion, points, caption }: { motion: Motion; points?: string[]; 
 function HeartShape({ x, y, s, fill }: { x: number; y: number; s: number; fill: string }) {
   return <path d="M0 10 C-14 -6 -34 6 -22 22 L0 44 L22 22 C34 6 14 -6 0 10 Z" transform={`translate(${x},${y}) scale(${s})`} fill={fill} stroke={INK} strokeWidth={2.5 / s} strokeLinejoin="round" />;
 }
+/** 図の 下の ことば。左右の はばに 入らない ときは ことばの 切れ目(空白)で 2〜3行に する(npm run kodomo で はみ出しを 見つけた) */
+function WrapText({ x, y, text, max = 8, size = 14 }: { x: number; y: number; text: string; max?: number; size?: number }) {
+  const rows: string[] = [];
+  for (const w of text.split(" ")) {
+    const last = rows[rows.length - 1];
+    if (last !== undefined && (last + " " + w).length <= max) rows[rows.length - 1] = last + " " + w;
+    else rows.push(w);
+  }
+  const lh = size + 4;
+  return (
+    <text x={x} y={y - (lh * (rows.length - 1)) / 2} textAnchor="middle" fontSize={size} fontWeight={900} fill={INK}>
+      {rows.map((r, i) => (
+        <tspan key={i} x={x} dy={i ? lh : 0}>{r}</tspan>
+      ))}
+    </text>
+  );
+}
+
 function Heart({ before, act, after, caption }: { before: string; act: string; after: string; caption?: string }) {
   const clock = useClock(4.2);
   const tt = clock.t % 6;
@@ -1101,11 +1153,11 @@ function Heart({ before, act, after, caption }: { before: string; act: string; a
   const bob = Math.sin(clock.t * 2.4) * 3;
   return (
     <Frame clock={clock} label={plain(`${before}。${act}と、${after}`)} caption={caption} wide>
-      <svg {...svgBox(360, 200)}>
+      <svg {...svgBox(360, 214)}>
         <g>
           <HeartShape x={66} y={86 + Math.abs(bob)} s={1.25} fill="#9aa0bd" />
           <path d="M46 156 h40 M52 150 h28" stroke={INK} strokeWidth={4} strokeLinecap="round" />
-          <text x={66} y={186} textAnchor="middle" fontSize={14} fontWeight={900} fill={INK}>{before}</text>
+          <WrapText x={66} y={188} text={before} />
         </g>
         <g opacity={0.25 + 0.75 * arrow}>
           <path d={`M120 110 H${120 + 110 * arrow}`} stroke="var(--mx-subj)" strokeWidth={5} strokeLinecap="round" />
@@ -1117,7 +1169,7 @@ function Heart({ before, act, after, caption }: { before: string; act: string; a
           {[0, 1, 2].map((i) => (
             <path key={i} d={`M${270 + i * 22} ${66 - 22 * up} l0 -8`} stroke={SUN} strokeWidth={3} strokeLinecap="round" opacity={up} transform={`rotate(${(i - 1) * 25} ${270 + i * 22} ${80 - 22 * up})`} />
           ))}
-          <text x={292} y={186} textAnchor="middle" fontSize={14} fontWeight={900} fill={INK}>{after}</text>
+          <WrapText x={292} y={188} text={after} />
         </g>
       </svg>
     </Frame>
