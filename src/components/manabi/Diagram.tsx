@@ -225,36 +225,61 @@ function Cycle({ items, center, caption }: { items: DItem[]; center?: string; ca
     const a = rad(-90 + (360 / n) * k);
     return [cx + R * Math.cos(a), cy + R * Math.sin(a)] as const;
   };
+  // ことばは まるの 下に HTML で 出す(長い ことばも 文節で 折り返して、となりと かさならない)。
+  // ことばの はば: まるを まんなかに して、左右 どちらか 近い 図の はしまで
+  const half = (px: number) => Math.min(px, W - px, 105) - 2;
+  // いちばん 下の ことばが はみ出ないよう、行の 数を みつもって 図の 高さを きめる(1行 15字ぶん・24)
+  const H = Math.max(W, ...items.map((x, k) => {
+    const [px, py] = at(k);
+    const lines = Math.ceil(x.text.replace(/\{[^}]*\}/g, "").length / Math.max(1, Math.floor((half(px) * 2) / 15)));
+    return py + 36 + lines * 24 + 8;
+  }));
   const [dx, dy] = at(pos);
   const active = clock.reduced ? -1 : Math.round(pos) % n;
   return (
     <Frame clock={clock} label={plain(`${items.map((x) => x.text).join(" → ")} → ${items[0].text}(くりかえす)`)} caption={caption}>
-      <svg {...svgBox(W, W)}>
-        <circle cx={cx} cy={cy} r={R} fill="none" stroke={SOFT} strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" />
-        {items.map((_, k) => {
-          // やじるし(つぎへ)
-          const a = rad(-90 + (360 / n) * (k + 0.5));
-          const x = cx + R * Math.cos(a);
-          const y = cy + R * Math.sin(a);
-          const deg = -90 + (360 / n) * (k + 0.5) + 90;
-          return <path key={`a${k}`} d="M-6 -6L4 0L-6 6" transform={`translate(${x},${y}) rotate(${deg})`} fill="none" stroke={SOFT} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />;
-        })}
-        {!clock.reduced && <circle cx={dx} cy={dy} r={9} className="dg-fill-subj" />}
+      <div className="dg-cyc" style={{ maxWidth: W * 1.4, aspectRatio: `${W} / ${H}` }}>
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" aria-hidden style={{ display: "block" }}>
+          <circle cx={cx} cy={cy} r={R} fill="none" stroke={SOFT} strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" />
+          {items.map((_, k) => {
+            // やじるし(つぎへ)
+            const a = rad(-90 + (360 / n) * (k + 0.5));
+            const x = cx + R * Math.cos(a);
+            const y = cy + R * Math.sin(a);
+            const deg = -90 + (360 / n) * (k + 0.5) + 90;
+            return <path key={`a${k}`} d="M-6 -6L4 0L-6 6" transform={`translate(${x},${y}) rotate(${deg})`} fill="none" stroke={SOFT} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />;
+          })}
+          {!clock.reduced && <circle cx={dx} cy={dy} r={9} className="dg-fill-subj" />}
+          {items.map((x, k) => {
+            const [px, py] = at(k);
+            const on = k === active;
+            return (
+              <g key={k} transform={`translate(${px},${py}) scale(${on ? 1.12 : 1})`} style={{ transition: "transform .3s" }}>
+                <circle r={30} fill="#fff" stroke={on ? "var(--mx-subj)" : "#e8e4da"} strokeWidth={on ? 4 : 2.5} />
+                {x.icon ? <IllustAt name={x.icon} x={-20} y={-20} size={40} /> : <text textAnchor="middle" dy={7} fontSize={20} fontWeight={900} fill={INK}>{k + 1}</text>}
+              </g>
+            );
+          })}
+          {center && (
+            <text x={cx} y={cy + 6} textAnchor="middle" fontSize={17} fontWeight={900} fill="var(--mx-subj-deep)">{center}</text>
+          )}
+        </svg>
         {items.map((x, k) => {
           const [px, py] = at(k);
-          const on = k === active;
           return (
-            <g key={k} transform={`translate(${px},${py}) scale(${on ? 1.12 : 1})`} style={{ transition: "transform .3s" }}>
-              <circle r={30} fill="#fff" stroke={on ? "var(--mx-subj)" : "#e8e4da"} strokeWidth={on ? 4 : 2.5} />
-              {x.icon ? <IllustAt name={x.icon} x={-20} y={-20} size={40} /> : <text textAnchor="middle" dy={7} fontSize={20} fontWeight={900} fill={INK}>{k + 1}</text>}
-              <text textAnchor="middle" y={50} fontSize={15} fontWeight={900} fill={INK} paintOrder="stroke" stroke="#fff" strokeWidth={5}>{plain(x.text)}</text>
-            </g>
+            <span
+              key={k}
+              className="dg-cyc-tx"
+              // かなの 分かち書きは、空白の ところでだけ 折る(文節わけに まかせると ひらがなの 語の 中で 折れる)。
+              // 漢字まじりの 文は サイト共通の 文節わけ(PhraseWrap)に まかせる。
+              data-nophrase={/ /.test(x.text) && !/[\u4e00-\u9fff]/.test(x.text) ? "" : undefined}
+              style={{ left: `${(px / W) * 100}%`, top: `${((py + 36) / H) * 100}%`, width: `${((half(px) * 2) / W) * 100}%` }}
+            >
+              {bun(x.text)}
+            </span>
           );
         })}
-        {center && (
-          <text x={cx} y={cy + 6} textAnchor="middle" fontSize={17} fontWeight={900} fill="var(--mx-subj-deep)">{center}</text>
-        )}
-      </svg>
+      </div>
     </Frame>
   );
 }
