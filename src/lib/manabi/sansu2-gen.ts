@@ -10,8 +10,8 @@ const hissanFig = (a: number, b: number, op: "+" | "-"): Figure => ({
   k: "table",
   head: ["", "十のくらい", "一のくらい"],
   rows: [
-    ["", String(Math.floor(a / 10)), String(a % 10)],
-    [op, b >= 10 ? String(Math.floor(b / 10)) : "", String(b % 10)],
+    [" ", a >= 10 ? String(Math.floor(a / 10)) : " ", String(a % 10)],
+    [op, b >= 10 ? String(Math.floor(b / 10)) : " ", String(b % 10)],
   ],
 });
 
@@ -63,7 +63,7 @@ const cmmm: Maker = (r) => {
     case 1: { const c = int(r, 2, 15); return eq(`${c * 10}mm は 何{なん}cm?`, c); }
     case 2: { const c = int(r, 1, 12), m = int(r, 1, 9); return eq(`${c}cm${m}mm は 何{なん}mm?`, c * 10 + m, { help: { k: "scale", from: 0, to: c + 1, step: 0.1, every: 10, marks: [c + m / 10], unit: "cm" } }); }
     case 3: { const a = int(r, 2, 8), b = int(r, 1, 6); const m1 = int(r, 1, 4), m2 = int(r, 1, 4); return eq(`${a}cm${m1}mm + ${b}cm${m2}mm は 何{なん}mm?`, (a + b) * 10 + m1 + m2); }
-    default: { const mm = int(r, 12, 98); return eq(`めもりを よもう。何{なん}mm?`, mm, { fig: { k: "scale", from: 0, to: Math.ceil(mm / 10) + 1, step: 0.1, every: 10, marks: [mm / 10], unit: "cm" } }); }
+    default: { const mm = int(r, 12, 98); return eq(`めもりを よもう。何{なん}mm?`, mm, { fig: { k: "scale", from: 0, to: Math.ceil(mm / 10) + 1, step: 0.1, every: 10, marks: [mm / 10], blank: [mm / 10], unit: "cm" } }); }
   }
 };
 const meter: Maker = (r) => {
@@ -83,11 +83,11 @@ const place3 = (r: Parameters<Maker>[0]) => {
 const kazu1000: Maker = (r) => {
   const { h, t, o, n } = place3(r);
   switch (int(r, 0, 5)) {
-    case 0: return eq(`100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["百のくらい", "十のくらい", "一のくらい"], digits: [String(h), String(t), String(o)] } });
-    case 1: return eq(`${n}の 十の位{くらい}の 数字{すうじ}は?`, t, { fig: { k: "place", cols: ["百のくらい", "十のくらい", "一のくらい"], digits: String(n).split("") } });
+    case 0: return eq(`100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["百", "十", "一"], digits: [String(h), String(t), String(o)] } });
+    case 1: return eq(`${n}の 十の位{くらい}の 数字{すうじ}は?`, t, { fig: { k: "place", cols: ["百", "十", "一"], digits: String(n).split("") } });
     case 2: { const k = int(r, 11, 99); return eq(`10が ${k}こで いくつ?`, k * 10); }
     case 3: { const a = int(r, 1, 9) * 10, b = int(r, 1, 9) * 10; return a + b >= 100 ? eq(`${a} + ${b} =`, a + b, { hint: `10が ${a / 10}こと ${b / 10}こ。` }) : eq(`${a + 100} - ${b} =`, a + 100 - b); }
-    case 4: { const m = int(r, 1, 9) * 100; const v = m + int(r, 1, 9) * 10; return eq("▲の 数{かず}は いくつ?", v, { fig: { k: "scale", from: m, to: m + 100, step: 10, every: 5, marks: [v] } }); }
+    case 4: { const m = int(r, 1, 9) * 100; const v = m + pick(r, [1, 2, 3, 4, 6, 7, 8, 9]) * 10; return eq("赤{あか}い ▼の 数{かず}は いくつ?", v, { fig: { k: "scale", from: m, to: m + 100, step: 10, every: 5, marks: [v], blank: [v] }, hint: `${m}から 1めもり 10ずつ すすむよ。` }); }
     default: { const b = n + pick(r, [-10, -1, 1, 10]); return ch("大{おお}きい ほうを えらぼう", String(Math.max(n, b)), [String(n), String(b)].sort()); }
   }
 };
@@ -95,10 +95,10 @@ const kazu10000: Maker = (r) => {
   const th = int(r, 1, 9), h = int(r, 0, 9), t = int(r, 0, 9), o = int(r, 0, 9);
   const n = th * 1000 + h * 100 + t * 10 + o;
   switch (int(r, 0, 4)) {
-    case 0: return eq(`1000が ${th}こ、100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["千のくらい", "百のくらい", "十のくらい", "一のくらい"], digits: [th, h, t, o].map(String) } });
+    case 0: return eq(`1000が ${th}こ、100が ${h}こ、10が ${t}こ、1が ${o}こで いくつ?`, n, { help: { k: "place", cols: ["千", "百", "十", "一"], digits: [th, h, t, o].map(String) } });
     case 1: { const k = int(r, 11, 99); return eq(`100が ${k}こで いくつ?`, k * 100); }
     case 2: { const a = int(r, 2, 9) * 100, b = int(r, 2, 9) * 100; return eq(`${a} + ${b} =`, a + b, { hint: `100が ${a / 100}こと ${b / 100}こ。` }); }
-    case 3: { const m = th * 1000; const v = m + int(r, 1, 9) * 100; return eq("▲の 数{かず}は いくつ?", v, { fig: { k: "scale", from: m, to: m + 1000, step: 100, every: 5, marks: [v] } }); }
+    case 3: { const m = th * 1000; const v = m + pick(r, [1, 2, 3, 4, 6, 7, 8, 9]) * 100; return eq("赤{あか}い ▼の 数{かず}は いくつ?", v, { fig: { k: "scale", from: m, to: m + 1000, step: 100, every: 5, marks: [v], blank: [v] }, hint: `${m}から 1めもり 100ずつ すすむよ。` }); }
     default: return eq(`${n}より 1 大{おお}きい 数{かず}は?`, n + 1);
   }
 };
@@ -128,9 +128,9 @@ const jikan: Maker = (r) => {
 const kufuu: Maker = (r) => {
   switch (int(r, 0, 3)) {
     case 0: { const a = int(r, 12, 59), b = int(r, 1, 9); return eq(`${a} + (${b} + ${10 - b}) =`, a + 10); }
-    case 1: { const a = int(r, 1, 9), b = int(r, 12, 48), x = 10 * int(r, 1, 3) + 10 - a; return eq(`${x} + ${b} + ${a} =`, x + b + a, { hint: `${x} + ${a} を 先{さき}に すると、きりの よい 数{かず}に なるよ。` }); }
-    case 2: { const a = int(r, 5, 9) * 10, b = int(r, 5, 9) * 10; return eq(`${a} + ${b} =`, a + b); }
-    default: { const a = int(r, 11, 18) * 10, b = int(r, 3, 9) * 10; return eq(`${a} - ${b} =`, a - b); }
+    case 1: { const a = int(r, 1, 9), b = int(r, 12, 48), x = 10 * int(r, 1, 3) + 10 - a; return eq(`${x} + ${b} + ${a} =`, x + b + a, { hint: `${x} + ${a} を 先{さき}に すると、きりの いい 数{かず}に なるよ。` }); }
+    case 2: { const a = int(r, 5, 9) * 10, b = int(r, 5, 9) * 10; return eq(`${a} + ${b} =`, a + b, { hint: `10が ${a / 10}こと ${b / 10}こで 10が いくつ?` }); }
+    default: { const a = int(r, 11, 18) * 10, b = int(r, 3, 9) * 10; return eq(`${a} - ${b} =`, a - b, { hint: `10が ${a / 10}こから ${b / 10}こを ひこう。` }); }
   }
 };
 
@@ -143,7 +143,7 @@ const kuku = (dans: number[]): Maker => (r, lv) => {
   switch (int(r, 0, 3)) {
     case 0:
     case 1:
-      return eq(`${a} × ${b} =`, a * b, lv === 1 ? { fig: { k: "array", rows: b, cols: a } } : {});
+      return eq(`${a} × ${b} =`, a * b, lv === 1 ? { fig: { k: "array", rows: b, cols: a } } : lv === 2 ? { fig: { k: "array", rows: 1, cols: a }, hint: `${a}が ${b}つぶん。${a}を ${b}かい たそう。` } : {});
     case 2: {
       const things = pick(r, [["さら", "いちご", "こ"], ["はこ", "ケーキ", "こ"], ["ふくろ", "あめ", "こ"], ["かご", "みかん", "こ"]] as const);
       return eq(`1${things[0]}に ${things[1]}が ${a}${things[2]}ずつ。${b}${things[0]}では 何{なん}${things[2]}?`, a * b, { help: { k: "array", rows: b, cols: a } });
@@ -162,11 +162,6 @@ const kukuSwap: Maker = (r) => {
   const a = int(r, 6, 9), b = int(r, 2, 5);
   return eq(`${a} × ${b} は ${b} × ${a} と おなじ。こたえは?`, a * b);
 };
-const twoDigit: Maker = (r) => {
-  const a = int(r, 11, 14), b = int(r, 2, 4);
-  return eq(`${a} × ${b} =`, a * b, { hint: `${a}を 10と ${a - 10}に わけて、10 × ${b} と ${a - 10} × ${b}。` });
-};
-
 /* ---------- テープ図 ---------- */
 const tape: Maker = (r) => {
   const whole = int(r, 20, 60), part = int(r, 6, whole - 8);
@@ -192,7 +187,7 @@ const bunsu: Maker = (r) => {
   switch (int(r, 0, 2)) {
     case 0: return ch("この 図{ず}は いくつに わけた 1つぶん?", `1/${d}`, ["1/2", "1/3", "1/4"], { fig: { k: "frac", d, n: 1, shape: chance(r, 0.5) ? "circle" : "bar" } });
     case 1: { const k = int(r, 2, 4); return eq(`${d * k}この 1/${d} は 何{なん}こ?`, k, { help: { k: "array", rows: d, cols: k } }); }
-    default: return eq(`1/${d} の いくつぶんで もとの 大{おお}きさ?`, d);
+    default: return eq(`1/${d} の いくつぶんで もとの 大{おお}きさ?`, d, { fig: { k: "frac", d, n: 1 } });
   }
 };
 
@@ -210,10 +205,10 @@ const graph: Maker = (r) => {
   const fig: Figure = { k: "graph", cols: icons.map((ic, i) => ({ icon: ic.k, n: ns[i] })) };
   const names = icons.map((x) => x.name);
   switch (int(r, 0, 3)) {
-    case 0: return ch("いちばん 多{おお}いのを タッチしよう", names[ns.indexOf(Math.max(...ns))], names, { fig });
-    case 1: return ch("いちばん 少{すく}ないのを タッチしよう", names[ns.indexOf(Math.min(...ns))], names, { fig });
-    case 2: return eq(`${names[0]}は ${names[1]}より いくつ ${ns[0] >= ns[1] ? "多{おお}い" : "少{すく}ない"}?`, Math.abs(ns[0] - ns[1]), { fig });
-    default: return eq("ぜんぶで いくつ?", ns[0] + ns[1] + ns[2], { fig });
+    case 0: return ch("すきな ものしらべ。いちばん 多{おお}いのを タッチしよう", names[ns.indexOf(Math.max(...ns))], names, { fig });
+    case 1: return ch("すきな ものしらべ。いちばん 少{すく}ないのを タッチしよう", names[ns.indexOf(Math.min(...ns))], names, { fig });
+    case 2: return eq(`すきな ものしらべ。${names[0]}は ${names[1]}より いくつ ${ns[0] >= ns[1] ? "多{おお}い" : "少{すく}ない"}?`, Math.abs(ns[0] - ns[1]), { fig });
+    default: return eq("すきな ものしらべ。ぜんぶで いくつ?", ns[0] + ns[1] + ns[2], { fig });
   }
 };
 
@@ -224,8 +219,11 @@ const shapes: Maker = (r) => {
   if (chance(r, 0.3)) {
     return pick(r, [eq("三角形{さんかくけい}の ちょう点{てん}は いくつ?", 3), eq("四角形{しかくけい}の へんは 何本{なんぼん}?", 4), eq("長方形{ちょうほうけい}の 直角{ちょっかく}は いくつ?", 4), eq("三角形{さんかくけい}の へんは 何本{なんぼん}?", 3)]);
   }
-  const items = shuffle(r, SH).slice(0, 3);
-  const target = pick(r, items);
+  // 答えが 2つに ならないように、同じ なかまに なる 形は 同じ 図に 入れない(正方形は 長方形の なかま)
+  const target = pick(r, SH);
+  const clash: Partial<Record<ShapeKind, ShapeKind[]>> = { sankaku: ["chokaku-sankaku"], shikaku: ["chouhoukei", "seihoukei"], chouhoukei: ["seihoukei"], seihoukei: ["chouhoukei"] };
+  const rest = shuffle(r, SH.filter((k) => k !== target && !(clash[target] ?? []).includes(k)));
+  const items = shuffle(r, [target, ...rest.slice(0, 2)]);
   return ch(`${NAME[target]}を タッチしよう`, NAME[target]!, items.map((k) => NAME[k]!), { fig: { k: "shapes", items } });
 };
 
@@ -240,7 +238,7 @@ export const MAKERS2: Record<string, Maker[]> = {
   "keisan-no-kufuu": [kufuu],
   "sankaku-shikaku": [shapes],
   "kakezan-1": [kuku([2, 5, 3, 4]), kuku([2, 5, 3, 4]), kukuNext],
-  "kakezan-2": [kuku([6, 7, 8, 9, 1]), kuku([6, 7, 8, 9]), kukuSwap, twoDigit],
+  "kakezan-2": [kuku([6, 7, 8, 9, 1]), kuku([6, 7, 8, 9]), kukuSwap],
   "kazu-10000": [kazu10000],
   "nagai-nagasa": [meter],
   "tape-zu": [tape],
