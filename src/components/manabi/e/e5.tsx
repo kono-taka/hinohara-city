@@ -14,61 +14,120 @@ function T({ x, y, children, anchor = "middle", size = 16, color = INK }: { x: n
 
 type P = { caption?: string };
 
-/** 名前の 札(字は 16) */
-function Tag(p: Parameters<typeof KitTag>[0]) {
-  return <KitTag size={16} {...p} />;
+/** 名前の 札(字は 16)。指し線は 字の はしから 出す(字の上を 通らない) */
+function Tag({ x, y, to, children, anchor = "start", hi, size = 16 }: Parameters<typeof KitTag>[0]) {
+  const color = hi ? RED : INK;
+  const w = Array.from(children).reduce((a, c) => a + (c.charCodeAt(0) < 256 ? 0.6 : 1), 0) * size;
+  const x0 = anchor === "start" ? x : anchor === "middle" ? x - w / 2 : x - w;
+  let sx = x;
+  let sy = y - size * 0.35;
+  if (to) {
+    if (to[1] < y - size) {
+      sx = Math.min(Math.max(to[0], x0 + 4), x0 + w - 4);
+      sy = y - size - 1;
+    } else if (to[1] > y + 2) {
+      sx = Math.min(Math.max(to[0], x0 + 4), x0 + w - 4);
+      sy = y + 4;
+    } else {
+      sx = to[0] >= x0 + w / 2 ? x0 + w + 3 : x0 - 3;
+    }
+  }
+  return (
+    <g>
+      {to && (
+        <>
+          <line x1={sx} y1={sy} x2={to[0]} y2={to[1]} stroke={color} strokeWidth={1.6} />
+          <circle cx={to[0]} cy={to[1]} r={3} fill={color} />
+        </>
+      )}
+      <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={900} fill={color} stroke="#fff" strokeWidth={4} paintOrder="stroke">
+        {children}
+      </text>
+    </g>
+  );
 }
 
 /* ================= 天気の へんか ================= */
 
-/** 空を 10に わけて 雲の 量を 見る */
+/** 見上げた 空を 10に わけて 雲の 量を 見る */
 function TenkiSora10({ caption }: P) {
-  const row = (y: number, n: number, label: string) => (
+  const R = 62;
+  const dome = (cx: number, cy: number, n: number) => (
     <g>
-      <T x={170} y={y - 10} size={16}>{label}</T>
-      {Array.from({ length: 10 }, (_, i) => (
-        <g key={i}>
-          <rect x={30 + i * 28} y={y} width={28} height={36} fill={i < n ? "#eceef5" : SKY} stroke={INK} strokeWidth={1.5} />
-          {i < n && <ellipse cx={44 + i * 28} cy={y + 18} rx={10} ry={7} fill="#fff" stroke={SOFT} strokeWidth={1.2} />}
-        </g>
-      ))}
+      <circle cx={cx} cy={cy} r={R} fill={SKY} stroke={INK} strokeWidth={2} />
+      {Array.from({ length: 10 }, (_, i) => {
+        const a0 = (i * 36 - 90) * (Math.PI / 180);
+        const a1 = ((i + 1) * 36 - 90) * (Math.PI / 180);
+        const am = (a0 + a1) / 2;
+        return (
+          <g key={i}>
+            {i < n && <path d={`M${cx} ${cy} L${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} Z`} fill="#f4f5fa" />}
+            {i < n && <ellipse cx={cx + R * 0.58 * Math.cos(am)} cy={cy + R * 0.58 * Math.sin(am)} rx={11} ry={7} fill="#fff" stroke={SOFT} strokeWidth={1.2} />}
+            <line x1={cx} y1={cy} x2={cx + R * Math.cos(a0)} y2={cy + R * Math.sin(a0)} stroke={INK} strokeWidth={1} opacity={0.55} />
+          </g>
+        );
+      })}
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke={INK} strokeWidth={2} />
     </g>
   );
   return (
-    <Pict w={340} h={206} label="空ぜんたいを10に分けて、雲が3つぶんなら晴れ、9つぶんならくもり。" caption={caption}>
-      <T x={170} y={20} size={16}>そらぜんたいを 10に わける</T>
-      {row(56, 3, "くもが 3つぶん → はれ")}
-      {row(130, 9, "くもが 9つぶん → くもり")}
-      <T x={170} y={198} size={16}>0〜8つぶんは はれ、9と 10は くもり</T>
+    <Pict w={340} h={250} label="見上げた空ぜんたいを、まるい空として10に分けた絵。左は雲が3つぶんで晴れ、右は雲が9つぶんでくもり。" caption={caption}>
+      <T x={170} y={20} size={16}>みあげた そらを 10に わける</T>
+      {dome(86, 98, 3)}
+      {dome(254, 98, 9)}
+      <T x={86} y={190} size={16}>くもが 3つぶん</T>
+      <T x={86} y={210} size={16} color={RED}>はれ</T>
+      <T x={254} y={190} size={16}>くもが 9つぶん</T>
+      <T x={254} y={210} size={16} color={RED}>くもり</T>
+      <T x={170} y={238} size={16}>0〜8つぶんは はれ、9と 10は くもり</T>
     </Pict>
   );
 }
 
 const TenkiKumo3 = (p: P) => <TenkiKumo {...p} />;
-const TenkiKumo2 = (p: P) => <TenkiKumo {...p} hide3 />;
+const TenkiKumo2 = (p: P) => <TenkiKumo {...p} hide3 variant="b" />;
 
-/** 3日分の 雲画像(日本の 上を 雲が 西から 東へ) */
-function TenkiKumo({ caption, hide3 }: P & { hide3?: boolean }) {
-  const days = [
-    { cx: 20, cloud: [28, 66], w: "はれ", d: "1にちめ" },
-    { cx: 126, cloud: [52, 58], w: "くもり", d: "2にちめ" },
-    { cx: 232, cloud: [68, 50], w: "あめ", d: "3にちめ" },
-  ];
+/** 日本の かたち(1まいの 雲画像の 中) */
+function Nihon() {
   return (
-    <Pict w={340} h={286} label="3日分の雲の写真。雲のかたまりが、日本の上を西から東へ動いて、日野原市の上に来る。" caption={caption}>
+    <g fill="#e5d7a8" stroke={INK} strokeWidth={1.5} strokeLinejoin="round">
+      <path d="M8 78 L20 72 L34 66 L46 62 L56 58 L64 50 L70 44 L72 34 L68 26 L74 20 L80 26 L80 40 L84 48 L82 58 L74 62 L66 70 L54 74 L40 76 L26 82 L12 84 Z" />
+      <path d="M70 6 L82 3 L92 9 L88 16 L76 16 Z" />
+      <path d="M4 88 L14 86 L16 96 L8 102 L2 96 Z" />
+      <path d="M22 86 L36 84 L38 90 L26 92 Z" />
+    </g>
+  );
+}
+
+/** 3日分の 雲画像(日本の 上を 雲が 西から 東へ)。variant b は 西の 空が はれていく 日 */
+function TenkiKumo({ caption, hide3, variant = "a" }: P & { hide3?: boolean; variant?: "a" | "b" }) {
+  const days = variant === "a"
+    ? [
+        { cx: 20, cloud: [[20, 58]], w: "はれ", d: "1にちめ" },
+        { cx: 126, cloud: [[40, 56]], w: "くもり", d: "2にちめ" },
+        { cx: 232, cloud: [[62, 54]], w: "あめ", d: "3にちめ" },
+      ]
+    : [
+        { cx: 20, cloud: [[48, 58], [64, 46], [60, 66], [74, 32]], w: "くもり", d: "1にちめ" },
+        { cx: 126, cloud: [[74, 28], [76, 14]], w: "はれ", d: "2にちめ" },
+        { cx: 232, cloud: [], w: "", d: "3にちめ" },
+      ];
+  return (
+    <Pict w={340} h={286} label={variant === "a" ? "3日分の雲の写真。雲のかたまりが、日本の上を西から東へ動いて、日野原市の上に来る。" : "2日分の雲の写真。1日目は日野原市の上に雲があるが、2日目は雲が東へ動いて、日野原市の西の空に雲がない。3日目は?"} caption={caption}>
       {days.map((d, di) => (
         <g key={d.d} transform={`translate(${d.cx} 30)`}>
           <rect width={96} height={110} rx={8} fill="#bfe0ff" stroke={INK} strokeWidth={2} />
-          <path d="M8 86 L22 82 L32 74 L48 68 L62 58 L74 46 L84 34 L90 40 L84 58 L72 72 L56 84 L38 92 L18 96 Z" fill="#e5d7a8" stroke={INK} strokeWidth={1.6} />
-          {!(hide3 && di === 2) && (
-            <g fill="#fff" stroke={SOFT} strokeWidth={1.4}>
-              <ellipse cx={d.cloud[0]} cy={d.cloud[1]} rx={22} ry={13} />
-              <ellipse cx={d.cloud[0] - 12} cy={d.cloud[1] + 6} rx={14} ry={9} />
-              <ellipse cx={d.cloud[0] + 13} cy={d.cloud[1] + 6} rx={15} ry={9} />
+          <Nihon />
+          {di === 0 && <T x={6} y={22} size={16} anchor="start">にほん</T>}
+          {!(hide3 && di === 2) && d.cloud.map(([cx, cy], k) => (
+            <g key={k} fill="#fff" stroke={SOFT} strokeWidth={1.4} opacity={0.95}>
+              <ellipse cx={cx} cy={cy} rx={16} ry={10} />
+              <ellipse cx={cx - 9} cy={cy + 5} rx={10} ry={7} />
+              <ellipse cx={cx + 10} cy={cy + 5} rx={11} ry={7} />
             </g>
-          )}
+          ))}
           {hide3 && di === 2 && <T x={48} y={64} size={40} color={SOFT}>?</T>}
-          <path d="M78 36 l5 8 l-10 0 z" fill={RED} stroke={INK} strokeWidth={1.2} />
+          <path d="M60 58 l6 -10 l6 10 z" fill={RED} stroke={INK} strokeWidth={1.2} />
           <T x={48} y={130} size={16}>{d.d}</T>
           <T x={48} y={152} size={16} color={RED}>{hide3 && di === 2 ? "?" : d.w}</T>
         </g>
@@ -76,7 +135,7 @@ function TenkiKumo({ caption, hide3 }: P & { hide3?: boolean }) {
       <Arrow from={[48, 212]} to={[292, 212]} color={BLUE} width={4} />
       <T x={34} y={238} size={17}>にし</T>
       <T x={304} y={238} size={17}>ひがし</T>
-      <T x={170} y={238} size={16}>くもは にしから ひがしへ</T>
+      <T x={170} y={238} size={16}>{variant === "a" ? "くもは にしから ひがしへ" : "あかい さんかくが ひのはら"}</T>
       <path d="M20 272 l6 -10 l6 10 z" fill={RED} stroke={INK} strokeWidth={1} />
       <T x={40} y={274} size={16} anchor="start" color={RED}>ひのはらの ばしょ</T>
     </Pict>
@@ -102,10 +161,10 @@ function HatsugaMame({ caption }: P) {
   );
 }
 
-type Dish = { name: string[]; water: "dry" | "damp" | "deep"; box?: boolean; temp?: string; sprout: boolean };
+type Dish = { name: string[]; water: "dry" | "damp" | "deep" | "soil"; box?: boolean; temp?: string; sprout: boolean };
 
 function DishPanel({ x, s }: { x: number; s: Dish }) {
-  const seedY = s.water === "deep" ? 150 : 112;
+  const seedY = s.water === "deep" ? 150 : s.water === "soil" ? 124 : 112;
   return (
     <g>
       {s.name.map((t, i) => (
@@ -113,7 +172,7 @@ function DishPanel({ x, s }: { x: number; s: Dish }) {
       ))}
       {/* 入れもの */}
       <path d={`M${x - 58} 104 L${x - 52} 176 L${x + 52} 176 L${x + 58} 104`} fill="#f4f8ff" stroke={INK} strokeWidth={2} />
-      <rect x={x - 52} y={s.water === "deep" ? 130 : 118} width={104} height={s.water === "deep" ? 46 : 58} fill={s.water === "dry" ? "#fff6df" : "#e3eef7"} />
+      <rect x={x - 52} y={s.water === "deep" ? 130 : 118} width={104} height={s.water === "deep" ? 46 : 58} fill={s.water === "dry" ? "#fff6df" : s.water === "soil" ? "#8b6a47" : "#e3eef7"} />
       {s.water === "deep" && <rect x={x - 54} y={92} width={108} height={84} fill={BLUE} opacity={0.28} />}
       {s.water === "deep" && <path d={`M${x - 54} 92 L${x + 54} 92`} stroke={BLUE} strokeWidth={2} />}
       {[-22, 20].map((dx) => (
@@ -160,6 +219,11 @@ const hOndo = (p: P) => (
   <JikkenPair {...p} label="へやに置いた種は芽が出て、冷蔵庫に入れた種は芽が出ない。どちらも箱をかぶせて暗くしてある。" note="かえたのは おんどだけ(どちらも くらい)"
     a={{ name: ["へや", "(あたたかい)"], water: "damp", box: true, temp: "20℃ ぐらい", sprout: true }}
     b={{ name: ["れいぞうこ", "(つめたい)"], water: "damp", box: true, temp: "5℃ ぐらい", sprout: false }} />
+);
+const hTsuchi = (p: P) => (
+  <JikkenPair {...p} label="土にまいた種も、綿にのせた種も、芽が出る。" note="かえたのは つちだけ(ほかは おなじ)"
+    a={{ name: ["つちに まく", "(みずは やる)"], water: "soil", sprout: true }}
+    b={{ name: ["わたに のせる", "(みずは やる)"], water: "damp", sprout: true }} />
 );
 const hHikari = (p: P) => (
   <JikkenPair {...p} label="箱をかぶせた種もかぶせない種も、芽が出る。" note="かえたのは ひかりだけ(ほかは おなじ)"
@@ -212,23 +276,29 @@ const hHiryou = (p: P) => (
 
 /** ヨウ素液: かける 前と 後 */
 function HatsugaYouso({ caption }: P) {
+  const BROWN = "#8b5a2b";
   const half = (x: number, after: boolean) => (
     <g>
-      <ellipse cx={x} cy={106} rx={64} ry={40} fill="#b9743f" stroke={INK} strokeWidth={2} />
-      <ellipse cx={x} cy={106} rx={55} ry={31} fill={after ? "#3b2a8a" : "#f8edc9"} stroke={INK} strokeWidth={1.5} />
+      <ellipse cx={x} cy={152} rx={52} ry={34} fill="#b9743f" stroke={INK} strokeWidth={2} />
+      <ellipse cx={x} cy={152} rx={44} ry={26} fill={after ? "#3b2a8a" : "#f8edc9"} stroke={INK} strokeWidth={1.5} />
     </g>
   );
   return (
-    <Pict w={340} h={196} label="種を半分に切って、ヨウ素液をかける前は黄白色、かけたあとは子葉が青むらさき色になる。" caption={caption}>
-      <T x={86} y={22} size={16}>ヨウそえきを</T>
-      <T x={86} y={42} size={16}>かける まえ</T>
-      <T x={254} y={22} size={16}>ヨウそえきを</T>
-      <T x={254} y={42} size={16}>かけた あと</T>
-      {half(86, false)}
-      {half(254, true)}
-      <T x={86} y={174} size={16}>うすい きいろ</T>
-      <T x={254} y={174} size={16} color="#3b2a8a">あおむらさき</T>
-      <line x1={170} y1={14} x2={170} y2={186} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 4" />
+    <Pict w={340} h={240} label="ヨウ素液は茶色の液。種を半分に切って、ヨウ素液をかける前の子葉はうすい黄色、かけたあとは青むらさき色になる。" caption={caption}>
+      <T x={100} y={22} size={16}>かける まえ</T>
+      <T x={262} y={22} size={16}>かけた あと</T>
+      {/* ヨウ素液の びん(スポイトつき) */}
+      <rect x={12} y={60} width={30} height={44} rx={5} fill={BROWN} stroke={INK} strokeWidth={2} />
+      <rect x={20} y={50} width={14} height={10} fill={BROWN} stroke={INK} strokeWidth={2} />
+      <rect x={21} y={34} width={12} height={16} rx={5} fill="#444" stroke={INK} strokeWidth={2} />
+      <T x={54} y={64} size={16} anchor="start">ヨウそえき</T>
+      <T x={54} y={86} size={16} anchor="start" color={BROWN}>ちゃいろの えき</T>
+      {half(100, false)}
+      {half(262, true)}
+      <T x={100} y={206} size={16}>うすい きいろ</T>
+      <T x={262} y={206} size={16} color="#3b2a8a">あおむらさき</T>
+      <T x={262} y={228} size={16}>でんぷんが ある</T>
+      <line x1={181} y1={110} x2={181} y2={232} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 4" />
     </Pict>
   );
 }
@@ -287,8 +357,8 @@ function Fish({ cy, male }: { cy: number; male: boolean }) {
       <ellipse cx={140} cy={cy} rx={78} ry={22} fill={body} stroke={INK} strokeWidth={2} />
       {!male && (
         <>
-          <ellipse cx={128} cy={cy + 6} rx={44} ry={24} fill={body} stroke={INK} strokeWidth={2} />
-          {[[110, 12], [124, 18], [138, 12], [118, 24], [132, 26]].map(([x, dy], i) => (
+          <ellipse cx={152} cy={cy + 9} rx={34} ry={21} fill={body} stroke={INK} strokeWidth={2} />
+          {[[138, 10], [152, 15], [166, 10], [144, 22], [158, 23]].map(([x, dy], i) => (
             <circle key={i} cx={x} cy={cy + dy} r={4.5} fill="#fff6c9" stroke={INK} strokeWidth={1} />
           ))}
         </>
@@ -320,31 +390,101 @@ function MedakaOsuMesu({ caption }: P) {
 function MedakaTamago({ caption }: P) {
   const pos: [number, number][] = [[86, 86], [254, 86], [86, 252], [254, 252]];
   const R = 46;
+  /** たまごの 中の メダカ(きいろい ようぶんの 上に のる) */
+  const embryo = (cx: number, cy: number, heart: boolean) => (
+    <g>
+      <circle cx={cx + 2} cy={cy + 8} r={25} fill="#f7c85a" stroke="#d9962a" strokeWidth={1.5} />
+      <path d={`M${cx - 20} ${cy - 18} Q${cx + 12} ${cy - 40} ${cx + 30} ${cy - 6} Q${cx + 34} ${cy + 8} ${cx + 24} ${cy + 22}`} fill="none" stroke="#b9955a" strokeWidth={10} strokeLinecap="round" />
+      <circle cx={cx - 21} cy={cy - 18} r={10} fill="#b9955a" />
+      <circle cx={cx - 24} cy={cy - 21} r={5} fill="#fff" stroke={INK} strokeWidth={1} />
+      <circle cx={cx - 24} cy={cy - 21} r={2.6} fill={INK} />
+      {heart && (
+        <g>
+          <path d={`M${cx - 12} ${cy - 6} Q${cx - 2} ${cy + 12} ${cx + 8} ${cy + 24} M${cx - 12} ${cy - 6} Q${cx - 18} ${cy + 10} ${cx - 16} ${cy + 26} M${cx - 12} ${cy - 6} Q${cx + 10} ${cy - 2} ${cx + 20} ${cy + 10}`} fill="none" stroke={RED} strokeWidth={2} />
+          <circle cx={cx - 12} cy={cy - 6} r={5.5} fill={RED} stroke="#fff" strokeWidth={1.2} />
+        </g>
+      )}
+    </g>
+  );
   return (
-    <Pict w={340} h={350} label="メダカの卵の中の変化。うんですぐ、約4日め(目ができる)、約6日め(心臓が動き血が流れる)、約11日め(子メダカがかえる)。" caption={caption}>
-      {pos.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={R} fill="#fdf3d2" stroke={INK} strokeWidth={2.5} />)}
+    <Pict w={340} h={350} label="メダカの卵の中の変化。うんですぐは丸い卵、約4日めは黄色い養分の上にメダカの頭と目ができる、約6日めは心臓が動いて血の通る道が見える、約11日めは卵から子メダカが出てくる。" caption={caption}>
+      {pos.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={R} fill="#fdf3d2" stroke={INK} strokeWidth={i === 3 ? 1.5 : 2.5} strokeDasharray={i === 3 ? "6 5" : undefined} />)}
       {/* うんですぐ */}
       <ellipse cx={pos[0][0]} cy={pos[0][1] - 8} rx={20} ry={12} fill="#f1e6a8" stroke={SOFT} strokeWidth={1.6} />
       <circle cx={pos[0][0] - 18} cy={pos[0][1] + 20} r={5} fill="#f5c14a" /><circle cx={pos[0][0] + 12} cy={pos[0][1] + 24} r={6} fill="#f5c14a" />
-      {/* 4日め: 目 */}
-      <path d={`M${pos[1][0] - 22} ${pos[1][1] + 18} Q${pos[1][0]} ${pos[1][1] - 40} ${pos[1][0] + 24} ${pos[1][1] + 14}`} fill="none" stroke="#a88a4a" strokeWidth={13} strokeLinecap="round" />
-      <circle cx={pos[1][0] - 17} cy={pos[1][1] - 8} r={6} fill={INK} /><circle cx={pos[1][0] - 3} cy={pos[1][1] - 16} r={6} fill={INK} />
-      {/* 6日め: 心臓・血 */}
-      <path d={`M${pos[2][0] - 24} ${pos[2][1] + 18} Q${pos[2][0]} ${pos[2][1] - 44} ${pos[2][0] + 26} ${pos[2][1] + 10}`} fill="none" stroke="#a88a4a" strokeWidth={14} strokeLinecap="round" />
-      <circle cx={pos[2][0] - 18} cy={pos[2][1] - 8} r={6} fill={INK} />
-      <circle cx={pos[2][0] - 2} cy={pos[2][1] + 10} r={7} fill={RED} />
-      <path d={`M${pos[2][0] + 4} ${pos[2][1] + 6} Q${pos[2][0] + 16} ${pos[2][1] - 12} ${pos[2][0] + 20} ${pos[2][1] + 12}`} fill="none" stroke={RED} strokeWidth={2.5} />
-      {/* 11日め */}
-      <path d={`M${pos[3][0] - 28} ${pos[3][1] + 10} Q${pos[3][0] - 14} ${pos[3][1] - 34} ${pos[3][0] + 14} ${pos[3][1] - 28} Q${pos[3][0] + 34} ${pos[3][1] - 16} ${pos[3][0] + 22} ${pos[3][1] + 22}`} fill="none" stroke="#a88a4a" strokeWidth={15} strokeLinecap="round" />
-      <circle cx={pos[3][0] - 14} cy={pos[3][1] - 22} r={7} fill={INK} />
+      {embryo(pos[1][0], pos[1][1], false)}
+      {embryo(pos[2][0], pos[2][1], true)}
+      {/* 11日め: 子メダカが 出てくる */}
+      <g>
+        <ellipse cx={pos[3][0] + 6} cy={pos[3][1] + 4} rx={34} ry={11} fill="#e6d9b0" stroke={INK} strokeWidth={2} transform={`rotate(-12 ${pos[3][0] + 6} ${pos[3][1] + 4})`} />
+        <path d={`M${pos[3][0] + 38} ${pos[3][1] - 2} L${pos[3][0] + 62} ${pos[3][1] - 14} L${pos[3][0] + 62} ${pos[3][1] + 8} Z`} fill="#e6d9b0" stroke={INK} strokeWidth={2} />
+        <ellipse cx={pos[3][0] - 8} cy={pos[3][1] + 14} rx={12} ry={8} fill="#f5b04a" stroke={INK} strokeWidth={1.6} />
+        <circle cx={pos[3][0] - 20} cy={pos[3][1] + 2} r={5} fill={INK} />
+      </g>
       <T x={pos[0][0]} y={pos[0][1] + 74} size={16}>1 うんだ すぐ</T>
       <T x={pos[1][0]} y={pos[1][1] + 74} size={16}>2 やく 4にち</T>
       <T x={pos[2][0]} y={pos[2][1] + 74} size={16}>3 やく 6にち</T>
       <T x={pos[3][0]} y={pos[3][1] + 74} size={16}>4 やく 11にち</T>
-      <Tag x={pos[1][0] - 70} y={pos[1][1] - 54} to={[pos[1][0] - 12, pos[1][1] - 12]} anchor="middle">め</Tag>
-      <Tag x={pos[2][0] + 56} y={pos[2][1] - 50} to={[pos[2][0] - 2, pos[2][1] + 10]} anchor="middle" hi>しんぞう</Tag>
-      <Tag x={pos[2][0] - 40} y={pos[2][1] - 52} to={[pos[2][0] + 14, pos[2][1] + 8]} anchor="middle">ちの みち</Tag>
-      <Tag x={pos[3][0] + 6} y={pos[3][1] - 56} to={[pos[3][0] - 10, pos[3][1] - 24]} anchor="middle">かえる</Tag>
+      <Tag x={pos[1][0] - 12} y={pos[1][1] - 60} to={[pos[1][0] - 24, pos[1][1] - 22]} anchor="middle">め</Tag>
+      <Tag x={pos[2][0] + 34} y={pos[2][1] - 60} to={[pos[2][0] - 12, pos[2][1] - 6]} anchor="middle" hi>しんぞう</Tag>
+      <Tag x={pos[2][0] + 50} y={pos[2][1] + 24} to={[pos[2][0] + 20, pos[2][1] + 10]} anchor="start" size={17}>ちの みち</Tag>
+      <Tag x={pos[3][0] + 10} y={pos[3][1] - 60} to={[pos[3][0] + 6, pos[3][1] - 8]} anchor="middle">うまれる</Tag>
+    </Pict>
+  );
+}
+
+/** 卵と 精子: 受精 */
+function MedakaJusei({ caption }: P) {
+  const sperm = (x: number, y: number, rot: number, o = 1) => (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`} opacity={o}>
+      <path d="M0 0 Q-8 -5 -14 0 Q-20 5 -26 0" fill="none" stroke={BLUE} strokeWidth={1.8} />
+      <circle cx={0} cy={0} r={3.6} fill={BLUE} />
+    </g>
+  );
+  return (
+    <Pict w={340} h={250} label="メダカの卵と精子の絵。精子は卵よりずっと小さい。精子がたくさん卵に近づき、そのうち1つが卵の中に入ることを受精という。" caption={caption}>
+      <T x={86} y={20} size={16}>1 せいしが ちかづく</T>
+      <T x={254} y={20} size={16}>2 1つが はいる</T>
+      {/* 左 */}
+      <circle cx={86} cy={112} r={42} fill="#fdf3d2" stroke={INK} strokeWidth={2.5} />
+      <ellipse cx={86} cy={104} rx={18} ry={11} fill="#f1e6a8" stroke={SOFT} strokeWidth={1.5} />
+      {sperm(36, 56, 150)}{sperm(144, 66, 30 + 120)}{sperm(34, 158, -150)}{sperm(146, 156, 200)}{sperm(40, 112, 180)}
+      {/* 右 */}
+      <circle cx={254} cy={112} r={42} fill="#fdf3d2" stroke={INK} strokeWidth={2.5} />
+      <ellipse cx={254} cy={104} rx={18} ry={11} fill="#f1e6a8" stroke={SOFT} strokeWidth={1.5} />
+      {sperm(246, 124, 0)}
+      {sperm(318, 70, -30, 0.5)}{sperm(320, 150, 10, 0.5)}{sperm(196, 160, 180, 0.5)}
+      <Arrow from={[166, 112]} to={[186, 112]} color={SOFT} width={3} />
+      <Tag x={8} y={186} to={[60, 150]} anchor="start" hi>たまご</Tag>
+      <Tag x={136} y={196} to={[146, 160]} anchor="start" hi>せいし</Tag>
+      <T x={170} y={214} size={16}>せいしは たまごより ずっと ちいさい</T>
+      <T x={170} y={238} size={16}>1つ はいる ことを じゅせい</T>
+    </Pict>
+  );
+}
+
+/** そうがんじっけんけんび鏡(かいぼうけんび鏡) */
+function MedakaKenbikyo({ caption }: P) {
+  return (
+    <Pict w={340} h={262} label="かいぼうけんび鏡の絵。両目でのぞく2つの筒、レンズ、卵をおく台、支える柱とそこ。" caption={caption}>
+      <rect x={70} y={226} width={200} height={16} rx={7} fill="#6c7aa8" stroke={INK} strokeWidth={2} />
+      <rect x={246} y={62} width={18} height={166} fill="#8c93b8" stroke={INK} strokeWidth={2} />
+      <rect x={196} y={64} width={56} height={14} rx={4} fill="#8c93b8" stroke={INK} strokeWidth={2} />
+      <path d="M136 60 L118 18 M206 60 L224 18" stroke="#444" strokeWidth={15} strokeLinecap="round" />
+      <circle cx={118} cy={18} r={9} fill="#9fb0ff" stroke={INK} strokeWidth={2} />
+      <circle cx={224} cy={18} r={9} fill="#9fb0ff" stroke={INK} strokeWidth={2} />
+      <rect x={112} y={58} width={118} height={38} rx={8} fill="#6c7aa8" stroke={INK} strokeWidth={2} />
+      <rect x={160} y={96} width={22} height={26} rx={4} fill="#444" stroke={INK} strokeWidth={2} />
+      <circle cx={171} cy={125} r={7} fill="#9fb0ff" stroke={INK} strokeWidth={2} />
+      <rect x={96} y={188} width={150} height={10} rx={3} fill="#8c93b8" stroke={INK} strokeWidth={2} />
+      <path d="M130 188 L134 168 L208 168 L212 188 Z" fill="#e8f4ff" stroke={INK} strokeWidth={2} />
+      <circle cx={158} cy={178} r={5} fill="#fdf3d2" stroke={INK} strokeWidth={1.4} />
+      <circle cx={178} cy={180} r={5} fill="#fdf3d2" stroke={INK} strokeWidth={1.4} />
+      <circle cx={196} cy={177} r={5} fill="#fdf3d2" stroke={INK} strokeWidth={1.4} />
+      <Tag x={232} y={42} to={[224, 22]} anchor="start" hi>のぞく ところ</Tag>
+      <Tag x={8} y={150} to={[152, 176]} anchor="start" hi>たまご</Tag>
+      <Tag x={8} y={218} to={[126, 193]} anchor="start">おく だい</Tag>
+      <Tag x={150} y={116} to={[165, 124]} anchor="end" size={17}>レンズ</Tag>
     </Pict>
   );
 }
@@ -415,6 +555,7 @@ function HitoKoukan({ caption }: P) {
 }
 
 function HitoSodachi({ caption }: P) {
+  const SKIN = "#ffd9b8";
   const row = (y: number, title: string, size: string, hint: string, shape: ReactNode) => (
     <g>
       <rect x={6} y={y} width={328} height={100} rx={10} fill="#fff" stroke={SOFT} strokeWidth={1.6} />
@@ -424,18 +565,74 @@ function HitoSodachi({ caption }: P) {
       <T x={128} y={y + 86} size={16} anchor="start">{hint}</T>
     </g>
   );
-  const baby = (cx: number, cy: number, k: number) => (
-    <g transform={`translate(${cx} ${cy}) scale(${k})`}>
-      <circle cx={-10} cy={4} r={12} fill="#ffd9b8" stroke={INK} strokeWidth={2 / k} />
-      <path d="M2 6 Q26 -4 22 18 Q14 30 -6 22" fill="#ffd9b8" stroke={INK} strokeWidth={2 / k} />
+  /** 手足の ある 赤ちゃん(ひざを かかえた ポーズ)。k は 大きさ */
+  const baby = (cx: number, cy: number, k: number) => {
+    const limb = (d: string) => (
+      <g fill="none" strokeLinecap="round">
+        <path d={d} stroke={INK} strokeWidth={9} />
+        <path d={d} stroke={SKIN} strokeWidth={5.4} />
+      </g>
+    );
+    return (
+      <g transform={`translate(${cx} ${cy}) scale(${k})`}>
+        {limb("M10 24 Q30 30 24 -4")}
+        {limb("M4 28 Q-10 40 6 46")}
+        <ellipse cx={8} cy={8} rx={14} ry={22} fill={SKIN} stroke={INK} strokeWidth={2} transform="rotate(14 8 8)" />
+        {limb("M2 -6 Q-6 8 -16 -6")}
+        <circle cx={-12} cy={-20} r={16} fill={SKIN} stroke={INK} strokeWidth={2} />
+        <path d="M-22 -22 q4 3 8 0" fill="none" stroke={INK} strokeWidth={1.6} strokeLinecap="round" />
+        <path d="M-17 -12 q4 3 8 0" fill="none" stroke={INK} strokeWidth={1.4} strokeLinecap="round" />
+      </g>
+    );
+  };
+  /** 4週の ようす(おおきく して 見せる): 大きな 頭と 小さな しっぽ、赤い 心臓 */
+  const embryo = (cx: number, cy: number) => (
+    <g transform={`translate(${cx} ${cy})`}>
+      <path d="M-4 -18 Q-26 8 -4 24 Q14 32 24 20 L34 26 L30 14 Q30 0 18 -4" fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-4 -18 Q-26 8 -4 24 Q14 32 24 20 L34 26 L30 14 Q30 0 18 -4" fill="none" stroke={SKIN} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={-2} cy={-14} r={14} fill={SKIN} stroke={INK} strokeWidth={2} />
+      <circle cx={-8} cy={-16} r={2.4} fill={INK} />
+      <circle cx={-8} cy={4} r={4.5} fill={RED} stroke="#fff" strokeWidth={1.2} />
     </g>
   );
   return (
-    <Pict w={340} h={430} label="受精卵(0.1mm)、4週(約5mm)、24週(約30cm)、38週(約50cm)の大きさ。" caption={caption}>
+    <Pict w={340} h={430} label="受精卵(0.1mm)、4週(約5mm、頭と小さなしっぽ、心臓が動く)、24週(約30cm、頭と手足がある)、38週(約50cm、生まれるころの赤ちゃん)の姿と大きさ。" caption={caption}>
       {row(6, "じゅせいらん", "やく 0.1mm", "かみの毛の ふとさ", <circle cx={60} cy={56} r={1.8} fill={INK} />)}
-      {row(112, "やく 4しゅう", "やく 5mm", "こめ1つぶ ぐらい", <g><ellipse cx={40} cy={166} rx={20} ry={9} fill="#f3efe0" stroke={INK} strokeWidth={1.5} /><circle cx={86} cy={164} r={5} fill="#ffd9b8" stroke={INK} strokeWidth={1.2} /></g>)}
-      {row(218, "やく 24しゅう", "やく 30cm", "ペットボトル(2L)", <g><rect x={18} y={234} width={26} height={70} rx={9} fill="#dff1ff" stroke={INK} strokeWidth={1.8} />{baby(84, 268, 1.3)}</g>)}
-      {row(324, "やく 38しゅう", "やく 50cm・3kg", "うまれる ころ", <g>{baby(62, 358, 1.8)}</g>)}
+      {row(112, "やく 4しゅう", "やく 5mm", "こめ1つぶ ぐらい", <g><circle cx={64} cy={162} r={40} fill="#fff7ee" stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 3" />{embryo(62, 166)}</g>)}
+      {row(218, "やく 24しゅう", "やく 30cm", "て・あしが でき、うごく", <g>{baby(64, 264, 0.9)}</g>)}
+      {row(324, "やく 38しゅう", "やく 50cm・3kg", "うまれる ころ", <g>{baby(66, 368, 1.08)}</g>)}
+    </Pict>
+  );
+}
+
+/** メダカと 人の そだち方(ならべて くらべる) */
+function HitoHikaku({ caption }: P) {
+  const SKIN = "#ffd9b8";
+  return (
+    <Pict w={340} h={240} label="メダカと人の育ち方をならべた絵。左は、水の中の卵で、卵の中の養分で育つメダカ。右は、お母さんの子宮の中で、へそのおから養分をもらう赤ちゃん。" caption={caption}>
+      <T x={86} y={22} size={17}>メダカ</T>
+      <T x={254} y={22} size={17}>ひと</T>
+      <line x1={170} y1={12} x2={170} y2={226} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 4" />
+      {/* メダカの たまご */}
+      <circle cx={86} cy={96} r={42} fill="#fdf3d2" stroke={INK} strokeWidth={2.5} />
+      <circle cx={88} cy={104} r={24} fill="#f7c85a" stroke="#d9962a" strokeWidth={1.5} />
+      <path d="M68 78 Q92 56 108 92" fill="none" stroke="#b9955a" strokeWidth={9} strokeLinecap="round" />
+      <circle cx={67} cy={80} r={9} fill="#b9955a" />
+      <circle cx={64} cy={77} r={3} fill={INK} />
+      <T x={86} y={168} size={16}>みずの なかに うむ</T>
+      <T x={86} y={192} size={16} color={GREEN}>たまごの なかの</T>
+      <T x={86} y={212} size={16} color={GREEN}>ようぶんで そだつ</T>
+      {/* ひとの しきゅう */}
+      <ellipse cx={246} cy={96} rx={48} ry={54} fill="#f7a8a8" stroke={INK} strokeWidth={2.5} />
+      <ellipse cx={244} cy={96} rx={38} ry={44} fill="#cfe9ff" stroke={INK} strokeWidth={1.6} />
+      <ellipse cx={290} cy={80} rx={8} ry={24} fill="#a82f3a" stroke={INK} strokeWidth={1.6} transform="rotate(-10 290 80)" />
+      <path d="M283 82 Q262 100 250 112" fill="none" stroke="#e66a5a" strokeWidth={4} strokeLinecap="round" />
+      <ellipse cx={246} cy={108} rx={13} ry={18} fill={SKIN} stroke={INK} strokeWidth={1.8} transform="rotate(14 246 108)" />
+      <circle cx={236} cy={82} r={13} fill={SKIN} stroke={INK} strokeWidth={1.8} />
+      <path d="M229 80 q4 3 8 0" fill="none" stroke={INK} strokeWidth={1.4} strokeLinecap="round" />
+      <T x={254} y={168} size={16}>しきゅうで そだつ</T>
+      <T x={254} y={192} size={16} color={GREEN}>へそのおで</T>
+      <T x={254} y={212} size={16} color={GREEN}>ようぶんを もらう</T>
     </Pict>
   );
 }
@@ -449,7 +646,6 @@ function MizuKawa({ caption }: P) {
       <rect x={296} y={150} width={44} height={100} fill="#8ec5ff" />
       <path d="M0 56 Q60 58 110 96 Q160 136 220 152 Q270 162 300 164 L300 250 L0 250 Z" fill="#cdb98a" stroke={INK} strokeWidth={2} />
       <path d="M0 52 Q60 54 110 92 Q160 132 220 148 Q270 158 300 160" fill="none" stroke={BLUE} strokeWidth={9} strokeLinecap="round" />
-      <path d="M0 252 L0 190 Q70 170 130 210 L130 252 Z" fill="#b8a574" opacity={0.6} />
       {/* 上流: 大きく かどばった 石 */}
       <path d="M22 40 l9 -2 l4 8 l-10 4 z M44 44 l10 -3 l3 9 l-11 3 z" fill="#8a8a95" stroke={INK} strokeWidth={1.5} />
       {/* 中ほど */}
@@ -462,11 +658,11 @@ function MizuKawa({ caption }: P) {
       <Arrow from={[96, 70]} to={[132, 100]} color={RED} width={3} />
       <Arrow from={[172, 116]} to={[212, 138]} color={RED} width={3} />
       <T x={6} y={22} size={16} anchor="start">じょうりゅう</T>
-      <T x={252} y={190} size={16}>かりゅう</T>
-      <T x={318} y={200} size={16}>うみ</T>
-      <Tag x={6} y={140} to={[78, 72]} anchor="start" hi>しんしょく(けずる)</Tag>
-      <Tag x={6} y={214} to={[158, 134]} anchor="start" hi>うんぱん(はこぶ)</Tag>
-      <Tag x={120} y={240} to={[262, 160]} anchor="start" hi>たいせき(つもる)</Tag>
+      <T x={252} y={196} size={16}>かりゅう</T>
+      <T x={318} y={218} size={16}>うみ</T>
+      <Tag x={118} y={40} to={[96, 72]} anchor="start" hi>しんしょく(けずる)</Tag>
+      <Tag x={176} y={96} to={[160, 126]} anchor="start" hi>うんぱん(はこぶ)</Tag>
+      <Tag x={120} y={232} to={[258, 164]} anchor="start" hi>たいせき(つもる)</Tag>
     </Pict>
   );
 }
@@ -474,21 +670,27 @@ function MizuKawa({ caption }: P) {
 /** 上流と 下流: たにの 形と 石 */
 function MizuJouge({ caption }: P) {
   return (
-    <Pict w={340} h={236} label="上流はV字の谷で、大きくて角ばった石がある。下流は広い川原があり、小さくて丸い石がある。" caption={caption}>
+    <Pict w={340} h={250} label="上流は流れが速く、V字の深い谷で、大きくて角ばった石がある。下流は流れがゆるやかで、谷はなく平らで広い川原があり、小さくて丸い石がある。" caption={caption}>
       <T x={85} y={22} size={16}>じょうりゅう</T>
       <T x={255} y={22} size={16}>かりゅう</T>
       <path d="M6 40 L84 170 L162 40 L162 190 L6 190 Z" fill="#cdb98a" stroke={INK} strokeWidth={2} />
       <path d="M62 140 L84 170 L106 140 Z" fill="#8ec5ff" stroke={BLUE} strokeWidth={1.5} />
       <path d="M18 70 l10 -4 l6 8 l-8 7 l-10 -3 z M128 74 l9 -3 l5 8 l-9 5 z M70 152 l10 -6 l8 6 l-3 10 l-12 0 z" fill="#8a8a95" stroke={INK} strokeWidth={1.5} />
-      <path d="M176 70 L210 150 L304 150 L334 70 L334 190 L176 190 Z" fill="#cdb98a" stroke={INK} strokeWidth={2} />
-      <path d="M262 150 L304 150 L322 108 Q290 128 262 130 Z" fill="#8ec5ff" opacity={0.9} stroke={BLUE} strokeWidth={1.5} />
-      {[[216, 144], [228, 146], [240, 143], [222, 136], [236, 135], [250, 146], [256, 140]].map(([x, y], i) => (
+      {/* 下流: たいらで ひろい 川原 */}
+      <path d="M176 128 Q196 148 212 152 L318 152 Q330 146 334 140 L334 190 L176 190 Z" fill="#cdb98a" stroke={INK} strokeWidth={2} />
+      <path d="M270 152 Q276 166 292 166 Q308 166 314 152 Z" fill="#8ec5ff" stroke={BLUE} strokeWidth={1.5} />
+      {[[216, 148], [228, 149], [240, 147], [222, 141], [236, 140], [250, 149], [256, 143]].map(([x, y], i) => (
         <circle key={i} cx={x} cy={y} r={4} fill="#8a8a95" stroke={INK} strokeWidth={1.2} />
       ))}
-      <Tag x={10} y={214} to={[84, 168]} anchor="start">Vの かたちの たに</Tag>
-      <Tag x={10} y={116} to={[28, 78]} anchor="start" size={16}>かどばった いし</Tag>
-      <Tag x={192} y={214} to={[232, 146]} anchor="start">ひろい かわら</Tag>
-      <Tag x={236} y={100} to={[250, 144]} anchor="start" size={16}>まるい いし</Tag>
+      {/* ながれの はやさ(やじるしの ながさ) */}
+      <Arrow from={[48, 112]} to={[120, 112]} color={RED} width={5} />
+      <T x={84} y={98} size={16} color={RED}>はやい</T>
+      <Arrow from={[272, 132]} to={[298, 132]} color={BLUE} width={3} />
+      <T x={285} y={118} size={16} color={BLUE}>ゆっくり</T>
+      <Tag x={40} y={214} to={[84, 168]} anchor="start">Vの たに</Tag>
+      <Tag x={10} y={238} to={[28, 78]} anchor="start" size={16}>かどばった いし</Tag>
+      <Tag x={240} y={214} to={[232, 150]} anchor="end">ひろい かわら</Tag>
+      <Tag x={176} y={238} to={[250, 148]} anchor="start" size={16}>まるい いし</Tag>
     </Pict>
   );
 }
@@ -540,22 +742,45 @@ function MizuMagari({ caption }: P) {
   );
 }
 
-/** ていぼう */
-function MizuTeibou({ caption }: P) {
+/** 増水と ていぼう(levee: ていぼうが ある) */
+function MizuTeibouBase({ caption, levee }: P & { levee: boolean }) {
   return (
-    <Pict w={340} h={200} label="川の両がわに土を高くもったていぼうが、大雨で水がふえても水をせきとめる。" caption={caption}>
-      <path d="M0 80 L48 80 L100 140 L240 140 L292 80 L340 80 L340 200 L0 200 Z" fill="#cdb98a" stroke={INK} strokeWidth={2} />
-      <path d="M0 80 L48 80 L66 104 L0 104 Z M340 80 L292 80 L274 104 L340 104 Z" fill="#6bbf6f" opacity={0.85} />
-      <path d="M100 140 L240 140 L232 156 L108 156 Z" fill="#8ec5ff" stroke={BLUE} strokeWidth={1.5} />
-      <path d="M62 100 L86 124 L254 124 L278 100 L240 62 L100 62 Z" fill="#8ec5ff" opacity={0.0} />
-      <path d="M72 112 L254 112" stroke={BLUE} strokeWidth={2} strokeDasharray="6 5" />
-      <Tag x={104} y={36} to={[52, 78]} anchor="start">ていぼう</Tag>
-      <Tag x={190} y={36} to={[290, 78]} anchor="start">ていぼう</Tag>
-      <T x={170} y={134} size={16} color={BLUE}>おおあめの ときの みずの たかさ</T>
-      <T x={170} y={184} size={16}>ふだんの みず</T>
+    <Pict w={340} h={224} label={levee ? "川の両がわに土を高くもったていぼうがある。大雨で水がふえて増水しても、水はていぼうの高さまでは届かず、あふれない。" : "ふだんの川は水が少ないが、大雨で増水すると水の高さが上がり、川の岸をこえてあふれそうになる。やじるしが長いほど流れが速い。"} caption={caption}>
+      <path d="M0 122 L96 122 L116 170 L224 170 L244 122 L340 122 L340 224 L0 224 Z" fill="#cdb98a" stroke={INK} strokeWidth={2} />
+      <path d="M0 122 L96 122 L100 132 L0 132 Z M340 122 L244 122 L240 132 L340 132 Z" fill="#6bbf6f" opacity={0.85} />
+      {levee ? (
+        <g>
+          <path d="M14 122 L44 86 L70 86 L96 122 Z" fill="#8bc66f" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+          <path d="M326 122 L296 86 L270 86 L244 122 Z" fill="#8bc66f" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+          <path d="M86 108 L254 108 L244 122 L224 170 L116 170 L96 122 Z" fill="#8ec5ff" opacity={0.75} />
+        </g>
+      ) : (
+        <path d="M60 110 L280 110 L280 122 L244 122 L224 170 L116 170 L96 122 L60 122 Z" fill="#8ec5ff" opacity={0.75} />
+      )}
+      <path d="M108 150 L232 150 L224 170 L116 170 Z" fill="#8ec5ff" stroke={BLUE} strokeWidth={1.5} />
+      <path d={levee ? "M86 108 L254 108" : "M60 110 L280 110"} stroke={BLUE} strokeWidth={2.5} strokeDasharray="6 5" />
+      <Arrow from={[120, 160]} to={[170, 160]} color={BLUE} width={3} />
+      <Arrow from={[levee ? 110 : 80, levee ? 118 : 118]} to={[levee ? 230 : 262, levee ? 118 : 118]} color={BLUE} width={5} />
+      {levee ? (
+        <g>
+          <Tag x={14} y={60} to={[57, 87]} anchor="start">ていぼう</Tag>
+          <Tag x={246} y={60} to={[283, 87]} anchor="start">ていぼう</Tag>
+          <T x={170} y={78} size={16} color={BLUE}>おおあめの ときの</T>
+          <T x={170} y={98} size={16} color={BLUE}>みずの たかさ</T>
+        </g>
+      ) : (
+        <g>
+          <T x={170} y={80} size={16} color={BLUE}>おおあめの ときの</T>
+          <T x={170} y={100} size={16} color={BLUE}>みずの たかさ</T>
+        </g>
+      )}
+      <T x={170} y={192} size={16}>ふだんの みず</T>
+      <T x={170} y={214} size={16}>やじるしが ながい ほど ながれが はやい</T>
     </Pict>
   );
 }
+const MizuTeibou = (p: P) => <MizuTeibouBase {...p} levee />;
+const MizuZousui = (p: P) => <MizuTeibouBase {...p} levee={false} />;
 
 /* ================= ふりこの きまり ================= */
 
@@ -565,34 +790,54 @@ const FurikoOuhuku = (p: P) => <FurikoNa {...p} focus="ouhuku" />;
 
 /** ふりこの ながさ・ふれはば・1おうふく */
 function FurikoNa({ caption, focus }: P & { focus?: "naga" | "habaga" | "ouhuku" }) {
-  const cl = (k: "naga" | "habaga" | "ouhuku", on: string) => (!focus || focus === k ? on : SOFT);
   const P0: [number, number] = [170, 28];
   return (
     <Pict w={340} h={250} label="ふりこの絵。ささえる所からおもりの真ん中までがふりこの長さ。真ん中の位置からはしまでの角がふれはば。はしから、反対のはしまでいって、もとにもどるまでが1往復。" caption={caption}>
       <rect x={104} y={14} width={132} height={10} rx={3} fill="#8a6a3c" stroke={INK} strokeWidth={2} />
-      {/* はしの 位置(うすく) */}
-      <line x1={170} y1={28} x2={84} y2={151} stroke={SOFT} strokeWidth={2} strokeDasharray="5 4" />
-      <line x1={170} y1={28} x2={256} y2={151} stroke={SOFT} strokeWidth={2} strokeDasharray="5 4" />
-      <circle cx={84} cy={151} r={13} fill="none" stroke={SOFT} strokeWidth={2} strokeDasharray="4 3" />
-      <circle cx={256} cy={151} r={13} fill="none" stroke={SOFT} strokeWidth={2} strokeDasharray="4 3" />
+      {/* はしの 位置(うすく)。ふれはば・1往復の ときだけ */}
+      {focus !== "naga" && (
+        <g>
+          <line x1={170} y1={28} x2={84} y2={151} stroke={SOFT} strokeWidth={2} strokeDasharray="5 4" />
+          <line x1={170} y1={28} x2={256} y2={151} stroke={SOFT} strokeWidth={2} strokeDasharray="5 4" />
+          <circle cx={84} cy={151} r={13} fill="none" stroke={SOFT} strokeWidth={2} strokeDasharray="4 3" />
+          <circle cx={256} cy={151} r={13} fill="none" stroke={SOFT} strokeWidth={2} strokeDasharray="4 3" />
+        </g>
+      )}
       {/* 1往復の 通り道 */}
-      <path d="M72 167 A170 170 0 0 0 268 167" fill="none" stroke={cl("ouhuku", BLUE)} strokeWidth={3} />
-      <Arrow from={[253, 177]} to={[268, 167]} color={cl("ouhuku", BLUE)} width={3} />
-      <Arrow from={[87, 177]} to={[72, 167]} color={cl("ouhuku", BLUE)} width={3} />
+      {focus === "ouhuku" && (
+        <g>
+          <path d="M72 167 A170 170 0 0 0 268 167" fill="none" stroke={BLUE} strokeWidth={3} />
+          <Arrow from={[253, 177]} to={[268, 167]} color={BLUE} width={3} />
+          <Arrow from={[87, 177]} to={[72, 167]} color={BLUE} width={3} />
+        </g>
+      )}
       {/* ふりこ */}
       <line x1={P0[0]} y1={P0[1]} x2={170} y2={178} stroke={INK} strokeWidth={2.5} />
       <circle cx={170} cy={178} r={16} fill="#6c7aa8" stroke={INK} strokeWidth={2.5} />
       <circle cx={170} cy={28} r={4} fill={INK} />
       {/* 長さ */}
-      <path d="M152 28 L152 178 M146 28 L158 28 M146 178 L158 178" stroke={cl("naga", RED)} strokeWidth={2.2} fill="none" />
+      {focus === "naga" && (
+        <g>
+          <path d="M152 28 L152 178 M146 28 L158 28 M146 178 L158 178" stroke={RED} strokeWidth={2.2} fill="none" />
+          <Tag x={8} y={64} to={[150, 64]} anchor="start" hi>ふりこの ながさ</Tag>
+        </g>
+      )}
       {/* ふれはば */}
-      <path d="M170 84 A56 56 0 0 0 202 74" fill="none" stroke={cl("habaga", RED)} strokeWidth={2.5} />
-      <Tag x={244} y={96} to={[193, 84]} anchor="start" hi={!focus || focus === "habaga"}>ふれはば</Tag>
-      <Tag x={8} y={64} to={[150, 64]} anchor="start" hi={!focus || focus === "naga"}>ふりこの ながさ</Tag>
-      <Tag x={8} y={38} to={[104, 22]} anchor="start" size={16}>ささえる ところ</Tag>
+      {focus === "habaga" && (
+        <g>
+          <path d="M170 98 A70 70 0 0 0 210.2 85.3" fill="none" stroke={RED} strokeWidth={3} />
+          <Tag x={232} y={74} to={[207, 87]} anchor="start" hi>ふれはば</Tag>
+          <T x={232} y={98} anchor="start" size={16} color={RED}>35度</T>
+        </g>
+      )}
+      <Tag x={122} y={44} to={[110, 22]} anchor="end" size={16}>ささえる ところ</Tag>
       <Tag x={222} y={206} to={[182, 188]} anchor="start" size={16}>おもり</Tag>
-      <T x={170} y={218} size={16} color={cl("ouhuku", BLUE)}>1おうふく</T>
-      <T x={170} y={238} size={16}>はしから はしへ いって もどる</T>
+      {focus === "ouhuku" && (
+        <g>
+          <T x={170} y={218} size={16} color={BLUE}>1おうふく</T>
+          <T x={170} y={238} size={16}>はしから はしへ いって もどる</T>
+        </g>
+      )}
     </Pict>
   );
 }
@@ -617,13 +862,13 @@ function FurikoNagasa({ caption }: P) {
     </g>
   );
   return (
-    <Pict w={340} h={250} label="同じふれはばでふらせたとき、長いふりこは、通る道が長い。短いふりこは、通る道が短い。" caption={caption}>
+    <Pict w={340} h={250} label="同じふれはばでふらせたとき、短いふりこは急なさかを下りるように速く動き、長いふりこはゆるいさかを下りるようにゆっくり動く。" caption={caption}>
       {one(86, 70, a, GREEN)}
       {one(254, 130, b, RED)}
       <T x={86} y={196} size={16}>ながさ みじかい</T>
       <T x={254} y={196} size={16}>ながさ ながい</T>
-      <T x={86} y={218} size={16} color={GREEN}>とおる みちが みじかい</T>
-      <T x={254} y={218} size={16} color={RED}>とおる みちが ながい</T>
+      <T x={86} y={218} size={16} color={GREEN}>はやく ゆれる</T>
+      <T x={254} y={218} size={16} color={RED}>ゆっくり ゆれる</T>
       <T x={170} y={242} size={16}>ふれはばは どちらも おなじ</T>
     </Pict>
   );
@@ -697,6 +942,89 @@ function TokekataTsubu({ caption }: P) {
   );
 }
 
+/** 食塩と ミョウバンの つぶ(ならべて) */
+function TokekataMyouban({ caption }: P) {
+  const dish = (x: number) => <path d={`M${x - 56} 96 Q${x} 168 ${x + 56} 96 Z`} fill="#f0ede4" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />;
+  const salt: [number, number][] = [];
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 9; i++) salt.push([54 + i * 8 + (j % 2) * 4, 100 + j * 7]);
+  const alum: [number, number][] = [[226, 108], [246, 112], [266, 108], [236, 122], [258, 124], [250, 100], [276, 118], [220, 118]];
+  return (
+    <Pict w={340} h={236} label="食塩とミョウバンのつぶをならべた絵。食塩はこまかい白いつぶ、ミョウバンは食塩より大きな、すきとおったつぶ。" caption={caption}>
+      <T x={86} y={26} size={17}>しょくえん</T>
+      <T x={254} y={26} size={17}>ミョウバン</T>
+      {dish(86)}
+      {salt.map(([x, y], i) => <rect key={i} x={x - 20} y={y} width={5} height={5} fill="#fff" stroke={SOFT} strokeWidth={1} />)}
+      {dish(254)}
+      {alum.map(([x, y], i) => (
+        <g key={i}>
+          <path d={`M${x} ${y - 11} L${x + 9} ${y} L${x} ${y + 11} L${x - 9} ${y} Z`} fill="#f4fbff" stroke="#6b8cc4" strokeWidth={1.4} />
+          <path d={`M${x} ${y - 11} L${x} ${y + 11} M${x - 9} ${y} L${x + 9} ${y}`} stroke="#b9cff0" strokeWidth={1} />
+        </g>
+      ))}
+      <T x={86} y={196} size={16}>こまかい しろい つぶ</T>
+      <T x={254} y={196} size={16}>すこし おおきい</T>
+      <T x={254} y={216} size={16}>すきとおった つぶ</T>
+    </Pict>
+  );
+}
+
+/** 水よう液を ひやす(60℃ → 20℃) */
+function TokekataHiyasu({ caption }: P) {
+  const crystal = (x: number, y: number) => (
+    <g>
+      <path d={`M${x} ${y - 9} L${x + 8} ${y} L${x} ${y + 9} L${x - 8} ${y} Z`} fill="#f4fbff" stroke="#6b8cc4" strokeWidth={1.4} />
+    </g>
+  );
+  return (
+    <Pict w={340} h={262} label="ミョウバンの水よう液を60℃から20℃に冷やす絵。60℃ではとうめいでぜんぶとけている。20℃に冷やすと、ビーカーの底に、ミョウバンのつぶが出てくる。" caption={caption}>
+      <T x={80} y={26} size={17}>60℃</T>
+      <T x={260} y={26} size={17}>20℃に ひやす</T>
+      <Beaker x={30} w={100} top={64} bottom={196} water={88} />
+      <Beaker x={210} w={100} top={64} bottom={196} water={88}>
+        {[[236, 186], [252, 188], [268, 186], [284, 188], [244, 174], [260, 176], [276, 174], [252, 163], [268, 163]].map(([x, y], i) => <g key={i}>{crystal(x, y)}</g>)}
+      </Beaker>
+      <Arrow from={[142, 140]} to={[198, 140]} color={BLUE} width={4} />
+      <T x={170} y={126} size={16} color={BLUE}>ひやす</T>
+      <Tag x={186} y={54} to={[262, 178]} anchor="start" hi>ミョウバンの つぶ</Tag>
+      <T x={80} y={226} size={16}>ぜんぶ とけて</T>
+      <T x={80} y={246} size={16}>とうめい</T>
+      <T x={260} y={226} size={16}>とけきれなくて</T>
+      <T x={260} y={246} size={16} color={RED}>つぶが でてきた</T>
+    </Pict>
+  );
+}
+
+/** 水を 蒸発させて 食塩を とり出す */
+function TokekataJouhatsu({ caption }: P) {
+  const dish = (x: number, water: boolean) => (
+    <g>
+      <path d={`M${x - 50} 112 Q${x} 168 ${x + 50} 112 Z`} fill="#f0ede4" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+      {water && <path d={`M${x - 44} 118 Q${x} 160 ${x + 44} 118 Z`} fill="#cfe9ff" />}
+      {!water && [-20, -8, 4, 16, -14, 0, 12].map((dx, i) => <rect key={i} x={x + dx - 2} y={140 + (i % 2) * -4 - (i > 3 ? 6 : 0)} width={6} height={6} fill="#fff" stroke={SOFT} strokeWidth={1} />)}
+      <line x1={x - 56} y1={112} x2={x + 56} y2={112} stroke={INK} strokeWidth={2.5} />
+    </g>
+  );
+  return (
+    <Pict w={340} h={262} label="食塩水を蒸発皿に入れて熱すると、水が湯気になって出ていく。水がなくなると、皿に白い食塩のつぶが残る。" caption={caption}>
+      <T x={86} y={22} size={16}>1 ねっする</T>
+      <T x={254} y={22} size={16}>2 みずが なくなる</T>
+      {dish(86, true)}
+      {dish(254, false)}
+      {/* ゆげ */}
+      <g fill="none" stroke={SOFT} strokeWidth={3} strokeLinecap="round">
+        <path d="M66 96 q8 -10 0 -20 q-8 -10 0 -20" /><path d="M86 96 q8 -10 0 -20 q-8 -10 0 -20" /><path d="M106 96 q8 -10 0 -20 q-8 -10 0 -20" />
+      </g>
+      {/* ほのお */}
+      <path d="M86 208 Q70 190 86 168 Q102 190 86 208 Z" fill="#ff9a3c" stroke={RED} strokeWidth={1.8} />
+      <rect x={70} y={208} width={32} height={14} rx={3} fill="#8c93b8" stroke={INK} strokeWidth={2} />
+      <T x={86} y={244} size={16}>みずが ゆげに なる</T>
+      <T x={254} y={196} size={16}>しろい つぶが</T>
+      <T x={254} y={216} size={16} color={GREEN}>のこった</T>
+      <Tag x={190} y={74} to={[222, 118]} anchor="start" size={16}>じょうはつざら</Tag>
+    </Pict>
+  );
+}
+
 /** ろ過 */
 function TokekataRoka({ caption }: P) {
   return (
@@ -714,7 +1042,9 @@ function TokekataRoka({ caption }: P) {
       <Tag x={8} y={112} to={[106, 100]} anchor="start">ろし(かみ)</Tag>
       <Tag x={8} y={158} to={[134, 100]} anchor="start" hi>とけのこりが のこる</Tag>
       <Tag x={190} y={22} to={[220, 36]} anchor="start">ガラスぼう</Tag>
-      <Tag x={20} y={216} to={[134, 210]} anchor="start" hi>さきを かべに つける</Tag>
+      <circle cx={138} cy={212} r={11} fill="none" stroke={RED} strokeWidth={2.4} />
+      <Tag x={8} y={196} to={[130, 210]} anchor="start" hi>ろうとの さきを</Tag>
+      <Tag x={8} y={218} to={[130, 214]} anchor="start" hi>かべに つける</Tag>
       <Tag x={262} y={216} to={[256, 214]} anchor="start" size={16}>ビーカー</Tag>
       <Tag x={198} y={268} to={[220, 246]} anchor="start" size={16}>とうめいな えき</Tag>
     </Pict>
@@ -763,7 +1093,7 @@ function DenjiCoil({ caption }: P) {
       <Tag x={8} y={22} to={[48, 66]} anchor="start">かんでんち</Tag>
       <Tag x={92} y={262} to={[160, 214]} anchor="start">スイッチ</Tag>
       <Tag x={190} y={24} to={[210, 90]} anchor="start" hi>コイル</Tag>
-      <Tag x={92} y={168} to={[132, cy + 6]} anchor="start" hi>てっしん</Tag>
+      <Tag x={92} y={168} to={[132, cy + 6]} anchor="start">てっしん</Tag>
       <Tag x={218} y={178} to={[290, cy + 36]} anchor="start">クリップ</Tag>
       <Tag x={100} y={34} to={[120, 40]} anchor="start" size={16}>どうせん</Tag>
     </Pict>
@@ -788,6 +1118,7 @@ function DenjiKyoku({ caption }: P) {
         {/* 電流 */}
         {flip ? <Arrow from={[216, y + 100]} to={[112, y + 100]} color={GREEN} width={4} /> : <Arrow from={[112, y + 100]} to={[216, y + 100]} color={GREEN} width={4} />}
         <T x={164} y={y + 124} size={16} color={GREEN}>でんりゅうの むき</T>
+        <T x={334} y={y + 100} size={16} anchor="end" color={RED}>あかい ほうが N</T>
         {/* 方位じしん */}
         <circle cx={306} cy={y + 54} r={22} fill="#fff" stroke={INK} strokeWidth={2} />
         <path d={flip ? `M306 ${y + 54} L288 ${y + 54}` : `M306 ${y + 54} L324 ${y + 54}`} stroke={RED} strokeWidth={7} strokeLinecap="round" />
@@ -826,6 +1157,39 @@ function DenjiMaki({ caption }: P) {
       <line x1={170} y1={10} x2={170} y2={196} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 4" />
       {side(182, 10, 10, "まきすう 100かい")}
       <T x={170} y={214} size={16}>(じっけんの れい)</T>
+    </Pict>
+  );
+}
+
+/** 小さな 電じしゃくと クリップ(スイッチ いれる / きる) */
+function DenjiClip({ caption }: P) {
+  const clip = (x: number, y: number, rot = 0) => (
+    <rect x={x - 5} y={y - 10} width={10} height={20} rx={5} fill="none" stroke="#7a8095" strokeWidth={2.4} transform={`rotate(${rot} ${x} ${y})`} />
+  );
+  const magnet = (x: number) => (
+    <g>
+      <rect x={x - 80} y={50} width={160} height={10} fill="#8c93b8" stroke={INK} strokeWidth={2} />
+      <rect x={x - 8} y={60} width={16} height={72} rx={4} fill={NAIL} stroke={INK} strokeWidth={2} />
+      <g stroke="#c9702b" strokeWidth={4} strokeLinecap="round">
+        {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${x - 13} ${66 + i * 10} L${x + 13} ${72 + i * 10}`} />)}
+      </g>
+    </g>
+  );
+  return (
+    <Pict w={340} h={250} label="小さな電磁石の絵。スイッチを入れて電流を流すと、先にクリップがくっつく。スイッチを切ると、クリップは落ちる。" caption={caption}>
+      {magnet(86)}
+      {magnet(254)}
+      {/* 入れる: クリップが くっつく */}
+      {clip(86, 144, 0)}{clip(86, 164, 8)}{clip(86, 184, -8)}
+      {/* 切る: 落ちた */}
+      {clip(222, 214, 70)}{clip(250, 220, 100)}{clip(280, 214, 80)}
+      <line x1={0} y1={232} x2={340} y2={232} stroke={GROUND} strokeWidth={6} />
+      <T x={86} y={20} size={17} color={GREEN}>スイッチを いれる</T>
+      <T x={254} y={20} size={17} color={RED}>スイッチを きる</T>
+      <T x={86} y={39} size={16}>クリップが くっつく</T>
+      <T x={254} y={39} size={16}>クリップが おちる</T>
+      <Tag x={8} y={110} to={[76, 98]} anchor="start" size={17}>コイル</Tag>
+      <line x1={170} y1={14} x2={170} y2={236} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 4" />
     </Pict>
   );
 }
@@ -886,7 +1250,7 @@ function HanaTsukuri({ caption }: P) {
     </g>
   );
   return (
-    <Pict w={340} h={300} label="花を縦に切った絵。花びら、おしべ(先に花粉)、めしべ(先がねばねば)、めしべのもと(あとで実になる)、がく。" caption={caption}>
+    <Pict w={340} h={326} label="アサガオの花を縦に切った絵。花びら、おしべ(先に花粉)、めしべ(先がねばねば)、めしべのもと(あとで実になる)、がく。" caption={caption}>
       <Petals cx={170} cy={224} s={1.55} fill="#e8a2ff" />
       {/* おしべ */}
       <g stroke="#9bd17a" strokeWidth={3} fill="none">
@@ -907,6 +1271,8 @@ function HanaTsukuri({ caption }: P) {
       <Tag x={208} y={192} to={[184, 208]} anchor="start" size={17} hi>めしべの もと</Tag>
       <T x={212} y={212} size={16} anchor="start">あとで みに なる</T>
       <Tag x={218} y={284} to={[196, 252]} anchor="start">がく</Tag>
+      <T x={170} y={304} size={16}>アサガオの はな</T>
+      <T x={170} y={322} size={16}>(1つの はなに おしべと めしべ)</T>
     </Pict>
   );
 }
@@ -940,17 +1306,19 @@ function HanaKabocha({ caption }: P) {
 function HanaJikken({ caption }: P) {
   return (
     <Pict w={340} h={340} label="ふくろをかぶせたままの花は実にならず、ふくろをとって花粉をつけた花は実ができる。" caption={caption}>
-      <T x={86} y={22} size={16}>ふくろを</T>
+      <T x={86} y={22} size={16}>めばなに ふくろを</T>
       <T x={86} y={42} size={16}>かぶせた まま</T>
       <T x={254} y={22} size={16}>ふくろを とって</T>
       <T x={254} y={42} size={16}>かふんを つける</T>
       {/* 左上: ふくろ */}
       <path d="M86 170 L86 108" stroke="#5cae5c" strokeWidth={5} strokeLinecap="round" />
+      <ellipse cx={86} cy={138} rx={9} ry={12} fill="#7cc65a" stroke={INK} strokeWidth={1.5} />
       <Petals cx={86} cy={116} s={0.55} />
       <path d="M50 58 L122 58 L130 124 L42 124 Z" fill="#fff" stroke={SOFT} strokeWidth={2} opacity={0.75} />
       <path d="M72 124 L100 124" stroke={RED} strokeWidth={4} />
       {/* 右上: 花粉を つける */}
       <path d="M254 170 L254 108" stroke="#5cae5c" strokeWidth={5} strokeLinecap="round" />
+      <ellipse cx={254} cy={138} rx={9} ry={12} fill="#7cc65a" stroke={INK} strokeWidth={1.5} />
       <Petals cx={254} cy={116} s={0.7} />
       <path d="M254 88 L254 80" stroke="#7cc65a" strokeWidth={5} />
       <line x1={300} y1={60} x2={262} y2={84} stroke="#8a6a3c" strokeWidth={4} strokeLinecap="round" />
@@ -1004,33 +1372,37 @@ function HanaHachi({ caption }: P) {
 
 /** へんせい風(日本の 上の 高い空で 西から 東へ ふく 強い風) */
 function TenkiHensei({ caption }: P) {
+  const cloud = (cx: number, cy: number, o: number) => (
+    <g fill="#fff" stroke={SOFT} strokeWidth={1.5} opacity={o}>
+      <ellipse cx={cx} cy={cy} rx={26} ry={14} /><ellipse cx={cx - 15} cy={cy + 6} rx={17} ry={10} /><ellipse cx={cx + 15} cy={cy + 6} rx={18} ry={10} />
+    </g>
+  );
   return (
-    <Pict w={340} h={220} label="日本の上の高い空で、いつも西から東へ強い風がふいている。雲はその風に流される。" caption={caption}>
-      <rect x={0} y={0} width={340} height={220} rx={8} fill="#e6f3ff" />
-      <path d="M70 200 L110 186 L150 176 L200 168 L238 160 L262 150 L262 200 Z" fill="#e5d7a8" stroke={INK} strokeWidth={1.8} />
-      <path d="M20 200 L70 200" stroke={BLUE} strokeWidth={4} />
-      <g stroke={BLUE} strokeWidth={5} strokeLinecap="round" fill="none">
-        <path d="M16 54 H250" /><path d="M16 90 H250" />
-      </g>
-      <Arrow from={[236, 54]} to={[318, 54]} color={BLUE} width={5} />
-      <Arrow from={[236, 90]} to={[318, 90]} color={BLUE} width={5} />
-      <g fill="#fff" stroke={SOFT} strokeWidth={1.5}>
-        <ellipse cx={76} cy={122} rx={24} ry={13} /><ellipse cx={64} cy={128} rx={16} ry={9} /><ellipse cx={90} cy={128} rx={16} ry={9} />
-      </g>
-      <Arrow from={[110, 124]} to={[170, 124]} color={RED} width={4} />
-      <T x={170} y={28} size={16}>うえの たかい そらの つよい かぜ</T>
-      <T x={30} y={216} size={16} anchor="start">にし</T>
-      <T x={310} y={216} size={16} anchor="end">ひがし</T>
-      <Tag x={100} y={160} to={[78, 134]} anchor="start" size={16}>くも</Tag>
+    <Pict w={340} h={236} label="日本の上の高い空で、いつも西から東へ強い風(へんせい風)がふいている。雲はその風の中にあって、風に流されて西から東へ動く。" caption={caption}>
+      <rect x={0} y={0} width={340} height={236} rx={8} fill="#e6f3ff" />
+      <T x={170} y={26} size={16}>たかい そらの つよい かぜ</T>
+      <rect x={8} y={40} width={324} height={102} rx={46} fill="#cfe3ff" stroke={BLUE} strokeWidth={2} strokeDasharray="6 5" />
+      <Arrow from={[24, 58]} to={[312, 58]} color={BLUE} width={4} />
+      <Arrow from={[24, 126]} to={[312, 126]} color={BLUE} width={4} />
+      {cloud(66, 94, 0.4)}
+      {cloud(160, 94, 0.7)}
+      {cloud(254, 94, 1)}
+      <Arrow from={[96, 98]} to={[130, 98]} color={RED} width={3} />
+      <Arrow from={[190, 98]} to={[224, 98]} color={RED} width={3} />
+      <path d="M0 200 L340 200 L340 236 L0 236 Z" fill="#8bc66f" stroke={INK} strokeWidth={1.8} />
+      <T x={30} y={224} size={17}>にし</T>
+      <T x={310} y={224} size={17}>ひがし</T>
+      <T x={170} y={224} size={16}>ちじょう</T>
+      <Tag x={296} y={172} to={[270, 108]} anchor="middle" size={16}>くも</Tag>
+      <T x={140} y={172} size={16} color={RED}>くもは かぜに ながされる</T>
     </Pict>
   );
 }
 
 /** とける量には 限りが ある */
 function TokekataGen({ caption }: P) {
-  const box = (x: number, n: number, extra: number, no: string, label: string) => (
+  const box = (x: number, n: number, extra: number, _no: string, label: string) => (
     <g>
-      <T x={x + 45} y={26} size={17}>{no}</T>
       <Beaker x={x} w={90} top={44} bottom={150} water={70}>
         {Array.from({ length: n }, (_, i) => (
           <circle key={i} cx={x + 14 + (i % 4) * 20 + ((i * 7) % 5)} cy={84 + Math.floor(i / 4) * 16} r={2.4} fill="#5a7bd6" />
@@ -1060,9 +1432,11 @@ function DenjiChikara({ caption }: P) {
     </g>
   );
   return (
-    <Pict w={340} h={220} label="どう線1本に電流を流すと、まわりに小さな磁石の力ができる。ぐるぐるまくと、その力がかさなって強くなる。" caption={caption}>
-      <T x={72} y={24} size={16}>どうせん 1ぽん</T>
-      <T x={246} y={24} size={16}>ぐるぐる まく</T>
+    <Pict w={340} h={244} label="どう線1本をはしから見た絵。電流を流すと、まわりに小さな磁石の力ができる。ぐるぐるまくと、その力がかさなって強くなる。" caption={caption}>
+      <T x={72} y={22} size={16}>どうせん 1ぽんを</T>
+      <T x={72} y={42} size={16}>はしから みた</T>
+      <T x={246} y={22} size={16}>ぐるぐる まいた</T>
+      <T x={246} y={42} size={16}>どうせんを みた</T>
       {ring(72, 90, 0.7)}
       <circle cx={72} cy={90} r={6} fill="#c9702b" stroke={INK} strokeWidth={1.5} />
       {[0, 1, 2, 3, 4].map((i) => (
@@ -1073,6 +1447,8 @@ function DenjiChikara({ caption }: P) {
       <T x={246} y={158} size={16} color={RED}>ちからが</T>
       <T x={246} y={178} size={16} color={RED}>かさなって つよい</T>
       <line x1={140} y1={20} x2={140} y2={196} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 4" />
+      <T x={170} y={212} size={16} color={BLUE}>あおい わ = じしゃくの ちから</T>
+      <T x={170} y={234} size={16} color="#c9702b">だいだいの まる = どうせん</T>
     </Pict>
   );
 }
@@ -1089,21 +1465,26 @@ export const E5 = {
   "hatsuga-kuuki": hKuuki,
   "hatsuga-ondo": hOndo,
   "hatsuga-hikari": hHikari,
+  "hatsuga-tsuchi": hTsuchi,
   "hatsuga-nikkou": hNikkou,
   "hatsuga-hiryou": hHiryou,
   "hatsuga-youso": HatsugaYouso,
   "hatsuga-shiboru": HatsugaShiboru,
   "medaka-osumesu": MedakaOsuMesu,
+  "medaka-jusei": MedakaJusei,
+  "medaka-kenbikyo": MedakaKenbikyo,
   "medaka-tamago": MedakaTamago,
   "medaka-ko": MedakaKo,
   "hito-onaka": HitoOnaka,
   "hito-koukan": HitoKoukan,
   "hito-sodachi": HitoSodachi,
+  "hito-hikaku": HitoHikaku,
   "mizu-kawa": MizuKawa,
   "mizu-jouge": MizuJouge,
   "mizu-ishi": MizuIshi,
   "mizu-magari": MizuMagari,
   "mizu-teibou": MizuTeibou,
+  "mizu-zousui": MizuZousui,
   "furiko-na": FurikoNa,
   "furiko-naga": FurikoNaga,
   "furiko-habaga": FurikoHabaga,
@@ -1111,10 +1492,14 @@ export const E5 = {
   "furiko-nagasa": FurikoNagasa,
   "furiko-buranko": FurikoBuranko,
   "tokekata-tsubu": TokekataTsubu,
+  "tokekata-myouban": TokekataMyouban,
+  "tokekata-hiyasu": TokekataHiyasu,
+  "tokekata-jouhatsu": TokekataJouhatsu,
   "tokekata-roka": TokekataRoka,
   "denji-coil": DenjiCoil,
   "denji-kyoku": DenjiKyoku,
   "denji-maki": DenjiMaki,
+  "denji-clip": DenjiClip,
   "denji-crane": DenjiCrane,
   "hana-tsukuri": HanaTsukuri,
   "hana-kabocha": HanaKabocha,

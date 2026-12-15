@@ -61,6 +61,8 @@ const SHAPE: Record<Organ, { el: React.ReactNode; label: [number, number]; name:
   daichou: { el: <path d="M78 278V220H142V278H120V300" fill="none" stroke="#c98a5a" strokeWidth={10} strokeLinejoin="round" />, label: [154, 262], name: "大腸" },
   shouchou: { el: <path d="M128 206C96 214 134 228 92 236S136 248 94 258S132 270 84 276" fill="none" stroke="#f6c08a" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />, label: [16, 250], name: "小腸" },
 };
+/** 名前の 線が 指す 場所(名前が 体の 外に 出る 臓器) */
+const LEAD: Partial<Record<Organ, [number, number]>> = { hai: [150, 128] };
 /** かさねる 順(うしろ → まえ) */
 const ORDER: Organ[] = ["jinzou", "shokudou", "hai", "shinzou", "kanzou", "i", "daichou", "shouchou", "kuchi"];
 
@@ -71,6 +73,9 @@ function Body({ show, hi, children, label, grow, names }: { show: Organ[]; hi?: 
       <path d="M98 60V72Q62 76 50 98L46 314H174L170 98Q158 76 122 72V60" fill={SKIN} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
       {ORDER.filter((o) => show.includes(o)).map((o) => (
         <g key={o} className="pl-kd-organ" style={{ opacity: hi && hi !== o ? 0.3 : 1, transformOrigin: "110px 132px", transform: o === "hai" && grow ? `scale(${grow})` : undefined }}>{SHAPE[o].el}</g>
+      ))}
+      {Object.entries(LEAD).filter(([o]) => (names ?? []).includes(o as Organ) || hi === o).map(([o, to]) => (
+        <line key={`l-${o}`} x1={SHAPE[o as Organ].label[0] - 2} y1={SHAPE[o as Organ].label[1] - 5} x2={to[0]} y2={to[1]} stroke={INK} strokeWidth={1.5} />
       ))}
       {(names ?? []).filter((o) => o !== hi).map((o) => (
         <text key={`n-${o}`} x={SHAPE[o].label[0]} y={SHAPE[o].label[1]} fontSize={14} fontWeight={900} fill={INK} stroke="#fff" strokeWidth={4} paintOrder="stroke">{SHAPE[o].name}</text>
@@ -88,6 +93,38 @@ const IKI = {
   suu: { o2: 21, co2: "0.04" },
   haku: { o2: 17, co2: "4" },
 };
+
+/** すう空気と はいた息の ちがいを ぼうで くらべる */
+function KokyuBars({ tried }: { tried: Set<string> }) {
+  const rows = [
+    { name: "さんそ", scale: 25, vals: { suu: 21, haku: 17 }, unit: "%" },
+    { name: "にさんかたんそ", scale: 5, vals: { suu: 0.04, haku: 4 }, unit: "%" },
+  ];
+  return (
+    <svg viewBox="0 0 320 150" width="100%" style={{ maxWidth: 340 }} role="img" aria-label="すう空気と はいた息の ぼうグラフ。酸素は 21%から 17%へ へり、二酸化炭素は 0.04%から 4%へ ふえる。">
+      {rows.map((r, ri) => {
+        const y0 = ri * 76 + 4;
+        return (
+          <g key={r.name}>
+            <text x={4} y={y0 + 16} fontSize={15} fontWeight={900} fill={INK}>{r.name}</text>
+            {(["suu", "haku"] as const).map((k, ki) => {
+              if (!tried.has(k)) return null;
+              const v = r.vals[k];
+              const w = Math.max(3, (v / r.scale) * 150);
+              return (
+                <g key={k}>
+                  <text x={4} y={y0 + 38 + ki * 20} fontSize={14} fontWeight={800} fill={INK}>{k === "suu" ? "すう" : "はく"}</text>
+                  <rect x={50} y={y0 + 25 + ki * 20} width={w} height={14} rx={3} fill={r.name === "さんそ" ? BLUE : "#8e6bd8"} />
+                  <text x={56 + w} y={y0 + 37 + ki * 20} fontSize={14} fontWeight={900} fill={INK}>{`${v}${r.unit}`}</text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 function KokyuPlay() {
   const [iki, setIki] = useState<"suu" | "haku" | null>(null);
@@ -118,6 +155,7 @@ function KokyuPlay() {
         <button type="button" className={`pl-btn wide pl-ts-pick${iki === "suu" ? " on" : ""}`} onClick={() => go("suu")}>{bun("息{いき}をすう")}</button>
         <button type="button" className={`pl-btn wide pl-ts-pick${iki === "haku" ? " on" : ""}`} onClick={() => go("haku")}>{bun("息{いき}をはく")}</button>
       </div>
+      {iki && <KokyuBars tried={both} />}
       {iki && <p className="pl-sub">{`${iki === "suu" ? "すう空気" : "はいた息"}: 酸素 約${IKI[iki].o2}% / 二酸化炭素 約${IKI[iki].co2}%`}</p>}
       {!iki ? (
         <Line who="harasensei">{`すう空気{くうき}とはいた息{いき}では、何{なに}がちがうかな。両方{りょうほう}ためしてみよう。`}</Line>
@@ -132,12 +170,12 @@ function KokyuPlay() {
 
 /* ---------- 消化と 吸収 ---------- */
 const MICHI: { o: Organ; at: [number, number]; text: string }[] = [
-  { o: "kuchi", at: [110, 52], text: "口{くち}でかみくだき、だ液{えき}がでんぷんを別{べつ}のものに変{か}える。" },
+  { o: "kuchi", at: [110, 52], text: "ごはんを 口{くち}に入{い}れて、かむ。" },
   { o: "shokudou", at: [111, 112], text: "食道{しょくどう}を通{とお}って、胃{い}へ送{おく}られる。" },
-  { o: "i", at: [138, 188], text: "胃{い}で、胃液{いえき}と まぜられて消化{しょうか}される。" },
-  { o: "shouchou", at: [112, 242], text: "小腸{しょうちょう}で、さらに消化{しょうか}され、養分{ようぶん}が吸収{きゅうしゅう}される。" },
-  { o: "daichou", at: [142, 246], text: "大腸{だいちょう}で、水分{すいぶん}が吸収{きゅうしゅう}される。" },
-  { o: "daichou", at: [120, 300], text: "吸収{きゅうしゅう}されなかったものは、こう門{もん}から出{だ}される。" },
+  { o: "i", at: [138, 188], text: "胃{い}に とどく。" },
+  { o: "shouchou", at: [112, 242], text: "小腸{しょうちょう}を通{とお}る。くねくね曲{ま}がった、長{なが}い管{くだ}だよ。" },
+  { o: "daichou", at: [142, 246], text: "大腸{だいちょう}を通{とお}る。" },
+  { o: "daichou", at: [120, 300], text: "のこったものは、こう門{もん}から外{そと}に出{で}る。" },
 ];
 
 function ShoukaPlay() {
@@ -147,6 +185,8 @@ function ShoukaPlay() {
   return (
     <div className="pl">
       <Body show={["shokudou", "i", "daichou", "shouchou", "kuchi"]} names={["kuchi", "shokudou", "i", "shouchou", "daichou"]} hi={cur?.o ?? null} label={cur ? `食べ物が ${SHAPE[cur.o].name}に ある` : "食べ物の 通り道"}>
+        <line x1={118} y1={304} x2={140} y2={314} stroke={INK} strokeWidth={1.5} />
+        <text x={142} y={318} fontSize={14} fontWeight={900} fill={INK} stroke="#fff" strokeWidth={4} paintOrder="stroke">こう門</text>
         {cur && (
           <g className="pl-kd-food" style={{ transform: `translate(${cur.at[0]}px, ${cur.at[1]}px)` }}>
             <circle r={7} fill="#fff7c2" stroke={INK} strokeWidth={2} />
@@ -163,7 +203,7 @@ function ShoukaPlay() {
       {!cur ? (
         <Line who="harasensei">{`口{くち}から入{はい}ったごはんは、どこを通{とお}るのかな。たどってみよう。`}</Line>
       ) : end ? (
-        <Line who="harasensei">{`口{くち}から こう門{もん}まで、1本{ぽん}の管{くだ}でつながっている。これを消化管{しょうかかん}という。`}</Line>
+        <Line who="harasensei">{`口{くち}から こう門{もん}まで、1本{ぽん}の管{くだ}でつながっているね。`}</Line>
       ) : (
         <Line who="noppy" face="think">{cur.text}</Line>
       )}
@@ -221,7 +261,7 @@ function JunkanPlay() {
           <text x={110} y={166} textAnchor="middle" fontSize={13} fontWeight={900} fill="#fff">心臓</text>
         </g>
       </svg>
-      <p className="pl-sub">赤は酸素が多い血液、青は二酸化炭素が多い血液(色は説明のため)</p>
+      <p className="pl-sub">本当の血は、どちらも赤。わかりやすく色を分けたよ(赤=酸素が多い、青=二酸化炭素が多い)</p>
       <div className="pl-ctrl">
         {!on ? (
           <button type="button" className="pl-btn wide" onClick={start}>{bun("心臓{しんぞう}を動{うご}かす")}</button>
