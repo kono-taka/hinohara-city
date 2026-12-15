@@ -36,6 +36,8 @@ export type Diagram =
   | { k: "cycle"; items: DItem[]; center?: string }
   /** 大きくなる・ふえる(じぶんの せいちょう など) */
   | { k: "timeline"; items: DItem[] }
+  /** なかま分け。いくつかの まとまりを ならべて、それぞれに 入る ものを 書く(くらべる・うつりかわる ではない ので 矢印は 出さない) */
+  | { k: "kinds"; groups: { title: string; icon?: IllustName; items: string[] }[] }
   /** 2つを くらべる。good を つけると、そちらに まる */
   | { k: "compare"; a: DItem & { title: string }; b: DItem & { title: string }; good?: "a" | "b" }
   /** ことばの くみたて。read は よみかた、label は やくわり */

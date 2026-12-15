@@ -116,6 +116,25 @@ for (const f of files) {
     found.push({ level: "error", name: `会話の型: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
 }
 
+/* ---------- 4b. まなび:「どこで つかう?」の 場面は、わかった ことを つかう 場面にする(DS #wake) ---------- */
+// 「〜を 知る/分かる/気づく/感じる/学ぶ/味わう/理解する」は 学ぶ めあてで、つかう 場面に ならない(2026-12-15 たか「どこで つかう? と中身が一致してない」)
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const { WAKES } = await jiti.import("../src/lib/manabi/wakes.ts");
+  const NOT_USE = /([をがとにで、 ]|か )(知る|しる|分かる|わかる|気づく|きづく|感じる|かんじる|学ぶ|まなぶ|味わう|あじわう|理解する)。?$/;
+  for (const c of courses) for (const u of c.units ?? []) {
+    const w = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
+    if (!w) continue;
+    for (const sc of w.scenes) {
+      const plain = sc.text.replace(/\{[^}]*\}/g, "");
+      if (NOT_USE.test(plain)) found.push({ level: "error", name: "「どこで つかう?」の 場面が、つかう 場面に なっていない(〜を 知る・分かる・気づく などは 学ぶ めあて。〜する とき/〜で 〜する に)", path: `${c.slug}/${u.slug}`, line: "", hit: plain });
+    }
+    if (w.scenes.length !== 3) found.push({ level: "error", name: "「どこで つかう?」の 場面は 3つ", path: `${c.slug}/${u.slug}`, line: "", hit: `${w.scenes.length}つ` });
+  }
+}
+
 /* ---------- 5. 部署名・電話番号・内線は部署マスタ(src/lib/busho.ts)に合わせる ---------- */
 {
   const { createJiti } = await import("jiti");
@@ -147,6 +166,20 @@ for (const f of files) {
     if (/\[/.test(route)) continue;
     if (/robots:\s*\{[^}]*index:\s*false|noindex/.test(readFileSync(f, "utf8"))) continue;
     if (!listed.has(route)) push("warn", "sitemap(src/app/sitemap.ts)に載っていないページ", f, "", route);
+  }
+}
+
+/* ---------- 7. 書いてある 絵・写真の ファイルが public/ に ない ---------- */
+// 2026-12-15: 1年「10までの かず」の写真3まいを ほかの 絵と 入れかえる ときに 消し、スマホで 絵が 出なかった。
+// まなびは 公開してはいけないので error。市サイトの 未作成の 絵は warn(画像の 充実は まなびから)
+{
+  const { existsSync } = await import("node:fs");
+  for (const f of files) {
+    readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+      for (const m of line.matchAll(/["'`](\/(?:manabi|images|hinopon|commons)\/[^"'`$]+\.(?:jpe?g|png|webp|svg|gif))["'`]/g))
+        if (!existsSync(join(ROOT, "public", m[1])))
+          push(m[1].startsWith("/manabi/") || isManabi(f) ? "error" : "warn", "絵・写真の ファイルが public/ に ない", f, i + 1, m[1]);
+    });
   }
 }
 

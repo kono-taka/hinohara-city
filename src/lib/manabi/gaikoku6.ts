@@ -278,8 +278,8 @@ const units: Unit[] = [
     wake: {
       scenes: [
         { photo: "/manabi/photo/wake-gaikoku6-my-dream-1.webp", icon: "parent", text: "家族{かぞく}の仕事{しごと}について話{はなし}を聞{き}く。" },
-        { icon: "star", text: "世界{せかい}で活{かつ}やくする日本人{にほんじん}を知{し}る。" },
-        { icon: "school", text: "職業{しょくぎょう}体験{たいけん}で、仕事{しごと}を知{し}る。" },
+        { icon: "star", text: "将来{しょうらい}の夢{ゆめ}を、英語{えいご}でスピーチする。" },
+        { icon: "school", text: "職業{しょくぎょう}体験{たいけん}で、その仕事{しごと}につきたい理由{りゆう}を伝{つた}える。" },
       ],
       wow: "英語{えいご}を使{つか}う仕事{しごと}は、世界中{せかいじゅう}にあるんだ。英語{えいご}は、夢{ゆめ}の選択肢{せんたくし}を広{ひろ}げてくれるよ。",
     },
@@ -390,5 +390,5 @@ export const gaikoku6: Course = {
   standardHours: 70,
   cs,
   units,
-  labels: { intro: "Let's try!", learn: "わかったこと", practice: "たしかめよう" },
+  labels: { intro: "Let's try!", learn: "まなぼう", practice: "たしかめよう" },
 };

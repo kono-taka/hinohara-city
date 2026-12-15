@@ -61,8 +61,8 @@ const units: Unit[] = [
     wake: {
       scenes: [
         { photo: "/manabi/photo/wake-shakai5-kokudo-1.webp", icon: "car", text: "海外旅行{かいがいりょこう}の行{い}き先{さき}を地図{ちず}で調{しら}べる。" },
-        { icon: "fish", text: "日本{にほん}の海{うみ}でとれる魚{さかな}の多{おお}さを知{し}る。" },
-        { icon: "school", text: "ニュースの国{くに}の場所{ばしょ}が分{わ}かる。" },
+        { icon: "fish", text: "スーパーで、魚{さかな}の産地{さんち}の海{うみ}を地図{ちず}でさがす。" },
+        { icon: "school", text: "ニュースに出{で}てきた国{くに}の場所{ばしょ}を、地球儀{ちきゅうぎ}でさがす。" },
       ],
       wow: "日本{にほん}は小{ちい}さな島国{しまぐに}だけど、まわりの海{うみ}は世界{せかい}でも広{ひろ}い方{ほう}なんだ。海{うみ}とともに生{い}きてきた国{くに}だよ。",
     },
@@ -110,7 +110,7 @@ const units: Unit[] = [
     wake: {
       scenes: [
         { photo: "/manabi/photo/wake-shakai5-chikei-kikou-1.webp", icon: "umbrella", text: "梅雨{つゆ}の時期{じき}に、雨{あめ}にそなえる。" },
-        { icon: "snowman", text: "雪{ゆき}の多{おお}い地域{ちいき}の家{いえ}の工夫{くふう}を知{し}る。" },
+        { icon: "snowman", text: "雪{ゆき}の多{おお}い地域{ちいき}への旅行{りょこう}で、すべりにくいくつを用意{ようい}する。" },
         { icon: "car", text: "旅行先{りょこうさき}の気候{きこう}に合{あ}わせて服{ふく}をえらぶ。" },
       ],
       wow: "同{おな}じ国{くに}でも、北{きた}と南{みなみ}でまるでちがう気候{きこう}なんだ。人々{ひとびと}は、その土地{とち}の自然{しぜん}に合{あ}わせて知恵{ちえ}をしぼってきたよ。",
@@ -167,7 +167,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-shakai5-inasaku-1.webp", icon: "onigiri", text: "毎日{まいにち}のごはんの産地{さんち}を知{し}る。" },
+        { photo: "/manabi/photo/wake-shakai5-inasaku-1.webp", icon: "onigiri", text: "お米{こめ}を買{か}うとき、ふくろの産地{さんち}を見{み}てえらぶ。" },
         { icon: "bento", text: "給食{きゅうしょく}のお米{こめ}の産地{さんち}を調{しら}べる。" },
         { icon: "car", text: "収{しゅう}かくしたお米{こめ}が全国{ぜんこく}に運{はこ}ばれる。" },
       ],
@@ -216,8 +216,8 @@ const units: Unit[] = [
     wake: {
       scenes: [
         { photo: "/manabi/photo/wake-shakai5-suisangyou-1.webp", icon: "fish", text: "スーパーで、魚{さかな}の産地{さんち}や養殖{ようしょく}かどうかを見{み}る。" },
-        { icon: "bento", text: "おすしやさしみの魚{さかな}の旅{たび}を知{し}る。" },
-        { icon: "water", text: "海{うみ}の資源{しげん}を守{まも}る取{と}り組{く}みを知{し}る。" },
+        { icon: "bento", text: "回転{かいてん}ずしで、魚{さかな}がどこから運{はこ}ばれてきたかを話{はな}す。" },
+        { icon: "water", text: "海{うみ}の資源{しげん}を守{まも}るマークのついた魚{さかな}をえらんで買{か}う。" },
       ],
       wow: "海{うみ}の魚{さかな}は、とり方{かた}を考{かんが}えないとへってしまうんだ。育{そだ}てる漁業{ぎょぎょう}は、未来{みらい}に魚{さかな}を残{のこ}すための工夫{くふう}だよ。",
     },
@@ -264,7 +264,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-shakai5-shokuryou-1.webp", icon: "bento", text: "給食{きゅうしょく}の地元{じもと}食材{しょくざい}の日{ひ}に、地産{ちさん}地消{ちしょう}を知{し}る。" },
+        { photo: "/manabi/photo/wake-shakai5-shokuryou-1.webp", icon: "bento", text: "給食{きゅうしょく}の地元{じもと}食材{しょくざい}の日{ひ}に、地産{ちさん}地消{ちしょう}のよさを家族{かぞく}に話{はな}す。" },
         { icon: "apple", text: "地元{じもと}の直売所{ちょくばいじょ}で、旬{しゅん}の野菜{やさい}を買{か}う。" },
         { icon: "home", text: "食{た}べ残{のこ}しをへらす。" },
       ],
@@ -314,7 +314,7 @@ const units: Unit[] = [
     wake: {
       scenes: [
         { photo: "/manabi/photo/wake-shakai5-kougyou-1.webp", icon: "car", text: "車{くるま}や電車{でんしゃ}は、たくさんの工場{こうじょう}の協力{きょうりょく}でできる。" },
-        { icon: "home", text: "家電{かでん}の製造{せいぞう}国{こく}を見{み}て、世界{せかい}とのつながりを知{し}る。" },
+        { icon: "home", text: "家電{かでん}を買{か}うとき、製造{せいぞう}国{こく}を見{み}てくらべる。" },
         { icon: "school", text: "工場見学{こうじょうけんがく}で、流{なが}れ作業{さぎょう}を見{み}る。" },
       ],
       wow: "1台{だい}の車{くるま}には、何百{なんびゃく}もの会社{かいしゃ}の仕事{しごと}がつまっているんだ。工業{こうぎょう}は、日本{にほん}と世界{せかい}をつなぐ大{おお}きなチームだよ。",
@@ -362,7 +362,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-shakai5-jouhou-1.webp", icon: "home", text: "テレビのニュースで、世{よ}の中{なか}の出来事{できごと}を知{し}る。" },
+        { photo: "/manabi/photo/wake-shakai5-jouhou-1.webp", icon: "home", text: "テレビとネットのニュースをくらべて、出来事{できごと}を正{ただ}しくつかむ。" },
         { icon: "school", text: "調{しら}べ学習{がくしゅう}で、信{しん}らいできる情報{じょうほう}をえらぶ。" },
         { icon: "car", text: "天気{てんき}や道路{どうろ}の情報{じょうほう}で、行動{こうどう}を決{き}める。" },
       ],
@@ -481,5 +481,5 @@ export const shakai5: Course = {
   standardHours: 100,
   cs,
   units,
-  labels: { intro: "かんがえよう", learn: "わかったこと", practice: "たしかめよう" },
+  labels: { intro: "かんがえよう", learn: "しらべよう", practice: "たしかめよう" },
 };

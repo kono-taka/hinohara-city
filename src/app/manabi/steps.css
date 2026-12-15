@@ -316,3 +316,29 @@
 .mx .pl-kb-slot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mx-surface-2, #f3f0ea); }
 .mx .mn-step-checks-n { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--mx-ink-2); }
 .mx .mn-step-checks-next { margin-top: 12px; }
+
+/* ものの 燃え方(Nenshou.tsx) */
+.mx .pl-ns-flicker { animation: pl-ns-flicker 1.4s ease-in-out infinite; }
+@keyframes pl-ns-flicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(.94, 1.06); } 60% { transform: scale(1.04, .96); } }
+.mx .pl-ns-smoke { opacity: 0; animation: pl-ns-smoke 2.4s ease-out forwards; }
+@keyframes pl-ns-smoke { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+.mx .pl-ns-air { stroke-dasharray: 8 8; animation: pl-ns-air .9s linear infinite; }
+@keyframes pl-ns-air { to { stroke-dashoffset: -16; } }
+.mx .pl-ns-lower { transition: transform 700ms ease-in-out; }
+.mx .pl-ns-shake { animation: pl-ns-shake 1.2s ease-in-out; }
+@keyframes pl-ns-shake { 0%, 100% { transform: rotate(0); } 15%, 55% { transform: rotate(-8deg); } 35%, 75% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mx .pl-ns-flicker, .mx .pl-ns-air, .mx .pl-ns-shake { animation: none; }
+  .mx .pl-ns-smoke { animation: none; opacity: .9; }
+  .mx .pl-ns-flame, .mx .pl-ns-lower, .mx .pl-ns-fill { transition: none !important; }
+}
+
+/* 人の 体(Karada.tsx) */
+.mx .pl-kd-organ { transition: opacity 400ms, transform 900ms ease-in-out; }
+.mx .pl-kd-food { transition: transform 900ms cubic-bezier(.45,.05,.3,1); }
+.mx .pl-kd-beat { animation: pl-kd-beat .8s ease-in-out infinite; }
+@keyframes pl-kd-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .mx .pl-kd-organ, .mx .pl-kd-food { transition: none; }
+  .mx .pl-kd-beat { animation: none; }
+}

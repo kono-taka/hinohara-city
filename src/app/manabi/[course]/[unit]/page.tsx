@@ -65,7 +65,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const mae = michi ? michi.x.mae.map((code) => findMichiUnit(code)).filter((x) => x !== undefined) : [];
   const L = {
     intro: c.labels?.intro ?? "かんがえよう",
-    learn: c.labels?.learn ?? "わかったこと",
+    learn: c.labels?.learn ?? "まなぼう",
     practice: c.labels?.practice ?? "れんしゅう",
   };
   const idx = units.indexOf(u);
@@ -135,9 +135,10 @@ export default async function UnitPage({ params }: { params: Params }) {
       {wake && (
           <section className="mx-sec mx-kids">
             <SecHead icon="idea" title="どこで つかう?" />
-            <ul className="mn-wake">
+            {/* 3まいは 同じ かたちの カードに そろえる。写真が ぜんぶ あるときだけ 大きな 写真の カード(DS #wake) */}
+            <ul className={`mn-wake${wake.scenes.every((s) => s.photo) ? " all-photo" : ""}`}>
               {wake.scenes.map((s, i) => (
-                <li key={i} className={`mx-reveal${s.photo ? " has-photo" : ""}`} style={{ ["--i" as string]: i }}>
+                <li key={i} className="mx-reveal" style={{ ["--i" as string]: i }}>
                   {s.photo ? (
                     <Image className="ph" src={s.photo} alt="" width={836} height={1056} sizes="(max-width: 760px) 100vw, 360px" quality={90} />
                   ) : (

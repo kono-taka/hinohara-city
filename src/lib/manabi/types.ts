@@ -173,6 +173,10 @@ export type PlayW =
   | { k: "graph"; items: IllustName[]; who?: boolean; dots?: boolean; table?: boolean }
   /** 対称な 図形(6年): sen=2つに おる、ten=180° まわす、jiku=対称の 軸を 1本ずつ かく。shapes は えらべる 形(Taishou.tsx) */
   | { k: "taishou"; mode: "sen" | "ten" | "jiku"; shapes?: ("nitouhen" | "heikou")[] }
+  /** ものの 燃え方(6年 理科): kuuki=びんの すき間と 空気の 入れかわり、kitai=燃やす はたらきの ある 気体、sekkai=石灰水、kenchi=気体検知管(Nenshou.tsx) */
+  | { k: "nenshou"; mode: "kuuki" | "kitai" | "sekkai" | "kenchi" }
+  /** 人の 体(6年 理科): kokyu=息と はい、shouka=食べ物の 通り道、junkan=血液の じゅんかん、zouki=臓器の 場所と はたらき(Karada.tsx) */
+  | { k: "karada"; mode: "kokyu" | "shouka" | "junkan" | "zouki" }
   /* ---- 3つの力: お金 ---- */
   /**
    * お店の 図。shiire=しいれて うる 流れを 1つずつ 見る(品物と お金の 向き)、
@@ -268,7 +272,7 @@ export type Unit = {
   aim: string;
   /** かんがえよう(導入) */
   intro: Block[];
-  /** わかったこと(説明) */
+  /** まなぶ・しらべる(説明)。見出しは Course.labels.learn */
   learn: Block[];
   /** れんしゅう */
   practice: Exercise[];
