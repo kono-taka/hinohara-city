@@ -17,6 +17,8 @@ import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
 import { WAKES } from "@/lib/manabi/wakes";
+import { ZUKAN_UNITS } from "@/lib/manabi/zukan";
+import "@/components/manabi/zukan.css";
 import { bamenForUnit } from "@/lib/manabi/bamen";
 import BackToBamen from "@/components/manabi/BackToBamen";
 import "@/components/manabi/bamen.css";
@@ -97,6 +99,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const gameFirst = !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
 
   const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
+  const zukan = ZUKAN_UNITS[`${c.slug}/${u.slug}`];
 
   const hook = HOOKS[`${c.slug}/${u.slug}`];
   const wakeHook = wake?.scenes.find((s) => s.photo);
@@ -187,6 +190,12 @@ export default async function UnitPage({ params }: { params: Params }) {
               <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
               <p>{bun(wake.wow)}</p>
             </div>
+            {zukan && (
+              <Link className="zk-link" href={`/manabi/zukan#${zukan}`}>
+                <Illust name={zukan === "kusa" ? "leaf" : "bug"} size={40} />
+                <span>{bun(zukan === "kusa" ? "みぢかな 草{くさ}花{ばな}の ずかんを 見{み}る" : "みぢかな 虫{むし}の ずかんを 見{み}る")}</span>
+              </Link>
+            )}
           </section>
       )}
       {u.kurashi && (

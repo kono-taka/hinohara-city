@@ -24,6 +24,7 @@ import { courses } from "../src/lib/manabi/courses";
 import { CHUMON_E } from "./gazou/chumon-e.mjs";
 import { CHUMON_F } from "./gazou/chumon-f.mjs";
 import { CHUMON_G } from "./gazou/chumon-g.mjs";
+import { CHUMON_Z } from "./gazou/chumon-z.mjs";
 import { WAKES } from "../src/lib/manabi/wakes";
 
 /** C: 1年の「どこで つかう?」場面カード。まだ 写真の ない 場面を 文から 注文に する */
@@ -50,14 +51,14 @@ const WAKE_ORDERS = courses
       ).filter(Boolean);
     }),
   );
-const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...WAKE_ORDERS];
+const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...CHUMON_Z, ...WAKE_ORDERS];
 for (const c of CHUMON) {
   if (!MAEOKI[c.style]) throw new Error(`絵柄が ない: ${c.id} ${c.style}`);
   if (c.kata === "photocount" && !HAKKIRI.includes(c.style)) throw new Error(`数える 画像は ${HAKKIRI.join("・")}: ${c.id}`);
 }
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const dirOf = (style) => (style === "zukan" ? "public/manabi/zukan" : "public/manabi/photo");
+const dirOf = (style, id = "") => (style === "zukan" || id.startsWith("zukan-") ? "public/manabi/zukan" : "public/manabi/photo");
 const [cmd, ...args] = process.argv.slice(2);
 
 /** id(と parts の 番号)から 注文を さがす。"kokugo-asagao-4-2" のような 書き方も うける */
@@ -80,7 +81,7 @@ function promptOf(c, part) {
 }
 
 function outPath(c, file) {
-  return path.join(ROOT, dirOf(c.style), `${file}.webp`);
+  return path.join(ROOT, dirOf(c.style, c.id), `${file}.webp`);
 }
 
 function list(only) {
