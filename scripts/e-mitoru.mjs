@@ -21,10 +21,11 @@ const tmp = fs.mkdtempSync("/tmp/e-src-");
 const src = path.join(root, "src/components/manabi/e");
 for (const f of fs.readdirSync(src)) {
   if (!/\.tsx?$/.test(f)) continue;
-  const code = fs.readFileSync(path.join(src, f), "utf8").replace(/from "\.\.\/bun"/g, 'from "./bun"');
+  const code = fs.readFileSync(path.join(src, f), "utf8").replace(/from "\.\.\/bun"/g, 'from "./bun"').replace(/from "@\/lib\/manabi\/chizu-data"/g, 'from "./chizu-data"');
   const js = ts.transpileModule(code, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true } }).outputText;
   fs.writeFileSync(path.join(tmp, f.replace(/\.tsx?$/, ".js")), js);
 }
+{ const c = fs.readFileSync(path.join(root, "src/lib/manabi/chizu-data.ts"), "utf8"); fs.writeFileSync(path.join(tmp, "chizu-data.js"), ts.transpileModule(c, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText); }
 fs.writeFileSync(path.join(tmp, "bun.js"), "exports.bun = (s) => s;");
 fs.symlinkSync(path.join(root, "node_modules"), path.join(tmp, "node_modules"));
 const req = createRequire(path.join(tmp, "x.js"));
@@ -32,7 +33,7 @@ const { renderToStaticMarkup } = req("react-dom/server");
 const React = req("react");
 const mod = req(path.join(tmp, "index.js"));
 const E = mod.default;
-const all = Object.keys({ ...req(path.join(tmp, "e3.js")).E3, ...req(path.join(tmp, "e4.js")).E4, ...req(path.join(tmp, "e5.js")).E5, ...req(path.join(tmp, "e6.js")).E6 });
+const all = Object.keys({ ...req(path.join(tmp, "e3.js")).E3, ...req(path.join(tmp, "e4.js")).E4, ...req(path.join(tmp, "e5.js")).E5, ...req(path.join(tmp, "e6.js")).E6, ...req(path.join(tmp, "chizu.js")).CHIZU });
 const list = ids.length ? ids : all;
 const bad = list.filter((id) => !all.includes(id));
 if (bad.length) console.error("ない id:", bad.join(", "));
