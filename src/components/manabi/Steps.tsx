@@ -78,7 +78,15 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const lastPart = open[cur] - 1;
   const last = cur === steps.length - 1;
   const ready = more ? !steps[cur].wait?.[lastPart] || sig.has(`${cur}-${lastPart}`) : done[cur] || !steps[cur].check;
+  // うごかす 図を おわりまで 見ずに「つぎへ」を おした ときは、1回だけ 声を かける(2回目は すすむ)
+  const [nudge, setNudge] = useState<string | null>(null);
   const reveal = () => {
+    const key = `${cur}-${lastPart}`;
+    if (!ready && nudge !== key) {
+      setNudge(key);
+      return;
+    }
+    setNudge(null);
     const k = open[cur];
     setShown((v) => v.map((x, j) => (j === cur ? k + 1 : x)));
     requestAnimationFrame(() => {
@@ -133,6 +141,9 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
           )}
         </section>
       ))}
+      {!all && nudge === `${cur}-${lastPart}` && !ready && (
+        <p className="mn-pager-nudge" role="status">{bun("うえの 図{ず}の ボタンを おして、さいごまで 見{み}て みよう。")}</p>
+      )}
       {!all && (
         <div className="mn-pager">
           {cur > 0 || (flow.inFlow && !flow.first) ? (

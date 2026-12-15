@@ -104,7 +104,7 @@ const units: Unit[] = [
       { t: "say", who: "noppy", face: "think", text: "葉{は}っぱの 上{うえ}に 紙{かみ}を おいて クレヨンで こすったら、葉{は}の すじが 出{で}て きた!" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "leaf", text: "こすりだし: 紙{かみ}を のせて クレヨンで こする" }, { icon: "crayon", text: "スタンプ: 野{や}さいの 切{き}り口{くち}に えのぐを つけて おす" }, { icon: "notebook", text: "うつった 形{かたち}を つなげて 作品{さくひん}に" }] }, caption: "うつして かたちを あつめる" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "leaf", text: "こすりだし: 紙{かみ}を のせて クレヨンで こする" }, { icon: "crayon", text: "スタンプ: 野{や}さいの 切{き}り口{くち}に えのぐを つけて おす" }, { icon: "notebook", text: "うつった 形{かたち}を つなげて 作品{さくひん}に" }] }, caption: "うつして かたちを あつめる" },
       { t: "key", text: "ものの でこぼこや 形{かたち}は、うつすと もようが 見{み}えて くる。" },
       { t: "say", who: "harasensei", text: "ほうほう、同{おな}じ ものでも、こする 強{つよ}さや えのぐの りょうで うつり方{かた}が かわるよ。" },
     ],

@@ -39,7 +39,7 @@ export const dynamicParams = false;
  */
 const HANDS_ON = new Set<Block["t"]>(["play", "photocount", "picquiz", "sagasu"]);
 /* おわった ことを しらせる「やって みる」(useStepPartDone)。おわるまで「つぎへ」を 光らせない */
-const WAIT_PLAY = new Set<string>(["kubaru"]);
+const WAIT_PLAY = new Set<string>(["kubaru", "hissan", "mul", "make10", "break10", "hide", "fill", "split"]);
 function stepParts(blocks: Block[]): Block[][] {
   const out: Block[][] = [[]];
   blocks.forEach((b, i) => {
@@ -225,10 +225,10 @@ export default async function UnitPage({ params }: { params: Params }) {
               {u.think.map((q, i) => <li key={i}>{bun(q)}</li>)}
             </ul>
             {/* 型で入れる なかまの台詞は つくらない(design.ts flow)。ここは 地の文の 1行だけ */}
-            <p className="mn-cap">{level >= 3 ? bun("答{こた}えは1つではないよ。どうしてそう思{おも}ったのか、家{いえ}の人{ひと}や友{とも}だちと話{はな}してみよう。") : bun("こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの 人{ひと}や ともだちと はなして みよう。")}</p>
+            <p className="mn-cap">{level >= 3 ? bun("自分{じぶん}のことばで わけを言{い}えたら、家{いえ}の人{ひと}や友{とも}だちに話{はな}してみよう。") : bun("わけが いえたら、おうちの 人{ひと}や ともだちに はなして みよう。")}</p>
           </section>
   ) });
-  stages.push({ id: "owari", label: "おしまい", end: true, node: (
+  stages.push({ id: "owari", label: "ゴール", end: true, node: (
     <>
         <UnitEnd
           id={`${c.slug}/${u.slug}`}

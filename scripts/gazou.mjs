@@ -24,6 +24,7 @@ import { courses } from "../src/lib/manabi/courses";
 import { CHUMON_E } from "./gazou/chumon-e.mjs";
 import { CHUMON_F } from "./gazou/chumon-f.mjs";
 import { CHUMON_G } from "./gazou/chumon-g.mjs";
+import { CHUMON_H } from "./gazou/chumon-h.mjs";
 import { CHUMON_Z } from "./gazou/chumon-z.mjs";
 import { WAKES } from "../src/lib/manabi/wakes";
 
@@ -51,7 +52,7 @@ const WAKE_ORDERS = courses
       ).filter(Boolean);
     }),
   );
-const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...CHUMON_Z, ...WAKE_ORDERS];
+const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...CHUMON_H, ...CHUMON_Z, ...WAKE_ORDERS];
 for (const c of CHUMON) {
   if (!MAEOKI[c.style]) throw new Error(`絵柄が ない: ${c.id} ${c.style}`);
   if (c.kata === "photocount" && !HAKKIRI.includes(c.style)) throw new Error(`数える 画像は ${HAKKIRI.join("・")}: ${c.id}`);

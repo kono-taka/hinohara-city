@@ -314,7 +314,7 @@ function KenchiPlay() {
         ))}
       </div>
       <svg viewBox="0 0 260 222" width="100%" style={{ maxWidth: 340 }} role="img" aria-label={`気体検知管。酸素 約${v.o2}%、二酸化炭素 約${v.co2}%`}>
-        <Tube x={46} label="酸素" max={24} ticks={[0, 6, 12, 18, 24]} value={v.o2} color="#ff9a3c" read={`約${v.o2}%`} />
+        <Tube x={46} label="酸素" max={25} ticks={[0, 5, 10, 15, 20, 25]} value={v.o2} color="#ff9a3c" read={`約${v.o2}%`} />
         <Tube x={170} label="二酸化炭素" max={8} ticks={[0, 2, 4, 6, 8]} value={v.co2} color="#8e6bd8" read={v.co2 < 0.1 ? "約0.04%" : `約${v.co2}%`} />
       </svg>
       {air === "mae" ? (

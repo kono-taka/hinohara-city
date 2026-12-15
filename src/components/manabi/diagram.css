@@ -34,8 +34,11 @@
 .mx .dg-cmp-card { background: var(--mx-sunken); border-radius: var(--mx-r-m); padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border: 3px solid transparent; }
 .mx .dg-cmp-card.good { border-color: color-mix(in srgb, var(--mx-good) 50%, #fff); background: var(--mx-good-soft); }
 .mx .dg-cmp-card .hd { display: flex; align-items: center; gap: 6px; font-size: 18px; min-height: 34px; }
+.mx .dg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.mx .dg-list li { display: flex; align-items: center; gap: 10px; background: var(--mx-sunken); border-radius: var(--mx-r-m); padding: 12px 14px; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.mx .dg-list .ic { flex: none; }
 .mx .dg-kinds { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 12px; align-items: stretch; }
-.mx .dg-kinds ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; width: 100%; }
+.mx .dg-kinds ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; width: 100%; }
 .mx .dg-kinds li { font-size: 16px; font-weight: 700; line-height: 1.6; background: var(--mx-surface); border-radius: 10px; padding: 6px 10px; }
 .mx .dg-cmp-card p { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
 
@@ -212,3 +215,13 @@
 .mx .sg-n { margin: 10px 0 0; font-weight: 800; line-height: 1.9; }
 .mx .sg-count { margin: 12px 0 0; font-size: 13px; font-weight: 800; color: var(--mx-ink-2); }
 @media (prefers-reduced-motion: reduce) { .mx .sg-mark, .mx .sg-hint, .mx .sg-tap { animation: none; } }
+/* じゅんかん(ことばが 長い とき): たての 流れ + さいごに「1に もどって くりかえす」 */
+.mx .dg-cycle-list { flex-direction: column; gap: 6px; }
+.mx .dg-cycle-list .dg-flow-node { flex: none; width: 100%; max-width: 320px; flex-direction: row; justify-content: flex-start; text-align: left; padding: 10px 14px; gap: 10px; }
+.mx .dg-cycle-list .dg-flow-arrow { flex: none; min-width: 0; }
+.mx .dg-cycle-list .dg-flow-arrow > span { grid-auto-flow: column; align-items: center; gap: 8px; }
+.mx .dg-cycle-list .dg-flow-arrow .line { width: 4px; height: 34px; }
+.mx .dg-cycle-list .dg-flow-arrow .go .line::after { right: auto; top: auto; bottom: 0; left: 50%; transform: translateX(-50%) rotate(135deg); }
+.mx .dg-cycle-list .dg-flow-arrow .go small { order: 1; color: var(--mx-subj-deep); }
+.mx .dg-cycle-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2.5px solid #e8e4da; font-size: 17px; font-weight: 900; }
+.mx .dg-cycle-center { margin: 4px 0 0; font-size: 16px; font-weight: 900; color: var(--mx-subj-deep); text-align: center; }

@@ -665,16 +665,20 @@ const tokei2: Maker[] = [
 ];
 
 /** ずを つかって かんがえよう */
+const kidsRow = (n: number, mark: number[]): Figure => ({ k: "row", items: Array.from({ length: n }, (_, i) => (i % 2 === 0 ? "boy" : "girl")), mark, front: "left" });
 const zu: Maker[] = [
-  (r) => {
+  (r, lv) => {
     const k = int(r, 2, 7);
     const after = int(r, 1, 5);
-    return eq(`まえから ${k}ばんめの ひとの うしろに ${after}にん います。ぜんぶで なんにん?`, k + after);
+    const fig = kidsRow(k + after, [k - 1]);
+    // 図に して かんがえる れんしゅう: だんかい1は 図つき。のこりは まちがえた ときに 図が 出る
+    return { ...eq(`まえから ${k}ばんめの ひとの うしろに ${after}にん います。ぜんぶで なんにん?`, k + after, lv <= 2 ? fig : undefined), help: fig };
   },
-  (r) => {
-    const n = int(r, 6, 12);
+  (r, lv) => {
+    const n = int(r, 6, 10);
     const k = int(r, 2, n - 1);
-    return eq(`ぜんぶで ${n}にん ならんで います。まえから ${k}ばんめの ひとの うしろには なんにん?`, n - k);
+    const fig = kidsRow(n, Array.from({ length: k }, (_, i) => i));
+    return { ...eq(`ぜんぶで ${n}にん ならんで います。まえから ${k}ばんめの ひとの うしろには なんにん?`, n - k, lv <= 2 ? fig : undefined), help: fig };
   },
   (r) => {
     const chairs = int(r, 5, 12);
@@ -814,6 +818,9 @@ export function scaffold(ex: Exercise, lv: Lv): Exercise {
   const given = ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help);
   if (ex.fig && !given) return out; // もんだいの 一部の 図
   // かくれた 数を きく もんだいは、はこを しめた 図を 出す(まちがえたら help で 中が 見える)
+  // 3つの かずの ひきざんは、はじめの 数だけ 見せる(のこりの 図だと、しきを よまずに 数えて 答えが 出て しまう)
+  const three = ex.q.match(/^(\d+) - \d+ - \d+ =$/);
+  if (lv === 1 && three) return { ...out, fig: { k: "groups", parts: [Number(three[1])] }, help };
   if (lv === 1) return { ...out, fig: hides(ex) && help.k === "parts" ? { ...help, cover: true } : help, help };
   const { fig: _drop, ...rest } = out;
   void _drop;

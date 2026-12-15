@@ -343,7 +343,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
     return (
       <div className={`dr-run dr-end mx-run mx-s-${subj}`}>
         <CheerAnim size={120} label="なかまが よろこぶ" />
-        <h2>{bun("おしまい! よく がんばったね。")}</h2>
+        <h2>{bun("ゴール! よく がんばったね。")}</h2>
         <ul className="dr-stats">
           <li>
             <span>{bun(t(g, "1回{かい}で できた もんだい", "1回{かい}でできた問題{もんだい}"))}</span>

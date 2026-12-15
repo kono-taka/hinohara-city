@@ -1,4 +1,5 @@
 import type { IllustName } from "@/components/manabi/Illust";
+import type { EId } from "@/components/manabi/e";
 
 /*
  * 図解と説明アニメーション(国語・生活・音楽・図工・体育・道徳)
@@ -36,6 +37,8 @@ export type Diagram =
   | { k: "cycle"; items: DItem[]; center?: string }
   /** 大きくなる・ふえる(じぶんの せいちょう など) */
   | { k: "timeline"; items: DItem[] }
+  /** ならべる(順番の ない ことがら)。矢印も 番号も 出さない。順番が ある ものは steps */
+  | { k: "list"; items: DItem[] }
   /** なかま分け。いくつかの まとまりを ならべて、それぞれに 入る ものを 書く(くらべる・うつりかわる ではない ので 矢印は 出さない) */
   | { k: "kinds"; groups: { title: string; icon?: IllustName; items: string[] }[] }
   /** 2つを くらべる。good を つけると、そちらに まる */
@@ -65,4 +68,6 @@ export type Diagram =
   /** こころの おもさ(まえ → あと) */
   | { k: "heart"; before: string; act: string; after: string }
   /** どうする? えらぶと どうなる?(こたえは 1つでは ない) */
+  /** 名前を指した絵(実物の形・つなぎ方・位置。components/manabi/e/ に SVG で描く) */
+  | { k: "e"; id: EId }
   | { k: "branch"; scene: string; options: { text: string; then: string }[] };

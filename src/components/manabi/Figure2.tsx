@@ -1,5 +1,6 @@
 import type { ShapeKind } from "@/lib/manabi/types";
 import { T, type Pick } from "./Figure";
+import { bun } from "./bun";
 
 /*
  * 2年生から使う図。1年の図(Figure.tsx)と同じ色・線の太さで描く。
@@ -101,12 +102,15 @@ export function Place({ cols, digits }: { cols: string[]; digits: string[] }) {
 
 export function Scale({ from, to, step, every = 10, marks = [], blank = [], unit = "" }: { from: number; to: number; step: number; every?: number; marks?: number[]; blank?: number[]; unit?: string }) {
   const n = Math.round((to - from) / step);
-  const gap = Math.min(40, Math.max(12, 600 / n));
-  const w = n * gap + 48;
+  // いつも スマホの はばに おさめる(よこスクロールだと ▲や おわりの 数が 見えない。2026-12-16 子ども役レビュー)
+  const W = 348;
+  const gap = (W - 48) / n;
+  // 数字を 書く めもり: 大きい めもりが 多すぎる ときは 1つおきに
+  const labelEvery = every * (n / every > 10 ? (n / every > 20 ? 5 : 2) : 1);
   const near = (a: number, b: number) => Math.abs(a - b) < step / 2;
-  const props = svgProps(w, 68, `${fmt(from)}から${fmt(to)}までの めもり`);
+  const props = svgProps(W, 68, `${fmt(from)}から${fmt(to)}までの めもり`);
   return (
-    <svg {...props} width={w} style={{ ...props.style, maxWidth: "none" }}>
+    <svg {...props}>
       <line x1={24} y1={26} x2={24 + n * gap} y2={26} stroke={INK} strokeWidth={2} />
       {Array.from({ length: n + 1 }, (_, i) => {
         const v = from + i * step;
@@ -114,15 +118,16 @@ export function Scale({ from, to, step, every = 10, marks = [], blank = [], unit
         const big = i % every === 0;
         const mid = every % 2 === 0 && i % (every / 2) === 0;
         const isBlank = blank.some((b) => near(b, v));
+        const label = i % labelEvery === 0 || i === n;
         return (
           <g key={i}>
-            <line x1={x} x2={x} y1={big ? 12 : mid ? 16 : 19} y2={33} stroke={INK} strokeWidth={big ? 2 : 1} />
+            {gap >= 3 || big || mid ? <line x1={x} x2={x} y1={big ? 12 : mid ? 16 : 19} y2={33} stroke={INK} strokeWidth={big ? 2 : 1} /> : null}
             {marks.some((m) => near(m, v)) && <path d={`M${x} 11l-6 -9h12z`} fill={C2} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />}
             {isBlank ? (
               <rect x={x - 14} y={40} width={28} height={24} rx={5} fill={SUN} stroke={INK} strokeWidth={2} />
             ) : (
-              big && (
-                <text x={x} y={58} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>
+              label && (
+                <text x={x} y={58} textAnchor={i === n && unit ? "end" : "middle"} dx={i === n && unit ? 12 : 0} fontSize={15} fontWeight={700} fill={INK}>
                   {fmt(v)}
                   {i === n && unit}
                 </text>
@@ -315,10 +320,10 @@ export function BarGraph({ cols, unit = "", max, tick = 1, pick }: { cols: { lab
 export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <table className="mn-ftable">
-      <thead><tr>{head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+      <thead><tr>{head.map((h, i) => <th key={i}>{bun(h)}</th>)}</tr></thead>
       <tbody>
         {rows.map((r, i) => (
-          <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
+          <tr key={i}>{r.map((c, j) => <td key={j}>{bun(c)}</td>)}</tr>
         ))}
       </tbody>
     </table>
