@@ -155,6 +155,20 @@ for (const f of files) {
   }
 }
 
+/* ---------- 7. 書いてある 絵・写真の ファイルが public/ に ない ---------- */
+// 2026-12-15: 1年「10までの かず」の写真3まいを ほかの 絵と 入れかえる ときに 消し、スマホで 絵が 出なかった。
+// まなびは 公開してはいけないので error。市サイトの 未作成の 絵は warn(画像の 充実は まなびから)
+{
+  const { existsSync } = await import("node:fs");
+  for (const f of files) {
+    readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+      for (const m of line.matchAll(/["'`](\/(?:manabi|images|hinopon|commons)\/[^"'`$]+\.(?:jpe?g|png|webp|svg|gif))["'`]/g))
+        if (!existsSync(join(ROOT, "public", m[1])))
+          push(m[1].startsWith("/manabi/") || isManabi(f) ? "error" : "warn", "絵・写真の ファイルが public/ に ない", f, i + 1, m[1]);
+    });
+  }
+}
+
 const groups = new Map();
 for (const x of found) {
   const k = `${x.level}\t${x.name}`;
