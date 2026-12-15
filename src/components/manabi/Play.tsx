@@ -10,6 +10,7 @@ import { bun } from "./bun";
 import "./diagram.css";
 import { IllustAt, type IllustName } from "./Illust";
 import { ICON_NAME } from "./Figure";
+import Taishou from "./Taishou";
 
 /*
  * さわって ためす 図(Webだから できる 表し方)。
@@ -1003,6 +1004,7 @@ export default function Play({ w }: { w: PlayW }) {
     case "make10": return <Make10Play a={w.a} b={w.b} />;
     case "break10": return <Break10Play n={w.n} minus={w.minus} />;
     case "graph": return <GraphPlay items={w.items} who={w.who} dots={w.dots} table={w.table} />;
+    case "taishou": return <Taishou mode={w.mode} shapes={w.shapes} />;
     case "shop": return <ShopPlay mode={w.mode} buy={w.buy} sell={w.sell} item={w.item} />;
   }
 }
