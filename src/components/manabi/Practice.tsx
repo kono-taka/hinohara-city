@@ -45,7 +45,7 @@ function pickables(li: Element): HTMLElement[] {
   return Array.from(li.querySelectorAll<HTMLElement>(".mn-choices .mn-choice, .mn-tap [role=button]"));
 }
 function labelOf(el: HTMLElement) {
-  return (el.getAttribute("aria-label") ?? el.textContent ?? "").trim();
+  return (el.dataset.v ?? el.getAttribute("aria-label") ?? el.textContent ?? "").trim();
 }
 function visibleOpen(): HTMLElement | null {
   const mid = window.innerHeight / 2;
@@ -211,6 +211,8 @@ export function ExItem({
   };
   const tap = tapFig(ex);
   const numeric = /^[0-9]+$/.test(ex.a);
+  // こたえの なまえが 1けたの すうじなら、その すうじの キーで えらぶ。ちがう ときは 1・2・3…の じゅんばんで えらぶので、ボタンに ばんごうを 出す
+  const digitNames = !!ex.choices?.length && ex.choices.every((c) => /^[0-9]$/.test(c));
   /*
    * 数の こたえは、押した ときに すぐ たしかめる(「こたえあわせ」を 押さなくて いい)。
    * - あって いたら、その場で「せいかい」
@@ -251,7 +253,7 @@ export function ExItem({
           <p className="mn-tap-cap" aria-hidden="true">
             <TapIcon />
             えの なかを タッチ
-            <span className="mn-kbd">(すうじキーでも えらべるよ)</span>
+            {digitNames && <span className="mn-kbd">(キーボードの すうじでも えらべるよ)</span>}
           </p>
         </div>
       ) : ex.photo ? (
@@ -261,12 +263,13 @@ export function ExItem({
       )}
       {tap ? null : ex.choices ? (
         <div className="mn-choices">
-          {ex.choices.map((c) => (
-            <button key={c} type="button" className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
+          {ex.choices.map((c, i) => (
+            <button key={c} type="button" data-v={c} className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
+              {!digitNames && i < 9 && <span className="mn-choice-n" aria-hidden="true">{i + 1}</span>}
               {c}
             </button>
           ))}
-          <span className="mn-kbd" aria-hidden="true">すうじキーでも えらべるよ</span>
+          <span className="mn-kbd" aria-hidden="true">キーボードの すうじでも えらべるよ</span>
         </div>
       ) : (
         <form
