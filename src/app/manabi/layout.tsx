@@ -6,6 +6,8 @@ import RubyTap from "@/components/manabi/RubyTap";
 import HeaderNav from "@/components/manabi/HeaderNav";
 import { courses } from "@/lib/manabi/courses";
 import { BAMEN } from "@/lib/manabi/bamen";
+import { GRADES } from "@/lib/manabi/grades";
+import { gradeAreas } from "@/lib/manabi/machi-areas";
 import "./manabi.css";
 import "./steps.css";
 import "./flow.css";
@@ -31,6 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** メニューで なかまカードを 数える ための、学年ごとの まちの かく(題は いらない) */
+const menuAreas = Object.fromEntries(GRADES.map((g) => [g, gradeAreas(g).map(({ key, total, ids }) => ({ key, total, ids }))]));
+
 export default function ManabiLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`mx ${font.variable}`}>
@@ -44,7 +49,7 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
               <small>だれでも学べるWeb教科書</small>
             </span>
           </Link>
-          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} bamen={Object.fromEntries(BAMEN.map((b) => [b.slug, b.grade]))} />
+          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} bamen={Object.fromEntries(BAMEN.map((b) => [b.slug, b.grade]))} areas={menuAreas} />
         </div>
       </header>
       {children}
