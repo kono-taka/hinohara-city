@@ -244,7 +244,7 @@ const units: Unit[] = [
     home: "日常会話の慣用句を取り上げて「どういう意味?」と聞いてみてください。",
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-kokugo4-kanyouku-1.webp", icon: "home", text: "家族{かぞく}の会話{かいわ}で、慣用句{かんようく}の意味{いみ}が分{わ}かる。" },
+        { photo: "/manabi/photo/wake-kokugo4-kanyouku-1.webp", icon: "home", text: "家族{かぞく}との会話{かいわ}で、慣用句{かんようく}を使{つか}って気持{きも}ちを伝{つた}える。" },
         { icon: "book", text: "物語{ものがたり}の人物{じんぶつ}の気持{きも}ちを、慣用句{かんようく}から読{よ}み取{と}る。" },
         { icon: "notebook", text: "作文{さくぶん}で、気持{きも}ちを短{みじか}く生{い}き生{い}きと表{あらわ}す。" },
       ],

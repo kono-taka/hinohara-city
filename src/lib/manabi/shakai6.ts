@@ -62,7 +62,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { photo: "/manabi/photo/wake-shakai6-kenpou-1.webp", icon: "school", text: "教育{きょういく}を受{う}ける権利{けんり}で、学校{がっこう}で学{まな}ぶ。" },
+        { photo: "/manabi/photo/wake-shakai6-kenpou-1.webp", icon: "school", text: "だれもが学校{がっこう}に通{かよ}えるのは、教育{きょういく}を受{う}ける権利{けんり}があるから。" },
         { icon: "parent", text: "18才{さい}になると、選挙{せんきょ}で投票{とうひょう}できる。" },
         { icon: "book", text: "自由{じゆう}に本{ほん}を読{よ}み、意見{いけん}を言{い}える。" },
       ],
@@ -111,7 +111,7 @@ const units: Unit[] = [
     wake: {
       scenes: [
         { photo: "/manabi/photo/wake-shakai6-sanken-1.webp", icon: "parent", text: "選挙{せんきょ}で、国会議員{こっかいぎいん}を選{えら}ぶ。" },
-        { icon: "book", text: "ニュースで、新{あたら}しい法律{ほうりつ}を知{し}る。" },
+        { icon: "book", text: "国会{こっかい}で決{き}まった新{あたら}しい法律{ほうりつ}について、ニュースを見{み}て家族{かぞく}と話{はな}す。" },
         { icon: "school", text: "社会科{しゃかいか}見学{けんがく}で、国会議事堂{こっかいぎじどう}を見{み}る。" },
       ],
       wow: "三{さん}権{けん}分立{ぶんりつ}は、権力{けんりょく}を持{も}つ人{ひと}もまちがえることがある、という前提{ぜんてい}でつくられたしくみなんだ。",
@@ -218,7 +218,7 @@ const units: Unit[] = [
       scenes: [
         { photo: "/manabi/photo/wake-shakai6-joumon-yayoi-1.webp", icon: "book", text: "博物館{はくぶつかん}で、土器{どき}や石器{せっき}を見{み}る。" },
         { icon: "leaf", text: "田{た}んぼの米{こめ}づくりは、2000年{ねん}以上{いじょう}続{つづ}いている。" },
-        { icon: "school", text: "地域{ちいき}の遺跡{いせき}から、むかしのくらしを知{し}る。" },
+        { icon: "school", text: "地域{ちいき}の遺跡{いせき}をたずねて、むかしのくらしを想像{そうぞう}する。" },
       ],
       wow: "今{いま}わたしたちが食{た}べている米{こめ}は、弥生{やよい}時代{じだい}から受{う}けつがれてきたくらしの知恵{ちえ}なんだ。",
     },
