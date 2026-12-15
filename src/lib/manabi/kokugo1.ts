@@ -468,6 +468,7 @@ const units: Unit[] = [
     cs: ["K1c", "KBd"],
     aim: "句点・読点・かぎの使い方を理解し、文章を読み返して正しく直す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo1-kuten-kagi.webp", w: 1200, h: 896, alt: "こうえんで おかあさんが おとこのこを てまねきして いる" },
       { t: "story", lines: ["ぼくはおかあさんとこうえんにいったおかあさんがはやくおいでといった"] },
       { t: "say", who: "harasensei", text: "よみにくいね。どこで くぎったら いいかな?" },
     ],
@@ -576,6 +577,7 @@ const units: Unit[] = [
     cs: ["K1c", "K1e"],
     aim: "片仮名を読み、書く。外国から来た言葉や、ものの音・動物の鳴き声などを片仮名で書くことを知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo1-katakana.webp", w: 1200, h: 896, alt: "ピクニックの シートに パンと バナナ、そばに ボール" },
       { t: "say", who: "harasensei", text: "ほうほう、「パン」「バナナ」「ボール」。ひらがなと ちがう 文字{もじ}が あるね。どこが ちがうかな。" },
       { t: "fig", fig: { k: "row", items: ["bread", "banana", "ball"] } },
     ],
@@ -928,6 +930,7 @@ const units: Unit[] = [
     cs: ["K1d", "K1e"],
     aim: "数を表す漢字や、日・月・年などの漢字を読み、文の中で使う。一つの漢字に複数の読み方があることを知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo1-kanji-wo-tsukaou.webp", w: 1200, h: 896, alt: "あさひの のぼる おかで、りんごを 1つ もって 立つ 子" },
       { t: "say", who: "harasensei", text: "ほうほう、同{おな}じ 字{じ}でも、読{よ}み方{かた}が いくつも あるんだ。下{した}の ことばを 読{よ}んで みよう。" },
       { t: "p", text: "「一つ」「一人」「一日」。同{おな}じ「一」でも 読{よ}み方{かた}が ちがうよ。" },
       { t: "chars", chars: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"] },

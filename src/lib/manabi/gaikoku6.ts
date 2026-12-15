@@ -17,6 +17,7 @@ const units: Unit[] = [
     cs: ["S2", "W1", "K2"],
     aim: "I'm good at 〇〇. / I can 〇〇. / My favorite 〇〇 is 〇〇. を使って、得意なことや好きなものをくわしく伝える自己紹介をする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-this-is-me.webp", w: 1200, h: 896, alt: "サッカーボールを持って、自こしょうかいをする6年生" },
       { t: "say", who: "hinopon", text: "6年生{ねんせい}のしょうかいは、もっとくわしく伝{つた}えよう!" },
       { t: "say", who: "harasensei", text: "ほうほう、得意{とくい}なことと、一番{いちばん}好{す}きなもの。2つの言{い}い方{かた}を使{つか}って、自分{じぶん}を伝{つた}えてみよう。" },
     ],
@@ -62,6 +63,7 @@ const units: Unit[] = [
     cs: ["S2", "K2", "R1"],
     aim: "In spring, we have 〇〇. / You can 〇〇. / It's 〇〇. を使い、日本の季節の行事や食べ物を外国の人にしょうかいする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-welcome-japan.webp", w: 1200, h: 896, alt: "さくらの下で、6年生が外国の旅行者に話している" },
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の人{ひと}に、日本{にほん}のよさをどう伝{つた}えたらいい?" },
       { t: "say", who: "harasensei", text: "ほうほう、季節{きせつ}の行事{ぎょうじ}と、そこでできることを考{かんが}えてみよう。" },
     ],
@@ -106,6 +108,7 @@ const units: Unit[] = [
     cs: ["S2", "L1", "K1"],
     aim: "I went to 〇〇. / I enjoyed 〇〇. / I ate 〇〇. / It was 〇〇. を使い、過去にしたことと感想を伝える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-summer-vacation.webp", w: 1200, h: 896, alt: "夏の海辺で遊ぶ6年生と家族" },
       { t: "say", who: "noppy", face: "think", text: "「海{うみ}に行{い}った」みたいに、前{まえ}のことは英語{えいご}でどう言{い}うの?" },
       { t: "say", who: "harasensei", text: "ほうほう、前{まえ}のことを言{い}うときは、言葉{ことば}の形{かたち}が変{か}わるんだ。見{み}てみよう。" },
     ],
@@ -196,6 +199,7 @@ const units: Unit[] = [
     cs: ["S2", "W1", "K1"],
     aim: "My best memory is 〇〇. / I 〇〇. / It was 〇〇. を使い、小学校の一番の思い出を発表し、例を見ながら英語で書く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-best-memory.webp", w: 1200, h: 896, alt: "さくらの木の下で、かたを組んで笑う6年生" },
       { t: "say", who: "noppy", face: "think", text: "6年間{ねんかん}の一番{いちばん}の思{おも}い出{で}、英語{えいご}で言{い}えるかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、6年間{ねんかん}をふり返{かえ}って、一番{いちばん}の思{おも}い出{で}を1つ選{えら}んでみよう。" },
     ],
@@ -241,6 +245,7 @@ const units: Unit[] = [
     cs: ["S2", "S1", "W1"],
     aim: "I want to be 〇〇. / I like 〇〇. / I'm good at 〇〇. を使い、将来の夢とその理由を伝え合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-my-dream.webp", w: 1200, h: 896, alt: "星空を見上げて、将来の夢を思いうかべる6年生" },
       { t: "say", who: "noppy", face: "think", text: "将来{しょうらい}の夢{ゆめ}、まだはっきり決{き}まっていないんだけど…。" },
       { t: "say", who: "harasensei", text: "ほうほう、決{き}まっていなくても大丈夫{だいじょうぶ}。今{いま}「してみたいこと」を考{かんが}えてみよう。" },
     ],
@@ -287,6 +292,7 @@ const units: Unit[] = [
     cs: ["S1", "L1", "K2"],
     aim: "I want to join the 〇〇 club. / I want to study 〇〇 hard. を使い、中学校でがんばりたいことを伝え合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-junior-high.webp", w: 1200, h: 896, alt: "6年生が、中学校の部活動を見学している" },
       { t: "say", who: "noppy", face: "think", text: "中学校{ちゅうがっこう}で入{はい}りたい部活{ぶかつ}、もう決{き}めた?" },
       { t: "say", who: "harasensei", text: "ほうほう、中学校{ちゅうがっこう}の部活{ぶかつ}には、どんなものがあるかな。入{はい}りたい部活{ぶかつ}を英語{えいご}で言{い}ってみよう。" },
     ],
@@ -331,6 +337,7 @@ const units: Unit[] = [
     cs: ["R1", "K1", "W1"],
     aim: "アルファベットの文字には名前と音があることに気づき、c-a-t のように音をつなげて、簡単な単語を読む。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-phonics.webp", w: 1200, h: 896, alt: "外国の先生がねこの絵のカードを見せ、6年生が音を言っている" },
       { t: "say", who: "noppy", face: "think", text: "「a」は「エイ」なのに、「cat」では「ア」みたいに聞{き}こえるのはなぜ?" },
       { t: "say", who: "harasensei", text: "ほうほう、文字{もじ}には、名前{なまえ}と音{おと}があるんだ。音{おと}のほうを聞{き}いてみよう。" },
     ],

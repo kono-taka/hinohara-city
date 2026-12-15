@@ -17,6 +17,7 @@ const units: Unit[] = [
     cs: ["E1b", "E2a", "E2b"],
     aim: "How's the weather? / It's sunny. / Let's play 〜. を使い、天気に合わせた遊びにさそい合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku4-weather.webp", w: 1200, h: 896, alt: "晴れた校庭で、4年生と外国の先生が空を指さして話している" },
       { t: "say", who: "hinopon", text: "今日{きょう}は晴{は}れ! 外{そと}で遊{あそ}ぼうって、英語{えいご}で言{い}ってみたいぽん。" },
       { t: "say", who: "harasensei", text: "ほうほう、まず、天気{てんき}の聞{き}き方{かた}から言{い}ってみよう。晴{は}れの日{ひ}は、何{なに}をしてあそびたいかな。" },
     ],
@@ -111,6 +112,7 @@ const units: Unit[] = [
     cs: ["E1a", "E2c", "E3c"],
     aim: "What time is it? / It's 〜. を使って時こくをたずね合い、その時こくに何をするか伝える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku4-time.webp", w: 1200, h: 896, alt: "昼の部屋から、夜の国の友だちとビデオ通話をしている" },
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}の友達{ともだち}に「今{いま}何時{なんじ}?」って聞{き}きたい。" },
       { t: "say", who: "harasensei", text: "ほうほう、時計{とけい}を見{み}ながら、英語{えいご}で時{じ}こくを言{い}ってみよう。" },
     ],
@@ -158,6 +160,7 @@ const units: Unit[] = [
     cs: ["E2b", "E2c", "E1a"],
     aim: "文ぼう具の言い方に慣れ、Do you have 〜? / I have 〜. を使って持ち物をたずね合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku4-have.webp", w: 1200, h: 896, alt: "けしゴムをわすれた4年生が、となりの子に話しかけている" },
       { t: "say", who: "noppy", face: "think", text: "けしゴムをわすれちゃった。英語{えいご}でかりるには?" },
       { t: "say", who: "harasensei", text: "ほうほう、まず、持{も}っているかを聞{き}く言{い}い方{かた}を言{い}ってみよう。" },
     ],
@@ -205,6 +208,7 @@ const units: Unit[] = [
     cs: ["E1c", "EK1"],
     aim: "アルファベットの小文字の形と読み方に親しみ、大文字と小文字を結び付ける。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku4-small-letters.webp", w: 1200, h: 896, alt: "4年生が、指で空中に文字の形をなぞっている" },
       { t: "say", who: "noppy", face: "think", text: "大文字{だいもんじ}の「A」と小文字{こもじ}の「a」、形{かたち}がちがうね。" },
       { t: "say", who: "harasensei", text: "ほうほう、大文字{おおもじ}と小文字{こもじ}をならべて、形{かたち}をくらべてみよう。" },
     ],
@@ -253,6 +257,7 @@ const units: Unit[] = [
     cs: ["E2a", "E3a", "E1b"],
     aim: "Go straight. / Turn right (left). / This is 〜. を使い、学校の中の好きな場所へ道案内をする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku4-school-map.webp", w: 1200, h: 896, alt: "4年生が、外国から来た友だちに学校を案内している" },
       { t: "say", who: "noppy", face: "think", text: "外国{がいこく}から来{き}た友達{ともだち}を、音楽室{おんがくしつ}まで案内{あんない}したい。" },
       { t: "say", who: "harasensei", text: "ほうほう、まっすぐ、右{みぎ}、左{ひだり}。この3つが言{い}えると、案内{あんない}できるよ。言{い}ってみよう。" },
     ],
@@ -300,6 +305,7 @@ const units: Unit[] = [
     cs: ["E3c", "E3b", "EK2"],
     aim: "I wake up at 〜. / I go to school at 〜. を使って、自分の1日の生活を時こくといっしょに発表する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku4-my-day.webp", w: 1200, h: 896, alt: "朝、目を覚ましてのびをする4年生" },
       { t: "say", who: "noppy", face: "think", text: "ぼくの1日{にち}を、英語{えいご}で紹介{しょうかい}してみたい。" },
       { t: "say", who: "harasensei", text: "ほうほう、朝{あさ}起{お}きてからねるまで、何時{なんじ}に何{なに}をしているか思{おも}い出{だ}してみよう。" },
     ],

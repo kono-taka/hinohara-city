@@ -18,6 +18,7 @@ const units: Unit[] = [
     cs: ["Z2", "Z4", "ZK1"],
     aim: "絵の具の水の量や筆の動かし方を試し、色の濃さやにじみの感じに気付きながら、表したいことを絵に表す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/zuko2-enogu.webp", w: 1200, h: 896, alt: "画用紙に こい 青と うすい 青の 絵のぐ" },
       { t: "say", who: "noppy", face: "think", text: "えのぐの 水{みず}を ふやしたら、色{いろ}が うすく なったよ。" },
       { t: "say", who: "harasensei", text: "ほうほう、水{みず}の りょうで、色{いろ}が かわるんだね。水{みず}を へらすと どう なるか、ためして みよう。" },
     ],
@@ -134,6 +135,7 @@ const units: Unit[] = [
     cs: ["Z1", "Z3", "ZK1"],
     aim: "カラーセロハンなど光を通す材料を並べたり重ねたりする造形遊びを通して、光や色の重なりの面白さに気付き、場所の様子を生かして活動する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/zuko2-hikari-iro.webp", w: 1200, h: 896, alt: "まどの セロハンの 色が ゆかに うつって いる" },
       { t: "say", who: "hinopon", text: "赤{あか}と 青{あお}の セロハンを かさねて まどに はったら、ちがう 色{いろ}の かげが できたぽん!" },
       { t: "say", who: "harasensei", text: "ほうほう、ふしぎな かげだね。ほかの 色{いろ}の セロハンでも ためして みよう。" },
     ],
@@ -214,6 +216,7 @@ const units: Unit[] = [
     cs: ["Z5", "ZK1", "ZK2"],
     aim: "身近な場所にある形や色(看板、標識、建物、模様)を鑑賞し、面白さや楽しさ、表し方の工夫に気付き、自分の見方や感じ方を広げる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/zuko2-machi-no-katachi.webp", w: 1200, h: 896, alt: "町の こうさてんの しんごうと ひょうしき" },
       { t: "say", who: "noppy", face: "think", text: "どうして とまれの ひょうしきは 赤{あか}いんだろう?" },
       { t: "say", who: "harasensei", text: "ほうほう、町{まち}の しるしには、色{いろ}の ひみつが あるんだ。ほかの ひょうしきの 色{いろ}も 見{み}て みよう。" },
     ],

@@ -66,6 +66,7 @@ const units: Unit[] = [
     cs: ["K2", "K1"],
     aim: "四分音符・八分音符・二分音符・四分休符の長さを、手拍子や言葉で表し、楽譜を見てリズムを打つ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku3-onpu-kyuufu.webp", w: 1200, h: 896, alt: "けんばんハーモニカのとちゅうで息をすう3年生" },
       { t: "say", who: "noppy", face: "think", text: "楽{がく}ふに、音{おと}を出{だ}さない記号{きごう}があるよ。何{なん}のため?" },
       { t: "say", who: "harasensei", text: "ほうほう、休{やす}む記号{きごう}があると、音楽{おんがく}がどう変{か}わるかな。聞{き}きくらべてみよう。" },
     ],
@@ -188,6 +189,7 @@ const units: Unit[] = [
     cs: ["M4", "M5", "K1"],
     aim: "4拍のリズムを組み合わせ、反復と変化を使って、まとまりのある短い音楽をつくる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku3-rhythm-tsukuri.webp", w: 1200, h: 896, alt: "4人でがっきのリズムをつなぐ3年生" },
       { t: "say", who: "noppy", face: "think", text: "同{おな}じリズムばかりだと、たいくつ。ぜんぶちがうと、ばらばら。どうしよう?" },
       { t: "say", who: "harasensei", text: "ほうほう、同{おな}じとちがうを、どう組{く}み合{あ}わせるといいかな。リズムをつないでためしてみよう。" },
     ],
@@ -239,6 +241,7 @@ const units: Unit[] = [
     cs: ["M6", "K1"],
     aim: "木・金属・皮などでできた楽器の音色のちがいを聴き分け、曲の中で楽器がどんな役割をしているかを感じ取る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku3-gakki-neiro.webp", w: 1200, h: 896, alt: "ピアノとリコーダーで同じ音を出す3年生" },
       { t: "say", who: "noppy", face: "think", text: "同{おな}じ「ド」なのに、ピアノと笛{ふえ}とでは、ぜんぜんちがう音{おと}だね。" },
       { t: "say", who: "harasensei", text: "ほうほう、同{おな}じ高{たか}さなのに、どうしてちがって聞{き}こえるのかな。いろいろな楽器{がっき}の音{おと}を聞{き}いてみよう。" },
     ],

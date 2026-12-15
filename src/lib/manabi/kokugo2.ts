@@ -19,6 +19,7 @@ const units: Unit[] = [
     cs: ["K1h", "KCb"],
     aim: "語のまとまりや言葉の響きに気を付けて音読し、場面の様子が聞き手に伝わるように、声の大きさや速さを工夫する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-ondoku-2.webp", w: 1200, h: 896, alt: "雨の 朝、まどに あたる 雨を 見て いる 子ども" },
       { t: "say", who: "noppy", face: "think", text: "おなじ 文{ぶん}でも、読{よ}み方{かた}で ようすが かわるのかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、では、ためして みよう。下{した}の おはなしを、ようすを 思{おも}いうかべながら 声{こえ}に 出{だ}して 読{よ}んで みよう。" },
       { t: "story", title: "あめの あさ", by: BY, lines: ["ぽつ、ぽつ。まどに 小{ちい}さな あめが あたりました。", "ざあざあ。あめは だんだん 強{つよ}く なりました。", "ぴたり。とつぜん、あめが やみました。", "そらに、大{おお}きな にじが かかって いました。"] },
@@ -69,6 +70,7 @@ const units: Unit[] = [
     cs: ["K1d", "K3c"],
     aim: "第2学年に配当されている漢字を読み、一つの漢字に複数の読み方があることに気付いて、文の中で正しく読む。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-kanji-yomikata.webp", w: 1200, h: 896, alt: "ひよこが 生まれる ところを 先生と 2年生が 見て いる" },
       { t: "say", who: "noppy", face: "think", text: "「生{せい}」って、「生{う}まれる」と「先生{せんせい}」で 読{よ}み方{かた}が ちがうよ。どうして?" },
       { t: "say", who: "harasensei", text: "ほうほう、いい ところに 気{き}が ついたね。「生{せい}」が 入{はい}った ことばを、ほかにも さがして みよう。" },
     ],
@@ -118,6 +120,7 @@ const units: Unit[] = [
     cs: ["K1c", "K1e"],
     aim: "片仮名で書く語の種類(物音・動物の鳴き声、外国から来た言葉、外国の地名・人名)を知り、文や文章の中で使う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-katakana-2.webp", w: 1200, h: 896, alt: "こうえんで パンを 食べる 子と、ほえる 子犬" },
       { t: "say", who: "noppy", face: "think", text: "「ワンワン」「パン」「アメリカ」。どれも カタカナだけど、なかまなの?" },
       { t: "say", who: "harasensei", text: "ほうほう、3つとも カタカナだけど、なかまが ちがうんだ。どんな なかまに 分{わ}けられるかな。" },
     ],
@@ -164,6 +167,7 @@ const units: Unit[] = [
     cs: ["K1f", "KBc"],
     aim: "文の中における主語と述語との関係に気付き、「何が(は)」「どうする・どんなだ・何だ」をはっきりさせて文を書く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-shugo-jutsugo.webp", w: 1200, h: 896, alt: "こうえんの 広場を 走る 子どもたち" },
       { t: "say", who: "noppy", face: "think", text: "「きのう 公園{こうえん}で たくさん 走{はし}った。」だれが 走{はし}ったのか 分{わ}からないよ。" },
       { t: "say", who: "harasensei", text: "ほうほう、「だれが」が ないと、こまるね。文{ぶん}の 中{なか}から「だれが」と「どうした」を さがして みよう。" },
     ],
@@ -211,6 +215,7 @@ const units: Unit[] = [
     cs: ["K1e", "K2a"],
     aim: "身近なことを表す語句の量を増し、意味による語句のまとまり(上位語・下位語、反対の意味の言葉)があることに気付く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-nakama-no-kotoba.webp", w: 1200, h: 896, alt: "やおやさんの かごに りんご・みかん・バナナ" },
       { t: "say", who: "noppy", face: "think", text: "りんご、みかん、バナナ。まとめて 言{い}う ことばは ないかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、あるよ。りんごも みかんも バナナも、まとめて 何{なん}と いうかな。" },
     ],
@@ -258,6 +263,7 @@ const units: Unit[] = [
     cs: ["KCa", "KCc", "K2a"],
     aim: "時間的な順序や事柄の順序などを考えながら、説明的な文章の内容の大体を捉え、文章の中の重要な語や文を考えて選び出す。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-setsumei-junjo.webp", w: 1200, h: 896, alt: "黄色い たんぽぽの 中に、白い わたげが 1つ" },
       { t: "say", who: "noppy", face: "think", text: "たんぽぽの わたげって、どうやって とおくまで 行{い}くの?" },
       { t: "say", who: "harasensei", text: "ほうほう、わたげの たびを、じゅんじょに 気{き}を つけて 読{よ}んで みよう。" },
       { t: "story", title: "わたげの たび", by: BY, lines: [
@@ -370,6 +376,7 @@ const units: Unit[] = [
     cs: ["KBa", "KBb", "KBc", "K1e"],
     aim: "経験したことや観察したことから書くことを見付け、色・形・大きさ・手ざわりなどを表す言葉を使って、順序に沿って簡単な構成を考えて書く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-kansatsu-kiroku.webp", w: 1200, h: 896, alt: "ミニトマトを 虫めがねで 見て いる 2年生" },
       { t: "say", who: "noppy", face: "think", text: "ミニトマトを かんさつしたけど、「赤{あか}かった」しか 書{か}けないよ。" },
       { t: "say", who: "harasensei", text: "ほうほう、色{いろ}の ほかにも、見{み}る ところは あるよ。形{かたち}や 大{おお}きさは どうだったかな。" },
     ],
@@ -419,6 +426,7 @@ const units: Unit[] = [
     cs: ["KBa", "KBd", "K1g"],
     aim: "相手を意識して伝えたいことを選び、丁寧な言葉(敬体)を使って手紙を書き、間違いを正したり語と語の続き方を確かめたりする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-tegami.webp", w: 1200, h: 896, alt: "白い びんせんを 前に 考えて いる 2年生" },
       { t: "say", who: "noppy", face: "think", text: "おばあちゃんに 手紙{てがみ}を 書{か}きたいけど、何{なん}から 書{か}けば いいの?" },
       { t: "say", who: "harasensei", text: "ほうほう、はじめに、だれに 何{なに}を つたえたいかを 考{かんが}えて みよう。" },
     ],
@@ -467,6 +475,7 @@ const units: Unit[] = [
     cs: ["KAa", "KAb", "KAc", "KAd", "KAe"],
     aim: "話す事柄の順序を考え、相手に伝わるように話すとともに、話し手が知らせたいことや自分が聞きたいことを落とさないように集中して聞き、話の内容を捉えて感想をもつ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-hanashiai-2.webp", w: 1200, h: 896, alt: "帰りの 会で 先生の 話を 聞く 2年生" },
       { t: "say", who: "noppy", face: "think", text: "先生{せんせい}の 話{はなし}、さいごまで 聞{き}いたのに、もちものを わすれちゃった…。" },
       { t: "say", who: "harasensei", text: "ほうほう、さいごまで 聞{き}けたのは いいね。大{だい}じな ことは、どこで 言{い}って いたかな。" },
     ],
@@ -514,6 +523,7 @@ const units: Unit[] = [
     cs: ["K3b", "K1h"],
     aim: "早口言葉や回文、いろはかるたなど長く親しまれている言葉遊びを通して、言葉の豊かさに気付く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-kotoba-asobi-2.webp", w: 1200, h: 896, alt: "テーブルに 麦と お米と たまご" },
       { t: "say", who: "hinopon", text: "「なまむぎ なまごめ なまたまご」。3回{かい} 言{い}えるかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、ことばの 音{おと}で あそぶと、たのしいね。ほかにも 言{い}いにくい ことばを さがして みよう。" },
     ],

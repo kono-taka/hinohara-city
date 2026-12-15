@@ -62,6 +62,7 @@ const units: Unit[] = [
     cs: ["A1a", "A1t"],
     aim: "億、兆の単位を知り、十進位取り記数法の仕組みについての理解を深める。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-ookii-kazu-4.webp", w: 1200, h: 896, alt: "大きなまちの交差点を、たくさんの人が歩いている" },
       { t: "say", who: "noppy", face: "think", text: "日本{にほん}の人口{じんこう}は、だいたい124000000人{にん}なんだって。0が多{おお}すぎて、読{よ}めないよ。" },
       { t: "say", who: "harasensei", text: "0が多{おお}い数{かず}は、右{みぎ}から4けたずつ区切{くぎ}ると読{よ}みやすいよ。区切{くぎ}ってみよう。" },
       { t: "fig", fig: { k: "place", cols: ["千万", "百万", "十万", "一万", "千", "百", "十", "一"], digits: ["2", "4", "0", "0", "0", "0", "0", "0"] }, caption: "3年生{ねんせい}でならったのは千万{せんまん}の位{くらい}まで" },
@@ -137,6 +138,7 @@ const units: Unit[] = [
     cs: ["D1a", "D1t", "C1a"],
     aim: "折れ線グラフの読み方とかき方を知り、変化の様子を読み取る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-oresen-graph.webp", w: 1200, h: 896, alt: "校庭の百葉箱の前で、4年生が気温を記録している" },
       { t: "say", who: "noppy", face: "think", text: "1年間{ねんかん}の気温{きおん}を、毎月{まいつき}はかったよ。どの月{つき}からどの月{つき}で、いちばん気温{きおん}が上{あ}がったのかな。" },
       { t: "say", who: "harasensei", text: "月{つき}ごとの変{か}わり方{かた}が、ひと目{め}でわかるかき方{かた}はないかな。" },
       { t: "fig", fig: { k: "bargraph", cols: [{ label: "4月", n: 14 }, { label: "5月", n: 19 }, { label: "6月", n: 22 }, { label: "7月", n: 26 }, { label: "8月", n: 27 }], unit: "ど", tick: 2 }, caption: "ぼうグラフでかいた気温{きおん}" },
@@ -221,6 +223,7 @@ const units: Unit[] = [
     cs: ["A3a", "A3t"],
     aim: "除数が1位数の除法の筆算の仕方を理解し、確実にできるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-warizan-hissan-1.webp", w: 1200, h: 896, alt: "がま口のお金を、3人でどう分けるか相談している" },
       { t: "say", who: "noppy", face: "think", text: "72円{えん}を3人{にん}で同{おな}じように分{わ}けたい。10円{えん}玉{たま}7まいと1円{えん}玉{たま}2まい。どう分{わ}ければいいかな。" },
       { t: "say", who: "harasensei", text: "10円{えん}玉{たま}と1円{えん}玉{たま}に分{わ}けて、じゅんに配{くば}ってみよう。" },
       { t: "fig", fig: { k: "tens", tens: 7, ones: 2 }, caption: "10円{えん}玉{たま}を10のたば、1円{えん}玉{たま}をばらにすると、たば7つとばら2こ" },
@@ -303,6 +306,7 @@ const units: Unit[] = [
     cs: ["B5a"],
     aim: "角の大きさを回転の大きさとしてとらえ、分度器を用いて測定したり作図したりできるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-kaku-no-ookisa.webp", w: 1200, h: 896, alt: "少し開いたはさみと、大きく開いたはさみ" },
       { t: "say", who: "noppy", face: "think", text: "はさみを少{すこ}し開{ひら}いたのと、大{おお}きく開{ひら}いたの。どのくらいちがうか、数{かず}で言{い}えるかな。" },
       { t: "say", who: "harasensei", text: "開{ひら}き方{かた}のちがいを、数{かず}で言{い}うにはどうしたらいいかな。" },
       { t: "fig", fig: { k: "angle", deg: 40 }, caption: "3年生{ねんせい}でならった角{かく}" },
@@ -384,6 +388,7 @@ const units: Unit[] = [
     cs: ["A4a", "A4t"],
     aim: "1/100、1/1000の位までの小数の仕組みを理解し、小数の加法・減法の計算ができるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-shosu-no-shikumi.webp", w: 1200, h: 896, alt: "まきじゃくで、ランドセルの横のはばをはかっている" },
       { t: "say", who: "noppy", face: "think", text: "ランドセルの横{よこ}のはばをはかったら、0.3mより少{すこ}し長{なが}かった。0.1mより細{こま}かい長{なが}さは、どう表{あらわ}すのかな。" },
       { t: "say", who: "harasensei", text: "0.1mのめもりを、もっと細{こま}かく分{わ}けてみたらどうかな。" },
       { t: "fig", fig: { k: "scale", from: 0, to: 1, step: 0.1, every: 1, marks: [0.3], unit: "m" }, caption: "0.1mずつのめもり" },
@@ -464,6 +469,7 @@ const units: Unit[] = [
     cs: ["B1a", "B1t"],
     aim: "直線の垂直・平行の関係を理解し、台形・平行四辺形・ひし形の性質を知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-suichoku-heikou.webp", w: 1200, h: 896, alt: "まっすぐのびる2本のレールと、まくら木" },
       { t: "say", who: "noppy", face: "think", text: "ノートの線{せん}と、たての線{せん}。線路{せんろ}の2本{ほん}のレール。2本{ほん}の直線{ちょくせん}にも、いろいろな関係{かんけい}がありそうだね。" },
       { t: "say", who: "harasensei", text: "2本{ほん}の直線{ちょくせん}の交{まじ}わり方{かた}に目{め}をつけて、くらべてみよう。" },
       { t: "fig", fig: { k: "lines", kind: "naname" }, caption: "ななめにまじわる2本{ほん}の直線{ちょくせん}" },
@@ -556,6 +562,7 @@ const units: Unit[] = [
     cs: ["A2a", "A2t"],
     aim: "概数の意味と四捨五入の仕方を理解し、目的に応じて計算の結果を見積もることができるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-gaisuu.webp", w: 1200, h: 896, alt: "高台から見下ろした市のまちなみ" },
       { t: "say", who: "noppy", face: "think", text: "日野原市{ひのはらし}の人口{じんこう}は35218人{にん}。ニュースでは「約{やく}3万5千人{にん}」と言{い}っていたよ。どうして変{か}えたのかな。" },
       { t: "say", who: "harasensei", text: "35218は35000と36000のどちらに近{ちか}い?" },
       { t: "fig", fig: { k: "scale", from: 35000, to: 36000, step: 100, every: 5, marks: [35218] } },
@@ -636,6 +643,7 @@ const units: Unit[] = [
     cs: ["A3a", "A3t"],
     aim: "除数が2位数の除法の筆算の仕方を理解し、商の見当をつけて計算できるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-warizan-hissan-2.webp", w: 1200, h: 896, alt: "4年生が、色紙のたばを配ろうとしている" },
       { t: "say", who: "noppy", face: "think", text: "色紙{いろがみ}が84まい。1人{ひとり}に21まいずつ配{くば}ると、何人{なんにん}に配{くば}れるかな。21のだんの九九{くく}はないよ。" },
       { t: "say", who: "harasensei", text: "84を80と4、21を20と1と見{み}たら、見当{けんとう}がつけられるかな。" },
     ],
@@ -715,6 +723,7 @@ const units: Unit[] = [
     cs: ["A7a", "A7t", "A8a"],
     aim: "四則の混合した式や( )を用いた式の計算の順序を理解し、計算のきまりを用いて工夫して計算できるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-keisan-no-kimari.webp", w: 1200, h: 896, alt: "パン屋さんで、4年生がパンとジュースを買おうとしている" },
       { t: "say", who: "noppy", face: "think", text: "500円{えん}をもって、120円{えん}のパンと80円{えん}のジュースを買{か}ったよ。おつりを1つの式{しき}で書{か}けるかな。" },
       { t: "say", who: "harasensei", text: "代金{だいきん}を先{さき}にまとめたら、1つの式{しき}で書{か}けそうだね。やってみよう。" },
     ],
@@ -784,6 +793,7 @@ const units: Unit[] = [
     cs: ["B4a", "B4t"],
     aim: "面積の単位と測定の意味を理解し、長方形・正方形の面積を計算で求められるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-menseki.webp", w: 1200, h: 896, alt: "形のちがう2まいの長方形の色紙を、重ねてくらべている" },
       { t: "say", who: "noppy", face: "think", text: "たて3cm・よこ4cmの長方形{ちょうほうけい}と、たて2cm・よこ6cmの長方形{ちょうほうけい}。どちらが広{ひろ}いかな。かさねても、はみ出{だ}してわからないよ。" },
       { t: "say", who: "harasensei", text: "かさねても比{くら}べにくいときは、同{おな}じ大{おお}きさのますがいくつ分{ぶん}かで比{くら}べてみよう。" },
       { t: "fig", fig: { k: "grid", items: [{ label: "あ", w: 4, h: 3 }, { label: "い", w: 6, h: 2 }] }, caption: "1cmのますをしくと、広{ひろ}さがくらべられる" },
@@ -862,6 +872,7 @@ const units: Unit[] = [
     cs: ["C1a", "C1t", "A7a"],
     aim: "伴って変わる二つの数量の関係を、表や式、折れ線グラフを用いて調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-kawarikata.webp", w: 1200, h: 896, alt: "輪にした毛糸を指にかけて、長方形を作っている" },
       { t: "say", who: "noppy", face: "think", text: "まわりの長{なが}さが16cmの長方形{ちょうほうけい}を作{つく}るよ。たてを1cm、2cm…とかえると、よこはどうなるかな。" },
       { t: "say", who: "harasensei", text: "たてを1cmずつ変{か}えて、よこの長{なが}さを表{ひょう}にしてみよう。" },
     ],
@@ -1010,6 +1021,7 @@ const units: Unit[] = [
     cs: ["A6a", "A6t"],
     aim: "真分数・仮分数・帯分数の意味を知り、大きさの等しい分数があることや、同分母分数の加法・減法の計算の仕方を理解する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-bunsu-4.webp", w: 1200, h: 896, alt: "同じ長さの色テープを、つないでいる手もと" },
       { t: "say", who: "noppy", face: "think", text: "1/4mのテープを5本{ほん}つなげたよ。1mより長{なが}いね。何{なん}mと言{い}えばいいのかな。" },
       { t: "say", who: "harasensei", text: "1/4mが何{なん}こ分{ぶん}かを考{かんが}えてみよう。" },
       { t: "fig", fig: { k: "scale", from: 0, to: 2, step: 0.25, every: 4, marks: [1.25], unit: "m" }, caption: "1mを4つに分{わ}けためもり" },
@@ -1092,6 +1104,7 @@ const units: Unit[] = [
     cs: ["B2a", "B3a"],
     aim: "直方体・立方体の構成要素と、面や辺の平行・垂直の関係を理解し、見取図や展開図をかく。ものの位置の表し方を知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-chokuhoutai.webp", w: 1200, h: 896, alt: "ティッシュの箱と、さいころ" },
       { t: "say", who: "noppy", face: "think", text: "ティッシュの箱{はこ}と、さいころ。どちらもはこの形{かたち}だけど、どこがちがうかな。" },
       { t: "say", who: "harasensei", text: "面{めん}の形{かたち}と数{かず}に目{め}をつけて、くらべてみよう。" },
       { t: "fig", fig: { k: "solids", items: ["hako", "saikoro"] }, caption: "はこの形{かたち}とさいころの形{かたち}" },
@@ -1163,6 +1176,7 @@ const units: Unit[] = [
     cs: ["C2a"],
     aim: "簡単な場合について、二つの数量の関係を、割合(倍)を用いて比べることを知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-kantan-na-wariai.webp", w: 1200, h: 896, alt: "4年生2人が、ゴムひもを引っぱってのばしている" },
       { t: "say", who: "noppy", face: "think", text: "ゴムあは10cmが30cmにのびた。ゴムいは20cmが40cmにのびた。どちらもちょうど20cmのびたよ。同{おな}じだけのびるゴムかな。" },
       { t: "say", who: "harasensei", text: "のびた長{なが}さだけでなく、もとの長{なが}さの何倍{なんばい}になったかで比{くら}べてみよう。" },
       { t: "fig", fig: { k: "bars", items: [{ label: "あ まえ", len: 10 }, { label: "あ あと", len: 30 }, { label: "い まえ", len: 20 }, { label: "い あと", len: 40 }] } },
@@ -1216,6 +1230,7 @@ const units: Unit[] = [
     cs: ["A9a"],
     aim: "そろばんで大きな数や小数の加法・減法をする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu4-soroban-4.webp", w: 1200, h: 896, alt: "そろばんをはじく4年生の指先" },
       { t: "say", who: "noppy", face: "think", text: "3年生{ねんせい}で使{つか}ったそろばん。大{おお}きい数{かず}や小数{しょうすう}も、おけるのかな。" },
       { t: "say", who: "harasensei", text: "大{おお}きい数{かず}や小数{しょうすう}をおくには、どこを一{いち}の位{くらい}にするかが大事{だいじ}なんだ。どこにするか見{み}てみよう。" },
     ],

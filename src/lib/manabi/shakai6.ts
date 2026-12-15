@@ -28,6 +28,7 @@ const units: Unit[] = [
     cs: ["S1a"],
     aim: "日本国憲法の3つの原則(国民主権・基本的人権の尊重・平和主義)と、国民の権利と義務を知り、憲法とくらしのつながりを考える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-kenpou.webp", w: 1200, h: 896, alt: "教室で、6年生が手をあげて意見を言っている" },
       { t: "say", who: "noppy", face: "think", text: "学校{がっこう}に行{い}けるのも、意見{いけん}を言{い}えるのも、あたりまえじゃないの?" },
       { t: "say", who: "harasensei", text: "ほうほう、あたりまえに思{おも}えることを守{まも}っているきまりがあるんだ。何{なに}が書{か}いてあるか見{み}てみよう。" },
     ],
@@ -76,6 +77,7 @@ const units: Unit[] = [
     cs: ["S1a", "S1b"],
     aim: "国会(法律をつくる)・内閣(法律にもとづいて政治を行う)・裁判所(争いを解決する)の役わりと、三権分立のしくみを知る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-sanken.webp", w: 1200, h: 896, alt: "国会議事堂" },
       { t: "say", who: "noppy", face: "think", text: "国{くに}の大事{だいじ}なことは、だれが決{き}めているの?" },
       { t: "say", who: "harasensei", text: "ほうほう、国{くに}の仕事{しごと}を3つに分{わ}けているんだ。それぞれの役{やく}わりを見{み}てみよう。" },
     ],
@@ -122,6 +124,7 @@ const units: Unit[] = [
     cs: ["S1b"],
     aim: "子育て支えんや防災など、市の願いが議会で話し合われて実現するまでの流れと、税金の使われ方を調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-kurashi-seiji.webp", w: 1200, h: 896, alt: "できたばかりの公園で遊ぶ親子" },
       { t: "say", who: "hinopon", text: "日野原市{ひのはらし}の新{あたら}しい公園{こうえん}って、どうやってできたのかなぽん?" },
       { t: "say", who: "harasensei", text: "ほうほう、市民{しみん}の声{こえ}が市{し}の仕事{しごと}になるまでの流{なが}れを、見{み}てみよう。" },
     ],
@@ -169,6 +172,7 @@ const units: Unit[] = [
     cs: ["S2a"],
     aim: "縄文時代の狩りや採集のくらしと、弥生時代の米づくりによる変化、古墳と大和朝廷による統一の様子を調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-joumon-yayoi.webp", w: 1200, h: 896, alt: "縄文時代のむら。たて穴住居と土器" },
       { t: "say", who: "noppy", face: "think", text: "大{だい}むかしの人{ひと}は、何{なに}を食{た}べてくらしていたの?" },
       { t: "say", who: "harasensei", text: "ほうほう、大{だい}むかしの人{ひと}のくらしを、残{のこ}された物{もの}から想像{そうぞう}してみよう。" },
     ],
@@ -216,6 +220,7 @@ const units: Unit[] = [
     cs: ["S2b"],
     aim: "聖徳太子の政治、大化の改新、聖武天皇の大仏づくりと、平安時代の貴族の文化(かな文字・源氏物語)を調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-nara-heian.webp", w: 1200, h: 896, alt: "奈良時代、おおぜいの人が大仏でんの工事をしている" },
       { t: "say", who: "noppy", face: "think", text: "奈良{なら}の大仏{だいぶつ}って、どうやって作{つく}ったの?" },
       { t: "say", who: "harasensei", text: "ほうほう、大仏{だいぶつ}づくりには、たくさんの人{ひと}の力{ちから}が必要{ひつよう}だったんだ。どうやって集{あつ}めたのかな。" },
     ],
@@ -261,6 +266,7 @@ const units: Unit[] = [
     cs: ["S2c", "S2d"],
     aim: "源平の戦いと鎌倉幕府、元との戦い、室町文化、戦国時代の天下統一(織田信長・豊臣秀吉)の流れを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-bushi.webp", w: 1200, h: 896, alt: "かまくら時代の武士のやかたと、弓の練習をする武士" },
       { t: "say", who: "noppy", face: "think", text: "貴族{きぞく}の時代{じだい}から、どうして武士{ぶし}の時代{じだい}になったの?" },
       { t: "say", who: "harasensei", text: "ほうほう、武士{ぶし}は、どうやって力{ちから}をつけていったのかな。調{しら}べてみよう。" },
     ],
@@ -308,6 +314,7 @@ const units: Unit[] = [
     cs: ["S2d"],
     aim: "江戸幕府のしくみ(参勤交代・鎖国・身分)と、町人の文化(歌舞伎・浮世絵)、国学や蘭学の広がりを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-edo.webp", w: 1200, h: 896, alt: "えど時代の町。橋の上を人々が行き来している" },
       { t: "say", who: "noppy", face: "think", text: "江戸{えど}時代{じだい}は260年{ねん}も戦争{せんそう}がなかったって本当{ほんとう}?" },
       { t: "say", who: "harasensei", text: "ほうほう、260年{ねん}続{つづ}いた平和{へいわ}の中{なか}で、人々{ひとびと}はどんなくらしをしていたのかな。" },
     ],
@@ -355,6 +362,7 @@ const units: Unit[] = [
     cs: ["S2e"],
     aim: "黒船の来航から明治維新、文明開化、大日本帝国憲法、日清・日露戦争、条約改正までの近代化の流れを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-meiji.webp", w: 1200, h: 896, alt: "明治時代のれんがのまち。人力車と馬車" },
       { t: "say", who: "noppy", face: "think", text: "ちょんまげから、急{きゅう}に洋服{ようふく}になったのはなぜ?" },
       { t: "say", who: "harasensei", text: "ほうほう、国{くに}のしくみが大{おお}きく変{か}わったんだ。何{なに}が、なぜ変{か}わったのか見{み}てみよう。" },
     ],
@@ -402,6 +410,7 @@ const units: Unit[] = [
     cs: ["S2f"],
     aim: "日中戦争・第二次世界大戦の人々のくらしと被害、戦後の日本国憲法の制定、復興と東京オリンピック・パラリンピックまでの歩みを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-sensou-heiwa.webp", w: 1200, h: 896, alt: "戦争中の家の茶の間。家族がさつまいもを分けて食べている" },
       { t: "say", who: "noppy", face: "think", text: "ひいおじいちゃんが子{こ}どものころ、戦争{せんそう}があったんだって。" },
       { t: "say", who: "harasensei", text: "ほうほう、そのころのくらしは、どんなようすだったのかな。調{しら}べてみよう。" },
     ],
@@ -450,6 +459,7 @@ const units: Unit[] = [
     cs: ["S3a", "S3b"],
     aim: "日本とつながりの深い国の人々のくらしのちがいを調べ、国際連合や国際協力(JICA海外協力隊など)での日本の役わりを考える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/shakai6-sekai-nihon.webp", w: 1200, h: 896, alt: "外国の村の学校で、日本人の青年が子どもたちと学んでいる" },
       { t: "say", who: "noppy", face: "think", text: "世界{せかい}の子{こ}どもたちは、どんなくらしをしているのかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、世界{せかい}の国々{くにぐに}と日本{にほん}のつながりを、地図{ちず}で見{み}てみよう。" },
     ],

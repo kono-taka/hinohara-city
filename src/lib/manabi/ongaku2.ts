@@ -72,6 +72,7 @@ const units: Unit[] = [
     cs: ["M5", "K1"],
     aim: "呼びかけとこたえの仕組みに気付き、まねっこリズムや問答遊びを通して、短いリズムをつないで音楽をつくる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku2-yobikake.webp", w: 1200, h: 896, alt: "むかい合って 手びょうしを する 2年生" },
       { t: "say", who: "hinopon", text: "「たん たん たた たん」って たたくから、まねして たたいてぽん!" },
       { t: "say", who: "harasensei", text: "ほうほう、ひのぽんの リズムを よく 聞{き}いて、同{おな}じ ように こたえて みよう。" },
     ],
@@ -195,6 +196,7 @@ const units: Unit[] = [
     cs: ["M6", "K1"],
     aim: "曲想と音楽の構造との関わりに気付き、曲の様子(動物や乗り物、天気など)を思い浮かべながら、曲全体を味わって聴く。",
     intro: [
+      { t: "photo", src: "/manabi/photo/ongaku2-youso-wo-kiku.webp", w: 1200, h: 896, alt: "目を とじて 音楽を 聞く 2年生" },
       { t: "say", who: "noppy", face: "think", text: "この 音楽{おんがく}、何{なん}かが はねて いる みたい。何{なん}だろう?" },
       { t: "say", who: "harasensei", text: "ほうほう、何{なに}が はねて いるのか、目{め}を とじて 思{おも}いうかべて みよう。" },
     ],

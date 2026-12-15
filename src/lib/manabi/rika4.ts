@@ -27,6 +27,7 @@ const units: Unit[] = [
     cs: ["RB2", "Rhow"],
     aim: "1年を通して同じ場所の動物や植物を観察し、気温の変化と生き物の活動や成長の関係を捉える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-kisetsu-seibutsu.webp", w: 1200, h: 896, alt: "春の花だん。サクラ、モンシロチョウ、テントウムシ" },
       { t: "say", who: "noppy", face: "think", text: "冬{ふゆ}にはいなかった虫{むし}が、春{はる}になったらたくさん出{で}てきた。どうして?" },
       { t: "say", who: "harasensei", text: "ほうほう、季節{きせつ}と気温{きおん}に目{め}をつけて、生{い}き物{もの}のようすを観察{かんさつ}してみよう。" },
     ],
@@ -76,6 +77,7 @@ const units: Unit[] = [
     cs: ["RB4", "Rhow"],
     aim: "晴れの日と雨の日の気温を1時間ごとにはかって折れ線グラフに表し、天気による気温の変わり方のちがいを捉える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-tenki-kion.webp", w: 1200, h: 896, alt: "雨の日の校庭。かさをさした4年生が、百葉箱のそばにいる" },
       { t: "say", who: "noppy", face: "think", text: "晴{は}れた日{ひ}の昼{ひる}はあついけど、雨{あめ}の日{ひ}はそうでもないね。" },
       { t: "say", who: "harasensei", text: "ほうほう、天気{てんき}によって、1日{にち}の気温{きおん}の変{か}わり方{かた}はどうちがうのかな。はかってたしかめてみよう。" },
     ],
@@ -171,6 +173,7 @@ const units: Unit[] = [
     cs: ["RA3", "Rhow"],
     aim: "かん電池2このつなぎ方(直列・並列)によって、電流の大きさが変わり、モーターの回り方が変わることを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-denryuu.webp", w: 1200, h: 896, alt: "手作りのモーターカーを、ゆかに置こうとしている" },
       { t: "say", who: "noppy", face: "think", text: "モーターカーを、もっと速{はや}く走{はし}らせたい。電池{でんち}を2こにすればいい?" },
       { t: "say", who: "harasensei", text: "ほうほう、電池{でんち}を2こにするとき、つなぎ方{かた}は1つじゃないんだ。つなぎ方{かた}を変{か}えてためしてみよう。" },
     ],
@@ -220,6 +223,7 @@ const units: Unit[] = [
     cs: ["RB3", "Rhow"],
     aim: "雨水が高い所から低い所へ流れて集まること、土のつぶの大きさによって水のしみこみ方がちがうことを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-amamizu.webp", w: 1200, h: 896, alt: "雨上がりの校庭。水たまりができている所とできていない所" },
       { t: "say", who: "noppy", face: "think", text: "雨{あめ}のあと、校庭{こうてい}に水{みず}たまりができる所{ところ}と、できない所{ところ}があるね。" },
       { t: "say", who: "harasensei", text: "ほうほう、地面{じめん}のかたむきや土{つち}のつぶに目{め}をつけて、調{しら}べてみよう。" },
     ],
@@ -268,6 +272,7 @@ const units: Unit[] = [
     cs: ["RA1", "Rhow"],
     aim: "注射器にとじこめた空気と水をおして、空気はおしちぢめられるが水はおしちぢめられないことを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-kuuki-mizu.webp", w: 1200, h: 896, alt: "4年生が、空気でっぽうでまとをねらっている" },
       { t: "say", who: "noppy", face: "think", text: "空気{くうき}でっぽうは、どうして玉{たま}が飛{と}ぶの?" },
       { t: "say", who: "harasensei", text: "ほうほう、つつの中{なか}の空気{くうき}をおすと、どうなるかな。手{て}ごたえをたしかめてみよう。" },
     ],
@@ -316,6 +321,7 @@ const units: Unit[] = [
     cs: ["RB5", "Rhow"],
     aim: "月の形と位置の変わり方、星の明るさや色のちがい、星の並び方は変わらず位置が変わることを観察する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-tsuki-hoshi.webp", w: 1200, h: 896, alt: "夕方の空に、月がのぼっている" },
       { t: "say", who: "noppy", face: "think", text: "夕方{ゆうがた}に見{み}た月{つき}が、夜{よる}おそくには別{べつ}の場所{ばしょ}にあったよ。" },
       { t: "say", who: "harasensei", text: "ほうほう、月{つき}はどう動{うご}いて見{み}えるのかな。時間{じかん}をおいて、同{おな}じ場所{ばしょ}から見{み}てみよう。" },
     ],
@@ -365,6 +371,7 @@ const units: Unit[] = [
     cs: ["RA2", "Rhow"],
     aim: "金属・水・空気のあたたまり方を調べ、金属は熱した所から順に、水や空気はあたためられた部分が上に動いて全体があたたまることを捉える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-atatamarikata.webp", w: 1200, h: 896, alt: "おふろのお湯に、手を入れて温かさをたしかめている" },
       { t: "say", who: "noppy", face: "think", text: "おふろのお湯{ゆ}、上{うえ}はあついのに、下{した}はぬるかった。" },
       { t: "say", who: "harasensei", text: "ほうほう、水{みず}はどこからあたたまっていくのかな。しくみを見{み}てみよう。" },
     ],
@@ -413,6 +420,7 @@ const units: Unit[] = [
     cs: ["RA2", "Rhow"],
     aim: "空気・水・金属は、あたためると体積が増え、冷やすと減ること、変わり方は空気がいちばん大きいことを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-taiseki-ondo.webp", w: 1200, h: 896, alt: "へこんだピンポン玉を、お湯に入れようとしている" },
       { t: "say", who: "noppy", face: "think", text: "へこんだピンポン玉{たま}をお湯{ゆ}に入{い}れたら、ふくらんでもとにもどった!" },
       { t: "say", who: "harasensei", text: "ほうほう、空気{くうき}をあたためると、どうなるのかな。調{しら}べてみよう。" },
     ],
@@ -461,6 +469,7 @@ const units: Unit[] = [
     cs: ["RA2", "RB4", "Rhow"],
     aim: "水は温度によって、氷(固体)・水(液体)・水蒸気(気体)にすがたを変えること、水は蒸発して空気中にふくまれ、冷えると結露することを調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika4-mizu-sugata.webp", w: 1200, h: 896, alt: "晴れた日に、せんたく物がほしてある" },
       { t: "say", who: "noppy", face: "think", text: "せんたく物{もの}がかわくと、水{みず}はどこへ行{い}ったの?" },
       { t: "say", who: "harasensei", text: "ほうほう、目{め}に見{み}えなくなった水{みず}は、どこへ行{い}ったのかな。たしかめてみよう。" },
     ],
