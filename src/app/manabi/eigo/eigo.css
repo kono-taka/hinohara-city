@@ -9,6 +9,8 @@
 .mx .eg-item-ja { font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .eg-item .arrow { color: var(--mx-subj); font-weight: 900; }
 @media (max-width: 480px) { .mx .eg-item .mx-chip { display: none; } }
+.mx .eg-kyouka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin: 8px 0 var(--mx-sp-6); }
+.mx .eg-kyouka .mx-btn { padding: 0 8px; }
 
 /* ---- 見出し ---- */
 .mx .eg-h1-ja { display: block; font-size: 0.45em; margin-top: 6px; }
