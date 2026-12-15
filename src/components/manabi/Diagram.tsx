@@ -1,5 +1,6 @@
 "use client";
 
+import E from "./e";
 import { bun, plain } from "./bun";
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Diagram as D, DItem, Motion } from "@/lib/manabi/diagram";
@@ -1224,6 +1225,7 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "timeline": return <Timeline items={d.items} caption={caption} />;
     case "kinds": return <Kinds groups={d.groups} caption={caption} />;
     case "compare": return <Compare a={d.a} b={d.b} good={d.good} caption={caption} />;
+    case "e": return <E id={d.id} caption={caption} />;
     case "branch": return <Branch scene={d.scene} options={d.options} caption={caption} />;
     case "uta": return <Uta ku={d.ku} caption={caption} />;
     case "chips": return <Chips parts={d.parts} caption={caption} />;
