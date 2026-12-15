@@ -445,5 +445,5 @@ export const shakai3: Course = {
   standardHours: 70,
   cs,
   units,
-  labels: { intro: "かんがえよう", learn: "わかったこと", practice: "たしかめよう" },
+  labels: { intro: "かんがえよう", learn: "しらべよう", practice: "たしかめよう" },
 };

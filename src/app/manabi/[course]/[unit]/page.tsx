@@ -65,7 +65,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const mae = michi ? michi.x.mae.map((code) => findMichiUnit(code)).filter((x) => x !== undefined) : [];
   const L = {
     intro: c.labels?.intro ?? "かんがえよう",
-    learn: c.labels?.learn ?? "わかったこと",
+    learn: c.labels?.learn ?? "まなぼう",
     practice: c.labels?.practice ?? "れんしゅう",
   };
   const idx = units.indexOf(u);

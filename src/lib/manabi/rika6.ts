@@ -487,5 +487,5 @@ export const rika6: Course = {
   standardHours: 105,
   cs,
   units,
-  labels: { intro: "ふしぎ", learn: "わかったこと", practice: "たしかめよう" },
+  labels: { intro: "ふしぎ", learn: "しらべよう", practice: "たしかめよう" },
 };
