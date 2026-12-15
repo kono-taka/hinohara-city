@@ -87,6 +87,60 @@ export const SRC = src({
     by: "文部科学省",
     title: "小学校学習指導要領(平成29年告示) 社会 第3学年 内容(2) 地域に見られる生産や販売の仕事",
   },
+  mextSeikatsu: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 生活 第1学年及び第2学年 内容(2) 家庭と生活・(3) 地域と生活・(4) 公共物や公共施設の利用",
+  },
+  mextShakai4: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 社会 第4学年 内容(2) 人々の健康や生活環境を支える事業",
+  },
+  mextShakai5: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 社会 第5学年 内容(2) 我が国の農業や水産業における食料生産・(3) 我が国の工業生産・(4) 我が国の産業と情報との関わり",
+  },
+  mextShakai6: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 社会 第6学年 内容(1) 我が国の政治の働き",
+  },
+  mextKatei5: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 家庭 内容C(1) 物や金銭の使い方と買物",
+  },
+  mextDoutoku: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 特別の教科 道徳 内容(A 節度,節制/B 友情,信頼/C 勤労,公共の精神)",
+  },
+  mextSansu: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 算数 各学年の内容(数と計算・変化と関係)",
+  },
+  mischel1989: {
+    by: "Mischel, W., Shoda, Y., Rodriguez, M. L.",
+    title: "Delay of gratification in children(Science 244, 1989)",
+    url: "https://doi.org/10.1126/science.2658056",
+  },
+  webley1993: {
+    by: "Sonuga-Barke, E. J. S., Webley, P.",
+    title: "Children's Saving: A Study in the Development of Economic Behaviour(Lawrence Erlbaum, 1993)",
+  },
+  jahoda1981: {
+    by: "Jahoda, G.",
+    title: "The development of thinking about economic institutions: The bank(Cahiers de Psychologie Cognitive, 1981)",
+  },
+  smith1776: {
+    by: "アダム・スミス",
+    title: "国富論(1776) 第1編第1章 分業について",
+  },
+  ntaKids: {
+    by: "国税庁",
+    title: "税の学習コーナー(小学生向け)",
+  },
+  minpo: {
+    by: "民法(明治29年法律第89号)",
+    title: "第522条(契約の成立と方式)・第5条(未成年者の法律行為)",
+    url: "https://laws.e-gov.go.jp/law/129AC0000000089",
+  },
 });
 
 export const ref = (k: keyof typeof SRC, use: string): Ref => ({ ...SRC[k], use });

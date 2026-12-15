@@ -244,7 +244,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "p", text: "いつも ある ことは、なくなって はじめて 気{き}づく ことが ある。" },
-      { t: "diagram", d: { k: "steps", items: [{ icon: "school", text: "見{み}まもりの 人{ひと}" }, { icon: "car", text: "バスの 運{うん}てん手{しゅ}さん" }, { icon: "bento", text: "きゅう食{しょく}を 作{つく}る 人{ひと}" }] }, caption: "毎日{まいにち} ささえて くれる 人{ひと}" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "school", text: "見{み}まもりの 人{ひと}" }, { icon: "car", text: "バスの 運{うん}てん手{しゅ}さん" }, { icon: "bento", text: "きゅう食{しょく}を 作{つく}る 人{ひと}" }] }, caption: "毎日{まいにち} ささえて くれる 人{ひと}" },
       { t: "key", text: "毎日{まいにち}の くらしは、たくさんの 人{ひと}の はたらきに ささえられて いる。" },
     ],
     practice: [
@@ -297,6 +297,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "heart", before: "できるかな", act: "タオルを たたむ", after: "かぞくの やくに たてた" }, caption: "やって みると 気{き}もちが かわる" },
+      { t: "diagram", d: { k: "kinds", groups: [{ title: "あさ", icon: "sun", items: ["ふとんを たたむ", "くつを そろえる"] }, { title: "ゆうがた", icon: "home", items: ["おはしを ならべる", "せんたくものを たたむ"] }] }, caption: "わたしに できる 家{いえ}の しごと" },
       { t: "key", text: "家{か}ぞくの 一人{ひとり}として、自分{じぶん}に できる しごとが ある。" },
     ],
     practice: [

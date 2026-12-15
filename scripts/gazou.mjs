@@ -24,6 +24,7 @@ import { courses } from "../src/lib/manabi/courses";
 import { CHUMON_E } from "./gazou/chumon-e.mjs";
 import { CHUMON_F } from "./gazou/chumon-f.mjs";
 import { CHUMON_G } from "./gazou/chumon-g.mjs";
+import { CHUMON_H } from "./gazou/chumon-h.mjs";
 import { WAKES } from "../src/lib/manabi/wakes";
 
 /** C: 1年の「どこで つかう?」場面カード。まだ 写真の ない 場面を 文から 注文に する */
@@ -50,7 +51,7 @@ const WAKE_ORDERS = courses
       ).filter(Boolean);
     }),
   );
-const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...WAKE_ORDERS];
+const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...CHUMON_H, ...WAKE_ORDERS];
 for (const c of CHUMON) {
   if (!MAEOKI[c.style]) throw new Error(`絵柄が ない: ${c.id} ${c.style}`);
   if (c.kata === "photocount" && !HAKKIRI.includes(c.style)) throw new Error(`数える 画像は ${HAKKIRI.join("・")}: ${c.id}`);

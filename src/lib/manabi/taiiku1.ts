@@ -115,7 +115,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["run", "boy", "girl"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "run", text: "まわりを みて にげる" }, { icon: "hands", text: "タッチは やさしく" }, { icon: "think", text: "きまりを はなしあって かえて いい" }] }, caption: "みんなが たのしめる おにあそび" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "run", text: "まわりを みて にげる" }, { icon: "hands", text: "タッチは やさしく" }, { icon: "think", text: "きまりを はなしあって かえて いい" }] }, caption: "みんなが たのしめる おにあそび" },
       { t: "key", text: "にげる ときは、まわりを 見{み}て、人{ひと}に ぶつからない ように。" },
       { t: "key", text: "タッチは やさしく。おすのは きけん。" },
       { t: "key", text: "みんなが たのしめる ように、決{き}まりを はなしあって かえて いい(たかおに、こおりおに など)。" },
