@@ -64,7 +64,7 @@ export default function Coach({ motion, title, tips, sec, safety }: { motion: Mo
       if (l <= 0) {
         if (timer.current) clearInterval(timer.current);
         setRunning(false);
-        say("おしまい! よく がんばったね。", voice);
+        say("ゴール! よく がんばったね。", voice);
       }
     }, 200);
   };

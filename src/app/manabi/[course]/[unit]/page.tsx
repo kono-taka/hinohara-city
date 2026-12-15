@@ -219,7 +219,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             <p className="mn-cap">{level >= 3 ? bun("答{こた}えは1つではないよ。どうしてそう思{おも}ったのか、家{いえ}の人{ひと}や友{とも}だちと話{はな}してみよう。") : bun("こたえは 1つじゃ ないよ。どうして そう おもったのか、おうちの 人{ひと}や ともだちと はなして みよう。")}</p>
           </section>
   ) });
-  stages.push({ id: "owari", label: "おしまい", end: true, node: (
+  stages.push({ id: "owari", label: "ゴール", end: true, node: (
     <>
         <UnitEnd
           id={`${c.slug}/${u.slug}`}
