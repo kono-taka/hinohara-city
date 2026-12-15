@@ -69,6 +69,9 @@ function StampCard({ stamps, fresh = false, size = 22 }: { stamps: number; fresh
 
 const t = (g: number, low: string, high: string) => (g <= 2 ? low : high);
 
+/** ちがう 数を 入れた あと、返すまでに まつ 時間(つづきの 数字を 入れる 間。Practice と おなじ) */
+const WAIT = 1100;
+
 /* ---------- 1もんの こたえる ところ ---------- */
 
 function CalcAsk({ q, slots, active, setActive, state }: { q: CalcQ; slots: string[]; active: number; setActive: (i: number) => void; state: string }) {
@@ -249,8 +252,19 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
   };
 
   const calcReady = q?.kind === "calc" && slots[0] !== "" && (q.op !== "÷r" || slots[1] !== "");
+  const timer = useRef<number | undefined>(undefined);
+  const judgeRef = useRef(judge);
+  useEffect(() => {
+    judgeRef.current = judge;
+  });
+  useEffect(() => () => window.clearTimeout(timer.current), [i]);
+  const pickBox = (n: number) => {
+    window.clearTimeout(timer.current);
+    setActive(n);
+  };
   const onPad = (k: string) => {
     if (!q || q.kind !== "calc" || phase === "ok" || phase === "show") return;
+    window.clearTimeout(timer.current);
     if (phase === "retry") setPhase("ask");
     if (k === "del") {
       setSlots((s) => s.map((v, j) => (j === active ? v.slice(0, -1) : v)));
@@ -266,7 +280,31 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
       return;
     }
     const max = String(q.ans[active]).length + 1;
-    setSlots((s) => s.map((v, j) => (j === active && v.length < max ? (v === "0" ? k : v + k) : v)));
+    const cur = slots[active];
+    const nv = cur.length < max ? (cur === "0" ? k : cur + k) : cur;
+    const ns = slots.map((v, j) => (j === active ? nv : v));
+    setSlots(ns);
+    autoCheck(ns);
+  };
+
+  /*
+   * 押した ときに すぐ たしかめる(「こたえる」を 押さなくて いい。docs/manabi-hensan.md 4.6)
+   * - あって いたら、その場で「せいかい」
+   * - ちがう ときは すぐ ×に しない。つづきの 数字を 入れるかも しれないので、ひと呼吸(WAIT)まってから 返す
+   * - こたえより けたが 少ない ときは、とちゅうかも しれないので 自動では 返さない(「こたえる」で 返す)
+   * - あまりの ある わりざんは、しょうが あえば あまりの わくへ うつる
+   */
+  const autoCheck = (ns: string[]) => {
+    if (!q || q.kind !== "calc") return;
+    const want = q.ans.map(String);
+    if (q.op === "÷r" && active === 0) {
+      if (ns[0] === want[0] && ns[1] === "") setActive(1);
+      if (ns[1] === "") return;
+    }
+    if (want.every((w, j) => ns[j] === w)) return judge(true);
+    if (want.every((w, j) => ns[j].length >= w.length)) {
+      timer.current = window.setTimeout(() => judgeRef.current(false), WAIT);
+    }
   };
 
   // パソコンの キーボード: すうじ・Backspace・Enter。えらぶ 問題は 1〜3
@@ -391,7 +429,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
       <p className="dr-lead">{bun(lead)}</p>
       <div className={`dr-q ${phase}`} key={`${i}-${q.key}`}>
         {q.kind === "calc" ? (
-          <CalcAsk q={q} slots={slots} active={active} setActive={setActive} state={phase === "ok" ? "ok" : phase === "retry" || phase === "show" ? "ng" : ""} />
+          <CalcAsk q={q} slots={slots} active={active} setActive={pickBox} state={phase === "ok" ? "ok" : phase === "retry" || phase === "show" ? "ng" : ""} />
         ) : (
           <KanjiAsk q={q} got={got} />
         )}
