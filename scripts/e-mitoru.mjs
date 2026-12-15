@@ -21,11 +21,13 @@ const tmp = fs.mkdtempSync("/tmp/e-src-");
 const src = path.join(root, "src/components/manabi/e");
 for (const f of fs.readdirSync(src)) {
   if (!/\.tsx?$/.test(f)) continue;
-  const code = fs.readFileSync(path.join(src, f), "utf8").replace(/from "\.\.\/bun"/g, 'from "./bun"').replace(/from "@\/lib\/manabi\/chizu-data"/g, 'from "./chizu-data"');
+  const code = fs.readFileSync(path.join(src, f), "utf8").replace(/from "\.\.\/bun"/g, 'from "./bun"').replace(/from "@\/lib\/manabi\/chizu-data"/g, 'from "./chizu-data"').replace(/from "\.\.\/Illust"/g, 'from "./illust-stub"');
   const js = ts.transpileModule(code, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true } }).outputText;
   fs.writeFileSync(path.join(tmp, f.replace(/\.tsx?$/, ".js")), js);
 }
 { const c = fs.readFileSync(path.join(root, "src/lib/manabi/chizu-data.ts"), "utf8"); fs.writeFileSync(path.join(tmp, "chizu-data.js"), ts.transpileModule(c, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText); }
+// 絵(Illust)は ここでは 灰色の まるで 代わりに 出す(字の かさなりを 見るため)
+fs.writeFileSync(path.join(tmp, "illust-stub.js"), 'const R = require("react"); exports.IllustAt = (p) => R.createElement("circle", { cx: (p.x ?? 0) + (p.size ?? 40) / 2, cy: (p.y ?? 0) + (p.size ?? 40) / 2, r: (p.size ?? 40) / 2, fill: "#ddd" });');
 fs.writeFileSync(path.join(tmp, "bun.js"), "exports.bun = (s) => s;");
 fs.symlinkSync(path.join(root, "node_modules"), path.join(tmp, "node_modules"));
 const req = createRequire(path.join(tmp, "x.js"));

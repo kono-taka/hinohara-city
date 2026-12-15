@@ -1,4 +1,5 @@
-import type { Course, Exercise, Unit } from "./types";
+import type { EId } from "@/components/manabi/e";
+import type { Block, Course, Exercise, Unit } from "./types";
 
 /*
  * まなびのはらっぱ 2ねん さんすう
@@ -44,13 +45,15 @@ const cs: Record<string, string> = {
 const q = (question: string, a: number | string, more: Partial<Exercise> = {}): Exercise => ({ q: question, a: String(a), ...more });
 const ch = (question: string, a: string, choices: string[], more: Partial<Exercise> = {}): Exercise => ({ q: question, a, choices, ...more });
 const mul = (a: number, b: number, fig = false): Exercise => q(`${a} × ${b} =`, a * b, fig ? { fig: { k: "array", rows: b, cols: a } } : {});
+/** 絵(e-sansu2.tsx)を 本文に はさむ */
+const dia = (id: EId, caption?: string): Block => ({ t: "diagram", d: { k: "e", id }, caption });
 /** ひっ算の 図(たて書きの しき)を テープ図の かわりに 表で しめす */
 const hissan = (a: number, b: number, op: "+" | "-") => ({
   k: "table" as const,
-  head: ["", "十{じゅう}のくらい", "一{いち}のくらい"],
+  head: ["", "十のくらい", "一のくらい"],
   rows: [
-    ["", String(Math.floor(a / 10)), String(a % 10)],
-    [op, String(Math.floor(b / 10)), String(b % 10)],
+    [" ", a >= 10 ? String(Math.floor(a / 10)) : " ", String(a % 10)],
+    [op, b >= 10 ? String(Math.floor(b / 10)) : " ", String(b % 10)],
   ],
 });
 
@@ -67,56 +70,56 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-hyou-to-graph.webp", w: 1200, h: 896, alt: "すきな くだものの カードを 見せ合う 2年生" },
       { t: "say", who: "noppy", face: "think", text: "クラスの 10人{にん}に、すきな くだものを 1つずつ きいたよ。どの くだものが 人気{にんき}かな。" },
-      { t: "say", who: "harasensei", text: "ばらばらの ままだと 分{わ}かりにくいね。カードを くだものごとに ならべて みよう。" },
-      { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true }, caption: "カード 1まいが 1人{ひとり}の こたえ" },
+      { t: "say", who: "harasensei", text: "ばらばらの ままだと 分{わ}かりにくいね。くだものごとに ならべて みよう。" },
     ],
     steps: [
       {
-        title: "1人{ひとり} 1まいの カードを ならべる",
+        title: "くだものごとに ならべる",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、カード 1まいは 1人{ひとり}の こたえ。おなじ くだものの カードを、したから たてに ならべよう。" },
+          { t: "say", who: "harasensei", text: "なにで わけるかを 先{さき}に きめるよ。きょうは くだものごとに わけよう。カード 1まいが 1人{ひとり}の こたえ。" },
+          { t: "say", who: "harasensei", text: "「なかまごとに ならべる」を おして みよう。" },
           { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true } },
         ],
         check: q("りんごが すきな 人{ひと}は 何人{なんにん}?", 5, { hint: "りんごの カードを 1まいずつ かぞえよう。1まいが 1人{ひとり}だよ。" }),
       },
       {
-        title: "カードを ○に かえる",
+        title: "カードに ○を のせる",
         body: [
-          { t: "say", who: "harasensei", text: "カードを 1まいずつ ○に かえて みよう。○ 1つが 1人{ひとり}。数{かず}は かわらないよ。" },
-          { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true, dots: true } },
-          { t: "fig", fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] }, caption: "○ 1つが 1人{ひとり}。下{した}の 絵{え}で、なんの くだものか わかる" },
+          { t: "say", who: "harasensei", text: "カード 1まいに ○を 1つ のせるよ。○ 1つが 1人{ひとり}。数{かず}は かわらないよ。" },
+          dia("hyou-card", "カードの 上{うえ}の ○ 1つが 1人{ひとり}"),
         ],
-        check: ch("いちばん 多{おお}い くだものを タッチしよう", "りんご", ["りんご", "バナナ", "みかん"], { fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] } }),
+        check: q("みかんの ○は いくつ?", 2, { hint: "みかんの カードを 1まいずつ かぞえよう。○は カード 1まいに 1つ。" }),
       },
       {
         title: "かぞえて ひょうに する",
         body: [
           { t: "say", who: "harasensei", text: "○を かぞえて、数{かず}を 書{か}いて みよう。これが「ひょう」。" },
-          { t: "play", w: { k: "graph", items: ["apple", "banana", "apple", "orange", "apple", "banana", "orange", "apple", "banana", "apple"], who: true, dots: true, table: true } },
+          dia("hyou-hyou", "○を かぞえて 数{かず}を 書{か}いた ものが ひょう"),
           { t: "say", who: "hinopon", face: "happy", text: "人{ひと}の 数{かず}の ことを「人数{にんずう}」と いうよ。○の 数{かず}が そのまま 人数{にんずう}に なるぽん。" },
         ],
-        check: q("バナナが すきな 人{ひと}は 何人{なんにん}?", 3, { fig: { k: "table", head: ["くだもの", "りんご", "バナナ", "みかん"], rows: [["人数(人)", "5", "3", "2"]] } }),
+        check: q("ねこが すきな 人{ひと}は 何人{なんにん}?", 6, { fig: { k: "table", head: ["どうぶつ", "にんずう"], rows: [["いぬ", "4"], ["ねこ", "6"], ["うさぎ", "2"]] }, hint: "ひょうの「ねこ」の よこに ある 数{かず}を 見{み}よう。" }),
       },
       {
         title: "グラフで くらべる",
         body: [
           { t: "say", who: "harasensei", text: "○を つみあげた ものを「グラフ」と いうよ。高{たか}さで 多{おお}い・少{すく}ないが すぐ わかる。" },
           { t: "fig", fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] } },
+          { t: "say", who: "harasensei", text: "いちばん 高{たか}いのは りんご。りんごが 人気{にんき}だと わかるね。" },
         ],
         check: q("りんごは みかんより 何人{なんにん} 多{おお}い?", 3, { fig: { k: "graph", cols: [{ icon: "apple", n: 5 }, { icon: "banana", n: 3 }, { icon: "orange", n: 2 }] }, hint: "りんごの ○と みかんの ○。高{たか}さの ちがいの ○を かぞえよう。" }),
       },
     ],
     learn: [
-      { t: "key", text: "ひょうは 数{かず}が すぐ わかる。グラフは 多{おお}い・少{すく}ないが 一目{ひとめ}で わかる。" },
-      { t: "say", who: "harasensei", text: "なにで わけるか(しゅるい・すきな もの・すんで いる ところ など)を きめてから かぞえよう。" },
+      { t: "key", text: "ひょうは 数{かず}が すぐ わかる。グラフは 多{おお}い・少{すく}ないが ぱっと 見{み}て わかる。" },
+      { t: "say", who: "harasensei", text: "かぞえる 前{まえ}に、なにで わけるか(くだもの・すきな もの など)を きめよう。" },
       { t: "say", who: "hinopon", face: "happy", text: "しらべた ことを ひょうや グラフに すると、みんなに つたわるぽん!" },
     ],
     practice: [
-      ch("いちばん 少{すく}ないのを タッチしよう", "はな", ["さかな", "おにぎり", "はな"], { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
-      q("おにぎりは いくつ?", 6, { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
-      q("さかなと はなを あわせると いくつ?", 6, { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
-      q("ぜんぶで 何人{なんにん}?", 10, { fig: { k: "table", head: ["くだもの", "りんご", "バナナ", "みかん"], rows: [["人数(人)", "5", "3", "2"]] } }),
-      q("おにぎりは はなより いくつ 多{おお}い?", 4, { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
+      ch("すきな ものしらべ。いちばん 少{すく}ないのを タッチしよう", "はな", ["さかな", "おにぎり", "はな"], { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
+      q("すきな ものしらべ。おにぎりが すきな 人{ひと}は 何人{なんにん}?", 6, { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
+      q("すきな ものしらべ。さかなと はなが すきな 人{ひと}を あわせると 何人{なんにん}?", 6, { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
+      q("くだものしらべ。ぜんぶで 何人{なんにん}?", 10, { fig: { k: "table", head: ["くだもの", "にんずう"], rows: [["りんご", "5"], ["バナナ", "3"], ["みかん", "2"]] }, hint: "ひょうの 3つの 数{かず}を ぜんぶ たそう。" }),
+      q("すきな ものしらべ。おにぎりが すきな 人{ひと}は、はなが すきな 人{ひと}より 何人{なんにん} 多{おお}い?", 4, { fig: { k: "graph", cols: [{ icon: "fish", n: 4 }, { icon: "onigiri", n: 6 }, { icon: "flower", n: 2 }] } }),
     ],
     think: ["ひょうと グラフ、どんな ときに どちらを つかうと べんりかな。", "クラスで しらべて みたい ことは なにかな。"],
     kurashi: "おうちの 人{ひと}と、1しゅうかんの 天気{てんき}(はれ・くもり・雨{あめ})を ひょうと グラフに して みよう。",
@@ -145,7 +148,7 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-tashizan-hissan.webp", w: 1200, h: 896, alt: "友だちから シールを もらう 手" },
       { t: "say", who: "noppy", face: "think", text: "シールを 25まい もって いて、32まい もらったよ。ぜんぶで 何{なん}まいかな。" },
-      { t: "say", who: "harasensei", text: "たばと ばらに 分{わ}けて みたよ。たばは たば、ばらは ばらで あわせると いくつかな。" },
+      { t: "say", who: "harasensei", text: "シールは 10まいで 1たば。たばと ばらに 分{わ}けて みたよ。たばは たば、ばらは ばらで あわせると いくつかな。" },
       { t: "fig", fig: { k: "tens", tens: 2, ones: 5 }, caption: "もって いた 25まい(10まいの たばが 2つと ばらが 5まい)" },
       { t: "fig", fig: { k: "tens", tens: 3, ones: 2 }, caption: "もらった 32まい(10まいの たばが 3つと ばらが 2まい)" },
     ],
@@ -153,37 +156,59 @@ const units: Unit[] = [
       {
         title: "十{じゅう}の まとまりと ばらに わける",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、25は 10が 2つと 5。32は 10が 3つと 2。" },
-          { t: "fig", fig: { k: "place", cols: ["十のくらい", "一のくらい"], digits: ["2", "5"] } },
+          { t: "say", who: "harasensei", text: "25は 10が 2つと 5。32は 10が 3つと 2。" },
+          { t: "say", who: "harasensei", text: "たばの 数{かず}を 書{か}く ところを「十{じゅう}の くらい」、ばらの 数{かず}を 書{か}く ところを「一{いち}の くらい」と いうよ。" },
+          { t: "fig", fig: { k: "place", cols: ["十", "一"], digits: ["2", "5"] }, caption: "25の 十の くらいは 2、一の くらいは 5" },
         ],
         check: q("32まいは、10まいの たばが いくつと、ばらが 2まい? たばの 数{かず}を こたえよう", 3, { fig: { k: "tens", tens: 3, ones: 2 } }),
       },
       {
         title: "くらいを そろえて たてに 書{か}く",
         body: [
-          { t: "say", who: "harasensei", text: "一の位{くらい}どうし、十の位{くらい}どうしを たてに そろえる。けいさんは 一の位{くらい}から。" },
-          { t: "say", who: "harasensei", text: "「つぎへ」を おして、1つずつ すすめて みよう。" },
+          { t: "say", who: "harasensei", text: "一の くらいどうし、十の くらいどうしを たてに そろえる。けいさんは 一の くらいから。" },
+          { t: "say", who: "harasensei", text: "「1つ すすめる」を おして、1つずつ 見{み}て みよう。" },
           { t: "play", w: { k: "hissan", a: 25, b: 32, op: "+" } },
         ],
-        check: q("25 + 32 =", 57, { fig: hissan(25, 32, "+") }),
+        check: q("34 + 25 =", 59, { fig: hissan(34, 25, "+"), hint: "一の くらいの 4 + 5、十の くらいの 3 + 2 の じゅんに たそう。" }),
       },
       {
         title: "くり上{あ}がりは 小{ちい}さく 1",
         body: [
-          { t: "say", who: "harasensei", text: "一の位{くらい}が 10を こえたら、10を 1つの たばに して 十の位{くらい}へ 1 くり上{あ}げる。" },
-          { t: "play", w: { k: "hissan", a: 38, b: 27, op: "+" } },
+          { t: "say", who: "harasensei", text: "パン 38円{えん}と ジュース 45円{えん}。38 + 45 を ひっ算{さん}で しよう。一の くらいは 8 + 5。ばらが 13本{ぼん}に なる。" },
+          { t: "fig", fig: { k: "make10", a: 8, b: 5 }, caption: "8 + 5 = 13。10を たばに すると、10と 3" },
+          { t: "say", who: "harasensei", text: "たば 1つは 十の くらいの 数{かず}。だから 十の くらいの 上{うえ}に 小{ちい}さく 1を 書{か}く。これが「くり上{あ}がり」。" },
+          { t: "play", w: { k: "hissan", a: 38, b: 45, op: "+" } },
+          { t: "say", who: "harasensei", text: "一の くらいが 10か、10より 大{おお}きく なったら、十の くらいへ 1 くり上{あ}げる。" },
         ],
-        check: q("38 + 27 =", 65, { fig: hissan(38, 27, "+"), hint: "一の位{くらい}は 8 + 7 = 15。5を 書{か}いて、1を 十の位{くらい}へ。" }),
+        check: q("48 + 35 =", 83, { fig: hissan(48, 35, "+"), hint: "一の くらいは 8 + 5 = 13。3を 書{か}いて、1を 十の くらいへ。" }),
+      },
+      {
+        title: "1けたの 数{かず}を たす",
+        body: [
+          { t: "say", who: "harasensei", text: "8 + 46 では、8を 一の くらいに 書{か}く。十の くらいは 4だけ。" },
+          { t: "fig", fig: hissan(8, 46, "+"), caption: "8は 一の くらい、46の 6と たして 14" },
+          { t: "say", who: "harasensei", text: "一の くらいは 8 + 6 = 14。4を 書{か}いて 1を くり上{あ}げる。" },
+        ],
+        check: q("7 + 35 =", 42, { fig: hissan(7, 35, "+"), hint: "7は 一の くらいに 書{か}く。7 + 5 を 一の くらいで けいさん。" }),
+        more: [q("45 + 5 =", 50, { fig: hissan(45, 5, "+"), hint: "一の くらいは 5 + 5 = 10。0を 書{か}いて、1を 十の くらいへ。" })],
+      },
+      {
+        title: "たす じゅんばんを かえる",
+        body: [
+          { t: "say", who: "harasensei", text: "25 + 32 = 57。じゅんばんを かえた 32 + 25 も 57に なるよ。" },
+          { t: "say", who: "harasensei", text: "こたえが あっているか、じゅんばんを かえて たしかめられるよ。" },
+        ],
+        check: q("32 + 25 =", 57, { fig: hissan(32, 25, "+"), hint: "25 + 32 と おなじ 数{かず}を たすよ。" }),
       },
     ],
     learn: [
-      { t: "key", text: "ひっ算{さん}は 位{くらい}を たてに そろえて、一の位{くらい}から けいさんする。10に なったら 十の位{くらい}へ 1 くり上{あ}げる。" },
-      { t: "p", text: "たし算{ざん}は、たす じゅんばんを かえても こたえは おなじ。25 + 32 と 32 + 25 は どちらも 57。たしかめに つかえるよ。" },
-      { t: "say", who: "hinopon", face: "happy", text: "位{くらい}を そろえれば、大{おお}きな 数{かず}の たし算{ざん}も こわくないぽん!" },
+      { t: "key", text: "ひっ算{さん}は くらいを たてに そろえて、一の くらいから けいさんする。10か 10より 大{おお}きく なったら 十の くらいへ 1 くり上{あ}げる。" },
+      { t: "p", text: "たし算{ざん}は、たす じゅんばんを かえても こたえは おなじ。たしかめに つかえるよ。" },
+      { t: "say", who: "hinopon", face: "happy", text: "くらいを そろえれば、大{おお}きな 数{かず}の たし算{ざん}も こわくないぽん!" },
     ],
     practice: [
-      q("43 + 25 =", 68), q("51 + 36 =", 87), q("24 + 39 =", 63), q("57 + 18 =", 75), q("66 + 27 =", 93), q("45 + 5 =", 50), q("8 + 46 =", 54),
-      q("2年{ねん}1組{くみ}は 28人{にん}、2組{くみ}は 27人{にん}。あわせて 何人{なんにん}?", 55, { help: { k: "tape", rows: [{ parts: [{ len: 28, text: "28人" }, { len: 27, text: "27人" }] }], total: "? 人" } }),
+      q("43 + 25 =", 68, { fig: hissan(43, 25, "+") }), q("51 + 36 =", 87, { fig: hissan(51, 36, "+") }), q("24 + 39 =", 63, { fig: hissan(24, 39, "+") }), q("57 + 18 =", 75, { fig: hissan(57, 18, "+") }), q("66 + 27 =", 93, { fig: hissan(66, 27, "+") }), q("45 + 5 =", 50), q("8 + 46 =", 54),
+      q("2年{ねん}1組{くみ}は 28人{にん}、2組{くみ}は 27人{にん}。あわせて 何人{なんにん}?", 55, { help: { k: "tape", rows: [{ parts: [{ len: 28, text: "28人" }, { len: 27, text: "27人" }] }], total: "? 人" }, hint: "あわせる ときは たし算{ざん}。28 + 27 を ひっ算{さん}で しよう。" }),
     ],
     think: ["なぜ 一の位{くらい}から けいさんするのかな。十の位{くらい}から したら どう なる?", "25 + 32 を、ひっ算{さん}を つかわずに あたまの 中{なか}で する やりかたは あるかな。"],
     kurashi: "買{か}いものの とき、2つの ねだん(たとえば 38円{えん}と 45円{えん})を たすと いくらに なるか、ひっ算{さん}で たしかめて みよう。",
@@ -212,25 +237,57 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-hikizan-hissan.webp", w: 1200, h: 896, alt: "おりがみの たばと、つるを おる 手" },
       { t: "say", who: "noppy", face: "think", text: "いろがみが 48まい あるよ。15まい つかうと、のこりは 何{なん}まいかな。" },
-      { t: "say", who: "harasensei", text: "ばらから ばらを、たばから たばを とって みよう。のこりは 何{なん}まいかな。" },
-      { t: "fig", fig: { k: "tens", tens: 4, ones: 8 } },
+      { t: "say", who: "harasensei", text: "いろがみは 10まいで 1たば。48まいは たば 4つと ばら 8まい。15まいは たば 1つと ばら 5まい。たばから たばを、ばらから ばらを とって みよう。" },
+      { t: "fig", fig: { k: "tens", tens: 4, ones: 8 }, caption: "48まい(10まいの たばが 4つと ばらが 8まい)" },
     ],
     steps: [
       {
         title: "くらいを そろえて 一{いち}のくらいから",
         body: [
-          { t: "say", who: "harasensei", text: "「つぎへ」を おして、1つずつ すすめて みよう。" },
+          { t: "say", who: "harasensei", text: "「1つ すすめる」を おして、一の くらいから 1つずつ 見{み}て みよう。" },
           { t: "play", w: { k: "hissan", a: 48, b: 15, op: "-" } },
+          { t: "say", who: "harasensei", text: "のこりは 33まい。たばは 4 - 1 = 3、ばらは 8 - 5 = 3 だね。" },
         ],
-        check: q("48 - 15 =", 33, { fig: hissan(48, 15, "-") }),
+        check: q("67 - 24 =", 43, { fig: hissan(67, 24, "-"), hint: "一の くらいの 7 - 4、十の くらいの 6 - 2 の じゅんに ひこう。" }),
       },
       {
-        title: "ひけない ときは 十{じゅう}のくらいから 1 かりる",
+        title: "ひけない ときは 十{じゅう}の くらいから 10を 1つ かりる",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、52 - 27。一の位{くらい}は 2 - 7 で ひけない。十の位{くらい}から 10を 1つ かりて、12 - 7 = 5。" },
+          { t: "say", who: "harasensei", text: "52 - 27。52は たば 5つと ばら 2本{ほん}。一の くらいは 2 - 7 で ひけない。" },
+          { t: "fig", fig: { k: "tens", tens: 5, ones: 2 }, caption: "52(たば 5つと ばら 2本)" },
+          { t: "say", who: "harasensei", text: "ばらが たりないので、たば 1つを ほどいて ばら 10本{ぽん}に する。これを「十の くらいから 10を 1つ かりる」と いうよ。" },
+          { t: "fig", fig: { k: "tens", tens: 4, ones: 12 }, caption: "たば 1つを ほどくと、たば 4つと ばら 12本" },
+          { t: "say", who: "harasensei", text: "一の くらいは 12 - 7 = 5。十の くらいは 1 へって 5 から 4。4 - 2 = 2。こたえは 25。" },
           { t: "play", w: { k: "hissan", a: 52, b: 27, op: "-" } },
         ],
-        check: q("52 - 27 =", 25, { fig: hissan(52, 27, "-"), hint: "十の位{くらい}から 1 かりると、一の位{くらい}は 12。十の位{くらい}は 5 → 4 に なるよ。" }),
+        check: q("74 - 38 =", 36, { fig: hissan(74, 38, "-"), hint: "一の くらいは 4 - 8 で ひけない。十の くらいから 10を 1つ かりて 14 - 8。十の くらいは 7 → 6 に なるよ。" }),
+      },
+      {
+        title: "一{いち}の くらいが 0の とき",
+        body: [
+          { t: "say", who: "harasensei", text: "80 - 45。一の くらいは 0 - 5 で ひけない。十の くらいから 10を 1つ かりて 10 - 5 = 5。" },
+          { t: "say", who: "harasensei", text: "十の くらいは 8 から 1 へって 7。7 - 4 = 3。こたえは 35。" },
+          { t: "play", w: { k: "hissan", a: 80, b: 45, op: "-" } },
+        ],
+        check: q("90 - 36 =", 54, { fig: hissan(90, 36, "-"), hint: "一の くらいの 0 から 6は ひけない。十の くらいから 10を かりて 10 - 6。" }),
+      },
+      {
+        title: "1けたの 数{かず}を ひく",
+        body: [
+          { t: "say", who: "harasensei", text: "70 - 8。8は 一の くらいに 書{か}く。一の くらいは 0 - 8 で ひけないので、十の くらいから 10を かりて 10 - 8 = 2。" },
+          { t: "say", who: "harasensei", text: "十の くらいは 7 から 1 へって 6。こたえは 62。" },
+          { t: "play", w: { k: "hissan", a: 70, b: 8, op: "-" } },
+        ],
+        check: q("60 - 7 =", 53, { fig: hissan(60, 7, "-"), hint: "7は 一の くらいに 書{か}く。0 から 7は ひけないので 十の くらいから かりよう。" }),
+      },
+      {
+        title: "こたえの 十{じゅう}の くらいが 0に なる とき",
+        body: [
+          { t: "say", who: "harasensei", text: "44 - 39。一の くらいは 14 - 9 = 5。十の くらいは 4 から 1 へって 3。3 - 3 = 0。" },
+          { t: "say", who: "harasensei", text: "十の くらいが 0の ときは、0を 書{か}かない。こたえは 5。" },
+          { t: "play", w: { k: "hissan", a: 44, b: 39, op: "-" } },
+        ],
+        check: q("52 - 48 =", 4, { fig: hissan(52, 48, "-"), hint: "一の くらいは 12 - 8。十の くらいは 5 から 1 へって 4。4 - 4 は 0。" }),
       },
       {
         title: "たし算{ざん}で たしかめる",
@@ -238,20 +295,22 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "こたえに、ひいた 数{かず}を たして みよう。はじめの 数{かず}に もどれば せいかい。" },
           { t: "eq", text: "52 - 27 = 25 → 25 + 27 = 52" },
         ],
-        check: ch("63 - 28 = 35 の たしかめの しきを 選{えら}ぼう", "35 + 28", ["35 + 28", "35 - 28", "63 + 28"]),
+        check: ch("63 - 28 = 35 の たしかめの しきを 選{えら}ぼう", "35 + 28", ["35 - 28", "35 + 28", "63 + 28"]),
       },
     ],
     learn: [
-      { t: "key", text: "ひき算{ざん}の ひっ算{さん}も 位{くらい}を そろえて 一の位{くらい}から。ひけない ときは 十の位{くらい}から 10 かりる。" },
+      { t: "key", text: "ひき算{ざん}の ひっ算{さん}も くらいを そろえて 一の くらいから。ひけない ときは 十の くらいから 10を 1つ かりる。" },
       { t: "key", text: "こたえに ひいた 数{かず}を たすと、はじめの 数{かず}に もどる(たし算{ざん}で たしかめ)。" },
-      { t: "say", who: "hinopon", face: "happy", text: "ひけない ときは、となりから かりれば いいんだぽん。" },
+      { t: "say", who: "hinopon", face: "happy", text: "ひけない ときは、十の くらいから 10を かりれば いいんだぽん。" },
     ],
     practice: [
-      q("76 - 34 =", 42), q("59 - 27 =", 32), q("62 - 38 =", 24), q("80 - 45 =", 35), q("91 - 56 =", 35), q("70 - 8 =", 62), q("44 - 39 =", 5),
-      q("えんぴつが 50本{ぽん} あります。23本{ぼん} くばると、のこりは 何本{なんぼん}?", 27, { help: { k: "tape", rows: [{ parts: [{ len: 23, text: "23本" }, { len: 27, text: "?本", q: true }] }], total: "50本" } }),
+      q("76 - 34 =", 42, { fig: hissan(76, 34, "-") }), q("59 - 27 =", 32, { fig: hissan(59, 27, "-") }), q("62 - 38 =", 24, { fig: hissan(62, 38, "-") }), q("80 - 45 =", 35, { fig: hissan(80, 45, "-") }), q("91 - 56 =", 35, { fig: hissan(91, 56, "-") }), q("70 - 8 =", 62), q("44 - 39 =", 5),
+      q("えんぴつが 50本{ほん} あります。23本{ぼん} くばると、のこりは 何本{なんぼん}?", 27, { help: { k: "tape", rows: [{ parts: [{ len: 23, text: "23本" }, { len: 27, text: "?本", q: true }] }], total: "50本" }, hint: "ぜんぶの 50本{ほん}から くばった 23本{ほん}を ひこう。" }),
+      q("本{ほん}が 82ページ あります。35ページ 読{よ}むと、のこりは 何{なん}ページ?", 47, { help: { k: "tape", rows: [{ parts: [{ len: 35, text: "35ページ" }, { len: 47, text: "?", q: true }] }], total: "82ページ" }, hint: "ぜんぶの 82ページから 読{よ}んだ 35ページを ひこう。" }),
+      q("ビーだまが 61こ あります。28こ あげると、のこりは 何{なん}こ?", 33, { help: { k: "tape", rows: [{ parts: [{ len: 28, text: "28こ" }, { len: 33, text: "?", q: true }] }], total: "61こ" }, hint: "ぜんぶの 61こから あげた 28こを ひこう。" }),
     ],
     think: ["80 - 45 は、0から 5が ひけないね。どう かんがえると わかりやすい?", "ひき算{ざん}の こたえを たし算{ざん}で たしかめると、なぜ あって いると わかるのかな。"],
-    kurashi: "100円{えん} もって 買{か}いものに いって、64円{えん}の ものを 買{か}ったら おつりは いくら? ひっ算{さん}で たしかめよう。",
+    kurashi: "80円{えん} もって 買{か}いものに いって、64円{えん}の ものを 買{か}ったら おつりは いくら? ひっ算{さん}で たしかめよう。",
     home: "繰り下がりは「十の位から10を1つ借りる」操作です。10円玉を1円玉10枚に両替する場面で考えると理解しやすくなります。答えにひく数をたして元の数に戻るかを確かめる習慣が、計算の正確さにつながります。",
     teach: {
       flow: [
@@ -283,17 +342,16 @@ const units: Unit[] = [
       {
         title: "1cm(センチメートル)",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、みんなで おなじ 長{なが}さを つかう。この 長{なが}さを 1cmと いう。" },
-          { t: "fig", fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, unit: "cm" }, caption: "ものさしの 大{おお}きな めもりは 1cm" },
+          { t: "say", who: "harasensei", text: "みんなで おなじ 長{なが}さを つかう。ものさしの 0から 1までの 長{なが}さを 1cmと いう。" },
+          dia("nagasa-monosashi", "ものさしの 0から 1までが 1cm"),
         ],
-        check: q("0から しるしまでは 何{なん}cm?", 6, { fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, marks: [6], unit: "cm" }, hint: "大{おお}きな めもりを 0から 1つずつ かぞえよう。" }),
+        check: q("0から 赤{あか}い ▼までは 何{なん}cm?", 6, { fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, marks: [6], blank: [6], unit: "cm" }, hint: "0から 大{おお}きな めもりを 1つずつ かぞえよう。" }),
       },
       {
         title: "1mm(ミリメートル)",
         body: [
-          { t: "say", who: "harasensei", text: "1cmを 10に わけた 1つぶんが 1mm。" },
-          { t: "say", who: "harasensei", text: "つまみを うごかして、テープの 長{なが}さを かえて みよう。" },
-          { t: "play", w: { k: "measure", mm: 23 } },
+          { t: "say", who: "harasensei", text: "1cmは もっと 小{ちい}さく わけられる。1cmを 10こに わけた 1つぶんが 1mm(ミリメートル)。" },
+          dia("nagasa-mm", "1cmを 大{おお}きく した 図{ず}"),
           { t: "key", text: "1cm = 10mm" },
         ],
         check: q("3cm は 何{なん}mm?", 30),
@@ -301,31 +359,50 @@ const units: Unit[] = [
       {
         title: "cmと mmを あわせて よむ",
         body: [
-          { t: "say", who: "harasensei", text: "4cmと 7mmで、4cm7mm。mmだけで いうと 47mm。" },
+          { t: "say", who: "harasensei", text: "青{あお}い まるを ゆびで 右{みぎ}へ うごかして、テープの 長{なが}さを かえて みよう。" },
+          { t: "play", w: { k: "measure", mm: 23 } },
+          { t: "say", who: "harasensei", text: "4cmと 7mmで 4cm7mm。mmだけで いうと 47mm。" },
           { t: "fig", fig: { k: "scale", from: 0, to: 6, step: 0.1, every: 10, marks: [4.7], unit: "cm" } },
         ],
-        check: q("4cm7mm は 何{なん}mm?", 47),
+        check: q("5cm3mm は 何{なん}mm?", 53, { fig: { k: "scale", from: 0, to: 6, step: 0.1, every: 10, marks: [5.3], unit: "cm" }, hint: "5cmは 50mm。それに 3mmを たそう。" }),
       },
       {
         title: "長{なが}さを たす",
         body: [
           { t: "say", who: "noppy", face: "think", text: "3cm5mmの テープに 2cmの テープを つなぐと、何{なん}cm何{なん}mmかな。" },
           { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 35, text: "3cm5mm" }, { len: 20, text: "2cm" }] }], total: "?" } },
-          { t: "say", who: "harasensei", text: "cmは cmどうし、mmは mmどうしで たそう。3cm + 2cm = 5cm、mmは 5mmの まま。" },
+          { t: "say", who: "harasensei", text: "cmは cmと、mmは mmと たそう。3cm + 2cm = 5cm、mmは 5mmの まま。" },
           { t: "key", text: "3cm5mm + 2cm = 5cm5mm" },
         ],
-        check: ch("4cm2mm + 3cm = ?", "7cm2mm", ["7cm2mm", "4cm5mm", "7cm5mm"]),
+        check: ch("4cm2mm + 3cm = ?", "7cm2mm", ["4cm5mm", "7cm2mm", "7cm5mm"], { hint: "cmは cmと たす: 4 + 3。mmは そのまま 2mm。" }),
+      },
+      {
+        title: "mmと mmも たす",
+        body: [
+          { t: "say", who: "harasensei", text: "2cm6mm + 1cm3mm。cmは 2 + 1 = 3cm。mmは 6 + 3 = 9mm。あわせて 3cm9mm。" },
+          { t: "say", who: "harasensei", text: "mmだけで いうと、3cmは 30mm だから 39mm。" },
+          { t: "key", text: "2cm6mm + 1cm3mm = 3cm9mm = 39mm" },
+        ],
+        check: q("1cm4mm + 2cm3mm は 何{なん}mm?", 37, { hint: "cmと cm、mmと mmを たして、さいごに mmに なおそう。" }),
+      },
+      {
+        title: "長{なが}さを ひく",
+        body: [
+          { t: "say", who: "harasensei", text: "ひき算{ざん}も おなじ。8cm5mm - 3cm は、cmは 8 - 3 = 5cm、mmは 5mmの まま。" },
+          { t: "key", text: "8cm5mm - 3cm = 5cm5mm" },
+        ],
+        check: ch("7cm6mm - 2cm = ?", "5cm6mm", ["2cm6mm", "5cm6mm", "5cm"], { hint: "cmは cmと ひく: 7 - 2。mmは そのまま 6mm。" }),
       },
     ],
     learn: [
       { t: "key", text: "長{なが}さの たんい: 1cm = 10mm。ものさしの 小{ちい}さな めもりが 1mm。" },
-      { t: "p", text: "長{なが}さは おなじ たんいどうしで たしたり ひいたり できる。3cm5mm + 2cm = 5cm5mm。" },
+      { t: "p", text: "長{なが}さは おなじ たんいと たしたり ひいたり できる。3cm5mm + 2cm = 5cm5mm。" },
       { t: "say", who: "hinopon", face: "happy", text: "ものさしが あれば、だれが はかっても おなじ 長{なが}さに なるぽん!" },
     ],
     practice: [
-      q("5cm は 何{なん}mm?", 50), q("80mm は 何{なん}cm?", 8), q("2cm6mm は 何{なん}mm?", 26), ch("63mm と 同{おな}じ 長{なが}さを 選{えら}ぼう", "6cm3mm", ["6cm3mm", "63cm", "60cm3mm"]),
+      q("5cm は 何{なん}mm?", 50), q("80mm は 何{なん}cm?", 8), q("2cm6mm は 何{なん}mm?", 26), ch("63mm と 同{おな}じ 長{なが}さを 選{えら}ぼう", "6cm3mm", ["63cm", "6cm3mm", "60cm3mm"], { hint: "63mmは、10mmの まとまりが 6つと、のこりが 3mm。" }),
       q("3cm4mm + 2cm3mm は 何{なん}mm?", 57), q("9cm - 4cm は 何{なん}cm?", 5),
-      q("0から しるしまでは 何{なん}cm?", 9, { fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, marks: [9], unit: "cm" } }),
+      q("0から 赤{あか}い ▼までは 何{なん}cm?", 9, { fig: { k: "scale", from: 0, to: 10, step: 1, every: 1, marks: [9], blank: [9], unit: "cm" }, hint: "0から 大{おお}きな めもりを 1つずつ かぞえよう。赤{あか}い ▼の 下{した}の 数{かず}だよ。" }),
     ],
     think: ["むかしの 人{ひと}は、手{て}や 足{あし}の 大{おお}きさで 長{なが}さを はかって いたよ。こまる ことは なにかな。", "ものさしが ない とき、だいたいの 長{なが}さを しる やりかたは ある?"],
     kurashi: "じぶんの 手{て}の ひらの はばや、ゆびの はばが 何{なん}cmか はかって みよう。「じぶんの ものさし」に なるよ。",
@@ -354,62 +431,86 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-kazu-1000.webp", w: 1200, h: 896, alt: "どんぐりを ふくろに 入れて はこに しまう" },
       { t: "say", who: "noppy", face: "think", text: "どんぐりを 10こずつ ふくろに 入{い}れて、10ふくろで 1はこに したよ。はこが 2つ、ふくろが 4つ、ばらが 3こ。ぜんぶで いくつかな。" },
-      { t: "say", who: "harasensei", text: "ボタンで 243を つくって みよう。" },
+      dia("kazu-donguri", "はこ 1つは 100こ、ふくろ 1つは 10こ、ばらは 1こずつ"),
+      { t: "say", who: "harasensei", text: "ボタンで 数{かず}を つくって みよう。+100は はこ、+10は ふくろ、+1は ばら。" },
       { t: "play", w: { k: "place", max: 999 } },
+      { t: "say", who: "harasensei", text: "はこ 2つ、ふくろ 4つ、ばら 3こで 243を つくると、どんぐりは 243こだよ。" },
     ],
     steps: [
       {
-        title: "百{ひゃく}のくらい",
+        title: "10が 10こで 100(百{ひゃく})",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、10が 10こで 100(百{ひゃく})。100が 2こ、10が 4こ、1が 3こで 243。" },
+          { t: "say", who: "harasensei", text: "10こ入{い}りの ふくろが 10こ あつまると、100こ入{い}りの はこ 1つ。この 数{かず}を 100(百{ひゃく})と いう。" },
+          dia("kazu-hyaku", "10の ふくろ 10こが 100の はこ 1つ"),
         ],
-        check: q("100が 3こ、10が 5こ、1が 7こで いくつ?", 357, { fig: { k: "place", cols: ["百のくらい", "十のくらい", "一のくらい"], digits: ["3", "5", "7"] } }),
+        check: q("100こ入{い}りの はこが 3つ あります。ぜんぶで 何こ?", 300, { hint: "100が 3つで 300。はこの 数{かず}は 3つ。" }),
+      },
+      {
+        title: "百{ひゃく}の くらい",
+        body: [
+          { t: "say", who: "harasensei", text: "はこの 数{かず}を 書{か}く ところが「百{ひゃく}の くらい」。ふくろは 十の くらい、ばらは 一の くらい。" },
+          { t: "fig", fig: { k: "place", cols: ["百", "十", "一"], digits: ["2", "4", "3"] }, caption: "はこ 2つ、ふくろ 4つ、ばら 3こで 243" },
+        ],
+        check: q("100が 3こ、10が 5こ、1が 7こで いくつ?", 357, { fig: { k: "place", cols: ["百", "十", "一"], digits: ["", "", ""] }, hint: "百の くらいは 3、十の くらいは 5、一の くらいは 7。" }),
       },
       {
         title: "0の ある 数{かず}",
         body: [
-          { t: "say", who: "harasensei", text: "100が 4こと 1が 6こ。十の位{くらい}に なにも ない ときは 0を 書{か}く。" },
-          { t: "fig", fig: { k: "place", cols: ["百のくらい", "十のくらい", "一のくらい"], digits: ["4", "0", "6"] } },
+          { t: "say", who: "harasensei", text: "100が 4こと 1が 6こ。十の くらいに なにも ない ときは 0を 書{か}く。" },
+          { t: "fig", fig: { k: "place", cols: ["百", "十", "一"], digits: ["4", "0", "6"] } },
+          { t: "say", who: "harasensei", text: "0を 書{か}かないと 46に なって、ちがう 数{かず}に なっちゃう。" },
         ],
-        check: q("100が 5こと 1が 2こで いくつ?", 502),
+        check: q("100が 5こと 1が 2こで いくつ?", 502, { fig: { k: "place", cols: ["百", "十", "一"], digits: ["", "", ""] }, hint: "十の くらいが 0。百の くらいは 5、一の くらいは 2。" }),
       },
       {
-        title: "数{かず}の線{せん}で 大{おお}きさを 見{み}る",
+        title: "数{かず}の 線{せん}で 大{おお}きさを 見{み}る",
         body: [
-          { t: "fig", fig: { k: "scale", from: 0, to: 1000, step: 100, every: 1, marks: [600] } },
-          { t: "say", who: "harasensei", text: "100が 10こで 1000(千{せん})。" },
+          { t: "fig", fig: { k: "scale", from: 0, to: 1000, step: 100, every: 1, marks: [1000] } },
+          { t: "say", who: "harasensei", text: "100が 10こで 1000(千{せん})。赤{あか}い ▼の ところが 1000。" },
+          { t: "say", who: "harasensei", text: "590から 10 すすむと 600。十の くらいが 9から 10に なって、百の くらいが 1 ふえるよ。" },
         ],
-        check: q("▲の 数{かず}は いくつ?", 700, { fig: { k: "scale", from: 0, to: 1000, step: 100, every: 1, marks: [700] }, hint: "1めもりは 100。0から 100、200…と かぞえよう。" }),
+        check: q("赤{あか}い ▼の 数{かず}は いくつ?", 700, { fig: { k: "scale", from: 0, to: 1000, step: 100, every: 1, marks: [700], blank: [700] }, hint: "1めもりは 100。0から 100、200…と かぞえよう。" }),
+        more: [q("690より 10 大{おお}きい 数{かず}は?", 700, { hint: "690の 十の くらいは 9。10 ふえると 百の くらいへ くり上{あ}がるよ。" })],
       },
       {
         title: "大{おお}きさを くらべる(>・<)",
         body: [
           { t: "say", who: "noppy", face: "think", text: "523と 498、どっちが 大{おお}きいかな。8や 9が ある 498かな?" },
-          { t: "say", who: "harasensei", text: "くらべるのは 百の位{くらい}から。5と 4で、523の ほうが 大{おお}きい。" },
+          { t: "say", who: "harasensei", text: "くらべるのは 百の くらいから。5と 4で、523の ほうが 大{おお}きい。" },
           { t: "p", text: "大{おお}きい ほうに 口{くち}を ひらいた しるしで 書{か}くよ。523 > 498(523は 498より 大{おお}きい)。" },
         ],
-        check: ch("にあう しるしを えらぼう: 367 □ 376", "<", [">", "<"], { hint: "百の位{くらい}は どちらも 3。つぎは 十の位{くらい}を くらべよう。" }),
+        check: ch("にあう しるしを えらぼう: 367 □ 376", "<", [">", "<"], { hint: "百の くらいは どちらも 3。つぎは 十の くらいを くらべよう。" }),
       },
       {
         title: "10の いくつぶん",
         body: [
-          { t: "say", who: "harasensei", text: "450は 10の たばが いくつ? 100は 10の たば 10こ。400で 40こ、50で 5こ。ぜんぶで 45こ。" },
-          { t: "fig", fig: { k: "place", cols: ["百のくらい", "十のくらい", "一のくらい"], digits: ["4", "5", "0"] } },
+          { t: "say", who: "harasensei", text: "450は 10の ふくろが いくつ? 100の はこを 1つ あけると、10の ふくろが 10こ。" },
+          dia("kazu-hyaku-ake", "はこを 1つずつ あけて 10の ふくろを かぞえる"),
+          { t: "say", who: "harasensei", text: "400は 10の ふくろ 40こ。50は 5こ。だから 450は 10が 45こ。" },
         ],
-        check: q("300は 10の たばが いくつ?", 30, { hint: "100は 10の たば 10こ。100が 3こだと?" }),
+        check: q("300は 10の ふくろが いくつ?", 30, { hint: "100は 10の ふくろ 10こ。100が 3つだと?" }),
+      },
+      {
+        title: "10の まとまりで たす",
+        body: [
+          { t: "say", who: "harasensei", text: "10を 1つの まとまりと 見{み}ると、けいさんが らくに なる。60 + 70 を やって みよう。" },
+          { t: "say", who: "harasensei", text: "60は 10が 6こ、70は 10が 7こ。あわせて 10が 13こ。だから 130。" },
+          { t: "fig", fig: { k: "groups", parts: [6, 7] }, caption: "●1つが 10。10が 6こと 7こで 13こ" },
+        ],
+        check: q("40 + 90 =", 130, { hint: "40は 10が 4こ、90は 10が 9こ。あわせて 10が いくつ?" }),
       },
     ],
     learn: [
       { t: "key", text: "10が 10こで 100、100が 10こで 1000。" },
-      { t: "key", text: "数{かず}の 大{おお}きさは、大{おお}きい 位{くらい}から くらべる。>、< の しるしは 大{おお}きい ほうに ひらく。" },
-      { t: "p", text: "450は 10が 45こ。10を 1つの まとまりと 見{み}ると けいさんが らくに なる。" },
+      { t: "key", text: "数{かず}の 大{おお}きさは、大{おお}きい くらいから くらべる。>、< の しるしは 大{おお}きい ほうに ひらく。" },
+      { t: "p", text: "450は 10が 45こ。10を 1つの まとまりと 見{み}ると、60 + 70 は 10が 13こで 130と、らくに できる。" },
       { t: "say", who: "hinopon", face: "happy", text: "10が 10こで 100。まとめると 大{おお}きな 数{かず}も よめるぽん!" },
     ],
     practice: [
-      q("百の位{くらい}が 6、十の位{くらい}が 2、一の位{くらい}が 9の 数{かず}は?", 629), q("100が 7こと 10が 3こで いくつ?", 730), q("10が 38こで いくつ?", 380),
+      q("百の くらいが 6、十の くらいが 2、一の くらいが 9の 数{かず}は?", 629, { hint: "百の くらいから じゅんに 6、2、9と ならべて 書{か}こう。" }), q("100が 7こと 10が 3こで いくつ?", 730), q("10が 38こで いくつ?", 380),
       q("590より 10 大{おお}きい 数{かず}は?", 600), q("1000より 1 小{ちい}さい 数{かず}は?", 999),
-      ch("大{おお}きい ほうを えらぼう", "609", ["596", "609"]),
-      q("▲の 数{かず}は いくつ?", 450, { fig: { k: "scale", from: 400, to: 500, step: 10, every: 5, marks: [450] } }),
+      ch("大{おお}きい ほうを えらぼう", "609", ["609", "596"], { hint: "百の くらいを くらべよう。5と 6、どちらが 大{おお}きいかな。" }),
+      q("赤{あか}い ▼の 数{かず}は いくつ?", 430, { fig: { k: "scale", from: 400, to: 500, step: 10, every: 5, marks: [430], blank: [430] }, hint: "400と 450の あいだ。1めもりは 10だよ。400から かぞえよう。" }),
       q("80 + 50 =", 130, { hint: "10が 8こと 10が 5こで、10が 13こ。" }),
     ],
     think: ["0は なにも ないのに、なぜ 書{か}かないと いけないのかな。", "1000円{えん} あったら、どんな ものが 買{か}えるかな。"],
@@ -438,56 +539,84 @@ const units: Unit[] = [
     aim: "かさの単位L、dL、mLを知り、それらの関係(1L = 10dL、1L = 1000mL)を理解して、かさを測ったり表したりする。",
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-kasa-l-dl-ml.webp", w: 1200, h: 896, alt: "テーブルに やかんと 水とう、大きさの ちがう コップ" },
-      { t: "say", who: "noppy", face: "think", text: "やかんと 水{すい}とう、水{みず}が たくさん 入{はい}るのは どっちかな。ちがう コップで はかったら、くらべられないね。" },
+      { t: "say", who: "noppy", face: "think", text: "やかんと 水{すい}とう、水{みず}が たくさん 入{はい}るのは どっちかな。" },
+      { t: "say", who: "harasensei", text: "入{はい}る 水{みず}の 多{おお}さを「かさ」と いうよ。やかんは 小{ちい}さい コップで 5はい、水{すい}とうは 大{おお}きい コップで 3ばい だった。" },
+      dia("kasa-koppu", "コップの 大{おお}きさが ちがう"),
       { t: "say", who: "harasensei", text: "コップの 大{おお}きさが ちがうと、くらべられないね。どう すれば いいかな。" },
-      { t: "fig", fig: { k: "cups", items: [{ label: "やかん", level: 8 }, { label: "水とう", level: 5 }] } },
     ],
     steps: [
       {
         title: "1dL(デシリットル)",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、みんなで おなじ ますを つかって はかろう。この ます いっぱいに 入{はい}る 水{みず}の かさを 1dLと いう。" },
-          { t: "fig", fig: { k: "cups", items: [{ label: "1dL", level: 10 }] }, caption: "1dLの ますに 水{みず}が いっぱい" },
+          { t: "say", who: "harasensei", text: "みんなで おなじ ますを つかって はかろう。ますは、水{みず}を はかる 入{い}れもの。" },
+          dia("kasa-1dl", "1dLの ます"),
+          { t: "say", who: "harasensei", text: "この ます いっぱいに 入{はい}る 水{みず}の かさを 1dLと いう。" },
         ],
-        check: q("1dLの ますで 6ぱいぶん。何{なん}dL?", 6),
+        check: ch("1dLの ますで、やかんの 水{みず}は 12はい、水{すい}とうの 水{みず}は 8はい。水{みず}が 多{おお}いのは?", "やかん", ["すいとう", "やかん"], { hint: "おなじ ますで はかると、はいすうが 多{おお}い ほうが 水{みず}も 多{おお}いよ。" }),
+        more: [q("1dLの ますで 6ぱいぶん。何{なん}dL?", 6)],
       },
       {
         title: "1L(リットル)",
         body: [
-          { t: "say", who: "harasensei", text: "1dLの 10ぱいぶんを 1Lと いう。" },
+          { t: "say", who: "harasensei", text: "1dLの 10ぱいぶんを 1Lと いう。1Lの ますは、1dLの 高{たか}さが 10こ つみかさなって いっぱいに なるよ。" },
+          dia("kasa-masu-1l", "1dLが 10こ つみかさなって 1L"),
           { t: "key", text: "1L = 10dL" },
         ],
-        check: q("2L は 何{なん}dL?", 20),
+        check: q("2L は 何{なん}dL?", 20, { hint: "1Lは 10dL。2Lは 10dLが 2つ。" }),
+        more: [q("30dL は 何{なん}L?", 3, { hint: "10dLで 1L。30dLには 10dLが いくつ あるかな。" })],
       },
       {
         title: "1mL(ミリリットル)",
         body: [
-          { t: "say", who: "harasensei", text: "1Lを 1000に わけた 1つぶんが 1mL。ぎゅうにゅうパックの 小{ちい}さい ものは 200mL。" },
-          { t: "key", text: "1L = 1000mL、1dL = 100mL" },
+          { t: "say", who: "harasensei", text: "1dLを 100こに わけた 1つぶんが 1mL。とても 小{ちい}さな かさだよ。" },
+          dia("kasa-dl-ml", "1dLを 100こに わけた 1つぶん"),
+          { t: "key", text: "1dL = 100mL" },
         ],
         check: q("1dL は 何{なん}mL?", 100),
       },
       {
+        title: "1L = 1000mL",
+        body: [
+          { t: "say", who: "harasensei", text: "1Lは 1dLが 10こ。1dLは 100mL。だから 1Lは 100mLが 10こで 1000mL。" },
+          { t: "key", text: "1L = 1000mL" },
+          dia("kasa-mono", "ぎゅうにゅうパックや ペットボトル"),
+          { t: "say", who: "harasensei", text: "コップ 1ぱいは 2dLぐらい。Lでは 大{おお}きすぎて、mLでは 数{かず}が 大{おお}きく なるので、コップ 1ぱいぐらいを はかるのに dLが ちょうど いいんだ。" },
+        ],
+        check: ch("1Lと おなじ かさを 選{えら}ぼう", "1000mL", ["100mL", "1000mL", "10mL"], { hint: "1Lは 100mLが 10こ。100が 10こで いくつかな。" }),
+      },
+      {
         title: "かさを たす",
         body: [
+          { t: "say", who: "harasensei", text: "1L3dLは「1Lと 3dL」の こと。1Lと 3dLを あわせて 1L3dLと 書{か}く。" },
+          { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 10, text: "1L" }, { len: 3, text: "3dL" }] }], total: "1L3dL" } },
           { t: "say", who: "noppy", face: "think", text: "1L3dLの お茶{ちゃ}に、5dL たすと どれだけかな。" },
-          { t: "say", who: "harasensei", text: "Lは Lどうし、dLは dLどうし。3dL + 5dL = 8dL。だから 1L8dL。" },
+          { t: "say", who: "harasensei", text: "Lは Lと、dLは dLと たす。3dL + 5dL = 8dL。だから 1L8dL。" },
           { t: "key", text: "1L3dL + 5dL = 1L8dL" },
         ],
-        check: ch("2L4dL + 3dL = ?", "2L7dL", ["2L7dL", "5L4dL", "2L1dL"]),
+        check: ch("2L4dL + 3dL = ?", "2L7dL", ["5L4dL", "2L7dL", "2L1dL"], { hint: "L は そのまま。dLどうしを たそう: 4 + 3。" }),
+      },
+      {
+        title: "かさを ひく",
+        body: [
+          { t: "say", who: "harasensei", text: "1L - 3dL。1Lを 10dLに かえて から ひく。10dL - 3dL = 7dL。" },
+          { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 3, text: "3dL" }, { len: 7, text: "?", q: true }] }], total: "1L = 10dL" } },
+        ],
+        check: q("1L - 4dL は 何{なん}dL?", 6, { hint: "1Lを 10dLに かえて、10dL - 4dL。" }),
       },
     ],
     learn: [
       { t: "key", text: "かさの たんい: 1L = 10dL = 1000mL、1dL = 100mL。" },
-      { t: "p", text: "おなじ たんいどうしなら たしたり ひいたり できる。1L3dL + 5dL = 1L8dL。" },
+      { t: "p", text: "おなじ たんいと たしたり ひいたり できる。1L3dL + 5dL = 1L8dL。" },
       { t: "say", who: "hinopon", face: "happy", text: "おうちの ペットボトルの かさも 見{み}て みるぽん!" },
     ],
     practice: [
-      q("3L は 何{なん}dL?", 30), q("40dL は 何{なん}L?", 4), q("1L4dL は 何{なん}dL?", 14), q("2L は 何{なん}mL?", 2000), q("500mL + 500mL は 何{なん}L?", 1),
+      q("3L は 何{なん}dL?", 30), q("40dL は 何{なん}L?", 4), q("1L4dL は 何{なん}dL?", 14), q("2L は 何{なん}mL?", 2000),
+      q("500mLの ペットボトルが 2本{ほん}。あわせて 何{なん}L?", 1, { hint: "500mL + 500mL = 1000mL。1000mLは 何Lかな。" }),
       q("1L2dL + 6dL は 何{なん}dL?", 18), q("1L - 3dL は 何{なん}dL?", 7),
-      ch("水{みず}が 多{おお}い ほうを タッチしよう", "い", ["あ", "い"], { fig: { k: "cups", items: [{ label: "あ", level: 4 }, { label: "い", level: 7 }] } }),
+      q("コップに 2dLずつ 水{みず}を 入{い}れます。3ばいで 何{なん}dL?", 6, { hint: "2dL + 2dL + 2dL を けいさんしよう。" }),
+      ch("水{みず}が 多{おお}い ほうを タッチしよう", "い", ["い", "あ"], { fig: { k: "cups", items: [{ label: "い", level: 7 }, { label: "あ", level: 4 }] } }),
     ],
-    think: ["dLは、くらしの 中{なか}では あまり 見{み}ないね。なぜ 学{まな}ぶのかな。", "ペットボトルの かさを 見{み}て、どの たんいが よく つかわれて いるか しらべよう。"],
+    think: ["コップ 1ぱいの 水{みず}は、だいたい 何{なん}dLかな。", "ペットボトルの かさを 見{み}て、どの たんいが よく つかわれて いるか しらべよう。"],
     kurashi: "おうちの ペットボトルや ぎゅうにゅうパックに 書{か}いて ある かさ(mL・L)を さがして みよう。",
     home: "家庭の容器(牛乳パック1L、ペットボトル500mLなど)は、量の感覚を育てる最高の教材です。実際に水を移し替えて、1Lは500mLの2本分になることを確かめてみてください。",
     teach: {
@@ -514,42 +643,60 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-jikoku-to-jikan.webp", w: 1200, h: 896, alt: "朝、家を 出て 学校へ むかう 2年生" },
       { t: "say", who: "noppy", face: "think", text: "8時{じ}に 家{いえ}を 出{で}て、8時{じ}20分{ぷん}に 学校{がっこう}に ついたよ。家{いえ}から 学校{がっこう}まで、どのくらい かかったかな。" },
-      { t: "say", who: "harasensei", text: "とけいの 長{なが}い はりが どれだけ 動{うご}いたか、見{み}て みよう。" },
-      { t: "fig", fig: { k: "clock", h: 8, m: 20 } },
+      { t: "say", who: "harasensei", text: "8時{じ}と 8時{じ}20分{ぷん}の とけいを ならべて みるよ。長{なが}い はりが どれだけ 動{うご}いたか、見{み}て みよう。" },
+      { t: "fig", fig: { k: "clock", h: 8, m: 0 }, caption: "8時{じ}" },
+      { t: "fig", fig: { k: "clock", h: 8, m: 20 }, caption: "8時{じ}20分{ぷん}" },
     ],
     steps: [
       {
         title: "時{じ}こくと 時間{じかん}",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、8時{じ}、8時{じ}20分{ぷん}の ように、とけいの はりが さす ところを「時{じ}こく」と いう。8時{じ}から 8時{じ}20分{ぷん}までの 長{なが}さを「時間{じかん}」と いう。" },
+          { t: "say", who: "harasensei", text: "とけいの はりが さす ところを「時{じ}こく」と いう。8時{じ}や 8時{じ}20分{ぷん}は 時{じ}こく。" },
+          { t: "say", who: "harasensei", text: "8時{じ}から 8時{じ}20分{ぷん}までの あいだを「時間{じかん}」と いう。20分{ぷん}の 時間{じかん}だね。" },
+          dia("jikoku-2tokei", "時{じ}こくは 点{てん}、時間{じかん}は あいだ"),
         ],
-        check: q("8時{じ}から 8時{じ}20分{ぷん}までの 時間{じかん}は 何分{なんぷん}?", 20),
+        check: q("9時{じ}から 9時{じ}40分{ぷん}までの 時間{じかん}は 何分{なんぷん}?", 40, { fig: { k: "clock", h: 9, m: 40 }, hint: "9時{じ}ちょうどは、長{なが}い はりが 12。そこから 長{なが}い はりが どれだけ すすんだかを 見{み}よう。" }),
       },
       {
         title: "1時間{じかん} = 60分{ぷん}",
         body: [
-          { t: "say", who: "harasensei", text: "長{なが}い はりが 1まわり すると 60分{ぷん}。これを 1時間{じかん}と いう。" },
+          { t: "say", who: "harasensei", text: "長{なが}い はりが 12から ぐるっと 1まわりすると 60分{ぷん}。これを 1時間{じかん}と いう。" },
+          dia("jikoku-1mawari", "長{なが}い はりが 1まわり = 60分{ぷん} = 1時間{じかん}"),
           { t: "key", text: "1時間{じかん} = 60分{ぷん}" },
+          { t: "say", who: "harasensei", text: "1時間{じかん}10分{ぷん}は、60分{ぷん}と 10分{ぷん}を あわせて 70分{ぷん}。" },
+          { t: "eq", text: "1時間10分 = 60分 + 10分 = 70分" },
         ],
-        check: q("1時間{じかん}20分{ぷん}は 何分{なんぷん}?", 80),
+        check: q("1時間{じかん}20分{ぷん}は 何分{なんぷん}?", 80, { hint: "1時間{じかん}は 60分{ぷん}。そこに 20分{ぷん}を たすよ。" }),
+      },
+      {
+        title: "〜分{ふん}あとの 時{じ}こく",
+        body: [
+          { t: "say", who: "harasensei", text: "9時{じ}20分{ぷん}の 30分{ぷん}あとは、長{なが}い はりを 30分{ぷん} すすめて 9時{じ}50分{ぷん}。" },
+          dia("jikoku-ato-1", "長{なが}い はりを 30分{ぷん} すすめる"),
+          { t: "say", who: "harasensei", text: "3時{じ}50分{ぷん}の 20分{ぷん}あとは、50 + 20 = 70分{ぷん}。60分{ぷん}で 1時間{じかん}だから、4時{じ}10分{ぷん}。" },
+          dia("jikoku-ato-2", "12を すぎると、つぎの 時{じ}に なる"),
+        ],
+        check: ch("2時{じ}40分{ぷん}の 30分{ぷん}あとは?", "3時10分", ["2時70分", "3時10分", "3時40分"], { hint: "40分{ぷん} + 30分{ぷん} = 70分{ぷん}。70分{ぷん}は 1時間{じかん}10分{ぷん}。" }),
       },
       {
         title: "1日{にち} = 24時間{じかん}(午前{ごぜん}・午後{ごご})",
         body: [
-          { t: "say", who: "harasensei", text: "よるの 12時{じ}から ひるの 12時{じ}までを 午前{ごぜん}、ひるの 12時{じ}から よるの 12時{じ}までを 午後{ごご}と いう。みじかい はりは 1日{にち}に 2まわり する。" },
+          { t: "say", who: "harasensei", text: "よなかの 0時{じ}から ひるの 12時{じ}までを 午前{ごぜん}、ひるの 12時{じ}から よなかの 0時{じ}までを 午後{ごご}と いう。" },
+          dia("jikoku-obi", "午前{ごぜん} 12時間{じかん} + 午後{ごご} 12時間{じかん}"),
+          { t: "say", who: "harasensei", text: "みじかい はりは 1日{にち}に 2まわり する。12 + 12 だから、1日{にち}は 24時間{じかん}。" },
           { t: "key", text: "1日{にち} = 24時間{じかん}" },
         ],
-        check: q("午前{ごぜん}は 何時間{なんじかん}?", 12),
+        check: q("午前{ごぜん}と 午後{ごご}で 1日{にち}。1日{にち}は 何時間{なんじかん}?", 24, { hint: "午前{ごぜん}は 12時間{じかん}、午後{ごご}も 12時間{じかん}。あわせると?" }),
       },
     ],
     learn: [
-      { t: "key", text: "時{じ}こくは「いつ」、時間{じかん}は「どのくらいの 長{なが}さ」。1時間{じかん} = 60分{ぷん}、1日{にち} = 24時間{じかん}。" },
+      { t: "key", text: "時{じ}こくは「いつ」、時間{じかん}は「どのくらいの あいだ」。1時間{じかん} = 60分{ぷん}、1日{にち} = 24時間{じかん}。" },
       { t: "say", who: "hinopon", face: "happy", text: "「時{じ}こく」と「時間{じかん}」、もう まよわないぽん!" },
     ],
     practice: [
-      q("2時間{じかん}は 何分{なんぷん}?", 120), ch("90分{ぷん}と 同{おな}じ 時間{じかん}を 選{えら}ぼう", "1時間30分", ["1時間30分", "9時間", "1時間90分"]), q("9時{じ}から 9時{じ}40分{ぷん}までは 何分{なんぷん}?", 40), q("10時{じ}30分{ぷん}の 30分{ぷん}後{ご}は 何時{なんじ}?", 11),
-      ch("3時{じ}50分{ぷん}の 20分{ぷん}後{ご}は?", "4時10分", ["3時70分", "4時10分", "4時20分"], { hint: "50分{ぷん} + 20分{ぷん} = 70分{ぷん}。70分{ぷん}は 1時間{じかん}10分{ぷん}。" }),
-      ch("この とけいの 時{じ}こくを 選{えら}ぼう", "2時40分", ["2時40分", "8時10分", "3時40分"], { fig: { k: "clock", h: 2, m: 40 } }),
+      q("2時間{じかん}は 何分{なんぷん}?", 120, { hint: "1時間{じかん}は 60分{ぷん}。2時間{じかん}は その 2つぶん。" }), ch("90分{ぷん}と 同{おな}じ 時間{じかん}を 選{えら}ぼう", "1時間30分", ["9時間", "1時間30分", "1時間90分"], { hint: "60分{ぷん}で 1時間{じかん}。90分{ぷん}は 60分{ぷん}と のこり 何分{なんぷん}かな。" }), q("7時{じ}から 7時{じ}50分{ぷん}までは 何分{なんぷん}?", 50, { fig: { k: "clock", h: 7, m: 50 }, hint: "7時{じ}ちょうどは、長{なが}い はりが 12。そこから 長{なが}い はりが どれだけ すすんだかを 見{み}よう。" }), q("10時{じ}30分{ぷん}の 30分{ぷん}あとは 何時{なんじ}?", 11, { hint: "30分{ぷん}たつと、長{なが}い はりは 1まわりの はんぶん すすむよ。" }),
+      ch("5時{じ}40分{ぷん}の 30分{ぷん}あとは?", "6時10分", ["5時70分", "6時10分", "6時40分"], { hint: "40分{ぷん} + 30分{ぷん} = 70分{ぷん}。70分{ぷん}は 1時間{じかん}10分{ぷん}。" }),
+      ch("この とけいの 時{じ}こくを 選{えら}ぼう", "2時40分", ["8時10分", "2時40分", "3時40分"], { fig: { k: "clock", h: 2, m: 40 }, hint: "みじかい はりは まだ 3に ついて いないね。だから 2時{じ}。ながい はりが 8だから 40分{ぷん}。" }),
     ],
     think: ["「時{じ}こく」と「時間{じかん}」、どう ちがうかを じぶんの ことばで せつめいしよう。", "1日{にち}の 24時間{じかん}を、なにに どのくらい つかって いるか しらべて みよう。"],
     kurashi: "あさ おきてから 学校{がっこう}に つくまで、何分{なんぷん} かかって いるか はかって みよう。",
@@ -585,42 +732,62 @@ const units: Unit[] = [
     aim: "加法の結合法則や( )の使い方を知り、計算を工夫する。簡単な3位数の加減計算の仕方を知る。",
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-keisan-no-kufuu.webp", w: 1200, h: 896, alt: "おかしを 3つ 手に のせて 考える 2年生" },
-      { t: "say", who: "noppy", face: "think", text: "27 + 15 + 5 を 計算{けいさん}しよう。どこから たすと らくかな。" },
-      { t: "say", who: "harasensei", text: "ほうほう、たす じゅんばんを かえても いいんだ。どれと どれを 先{さき}に たすと、きりの いい 数{かず}に なるかな。" },
+      { t: "say", who: "noppy", face: "think", text: "おかしを 3つ 買{か}うよ。48円{えん}と 35円{えん}と 52円{えん}。ぜんぶで いくらかな。どこから たすと らくかな。" },
+      { t: "say", who: "harasensei", text: "たす じゅんばんを かえても いいんだ。0で おわる 数{かず}(20や 100)を「きりの いい 数{かず}」と いうよ。きりの いい 数{かず}を 見{み}つけて みよう。" },
     ],
     steps: [
       {
         title: "( )は 先{さき}に 計算{けいさん}",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、15 + 5 = 20 を 先{さき}に すると、27 + 20 = 47 で らく。先{さき}に 計算{けいさん}する ところは ( ) で かこむ。" },
+          { t: "say", who: "harasensei", text: "27 + 15 + 5 を 計算{けいさん}しよう。27 + 15 は くり上{あ}がりが あって むずかしい。15 + 5 = 20 なら 0が ついて たしやすい。" },
+          { t: "say", who: "harasensei", text: "先{さき}に 計算{けいさん}する ところを ( ) で かこむ。( ) は「かっこ」と よむよ。" },
           { t: "eq", text: "27 + (15 + 5) = 27 + 20 = 47" },
         ],
-        check: q("38 + (16 + 4) =", 58),
+        check: q("38 + (16 + 4) =", 58, { hint: "( ) の 中{なか}の 16 + 4 = 20 を 先{さき}に 計算{けいさん}しよう。" }),
       },
       {
         title: "たす じゅんばんを かえても おなじ",
         body: [
-          { t: "say", who: "harasensei", text: "3つの 数{かず}を たす ときは、どこから たしても こたえは おなじ。きりの よい 数{かず}を つくると らく。" },
+          { t: "say", who: "harasensei", text: "26 + 18 + 4 を、2とおりで 計算{けいさん}して くらべよう。" },
+          { t: "eq", text: "(26 + 18) + 4 = 44 + 4 = 48" },
+          { t: "eq", text: "26 + (18 + 4) = 26 + 22 = 48" },
+          { t: "say", who: "harasensei", text: "どちらも 48。( ) で かこむ ところを かえても、こたえは おなじ。" },
+          { t: "say", who: "harasensei", text: "おみせの 48円{えん}と 35円{えん}と 52円{えん}も、48 + 52 = 100 を 先{さき}に すると 35 + 100 = 135円{えん}。ちょうど 100に なる 2つを さがすと らくだね。" },
         ],
-        check: q("26 + 18 + 4 =", 48, { hint: "26 + 4 = 30 を 先{さき}に たそう。" }),
+        check: q("17 + 25 + 3 =", 45, { hint: "17 + 3 = 20 を 先{さき}に たそう。20 + 25 を けいさん。" }),
       },
       {
-        title: "百{ひゃく}を こえる たし算{ざん}・ひき算{ざん}",
+        title: "10の まとまりで 考{かんが}える",
         body: [
-          { t: "say", who: "harasensei", text: "70 + 50 は、10が 7こと 5こで 10が 12こ。120。" },
-          { t: "eq", text: "130 - 50 → 10が 13こ から 5こ とって 8こ → 80" },
+          { t: "say", who: "harasensei", text: "百{ひゃく}を こえる 計算{けいさん}も、10の まとまりで 考{かんが}えると くふうできる。70 + 50 を 見{み}よう。" },
+          { t: "fig", fig: { k: "groups", parts: [7, 5] }, caption: "●1つが 10。10が 7こと 5こで 12こ → 120" },
+          { t: "say", who: "harasensei", text: "ひき算{ざん}も おなじ。130 - 50 は 10が 13こから 5こ とって 8こ。だから 80。" },
+          { t: "fig", fig: { k: "take", n: 13, minus: 5 }, caption: "●1つが 10。13こから 5こ とって 8こ → 80" },
         ],
-        check: q("140 - 60 =", 80),
+        check: q("140 - 60 =", 80, { hint: "140は 10が 14こ。60は 10が 6こ。14 - 6 は?" }),
+      },
+      {
+        title: "100の まとまりで 考{かんが}える",
+        body: [
+          { t: "say", who: "harasensei", text: "700 - 200 は、100が 7こから 2こ とって 5こ。だから 500。" },
+          { t: "fig", fig: { k: "take", n: 7, minus: 2 }, caption: "●1つが 100。7こから 2こ とって 5こ → 500" },
+          { t: "say", who: "harasensei", text: "350 + 30 は 10が 35こと 3こで 38こ。だから 380。" },
+        ],
+        check: q("600 - 300 =", 300, { hint: "600は 100が 6こ、300は 100が 3こ。6 - 3 は?" }),
       },
     ],
     learn: [
-      { t: "key", text: "( )の 中{なか}を 先{さき}に 計算{けいさん}する。たし算{ざん}は じゅんばんを かえても、まとめる ところを かえても こたえは おなじ。" },
+      { t: "key", text: "( )の 中{なか}を 先{さき}に 計算{けいさん}する。たし算{ざん}は じゅんばんを かえても、( ) で かこむ ところを かえても こたえは おなじ。" },
+      { t: "key", text: "10や 100の まとまりで 考{かんが}えると、大{おお}きな 数{かず}の 計算{けいさん}も らくに できる。" },
       { t: "say", who: "hinopon", face: "happy", text: "くふうすると、計算{けいさん}が らくに なるぽん!" },
     ],
     practice: [
-      q("17 + (9 + 1) =", 27), q("45 + 28 + 2 =", 75), q("6 + 39 + 4 =", 49), q("90 + 60 =", 150), q("160 - 80 =", 80),
-      q("350 + 30 =", 380), q("700 - 200 =", 500),
-      q("赤{あか}い 花{はな}が 28本{ぽん}、白{しろ}い 花{はな}が 15本{ほん}、黄色{きいろ}い 花{はな}が 5本{ほん}。ぜんぶで 何本{なんぼん}?", 48, { hint: "15 + 5 を 先{さき}に たすと らくだよ。" }),
+      q("17 + (9 + 1) =", 27, { fig: { k: "tape", rows: [{ parts: [{ len: 17, text: "17" }, { len: 9, text: "9" }, { len: 1, text: "1" }] }], total: "?" }, hint: "( ) の 中{なか}の 9 + 1 = 10 を 先{さき}に 計算{けいさん}しよう。" }),
+      q("45 + 28 + 2 =", 75, { fig: { k: "tape", rows: [{ parts: [{ len: 45, text: "45" }, { len: 28, text: "28" }, { len: 2, text: "2" }] }], total: "?" }, hint: "28 + 2 = 30 を 先{さき}に たそう。" }),
+      q("6 + 39 + 4 =", 49, { fig: { k: "tape", rows: [{ parts: [{ len: 6, text: "6" }, { len: 39, text: "39" }, { len: 4, text: "4" }] }], total: "?" }, hint: "6 + 4 = 10 を 先{さき}に たそう。" }),
+      q("90 + 60 =", 150, { hint: "10の まとまりで 考{かんが}えよう。90は 10が 9こ、60は 10が 6こ。" }), q("160 - 80 =", 80, { hint: "10の まとまりで 考{かんが}えよう。160は 10が 16こ、80は 10が 8こ。" }),
+      q("350 + 30 =", 380, { hint: "350は 10が 35こ。30は 10が 3こ。あわせて 10が 38こ。" }), q("700 - 200 =", 500, { hint: "100の まとまりで 考{かんが}えよう。700は 100が 7こ、200は 100が 2こ。" }),
+      q("赤{あか}い 花{はな}が 28本{ほん}、白{しろ}い 花{はな}が 15本{ほん}、黄色{きいろ}い 花{はな}が 5本{ほん}。ぜんぶで 何本{なんぼん}?", 48, { hint: "15 + 5 = 20 を 先{さき}に たすと らくだよ。" }),
     ],
     think: ["なぜ ( ) が ひつようなのかな。( ) が ないと どう こまる?", "じぶんで「くふうすると らくに なる 計算{けいさん}」を つくって みよう。"],
     home: "計算の工夫は「楽をするための知恵」です。お店で3つの値段を合計するとき、ちょうどの数になる組み合わせを先に探す習慣は、暗算力と数の感覚を育てます。",
@@ -654,41 +821,43 @@ const units: Unit[] = [
       {
         title: "直線{ちょくせん}",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、ものさしを つかって ひいた、まっすぐな 線{せん}を「直線{ちょくせん}」と いう。" },
-          { t: "say", who: "harasensei", text: "ものさしを 手{て}で しっかり おさえて、点{てん}から 点{てん}まで ひこう。" },
+          { t: "say", who: "harasensei", text: "ものさしを 手{て}で しっかり おさえて、点{てん}から 点{てん}まで まっすぐな 線{せん}を ひく。この まっすぐな 線{せん}を「直線{ちょくせん}」と いう。" },
+          dia("sk-chokusen", "ものさしで ひいた 線{せん}が 直線{ちょくせん}"),
         ],
-        check: ch("まっすぐな 線{せん}を なんと いう?", "直線", ["直線", "まる", "かど"]),
+        check: ch("まっすぐな 線{せん}を なんと いう?", "ちょくせん", ["まる", "ちょくせん", "かど"], { hint: "ものさしで ひいた、まがって いない 線{せん}の 名前{なまえ}だよ。" }),
       },
       {
         title: "三角形{さんかくけい}と 四角形{しかくけい}",
         body: [
           { t: "say", who: "harasensei", text: "3本{ぼん}の 直線{ちょくせん}で かこまれた 形{かたち}を 三角形{さんかくけい}、4本{ほん}の 直線{ちょくせん}で かこまれた 形{かたち}を 四角形{しかくけい}と いう。" },
+          dia("sk-kakomu", "すきまが あると、かこまれて いないので 三角形{さんかくけい}では ない"),
         ],
-        check: ch("三角形{さんかくけい}を タッチしよう", "三角形", ["三角形", "四角形", "円"], { fig: { k: "shapes", items: ["shikaku", "sankaku", "en"] } }),
+        check: ch("三角形{さんかくけい}を タッチしよう", "三角形", ["四角形", "三角形", "円"], { fig: { k: "shapes", items: ["shikaku", "sankaku", "en"] }, hint: "3本{ぼん}の 直線{ちょくせん}で かこまれた 形{かたち}は どれかな。" }),
       },
       {
         title: "へんと ちょう点{てん}",
         body: [
           { t: "say", who: "harasensei", text: "まわりの 直線{ちょくせん}を「へん」、かどの 点{てん}を「ちょう点{てん}」と いう。" },
-          { t: "fig", fig: { k: "shapes", items: ["shikaku"] } },
+          dia("sk-hen-ten", "赤{あか}い 線{せん}が へん、黄色{きいろ}い 点{てん}が ちょう点{てん}"),
         ],
-        check: q("四角形{しかくけい}の ちょう点{てん}は いくつ?", 4, { fig: { k: "shapes", items: ["shikaku"] }, hint: "かどを かぞえよう。" }),
+        check: q("三角形{さんかくけい}の ちょう点{てん}は いくつ?", 3, { fig: { k: "shapes", items: ["sankaku"] }, hint: "かどの 点{てん}を 1つずつ かぞえよう。" }),
       },
       {
         title: "直角{ちょっかく}",
         body: [
-          { t: "say", who: "harasensei", text: "紙{かみ}を 2回{かい} おって できる かどの 形{かたち}を「直角{ちょっかく}」と いう。" },
-          { t: "fig", fig: { k: "angle", deg: 90 } },
+          { t: "say", who: "harasensei", text: "紙{かみ}を はんぶんに おって、おった 線{せん}を ぴったり かさねて もう 1回{かい} おる。できた かどの 形{かたち}を「直角{ちょっかく}」と いう。" },
+          dia("sk-orikata", "紙{かみ}を 2回{かい} おって 直角{ちょっかく}を つくる"),
+          { t: "fig", fig: { k: "angle", deg: 90 }, caption: "直角{ちょっかく}(赤{あか}い しるしの かど)" },
         ],
-        check: ch("紙{かみ}を 2回{かい} おって できる かどの 形{かたち}を なんと いう?", "直角", ["直角", "ちょう点", "へん"]),
+        check: ch("紙{かみ}を 2回{かい} おって できる かどの 形{かたち}を なんと いう?", "ちょっかく", ["ちょうてん", "ちょっかく", "へん"], { hint: "2回{かい} おると、紙{かみ}の かどは ぴったり 四角{しかく}の かどの 形{かたち}に なるよ。" }),
       },
       {
         title: "長方形{ちょうほうけい}",
         body: [
           { t: "say", who: "harasensei", text: "4つの かどが ぜんぶ 直角{ちょっかく}の 四角形{しかくけい}を「長方形{ちょうほうけい}」と いう。" },
-          { t: "fig", fig: { k: "shapes", items: ["chouhoukei"] } },
+          dia("sk-chokaku-chou", "4つの かどが ぜんぶ 直角{ちょっかく}"),
         ],
-        check: ch("長方形{ちょうほうけい}を タッチしよう", "長方形", ["四角形", "長方形"], { fig: { k: "shapes", items: ["shikaku", "chouhoukei"] }, hint: "紙{かみ}を 2回{かい} おって つくった 直角{ちょっかく}を、かどに あてて みよう。4つ ぜんぶ 直角{ちょっかく}かな。" }),
+        check: ch("長方形{ちょうほうけい}を タッチしよう", "長方形", ["長方形", "四角形"], { fig: { k: "shapes", items: ["chouhoukei", "shikaku"] }, hint: "紙{かみ}を 2回{かい} おって つくった 直角{ちょっかく}を、かどに あてて みよう。4つ ぜんぶ 直角{ちょっかく}かな。" }),
       },
       {
         title: "正方形{せいほうけい}",
@@ -696,37 +865,42 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "長方形{ちょうほうけい}の なかで、4つの へんの 長{なが}さが ぜんぶ おなじ ものを「正方形{せいほうけい}」と いう。" },
           { t: "fig", fig: { k: "shapes", items: ["seihoukei"] } },
         ],
-        check: ch("正方形{せいほうけい}を タッチしよう", "正方形", ["長方形", "正方形"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei"] } }),
+        check: ch("正方形{せいほうけい}を タッチしよう", "正方形", ["正方形", "長方形"], { fig: { k: "shapes", items: ["seihoukei", "chouhoukei"] }, hint: "4つの へんの 長{なが}さが ぜんぶ おなじ 形{かたち}は どれかな。" }),
       },
       {
         title: "直角{ちょっかく}三角形{さんかくけい}",
         body: [
           { t: "say", who: "harasensei", text: "直角{ちょっかく}の かどが ある 三角形{さんかくけい}を「直角{ちょっかく}三角形{さんかくけい}」と いう。" },
-          { t: "fig", fig: { k: "shapes", items: ["chokaku-sankaku"] } },
+          dia("sk-chokaku-san", "かどの 1つが 直角{ちょっかく}の 三角形{さんかくけい}"),
         ],
-        check: ch("直角{ちょっかく}三角形{さんかくけい}を タッチしよう", "直角三角形", ["三角形", "直角三角形"], { fig: { k: "shapes", items: ["sankaku", "chokaku-sankaku"] } }),
+        check: ch("直角{ちょっかく}三角形{さんかくけい}を タッチしよう", "直角三角形", ["直角三角形", "三角形"], { fig: { k: "shapes", items: ["chokaku-sankaku", "sankaku"] }, hint: "かどに 直角{ちょっかく}の ある 三角形{さんかくけい}は どれかな。" }),
+      },
+      {
+        title: "まちで 形{かたち}を さがそう",
+        body: [
+          { t: "say", who: "harasensei", text: "まちの 絵{え}の 中{なか}の 三角{さんかく}や 四角{しかく}の 形{かたち}を、ゆびで タッチして さがそう。" },
+          { t: "sagasu", src: "/manabi/zukan/sansu2-sankaku-shikaku-sagasu.webp", w: 1200, h: 896, alt: "三角{さんかく}や 四角{しかく}の 形{かたち}が かくれた 町{まち}の 絵{え}", items: [
+            { name: "三角{さんかく}の やね", x: 31, y: 10, w: 22, h: 10, q: "三角{さんかく}の 形{かたち}の やねは どこかな。" },
+            { name: "三角{さんかく}の はたかざり", x: 75, y: 22, w: 30, h: 12, q: "三角{さんかく}の はたが ならんだ かざりは どこかな。" },
+            { name: "三角{さんかく}の コーン", x: 17, y: 80, w: 8, h: 14, q: "道{みち}に おいて ある、三角{さんかく}の コーンは どこかな。" },
+            { name: "四角{しかく}い かんばん", x: 37, y: 66, w: 14, h: 18, q: "四角{しかく}い かんばんは どこかな。" },
+            { name: "三角{さんかく}の おにぎり", x: 68, y: 68, w: 7, h: 7, q: "三角{さんかく}の おにぎりは どこかな。" },
+          ] },
+        ],
       },
     ],
     learn: [
       { t: "key", text: "三角形{さんかくけい}: へん 3本{ぼん}・ちょう点{てん} 3つ。四角形{しかくけい}: へん 4本{ほん}・ちょう点{てん} 4つ。" },
-      { t: "key", text: "長方形{ちょうほうけい}: かどが ぜんぶ 直角{ちょっかく}。正方形{せいほうけい}: かどが ぜんぶ 直角{ちょっかく}で、へんの 長{なが}さが ぜんぶ おなじ。" },
-      { t: "say", who: "hinopon", face: "happy", text: "まわりの 形{かたち}を「へん」と「かど」で 見{み}て みるぽん!" },
-      { t: "say", who: "harasensei", text: "町{まち}の 中{なか}にも、三角{さんかく}や 四角{しかく}が かくれて いるよ。さがして みよう。" },
-      { t: "sagasu", src: "/manabi/zukan/sansu2-sankaku-shikaku-sagasu.webp", w: 1200, h: 896, alt: "三角{さんかく}や 四角{しかく}の 形{かたち}が かくれた 町{まち}の 絵{え}", items: [
-        { name: "三角{さんかく}の やね", x: 31, y: 10, w: 22, h: 10, q: "三角{さんかく}の 形{かたち}の やねは どこかな。" },
-        { name: "三角{さんかく}の はたかざり", x: 75, y: 22, w: 30, h: 12, q: "三角{さんかく}の はたが ならんだ かざりは どこかな。" },
-        { name: "三角{さんかく}の コーン", x: 17, y: 80, w: 8, h: 14, q: "道{みち}に おいて ある、三角{さんかく}の コーンは どこかな。" },
-        { name: "四角{しかく}い かんばん", x: 37, y: 66, w: 14, h: 18, q: "四角{しかく}い かんばんは どこかな。" },
-        { name: "三角{さんかく}の おにぎり", x: 68, y: 68, w: 7, h: 7, q: "三角{さんかく}の おにぎりは どこかな。" },
-      ] },
+      { t: "key", text: "長方形{ちょうほうけい}: かどが ぜんぶ 直角{ちょっかく}。正方形{せいほうけい}: かどが ぜんぶ 直角{ちょっかく}で、へんの 長{なが}さが ぜんぶ おなじ。直角{ちょっかく}三角形{さんかくけい}: かどの 1つが 直角{ちょっかく}の 三角形{さんかくけい}。" },
+      { t: "say", who: "hinopon", face: "happy", text: "まわりの 形{かたち}を「へん」と「ちょう点{てん}」で 見{み}て みるぽん!" },
     ],
     practice: [
-      q("三角形{さんかくけい}の へんは 何本{なんぼん}?", 3, { fig: { k: "shapes", items: ["sankaku"] } }),
-      ch("長方形{ちょうほうけい}を タッチしよう", "長方形", ["正方形", "長方形", "四角形"], { fig: { k: "shapes", items: ["seihoukei", "chouhoukei", "shikaku"] } }),
-      ch("直角{ちょっかく}三角形{さんかくけい}を タッチしよう", "直角三角形", ["三角形", "直角三角形"], { fig: { k: "shapes", items: ["sankaku", "chokaku-sankaku"] } }),
-      ch("正方形{せいほうけい}は 長方形{ちょうほうけい}の なかま?", "なかま", ["なかま", "なかまでは ない"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei"] }, why: "正方形{せいほうけい}も 4つの かどが ぜんぶ 直角{ちょっかく}なので、長方形{ちょうほうけい}の なかま。" }),
-      q("長方形{ちょうほうけい}の 直角{ちょっかく}は いくつ?", 4, { fig: { k: "shapes", items: ["chouhoukei"] } }),
-      ch("円{えん}は 三角形{さんかくけい}・四角形{しかくけい}の なかま?", "どちらでも ない", ["三角形", "四角形", "どちらでも ない"], { fig: { k: "shapes", items: ["sankaku", "shikaku", "en"] }, why: "円{えん}は 直線{ちょくせん}で かこまれて いないので、どちらでも ない。" }),
+      q("三角形{さんかくけい}の へんは 何本{なんぼん}?", 3, { fig: { k: "shapes", items: ["sankaku"] }, hint: "まわりの 直線{ちょくせん}を 1本{ぽん}ずつ かぞえよう。" }),
+      ch("長方形{ちょうほうけい}を タッチしよう", "長方形", ["正方形", "長方形", "四角形"], { fig: { k: "shapes", items: ["seihoukei", "chouhoukei", "shikaku"] }, hint: "4つの かどが ぜんぶ 直角{ちょっかく}で、へんの 長{なが}さが ちがう 形{かたち}だよ。" }),
+      ch("直角{ちょっかく}三角形{さんかくけい}を タッチしよう", "直角三角形", ["直角三角形", "三角形"], { fig: { k: "shapes", items: ["chokaku-sankaku", "sankaku"] }, hint: "かどに 直角{ちょっかく}が ある 三角形{さんかくけい}は どれかな。" }),
+      ch("正方形{せいほうけい}は 長方形{ちょうほうけい}の なかま?", "なかま", ["なかまでは ない", "なかま"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei"] }, hint: "長方形{ちょうほうけい}は 4つの かどが ぜんぶ 直角{ちょっかく}。正方形{せいほうけい}の かどは どうかな。", why: "正方形{せいほうけい}も 4つの かどが ぜんぶ 直角{ちょっかく}なので、長方形{ちょうほうけい}の なかま。" }),
+      q("長方形{ちょうほうけい}の 直角{ちょっかく}は いくつ?", 4, { fig: { k: "shapes", items: ["chouhoukei"] }, hint: "長方形{ちょうほうけい}の かどを 1つずつ かぞえよう。" }),
+      ch("まるい 形{かたち}は 三角形{さんかくけい}・四角形{しかくけい}の なかま?", "どちらでも ない", ["さんかくけい", "どちらでも ない", "しかくけい"], { fig: { k: "shapes", items: ["sankaku", "shikaku", "en"] }, hint: "まるい 形{かたち}の まわりは、まっすぐかな、まがって いるかな。", why: "まるい 形{かたち}は 直線{ちょくせん}で かこまれて いないので、どちらでも ない。" }),
     ],
     think: ["正方形{せいほうけい}は 長方形{ちょうほうけい}と いえるかな。長方形{ちょうほうけい}は 正方形{せいほうけい}と いえるかな。", "まわりで 直角{ちょっかく}を さがして みよう。なぜ 直角{ちょっかく}が 多{おお}いのかな。"],
     kurashi: "家{いえ}の 中{なか}で 長方形{ちょうほうけい}・正方形{せいほうけい}・直角{ちょっかく}三角形{さんかくけい}の 形{かたち}を さがして みよう(本{ほん}・タイル・三角{さんかく}じょうぎ など)。",
@@ -751,57 +925,76 @@ const units: Unit[] = [
     term: 2,
     hours: 16,
     cs: ["A3a", "A3b", "A3c", "A3d", "W1"],
-    aim: "同じ数のいくつ分を求める場面から乗法の意味を理解し、式に表す。2・5・3・4の段の九九を構成し、確実に唱えられるようにする。",
+    aim: "同じ数のいくつ分を数える場面から乗法の意味を理解し、式に表す。2・5・3・4の段の九九を構成し、確実に唱えられるようにする。",
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-kakezan-1.webp", w: 1200, h: 896, alt: "りんごが 同じ 数ずつ 入った かごが ならんで いる" },
       { t: "say", who: "noppy", face: "think", text: "1さらに りんごが 3こずつ。さらが 4まい。りんごは ぜんぶで いくつかな。" },
-      { t: "say", who: "harasensei", text: "1こずつ 数{かぞ}えても いいけど、もっと はやい 数{かぞ}え方{かた}が あるよ。さらごとに 見{み}て みよう。" },
+      { t: "say", who: "harasensei", text: "1こずつ 数{かぞ}えても いいけど、さらごとに 見{み}て みよう。" },
       { t: "fig", fig: { k: "groups", parts: [3, 3, 3, 3], icons: ["apple"], plate: true }, caption: "1さらに 3こずつ、4さらぶん" },
     ],
     steps: [
       {
-        title: "りんごを ●に して ならべる",
+        title: "同{おな}じ 数{かず}ずつ",
         body: [
-          { t: "say", who: "harasensei", text: "りんご 1こを ● 1こに かえて、1さらぶんを 1れつに ならべると、下{した}の 図{ず}に なるよ。" },
-          { t: "say", who: "harasensei", text: "+ と − で、1さらの 数{かず}や さらの 数{かず}を かえて みよう。" },
+          { t: "say", who: "harasensei", text: "1さらに 3こずつ、4さらぶん。たし算{ざん}で 書{か}くと 3 + 3 + 3 + 3 = 12。" },
+          { t: "say", who: "harasensei", text: "3こずつが 4つ あると、ぜんぶで 12こ。" },
+        ],
+        check: q("1さらに 3こずつ、4さらぶん。ぜんぶで いくつ?", 12, { fig: { k: "groups", parts: [3, 3, 3, 3], icons: ["apple"], plate: true }, hint: "1さらに 3こ。さらごとに 3、6、9、12と かぞえよう。" }),
+      },
+      {
+        title: "かけ算{ざん}の しき",
+        body: [
+          { t: "say", who: "harasensei", text: "同{おな}じ 数{かず}ずつ ある ときは、かけ算{ざん}で 書{か}ける。3 + 3 + 3 + 3 は「3の 4つぶん」で、3 × 4 と 書{か}く。" },
+          { t: "eq", text: "3 × 4 = 12" },
+          { t: "say", who: "harasensei", text: "×の 前{まえ}は「1つぶんの 数{かず}」、うしろは「いくつぶん」。" },
+          { t: "say", who: "harasensei", text: "りんごを ● に かえて ならべたよ。+ と − で 1つぶんの 数{かず}や いくつぶんを かえて みよう。" },
           { t: "play", w: { k: "array", a: 3, b: 4 } },
         ],
-        check: q("1さらに 3こずつ、4さらぶん。ぜんぶで いくつ?", 12, { fig: { k: "array", rows: 4, cols: 3 }, hint: "1れつに 3こずつ、4れつ。じゅんに かぞえよう。" }),
+        check: q("2こずつ 5さらぶん。しきは 2 × 5。こたえは?", 10, { fig: { k: "array", rows: 5, cols: 2 }, hint: "2が 5つ。2、4、6、8、10と かぞえよう。" }),
       },
       {
-        title: "「〜ずつ」の「いくつぶん」",
+        title: "たし算{ざん}と おなじ",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、1さらに 3こずつ、4さらぶん。3の 4つぶんを、3 × 4 と 書{か}く。" },
-          { t: "eq", text: "3 × 4 = 12" },
-          { t: "p", text: "×の 前{まえ}は「1つぶんの 数{かず}」、うしろは「いくつぶん」。" },
-        ],
-        check: q("2こずつ 5さらぶん。しきは 2 × 5。こたえは?", 10, { fig: { k: "array", rows: 5, cols: 2 } }),
-      },
-      {
-        title: "たし算{ざん}で たしかめる",
-        body: [
-          { t: "say", who: "harasensei", text: "3 × 4 は、3 + 3 + 3 + 3 と おなじ。" },
+          { t: "say", who: "harasensei", text: "3 × 4 は、3 + 3 + 3 + 3 と おなじ。かけ算{ざん}は、同{おな}じ 数{かず}の たし算{ざん}を みじかく 書{か}いた しき。" },
         ],
         check: q("5 × 3 =", 15, { fig: { k: "array", rows: 3, cols: 5 }, hint: "5 + 5 + 5 を 計算{けいさん}しよう。" }),
       },
       {
         title: "いくつぶんが 1 ふえると",
         body: [
-          { t: "say", who: "harasensei", text: "4 × 3 = 12。4 × 4 は、それより 4 ふえて 16。いくつぶんが 1 ふえると、こたえは 1つぶんの 数{かず}だけ ふえる。" },
+          { t: "say", who: "harasensei", text: "4 × 3 = 12。白{しろ}い ●を 1れつ たすと 4 × 4。4 ふえて 16。" },
           { t: "fig", fig: { k: "array", rows: 4, cols: 4, mark: 3 }, caption: "4 × 3 に 1れつ たすと 4 × 4" },
+          { t: "say", who: "harasensei", text: "いくつぶんが 1 ふえると、こたえは 1つぶんの 数{かず}だけ ふえる。" },
         ],
-        check: q("4 × 6 = 24。では 4 × 7 =", 28),
+        check: q("4 × 6 = 24。では 4 × 7 =", 28, { hint: "4 × 6 に、4を 1つ たそう。" }),
+      },
+      {
+        title: "2のだんと 5のだん",
+        body: [
+          { t: "say", who: "harasensei", text: "かけられる 数{かず}が 2の 九九{くく}を「2のだん」と いう。九九{くく}は、1けたの かけ算{ざん}を ならべた もの。" },
+          dia("kuku-2", "2のだん。1つ ふえるごとに 2ずつ ふえる"),
+          dia("kuku-5", "5のだん。1つ ふえるごとに 5ずつ ふえる"),
+        ],
+        check: q("5のだんは、1れつ ふえると いくつ ふえる?", 5, { hint: "5のだんの 図{ず}で、となりどうしの 数{かず}の ちがいを 見{み}よう。" }),
+      },
+      {
+        title: "3のだんと 4のだん",
+        body: [
+          { t: "say", who: "harasensei", text: "3のだんは 3ずつ、4のだんは 4ずつ ふえるよ。" },
+          dia("kuku-3", "3のだん"),
+          dia("kuku-4", "4のだん"),
+        ],
+        check: q("3 × 5 = 15。では 3 × 6 =", 18, { hint: "3 × 5 に、3を 1つ たそう。" }),
       },
     ],
     learn: [
       { t: "key", text: "1つぶんの 数{かず} × いくつぶん = ぜんぶの 数{かず}" },
       { t: "key", text: "いくつぶんが 1 ふえると、こたえは 1つぶんの 数{かず}だけ ふえる。" },
-      { t: "p", text: "2のだん: 2、4、6、8、10、12、14、16、18。5のだん: 5、10、15、20、25、30、35、40、45。" },
       { t: "say", who: "hinopon", face: "happy", text: "九九{くく}は「同{おな}じ 数{かず}ずつ」が「いくつぶん」かを あらわすよ。いみが わかれば わすれても つくれるぽん!" },
     ],
     practice: [mul(2, 3, true), mul(5, 4, true), mul(3, 6), mul(4, 5), mul(2, 8), mul(5, 7), mul(3, 9), mul(4, 8),
-      q("1はこに ケーキが 4こずつ。6はこでは 何{なん}こ?", 24, { help: { k: "array", rows: 6, cols: 4 } }),
-      ch("「5人{にん}に 3こずつ」の しきを 選{えら}ぼう", "3 × 5", ["3 × 5", "5 × 3", "5 + 3"], { why: "1つぶん(1人{ひとり}ぶん)が 3こ、いくつぶんが 5人{にん}なので 3 × 5。" }),
+      q("1はこに ケーキが 4こずつ。6はこでは 何{なん}こ?", 24, { help: { k: "array", rows: 6, cols: 4 }, hint: "4が 6つ。4 × 6 を 計算{けいさん}しよう。" }),
+      ch("「5人{にん}に 3こずつ」の しきを 選{えら}ぼう", "3 × 5", ["5 × 3", "3 × 5", "5 + 3"], { hint: "1人{ひとり}ぶんの 3こが 1つぶん。1つぶんの 数{かず}を 先{さき}に 書{か}くよ。", why: "1つぶん(1人{ひとり}ぶん)が 3こ、いくつぶんが 5人{にん}なので 3 × 5。" }),
     ],
     think: ["かけ算{ざん}を つかうと、たし算{ざん}より どんな ところが べんり?", "身{み}の まわりで「〜ずつ」の ものを さがして、かけ算{ざん}の しきに しよう。"],
     kurashi: "たまごの パックや、くつの 数{かず}など、おなじ 数{かず}ずつ ならんで いる ものを かけ算{ざん}で かぞえて みよう。",
@@ -830,53 +1023,94 @@ const units: Unit[] = [
     aim: "6・7・8・9・1の段の九九を、乗法のきまり(交換法則、分配のきまり)を使って構成し、確実に唱えられるようにする。",
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-kakezan-2.webp", w: 1200, h: 896, alt: "6こ 入りの たまごパックが いくつか ある" },
-      { t: "say", who: "noppy", face: "think", text: "6のだんを、まだ 知{し}らない ときは どう やって もとめる?" },
-      { t: "say", who: "harasensei", text: "ほうほう、知{し}って いる だんを 使{つか}えば もとめられるよ。●の ならびを 動{うご}かして ためして みよう。" },
-      { t: "play", w: { k: "array", a: 6, b: 4 } },
+      { t: "say", who: "noppy", face: "think", text: "6こ入{い}りの たまごパックが 7つ。たまごは ぜんぶで いくつかな。" },
+      { t: "say", who: "harasensei", text: "6の 7つぶんは 6 × 7。これから 6のだんから 9のだんまで 作{つく}って みよう。6 × 7 は 42になるよ。" },
     ],
     steps: [
       {
-        title: "かけ算{ざん}の きまりを つかう",
+        title: "6のだん",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、6 × 4 の 図{ず}を まわして よこに すると、4 × 6 の 図{ず}に なる。こたえも おなじ 24。" },
-          { t: "key", text: "×の 前{まえ}と うしろの 数{かず}を 入{い}れかえても、こたえは おなじ。" },
+          { t: "say", who: "harasensei", text: "6のだんは 6ずつ ふえる。1つぶん ふえるごとに 6を たして つくれるよ。" },
+          dia("kuku-6", "6のだん"),
         ],
-        check: q("7 × 3 は 3 × 7 と おなじ。こたえは?", 21),
+        check: q("6 × 4 = 24。では 6 × 5 =", 30, { hint: "6 × 4 に、6を 1つ たそう。" }),
       },
       {
-        title: "わけて 考{かんが}える",
+        title: "7のだん",
         body: [
-          { t: "say", who: "harasensei", text: "7 × 6 は、5 × 6 と 2 × 6 に わけて、30 + 12 = 42。" },
-          { t: "fig", fig: { k: "array", rows: 6, cols: 7 } },
+          { t: "say", who: "harasensei", text: "7のだんは 7ずつ ふえる。" },
+          dia("kuku-7", "7のだん"),
         ],
-        check: q("8 × 6 = 5 × 6 + 3 × 6。こたえは?", 48),
+        check: q("7 × 5 = 35。では 7 × 6 =", 42, { hint: "7 × 5 に、7を 1つ たそう。" }),
+      },
+      {
+        title: "8のだん",
+        body: [
+          { t: "say", who: "harasensei", text: "8のだんは 8ずつ ふえる。" },
+          dia("kuku-8", "8のだん"),
+        ],
+        check: q("8 × 3 = 24。では 8 × 4 =", 32, { hint: "8 × 3 に、8を 1つ たそう。" }),
+      },
+      {
+        title: "9のだん",
+        body: [
+          { t: "say", who: "harasensei", text: "9のだんは 9ずつ ふえる。" },
+          dia("kuku-9", "9のだん"),
+        ],
+        check: q("9 × 6 = 54。では 9 × 7 =", 63, { hint: "9 × 6 に、9を 1つ たそう。" }),
       },
       {
         title: "1のだん",
         body: [
-          { t: "say", who: "harasensei", text: "1 × 5 は 1の 5つぶんで 5。" },
+          { t: "say", who: "harasensei", text: "1つぶんが 1の ときは、いくつぶんの 数{かず}が そのまま こたえ。1 × 5 は 1の 5つぶんで 5。" },
+          { t: "fig", fig: { k: "groups", parts: [1, 1, 1, 1, 1], plate: true } },
+          dia("kuku-1", "1のだん"),
         ],
-        check: q("1 × 8 =", 8),
+        check: q("1 × 8 =", 8, { hint: "1の 8つぶん。1が 8つで いくつかな。" }),
+      },
+      {
+        title: "かけられる 数{かず}と かける 数{かず}",
+        body: [
+          { t: "say", who: "harasensei", text: "6 × 4 の 図{ず}を よこに すると、4 × 6 の 図{ず}に なる。こたえは どちらも 24。" },
+          { t: "fig", fig: { k: "array", rows: 4, cols: 6 }, caption: "6 × 4 = 24" },
+          { t: "fig", fig: { k: "array", rows: 6, cols: 4 }, caption: "4 × 6 = 24" },
+          { t: "key", text: "×の 前{まえ}と うしろの 数{かず}を 入{い}れかえても、こたえは おなじ。" },
+        ],
+        check: q("7 × 3 は 3 × 7 と おなじ。こたえは?", 21, { hint: "7 × 3 は 7 + 7 + 7。" }),
+      },
+      {
+        title: "わけて 考{かんが}える",
+        body: [
+          { t: "say", who: "harasensei", text: "7 × 6 は、5 × 6 と 2 × 6 に わけられる。30 + 12 = 42。" },
+          { t: "fig", fig: { k: "array", rows: 7, cols: 6, mark: 5 }, caption: "5れつと 2れつに わける" },
+        ],
+        check: q("6 × 9 = 6 × 5 + 6 × 4。こたえは?", 54, { fig: { k: "array", rows: 9, cols: 6, mark: 5 }, hint: "6 × 5 = 30 と 6 × 4 = 24 を たそう。" }),
+      },
+      {
+        title: "九九{くく}の ひょう",
+        body: [
+          { t: "say", who: "harasensei", text: "九九{くく}を ひょうに まとめたよ。たてと よこの 数{かず}が かさなる ところが こたえ。" },
+          dia("kuku-hyou-12", "12が 出{で}て くる ところに 色{いろ}が ついて いるよ"),
+        ],
+        check: q("12が 出{で}て くる ところは 何{なん}か所{しょ}?", 4, { hint: "図{ず}の 色{いろ}が ついた ところを かぞえよう。" }),
       },
     ],
     learn: [
-      { t: "key", text: "入{い}れかえても こたえは おなじ(3 × 7 = 7 × 3)。わけて たしても もとめられる。" },
+      { t: "key", text: "入{い}れかえても こたえは おなじ(3 × 7 = 7 × 3)。わけて たしても こたえが わかる。" },
       { t: "say", who: "hinopon", face: "happy", text: "わすれても、知{し}って いる だんから つくれるぽん!" },
     ],
     practice: [mul(6, 3), mul(7, 4), mul(8, 5), mul(9, 6), mul(6, 7), mul(7, 8), mul(8, 9), mul(9, 9), mul(1, 7),
-      q("1週間{しゅうかん}は 7日{なのか}。4週間{しゅうかん}は 何日{なんにち}?", 28, { help: { k: "array", rows: 4, cols: 7 } }),
-      q("3 × 10 =", 30, { hint: "3 × 9 = 27 に 3を たそう。" }),
-      q("12 × 3 =", 36, { hint: "12を 10と 2に わけて、10 × 3 と 2 × 3。" }),
+      q("1週間{しゅうかん}は 7日{なのか}。4週間{しゅうかん}は 何日{なんにち}?", 28, { help: { k: "array", rows: 4, cols: 7 }, hint: "7が 4つ。7 × 4 を 計算{けいさん}しよう。" }),
+      q("6こ入{い}りの たまごパックが 7つ。たまごは 何{なん}こ?", 42, { help: { k: "array", rows: 7, cols: 6 }, hint: "6が 7つ。6 × 7 を 計算{けいさん}しよう。" }),
     ],
-    think: ["九九{くく}の ひょうで、おなじ こたえが 2回{かい} 出{で}て くるのは どこ? なぜかな。", "九九{くく}を わすれた とき、どう やって 思{おも}い出{だ}す?"],
+    think: ["九九{くく}の ひょうで、12の ほかにも おなじ こたえが 出{で}て くる ところは あるかな。なぜ おなじに なるのかな。", "九九{くく}を わすれた とき、どう やって 思{おも}い出{だ}す?"],
     kurashi: "1週間{しゅうかん}(7日{なのか})が いくつぶんで 何日{なんにち}か、カレンダーで かけ算{ざん}を たしかめよう。",
     home: "6〜9の段は覚える量が多く、つまずきやすいところです。「7 × 6 は 5 × 6 と 2 × 6 を合わせる」のように、知っている九九から作り直せる力が、暗記に頼らない確かな力になります。",
     teach: {
       flow: [
         "アレイの図を90度回して、交換法則を目で確かめます。",
-        "知っている段に分けて答えを求める方法(分配のきまり)を、アレイを線で区切って確かめます。",
+        "知っている段に分けて答えを出す方法(分配のきまり)を、アレイを線で区切って確かめます。",
         "各段を自分で作り、九九表にまとめてきまりを探します。",
-        "2位数 × 1位数(12 × 3など)を、分けて考える方法で求めます。",
       ],
       stuck: [
         ["7・8の段の後半を言い間違える(7 × 8 = 54 など)", "7 × 8 = 7 × 5 + 7 × 3 のように作り直す手順を練習します。"],
@@ -894,28 +1128,47 @@ const units: Unit[] = [
     aim: "4位数の表し方(千の位)と1万を知り、数の大小・順序や、100を単位とした数の相対的な大きさを理解する。",
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-kazu-10000.webp", w: 1200, h: 896, alt: "ちょ金ばこを あけて お金を 分けようと して いる 手" },
-      { t: "say", who: "noppy", face: "think", text: "1000円{えん}さつが 2まい、100円{えん}玉{たま}が 3こ、10円{えん}玉{たま}が 5こ、1円{えん}玉{たま}が 4こ。いくらかな。" },
+      { t: "say", who: "noppy", face: "think", text: "1000円{えん}さつが 2まい、100円{えん}玉{だま}が 3こ、10円{えん}玉{だま}が 5こ、1円{えん}玉{だま}が 4こ。いくらかな。" },
       { t: "say", who: "harasensei", text: "お金{かね}の しゅるいごとに 数{かぞ}えて みよう。1000円{えん}が いくつ、100円{えん}が いくつかな。" },
-      { t: "fig", fig: { k: "place", cols: ["千のくらい", "百のくらい", "十のくらい", "一のくらい"], digits: ["2", "3", "5", "4"] } },
+      dia("kazu-okane", "1000円{えん}さつ、100円{えん}玉{だま}、10円{えん}玉{だま}、1円{えん}玉{だま}"),
     ],
     steps: [
       {
         title: "千{せん}のくらい",
-        body: [{ t: "say", who: "harasensei", text: "ほうほう、100が 10こで 1000(千{せん})。1000が 2こ、100が 3こ、10が 5こ、1が 4こで 2354。" }],
-        check: q("1000が 4こと 100が 6こで いくつ?", 4600),
+        body: [
+          { t: "say", who: "harasensei", text: "100が 10こで 1000(千{せん})。千の くらいは、百の くらいの ひとつ 左{ひだり}。" },
+          dia("kazu-sen", "100の はこが 10こで 1000"),
+          { t: "say", who: "harasensei", text: "1000が 2こ、100が 3こ、10が 5こ、1が 4こで 2354。" },
+          { t: "fig", fig: { k: "place", cols: ["千", "百", "十", "一"], digits: ["2", "3", "5", "4"] }, caption: "2354 は「にせん さんびゃく ごじゅう よん」" },
+          { t: "say", who: "harasensei", text: "1376 は「せん さんびゃく ななじゅう ろく」と 読{よ}むよ。" },
+        ],
+        check: q("1000が 4こと 100が 6こで いくつ?", 4600, { fig: { k: "place", cols: ["千", "百", "十", "一"], digits: ["", "", "", ""] }, hint: "千の くらいは 4、百の くらいは 6。十と 一の くらいは 0。" }),
       },
       {
         title: "100を まとまりと 見{み}る",
-        body: [{ t: "say", who: "harasensei", text: "2400は 100が 24こ。100を 1つの まとまりと 見{み}ると、計算{けいさん}が らく。" }],
-        check: q("100が 37こで いくつ?", 3700),
+        body: [
+          { t: "say", who: "harasensei", text: "600 + 700 は、100が 6こと 7こで 13こ。1300。" },
+          { t: "fig", fig: { k: "groups", parts: [6, 7], plate: true }, caption: "100が 6こと 7こで 13こ → 1300" },
+          { t: "say", who: "harasensei", text: "100を 1つの まとまりと 見{み}ると、計算{けいさん}が らくに なる。" },
+        ],
+        check: q("100が 37こで いくつ?", 3700, { hint: "100が 30こで 3000。あと 7こで 700。" }),
       },
       {
         title: "1万{まん}",
         body: [
           { t: "say", who: "harasensei", text: "1000が 10こで 10000(一万{いちまん})。9999より 1 大{おお}きい 数{かず}。" },
-          { t: "fig", fig: { k: "scale", from: 0, to: 10000, step: 1000, every: 1, marks: [7000] } },
+          { t: "fig", fig: { k: "scale", from: 0, to: 10000, step: 1000, every: 1, marks: [10000] }, caption: "赤{あか}い ▼が 10000" },
         ],
-        check: q("▲の 数{かず}は いくつ?", 7000, { fig: { k: "scale", from: 0, to: 10000, step: 1000, every: 1, marks: [7000] } }),
+        check: q("赤{あか}い ▼の 数{かず}は いくつ?", 7000, { fig: { k: "scale", from: 0, to: 10000, step: 1000, every: 1, marks: [7000], blank: [7000] }, hint: "1めもりは 1000。0から 1000、2000…と かぞえよう。" }),
+      },
+      {
+        title: "4けたの くらべかた",
+        body: [
+          { t: "say", who: "harasensei", text: "数{かず}を くらべる ときは、大{おお}きい くらいから 見{み}る。3456と 3467 は、千と 百が おなじ。十の くらいで 5 < 6 だから、3456 < 3467。" },
+          { t: "fig", fig: { k: "place", cols: ["千", "百", "十", "一"], digits: ["3", "4", "5", "6"] }, caption: "3456" },
+          { t: "fig", fig: { k: "place", cols: ["千", "百", "十", "一"], digits: ["3", "4", "6", "7"] }, caption: "3467" },
+        ],
+        check: ch("大{おお}きい ほうを えらぼう", "4210", ["4120", "4210"], { hint: "千の くらいは おなじ 4。つぎに 百の くらいを くらべよう。" }),
       },
     ],
     learn: [
@@ -923,13 +1176,16 @@ const units: Unit[] = [
       { t: "say", who: "hinopon", face: "happy", text: "千の位{くらい}まで よめたら、ねだんも 人数{にんずう}も よめるぽん!" },
     ],
     practice: [
-      q("千の位{くらい}が 3、百の位{くらい}が 0、十の位{くらい}が 7、一の位{くらい}が 2の 数{かず}は?", 3072), q("1000が 5こと 10が 8こで いくつ?", 5080), q("100が 52こで いくつ?", 5200),
-      q("9990より 10 大{おお}きい 数{かず}は?", 10000), ch("大{おお}きい ほうを えらぼう", "6010", ["5998", "6010"]),
-      q("▲の 数{かず}は いくつ?", 3500, { fig: { k: "scale", from: 3000, to: 4000, step: 100, every: 5, marks: [3500] } }),
-      q("600 + 700 =", 1300, { hint: "100が 6こと 7こで 13こ。" }),
+      q("千の位{くらい}が 3、百の位{くらい}が 0、十の位{くらい}が 7、一の位{くらい}が 2の 数{かず}は?", 3072, { hint: "くらいごとに 書{か}こう。0の くらいも わすれずに。" }),
+      q("1000が 5こと 10が 8こで いくつ?", 5080, { hint: "千の くらいが 5、十の くらいが 8。百と 一は 0。" }),
+      q("100が 52こで いくつ?", 5200, { hint: "100が 50こで 5000。あと 2こで 200。" }),
+      q("9990より 10 大{おお}きい 数{かず}は?", 10000, { hint: "9990に 10を たすと 10000。" }),
+      ch("大{おお}きい ほうを えらぼう", "6010", ["6010", "5998"], { hint: "千の くらいから 見{み}よう。6と 5では どちらが 大{おお}きい?" }),
+      q("赤{あか}い ▼の 数{かず}は いくつ?", 3200, { fig: { k: "scale", from: 3000, to: 4000, step: 100, every: 5, marks: [3200], blank: [3200] }, hint: "3000から 1めもり 100ずつ すすむよ。" }),
+      q("400 + 900 =", 1300, { hint: "100が 4こと 9こで 13こ。" }),
     ],
     think: ["一万{いちまん}より 大{おお}きい 数{かず}には どんな ものが あるかな。", "10、100、1000。0の 数{かず}が ふえると、読{よ}みかたは どう かわるかな。"],
-    kurashi: "ねだんや 人口{じんこう}など、4けたの 数{かず}を さがして 読{よ}んで みよう。日野原{ひのはら}市{し}の 小学生{しょうがくせい}は 何人{なんにん}かな。",
+    kurashi: "ねだんや ページの 数{かず}など、4けたの 数{かず}を さがして 読{よ}んで みよう。",
     home: "4位数はお金と結び付けると実感がわきます。千円札・百円玉・十円玉・一円玉で金額を作ったり、レシートの数を読んだりしてみてください。",
     teach: {
       flow: [
@@ -960,18 +1216,31 @@ const units: Unit[] = [
       {
         title: "1m(メートル)",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、100cmを 1mと いう。1mの ものさしを つかうと、長{なが}い ものを はかりやすい。" },
+          { t: "say", who: "harasensei", text: "100cmを 1mと いう。1mの ものさしを つかうと、長{なが}い ものを はかりやすい。" },
+          dia("nagasa-1m", "1m は 100cm。りょうてを ひろげた 長{なが}さが 1mに ちかいよ"),
           { t: "key", text: "1m = 100cm" },
         ],
-        check: q("2m は 何{なん}cm?", 200),
+        check: q("2m は 何{なん}cm?", 200, { hint: "1mが 100cm。2mは 100cmが 2つぶん。" }),
       },
       {
         title: "mと cmで あらわす",
         body: [
           { t: "say", who: "harasensei", text: "1mと 40cmで 1m40cm。cmだけで いうと 140cm。" },
-          { t: "fig", fig: { k: "scale", from: 0, to: 200, step: 10, every: 5, marks: [140], unit: "cm" } },
+          dia("nagasa-m-cm", "1m40cm = 140cm"),
+          { t: "say", who: "harasensei", text: "こくばんの よこが 3m60cmなら、360cmだよ。" },
         ],
-        check: q("1m40cm は 何{なん}cm?", 140),
+        check: q("2m30cm は 何{なん}cm?", 230, { hint: "2mは 200cm。それに 30cmを たそう。" }),
+        more: [
+          ch("160cm を mと cmで あらわそう", "1m60cm", ["1m6cm", "1m60cm", "16m"], { hint: "100cmが 1m。のこりは 60cm。" }),
+        ],
+      },
+      {
+        title: "mと cmの たし算{ざん}・ひき算{ざん}",
+        body: [
+          { t: "say", who: "harasensei", text: "1m50cm に 20cm たすと、50cm + 20cm = 70cm で 1m70cm。cmだけで 計算{けいさん}しても おなじ。" },
+          { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 150, text: "1m50cm" }, { len: 20, text: "20cm" }] }], total: "?" } },
+        ],
+        check: q("1m50cm + 20cm は 何{なん}cm?", 170, { hint: "150 + 20 を 計算{けいさん}しよう。" }),
       },
     ],
     learn: [
@@ -979,8 +1248,12 @@ const units: Unit[] = [
       { t: "say", who: "hinopon", face: "happy", text: "じぶんの せの 高{たか}さを mと cmで いって みるぽん!" },
     ],
     practice: [
-      q("3m は 何{なん}cm?", 300), ch("250cm と 同{おな}じ 長{なが}さを 選{えら}ぼう", "2m50cm", ["2m50cm", "25m", "250m"]), q("1m5cm は 何{なん}cm?", 105), q("1m20cm + 30cm は 何{なん}cm?", 150), q("2m - 50cm は 何{なん}cm?", 150),
-      ch("つくえの よこの 長{なが}さに あう ものを えらぼう", "60cm", ["60mm", "60cm", "60m"]),
+      q("3m は 何{なん}cm?", 300, { hint: "1mが 100cm。3mは 100cmが 3つぶん。" }),
+      ch("250cm と 同{おな}じ 長{なが}さを 選{えら}ぼう", "2m50cm", ["25m", "2m50cm", "250m"], { hint: "250cmは 200cmと 50cm。200cmは 2m。" }),
+      q("1m5cm は 何{なん}cm?", 105, { hint: "1mは 100cm。それに 5cmを たそう。" }),
+      q("1m20cm + 30cm は 何{なん}cm?", 150, { hint: "120 + 30 を 計算{けいさん}しよう。" }),
+      q("2m - 50cm は 何{なん}cm?", 150, { hint: "2mは 200cm。200 − 50 を 計算{けいさん}しよう。" }),
+      ch("つくえの よこの 長{なが}さに あう ものを えらぼう", "60cm", ["60mm", "60cm", "60m"], { hint: "60mmは 6cm、60mは とても 長{なが}いよ。" }),
     ],
     think: ["じぶんの せの 高{たか}さは、だいたい 何{なん}m何{なん}cm かな。", "1mの 長{なが}さを、ものさしを つかわずに つくる やりかたは ある?"],
     kurashi: "両手{りょうて}を ひろげた 長{なが}さを はかって みよう。じぶんの せの 高{たか}さと くらべると?",
@@ -1008,24 +1281,44 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-tape-zu.webp", w: 1200, h: 896, alt: "友だちから あめを もらって びんに 入れる 2年生" },
       { t: "say", who: "noppy", face: "think", text: "あめが 何{なん}こか ありました。8こ もらったので、ぜんぶで 23こに なりました。はじめは 何{なん}こ?" },
-      { t: "say", who: "harasensei", text: "「もらった」から たし算{ざん}かな? テープの 図{ず}に して、たしかめて みよう。" },
+      { t: "say", who: "harasensei", text: "テープの 図{ず}に して 考{かんが}えよう。はじめの 数{かず}と もらった 数{かず}を あわせると ぜんぶ。" },
+      { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 15, text: "はじめ ?", q: true }, { len: 8, text: "8こ" }] }], total: "ぜんぶで 23こ" } },
+      { t: "say", who: "harasensei", text: "ぜんぶ(23)から もらった 数{かず}(8)を ひくと はじめの 数{かず}。23 − 8 = 15。" },
     ],
     steps: [
       {
         title: "テープ図{ず}に かく",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、ぜんぶの 長{なが}さと、わかって いる ところを テープに 書{か}く。もとめる ところに ? を 書{か}く。" },
+          { t: "say", who: "harasensei", text: "ぜんぶの 長{なが}さと、わかって いる ところを テープに 書{か}く。わからない ところに ? を 書{か}く。" },
           { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 15, text: "はじめ ?", q: true }, { len: 8, text: "8こ" }] }], total: "ぜんぶで 23こ" } },
         ],
-        check: q("はじめは 何{なん}こ?", 15, { fig: { k: "tape", rows: [{ parts: [{ len: 15, text: "?", q: true }, { len: 8, text: "8こ" }] }], total: "23こ" } }),
+        check: q("シールが 何{なん}まいか ありました。6まい もらったので、ぜんぶで 20まいに なりました。はじめは 何{なん}まい?", 14, { fig: { k: "tape", rows: [{ parts: [{ len: 14, text: "?", q: true }, { len: 6, text: "6まい" }] }], total: "20まい" }, hint: "ぜんぶの 20から、もらった 6を ひこう。" }),
       },
       {
-        title: "ぜんぶを もとめるか、ぶぶんを もとめるか",
+        title: "? は ぜんぶ? ぶぶん?",
         body: [
           { t: "say", who: "noppy", face: "surprise", text: "「つかった」と 書{か}いて あったら、いつも ひき算{ざん}かな?" },
-          { t: "say", who: "harasensei", text: "テープ図{ず}に して みよう。もとめる ? が テープ ぜんぶなら たし算{ざん}、テープの 一部{いちぶ}なら ひき算{ざん}。" },
+          { t: "say", who: "harasensei", text: "わからない ? が テープ ぜんぶなら たし算{ざん}、テープの 一部{いちぶ}なら ひき算{ざん}。" },
+          { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 5, text: "つかった 5本" }, { len: 12, text: "のこり 12本" }] }], total: "はじめ ?" }, caption: "? が ぜんぶ → たし算{ざん}" },
+          { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 9, text: "つかった ?", q: true }, { len: 12, text: "のこり 12本" }] }], total: "はじめ 21本" }, caption: "? が ぶぶん → ひき算{ざん}" },
         ],
-        check: q("えんぴつが 何本{なんぼん}か ありました。5本{ほん} つかったので、のこりが 12本{ほん}に なりました。はじめは 何本{なんぼん}?", 17, { fig: { k: "tape", rows: [{ parts: [{ len: 5, text: "つかった 5本" }, { len: 12, text: "のこり 12本" }] }], total: "はじめ ?" }, hint: "「つかった」でも、もとめるのは ぜんぶ(はじめ)。テープを ぜんぶ あわせよう。" }),
+        check: q("えんぴつが 何本{なんぼん}か ありました。5本{ほん} つかったので、のこりが 12本{ほん}に なりました。はじめは 何本{なんぼん}?", 17, { fig: { k: "tape", rows: [{ parts: [{ len: 5, text: "つかった 5本" }, { len: 12, text: "のこり 12本" }] }], total: "はじめ ?" }, hint: "「つかった」でも、しりたいのは ぜんぶ(はじめ)。テープを ぜんぶ あわせよう。" }),
+      },
+      {
+        title: "2本{ほん}の テープを くらべる",
+        body: [
+          { t: "say", who: "harasensei", text: "赤{あか}い テープが 40cm、白{しろ}い テープが 33cm。ちがいは 40 − 33 = 7cm。" },
+          { t: "fig", fig: { k: "tape", rows: [{ label: "赤", parts: [{ len: 40, text: "40cm" }] }, { label: "白", parts: [{ len: 33, text: "33cm" }, { len: 7, text: "ちがい 7", q: true }] }] } },
+        ],
+        check: q("りんごが 28こ。みかんは りんごより 6こ 少{すく}ない。みかんは 何{なん}こ?", 22, { fig: { k: "tape", rows: [{ label: "りんご", parts: [{ len: 28, text: "28こ" }] }, { label: "みかん", parts: [{ len: 22, text: "?", q: true }] }] }, hint: "少{すく}ない ほうは、りんごより みじかい テープ。28から 6を ひこう。" }),
+      },
+      {
+        title: "? が どこに あるかを 見{み}る",
+        body: [
+          { t: "say", who: "harasensei", text: "バスに 14人{にん} のって いて、7人{にん} おりた。のこりは 7人{にん}。" },
+          { t: "say", who: "harasensei", text: "「おりた」でも、? が はじめの 数{かず}なら、あわせる たし算{ざん}に なる。" },
+        ],
+        check: ch("バスに 何人{なんにん}か のって いました。7人{にん} おりて、14人{にん}に なりました。はじめの 数{かず}が わかる しきを えらぼう", "14 + 7", ["14 − 7", "14 + 7", "7 − 14"], { fig: { k: "tape", rows: [{ parts: [{ len: 14, text: "のこり 14人" }, { len: 7, text: "おりた 7人" }] }], total: "はじめ ?" }, hint: "はじめの 数{かず}は テープ ぜんぶ。あわせる しきは どれかな。" }),
       },
     ],
     learn: [
@@ -1033,10 +1326,10 @@ const units: Unit[] = [
       { t: "say", who: "hinopon", face: "happy", text: "テープ図{ず}を かけば、たし算{ざん}か ひき算{ざん}か すぐ わかるぽん!" },
     ],
     practice: [
-      q("本{ほん}を きのうまでに 何{なん}ページか 読{よ}みました。きょう 12ページ 読{よ}んだので、ぜんぶで 30ページに なりました。きのうまでに 何{なん}ページ 読{よ}んだ?", 18, { fig: { k: "tape", rows: [{ parts: [{ len: 18, text: "?", q: true }, { len: 12, text: "12ページ" }] }], total: "30ページ" } }),
-      q("どんぐりを 25こ ひろいました。何{なん}こか あげたら 16こに なりました。何{なん}こ あげた?", 9, { fig: { k: "tape", rows: [{ parts: [{ len: 16, text: "16こ" }, { len: 9, text: "?", q: true }] }], total: "25こ" } }),
-      q("バスに 何人{なんにん}か のって いました。7人{にん} おりたので、14人{にん}に なりました。はじめは 何人{なんにん}?", 21, { help: { k: "tape", rows: [{ parts: [{ len: 14, text: "14人" }, { len: 7, text: "7人" }] }], total: "? 人" } }),
-      q("赤{あか}い 花{はな}は 32本{ほん}、白{しろ}い 花{はな}は 赤{あか}より 9本{ほん} 少{すく}ない。白{しろ}い 花{はな}は 何本{なんぼん}?", 23, { help: { k: "tape", rows: [{ label: "赤", parts: [{ len: 32, text: "32本" }] }, { label: "白", parts: [{ len: 23, text: "?", q: true }] }] } }),
+      q("本{ほん}を きのうまでに 何{なん}ページか 読{よ}みました。きょう 12ページ 読{よ}んだので、ぜんぶで 30ページに なりました。きのうまでに 何{なん}ページ 読{よ}んだ?", 18, { fig: { k: "tape", rows: [{ parts: [{ len: 18, text: "?", q: true }, { len: 12, text: "12ページ" }] }], total: "30ページ" }, hint: "ぜんぶの 30から、きょうの 12を ひこう。" }),
+      q("どんぐりを 25こ ひろいました。何{なん}こか あげたら 16こに なりました。何{なん}こ あげた?", 9, { fig: { k: "tape", rows: [{ parts: [{ len: 16, text: "16こ" }, { len: 9, text: "?", q: true }] }], total: "25こ" }, hint: "ぜんぶの 25から、のこりの 16を ひこう。" }),
+      q("バスに 9人{にん} のって いました。つぎの バスていで 18人{にん} のって きました。ぜんぶで 何人{なんにん}?", 27, { help: { k: "tape", rows: [{ parts: [{ len: 9, text: "9人" }, { len: 18, text: "18人" }] }], total: "? 人" }, hint: "あわせる しきは 9 + 18。" }),
+      q("赤{あか}い 花{はな}は 32本{ほん}、白{しろ}い 花{はな}は 赤{あか}より 9本{ほん} 少{すく}ない。白{しろ}い 花{はな}は 何本{なんぼん}?", 23, { help: { k: "tape", rows: [{ label: "赤", parts: [{ len: 32, text: "32本" }] }, { label: "白", parts: [{ len: 23, text: "?", q: true }] }] }, hint: "少{すく}ない ほうだから、32から 9を ひこう。" }),
     ],
     think: ["「ふえた」と 書{か}いて あるのに、ひき算{ざん}に なるのは どんな とき?", "テープ図{ず}を つかうと、なぜ まちがえにくく なるのかな。"],
     home: "文章題で「もらった=たし算」のようにキーワードだけで判断すると、逆の場面(はじめの数を求める)で必ずつまずきます。テープ図で「全体」と「部分」を確かめる習慣が、高学年の文章題の土台になります。",
@@ -1071,20 +1364,22 @@ const units: Unit[] = [
       {
         title: "2分{ぶん}の1",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、おなじ 大{おお}きさに 2つに わけた 1つぶんを「2分{ぶん}の1」と いい、1/2 と 書{か}く。" },
+          { t: "say", who: "harasensei", text: "おなじ 大{おお}きさに 2つに わけた 1つぶんを「2分{ぶん}の1」と いい、1/2 と 書{か}く。" },
+          dia("bunsu-tate", "下{した}の 数{かず}は わけた 数{かず}、上{うえ}の 数{かず}は 1つぶん"),
           { t: "fig", fig: { k: "frac", d: 2, n: 1, shape: "circle" } },
+          dia("bunsu-chigau", "大{おお}きさが ちがう わけかたは 1/2 では ない"),
         ],
-        check: ch("この 図{ず}は 1/2? おなじ 大{おお}きさに わけて いるかな", "1/2", ["1/2", "1/2 では ない"], { fig: { k: "frac", d: 2, n: 1, shape: "circle" }, why: "おなじ 大{おお}きさに 2つに わけた 1つぶんなので 1/2。" }),
+        check: ch("1/2 の 下{した}の 2は なにを あらわす?", "2つに わけた", ["1つぶん", "2つに わけた", "2こ ある"], { hint: "下{した}の 数{かず}は、おなじ 大{おお}きさに いくつに わけたかを あらわすよ。" }),
       },
       {
         title: "4分{ぶん}の1",
         body: [
           { t: "say", who: "harasensei", text: "おなじ 大{おお}きさに 4つに わけた 1つぶんを「4分{ぶん}の1」と いい、1/4 と 書{か}く。" },
           { t: "fig", fig: { k: "frac", d: 4, n: 1 } },
-          { t: "say", who: "noppy", face: "think", text: "1/4を 4つ あつめたら、もとの 大{おお}きさに もどるね!" },
+          { t: "say", who: "harasensei", text: "1/4を 4つ あつめると、もとの 大{おお}きさに もどる。" },
           { t: "fig", fig: { k: "frac", d: 4, n: 4 }, caption: "1/4 の 4つぶんで もとの 大{おお}きさ" },
         ],
-        check: q("1/4 の 4つぶんで もとの 大{おお}きさ。1/2 の いくつぶんで もとの 大{おお}きさ?", 2),
+        check: q("1/2 の いくつぶんで もとの 大{おお}きさ?", 2, { fig: { k: "frac", d: 2, n: 1 }, hint: "1/2が 2つ あつまると、ぜんぶに なるよ。" }),
       },
       {
         title: "3分{ぶん}の1",
@@ -1092,21 +1387,35 @@ const units: Unit[] = [
           { t: "say", who: "harasensei", text: "おなじ 大{おお}きさに 3つに わけた 1つぶんは「3分{ぶん}の1」。1/3 と 書{か}く。" },
           { t: "fig", fig: { k: "frac", d: 3, n: 1 } },
         ],
-        check: ch("この 図{ず}は いくつに わけた 1つぶん? えらぼう", "1/3", ["1/2", "1/3", "1/4"], { fig: { k: "frac", d: 3, n: 1 } }),
+        check: ch("この 図{ず}は いくつに わけた 1つぶん? えらぼう", "1/3", ["1/2", "1/3", "1/4"], { fig: { k: "frac", d: 3, n: 1, shape: "circle" }, hint: "同{おな}じ 大{おお}きさに いくつに わけて いるか、ピースを かぞえよう。" }),
+      },
+      {
+        title: "数{かず}を わける 1/2",
+        body: [
+          { t: "say", who: "harasensei", text: "8この あめを、おなじ 数{かず}ずつ 2つに わけた 1つぶんも 1/2。8この 1/2は 4こ。" },
+          { t: "fig", fig: { k: "groups", parts: [4, 4], icons: ["candy"], plate: true }, caption: "8この あめを 2つに わけた 1つぶん" },
+        ],
+        check: q("6この あめの 1/2 は 何{なん}こ?", 3, { fig: { k: "groups", parts: [3, 3], icons: ["candy"], plate: true }, hint: "おなじ 数{かず}ずつ 2つに わけた 1つぶんだよ。" }),
+      },
+      {
+        title: "数{かず}を わける 1/4",
+        body: [
+          { t: "say", who: "harasensei", text: "12この りんごを、おなじ 数{かず}ずつ 4つに わけた 1つぶんは 1/4。12この 1/4は 3こ。" },
+          { t: "fig", fig: { k: "groups", parts: [3, 3, 3, 3], icons: ["apple"], plate: true }, caption: "12この りんごを 4つに わけた 1つぶん" },
+        ],
+        check: q("8この りんごの 1/4 は 何{なん}こ?", 2, { fig: { k: "groups", parts: [2, 2, 2, 2], icons: ["apple"], plate: true }, hint: "おなじ 数{かず}ずつ 4つに わけた 1つぶんだよ。" }),
       },
     ],
     learn: [
       { t: "key", text: "「おなじ 大{おお}きさに」わける ことが たいせつ。大{おお}きさが ちがうと 1/2 とは いわない。" },
-      { t: "p", text: "8この あめを、おなじ 数{かず}ずつ 2つに わけた 1つぶんも 1/2。1/2は 4こだよ。" },
-      { t: "fig", fig: { k: "groups", parts: [4, 4], icons: ["candy"] }, caption: "8この あめを 2つに わけた 1つぶん。8この 1/2は 4こ" },
       { t: "say", who: "hinopon", face: "happy", text: "おなじ 大{おお}きさに わける ことが 分数{ぶんすう}の はじまりだぽん。" },
     ],
     practice: [
-      q("1/3 の いくつぶんで もとの 大{おお}きさ?", 3),
-      q("8この あめの 1/2 は 何{なん}こ?", 4, { help: { k: "array", rows: 2, cols: 4 } }),
-      q("12この いちごの 1/4 は 何{なん}こ?", 3, { help: { k: "array", rows: 4, cols: 3 } }),
-      ch("この 図{ず}は いくつに わけた 1つぶん?", "1/4", ["1/2", "1/3", "1/4"], { fig: { k: "frac", d: 4, n: 1, shape: "circle" } }),
-      ch("この 図{ず}は いくつに わけた 1つぶん?", "1/3", ["1/2", "1/3", "1/4"], { fig: { k: "frac", d: 3, n: 1 } }),
+      q("1/3 の いくつぶんで もとの 大{おお}きさ?", 3, { fig: { k: "frac", d: 3, n: 1 }, hint: "1/3が 3つ あつまると、ぜんぶに なるよ。" }),
+      q("8この あめの 1/2 は 何{なん}こ?", 4, { help: { k: "array", rows: 2, cols: 4 }, hint: "おなじ 数{かず}ずつ 2つに わけよう。" }),
+      q("12この りんごの 1/4 は 何{なん}こ?", 3, { help: { k: "array", rows: 4, cols: 3 }, hint: "おなじ 数{かず}ずつ 4つに わけよう。" }),
+      ch("この 図{ず}は いくつに わけた 1つぶん?", "1/4", ["1/2", "1/4", "1/3"], { fig: { k: "frac", d: 4, n: 1, shape: "circle" }, hint: "ピースを かぞえよう。いくつに わけて いるかな。" }),
+      ch("この 図{ず}は いくつに わけた 1つぶん?", "1/3", ["1/4", "1/2", "1/3"], { fig: { k: "frac", d: 3, n: 1 }, hint: "ピースを かぞえよう。いくつに わけて いるかな。" }),
     ],
     think: ["ピザを 2つに わけても、大{おお}きさが ちがったら 1/2 と いえない。なぜかな。", "1/2 と 1/4、どちらが 大{おお}きいかな。"],
     kurashi: "ケーキや ピザを、家族{かぞく}で おなじ 大{おお}きさに わける やりかたを 考{かんが}えて みよう。",
@@ -1134,25 +1443,60 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu2-hako-no-katachi.webp", w: 1200, h: 896, alt: "おかしの あきばこを ひらこうと して いる 手" },
       { t: "say", who: "noppy", face: "think", text: "はこを ひらくと、どんな 形{かたち}が いくつ あるかな。" },
-      { t: "say", who: "harasensei", text: "はこを ひらいて、形{かたち}を 見{み}て みよう。どんな 形{かたち}が いくつ あるかな。" },
+      { t: "say", who: "harasensei", text: "はこを ひらいて、形{かたち}を 見{み}て みよう。" },
       { t: "fig", fig: { k: "solids", items: ["hako", "saikoro"] } },
     ],
     steps: [
       {
-        title: "面{めん}・へん・ちょう点{てん}",
+        title: "面{めん}",
         body: [
-          { t: "say", who: "harasensei", text: "ほうほう、はこの たいらな ところを「面{めん}」と いう。はこには 面{めん}が 6つ ある。" },
-          { t: "fig", fig: { k: "solids", items: ["hako"] } },
-          { t: "say", who: "harasensei", text: "へんは 12本{ほん}、ちょう点{てん}は 8つ。おうちの はこでも かぞえて みよう。" },
+          { t: "say", who: "harasensei", text: "はこの たいらな ところを「面{めん}」と いう。てんてんの 面{めん}は、かげに なって いる 面{めん}だよ。" },
+          dia("hako-men", "はこの 面{めん}"),
         ],
-        check: q("はこの 面{めん}は いくつ?", 6),
+        check: ch("はこの たいらな ところを なんと いう?", "めん", ["へん", "めん", "ちょうてん"], { hint: "図{ず}の 色{いろ}が ついた、たいらな ところの 名前{なまえ}だよ。" }),
       },
       {
-        title: "おなじ 形{かたち}の 面{めん}",
+        title: "面{めん}の かず",
         body: [
-          { t: "say", who: "harasensei", text: "むかいあう 面{めん}は おなじ 形{かたち}。さいころの 形{かたち}は 6つの 面{めん}が ぜんぶ 正方形{せいほうけい}。" },
+          { t: "say", who: "harasensei", text: "はこを ひらくと、面{めん}が 6つ ならぶ。" },
+          dia("hako-hiraku", "はこを ひらいた 形{かたち}"),
         ],
-        check: ch("さいころの 形{かたち}の 面{めん}を タッチしよう", "正方形", ["正方形", "長方形", "三角形"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei", "sankaku"] } }),
+        check: q("はこの 面{めん}は いくつ?", 6, { hint: "ひらいた 形{かたち}の 面{めん}を 1つずつ かぞえよう。" }),
+      },
+      {
+        title: "むかいあう 面{めん}",
+        body: [
+          { t: "say", who: "harasensei", text: "むかいあう 面{めん}は おなじ 形{かたち}で、おなじ 大{おお}きさ。" },
+          dia("hako-mukai", "おなじ 色{いろ}の 面{めん}が むかいあう"),
+        ],
+        check: q("むかいあう 面{めん}の くみは いくつ ある?", 3, { hint: "6つの 面{めん}を 2つずつの くみに わけよう。" }),
+        more: [
+          ch("さいころの 形{かたち}の 面{めん}を タッチしよう", "正方形", ["長方形", "正方形", "三角形"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei", "sankaku"] }, hint: "さいころの 面{めん}は ぜんぶ おなじ 形{かたち}。4つの へんの 長{なが}さが おなじだよ。" }),
+        ],
+      },
+      {
+        title: "へん",
+        body: [
+          { t: "say", who: "harasensei", text: "面{めん}と 面{めん}が あう まっすぐな 線{せん}を「へん」と いう。" },
+          dia("hako-hen", "はこの へん"),
+        ],
+        check: q("はこの へんは 何本{なんぼん}?", 12, { fig: { k: "rittai", kind: "chokuhoutai" }, hint: "上{うえ}の 4本{ほん}、下{した}の 4本{ほん}、たての 4本{ほん}。" }),
+      },
+      {
+        title: "ちょう点{てん}",
+        body: [
+          { t: "say", who: "harasensei", text: "へんと へんが あう かどの 点{てん}を「ちょう点{てん}」と いう。" },
+          dia("hako-ten", "はこの ちょう点{てん}"),
+        ],
+        check: q("はこの ちょう点{てん}は いくつ?", 8, { fig: { k: "rittai", kind: "chokuhoutai" }, hint: "上{うえ}の かど 4つと、下{した}の かど 4つ。" }),
+      },
+      {
+        title: "ひごと ねん土{ど}の 玉{たま}",
+        body: [
+          { t: "say", who: "harasensei", text: "ひご(ほそい ぼう)が へん、ねん土{ど}の 玉{たま}が ちょう点{てん}。これで はこの ほねぐみが できる。" },
+          dia("hako-higo", "ひごと 玉{たま}で つくった はこ"),
+        ],
+        check: q("ひごは 何本{なんぼん} いる?", 12, { hint: "ひごは へんに なるよ。へんは 12本{ほん}。" }),
       },
     ],
     learn: [
@@ -1160,10 +1504,11 @@ const units: Unit[] = [
       { t: "say", who: "hinopon", face: "happy", text: "おかしの はこで たしかめて みるぽん!" },
     ],
     practice: [
-      q("はこの へんは 何本{なんぼん}?", 12, { fig: { k: "rittai", kind: "chokuhoutai" } }),
-      ch("さいころの 面{めん}の 形{かたち}は?", "正方形", ["長方形", "正方形", "三角形"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei", "sankaku"] } }),
-      ch("よく ころがる 形{かたち}を タッチしよう", "ボールの かたち", ["はこの かたち", "ボールの かたち"]),
-      q("ひご(ほそい ぼう)と ねん土{ど}の 玉{たま}で、はこの 形{かたち}を つくる。ねん土{ど}の 玉{たま}は いくつ いる?", 8, { fig: { k: "rittai", kind: "chokuhoutai" }, hint: "ねん土{ど}の 玉{たま}は ちょう点{てん}に なるよ。" }),
+      q("はこの へんは 何本{なんぼん}?", 12, { fig: { k: "rittai", kind: "chokuhoutai" }, hint: "上{うえ}の 4本{ほん}、下{した}の 4本{ほん}、たての 4本{ほん}。" }),
+      ch("さいころの 面{めん}の 形{かたち}は?", "正方形", ["長方形", "正方形", "三角形"], { fig: { k: "shapes", items: ["chouhoukei", "seihoukei", "sankaku"] }, hint: "さいころの 面{めん}は、4つの へんの 長{なが}さが ぜんぶ おなじ。" }),
+      ch("はこの 形{かたち}の ものを タッチしよう", "はこの かたち", ["ボールの かたち", "はこの かたち"], { fig: { k: "solids", items: ["ball", "hako"] }, hint: "たいらな 面{めん}が ある ほうを えらぼう。" }),
+      q("ひごと ねん土{ど}の 玉{たま}で、はこの 形{かたち}を つくる。ねん土{ど}の 玉{たま}は いくつ いる?", 8, { fig: { k: "rittai", kind: "chokuhoutai" }, hint: "ねん土{ど}の 玉{たま}は ちょう点{てん}に なるよ。" }),
+      ch("むかいあう 面{めん}は?", "おなじ かたち", ["ちがう かたち", "おなじ かたち"], { hint: "はこを ひらいた 図{ず}で、おなじ 色{いろ}の 面{めん}を 見{み}よう。" }),
     ],
     think: ["はこの ひらきかたを かえると、どんな 形{かたち}に なるかな。", "なぜ はこの 形{かたち}の 入{い}れものが 多{おお}いのかな。"],
     kurashi: "おかしの はこを ひらいて、面{めん}が いくつ あるか しらべて みよう。",
