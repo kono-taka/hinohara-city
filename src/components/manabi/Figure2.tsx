@@ -239,7 +239,17 @@ export const SHAPE_NAME: Record<ShapeKind, string> = {
   daikei: "台形",
   hishigata: "ひし形",
   en: "円",
+  seigokaku: "正五角形",
+  seirokkaku: "正六角形",
+  seihakkaku: "正八角形",
 };
+
+/** 正 n 角形(下の 辺が 水平)の パス。中心 58,58 */
+const seiPath = (n: number, r: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = ((90 + 180 / n + (i * 360) / n) * Math.PI) / 180;
+    return `${i ? "L" : "M"}${Math.round((58 + r * Math.cos(a)) * 10) / 10} ${Math.round((60 + r * Math.sin(a)) * 10) / 10}`;
+  }).join("") + "Z";
 
 const SHAPE_PATH: Record<ShapeKind, string> = {
   sankaku: "M14 96L50 14L104 80Z",
@@ -253,6 +263,9 @@ const SHAPE_PATH: Record<ShapeKind, string> = {
   daikei: "M36 28H82L108 90H8Z",
   hishigata: "M58 8L100 58L58 108L16 58Z",
   en: "M58 14A44 44 0 1 1 57.9 14Z",
+  seigokaku: seiPath(5, 50),
+  seirokkaku: seiPath(6, 50),
+  seihakkaku: seiPath(8, 50),
 };
 
 export function Shapes({ items, pick }: { items: ShapeKind[]; pick?: Pick }) {

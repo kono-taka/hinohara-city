@@ -694,7 +694,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "かたちを うつす",
         body: [{ t: "say", who: "harasensei", text: "はこを 紙{かみ}に おいて、まわりを なぞると、下{した}の 形{かたち}が 紙{かみ}に うつるよ。" }],
-        check: ch("つつを 立{た}てて おき、まわりを なぞると できる 形{かたち}を タッチしよう", "まる", ["まる", "しかく"]),
+        check: ch("つつを 立{た}てて おき、まわりを なぞると できる 形{かたち}を タッチしよう", "まる", ["まる", "しかく"], { fig: { k: "solids", items: ["tsutsu"] } }),
       },
     ],
     teach: {
