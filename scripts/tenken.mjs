@@ -183,6 +183,27 @@ for (const f of files) {
   }
 }
 
+/* ---------- 8. まなび: 直しきれて いない 型は 件数を ふやさない(scripts/kijun.json、docs/manabi-shiteki.md) ---------- */
+// 2026-12-15 たか「はら先生の ヒントが 決まり文句」。問題に hint が なく 図からも ヒントを 作れない ときの
+// 「もんだいを もういちど ゆっくり よんで…」は 何も 助けて いない。新しい 問題には その問題の ヒントを 書く。
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const { hintFor } = await jiti.import("../src/lib/manabi/scaffold.ts");
+  const kijun = JSON.parse(readFileSync(join(ROOT, "scripts/kijun.json"), "utf8"));
+  const FALLBACK = hintFor({ q: "", a: "" }, undefined);
+  const where = [];
+  for (const c of courses)
+    for (const u of c.units)
+      for (const ex of [...(u.steps ?? []).flatMap((s) => [s.check, ...(s.more ?? [])]), ...u.practice])
+        if (ex && !ex.open && hintFor(ex, ex.help ?? ex.fig) === FALLBACK) where.push(`${c.slug}/${u.slug}`);
+  const n = where.length;
+  if (n > kijun["hint-kimari"])
+    for (const w of where.slice(-(n - kijun["hint-kimari"]))) push("error", `はら先生の ヒントが 決まり文句(${n}件 > 基準 ${kijun["hint-kimari"]}件。新しい 問題には hint を 書く)`, "src/lib/manabi", "", w);
+  else if (n < kijun["hint-kimari"]) console.log(`△ ヒントの 決まり文句が ${n}件に へった。scripts/kijun.json の hint-kimari を ${n} に 下げる`);
+}
+
 const groups = new Map();
 for (const x of found) {
   const k = `${x.level}\t${x.name}`;
