@@ -26,6 +26,7 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2026.12.15", tag: "info",      label: "お知らせ",   text: "令和8年度 高齢者肺炎球菌ワクチン定期接種のご案内（65歳以上、令和9年3月31日まで）",        href: "/news/r8-haienkyukin-yobo" },
   { date: "2026.12.14", tag: "event",     label: "イベント",   text: "令和9年1月〜3月の行事予定を掲載しました（二十歳を祝う会、梅まつりなど）",                 href: "/kanko/event" },
   { date: "2026.12.13", tag: "info",      label: "お知らせ",   text: "Web学習教材「まなびのはらっぱ」（試作版）を公開しました",                                   href: "/manabi" },
   { date: "2026.12.13", tag: "info",      label: "お知らせ",   text: "市の無料ツールの特設サイト「ひのはらコモンズ」を開設し、家計の見直しシートを公開しました", href: "/commons" },
