@@ -268,7 +268,7 @@ export type Unit = {
   aim: string;
   /** かんがえよう(導入) */
   intro: Block[];
-  /** わかったこと(説明) */
+  /** まなぶ・しらべる(説明)。見出しは Course.labels.learn */
   learn: Block[];
   /** れんしゅう */
   practice: Exercise[];

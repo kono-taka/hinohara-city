@@ -550,5 +550,5 @@ export const kokugo4: Course = {
   standardHours: 245,
   cs,
   units,
-  labels: { intro: "かんがえよう", learn: "わかったこと", practice: "たしかめよう" },
+  labels: { intro: "かんがえよう", learn: "まなぼう", practice: "たしかめよう" },
 };

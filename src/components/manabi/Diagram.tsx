@@ -3,7 +3,7 @@
 import { bun, plain } from "./bun";
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Diagram as D, DItem, Motion } from "@/lib/manabi/diagram";
-import { Illust, IllustAt } from "./Illust";
+import { Illust, IllustAt, type IllustName } from "./Illust";
 import "./diagram.css";
 import Mover, { MOVER_MOTIONS, type MoverMotion } from "./Mover";
 import Runner from "./Runner";
@@ -316,6 +316,27 @@ function Compare({ a, b, good, caption }: { a: DItem & { title: string }; b: DIt
           </svg>
         </span>
         {card(b, pb, good === "b", b.title)}
+      </div>
+    </Frame>
+  );
+}
+
+function Kinds({ groups, caption }: { groups: { title: string; icon?: IllustName; items: string[] }[]; caption?: string }) {
+  const clock = useClock(groups.length * 0.7 + 1);
+  const tt = clock.t % (groups.length * 0.7 + 3);
+  return (
+    <Frame clock={clock} label={plain(groups.map((g) => `${g.title}: ${g.items.join("、")}`).join("。"))} caption={caption} wide>
+      <div className="dg-kinds" style={{ ["--n" as string]: groups.length }}>
+        {groups.map((g, i) => {
+          const p = span(tt, i * 0.7, i * 0.7 + 0.6);
+          return (
+            <div key={i} className="dg-cmp-card" style={{ opacity: 0.2 + 0.8 * p, transform: `translateY(${(1 - p) * 12}px)` }}>
+              <div className="hd"><b>{bun(g.title)}</b></div>
+              {g.icon && <Illust name={g.icon} size={56} />}
+              <ul>{g.items.map((x, j) => <li key={j}>{bun(x)}</li>)}</ul>
+            </div>
+          );
+        })}
       </div>
     </Frame>
   );
@@ -1124,6 +1145,7 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "flow": return <Flow items={d.items} arrows={d.arrows} caption={caption} />;
     case "cycle": return <Cycle items={d.items} center={d.center} caption={caption} />;
     case "timeline": return <Timeline items={d.items} caption={caption} />;
+    case "kinds": return <Kinds groups={d.groups} caption={caption} />;
     case "compare": return <Compare a={d.a} b={d.b} good={d.good} caption={caption} />;
     case "branch": return <Branch scene={d.scene} options={d.options} caption={caption} />;
     case "uta": return <Uta ku={d.ku} caption={caption} />;
