@@ -1,5 +1,6 @@
 import type { Figure as Fig } from "@/lib/manabi/types";
 import { IllustAt, type IllustName } from "./Illust";
+import { Rittai, Zu } from "./Figure3";
 import { Angle, ArrayFig, BandGraph, BarGraph, DotPlot, Frac, LineGraph, Lines, PieGraph, Place, Rect, Scale, SHAPE_NAME, Shapes, Table, Tape } from "./Figure2";
 
 /*
@@ -712,5 +713,7 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "pie": return <PieGraph parts={fig.parts} />;
     case "band": return <BandGraph parts={fig.parts} />;
     case "dotplot": return <DotPlot {...fig} />;
+    case "zu": return <Zu {...fig} />;
+    case "rittai": return <Rittai {...fig} />;
   }
 }

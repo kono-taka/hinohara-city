@@ -156,7 +156,7 @@ export function retryLine(ex: Exercise, value: string, miss: number): string {
   const num = /^[0-9]+$/.test(normalize(ex.a)) && /^[0-9]+$/.test(normalize(value));
   if (miss >= 2) return "だいじょうぶ。下の ヒントを 見て、いっしょに たしかめよう。";
   if (num && Math.abs(a - v) === 1) return "おしい! 1つだけ ちがうよ。もういちど かぞえて みよう。";
-  if (num && ex.fig) return "ずを みて、もう いちど かぞえて みよう。";
+  if (num && ex.fig) return ["zu", "rect", "angle"].includes(ex.fig.k) ? "ずを みて、もう いちど たしかめよう。" : "ずを みて、もう いちど かぞえて みよう。";
   return "おしい! もういちど やって みよう。";
 }
 

@@ -85,9 +85,17 @@ export type Figure =
   /** ドットプロット(同じ 値の ●を 積む。mean に 平均の ▲) */
   | { k: "dotplot"; values: number[]; from: number; to: number; step?: number; unit?: string; mean?: number }
   /** 表 */
-  | { k: "table"; head: string[]; rows: string[][] };
+  | { k: "table"; head: string[]; rows: string[][] }
+  /* ---- 図形の 問題(Figure3.tsx) ---- */
+  /** 長さ・角を 書きこんだ 平面の 図形。sides[i] は 頂点 i→i+1 の 辺(辺 0 が 底辺)、angles[i] は 頂点 i の 角、height は 高さ(点線)、
+   *  diag は ひし形の 対角線[たて, よこ]、r/d/center は 円の 半径・直径・中心。cut は 頂点と 頂点を むすぶ 点線、label は 中に 書く 文字。pair で 左右を うらがえした 合同な 図形を 右に ならべる。「?」は もとめる ところ */
+  | { k: "zu"; shape: ZuShape; sides?: string[]; angles?: string[]; height?: string; diag?: string[]; cut?: [number, number][]; label?: string; r?: string; d?: string; center?: string; right?: number[]; pair?: { sides?: string[]; angles?: string[] } }
+  /** 立体の 見取図(見えない 辺は 点線)。w よこ・d おく・h 高さ・r 半径・dia 直径・area 底面の 面積(上の 面に 書く) */
+  | { k: "rittai"; kind: RittaiKind; w?: string; d?: string; h?: string; r?: string; dia?: string; area?: string };
 
-export type ShapeKind = "sankaku" | "shikaku" | "chokaku-sankaku" | "seihoukei" | "chouhoukei" | "nitouhen" | "seisankaku" | "heikou" | "daikei" | "hishigata" | "en";
+export type ShapeKind = "sankaku" | "shikaku" | "chokaku-sankaku" | "seihoukei" | "chouhoukei" | "nitouhen" | "seisankaku" | "heikou" | "daikei" | "hishigata" | "en" | "seigokaku" | "seirokkaku" | "seihakkaku";
+export type ZuShape = ShapeKind | "gokaku" | "rokkaku" | "hakkaku" | "hanen" | "shibun";
+export type RittaiKind = "chokuhoutai" | "rippoutai" | "sankakuchu" | "shikakuchu" | "gokakuchu" | "rokkakuchu" | "enchu" | "kyuu" | "tenkai";
 
 /** x・y は 絵の 中の 名前の まん中(%)。w・h は わくの 大きさ(%)。ないときは 名前の 長さから 決める */
 /** 写真で かぞえる なかま。spots は 1つずつの まん中(%) */

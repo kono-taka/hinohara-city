@@ -124,6 +124,12 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
       return "テープ図{ず}で、わかって いる ところと もとめる ところ(きいろ)を たしかめよう。";
     case "shapes":
       return "へんの かずと、かどの かたちを 見{み}て みよう。";
+    case "zu":
+      return "図{ず}に 書{か}いて ある 長{なが}さや 角{かく}と、もとめる ところ(?)を たしかめよう。";
+    case "rittai":
+      return fig.w || fig.h || fig.r || fig.dia || fig.area
+        ? "図{ず}に 書{か}いて ある 長{なが}さを たしかめて、式{しき}に あてはめよう。"
+        : "見{み}えない ところは 点線{てんせん}で かいて あるよ。うらがわも わすれずに かぞえよう。";
     case "bargraph":
       return "1めもりが いくつかを たしかめてから、ぼうの 高{たか}さを よもう。";
     case "table":
