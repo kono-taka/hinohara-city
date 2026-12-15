@@ -1,3 +1,4 @@
+import { calcHint } from "./calc-hint";
 import type { Exercise, Figure } from "./types";
 
 /*
@@ -73,9 +74,19 @@ export function helpFigure(ex: Exercise): Figure | undefined {
   return undefined;
 }
 
-/** 図に あわせた ヒント */
-export function hintFor(ex: Exercise, fig: Figure | undefined): string {
+/**
+ * まちがえた ときの ヒント(はら先生)
+ *   1. 問題に 書いた hint(hints.ts から つく ものも ふくむ)
+ *   2. 図に あわせた ヒント
+ *   3. しき だけの 問題は、その しきの 数で つくる(calc-hint.ts)
+ * どれも なければ undefined(中身の ない「もういちど よんで」は 出さない。tenken が 止める)
+ */
+export function hintFor(ex: Exercise, fig: Figure | undefined): string | undefined {
   if (ex.hint) return ex.hint;
+  return figHint(fig) ?? calcHint(ex.q, ex.a);
+}
+
+function figHint(fig: Figure | undefined): string | undefined {
   switch (fig?.k) {
     case "parts":
       return "はこの 中{なか}の 赤{あか}い ●(かくれて いる ぶん)を かぞえて みよう。";
@@ -135,6 +146,6 @@ export function hintFor(ex: Exercise, fig: Figure | undefined): string {
     case "table":
       return "表{ひょう}の たてと よこが まじわる ところを よもう。";
     default:
-      return "もんだいを もういちど ゆっくり よんで、ものを つかって やって みよう。";
+      return undefined;
   }
 }

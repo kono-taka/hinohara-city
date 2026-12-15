@@ -236,6 +236,9 @@ export function ExItem({
   const short = numeric && !!s.value && s.result === null && normalize(s.value).length < want.length;
   const help = s.miss > 0 && s.result !== "ok" ? helpFigure(ex) : undefined;
   const showHelpFig = help && (ex.photo || !(ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help)));
+  const hint = s.miss > 0 ? hintFor(ex, help ?? ex.fig) : undefined;
+  // 考え方が 書いて ない ときは、図が あれば 図で、なければ ヒント(その問いの かぎ)を もう一度 見せる
+  const why = ex.why ?? (help || ex.fig ? "ずで たしかめて、つぎの もんだいで もういちど やって みよう。" : hint);
   return (
     <li
       className={`mn-ex ${s.result ?? ""} ${className}`}
@@ -312,12 +315,12 @@ export function ExItem({
       )}
       {s.miss > 0 && s.result !== "ok" && (
         <div className="mn-help" aria-live="polite">
-          <p className="mn-help-h"><TalkIcon id="harasensei" face="think" size={40} /><span>ヒント: {bun(hintFor(ex, help ?? ex.fig))}</span></p>
+          {hint && <p className="mn-help-h"><TalkIcon id="harasensei" face="think" size={40} /><span>ヒント: {bun(hint)}</span></p>}
           {showHelpFig && <div className="mn-fig"><Figure fig={help} /></div>}
           {s.miss >= 2 &&
             (s.shown ? (
               <p className="mn-why">
-                こたえは <b>{ex.a}</b>。{bun(ex.why ?? "ずで たしかめて、つぎの もんだいで もういちど やって みよう。")}
+                こたえは <b>{ex.a}</b>。{why && bun(why)}
               </p>
             ) : (
               <button type="button" className="mn-why-btn" onClick={() => onChange({ shown: true })}>
