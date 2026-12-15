@@ -322,20 +322,20 @@ function Bars({ items, unit, pick }: { items: { label: string; len: number }[]; 
 
 function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: number; marks?: number[]; blank?: number[] }) {
   const n = to - from;
-  const step = Math.min(40, Math.max(14, 640 / n));
-  const w = n * step + 40;
-  const props = svgProps(w, 64, `${from}から${to}までのかずの線`);
-  // 線が長いときは ちぢめず、よこに スクロールして よめる大きさを たもつ。
-  // 10くらいまでは スマホの はばに ちぢめて 全部を 見せる(スクロールに 気づかず 8〜10が 見えなかった。2026-12-15 npm run kodomo)
-  const fit = n <= 12;
+  // いつも スマホの はばに おさめる(よこスクロールだと 右の ▲や こたえの 数が 見えない。2026-12-16 子ども役レビュー)。
+  // 数字は 10こ くらいまでに へらして、大きく 書く。
+  const W = 340;
+  const step = (W - 40) / n;
+  const every = [1, 2, 5, 10, 20, 25, 50, 100].find((k) => n / k <= 10) ?? 100;
+  const props = svgProps(W, 64, `${from}から${to}までのかずの線`);
   return (
-    <svg {...props} {...(fit ? {} : { width: w, style: { ...props.style, maxWidth: "none" } })}>
+    <svg {...props}>
       <line x1={20} y1={24} x2={20 + n * step} y2={24} stroke={INK} strokeWidth={2} />
       {Array.from({ length: n + 1 }, (_, i) => {
         const v = from + i;
         const x = 20 + i * step;
         const big = v % 5 === 0;
-        const showLabel = n <= 20 ? true : v % 10 === 0 || marks.includes(v);
+        const showLabel = v % every === 0 || (every <= 2 && n <= 20);
         return (
           <g key={i}>
             <line x1={x} x2={x} y1={big ? 12 : 17} y2={31} stroke={INK} strokeWidth={big ? 2 : 1} />
@@ -344,7 +344,7 @@ function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: numbe
               <rect x={x - 13} y={37} width={26} height={24} rx={5} fill="#ffd23f" stroke={INK} strokeWidth={2} />
             ) : (
               showLabel && (
-                <text x={x} y={55} textAnchor="middle" fontSize={n > 20 ? 16 : 15} fontWeight={700} fill={INK}>
+                <text x={x} y={55} textAnchor="middle" fontSize={n > 10 ? 15 : 17} fontWeight={700} fill={INK}>
                   {v}
                 </text>
               )

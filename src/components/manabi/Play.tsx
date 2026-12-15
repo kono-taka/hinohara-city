@@ -189,6 +189,7 @@ function HissanPlay({ a, b, op }: { a: number; b: number; op: "+" | "-" }) {
     }
   }
   const last = L + 1;
+  useStepPartDone(step === last);
   const say = (s: number): string => {
     if (s === 0) return "位{くらい}を たてに そろえて 書{か}いたよ。計算{けいさん}は 一の位{くらい}から。";
     if (s === last) return `こたえは ${res}。`;
@@ -238,7 +239,7 @@ function HissanPlay({ a, b, op }: { a: number; b: number; op: "+" | "-" }) {
       </svg>
       <div className="pl-ctrl">
         <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)} disabled={step === 0}>はじめから</button>
-        <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>つぎへ</button>
+        <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>1つ すすめる ▶</button>
       </div>
       <Line who={step === last ? "hinopon" : "harasensei"} face={step === last ? "happy" : "normal"}>{say(step)}</Line>
     </div>
@@ -251,6 +252,7 @@ function MulPlay({ a, b }: { a: number; b: number }) {
   const res = a * b;
   const la = len(a);
   const two = b >= 10;
+  useStepPartDone(step === (two ? 3 : la + 1));
   const L = Math.max(len(res), la, len(b));
   const cw = L >= 4 ? 44 : 52;
   const W = 60 + cw * L + 12;
@@ -285,7 +287,7 @@ function MulPlay({ a, b }: { a: number; b: number }) {
         </svg>
         <div className="pl-ctrl">
           <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)} disabled={step === 0}>はじめから</button>
-          <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>つぎへ</button>
+          <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>1つ すすめる ▶</button>
         </div>
         <Line who={step === last ? "hinopon" : "harasensei"} face={step === last ? "happy" : "normal"}>{lines[step]}</Line>
       </div>
@@ -329,7 +331,7 @@ function MulPlay({ a, b }: { a: number; b: number }) {
       </svg>
       <div className="pl-ctrl">
         <button type="button" className="pl-btn wide ghost" onClick={() => setStep(0)} disabled={step === 0}>はじめから</button>
-        <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>つぎへ</button>
+        <button type="button" className="pl-btn wide" onClick={() => setStep((s) => Math.min(last, s + 1))} disabled={step === last}>1つ すすめる ▶</button>
       </div>
       <Line who={step === last ? "hinopon" : "harasensei"} face={step === last ? "happy" : "normal"}>{say(step)}</Line>
     </div>
@@ -632,6 +634,7 @@ function SplitPlay({ n }: { n: number }) {
 /* ---------- かくれた 数(はこを あけて たしかめる) ---------- */
 function HidePlay({ n, show }: { n: number; show: number }) {
   const [open, setOpen] = useState(false);
+  useStepPartDone(open);
   const s = 52;
   const hid = n - show;
   const w = n * s + 8;
@@ -911,6 +914,7 @@ function Make10Play({ a, b }: { a: number; b: number }) {
   const need = 10 - a;
   const rest = b - need;
   const [stage, setStage] = useState(0);
+  useStepPartDone(stage >= 3);
   const lines: [CharacterId, Face, string][] = [
     ["harasensei", "normal", `${a}と ${b}。ひだりの わくは あと ${need}で いっぱいに なるね。`],
     ["noppy", "think", `${b}を ${need}と ${rest}に わけたよ。きいろの わくの ${need}こを うごかそう。`],
@@ -950,6 +954,7 @@ function Break10Play({ n, minus }: { n: number; minus: number }) {
   const ones = n - 10;
   const left = 10 - minus;
   const [stage, setStage] = useState(0);
+  useStepPartDone(stage >= 3);
   const lines: [CharacterId, Face, string][] = [
     ["harasensei", "normal", `${n}は 10と ${ones}。${n}\u00a0-\u00a0${minus}を かんがえよう。`],
     ["noppy", "think", `ばらの ${ones}からは ${minus}を とれないね…。`],

@@ -37,7 +37,7 @@ export const dynamicParams = false;
  */
 const HANDS_ON = new Set<Block["t"]>(["play", "photocount", "picquiz", "sagasu"]);
 /* おわった ことを しらせる「やって みる」(useStepPartDone)。おわるまで「つぎへ」を 光らせない */
-const WAIT_PLAY = new Set<string>(["kubaru"]);
+const WAIT_PLAY = new Set<string>(["kubaru", "hissan", "mul", "make10", "break10", "hide"]);
 function stepParts(blocks: Block[]): Block[][] {
   const out: Block[][] = [[]];
   blocks.forEach((b, i) => {

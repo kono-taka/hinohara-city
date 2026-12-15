@@ -23,7 +23,27 @@ export function plain(text: string): string {
  * 文の 中の ● は、図の ● と おなじ 色で 出す(文は 黒い ●、図は 青い ●、と ずれないように)。
  * 「あかい ●」「赤{あか}い ●」は 赤、ほかは 図の きほんの 青。
  */
+const FRAC = /(?<![\d/.])(\d{1,3})\/(\d{1,3})(?![\d/])/;
+const FRAC_G = new RegExp(FRAC.source, "g");
+
 function dots(text: string, red: boolean, key: string | number): ReactNode {
+  if (FRAC.test(text)) {
+    // 分数「2/5」は たての 形(分子が 上、分母が 下)で 出す。「下の 数を 分母」と 教える ときに、ななめ線だと 上も 下も ない(2026-12-16 子ども役レビュー)
+    const out: ReactNode[] = [];
+    let last = 0;
+    for (const m of text.matchAll(FRAC_G)) {
+      if (m.index > last) out.push(dots(text.slice(last, m.index), red, `${key}f${m.index}`));
+      out.push(
+        <span key={`${key}F${m.index}`} className="mn-frac" aria-label={`${m[2]}ぶんの${m[1]}`}>
+          <span>{m[1]}</span>
+          <span>{m[2]}</span>
+        </span>,
+      );
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push(dots(text.slice(last), red, `${key}fz`));
+    return out;
+  }
   if (!text.includes("●")) return text;
   return text.split("●").flatMap((t, i) => (i === 0 ? [t] : [<span key={`${key}-${i}`} className={red ? "mn-dot r" : "mn-dot b"}>●</span>, t]));
 }
