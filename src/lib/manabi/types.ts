@@ -182,7 +182,17 @@ export type PlayW =
    * お店の 図。shiire=しいれて うる 流れを 1つずつ 見る(品物と お金の 向き)、
    * mouke=しいれた ねだんと 売る ねだんを かえると、もうけが 見える
    */
-  | { k: "shop"; mode: "shiire" | "mouke"; buy: number; sell: number; item?: string };
+  | { k: "shop"; mode: "shiire" | "mouke"; buy: number; sell: number; item?: string }
+  /** かいもの: さいふの お金(money)で、品物を かごに 入れる。のこりが へり、たりない ものは 買えない */
+  | { k: "kaimono"; money: number; items: { name: string; icon: IllustName; price: number }[] }
+  /** ちょきん: ボタン 1回で per 円 たまる。goal の 品物に とどくと 買える */
+  | { k: "chokin"; per: number; goal: { name: string; icon: IllustName; price: number } }
+  /** ぎんこうに あずける: start 円を あずけ、1年ごとに 100円に つき rate 円 ふえる(たとえばの 数) */
+  | { k: "ginko"; start: number; rate: number; years?: number }
+  /** かかる お金: もうけ(gain)から、costs を 1つずつ はらうと のこりが へる */
+  | { k: "hiyou"; gain: number; costs: { name: string; yen: number }[] }
+  /** ねだんの きまり方: とれた 量と 買いたい 人の 多さを かえると、ねだんが 動く(たとえばの 数) */
+  | { k: "nedan"; item: string; icon: IllustName; base: number };
 
 export type Exercise = {
   q: string;

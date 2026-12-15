@@ -76,7 +76,7 @@ function usePace(n: number) {
     setLow(g > 0 && g <= 2);
   }, []);
   const last = k >= n - 1;
-  return { low, k, manual: low ? { label: last ? "はじめから" : "つぎ ▶", onClick: () => setK(last ? 0 : k + 1) } : undefined };
+  return { low, k, manual: low ? { label: last ? "はじめから" : "うごかす ▶", onClick: () => setK(last ? 0 : k + 1) } : undefined };
 }
 
 /* ---------- 小さな道具 ---------- */
@@ -261,7 +261,7 @@ function Cycle({ items, center, caption }: { items: DItem[]; center?: string; ca
             );
           })}
           {center && (
-            <text x={cx} y={cy + 6} textAnchor="middle" fontSize={17} fontWeight={900} fill="var(--mx-subj-deep)">{center}</text>
+            <text x={cx} y={cy + 6} textAnchor="middle" fontSize={17} fontWeight={900} fill="var(--mx-subj-deep)">{plain(center)}</text>
           )}
         </svg>
         {items.map((x, k) => {
