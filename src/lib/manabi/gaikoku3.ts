@@ -135,6 +135,7 @@ const units: Unit[] = [
       { t: "diagram", d: { k: "chips", parts: [{ text: "one", label: "1" }, { text: "two", label: "2" }, { text: "three", label: "3" }, { text: "ten", label: "10", hi: true }, { text: "twenty", label: "20" }] }, caption: "数{かず}の言{い}い方{かた}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "How many apples?" }, { icon: "hinopon", text: "Five apples." }] }, caption: "いくつ? と聞{き}く" },
       { t: "p", text: "英語{えいご}では、2つ以上{いじょう}の物{もの}には、ことばの終{お}わりに「s」をつけることが多{おお}い(apple → apples)。" },
+      { t: "diagram", d: { k: "compare", a: { title: "1つ", icon: "apple", text: "an apple" }, b: { title: "2つ以上{いじょう}", icon: "apple", text: "two apples(s がつく)" } }, caption: "数{かず}がふえると、言葉{ことば}の終{お}わりが変{か}わる" },
       { t: "key", text: "How many apples? のように数{かず}をたずねて、Five apples. と数{かず}で答{こた}える。" },
     ],
     practice: [
@@ -231,6 +232,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "chips", parts: [{ text: "A", label: "エイ" }, { text: "B", label: "ビー" }, { text: "C", label: "シー" }, { text: "P", label: "ピー", hi: true }] }, caption: "文字{もじ}には名前{なまえ}(読{よ}み方{かた})がある" },
       { t: "p", text: "アルファベットは26文字{もじ}。町{まち}のかんばんにも、P(ちゅう車{しゃ}場{じょう})、WC(トイレ)、JR などの大文字{だいもんじ}がある。" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "car", text: "P: ちゅう車場{しゃじょう}" }, { icon: "home", text: "WC: トイレ" }, { icon: "school", text: "JR: 電車{でんしゃ}の会社{かいしゃ}" }] }, caption: "町{まち}で見{み}つかる大文字{おおもじ}" },
       { t: "key", text: "アルファベットの大文字{だいもんじ}は26こ。1つ1つに読{よ}み方{かた}(名前{なまえ})がある。" },
       { t: "say", who: "harasensei", text: "ほうほう、ローマ字{じ}で使{つか}った文字{もじ}と同{おな}じだね。国語{こくご}で習{なら}ったことが英語{えいご}でも役{やく}に立{た}つんだ。" },
     ],

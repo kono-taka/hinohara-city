@@ -129,6 +129,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Can you swim?" }, { icon: "hinopon", text: "Yes, I can. I can swim fast." }, { icon: "noppy", text: "Can you cook?" }, { icon: "hinopon", text: "No, I can't." }] }, caption: "できることを聞{き}く・答{こた}える" },
       { t: "p", text: "友{とも}だちをしょうかいするときは、She can play the piano. のように He / She を使{つか}う。" },
+      { t: "diagram", d: { k: "kinds", groups: [{ title: "自分{じぶん}のこと", icon: "boy", items: ["I can swim."] }, { title: "男{おとこ}の子{こ}のこと", icon: "boy", items: ["He can swim."] }, { title: "女{おんな}の子{こ}のこと", icon: "girl", items: ["She can play the piano."] }] }, caption: "だれのことかで、はじめの言葉{ことば}が変{か}わる" },
       { t: "key", text: "I can 〇〇. でできること、Can you 〇〇? で相手{あいて}に聞{き}く。" },
     ],
     practice: [
@@ -227,6 +228,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "harasensei", text: "What would you like?" }, { icon: "noppy", text: "I'd like pizza and orange juice." }, { icon: "noppy", text: "How much?" }, { icon: "harasensei", text: "It's 800 yen." }] }, caption: "レストランでの注文{ちゅうもん}" },
       { t: "p", text: "I want pizza. より I'd like pizza. の方{ほう}が、ていねいな言{い}い方{かた}になる。" },
+      { t: "diagram", d: { k: "compare", a: { title: "I want pizza.", icon: "think", text: "ピザがほしい。(ふつうの言{い}い方{かた})" }, b: { title: "I'd like pizza.", icon: "heart", text: "ピザをお願{ねが}いします。(ていねい)" }, good: "b" }, caption: "お店{みせ}では、ていねいな言{い}い方{かた}で" },
       { t: "key", text: "What would you like? と聞{き}かれたら、I'd like 〇〇. でていねいに答{こた}える。" },
     ],
     practice: [
