@@ -39,6 +39,20 @@ export const GUIDES: Guide[] = [
     keywords: ["相続税", "しくみ", "基礎控除", "法定相続人", "法定相続分", "配偶者の税額軽減", "申告期限"],
     updated: "令和8年12月13日", updatedIso: "2026-12-13",
   },
+  {
+    slug: "rougo", title: "老後のお金と年金のしくみ", short: "老後のお金のしくみ",
+    desc: "国の年金のしくみ、令和8年度の年金額の例、65歳以上の世帯の生活費、受け取りはじめる年齢による違いを、順に説明します。老後に備える額の考え方もまとめました。",
+    tool: "rougo", icon: "wallet", tone: "life",
+    keywords: ["老後資金", "年金", "国民年金", "厚生年金", "繰下げ", "老後 生活費", "令和8年度"],
+    updated: "令和8年12月14日", updatedIso: "2026-12-14",
+  },
+  {
+    slug: "kyouikuhi", title: "子どもの教育費と支援のしくみ", short: "教育費のしくみ",
+    desc: "公立・私立の学習費、大学の学費、児童手当、高校の授業料の支援、大学の修学支援新制度を、公的な統計と令和8年度の制度にそって順に説明します。",
+    tool: "kyouikuhi", icon: "book", tone: "life",
+    keywords: ["教育費", "子供の学習費調査", "大学 学費", "児童手当", "高校無償化", "修学支援新制度", "多子世帯"],
+    updated: "令和8年12月14日", updatedIso: "2026-12-14",
+  },
 ];
 
 export const guidePath = (slug: string) => `/commons/shikumi/${slug}`;

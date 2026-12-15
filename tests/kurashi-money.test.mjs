@@ -109,3 +109,52 @@ test("時給・月給から年収: 時給1,200円×5時間×週4日は年124万8
   assert.equal(weeklyHoursFor(1_299_999, 1200), 20.8); // 1,299,999 / (1,200×52) = 20.83
   assert.equal(weeklyHoursFor(1_300_000, 0), 0);
 });
+
+// ---------- 老後資金・教育費 ----------
+import { rougo, NENKIN_REI, ROUGO_SEIKATSUHI, gakushuhiRest, gakkoRest, SHINRO, DAIGAKU, daigakuTotal, jidouTeate } from "../src/lib/kurashi-money.ts";
+
+test("老後資金: 夫婦の例の年金と家計調査の生活費では、毎月の不足は約5万円・30年で約1,815万円", () => {
+  const r = rougo({ pension: NENKIN_REI.fuufu, living: ROUGO_SEIKATSUHI.fuufu, age: 40, until: 95, savings: 0 });
+  assert.equal(r.net, Math.round(237_279 * 0.9));
+  assert.equal(r.gapMonthly, 263_979 - 213_551);
+  assert.equal(r.years, 30);
+  assert.equal(r.need, r.gapMonthly * 360);
+  assert.equal(r.yearsToStart, 25);
+});
+
+test("老後資金: 年金でまかなえれば不足は0。貯えが多ければ備える額は0", () => {
+  assert.equal(rougo({ pension: 300_000, living: 200_000, age: 50, until: 95, savings: 0 }).need, 0);
+  assert.equal(rougo({ pension: 100_000, living: 200_000, age: 50, until: 95, savings: 99_999_999 }).toPrepare, 0);
+});
+
+test("老後資金: いまが70歳なら、70歳から数える。備える年数は0", () => {
+  const r = rougo({ pension: 100_000, living: 150_000, age: 70, until: 95, savings: 0 });
+  assert.equal(r.years, 25);
+  assert.equal(r.yearsToStart, 0);
+});
+
+test("教育費: 0歳から、小・中・高とも公立は約543万円、小学校から私立は約1,872万円（幼稚園を除く）", () => {
+  assert.equal(gakushuhiRest(0, SHINRO[0]), 2_017_378 + 1_626_213 + 1_787_328);
+  assert.equal(gakushuhiRest(0, SHINRO[3]), 10_974_394 + 4_671_589 + 3_077_235);
+  // 幼稚園から高校まで、すべて公立は、文部科学省の示す約596万円
+  assert.equal(gakushuhiRest(0, SHINRO[0], "kou"), 5_963_096);
+});
+
+test("教育費: 途中の年齢からは、残りの年数の分だけ", () => {
+  assert.equal(gakkoRest("shou", "kou", 9), Math.round(2_017_378 * 3 / 6));
+  assert.equal(gakkoRest("shou", "kou", 12), 0);
+  assert.equal(gakkoRest("kou", "kou", 3), 1_787_328);
+  assert.equal(gakushuhiRest(18, SHINRO[0]), 0);
+});
+
+test("教育費: 大学4年間の学校に納めるお金（国立は標準額で約243万円）", () => {
+  assert.equal(daigakuTotal(DAIGAKU[0]), 282_000 + 535_800 * 4);
+  assert.ok(daigakuTotal(DAIGAKU[1]) < daigakuTotal(DAIGAKU[2]));
+});
+
+test("児童手当: 0歳から高校卒業までで約234万円、第3子以降は約648万円", () => {
+  assert.equal(jidouTeate(0), 36 * 15_000 + 180 * 10_000);
+  assert.equal(jidouTeate(0, true), 216 * 30_000);
+  assert.equal(jidouTeate(10), 8 * 12 * 10_000);
+  assert.equal(jidouTeate(18), 0);
+});

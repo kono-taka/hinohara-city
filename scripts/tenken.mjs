@@ -23,9 +23,9 @@ function walk(dir, out = []) {
 }
 const files = ["src/app", "src/components", "src/lib"].flatMap((d) => walk(join(ROOT, d)));
 const rel = (p) => relative(ROOT, p);
-const isManabi = (p) => /manabi/.test(p);
-const isCommons = (p) => /commons/.test(p);
-const isCity = (p) => !isManabi(p) && !isCommons(p) && !/hinopon/.test(p);
+const isManabi = (p) => /manabi/.test(rel(p)); // 作業場所の名前(wt-commons など)に引っぱられないよう、リポジトリの中の道すじで見る
+const isCommons = (p) => /commons/.test(rel(p));
+const isCity = (p) => !isManabi(p) && !isCommons(p) && !/hinopon/.test(rel(p));
 
 /* ---------- 1. 曜日を暦で確かめる ---------- */
 const W = "月火水木金土日";
