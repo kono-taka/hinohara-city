@@ -346,6 +346,26 @@ function Compare({ a, b, good, caption }: { a: DItem & { title: string }; b: DIt
   );
 }
 
+function List({ items, caption }: { items: DItem[]; caption?: string }) {
+  const clock = useClock(items.length * 0.5 + 1);
+  const tt = clock.t % (items.length * 0.5 + 3);
+  return (
+    <Frame clock={clock} label={plain(items.map((x) => x.text).join("。"))} caption={caption} wide>
+      <ul className="dg-list">
+        {items.map((x, i) => {
+          const p = span(tt, i * 0.5, i * 0.5 + 0.5);
+          return (
+            <li key={i} style={{ opacity: 0.2 + 0.8 * p, transform: `translateY(${(1 - p) * 10}px)` }}>
+              {x.icon && <span className="ic"><Illust name={x.icon} size={44} /></span>}
+              <span className="tx">{bun(x.text)}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </Frame>
+  );
+}
+
 function Kinds({ groups, caption }: { groups: { title: string; icon?: IllustName; items: string[] }[]; caption?: string }) {
   const clock = useClock(groups.length * 0.7 + 1);
   const tt = clock.t % (groups.length * 0.7 + 3);
@@ -1170,6 +1190,7 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "flow": return <Flow items={d.items} arrows={d.arrows} caption={caption} />;
     case "cycle": return <Cycle items={d.items} center={d.center} caption={caption} />;
     case "timeline": return <Timeline items={d.items} caption={caption} />;
+    case "list": return <List items={d.items} caption={caption} />;
     case "kinds": return <Kinds groups={d.groups} caption={caption} />;
     case "compare": return <Compare a={d.a} b={d.b} good={d.good} caption={caption} />;
     case "branch": return <Branch scene={d.scene} options={d.options} caption={caption} />;

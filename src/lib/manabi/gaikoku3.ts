@@ -84,7 +84,7 @@ const units: Unit[] = [
       { t: "say", who: "harasensei", text: "ほうほう、今{いま}の気持{きも}ちを、英語{えいご}で言{い}ってみよう。いろいろな気持{きも}ちの言{い}い方{かた}があるよ。" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ text: "happy(うれしい)" }, { text: "fine(元気{げんき})" }, { text: "sleepy(ねむい)" }, { text: "hungry(おなかがすいた)" }] }, caption: "気持{きも}ちを表{あらわ}す言葉{ことば}" },
+      { t: "diagram", d: { k: "list", items: [{ text: "happy(うれしい)" }, { text: "fine(元気{げんき})" }, { text: "sleepy(ねむい)" }, { text: "hungry(おなかがすいた)" }] }, caption: "気持{きも}ちを表{あらわ}す言葉{ことば}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "harasensei", text: "How are you?" }, { icon: "noppy", text: "I'm sleepy." }] }, caption: "たずねて、こたえる" },
       { t: "key", text: "How are you? と聞{き}かれたら、I'm happy. のように、I'm のあとに今{いま}の気持{きも}ちを言{い}う。" },
     ],
@@ -181,7 +181,7 @@ const units: Unit[] = [
       { t: "say", who: "harasensei", text: "ほうほう、好{す}きな物{もの}の言{い}い方{かた}と、聞{き}き方{かた}があるよ。まずは自分{じぶん}の好{す}きな色{いろ}を言{い}ってみよう。" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ text: "red(赤{あか})" }, { text: "blue(青{あお})" }, { text: "yellow(黄色{きいろ})" }, { text: "green(みどり)" }] }, caption: "色{いろ}の言{い}い方{かた}" },
+      { t: "diagram", d: { k: "list", items: [{ text: "red(赤{あか})" }, { text: "blue(青{あお})" }, { text: "yellow(黄色{きいろ})" }, { text: "green(みどり)" }] }, caption: "色{いろ}の言{い}い方{かた}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Do you like blue?" }, { icon: "hinopon", text: "Yes, I do. I like blue." }] }, caption: "好{す}き? と聞{き}く" },
       { t: "key", text: "I like blue. で好{す}きな物{もの}を言{い}い、Do you like blue? で相手{あいて}に聞{き}く。" },
     ],

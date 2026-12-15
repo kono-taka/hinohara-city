@@ -158,7 +158,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "たね" }, { icon: "leaf", text: "ふたば" }, { icon: "leaf", text: "ほんば" }, { icon: "asagao", text: "つぼみ・はな" }, { icon: "star", text: "また たね" }], center: "あさがおの いちねん" }, caption: "種{たね}から 種{たね}へ、命{いのち}が つながる" },
-      { t: "diagram", d: { k: "steps", items: [{ icon: "water", text: "みず" }, { icon: "sun", text: "ひかり" }, { icon: "hands", text: "つち" }] }, caption: "植物{しょくぶつ}が そだつには この 3つ" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "water", text: "みず" }, { icon: "sun", text: "ひかり" }, { icon: "hands", text: "つち" }] }, caption: "植物{しょくぶつ}が そだつには この 3つ" },
       { t: "key", text: "植物{しょくぶつ}が そだつには、水{みず}・光{ひかり}・土{つち}が ひつよう。" },
       { t: "key", text: "毎日{まいにち} 見{み}て、きが ついた ことを かんさつカードに 書{か}く。色{いろ}・形{かたち}・大{おお}きさ・数{かず}。" },
       { t: "try", steps: ["ゆびで つちに あなを あける(ゆびの 先{さき}が うまる くらい)", "たねを いれて つちを かぶせる", "みずを たっぷり あげる", "めが でたら、ひを かぞえて きろく する"] },
@@ -205,7 +205,7 @@ const units: Unit[] = [
       { t: "photo", src: "/manabi/photo/seikatsu-natsu-iromizu.webp", w: 1200, h: 896, alt: "あさがおで つくった いろみずの ペットボトルが ならび、ひかりで いろが じめんに うつって いる" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "sun", text: "ぼうしを かぶる" }, { icon: "water", text: "こまめに みずを のむ" }, { icon: "tree", text: "ひかげで やすむ" }] }, caption: "あつい 日{ひ}は ねっちゅうしょうに 気{き}を つける" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "sun", text: "ぼうしを かぶる" }, { icon: "water", text: "こまめに みずを のむ" }, { icon: "tree", text: "ひかげで やすむ" }] }, caption: "あつい 日{ひ}は ねっちゅうしょうに 気{き}を つける" },
       { t: "key", text: "夏{なつ}の しるし: あつい、せみが なく、草{くさ}が よく のびる、あさがおが さく。" },
       { t: "key", text: "水{みず}で 遊{あそ}ぶ: みずでっぽう、いろみず、しゃぼんだま。ためして、くふうする。" },
       { t: "key", text: "しゃぼんだまは、ゆっくり ふくと 大{おお}きく なる。" },
@@ -251,7 +251,7 @@ const units: Unit[] = [
       ] },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "bug", text: "そっと さわる" }, { icon: "tablet", text: "しゃしんを とって しらべる" }, { icon: "leaf", text: "せわが できなければ もとの ばしょへ" }, { icon: "hands", text: "さわったら てを あらう" }] }, caption: "生{い}きものと なかよく する 約束{やくそく}" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "bug", text: "そっと さわる" }, { icon: "tablet", text: "しゃしんを とって しらべる" }, { icon: "leaf", text: "せわが できなければ もとの ばしょへ" }, { icon: "hands", text: "さわったら てを あらう" }] }, caption: "生{い}きものと なかよく する 約束{やくそく}" },
       { t: "key", text: "生{い}きものに よって、たべものや すみかが ちがう。しゃしんを とって、おうちの 人{ひと}と タブレットや ずかんで 調{しら}べよう。" },
       { t: "key", text: "そっと さわる。せわが できない ときは、もとの 場所{ばしょ}に かえす。" },
       { t: "key", text: "生{い}きものを さわったら、手{て}を あらう。" },
@@ -379,7 +379,7 @@ const units: Unit[] = [
       ] },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "bento", text: "ごはんの じゅんび" }, { icon: "home", text: "そうじ・せんたく" }, { icon: "bag", text: "かいもの" }, { icon: "hands", text: "じぶんの しごとを 1つ きめて つづける" }] }, caption: "おうちの 仕事{しごと}" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "bento", text: "ごはんの じゅんび" }, { icon: "home", text: "そうじ・せんたく" }, { icon: "bag", text: "かいもの" }, { icon: "hands", text: "じぶんの しごとを 1つ きめて つづける" }] }, caption: "おうちの 仕事{しごと}" },
       { t: "key", text: "ごはんを 作{つく}る、せんたく、そうじ、かいもの …。おうちの 仕事{しごと}は たくさん ある。" },
       { t: "key", text: "自分{じぶん}に できる 仕事{しごと}を 1つ 決{き}めて、毎日{まいにち} 続{つづ}ける。" },
       { t: "try", steps: ["おうちの しごとを しらべる", "じぶんに できる しごとを えらぶ", "1しゅうかん つづけて、カードに きろく", "やって みて どう だったか、かぞくと はなす"] },

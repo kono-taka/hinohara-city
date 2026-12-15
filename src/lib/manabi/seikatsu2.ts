@@ -227,7 +227,7 @@ const units: Unit[] = [
       { t: "say", who: "harasensei", text: "ほうほう、ふしぎだね。すべり台{だい}を きれいに して いるのは だれかな。" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ icon: "play", text: "公園{こうえん}" }, { icon: "book", text: "図書館{としょかん}" }, { icon: "car", text: "バス・電車{でんしゃ}" }, { icon: "school", text: "公民館{こうみんかん}" }] }, caption: "町{まち}の みんなで つかう 場所{ばしょ}" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "play", text: "公園{こうえん}" }, { icon: "book", text: "図書館{としょかん}" }, { icon: "car", text: "バス・電車{でんしゃ}" }, { icon: "school", text: "公民館{こうみんかん}" }] }, caption: "町{まち}の みんなで つかう 場所{ばしょ}" },
       { t: "p", text: "公園{こうえん}を きれいに して いる 人{ひと}、図書館{としょかん}で 本{ほん}を ならべる 人{ひと}が いる。みんなで つかう 場所{ばしょ}は、みんなで 大切{たいせつ}に する。" },
       { t: "key", text: "みんなで つかう 場所{ばしょ}には、きまりと、ささえて いる 人{ひと}が いる。" },
     ],
