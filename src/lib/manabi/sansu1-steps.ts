@@ -239,7 +239,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "fig", fig: { k: "parts", n: 6, show: 4 }, caption: "はこの 中{なか}の 赤{あか}い ●が かくれた 2こ。6は 4と 2" },
           { t: "say", who: "harasensei", text: "ほうほう、はこの 中{なか}の 赤{あか}い ●を 数{かぞ}えよう。" },
         ],
-        check: q("ぜんぶで 7こ。みえて いるのは 5こ。かくれて いるのは なんこ?", 2, { fig: { k: "parts", n: 7, show: 5 } }),
+        check: q("ぜんぶで 7こ。みえて いるのは 5こ。かくれて いるのは なんこ?", 2, { fig: { k: "parts", n: 7, show: 5, cover: true } }),
       },
       {
         title: "10の わくを いっぱいに する",

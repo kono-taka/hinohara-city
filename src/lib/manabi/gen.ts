@@ -797,6 +797,9 @@ export function generate(course: string, unit: string, seed: number, count = 8):
 /** はじめの 3わりは 図を見て、つぎの 3わりは 図を へらして、のこりは かずだけ */
 export const lvOf = (i: number, count: number): Lv => (i < Math.round(count * 0.375) ? 1 : i < Math.round(count * 0.75) ? 2 : 3);
 
+/** 「かくれて いるのは」「ふくろの 中」など、見えない 数を きく もんだいか */
+const hides = (ex: Exercise) => /かくれて いる|ふくろの 中/.test(ex.q);
+
 /**
  * だんかいに あわせて 図を つけかえる。
  *   1: かぞえれば わかる図(しきから つくる)
@@ -810,7 +813,8 @@ export function scaffold(ex: Exercise, lv: Lv): Exercise {
   if (!help) return out;
   const given = ex.fig && JSON.stringify(ex.fig) === JSON.stringify(help);
   if (ex.fig && !given) return out; // もんだいの 一部の 図
-  if (lv === 1) return { ...out, fig: help, help };
+  // かくれた 数を きく もんだいは、はこを しめた 図を 出す(まちがえたら help で 中が 見える)
+  if (lv === 1) return { ...out, fig: hides(ex) && help.k === "parts" ? { ...help, cover: true } : help, help };
   const { fig: _drop, ...rest } = out;
   void _drop;
   if (lv === 2) {

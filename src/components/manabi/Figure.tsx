@@ -553,6 +553,34 @@ function Parts({ n, show }: { n: number; show: number }) {
   );
 }
 
+/*
+ * もんだいの 図: 見えて いる ●と、ふたを した はこ。
+ * はこの 大きさは かくれた 数に かかわらず いつも 同じ(大きさで こたえが わからない ように)。
+ * こたえを まちがえたら、たすけの図(Parts)で はこの 中が 見える。
+ */
+function CoveredParts({ n, show }: { n: number; show: number }) {
+  const cols = Math.min(Math.max(show, 1), 10);
+  const rows = Math.max(1, Math.ceil(show / 10));
+  const bw = 2 * S + 8;
+  const bh = S + 10;
+  const dotsW = show > 0 ? cols * S + 10 : 0;
+  const w = 4 + dotsW + bw + 4;
+  const h = Math.max(rows * S, bh) + 8;
+  const bx = 4 + dotsW;
+  const by = 4 + (S - bh) / 2 + 1;
+  return (
+    <svg {...svgProps(w, h, `ぜんぶで${n}こ。みえているのは${show}こ。のこりは はこの なか`)}>
+      {Array.from({ length: show }, (_, i) => {
+        const cx = 4 + S / 2 + (i % 10) * S;
+        const cy = 4 + S / 2 + Math.floor(i / 10) * S;
+        return <circle key={i} cx={cx} cy={cy} r={R} fill={C1} stroke={INK} strokeWidth={2} />;
+      })}
+      <rect x={bx} y={Math.max(by, 3)} width={bw} height={bh} rx={10} fill="#ffd23f" stroke={INK} strokeWidth={2.5} />
+      <text x={bx + bw / 2} y={Math.max(by, 3) + bh / 2 + 9} textAnchor="middle" fontSize={26} fontWeight={900} fill={INK}>?</text>
+    </svg>
+  );
+}
+
 /* 10のわく 1つぶん(cells: 0=から, 1=あお, 2=さんご, 3=×で とった) */
 function Frame({ x, cells }: { x: number; cells: number[] }) {
   const cell = 36;
@@ -666,7 +694,7 @@ export default function Figure({ fig, pick }: { fig: Fig; pick?: Pick }) {
     case "tiles": return <Tiles cells={fig.cells} />;
     case "letters": return <Letters chars={fig.chars} mark={fig.mark} pick={pick} />;
     case "palette": return <Palette colors={fig.colors} pick={pick} />;
-    case "parts": return <Parts n={fig.n} show={fig.show} />;
+    case "parts": return fig.cover ? <CoveredParts n={fig.n} show={fig.show} /> : <Parts n={fig.n} show={fig.show} />;
     case "make10": return <Make10 a={fig.a} b={fig.b} />;
     case "break10": return <Break10 n={fig.n} minus={fig.minus} />;
     case "array": return <ArrayFig rows={fig.rows} cols={fig.cols} mark={fig.mark} />;

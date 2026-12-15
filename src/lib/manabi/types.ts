@@ -47,7 +47,7 @@ export type Figure =
   /** いろの パレット(いろの なまえを タッチして こたえる) */
   | { k: "palette"; colors: ColorName[] }
   /** ぜんぶで n こ。show こ見えていて、のこりは からっぽの ○(かくれている ぶん。数えれば こたえ) */
-  | { k: "parts"; n: number; show: number }
+  | { k: "parts"; n: number; show: number; /** true: かくれた ぶんは ふたを した はこ(いくつ あるか 見えない。もんだいの 図) */ cover?: boolean }
   /** くりあがり: a と b。b を 10のわくの すきまに うつして「10と いくつ」に する */
   | { k: "make10"; a: number; b: number }
   /** くりさがり: n(10と いくつ)から minus を 10の まとまりから とる */
