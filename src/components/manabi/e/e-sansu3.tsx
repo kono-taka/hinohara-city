@@ -680,7 +680,7 @@ function Kake({ top, m, carry, ans, notes, head }: { top: string[]; m: string; c
     <g>
       <Txt x={170} y={24} size={16}>{head}</Txt>
       {top.map((d, i) => <text key={i} x={xs[i + off]} y={96} textAnchor="middle" fontSize={34} fontWeight={900} fill={INK}>{d}</text>)}
-      {carry.map((d, i) => d && <text key={i} x={xs[i + off]} y={62} textAnchor="middle" fontSize={20} fontWeight={900} fill={RED}>{d}</text>)}
+      {carry.map((d, i) => d && <text key={i} x={xs[i + off]} y={50} textAnchor="middle" fontSize={20} fontWeight={900} fill={RED}>{d}</text>)}
       <text x={xs[0] - 38} y={138} textAnchor="middle" fontSize={34} fontWeight={900} fill={INK}>×</text>
       <text x={xs[k - 1]} y={138} textAnchor="middle" fontSize={34} fontWeight={900} fill={INK}>{m}</text>
       <line x1={xs[0] - 46} y1={152} x2={xs[k - 1] + 28} y2={152} stroke={INK} strokeWidth={3} />
