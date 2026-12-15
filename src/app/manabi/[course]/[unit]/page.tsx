@@ -101,7 +101,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           {/* さいしょに「どこで つかう?」を 1まいだけ 見せる(たか 12/14「最初にも あった方が いい」)。ぜんぶは さいごの ばめんで */}
           {wakeHook?.photo && (
             <figure className="mn-wake-hook">
-              <Image src={wakeHook.photo} alt="" width={836} height={1056} sizes="160px" quality={90} />
+              <Image src={wakeHook.photo} alt="" width={836} height={1056} sizes="(max-width: 600px) 100vw, 240px" quality={90} />
               <figcaption>
                 <small>こんな ときに つかうよ</small>
                 <span>{bun(wakeHook.text)}</span>
