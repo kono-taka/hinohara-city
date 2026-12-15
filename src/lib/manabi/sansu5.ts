@@ -376,6 +376,7 @@ const units: Unit[] = [
     cs: ["B1a", "B1t"],
     aim: "図形の合同の意味を理解し、合同な三角形をかくことができるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu5-goudou.webp", w: 1200, h: 896, alt: "2まいの三角形の色紙を、重ねようとしている手もと" },
       { t: "say", who: "noppy", face: "think", text: "2まいの三角形{さんかくけい}の紙{かみ}。向{む}きがちがうけど、うら返{かえ}したらぴったり重{かさ}なったよ。" },
       { t: "say", who: "harasensei", text: "形{かたち}も大{おお}きさも同{おな}じ図形{ずけい}は、どんなところが等{ひと}しいのかな。" },
       { t: "fig", fig: { k: "shapes", items: ["sankaku", "sankaku"] } },

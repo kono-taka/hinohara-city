@@ -178,6 +178,7 @@ const units: Unit[] = [
     cs: ["B5", "B4"],
     aim: "玉結び・玉どめ・なみぬい・返しぬい・ボタン付けを身に付け、用具を安全に使って小物を作る。",
     intro: [
+      { t: "photo", src: "/manabi/photo/katei5-temnui.webp", w: 1200, h: 896, alt: "ボタンが取れたシャツと、ボタン・糸・はりやま" },
       { t: "say", who: "noppy", face: "think", text: "ボタンが取{と}れちゃった。自分{じぶん}で付{つ}けられるかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、付{つ}けられるよ。まず、糸{いと}の結{むす}び方{かた}からやってみよう。" },
     ],
@@ -323,6 +324,7 @@ const units: Unit[] = [
     cs: ["C1", "C2"],
     aim: "買い物は売る人と買う人の約束(売買契約)であることを知り、目的・値段・品質・量などを比べて、計画的に選んで買う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/katei5-kaimono.webp", w: 1200, h: 896, alt: "おかし売り場で、5年生がおかしを見くらべている" },
       { t: "say", who: "noppy", face: "think", text: "同{おな}じおかしなのに、店{みせ}によって値段{ねだん}がちがうよ。" },
       { t: "say", who: "harasensei", text: "ほうほう、値段{ねだん}のちがいには、理由{りゆう}があるんだ。どこにちがいがあるか、くらべてみよう。" },
     ],

@@ -155,6 +155,7 @@ const units: Unit[] = [
     cs: ["S1", "S2", "R1"],
     aim: "I want to go to 〇〇. / You can see 〇〇. / You can eat 〇〇. を使い、行きたい国とその理由を伝え合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku6-go-abroad.webp", w: 1200, h: 896, alt: "世界の名所の写真カードを見て話す6年生" },
       { t: "say", who: "noppy", face: "think", text: "世界{せかい}の国{くに}で、どこに行{い}ってみたい?" },
       { t: "say", who: "harasensei", text: "ほうほう、行{い}きたい国{くに}と、その理由{りゆう}を考{かんが}えてみよう。" },
     ],

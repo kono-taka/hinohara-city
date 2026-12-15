@@ -222,6 +222,7 @@ const units: Unit[] = [
     cs: ["RB5", "Rhow"],
     aim: "月の光っている側に太陽があること、太陽と月の位置関係で月の形の見え方が変わることを、モデル実験で調べる。",
     intro: [
+      { t: "photo", src: "/manabi/photo/rika6-tsuki-taiyou.webp", w: 1200, h: 896, alt: "昼間の青空にうかぶ白い月" },
       { t: "say", who: "noppy", face: "think", text: "月{つき}の形{かたち}が毎日{まいにち}変{か}わるのは、月{つき}がけずれているから?" },
       { t: "say", who: "harasensei", text: "ほうほう、月{つき}と太陽{たいよう}の位置{いち}に目{め}をつけて、モデルでたしかめてみよう。" },
     ],

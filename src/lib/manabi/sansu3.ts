@@ -538,6 +538,7 @@ const units: Unit[] = [
     cs: ["A1a", "A1t"],
     aim: "万の単位を知り、千万の位までの数の読み方・書き方、大小、10倍・100倍・1/10 の大きさを理解する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu3-ookii-kazu.webp", w: 1200, h: 896, alt: "おかから見た市の町なみ" },
       { t: "say", who: "noppy", face: "think", text: "日野原市{ひのはらし}の人口{じんこう}は、35200人{にん}なんだって。どう読{よ}むのかな。" },
       { t: "say", who: "harasensei", text: "大{おお}きい数{かず}は、位{くらい}ごとに区切{くぎ}ると読{よ}みやすくなるよ。どこで区切{くぎ}るといいかな。" },
       { t: "fig", fig: { k: "place", cols: ["一万", "千", "百", "十", "一"], digits: ["3", "5", "2", "0", "0"] } },
@@ -1080,6 +1081,7 @@ const units: Unit[] = [
     cs: ["A3a", "A3t"],
     aim: "何十をかける計算、2位数・3位数×2位数の筆算の仕方を理解し、確実にできるようにする。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu3-kakezan-hissan-2.webp", w: 1090, h: 818, alt: "だがし屋さんで、びんのあめをとる3年生" },
       { t: "say", who: "noppy", face: "think", text: "1こ24円{えん}のあめを13こ。24×13 は、どうやって計算{けいさん}しよう?" },
       { t: "say", who: "harasensei", text: "13を10と3に分{わ}けたら、知{し}っている計算{けいさん}でできるかな。" },
     ],
@@ -1227,6 +1229,7 @@ const units: Unit[] = [
     cs: ["D1a", "D1t"],
     aim: "データを分類整理して表にまとめ、棒グラフに表したり読んだりする。1目盛りの大きさに注意して読み取り、表やグラフから気づいたことを表現する。",
     intro: [
+      { t: "photo", src: "/manabi/photo/sansu3-bou-graph.webp", w: 1200, h: 896, alt: "きゅう食を前に楽しそうな3年生" },
       { t: "say", who: "noppy", face: "think", text: "わたしたちの学校{がっこう}の3年生{ねんせい}に、すきな給食{きゅうしょく}をきいたよ。どれがいちばん人気{にんき}か、ぱっとわかるようにしたいな。" },
       { t: "say", who: "harasensei", text: "表{ひょう}の数{かず}を、長{なが}さにしてみたらどうかな。" },
       { t: "fig", fig: { k: "bargraph", cols: [{ label: "カレー", n: 12 }, { label: "あげパン", n: 9 }, { label: "ラーメン", n: 7 }, { label: "その他", n: 4 }], unit: "人", tick: 1 } },

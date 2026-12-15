@@ -65,6 +65,7 @@ const units: Unit[] = [
     cs: ["E1a", "E2c"],
     aim: "曜日の言い方に慣れ、What day is it? と聞いて答え合い、好きな曜日とその理由を伝える。",
     intro: [
+      { t: "photo", src: "/manabi/photo/gaikoku4-days.webp", w: 1200, h: 896, alt: "教室で、4年生が外国の先生と英語の歌を歌っている" },
       { t: "say", who: "noppy", face: "think", text: "英語{えいご}の曜日{ようび}、全部{ぜんぶ}言{い}えるかな?" },
       { t: "say", who: "harasensei", text: "ほうほう、月曜日{げつようび}から順番{じゅんばん}に、声{こえ}に出{だ}して言{い}ってみよう。" },
     ],

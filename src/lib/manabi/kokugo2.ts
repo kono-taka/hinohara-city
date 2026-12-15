@@ -320,6 +320,7 @@ const units: Unit[] = [
     cs: ["KCb", "KCd", "KCe"],
     aim: "場面の様子や登場人物の行動など、内容の大体を捉え、登場人物の行動を具体的に想像し、文章の内容と自分の体験とを結び付けて感想をもつ。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-monogatari-2.webp", w: 1200, h: 896, alt: "雪の 夜、ろうそくを もった 子どもたちを こぎつねが 見て いる" },
       { t: "say", who: "harasensei", text: "こぎつねの おはなしだよ。こぎつねが した ことに 気{き}を つけて 読{よ}んで みよう。" },
       { t: "story", title: "きつねの ろうそく", by: BY, lines: [
         "山{やま}の 下{した}の 村{むら}に、ひとりぼっちの こぎつねが いました。",
@@ -570,6 +571,7 @@ const units: Unit[] = [
     cs: ["K3d", "KCf", "KBe"],
     aim: "読書に親しみ、図鑑や科学読み物を読んで分かったことを書き、友達と読んだ内容を共有して感想を伝え合う。",
     intro: [
+      { t: "photo", src: "/manabi/photo/kokugo2-dokusho-zukan.webp", w: 1200, h: 856, alt: "ダンゴムシを 見ながら 図かんを ひらく 2年生" },
       { t: "say", who: "noppy", face: "think", text: "ダンゴムシって、どうして まるく なるの? 図{ず}かんに 書{か}いて あるかな。" },
       { t: "say", who: "harasensei", text: "ほうほう、図{ず}かんで しらべて みよう。知{し}りたい ことが どこに 書{か}いて あるか、さがし方{かた}が あるんだ。" },
     ],
