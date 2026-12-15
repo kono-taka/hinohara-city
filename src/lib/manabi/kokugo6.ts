@@ -48,7 +48,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "ニュースの熟語{じゅくご}を、漢字{かんじ}の意味{いみ}から読{よ}み解{と}く。" },
+        { photo: "/manabi/photo/wake-kokugo6-jukugo-1.webp", icon: "book", text: "ニュースの熟語{じゅくご}を、漢字{かんじ}の意味{いみ}から読{よ}み解{と}く。" },
         { icon: "school", text: "社会{しゃかい}や理科{りか}の新{あたら}しい用語{ようご}を理解{りかい}する。" },
         { icon: "notebook", text: "作文{さくぶん}で、ぴったりの熟語{じゅくご}を選{えら}ぶ。" },
       ],
@@ -93,7 +93,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "parent", text: "おじいさんやおばあさんと、言葉{ことば}のちがいを話{はな}す。" },
+        { photo: "/manabi/photo/wake-kokugo6-kotoba-utsuri-1.webp", icon: "parent", text: "おじいさんやおばあさんと、言葉{ことば}のちがいを話{はな}す。" },
         { icon: "book", text: "古{ふる}い本{ほん}を読{よ}んで、今{いま}とちがう言葉{ことば}を見{み}つける。" },
         { icon: "school", text: "新{あたら}しい言葉{ことば}の意味{いみ}を調{しら}べる。" },
       ],
@@ -140,7 +140,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "古典{こてん}の言葉{ことば}を、自分{じぶん}の生{い}き方{かた}のヒントにする。" },
+        { photo: "/manabi/photo/wake-kokugo6-rongo-1.webp", icon: "book", text: "古典{こてん}の言葉{ことば}を、自分{じぶん}の生{い}き方{かた}のヒントにする。" },
         { icon: "school", text: "ことわざや故事{こじ}成語{せいご}の由来{ゆらい}を知{し}る。" },
         { icon: "hands", text: "友{とも}だちとの関係{かんけい}で、相手{あいて}の立場{たちば}を考{かんが}える。" },
       ],
@@ -192,7 +192,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "新聞{しんぶん}の社説{しゃせつ}で、主張{しゅちょう}と理由{りゆう}を読{よ}み分{わ}ける。" },
+        { photo: "/manabi/photo/wake-kokugo6-shuchou-1.webp", icon: "book", text: "新聞{しんぶん}の社説{しゃせつ}で、主張{しゅちょう}と理由{りゆう}を読{よ}み分{わ}ける。" },
         { icon: "school", text: "意見{いけん}文{ぶん}を書{か}くとき、事例{じれい}を選{えら}ぶ。" },
         { icon: "home", text: "広告{こうこく}の主張{しゅちょう}が正{ただ}しいか、自分{じぶん}で考{かんが}える。" },
       ],
@@ -245,7 +245,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "小説{しょうせつ}や漫画{まんが}で、景色{けしき}の意味{いみ}を読{よ}みとる。" },
+        { photo: "/manabi/photo/wake-kokugo6-monogatari-6-1.webp", icon: "book", text: "小説{しょうせつ}や漫画{まんが}で、景色{けしき}の意味{いみ}を読{よ}みとる。" },
         { icon: "play", text: "映画{えいが}で、天気{てんき}や景色{けしき}が気持{きも}ちを表{あらわ}す場面{ばめん}を見{み}る。" },
         { icon: "notebook", text: "作文{さくぶん}で、景色{けしき}を使{つか}って気持{きも}ちを表{あらわ}す。" },
       ],
@@ -291,7 +291,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "児童{じどう}会{かい}で、いろいろな立場{たちば}の意見{いけん}を聞{き}く。" },
+        { photo: "/manabi/photo/wake-kokugo6-panel-1.webp", icon: "school", text: "児童{じどう}会{かい}で、いろいろな立場{たちば}の意見{いけん}を聞{き}く。" },
         { icon: "parent", text: "市{し}の会議{かいぎ}でも、立場{たちば}のちがう人{ひと}が話{はな}し合{あ}う。" },
         { icon: "home", text: "家族{かぞく}会議{かいぎ}で、休日{きゅうじつ}の過{す}ごし方{かた}を決{き}める。" },
       ],
@@ -338,7 +338,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "notebook", text: "日々{ひび}の発見{はっけん}を、短{みじか}い文章{ぶんしょう}に残{のこ}す。" },
+        { photo: "/manabi/photo/wake-kokugo6-zuihitsu-1.webp", icon: "notebook", text: "日々{ひび}の発見{はっけん}を、短{みじか}い文章{ぶんしょう}に残{のこ}す。" },
         { icon: "book", text: "作家{さっか}の随筆{ずいひつ}を読{よ}んで、ものの見方{みかた}を知{し}る。" },
         { icon: "star", text: "コンクールに作品{さくひん}を出{だ}す。" },
       ],
@@ -385,7 +385,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "児童{じどう}会{かい}で、学校{がっこう}をよくする提案{ていあん}をする。" },
+        { photo: "/manabi/photo/wake-kokugo6-teian-1.webp", icon: "school", text: "児童{じどう}会{かい}で、学校{がっこう}をよくする提案{ていあん}をする。" },
         { icon: "parent", text: "市{し}には、市民{しみん}の意見{いけん}を受{う}け付{つ}ける窓口{まどぐち}がある。" },
         { icon: "home", text: "家族{かぞく}に、くらしの工夫{くふう}を提案{ていあん}する。" },
       ],
@@ -433,7 +433,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "leaf", text: "季節{きせつ}の発見{はっけん}を、俳句{はいく}に残{のこ}す。" },
+        { photo: "/manabi/photo/wake-kokugo6-tanka-haiku-6-1.webp", icon: "leaf", text: "季節{きせつ}の発見{はっけん}を、俳句{はいく}に残{のこ}す。" },
         { icon: "notebook", text: "卒業{そつぎょう}の思{おも}い出{で}を、短歌{たんか}にする。" },
         { icon: "star", text: "新聞{しんぶん}の投稿{とうこう}欄{らん}に作品{さくひん}を送{おく}る。" },
       ],

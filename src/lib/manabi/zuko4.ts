@@ -203,7 +203,7 @@ const units: Unit[] = [
     home: "美術館では、解説を読む前に「何が見える?」と話し合うと、自分の目で見る力が育ちます。",
     wake: {
       scenes: [
-        { icon: "school", text: "美術館{びじゅつかん}で、作品{さくひん}をじっくり見{み}る。" },
+        { photo: "/manabi/photo/wake-zuko4-kanshou-4-1.webp", icon: "school", text: "美術館{びじゅつかん}で、作品{さくひん}をじっくり見{み}る。" },
         { icon: "book", text: "教科書{きょうかしょ}や絵本{えほん}の絵{え}の工夫{くふう}に気{き}づく。" },
         { icon: "home", text: "家族{かぞく}で、好{す}きな絵{え}について話{はな}す。" },
       ],

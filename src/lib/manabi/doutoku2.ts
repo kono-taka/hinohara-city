@@ -58,7 +58,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "ゲームや テレビの 時間{じかん}を、家{か}ぞくで きめる。" },
+        { photo: "/manabi/photo/wake-doutoku2-kimari-to-jiyuu-1.webp", icon: "home", text: "ゲームや テレビの 時間{じかん}を、家{か}ぞくで きめる。" },
         { icon: "school", text: "休{やす}み時間{じかん}と べんきょうの 時間{じかん}を きりかえる。" },
         { icon: "sun", text: "ねる 時間{じかん}を まもって、あした 元気{げんき}に すごす。" },
       ],
@@ -111,7 +111,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "いじわるを 見{み}た とき、先生{せんせい}に つたえる。" },
+        { photo: "/manabi/photo/wake-doutoku2-yuuki-1.webp", icon: "school", text: "いじわるを 見{み}た とき、先生{せんせい}に つたえる。" },
         { icon: "play", text: "あそびで ずるを して いる 友{とも}だちに、声{こえ}を かける。" },
         { icon: "home", text: "まちがった ことを したら、自分{じぶん}から あやまる。" },
       ],
@@ -164,7 +164,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "car", text: "バスや 電車{でんしゃ}で、せきを ゆずる。" },
+        { photo: "/manabi/photo/wake-doutoku2-omoiyari-2-1.webp", icon: "car", text: "バスや 電車{でんしゃ}で、せきを ゆずる。" },
         { icon: "school", text: "わすれものを した 友{とも}だちに、かして あげる。" },
         { icon: "home", text: "りょうりを して いる 家{いえ}の 人{ひと}を 手{て}つだう。" },
       ],
@@ -216,7 +216,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "クラスの かかりや チームを、くじで きめる。" },
+        { photo: "/manabi/photo/wake-doutoku2-kouhei-1.webp", icon: "school", text: "クラスの かかりや チームを、くじで きめる。" },
         { icon: "play", text: "あそびに 入{はい}りたい 子{こ}を、なかまに 入{い}れる。" },
         { icon: "home", text: "きょうだいで おやつを 同{おな}じだけ 分{わ}ける。" },
       ],
@@ -269,7 +269,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "見{み}まもりの 人{ひと}に、あいさつと おれいを 言{い}う。" },
+        { photo: "/manabi/photo/wake-doutoku2-kansha-2-1.webp", icon: "school", text: "見{み}まもりの 人{ひと}に、あいさつと おれいを 言{い}う。" },
         { icon: "bento", text: "きゅう食{しょく}の あとに「ごちそうさま」を 言{い}う。" },
         { icon: "heart", text: "おせわに なった 人{ひと}に、手紙{てがみ}を 書{か}く。" },
       ],
@@ -321,7 +321,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "ごはんの 前{まえ}に、はしや さらを ならべる。" },
+        { photo: "/manabi/photo/wake-doutoku2-kazoku-2-1.webp", icon: "home", text: "ごはんの 前{まえ}に、はしや さらを ならべる。" },
         { icon: "flower", text: "ベランダの 花{はな}に 水{みず}を やる 係{かかり}に なる。" },
         { icon: "bento", text: "自分{じぶん}の おべんとうばこを あらう。" },
       ],
@@ -373,7 +373,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "drum", text: "町{まち}の おまつりで、たいこや おどりに 参加{さんか}する。" },
+        { photo: "/manabi/photo/wake-doutoku2-furusato-1.webp", icon: "drum", text: "町{まち}の おまつりで、たいこや おどりに 参加{さんか}する。" },
         { icon: "home", text: "お正月{しょうがつ}や お月見{つきみ}など、家{いえ}の 行事{ぎょうじ}を 大切{たいせつ}に する。" },
         { icon: "school", text: "地{ち}いきの 人{ひと}から、むかしの あそびを 教{おそ}わる。" },
       ],
@@ -426,7 +426,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "外国{がいこく}から 来{き}た 友{とも}だちと、いっしょに あそぶ。" },
+        { photo: "/manabi/photo/wake-doutoku2-sekai-no-tomodachi-1.webp", icon: "school", text: "外国{がいこく}から 来{き}た 友{とも}だちと、いっしょに あそぶ。" },
         { icon: "bento", text: "きゅう食{しょく}で、世界{せかい}の りょうりを 食{た}べる。" },
         { icon: "book", text: "世界{せかい}の 国{くに}の 絵本{えほん}を 読{よ}む。" },
       ],
@@ -479,7 +479,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "kingyo", text: "金魚{きんぎょ}や メダカの せわを 毎日{まいにち} する。" },
+        { photo: "/manabi/photo/wake-doutoku2-inochi-2-1.webp", icon: "kingyo", text: "金魚{きんぎょ}や メダカの せわを 毎日{まいにち} する。" },
         { icon: "flower", text: "花{はな}が たねを のこし、また つぎの 年{ねん}に さく。" },
         { icon: "home", text: "家{か}ぞくの たんじょう日{ひ}を いわう。" },
       ],
@@ -531,7 +531,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "sun", text: "帰{かえ}り道{みち}で、ゆうやけの 空{そら}を 見上{みあ}げる。" },
+        { photo: "/manabi/photo/wake-doutoku2-utsukushii-2-1.webp", icon: "sun", text: "帰{かえ}り道{みち}で、ゆうやけの 空{そら}を 見上{みあ}げる。" },
         { icon: "note", text: "すきな 音楽{おんがく}を 聞{き}いて、元気{げんき}が 出{で}る。" },
         { icon: "tree", text: "秋{あき}の 山{やま}の 色{いろ}の うつりかわりに 気{き}づく。" },
       ],

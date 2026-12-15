@@ -50,7 +50,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "note", text: "神社{じんじゃ}の行事{ぎょうじ}で、雅楽{ががく}を聞{き}く。" },
+        { photo: "/manabi/photo/wake-ongaku6-etenraku-1.webp", icon: "note", text: "神社{じんじゃ}の行事{ぎょうじ}で、雅楽{ががく}を聞{き}く。" },
         { icon: "star", text: "日本{にほん}の音楽{おんがく}を、外国{がいこく}の人{ひと}にしょうかいする。" },
         { icon: "book", text: "平安{へいあん}時代{じだい}の物語{ものがたり}に出{で}てくる音楽{おんがく}を知{し}る。" },
       ],
@@ -167,7 +167,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "drum", text: "世界{せかい}の楽器{がっき}を、実際{じっさい}にたたいてみる。" },
+        { photo: "/manabi/photo/wake-ongaku6-sekai-ongaku-1.webp", icon: "drum", text: "世界{せかい}の楽器{がっき}を、実際{じっさい}にたたいてみる。" },
         { icon: "star", text: "外国{がいこく}の友{とも}だちと、自分{じぶん}の国{くに}の音楽{おんがく}をしょうかいし合{あ}う。" },
         { icon: "note", text: "ポップスにも、世界{せかい}の音楽{おんがく}のリズムが入{はい}っている。" },
       ],
@@ -247,7 +247,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "note", text: "コンサートで、曲{きょく}の変化{へんか}を楽{たの}しむ。" },
+        { photo: "/manabi/photo/wake-ongaku6-kyokusou-henka-1.webp", icon: "note", text: "コンサートで、曲{きょく}の変化{へんか}を楽{たの}しむ。" },
         { icon: "play", text: "映画{えいが}の音楽{おんがく}で、場面{ばめん}の盛{も}り上{あ}がりを感{かん}じる。" },
         { icon: "school", text: "音楽会{おんがくかい}の発表{はっぴょう}を、聞{き}き手{て}として味{あじ}わう。" },
       ],

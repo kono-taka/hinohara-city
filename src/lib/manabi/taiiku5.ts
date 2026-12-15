@@ -399,7 +399,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "発表{はっぴょう}の前{まえ}に、深{しん}こきゅうで落{お}ち着{つ}く。" },
+        { photo: "/manabi/photo/wake-taiiku5-kokoro-kenkou-1.webp", icon: "school", text: "発表{はっぴょう}の前{まえ}に、深{しん}こきゅうで落{お}ち着{つ}く。" },
         { icon: "parent", text: "なやみを、家族{かぞく}や先生{せんせい}に話{はな}す。" },
         { icon: "run", text: "体{からだ}を動{うご}かして、気分{きぶん}を切{き}りかえる。" },
       ],
@@ -445,7 +445,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "ろう下{か}は歩{ある}き、曲{ま}がり角{かど}では止{と}まって見{み}る。" },
+        { photo: "/manabi/photo/wake-taiiku5-kega-boushi-1.webp", icon: "school", text: "ろう下{か}は歩{ある}き、曲{ま}がり角{かど}では止{と}まって見{み}る。" },
         { icon: "car", text: "道路{どうろ}をわたる前{まえ}に、右{みぎ}・左{ひだり}・右{みぎ}を見{み}る。" },
         { icon: "home", text: "家{いえ}のすりきずを、自分{じぶん}で手当{てあて}する。" },
       ],

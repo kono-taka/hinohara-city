@@ -145,7 +145,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "絵巻物{えまきもの}は、まんがやアニメのルーツの1つ。" },
+        { photo: "/manabi/photo/wake-zuko6-nihon-bijutsu-1.webp", icon: "book", text: "絵巻物{えまきもの}は、まんがやアニメのルーツの1つ。" },
         { icon: "home", text: "和室{わしつ}のかけじくやふすま絵{え}を見{み}る。" },
         { icon: "star", text: "海外{かいがい}の美術館{びじゅつかん}にも、日本{にほん}の作品{さくひん}が展示{てんじ}されている。" },
       ],

@@ -220,7 +220,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "water", text: "川遊{かわあそ}びでは、ライフジャケットを着{き}る。" },
+        { photo: "/manabi/photo/wake-taiiku6-chakuiei-1.webp", icon: "water", text: "川遊{かわあそ}びでは、ライフジャケットを着{き}る。" },
         { icon: "hands", text: "友{とも}だちが落{お}ちたら、大人{おとな}を呼{よ}ぶ。" },
         { icon: "home", text: "大雨{おおあめ}の後{あと}の川{かわ}に近{ちか}づかない。" },
       ],
@@ -394,7 +394,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "hands", text: "帰{かえ}ったら、まず手{て}を洗{あら}う。" },
+        { photo: "/manabi/photo/wake-taiiku6-byouki-yobou-1.webp", icon: "hands", text: "帰{かえ}ったら、まず手{て}を洗{あら}う。" },
         { icon: "bento", text: "栄養{えいよう}のかたよらない食事{しょくじ}をとる。" },
         { icon: "home", text: "早{はや}ねして、体{からだ}の抵抗力{ていこうりょく}を高{たか}める。" },
       ],
@@ -441,7 +441,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "hands", text: "さそいを、はっきり断{ことわ}る。" },
+        { photo: "/manabi/photo/wake-taiiku6-kitsuen-yakubutsu-1.webp", icon: "hands", text: "さそいを、はっきり断{ことわ}る。" },
         { icon: "parent", text: "こまった時{とき}は、大人{おとな}に相談{そうだん}する。" },
         { icon: "school", text: "保健所{ほけんじょ}や学校{がっこう}の保健{ほけん}活動{かつどう}を知{し}る。" },
       ],

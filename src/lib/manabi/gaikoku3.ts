@@ -50,7 +50,7 @@ const units: Unit[] = [
     home: "英語は「伝わった」という喜びが一番の動機になります。間違いを直すより、伝えようとしたことを認めてください。",
     wake: {
       scenes: [
-        { icon: "car", text: "駅{えき}や観光地{かんこうち}で、外国{がいこく}から来{き}た人{ひと}にあいさつする。" },
+        { photo: "/manabi/photo/wake-gaikoku3-hello-1.webp", icon: "car", text: "駅{えき}や観光地{かんこうち}で、外国{がいこく}から来{き}た人{ひと}にあいさつする。" },
         { icon: "school", text: "外国語{がいこくご}の先生{せんせい}(ALT)と、英語{えいご}であいさつする。" },
         { icon: "home", text: "オンラインで、ほかの国{くに}の子{こ}どもと話{はな}す。" },
       ],
@@ -98,7 +98,7 @@ const units: Unit[] = [
     home: "表情やジェスチャーを付けると、言葉の意味が体で覚えられます。",
     wake: {
       scenes: [
-        { icon: "school", text: "英語{えいご}の授業{じゅぎょう}のはじめに、気持{きも}ちを伝{つた}え合{あ}う。" },
+        { photo: "/manabi/photo/wake-gaikoku3-how-are-you-1.webp", icon: "school", text: "英語{えいご}の授業{じゅぎょう}のはじめに、気持{きも}ちを伝{つた}え合{あ}う。" },
         { icon: "home", text: "家族{かぞく}のようすを聞{き}いて、思{おも}いやる。" },
         { icon: "hands", text: "ジェスチャーで、言葉{ことば}の足{た}りない所{ところ}をおぎなう。" },
       ],
@@ -147,7 +147,7 @@ const units: Unit[] = [
     home: "日本語は「〜こ」「〜本」と数え方が変わりますが、英語は語尾の s で複数を表します。違いを面白がってください。",
     wake: {
       scenes: [
-        { icon: "apple", text: "外国{がいこく}の店{みせ}で、ほしい数{かず}を伝{つた}える。" },
+        { photo: "/manabi/photo/wake-gaikoku3-numbers-1.webp", icon: "apple", text: "外国{がいこく}の店{みせ}で、ほしい数{かず}を伝{つた}える。" },
         { icon: "run", text: "スポーツの点数{てんすう}を英語{えいご}で数{かぞ}える。" },
         { icon: "school", text: "エレベーターやカレンダーにも英語{えいご}の数{かず}がある。" },
       ],
@@ -195,7 +195,7 @@ const units: Unit[] = [
     home: "Do you like ~? のやり取りは、相手を知ろうとする気持ちが土台です。家族の好みを聞き合ってみてください。",
     wake: {
       scenes: [
-        { icon: "crayon", text: "外国{がいこく}の友達{ともだち}に、好{す}きな色{いろ}をプレゼントでえらぶ。" },
+        { photo: "/manabi/photo/wake-gaikoku3-i-like-1.webp", icon: "crayon", text: "外国{がいこく}の友達{ともだち}に、好{す}きな色{いろ}をプレゼントでえらぶ。" },
         { icon: "school", text: "自己{じこ}紹介{しょうかい}で、好{す}きな物{もの}を英語{えいご}で伝{つた}える。" },
         { icon: "ball", text: "好{す}きなスポーツの話{はなし}で、外国{がいこく}の人{ひと}となかよくなる。" },
       ],
@@ -244,7 +244,7 @@ const units: Unit[] = [
     home: "身の回りの看板や商品にある大文字を一緒に探すと、文字への関心が高まります。",
     wake: {
       scenes: [
-        { icon: "car", text: "道路{どうろ}のかんばんの「P」で、ちゅう車{しゃ}場{じょう}を見{み}つける。" },
+        { photo: "/manabi/photo/wake-gaikoku3-abc-1.webp", icon: "car", text: "道路{どうろ}のかんばんの「P」で、ちゅう車{しゃ}場{じょう}を見{み}つける。" },
         { icon: "home", text: "服{ふく}やおもちゃに書{か}かれた文字{もじ}を読{よ}む。" },
         { icon: "school", text: "パソコンのキーボードにもアルファベットが並{なら}ぶ。" },
       ],
@@ -293,7 +293,7 @@ const units: Unit[] = [
     home: "クイズは「伝わるヒントを考える」相手意識を育てます。",
     wake: {
       scenes: [
-        { icon: "play", text: "英語{えいご}のクイズで、友達{ともだち}と遊{あそ}ぶ。" },
+        { photo: "/manabi/photo/wake-gaikoku3-whats-this-1.webp", icon: "play", text: "英語{えいご}のクイズで、友達{ともだち}と遊{あそ}ぶ。" },
         { icon: "car", text: "外国{がいこく}で、知{し}らない物{もの}の名前{なまえ}をたずねる。" },
         { icon: "book", text: "英語{えいご}の絵本{えほん}で、物{もの}の名前{なまえ}を知{し}る。" },
       ],

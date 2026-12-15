@@ -19,15 +19,20 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { CHUMON as BASE, CHUMON_D, MAEOKI, nenOf, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU } from "./gazou/chumon.mjs";
+import { CHUMON as BASE, CHUMON_D, MAEOKI, nenOf, SIZE, WAKE_STYLES, HAKKIRI, WAKE_HOSOKU, shuyakuOf } from "./gazou/chumon.mjs";
 import { courses } from "../src/lib/manabi/courses";
 import { CHUMON_E } from "./gazou/chumon-e.mjs";
+import { CHUMON_F } from "./gazou/chumon-f.mjs";
+import { CHUMON_G } from "./gazou/chumon-g.mjs";
 import { WAKES } from "../src/lib/manabi/wakes";
 
 /** C: 1年の「どこで つかう?」場面カード。まだ 写真の ない 場面を 文から 注文に する */
 const WAKE_GRADES = (process.env.GAZOU_WAKE_GRADES || "1").split(",").map(Number);
+/** GAZOU_WAKE_HAJIME=1 なら 各単元の 1まいめ だけ(2〜6年は まず 1まいめ。たか 12/15) */
+const WAKE_HAJIME = process.env.GAZOU_WAKE_HAJIME === "1";
 const kanji = (t) => t.replace(/\{[^}]*\}/g, "");
 let nth = 0;
+let nin = 0; // 主役の 男の子・女の子を 交互に
 const WAKE_ORDERS = courses
   .filter((c) => WAKE_GRADES.includes(c.grade) && !c.extra)
   .flatMap((c) =>
@@ -35,17 +40,17 @@ const WAKE_ORDERS = courses
       const w = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
       const style = WAKE_STYLES[nth++ % WAKE_STYLES.length]; // 単元の 中は 3まい そろえ、単元ごとに かえる
       return (w?.scenes ?? []).map((s, i) =>
-        s.photo ? null : {
+        s.photo || (WAKE_HAJIME && i > 0) ? null : {
           id: `wake-${c.slug}-${u.slug}-${i + 1}`, yuusen: "C", page: `/manabi/${c.slug}/${u.slug}`, basho: `どこで つかう? ${i + 1}「${kanji(s.text)}」`,
-          kata: "wake", style, size: "4:5",
-          prompt: `次の場面を、ひと目でわかる1まいの画像にする: 「${kanji(s.text)}」。場面の主役(人・もの)を画面の中心に大きく。日本の家・学校・まちの日常。コマわりや 写真の ならべは しない(1まいの 場面)。かんばん・本の 表紙・ポスター・ふきだし・カードにも 字を 書かない。${WAKE_HOSOKU[`wake-${c.slug}-${u.slug}-${i + 1}`] ?? ""}`,
+          kata: "wake", style, size: "4:5", nen: c.grade,
+          prompt: `次の場面を、ひと目でわかる1まいの画像にする: 「${kanji(s.text)}」。場面の主役(人・もの)を画面の中心に大きく。日本の家・学校・まちの日常。コマわりや 写真の ならべは しない(1まいの 場面)。かんばん・本の 表紙・ポスター・ふきだし・カードにも 字を 書かない。${shuyakuOf(nin++)}${WAKE_HOSOKU[`wake-${c.slug}-${u.slug}-${i + 1}`] ?? ""}`,
           kazu: ["場面の 文と 写真が 合って いるか", "字が 写って いないか"],
           alt: "", slot: { key: `${c.slug}/${u.slug}`, i },
         },
       ).filter(Boolean);
     }),
   );
-const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...WAKE_ORDERS];
+const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...WAKE_ORDERS];
 for (const c of CHUMON) {
   if (!MAEOKI[c.style]) throw new Error(`絵柄が ない: ${c.id} ${c.style}`);
   if (c.kata === "photocount" && !HAKKIRI.includes(c.style)) throw new Error(`数える 画像は ${HAKKIRI.join("・")}: ${c.id}`);
@@ -180,7 +185,8 @@ async function api(pathname, body) {
   return j;
 }
 
-const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image";
+/** ふだんは 安い 2.1(たか 12/14「これでいいよ」)。NB2 は 2倍、Batch でない gen は さらに 2倍 かかる */
+const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-2.1";
 /** 挿絵なので 1K で 足りる(たか 12/14「2K にする必要は全然ない」) */
 const SIZE_PX = process.env.GEMINI_IMAGE_SIZE || "1K";
 const inbox = (file) => path.join(ROOT, "gazou-inbox", file);

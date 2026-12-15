@@ -36,7 +36,7 @@ const units: Unit[] = [
     home: "天気は毎日変わる身近な話題で、英語の練習にぴったりです。",
     wake: {
       scenes: [
-        { icon: "sun", text: "外国{がいこく}の友達{ともだち}と、天気{てんき}の話{はなし}であいさつする。" },
+        { photo: "/manabi/photo/wake-gaikoku4-weather-1.webp", icon: "sun", text: "外国{がいこく}の友達{ともだち}と、天気{てんき}の話{はなし}であいさつする。" },
         { icon: "umbrella", text: "英語{えいご}の天気予報{てんきよほう}を見{み}てみる。" },
         { icon: "play", text: "遊{あそ}びにさそって、いっしょに楽{たの}しむ。" },
       ],
@@ -84,7 +84,7 @@ const units: Unit[] = [
     home: "カレンダーの英語表記(Mon, Tue…)を一緒に見ると覚えやすくなります。",
     wake: {
       scenes: [
-        { icon: "school", text: "時間{じかん}わりを英語{えいご}で言{い}ってみる。" },
+        { photo: "/manabi/photo/wake-gaikoku4-days-1.webp", icon: "school", text: "時間{じかん}わりを英語{えいご}で言{い}ってみる。" },
         { icon: "home", text: "カレンダーの英語{えいご}の曜日{ようび}を読{よ}む。" },
         { icon: "car", text: "外国{がいこく}の駅{えき}やお店{みせ}の営業日{えいぎょうび}を読{よ}む。" },
       ],
@@ -132,7 +132,7 @@ const units: Unit[] = [
     home: "世界の時差(日本が朝の時、ほかの国は夜)を話題にすると、世界への興味が広がります。",
     wake: {
       scenes: [
-        { icon: "school", text: "外国{がいこく}の学校{がっこう}とオンラインでつなぐ時{じ}こくを決{き}める。" },
+        { photo: "/manabi/photo/wake-gaikoku4-time-1.webp", icon: "school", text: "外国{がいこく}の学校{がっこう}とオンラインでつなぐ時{じ}こくを決{き}める。" },
         { icon: "car", text: "外国{がいこく}で、電車{でんしゃ}の時{じ}こくを聞{き}く。" },
         { icon: "home", text: "時計{とけい}を見{み}て、英語{えいご}で予定{よてい}を言{い}う。" },
       ],
@@ -180,7 +180,7 @@ const units: Unit[] = [
     home: "Here you are. / Thank you. のやり取りは、家庭でも使える英語です。",
     wake: {
       scenes: [
-        { icon: "pencil", text: "外国{がいこく}の友達{ともだち}と、文{ぶん}ぼう具{ぐ}をかし借{か}りする。" },
+        { photo: "/manabi/photo/wake-gaikoku4-have-1.webp", icon: "pencil", text: "外国{がいこく}の友達{ともだち}と、文{ぶん}ぼう具{ぐ}をかし借{か}りする。" },
         { icon: "school", text: "英語{えいご}の授業{じゅぎょう}で、持{も}ち物{もの}を聞{き}き合{あ}う。" },
         { icon: "bag", text: "旅行先{りょこうさき}のお店{みせ}で、ほしい物{もの}があるか聞{き}く。" },
       ],
@@ -228,7 +228,7 @@ const units: Unit[] = [
     home: "商品名やロゴの小文字を探すと、文字への関心が高まります。",
     wake: {
       scenes: [
-        { icon: "candy", text: "おかしのふくろの英語{えいご}を読{よ}む。" },
+        { photo: "/manabi/photo/wake-gaikoku4-small-letters-1.webp", icon: "candy", text: "おかしのふくろの英語{えいご}を読{よ}む。" },
         { icon: "school", text: "パソコンで、小文字{こもじ}と大文字{だいもんじ}を打{う}ち分{わ}ける。" },
         { icon: "book", text: "英語{えいご}の本{ほん}は、ほとんどが小文字{こもじ}。" },
       ],
@@ -277,7 +277,7 @@ const units: Unit[] = [
     home: "家の中で目的地を決め、英語で道案内するゲームが楽しめます。",
     wake: {
       scenes: [
-        { icon: "car", text: "外国{がいこく}から来{き}た人{ひと}に、駅{えき}への道{みち}を教{おし}える。" },
+        { photo: "/manabi/photo/wake-gaikoku4-school-map-1.webp", icon: "car", text: "外国{がいこく}から来{き}た人{ひと}に、駅{えき}への道{みち}を教{おし}える。" },
         { icon: "school", text: "転校{てんこう}してきた友達{ともだち}に、学校{がっこう}を案内{あんない}する。" },
         { icon: "home", text: "地図{ちず}アプリの英語{えいご}の道案内{みちあんない}を聞{き}く。" },
       ],
@@ -324,7 +324,7 @@ const units: Unit[] = [
     home: "1日の生活を英語で言うと、生活リズムを見直すきっかけにもなります。",
     wake: {
       scenes: [
-        { icon: "school", text: "外国{がいこく}の学校{がっこう}とオンラインで、1日{にち}の生活{せいかつ}をくらべる。" },
+        { photo: "/manabi/photo/wake-gaikoku4-my-day-1.webp", icon: "school", text: "外国{がいこく}の学校{がっこう}とオンラインで、1日{にち}の生活{せいかつ}をくらべる。" },
         { icon: "home", text: "家族{かぞく}に、英語{えいご}で今日{きょう}の予定{よてい}を言{い}う。" },
         { icon: "notebook", text: "英語{えいご}の日記{にっき}に、1日{にち}のことを書{か}く。" },
       ],

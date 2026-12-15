@@ -45,7 +45,7 @@ const units: Unit[] = [
     home: "ルールを子ども自身に考えさせると、守ろうとする気持ちが強くなります。",
     wake: {
       scenes: [
-        { icon: "home", text: "ゲームやタブレットの時間{じかん}を自分{じぶん}で決{き}める。" },
+        { photo: "/manabi/photo/wake-doutoku4-jiyuu-sekinin-1.webp", icon: "home", text: "ゲームやタブレットの時間{じかん}を自分{じぶん}で決{き}める。" },
         { icon: "school", text: "しゅくだいをする時間{じかん}を自分{じぶん}で決{き}めて守{まも}る。" },
         { icon: "hands", text: "友達{ともだち}との約束{やくそく}を大切{たいせつ}にする。" },
       ],
@@ -99,7 +99,7 @@ const units: Unit[] = [
     home: "地域の見守りボランティアなど、支えてくれる人の存在に気づく声かけをしてください。",
     wake: {
       scenes: [
-        { icon: "school", text: "見守{みまも}りの人{ひと}に、毎朝{まいあさ}あいさつする。" },
+        { photo: "/manabi/photo/wake-doutoku4-kansha-4-1.webp", icon: "school", text: "見守{みまも}りの人{ひと}に、毎朝{まいあさ}あいさつする。" },
         { icon: "parent", text: "おじいちゃんやおばあちゃんに、むかしの話{はなし}を聞{き}く。" },
         { icon: "notebook", text: "お世話{せわ}になった人{ひと}に手紙{てがみ}を書{か}く。" },
       ],
@@ -148,7 +148,7 @@ const units: Unit[] = [
     home: "保護者が率先してあいさつする姿が、一番の手本になります。",
     wake: {
       scenes: [
-        { icon: "school", text: "職員室{しょくいんしつ}に入{はい}るとき、ていねいにあいさつする。" },
+        { photo: "/manabi/photo/wake-doutoku4-reigi-1.webp", icon: "school", text: "職員室{しょくいんしつ}に入{はい}るとき、ていねいにあいさつする。" },
         { icon: "home", text: "家族{かぞく}に「いただきます」「行{い}ってきます」を言{い}う。" },
         { icon: "car", text: "地域{ちいき}の人{ひと}にあいさつして、顔{かお}見知{みし}りになる。" },
       ],
@@ -203,7 +203,7 @@ const units: Unit[] = [
     home: "友達関係の悩みは、子どもなりに真剣です。話を最後まで聴いてあげてください。",
     wake: {
       scenes: [
-        { icon: "hands", text: "友達{ともだち}がまちがえそうな時{とき}、やさしく伝{つた}える。" },
+        { photo: "/manabi/photo/wake-doutoku4-yuujou-4-1.webp", icon: "hands", text: "友達{ともだち}がまちがえそうな時{とき}、やさしく伝{つた}える。" },
         { icon: "school", text: "こまっている友達{ともだち}の味方{みかた}になる。" },
         { icon: "home", text: "けんかしても、なか直{なお}りする。" },
       ],
@@ -253,7 +253,7 @@ const units: Unit[] = [
     home: "「困ったら大人に言っていい」と繰り返し伝えてください。相談しやすい雰囲気が子どもを守ります。",
     wake: {
       scenes: [
-        { icon: "school", text: "グループ分{わ}けで、ひとりの子{こ}が出{で}ないようにする。" },
+        { photo: "/manabi/photo/wake-doutoku4-kousei-1.webp", icon: "school", text: "グループ分{わ}けで、ひとりの子{こ}が出{で}ないようにする。" },
         { icon: "play", text: "遊{あそ}びに、まだ入{はい}っていない子{こ}をさそう。" },
         { icon: "parent", text: "こまったことを、大人{おとな}に相談{そうだん}する。" },
       ],
@@ -302,7 +302,7 @@ const units: Unit[] = [
     home: "家庭での役割を任せ、感謝を伝えると、働くことの喜びを実感できます。",
     wake: {
       scenes: [
-        { icon: "school", text: "学級{がっきゅう}の係{かかり}や当番{とうばん}をやりとげる。" },
+        { photo: "/manabi/photo/wake-doutoku4-kinrou-1.webp", icon: "school", text: "学級{がっきゅう}の係{かかり}や当番{とうばん}をやりとげる。" },
         { icon: "home", text: "家{いえ}の仕事{しごと}を分{ぶん}たんする。" },
         { icon: "car", text: "町{まち}には、みんなのために働{はたら}く人{ひと}がたくさんいる。" },
       ],
@@ -356,7 +356,7 @@ const units: Unit[] = [
     home: "地域の清掃活動に家族で参加すると、自然を守る行動を体験できます。",
     wake: {
       scenes: [
-        { icon: "fish", text: "海{うみ}の生{い}き物{もの}を、ごみから守{まも}る。" },
+        { photo: "/manabi/photo/wake-doutoku4-shizen-aigo-1.webp", icon: "fish", text: "海{うみ}の生{い}き物{もの}を、ごみから守{まも}る。" },
         { icon: "bag", text: "マイバッグで、ビニールぶくろを減{へ}らす。" },
         { icon: "tree", text: "公園{こうえん}や川{かわ}の清{せい}そう活動{かつどう}に参加{さんか}する。" },
       ],
@@ -407,7 +407,7 @@ const units: Unit[] = [
     home: "家族で感動を共有する時間(夕焼け、星空、スポーツ観戦など)を大切にしてください。",
     wake: {
       scenes: [
-        { icon: "sun", text: "朝日{あさひ}や夕日{ゆうひ}の美{うつく}しさに足{あし}を止{と}める。" },
+        { photo: "/manabi/photo/wake-doutoku4-kandou-1.webp", icon: "sun", text: "朝日{あさひ}や夕日{ゆうひ}の美{うつく}しさに足{あし}を止{と}める。" },
         { icon: "star", text: "星空{ほしぞら}を見上{みあ}げる。" },
         { icon: "note", text: "音楽{おんがく}や絵{え}に心{こころ}をうごかされる。" },
       ],
@@ -457,7 +457,7 @@ const units: Unit[] = [
     home: "得意・不得意を責めず、「あなたは〜が得意だね」と具体的に伝えてください。",
     wake: {
       scenes: [
-        { icon: "school", text: "グループ活動{かつどう}で、得意{とくい}を生{い}かして役割{やくわり}を分{わ}ける。" },
+        { photo: "/manabi/photo/wake-doutoku4-kojinsa-1.webp", icon: "school", text: "グループ活動{かつどう}で、得意{とくい}を生{い}かして役割{やくわり}を分{わ}ける。" },
         { icon: "hands", text: "苦手{にがて}なことを、友達{ともだち}に教{おし}えてもらう。" },
         { icon: "star", text: "自分{じぶん}の得意{とくい}をのばして、夢{ゆめ}につなげる。" },
       ],
@@ -511,7 +511,7 @@ const units: Unit[] = [
     home: "生き物の世話や死に向き合う経験は、命の重さを実感する大切な機会です。",
     wake: {
       scenes: [
-        { icon: "fish", text: "学級{がっきゅう}の生{い}き物{もの}を、最後{さいご}まで世話{せわ}する。" },
+        { photo: "/manabi/photo/wake-doutoku4-inochi-4-1.webp", icon: "fish", text: "学級{がっきゅう}の生{い}き物{もの}を、最後{さいご}まで世話{せわ}する。" },
         { icon: "flower", text: "植物{しょくぶつ}の命{いのち}も大切{たいせつ}にする。" },
         { icon: "run", text: "自分{じぶん}の体{からだ}を大切{たいせつ}にして、けがや病気{びょうき}を防{ふせ}ぐ。" },
       ],

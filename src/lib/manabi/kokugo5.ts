@@ -77,7 +77,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "校長{こうちょう}室{しつ}や職員室{しょくいんしつ}で、先生{せんせい}と話{はな}す。" },
+        { photo: "/manabi/photo/wake-kokugo5-keigo-1.webp", icon: "school", text: "校長{こうちょう}室{しつ}や職員室{しょくいんしつ}で、先生{せんせい}と話{はな}す。" },
         { icon: "home", text: "電話{でんわ}で、家{いえ}の人{ひと}に代{か}わって受{う}け答{こた}えする。" },
         { icon: "parent", text: "大人{おとな}は仕事{しごと}で、毎日{まいにち}敬語{けいご}を使{つか}っている。" },
       ],
@@ -123,7 +123,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "お年{とし}よりにも分{わ}かるよう、外来語{がいらいご}を言{い}いかえる。" },
+        { photo: "/manabi/photo/wake-kokugo5-wago-kango-1.webp", icon: "book", text: "お年{とし}よりにも分{わ}かるよう、外来語{がいらいご}を言{い}いかえる。" },
         { icon: "school", text: "発表{はっぴょう}で、聞{き}く人{ひと}に合{あ}った言葉{ことば}をえらぶ。" },
         { icon: "home", text: "メニューや商品{しょうひん}名{めい}の言葉{ことば}の工夫{くふう}に気{き}づく。" },
       ],
@@ -172,7 +172,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "昔話{むかしばなし}や古典{こてん}のまんがを読{よ}む。" },
+        { photo: "/manabi/photo/wake-kokugo5-kobun-1.webp", icon: "book", text: "昔話{むかしばなし}や古典{こてん}のまんがを読{よ}む。" },
         { icon: "sun", text: "季節{きせつ}の美{うつく}しい時間{じかん}を言葉{ことば}にする。" },
         { icon: "school", text: "中学校{ちゅうがっこう}の国語{こくご}で、古文{こぶん}をくわしく学{まな}ぶ。" },
       ],
@@ -220,7 +220,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "notebook", text: "新{あたら}しい漢字{かんじ}を、成{な}り立{た}ちから覚{おぼ}える。" },
+        { photo: "/manabi/photo/wake-kokugo5-kanji-naritachi-1.webp", icon: "notebook", text: "新{あたら}しい漢字{かんじ}を、成{な}り立{た}ちから覚{おぼ}える。" },
         { icon: "book", text: "読{よ}めない漢字{かんじ}の音{おと}を、音{おと}の部分{ぶぶん}から考{かんが}える。" },
         { icon: "home", text: "名前{なまえ}の漢字{かんじ}の意味{いみ}を知{し}る。" },
       ],
@@ -274,7 +274,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "新聞{しんぶん}やネットの記事{きじ}で、事実{じじつ}と意見{いけん}を見分{みわ}ける。" },
+        { photo: "/manabi/photo/wake-kokugo5-youshi-1.webp", icon: "book", text: "新聞{しんぶん}やネットの記事{きじ}で、事実{じじつ}と意見{いけん}を見分{みわ}ける。" },
         { icon: "school", text: "調{しら}べ学習{がくしゅう}で、資料{しりょう}の筆者{ひっしゃ}の主張{しゅちょう}をつかむ。" },
         { icon: "tree", text: "町{まち}の緑{みどり}の役割{やくわり}を考{かんが}える。" },
       ],
@@ -328,7 +328,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "物語{ものがたり}の人物{じんぶつ}の生{い}き方{かた}から学{まな}ぶ。" },
+        { photo: "/manabi/photo/wake-kokugo5-jinbutsuzou-1.webp", icon: "book", text: "物語{ものがたり}の人物{じんぶつ}の生{い}き方{かた}から学{まな}ぶ。" },
         { icon: "school", text: "友達{ともだち}の見{み}えなかったよさに気{き}づく。" },
         { icon: "home", text: "見{み}た目{め}だけで人{ひと}を決{き}めつけない。" },
       ],
@@ -376,7 +376,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "学級{がっきゅう}や委員会{いいんかい}で、提案書{ていあんしょ}を書{か}く。" },
+        { photo: "/manabi/photo/wake-kokugo5-ikenbun-1.webp", icon: "school", text: "学級{がっきゅう}や委員会{いいんかい}で、提案書{ていあんしょ}を書{か}く。" },
         { icon: "book", text: "新聞{しんぶん}の投書{とうしょ}らんに意見{いけん}を送{おく}る。" },
         { icon: "parent", text: "大人{おとな}も仕事{しごと}で、資料{しりょう}を使{つか}って提案{ていあん}する。" },
       ],
@@ -424,7 +424,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "児童{じどう}会{かい}や委員会{いいんかい}で、行事{ぎょうじ}を計画{けいかく}する。" },
+        { photo: "/manabi/photo/wake-kokugo5-keikaku-hanashiai-1.webp", icon: "school", text: "児童{じどう}会{かい}や委員会{いいんかい}で、行事{ぎょうじ}を計画{けいかく}する。" },
         { icon: "home", text: "家族{かぞく}会議{かいぎ}で、休{やす}みの予定{よてい}を決{き}める。" },
         { icon: "parent", text: "大人{おとな}の会議{かいぎ}も、議題{ぎだい}と時間{じかん}を決{き}めて行{おこな}う。" },
       ],
@@ -471,7 +471,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "parent", text: "おじいちゃんおばあちゃんの方言{ほうげん}を聞{き}く。" },
+        { photo: "/manabi/photo/wake-kokugo5-hougen-1.webp", icon: "parent", text: "おじいちゃんおばあちゃんの方言{ほうげん}を聞{き}く。" },
         { icon: "car", text: "旅行先{りょこうさき}で、その地方{ちほう}の言葉{ことば}にふれる。" },
         { icon: "school", text: "発表{はっぴょう}では、共通語{きょうつうご}で話{はな}す。" },
       ],
@@ -523,7 +523,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "詩{し}や歌詞{かし}のたとえを味{あじ}わう。" },
+        { photo: "/manabi/photo/wake-kokugo5-hiyu-1.webp", icon: "book", text: "詩{し}や歌詞{かし}のたとえを味{あじ}わう。" },
         { icon: "notebook", text: "作文{さくぶん}で、様子{ようす}を生{い}き生{い}きと表{あらわ}す。" },
         { icon: "note", text: "歌{うた}の歌詞{かし}にも、たくさんのたとえがある。" },
       ],

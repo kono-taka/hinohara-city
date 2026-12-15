@@ -54,7 +54,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "小{ちい}さい 子{こ}に えほんを 読{よ}んで あげる とき。" },
+        { photo: "/manabi/photo/wake-kokugo2-ondoku-2-1.webp", icon: "book", text: "小{ちい}さい 子{こ}に えほんを 読{よ}んで あげる とき。" },
         { icon: "school", text: "学校{がっこう}の はっぴょう会{かい}で、せりふを 言{い}う とき。" },
         { icon: "home", text: "電話{でんわ}で、ゆっくり はっきり 話{はな}す とき。" },
       ],
@@ -104,7 +104,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "car", text: "えきの 名前{なまえ}や、どうろの かんばんを 読{よ}む とき。" },
+        { photo: "/manabi/photo/wake-kokugo2-kanji-yomikata-1.webp", icon: "car", text: "えきの 名前{なまえ}や、どうろの かんばんを 読{よ}む とき。" },
         { icon: "book", text: "図書館{としょかん}で、本{ほん}の 題名{だいめい}を 読{よ}む とき。" },
         { icon: "bread", text: "お店{みせ}で、品物{しなもの}の 名前{なまえ}を 読{よ}む とき。" },
       ],
@@ -199,7 +199,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "先生{せんせい}に「〇〇さんが けがを しました」と しらせる とき。" },
+        { photo: "/manabi/photo/wake-kokugo2-shugo-jutsugo-1.webp", icon: "school", text: "先生{せんせい}に「〇〇さんが けがを しました」と しらせる とき。" },
         { icon: "notebook", text: "かんさつカードや にっきを 書{か}く とき。" },
         { icon: "home", text: "電話{でんわ}で、家{いえ}の 人{ひと}に ようすを つたえる とき。" },
       ],
@@ -247,7 +247,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "bread", text: "スーパーの うりばは「やさい」「くだもの」と なかまで 分{わ}かれて いる。" },
+        { photo: "/manabi/photo/wake-kokugo2-nakama-no-kotoba-1.webp", icon: "bread", text: "スーパーの うりばは「やさい」「くだもの」と なかまで 分{わ}かれて いる。" },
         { icon: "book", text: "図書館{としょかん}の 本{ほん}だなも、なかまごとに ならんで いる。" },
         { icon: "school", text: "道具{どうぐ}を かたづける とき、なかまごとに 入{い}れる。" },
       ],
@@ -304,7 +304,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "りょうりの 作{つく}り方{かた}を、じゅんじょどおりに 読{よ}む とき。" },
+        { photo: "/manabi/photo/wake-kokugo2-setsumei-junjo-1.webp", icon: "home", text: "りょうりの 作{つく}り方{かた}を、じゅんじょどおりに 読{よ}む とき。" },
         { icon: "school", text: "工作{こうさく}の 作{つく}り方{かた}の せつめいを 読{よ}む とき。" },
         { icon: "flower", text: "花{はな}や 虫{むし}の かんさつを、じゅんに 書{か}く とき。" },
       ],
@@ -361,7 +361,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "すきな 本{ほん}を 読{よ}んで、人物{じんぶつ}の 気{き}もちを 考{かんが}える とき。" },
+        { photo: "/manabi/photo/wake-kokugo2-monogatari-2-1.webp", icon: "book", text: "すきな 本{ほん}を 読{よ}んで、人物{じんぶつ}の 気{き}もちを 考{かんが}える とき。" },
         { icon: "school", text: "友{とも}だちの した ことから、どんな 気{き}もちかを 考{かんが}える とき。" },
         { icon: "home", text: "テレビの おはなしを 家{か}ぞくと 話{はな}す とき。" },
       ],
@@ -411,7 +411,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "asagao", text: "そだてて いる 野{や}さいの せいちょうを 記{き}ろくする。" },
+        { photo: "/manabi/photo/wake-kokugo2-kansatsu-kiroku-1.webp", icon: "asagao", text: "そだてて いる 野{や}さいの せいちょうを 記{き}ろくする。" },
         { icon: "bug", text: "見{み}つけた 虫{むし}を 図{ず}かんで しらべる 前{まえ}に、ようすを 書{か}いて おく。" },
         { icon: "sun", text: "天気{てんき}や 雲{くも}の ようすを 毎日{まいにち} 書{か}きとめる。" },
       ],
@@ -460,7 +460,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "とおくに すむ 家{か}ぞくに、げんきを つたえる。" },
+        { photo: "/manabi/photo/wake-kokugo2-tegami-1.webp", icon: "home", text: "とおくに すむ 家{か}ぞくに、げんきを つたえる。" },
         { icon: "school", text: "社会{しゃかい}見学{けんがく}で おせわに なった 人{ひと}に、おれいを 書{か}く。" },
         { icon: "heart", text: "年{ねん}が じょうで、新年{しんねん}の あいさつを する。" },
       ],
@@ -508,7 +508,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "school", text: "先生{せんせい}の れんらくを 聞{き}いて、もちものを じゅんびする。" },
+        { photo: "/manabi/photo/wake-kokugo2-hanashiai-2-1.webp", icon: "school", text: "先生{せんせい}の れんらくを 聞{き}いて、もちものを じゅんびする。" },
         { icon: "home", text: "おつかいを たのまれて、買{か}う ものを おぼえる。" },
         { icon: "car", text: "えきの アナウンスを 聞{き}いて、のりかえを たしかめる。" },
       ],
@@ -555,7 +555,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "home", text: "お正月{しょうがつ}に、家{か}ぞくで かるたを する。" },
+        { photo: "/manabi/photo/wake-kokugo2-kotoba-asobi-2-1.webp", icon: "home", text: "お正月{しょうがつ}に、家{か}ぞくで かるたを する。" },
         { icon: "car", text: "車{くるま}の 中{なか}で、しりとりや 早口{はやくち}ことばで あそぶ。" },
         { icon: "book", text: "ことばあそびの 本{ほん}を 読{よ}んで、友{とも}だちに 出{だ}す。" },
       ],
@@ -603,7 +603,7 @@ const units: Unit[] = [
     },
     wake: {
       scenes: [
-        { icon: "book", text: "図書館{としょかん}で、知{し}りたい ことを 本{ほん}で しらべる。" },
+        { photo: "/manabi/photo/wake-kokugo2-dokusho-zukan-1.webp", icon: "book", text: "図書館{としょかん}で、知{し}りたい ことを 本{ほん}で しらべる。" },
         { icon: "bug", text: "見{み}つけた 虫{むし}の 名前{なまえ}を 図{ず}かんで たしかめる。" },
         { icon: "school", text: "しらべた ことを、クラスで はっぴょうする。" },
       ],

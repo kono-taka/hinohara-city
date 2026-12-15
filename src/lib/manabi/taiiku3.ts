@@ -410,7 +410,7 @@ const units: Unit[] = [
     home: "米国睡眠医学会は6〜12歳に1日9〜12時間の睡眠を推奨しています。生活リズムを一緒に見直してみてください。",
     wake: {
       scenes: [
-        { icon: "home", text: "ねる時{じ}こくを決{き}めて、朝{あさ}すっきり起{お}きる。" },
+        { photo: "/manabi/photo/wake-taiiku3-kenkou-seikatsu-1.webp", icon: "home", text: "ねる時{じ}こくを決{き}めて、朝{あさ}すっきり起{お}きる。" },
         { icon: "bento", text: "朝{あさ}ごはんを食{た}べて、元気{げんき}に学校{がっこう}へ。" },
         { icon: "school", text: "教室{きょうしつ}のまどを開{あ}けて、空気{くうき}を入{い}れかえる。" },
       ],
