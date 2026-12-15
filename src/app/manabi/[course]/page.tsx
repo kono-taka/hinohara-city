@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
-import { Resume, UnitMark } from "@/components/manabi/Marks";
+import { Resume, UnitKey, UnitNo } from "@/components/manabi/Marks";
 import { HASHIRA } from "@/lib/manabi/michi";
 import MichiMap from "@/components/manabi/MichiMap";
 import { TAIKEN_NOTE } from "@/lib/manabi/taiken";
@@ -93,6 +93,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         )}
         {c.units.length === 0 && links}
         <Resume under={`/manabi/${c.slug}`} />
+        {!hashira && <UnitKey course={c.slug} order={c.units.map((x) => x.slug)} />}
         {c.slug === "kokugo1" && (
           <section className="mx-overview">
             <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>ぜんたいを みる</h2>
@@ -123,13 +124,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                 {list.map((u, i) => (
                   <li key={u.slug} className="mx-in" style={{ ["--i" as string]: i }}>
                     <Link href={`/manabi/${c.slug}/${u.slug}`} className="mx-card mx-unit-card">
-                      <span className="mx-unit-no">{u.no}</span>
+                      <UnitNo course={c.slug} slug={u.slug} no={u.no} order={c.units.map((x) => x.slug)} />
                       <span>
                         <span className="t">{bun(u.title)}</span>
                         <span className="s">
                           {u.practice.length > 0 && <span className="mx-chip subj">{u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} {u.practice.length}もん</span>}
                           {u.game && <span className="mx-chip sun">ゲーム</span>}
-                          <UnitMark course={c.slug} slug={u.slug} order={c.units.map((x) => x.slug)} />
                         </span>
                       </span>
                     </Link>

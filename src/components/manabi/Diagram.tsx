@@ -77,7 +77,7 @@ function usePace(n: number) {
     setLow(g > 0 && g <= 2);
   }, []);
   const last = k >= n - 1;
-  return { low, k, manual: low ? { label: last ? "はじめから" : "つぎ ▶", onClick: () => setK(last ? 0 : k + 1) } : undefined };
+  return { low, k, manual: low ? { label: last ? "はじめから" : "うごかす ▶", onClick: () => setK(last ? 0 : k + 1) } : undefined };
 }
 
 /* ---------- 小さな道具 ---------- */
@@ -287,7 +287,7 @@ function Cycle({ items, center, caption }: { items: DItem[]; center?: string; ca
             );
           })}
           {center && (
-            <text x={cx} y={cy + 6} textAnchor="middle" fontSize={17} fontWeight={900} fill="var(--mx-subj-deep)">{center}</text>
+            <text x={cx} y={cy + 6} textAnchor="middle" fontSize={17} fontWeight={900} fill="var(--mx-subj-deep)">{plain(center)}</text>
           )}
         </svg>
         {items.map((x, k) => {
@@ -368,6 +368,26 @@ function Compare({ a, b, good, caption }: { a: DItem & { title: string }; b: DIt
         </span>
         {card(b, pb, good === "b", b.title)}
       </div>
+    </Frame>
+  );
+}
+
+function List({ items, caption }: { items: DItem[]; caption?: string }) {
+  const clock = useClock(items.length * 0.5 + 1);
+  const tt = clock.t % (items.length * 0.5 + 3);
+  return (
+    <Frame clock={clock} label={plain(items.map((x) => x.text).join("。"))} caption={caption} wide>
+      <ul className="dg-list">
+        {items.map((x, i) => {
+          const p = span(tt, i * 0.5, i * 0.5 + 0.5);
+          return (
+            <li key={i} style={{ opacity: 0.2 + 0.8 * p, transform: `translateY(${(1 - p) * 10}px)` }}>
+              {x.icon && <span className="ic"><Illust name={x.icon} size={44} /></span>}
+              <span className="tx">{bun(x.text)}</span>
+            </li>
+          );
+        })}
+      </ul>
     </Frame>
   );
 }
@@ -1223,6 +1243,7 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "flow": return <Flow items={d.items} arrows={d.arrows} caption={caption} />;
     case "cycle": return <Cycle items={d.items} center={d.center} caption={caption} />;
     case "timeline": return <Timeline items={d.items} caption={caption} />;
+    case "list": return <List items={d.items} caption={caption} />;
     case "kinds": return <Kinds groups={d.groups} caption={caption} />;
     case "compare": return <Compare a={d.a} b={d.b} good={d.good} caption={caption} />;
     case "e": return <E id={d.id} caption={caption} />;

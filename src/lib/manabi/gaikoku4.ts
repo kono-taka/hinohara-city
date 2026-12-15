@@ -22,7 +22,7 @@ const units: Unit[] = [
       { t: "say", who: "harasensei", text: "ほうほう、まず、天気{てんき}の聞{き}き方{かた}から言{い}ってみよう。晴{は}れの日{ひ}は、何{なに}をしてあそびたいかな。" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ text: "sunny(晴{は}れ)" }, { text: "rainy(雨{あめ})" }, { text: "cloudy(くもり)" }, { text: "snowy(雪{ゆき})" }] }, caption: "天気{てんき}の言{い}い方{かた}" },
+      { t: "diagram", d: { k: "list", items: [{ icon: "sun", text: "sunny(晴{は}れ)" }, { icon: "umbrella", text: "rainy(雨{あめ})" }, { text: "cloudy(くもり)" }, { icon: "snowman", text: "snowy(雪{ゆき})" }] }, caption: "天気{てんき}の言{い}い方{かた}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "How's the weather?" }, { icon: "hinopon", text: "It's sunny." }, { icon: "noppy", text: "Let's play tag!" }, { icon: "hinopon", text: "Yes, let's!" }] }, caption: "天気{てんき}を聞{き}いて、あそびにさそう会話{かいわ}" },
       { t: "key", text: "How's the weather? で天気{てんき}を聞{き}き、Let's play tag! のようにさそう。" },
     ],
@@ -120,6 +120,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "What time is it?" }, { icon: "hinopon", text: "It's 7 o'clock." }, { icon: "noppy", text: "It's breakfast time!" }] }, caption: "時{じ}こくを聞{き}く" },
       { t: "p", text: "ちょうどの時{じ}こくは o'clock をつける。「おひるの時間{じかん}」は lunch time、「ねる時間{じかん}」は bed time。" },
+      { t: "diagram", d: { k: "kinds", groups: [{ title: "ちょうどの時{じ}こく", icon: "sun", items: ["7 o'clock(7時{じ})", "3 o'clock(3時{じ})"] }, { title: "〜の時間{じかん}", icon: "bento", items: ["lunch time(おひるの時間{じかん})", "bed time(ねる時間{じかん})"] }] }, caption: "時{じ}こくと時間{じかん}の言{い}い方{かた}" },
       { t: "key", text: "What time is it? で時{じ}こくを聞{き}き、It's 7 o'clock. のように答{こた}える。" },
     ],
     practice: [
@@ -166,7 +167,7 @@ const units: Unit[] = [
       { t: "say", who: "harasensei", text: "ほうほう、まず、持{も}っているかを聞{き}く言{い}い方{かた}を言{い}ってみよう。" },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ text: "pen(ペン)" }, { text: "pencil(えんぴつ)" }, { text: "eraser(けしゴム)" }, { text: "ruler(じょうぎ)" }] }, caption: "文{ぶん}ぼう具{ぐ}" },
+      { t: "diagram", d: { k: "list", items: [{ text: "pen(ペン)" }, { text: "pencil(えんぴつ)" }, { text: "eraser(けしゴム)" }, { text: "ruler(じょうぎ)" }] }, caption: "文{ぶん}ぼう具{ぐ}" },
       { t: "diagram", d: { k: "flow", items: [{ icon: "noppy", text: "Do you have an eraser?" }, { icon: "hinopon", text: "Yes, I do. Here you are." }, { icon: "noppy", text: "Thank you!" }] }, caption: "持{も}っているか聞{き}く" },
       { t: "key", text: "Do you have an eraser? のように持{も}っているか聞{き}き、Here you are. でわたす。" },
     ],
@@ -216,6 +217,7 @@ const units: Unit[] = [
     learn: [
       { t: "diagram", d: { k: "chips", parts: [{ text: "A a" }, { text: "B b" }, { text: "D d", hi: true }, { text: "G g" }] }, caption: "大文字{だいもんじ}と小文字{こもじ}" },
       { t: "p", text: "「b」と「d」は形{かたち}がにているので、まちがえやすい。「b」はおなかが右{みぎ}、「d」はおなかが左{ひだり}。" },
+      { t: "diagram", d: { k: "kinds", groups: [{ title: "b", items: ["たての線{せん}の右{みぎ}に、まるいおなか"] }, { title: "d", items: ["たての線{せん}の左{ひだり}に、まるいおなか"] }] }, caption: "にている小文字{こもじ}の見分{みわ}け方{かた}" },
       { t: "key", text: "アルファベットには大文字{だいもんじ}と小文字{こもじ}がある。読{よ}み方{かた}は同{おな}じ。" },
     ],
     practice: [

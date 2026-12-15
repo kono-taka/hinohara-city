@@ -51,7 +51,7 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
   // この 単元で かくの「はじめ・はんぶん・ぜんぶ」に とどいたら、なかまカードを 1まい
   const card = showGift && gift ? cardAt(gift.grade, gift.key, gift.ids.length, gift.ids.filter((x) => units[x]?.done).length) : undefined;
   return (
-    <section ref={ref} className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の おしまい`}>
+    <section ref={ref} className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の ゴール`}>
       <div className="mn-end-top">
         {done ? (
           <span className="mn-end-who"><Burst /><CheerAnim size={96} /></span>
@@ -59,7 +59,7 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
           <span className="mn-end-who"><CharacterIcon id="hinopon" face="happy" size={72} label="" /></span>
         )}
         <div>
-          <h2>{cheer ? "おしまい!" : "ここまで よんだね"}</h2>
+          <h2>{cheer ? "ゴール!" : "ここまで よんだね"}</h2>
           {done ? (
             <p>よく がんばったね。</p>
           ) : hasPractice ? (
@@ -84,19 +84,20 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
         </div>
       )}
       {showGift && gift && d && (
-        <Link className="mn-end-gift" href={`${map}#machi`}>
+        // ごほうびは 見せる だけ(押せる ように 見えない ものは 押せなく する)。行き先は 下の ボタンで はっきり 出す
+        <div className="mn-end-gift">
           <MachiPiece k={gift.key} i={gift.i} />
           <span>
             <small>{d.place}に</small>
             <b>{bun(`${PIECE_NAME[pieceOf(gift.key, gift.i)]}が ふえたよ`)}</b>
           </span>
-        </Link>
+        </div>
       )}
       {card && gift && (
-        <Link className="mn-end-card" href={`/manabi/card/${gift.grade}`}>
+        <div className="mn-end-card">
           <small>なかまカードを もらったよ</small>
           <NakamaCard card={card} got isNew />
-        </Link>
+        </div>
       )}
       {next ? (
         <Link className="mx-btn mn-end-next" href={next.href}>
@@ -121,9 +122,14 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
             {tocLabel}
           </Link>
         )}
-        {map && !showGift && (
-          <Link className="mx-btn ghost sm" href={map}>
-            ちずを みる
+        {map && (
+          <Link className="mx-btn ghost sm" href={showGift && gift ? `${map}#machi` : map}>
+            {showGift && gift ? "まちを みに いく" : "ちずを みる"}
+          </Link>
+        )}
+        {card && gift && (
+          <Link className="mx-btn ghost sm" href={`/manabi/card/${gift.grade}`}>
+            カードを ぜんぶ みる
           </Link>
         )}
         {drill && (

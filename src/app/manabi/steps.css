@@ -349,3 +349,34 @@
 .mx .mn-frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; text-align: center; line-height: 1.1; font-size: 0.86em; margin: 0 0.12em; font-variant-numeric: tabular-nums; }
 .mx .mn-frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 0.15em 1px; }
 .mx .mn-frac > span:last-child { padding-top: 1px; }
+
+/* ---- おかね・しゃかい の さわって ためす 図(OkanePlay.tsx) ---- */
+.mx .pl-wallet { display: flex; gap: 16px; align-items: baseline; justify-content: center; flex-wrap: wrap; font-size: 17px; }
+.mx .pl-wallet b { font-size: 22px; color: var(--mx-subj); }
+.mx .pl-shelf { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; max-width: 520px; }
+.mx .pl-goods { font: inherit; display: grid; justify-items: center; gap: 2px; min-width: 92px; min-height: 52px; padding: 8px 10px 10px; border-radius: 16px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer); box-shadow: 0 4px 0 var(--mx-edge, #d9d3c4); transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .pl-goods span { font-size: 15px; font-weight: 700; }
+.mx .pl-goods b { font-size: 17px; }
+.mx .pl-goods:hover { transform: translateY(-2px); border-color: var(--mx-subj); }
+.mx .pl-goods.in { opacity: 0.45; box-shadow: none; transform: translateY(3px); }
+.mx .pl-goods.miss { animation: pl-shake 0.4s; border-color: #ff5a4e; }
+@keyframes pl-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .mx .pl-goods.miss { animation: none; } }
+.mx .pl-cart { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 52px; width: 100%; max-width: 520px; padding: 8px 12px; border: 2px dashed var(--mx-line); border-radius: 14px; color: var(--mx-ink-2); }
+.mx .pl-cart small { font-weight: 900; margin-right: 6px; }
+.mx .pl-goal { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; }
+.mx .pl-coins { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; min-height: 32px; max-width: 360px; }
+.mx .pl-meter { width: 100%; max-width: 360px; height: 16px; border: 2px solid var(--mx-ink); border-radius: 8px; overflow: hidden; background: #fff; }
+.mx .pl-meter span { display: block; height: 100%; background: var(--mx-subj); transition: width var(--mx-dur-3) var(--mx-ease-spring); }
+.mx .pl-table { border-collapse: collapse; font-size: 16px; min-width: 260px; }
+.mx .pl-table th, .mx .pl-table td { border: 1.5px solid var(--mx-line); padding: 6px 12px; text-align: right; }
+.mx .pl-table th { background: var(--mx-sunken); text-align: center; font-size: 14px; }
+.mx .pl-table td:first-child { text-align: center; }
+.mx .pl-table tr.on td { background: #fff4d6; font-weight: 900; }
+.mx .pl-btn[aria-pressed="true"] { background: var(--mx-subj); color: #fff; border-color: var(--mx-subj); }
+.mx .pl-pick { display: grid; gap: 6px; justify-items: center; }
+.mx .pl-pick > span:first-child { font-weight: 900; font-size: 15px; }
+.mx .pl-pick .row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.mx .pl-nedan { display: grid; gap: 8px; justify-items: center; width: 100%; max-width: 520px; }
+.mx .pl-nedan .row { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; min-height: 32px; }
+.mx .pl-tag { font-size: 22px; padding: 6px 16px; border: 2px solid var(--mx-ink); border-radius: 10px; background: #fff4d6; }

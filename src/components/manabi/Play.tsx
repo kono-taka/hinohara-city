@@ -14,6 +14,7 @@ import { useStepPartDone } from "./stepPart";
 import Taishou from "./Taishou";
 import Nenshou from "./Nenshou";
 import Karada from "./Karada";
+import { ChokinPlay, GinkoPlay, HiyouPlay, KaimonoPlay, NedanPlay } from "./OkanePlay";
 
 /*
  * さわって ためす 図(Webだから できる 表し方)。
@@ -1019,5 +1020,10 @@ export default function Play({ w }: { w: PlayW }) {
     case "nenshou": return <Nenshou mode={w.mode} />;
     case "karada": return <Karada mode={w.mode} />;
     case "shop": return <ShopPlay mode={w.mode} buy={w.buy} sell={w.sell} item={w.item} />;
+    case "kaimono": return <KaimonoPlay money={w.money} items={w.items} />;
+    case "chokin": return <ChokinPlay per={w.per} goal={w.goal} />;
+    case "ginko": return <GinkoPlay start={w.start} rate={w.rate} years={w.years} />;
+    case "hiyou": return <HiyouPlay gain={w.gain} costs={w.costs} />;
+    case "nedan": return <NedanPlay item={w.item} icon={w.icon} base={w.base} />;
   }
 }

@@ -37,6 +37,8 @@ export type Diagram =
   | { k: "cycle"; items: DItem[]; center?: string }
   /** 大きくなる・ふえる(じぶんの せいちょう など) */
   | { k: "timeline"; items: DItem[] }
+  /** ならべる(順番の ない ことがら)。矢印も 番号も 出さない。順番が ある ものは steps */
+  | { k: "list"; items: DItem[] }
   /** なかま分け。いくつかの まとまりを ならべて、それぞれに 入る ものを 書く(くらべる・うつりかわる ではない ので 矢印は 出さない) */
   | { k: "kinds"; groups: { title: string; icon?: IllustName; items: string[] }[] }
   /** 2つを くらべる。good を つけると、そちらに まる */

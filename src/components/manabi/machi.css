@@ -14,7 +14,7 @@
 .mx .mc-cap { margin-top: var(--mx-sp-2); font-size: 16px; font-weight: 700; color: var(--mx-ink-2); text-align: center; }
 .mx .mc-cap b { color: var(--mx-ink); font-size: 18px; }
 /* 単元の おしまいの「まちに ふえたよ」 */
-.mx .mn-end-gift { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--mx-sp-4); padding: 10px 16px 10px 10px; border-radius: var(--mx-r-l); background: #fff; box-shadow: var(--mx-sh-1); color: var(--mx-ink); text-decoration: none; }
+.mx .mn-end-gift { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--mx-sp-4); padding: 10px 16px 10px 10px; border-radius: var(--mx-r-l); background: #fff; color: var(--mx-ink); text-decoration: none; }
 .mx .mn-end-gift .mc-piece { flex: none; background: #e9f4d9; border-radius: 18px; animation: mc-pop 900ms var(--mx-ease-spring) 300ms both; }
 .mx .mn-end-gift > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 18px; font-weight: 900; line-height: 1.6; }
 .mx .mn-end-gift b { font-weight: 900; }

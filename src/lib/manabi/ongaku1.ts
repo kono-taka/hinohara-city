@@ -306,7 +306,7 @@ const units: Unit[] = [
       { t: "fig", fig: { k: "row", items: ["note", "rabbit", "bear"] } },
     ],
     learn: [
-      { t: "diagram", d: { k: "steps", items: [{ text: "はやい? おそい?" }, { text: "つよい? よわい?" }, { text: "たかい? ひくい?" }, { icon: "hands", text: "かわったら 手{て}を あげる" }] }, caption: "聞{き}く ときの 3つの 耳{みみ}" },
+      { t: "diagram", d: { k: "list", items: [{ text: "はやい? おそい?" }, { text: "つよい? よわい?" }, { text: "たかい? ひくい?" }, { icon: "hands", text: "かわったら 手{て}を あげる" }] }, caption: "聞{き}く ときの 3つの 耳{みみ}" },
       { t: "key", text: "はやい・おそい、強{つよ}い・弱{よわ}い、高{たか}い・低{ひく}い。この 3つに 耳{みみ}を すます。" },
       { t: "key", text: "とちゅうで ようすが かわる ところを 見{み}つけたら、手{て}を あげよう。" },
     ],
