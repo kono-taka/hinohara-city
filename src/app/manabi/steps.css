@@ -200,6 +200,12 @@
 /* パソコンの キーボード そうさの ヒント(タッチ だけの 端末では 出さない) */
 .mx .mn-kbd { display: none; font-size: 14px; font-weight: 700; color: var(--mx-ink-3); align-self: center; }
 @media (hover: hover) and (pointer: fine) { .mx .mn-kbd { display: inline; } }
+/* えらぶ ボタンの ばんごう(キーボードの 1・2・3… と おなじ。タッチ だけの 端末では 出さない) */
+.mx .mn-choice-n { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .mx .mn-choice-n { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 0 10px 0 -8px; border-radius: 6px; border: 2px solid var(--mx-line); font-size: 14px; font-weight: 900; color: var(--mx-ink-3); vertical-align: 2px; }
+  .mx .mn-choice.picked .mn-choice-n { border-color: var(--mx-subj); color: var(--mx-subj); }
+}
 .mx .mn-choice:focus-visible { outline: 3px solid var(--mx-subj); outline-offset: 3px; }
 
 /* 2年生からの 図: 表 */
