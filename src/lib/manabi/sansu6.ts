@@ -55,7 +55,7 @@ const units: Unit[] = [
     intro: [
       { t: "photo", src: "/manabi/photo/sansu6-taishou.webp", w: 1200, h: 896, alt: "花にとまって羽を開いたアゲハチョウ" },
       { t: "say", who: "noppy", face: "think", text: "ちょうちょの形{かたち}を2つにおると、ぴったり重{かさ}なったよ。ほかにも、こういう形{かたち}はあるかな。" },
-      { t: "say", who: "harasensei", text: "おり目{め}に目{め}をつけて、ほかの形{かたち}もためしてみよう。" },
+      { t: "say", who: "harasensei", text: "下{した}の形{かたち}も、2つにおってぴったり重{かさ}なるかな。どこでおればよいか、さがしてみよう。" },
       { t: "fig", fig: { k: "shapes", items: ["nitouhen", "seihoukei", "heikou", "hishigata"] } },
     ],
     steps: [
