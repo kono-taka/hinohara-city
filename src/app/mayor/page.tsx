@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -14,7 +15,7 @@ export default function MayorPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisei">市政情報</a><span>›</span>
             <span>市長室</span>
           </div>
@@ -81,7 +82,7 @@ export default function MayorPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="秘書広報課" division="秘書係" tel="0100-88-1102（内線 102）" updated="令和8年4月1日" />
+          <PageInfo department="秘書広報課" division="秘書係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

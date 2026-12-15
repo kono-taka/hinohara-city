@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisetsu">施設案内</a><span>›</span>
             <span>農業公園（ひのはら農楽園）</span>
           </div>
@@ -68,7 +69,7 @@ export default function Page() {
             <strong>お問い合わせ・ご予約</strong>　農業公園「ひのはら農楽園」管理事務所　<Glyph name="phone" /> 0100-88-8800<br />
             びわ狩り・落花生掘り・加工体験の団体予約は電話またはウェブフォームで。
           </div>
-          <PageInfo department="農林振興課" tel="0100-88-1135" updated="令和6年4月1日" />
+          <PageInfo department="農林課" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

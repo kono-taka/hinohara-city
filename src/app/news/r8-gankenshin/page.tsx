@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>令和8年度 各種がん検診の受診申込受付について</span>
           </div>
@@ -105,8 +106,8 @@ export default function Page() {
               以下のいずれかの方法でお申し込みください。
             </p>
             <ul style={{ paddingLeft: 20, marginBottom: 12 }}>
-              <li><strong>電話：</strong>健康推進課（保健センター内）<Glyph name="phone" /> 0100-88-1161（内線 161）へお電話ください。平日 8:30〜17:15 受付。</li>
-              <li><strong>窓口：</strong>市役所1階 健康推進課窓口または保健センター（市役所から徒歩約5分、中央地区 保健センター通り）にお越しください。</li>
+              <li><strong>電話：</strong>健康推進課（保健センター内）<Glyph name="phone" /> 0100-88-1165（内線 165）へお電話ください。平日 8:30〜17:15 受付。</li>
+              <li><strong>窓口：</strong>市役所3階 健康推進課窓口または保健センター（市役所から徒歩約5分、中央地区 保健センター通り）にお越しください。</li>
               <li><strong>申請書郵送：</strong>市ホームページから「がん検診受診申込書」をダウンロードのうえ、必要事項をご記入いただき、健康推進課（〒299-1401 千葉県日野原市中央一丁目1番地1号 日野原市役所 健康推進課）までご郵送ください。</li>
             </ul>
 
@@ -124,7 +125,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="保健係" tel="0100-88-1161（内線 161）" updated="令和8年6月23日" />
+          <PageInfo department="健康推進課" division="保健係" updated="令和8年6月23日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

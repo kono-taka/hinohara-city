@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function ShigotoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>しごと・雇用支援</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>しごと・雇用支援</span>
           </div>
           <h1 className="page-title">しごと・雇用支援</h1>
 
@@ -106,7 +107,7 @@ export default function ShigotoPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="産業振興課" division="雇用推進係" tel="0100-88-1141（内線 141）" updated="令和5年4月1日" />
+          <PageInfo department="産業振興課" division="雇用推進係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

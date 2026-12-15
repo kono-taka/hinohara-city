@@ -3,6 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "令和8年度 高齢者肺炎球菌ワクチン定期接種のご案内（65歳以上の方へ）",
@@ -15,7 +16,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>令和8年度 高齢者肺炎球菌ワクチン定期接種のご案内</span>
           </div>
@@ -91,7 +92,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="感染症対策係" tel="0100-88-1161（内線 161）" updated="令和8年12月15日" />
+          <PageInfo department="健康推進課" division="感染症対策係" updated="令和8年12月15日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

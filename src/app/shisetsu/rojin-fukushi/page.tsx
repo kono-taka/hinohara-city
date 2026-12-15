@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisetsu">施設案内</a><span>›</span>
             <span>老人福祉センター（長寿の家）</span>
           </div>
@@ -65,9 +66,9 @@ export default function Page() {
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
             <strong>お問い合わせ</strong>　日野原市老人福祉センター「長寿の家」　<Glyph name="phone" /> 0100-88-6100<br />
-            高齢者支援課（<Glyph name="phone" /> 0100-88-1121）でも施設についての相談を受け付けています。
+            介護保険課（<Glyph name="phone" /> 0100-88-1162）でも施設についての相談を受け付けています。
           </div>
-          <PageInfo department="高齢者支援課" division="高齢支援係" tel="0100-88-1121" updated="令和5年4月1日" />
+          <PageInfo department="介護保険課" division="高齢支援係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -75,7 +75,7 @@ export default function InvoicePage() {
       <section className="cm-section" style={{ paddingTop: 56 }}>
         <div className="cm-callout" data-reveal>
           <div className="cm-callout__title">日野原市内の事業者の方へ</div>
-          請求書の出し方や、帳簿・税務の進め方は、日野原市 産業振興課（0100-88-1144）や、日野原市商工会の無料経営・税務相談（0100-88-3300）でも相談できます。インボイス制度そのものについては、<a href="https://www.nta.go.jp/" target="_blank" rel="noopener noreferrer">国税庁</a>の案内をご覧ください。計算の結果や書類の内容は、ご自身で確かめてからお使いください。
+          請求書の出し方や、帳簿・税務の進め方は、日野原市 産業振興課（0100-88-1141）や、日野原市商工会の無料経営・税務相談（0100-88-1300）でも相談できます。インボイス制度そのものについては、<a href="https://www.nta.go.jp/" target="_blank" rel="noopener noreferrer">国税庁</a>の案内をご覧ください。計算の結果や書類の内容は、ご自身で確かめてからお使いください。
         </div>
         <Credit tool={tool} updated="令和8年12月13日" />
       </section>

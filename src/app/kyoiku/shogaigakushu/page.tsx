@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function ShogaigakushuPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kyoiku">教育・文化・スポーツ</a><span>›</span>
             <span>生涯学習・各種講座</span>
           </div>
@@ -202,11 +203,11 @@ export default function ShogaigakushuPage() {
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            生涯学習課（市役所2階）<br />
-            <Glyph name="phone" /> 0100-88-1141　受付時間：平日 8:30〜17:15<br />
+            生涯学習課（教育委員会棟）<br />
+            <Glyph name="phone" /> 0100-88-8311　受付時間：平日 8:30〜17:15<br />
             施設の利用申込・講座申込は生涯学習センター「まなびの館」（<Glyph name="phone" /> 0100-53-1200）でも受け付けています
           </div>
-          <PageInfo department="生涯学習課" tel="0100-88-8311（内線 311）" updated="令和6年4月1日" />
+          <PageInfo department="生涯学習課" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

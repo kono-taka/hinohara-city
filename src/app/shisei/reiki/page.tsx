@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -98,7 +99,7 @@ export default function ReikiPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/shisei">市政情報</a> › 条例・規則（例規集）
+            <Link href="/">トップ</Link> › <a href="/shisei">市政情報</a> › 条例・規則（例規集）
           </nav>
           <h1 className="page-title">条例・規則（例規集）</h1>
 
@@ -152,7 +153,6 @@ export default function ReikiPage() {
           <PageInfo
             department="総務課"
             division="庶務係"
-            tel="0100-88-1121（内線 121）"
             updated="令和8年4月1日"
           />
         </main>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function KoreishaPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <span>高齢者支援</span>
           </div>
@@ -26,14 +27,14 @@ export default function KoreishaPage() {
             <table className="content-table">
               <thead><tr><th>項目</th><th>数値</th><th>備考</th></tr></thead>
               <tbody>
-                <tr><td>総人口</td><td>47,320人</td><td rowSpan={4} style={{ verticalAlign: "middle", fontSize: 12, color: "#555" }}>令和8年5月1日現在</td></tr>
-                <tr><td>65歳以上人口</td><td>16,183人</td></tr>
-                <tr><td>75歳以上人口</td><td>8,612人</td></tr>
+                <tr><td>総人口</td><td>35,200人</td><td rowSpan={4} style={{ verticalAlign: "middle", fontSize: 12, color: "#555" }}>令和7年5月1日現在</td></tr>
+                <tr><td>65歳以上人口</td><td>12,038人</td></tr>
+                <tr><td>75歳以上人口</td><td>6,406人</td></tr>
                 <tr><td><strong>高齢化率</strong></td><td><strong>34.2%</strong></td></tr>
               </tbody>
             </table>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8, lineHeight: 1.8 }}>
-              日野原市の高齢化率は千葉県平均（31.8%）を上回っています。
+              日野原市の高齢化率は、千葉県全体の高齢化率を上回っています。
             </p>
           </div>
 
@@ -136,10 +137,10 @@ export default function KoreishaPage() {
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            高齢者支援課（市役所1階）<br />
-            <Glyph name="phone" /> 0100-88-1121　受付時間：平日 8:30〜17:15
+            介護保険課（市役所3階）<br />
+            <Glyph name="phone" /> 0100-88-1162　受付時間：平日 8:30〜17:15
           </div>
-          <PageInfo department="高齢者支援課" division="高齢支援係" tel="0100-88-1121" updated="令和6年4月1日" />
+          <PageInfo department="介護保険課" division="高齢支援係" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

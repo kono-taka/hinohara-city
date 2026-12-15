@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,7 +16,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisetsu">施設案内</a><span>›</span>
             <span>日野原市民文化センター</span>
           </div>
@@ -90,7 +91,7 @@ export default function Page() {
             日野原市民文化センター　<Glyph name="phone" /> 0100-88-3800<br />
             受付時間：開館時間中（午前9時〜午後9時30分）
           </div>
-          <PageInfo department="生涯学習課" division="文化施設係" tel="0100-88-8312（内線 312）" updated="令和7年4月1日" />
+          <PageInfo department="生涯学習課" division="文化施設係" updated="令和7年4月1日" />
         </main>
         <Sidebar />
       </div>

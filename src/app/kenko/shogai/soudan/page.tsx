@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <a href="/kenko/shogai">障がい福祉</a><span>›</span>
             <span>障がい者相談支援センター「ひのはら相談室」</span>
@@ -47,9 +48,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1120
+            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1161
           </div>
-          <PageInfo department="福祉課" division="相談支援係" tel="0100-88-1120" updated="令和5年4月1日" />
+          <PageInfo department="福祉課" division="相談支援係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

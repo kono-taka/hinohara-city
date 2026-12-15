@@ -156,7 +156,7 @@ export default function KyoikuPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="教育総務課" tel="0100-88-8301（内線 301）" updated="令和8年4月1日" />
+          <PageInfo department="教育総務課" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function KigyoyuchiPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>企業誘致・産業立地</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>企業誘致・産業立地</span>
           </div>
           <h1 className="page-title">企業誘致・産業立地</h1>
 
@@ -91,13 +92,13 @@ export default function KigyoyuchiPage() {
               <tbody>
                 <tr><th>担当課</th><td>企画政策課 産業振興係</td></tr>
                 <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1114</strong></td></tr>
-                <tr><th>FAX</th><td>0100-88-1198</td></tr>
+                <tr><th>FAX</th><td>0100-88-1199</td></tr>
                 <tr><th>メール</th><td>kikaku@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="産業振興課" tel="0100-88-1141（内線 141）" updated="令和5年4月1日" />
+          <PageInfo department="産業振興課" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

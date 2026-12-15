@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <a href="/kenko/kosodate">子育て・保育</a><span>›</span>
             <span>保育所・認定こども園の入所申込</span>
@@ -42,7 +43,7 @@ export default function Page() {
               
               <tbody>
                 <tr><th>申込受付期間</th><td>令和9年度入所分：令和8年10月1日（木）〜11月15日（日）※一次申込</td></tr>
-                <tr><th>申込窓口</th><td>市役所1階 子育て支援課 保育係（<Glyph name="phone" /> 0100-88-1123）</td></tr>
+                <tr><th>申込窓口</th><td>市役所3階 子育て支援課 保育係（<Glyph name="phone" /> 0100-88-1172）</td></tr>
                 <tr><th>申請書類</th><td>入所申込書（窓口または市ウェブよりダウンロード）・就労証明書・源泉徴収票など</td></tr>
                 <tr><th>利用調整</th><td>令和8年12月上旬に一次結果を通知します</td></tr>
                 <tr><th>二次申込</th><td>令和9年1月6日〜1月31日（一次で未定となった方・途中入所希望の方）</td></tr>
@@ -66,9 +67,9 @@ export default function Page() {
             マイナポータルからオンラインでも申し込めます。
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　子育て支援課　<Glyph name="phone" /> 0100-88-1123
+            <strong>お問い合わせ</strong>　子育て支援課　<Glyph name="phone" /> 0100-88-1172
           </div>
-          <PageInfo department="子育て支援課" division="保育係" tel="0100-88-1172（内線 172）" updated="令和8年4月1日" />
+          <PageInfo department="子育て支援課" division="保育係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

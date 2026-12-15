@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -18,7 +19,7 @@ export default function KenkoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>健康・福祉</span>
+            <Link href="/">トップ</Link><span>›</span><span>健康・福祉</span>
           </div>
           <h1 className="page-title">健康・福祉</h1>
 
@@ -108,11 +109,11 @@ export default function KenkoPage() {
           ))}
 
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
-            <strong>福祉課・健康推進課 窓口（市役所1階）</strong><br />
+            <strong>福祉課・健康推進課 窓口（市役所3階）</strong><br />
             受付時間：平日 午前8時30分〜午後5時15分<br />
-            福祉課：<Glyph name="phone" /> 0100-88-1120 / 健康推進課：<Glyph name="phone" /> 0100-88-1122
+            福祉課：<Glyph name="phone" /> 0100-88-1161 / 健康推進課：<Glyph name="phone" /> 0100-88-1165
           </div>
-          <PageInfo department="健康推進課" tel="0100-88-1165（内線 165）" updated="令和8年4月1日" />
+          <PageInfo department="健康推進課" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

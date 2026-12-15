@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kyoiku">教育・文化</a><span>›</span>
             <a href="/kyoiku/gakko">小学校・中学校</a><span>›</span>
             <span>日野原市立第二中学校</span>
@@ -79,7 +80,7 @@ export default function Page() {
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8 }}>
             <strong>お問い合わせ</strong>　日野原市立第二中学校　<Glyph name="phone" /> 0100-88-3200（平日 8:00〜17:00）
           </div>
-          <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和4年4月1日" />
+          <PageInfo department="教育総務課" division="学校教育係" updated="令和4年4月1日" />
         </main>
         <Sidebar />
       </div>

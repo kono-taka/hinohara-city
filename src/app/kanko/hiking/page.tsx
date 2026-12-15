@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -93,7 +94,7 @@ export default function HikingPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kanko">観光・移住</a><span>›</span>
             <span>ハイキング・トレッキング</span>
           </div>
@@ -192,7 +193,7 @@ export default function HikingPage() {
                 <ul style={{ fontSize: 12, lineHeight: 1.9, paddingLeft: 18, margin: 0 }}>
                   <li>救急・火災：119 ／ 警察：110</li>
                   <li>日野原市観光協会：<Glyph name="phone" /> 0100-58-8888（コース状況・道路情報）</li>
-                  <li>市役所産業振興課：<Glyph name="phone" /> 0100-88-1144（平日のみ）</li>
+                  <li>市役所産業振興課：<Glyph name="phone" /> 0100-88-1141（平日のみ）</li>
                 </ul>
                 <div style={{ marginTop: 10, fontSize: 12, color: "#c62828", lineHeight: 1.8 }}>
                   ※入山前に出発地・ルート・帰宅予定時刻を家族や知人に伝えてください。<br />
@@ -211,7 +212,7 @@ export default function HikingPage() {
             <a href="/kanko/event">イベント情報（自然観察ウォーク）→</a>
           </div>
 
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和8年4月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageInfo from "@/components/PageInfo";
@@ -313,7 +314,7 @@ export default function SitemapPage() {
       <SiteHeader />
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "16px 20px" }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><span>サイトマップ</span>
+          <Link href="/">トップ</Link><span>›</span><span>サイトマップ</span>
         </div>
         <h1 className="page-title">サイトマップ</h1>
 
@@ -378,7 +379,7 @@ export default function SitemapPage() {
           </div>
         ))}
 
-        <PageInfo department="情報管理課" tel="0100-88-1132（内線 132）" updated="令和8年6月10日" />
+        <PageInfo department="情報管理課" updated="令和8年6月10日" />
       </div>
       <SiteFooter />
     </>

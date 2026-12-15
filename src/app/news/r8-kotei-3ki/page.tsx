@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,7 +16,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>令和8年度 固定資産税・都市計画税（第3期）納期限のご案内</span>
           </div>
@@ -88,7 +89,7 @@ export default function Page() {
             </p>
           </div>
 
-          <PageInfo department="税務課" division="固定資産税係" tel="0100-88-1211（内線 211）" updated="令和8年10月13日" />
+          <PageInfo department="税務課" division="固定資産税係" updated="令和8年10月13日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

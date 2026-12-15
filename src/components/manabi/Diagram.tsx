@@ -72,6 +72,7 @@ function usePace(n: number) {
   const [k, setK] = useState(0);
   useEffect(() => {
     const g = Number(document.querySelector("main[data-g]")?.getAttribute("data-g"));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 端末だけで分かる値(日付・保存した設定・URL)を、読み込みのあとに反映する
     setLow(g > 0 && g <= 2);
   }, []);
   const last = k >= n - 1;

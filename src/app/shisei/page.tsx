@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -13,7 +14,7 @@ export default function ShiseiPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>市政情報</span>
+            <Link href="/">トップ</Link><span>›</span><span>市政情報</span>
           </div>
           <h1 className="page-title">市政情報</h1>
 
@@ -61,7 +62,7 @@ export default function ShiseiPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="企画政策課" tel="0100-88-1114（内線 101）" updated="令和8年4月1日" />
+          <PageInfo department="企画政策課" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

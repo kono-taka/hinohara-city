@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,7 +16,7 @@ export default function NogvoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>農林業振興</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/sangyo">産業・環境</a><span>›</span><span>農林業振興</span>
           </div>
           <h1 className="page-title">農林業振興</h1>
 
@@ -115,7 +116,7 @@ export default function NogvoPage() {
             <ul style={{ paddingLeft: 18, fontSize: 13, lineHeight: 1.8 }}>
               <li><strong>電気柵設置補助</strong>: 設置費の<strong>50%補助</strong>（上限20万円/件）</li>
               <li><strong>捕獲事業</strong>: 日野原市猟友会との連携による有害鳥獣捕獲（シカ・イノシシ・サル）</li>
-              <li><strong>被害報告・相談</strong>: 農林振興課に随時受付</li>
+              <li><strong>被害報告・相談</strong>: 農林課に随時受付</li>
               <li><strong>里地里山整備</strong>: 緩衝帯の刈り払い・遊休農地解消で被害軽減</li>
             </ul>
           </div>
@@ -135,15 +136,15 @@ export default function NogvoPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>担当課</th><td>農林振興課（農政係・農業委員会事務局・林務係）</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1135</strong></td></tr>
+                <tr><th>担当課</th><td>農林課（農政係・農業委員会事務局・林務係）</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1143</strong></td></tr>
                 <tr><th>FAX</th><td>0100-88-1199</td></tr>
                 <tr><th>メール</th><td>nogyo@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="農林課" division="農政係" tel="0100-88-1143（内線 143）" updated="令和7年4月1日" />
+          <PageInfo department="農林課" division="農政係" updated="令和7年4月1日" />
         </main>
         <Sidebar />
       </div>

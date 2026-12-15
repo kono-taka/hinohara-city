@@ -14,6 +14,7 @@ export default function BackToBamen({ bamen }: { bamen: { slug: string; title: s
     const b = bamen.find((x) => x.slug === sp.get("from"));
     if (!b) return;
     const step = Number(sp.get("step"));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 端末だけで分かる値(日付・保存した設定・URL)を、読み込みのあとに反映する
     setTo({ href: `/manabi/bamen/${b.slug}${step > 0 ? `#step-${step}` : ""}`, title: b.title });
   }, [bamen]);
   if (!to) return null;

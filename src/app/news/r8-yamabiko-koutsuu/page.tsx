@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,14 +16,14 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>第19回 日野原やまびこ祭り 開催に伴う交通規制・臨時駐車場のご案内</span>
           </div>
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span>発信日：2026年6月12日</span>
-            <span>担当課：観光振興課</span>
+            <span>担当課：産業振興課</span>
             <span className="news-tag info" style={{ fontSize: 11 }}>お知らせ</span>
           </div>
 
@@ -125,16 +126,16 @@ export default function Page() {
             <div style={{ background: "#fffbf0", border: "1px solid #e8d9a0", padding: "10px 14px", borderRadius: 3, marginTop: 16, fontSize: 13 }}>
               <strong>お問い合わせ先</strong>
               <span style={{ display: "block", marginTop: 6 }}>
-                ・観光振興課（<Glyph name="phone" /> 0100-88-1283　内線 283）平日 8:30〜17:15<br />
+                ・産業振興課（<Glyph name="phone" /> 0100-88-1141　内線 141）平日 8:30〜17:15<br />
                 ・祭り当日のお問い合わせ：会場入口案内所（随時対応）<br />
-                ・交通規制に関するお問い合わせ：建設課（<Glyph name="phone" /> 0100-88-1261　内線 261）
+                ・交通規制に関するお問い合わせ：建設課（<Glyph name="phone" /> 0100-88-1181　内線 181）
               </span>
             </div>
           </div>
 
           <div style={{ border: "1px solid var(--border-light)", padding: "12px 16px", background: "#f4f8ff", fontSize: 13, lineHeight: 1.8 }}>
             <strong>このページに関するお問い合わせ</strong>
-            <p style={{ margin: "6px 0 0" }}>観光振興課　<Glyph name="phone" /> 0100-88-1283（内線 283）（平日 8:30〜17:15）</p>
+            <p style={{ margin: "6px 0 0" }}>産業振興課　<Glyph name="phone" /> 0100-88-1141（内線 141）（平日 8:30〜17:15）</p>
           </div>
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>

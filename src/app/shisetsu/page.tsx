@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -108,7 +109,7 @@ export default function ShisetsuPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>施設案内</span>
+            <Link href="/">トップ</Link><span>›</span><span>施設案内</span>
           </div>
           <h1 className="page-title">施設案内</h1>
 
@@ -154,7 +155,7 @@ export default function ShisetsuPage() {
               ※ご利用には利用者登録が必要です。初回のみ窓口での手続きが必要な場合があります。
             </p>
           </div>
-          <PageInfo department="施設管理課" tel="0100-88-1133（内線 133）" updated="令和8年4月1日" />
+          <PageInfo department="施設管理課" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

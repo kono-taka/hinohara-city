@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function YobosesshuPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <span>予防接種・健康診断</span>
           </div>
@@ -106,10 +107,10 @@ export default function YobosesshuPage() {
                   <td>2,500円</td>
                 </tr>
                 <tr>
-                  <td>帯状疱疹</td>
-                  <td>65歳以上（任意接種）</td>
-                  <td>通年（要予約）</td>
-                  <td>実費から助成（生ワクチン4,000円・不活化ワクチン1回10,000円。<a href="/news/r8-taijo-yobo">令和8年度のお知らせ</a>）</td>
+                  <td>帯状疱疹（定期接種）</td>
+                  <td>令和8年度中に65・70・75・80・85・90・95・100歳になる方など</td>
+                  <td>4月1日〜翌年3月31日（要予約）</td>
+                  <td>生ワクチン 2,500円（1回）・組換えワクチン 1回6,500円（2回）。<a href="/news/r8-taijo-yobo">令和8年度のご案内</a></td>
                 </tr>
               </tbody>
             </table>
@@ -156,7 +157,7 @@ export default function YobosesshuPage() {
           <div className="content-box">
             <p style={{ lineHeight: 1.8 }}>定期接種・各種健診は、以下の会場で実施しています。</p>
             <ul style={{ paddingLeft: 20, lineHeight: 2, marginTop: 8 }}>
-              <li><strong>市保健センター</strong>（中央1丁目6番地、<Glyph name="phone" /> 0100-88-1122）：乳幼児健診・集団接種</li>
+              <li><strong>市保健センター</strong>（中央1丁目6番地、<Glyph name="phone" /> 0100-88-1165）：乳幼児健診・集団接種</li>
               <li><strong>各地区公民館</strong>（原野・白嶺・北部・南部）：集団健診・巡回接種</li>
               <li><strong>かかりつけ医療機関</strong>：個別予防接種（要予約）</li>
             </ul>
@@ -169,7 +170,7 @@ export default function YobosesshuPage() {
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
             健康推進課（市保健センター内）<br />
-            <Glyph name="phone" /> 0100-88-1122　受付時間：平日 8:30〜17:15
+            <Glyph name="phone" /> 0100-88-1165　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>予防接種・健診 関連情報</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
@@ -185,7 +186,7 @@ export default function YobosesshuPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="健康推進課" division="保健係" tel="0100-88-1167（内線 167）" updated="令和8年4月1日" />
+          <PageInfo department="健康推進課" division="保健係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

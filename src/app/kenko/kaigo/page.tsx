@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function KaigoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <span>介護保険のご案内</span>
           </div>
@@ -46,7 +47,7 @@ export default function KaigoPage() {
           <h2 className="section-title">要介護認定の申請手順</h2>
           <div className="content-box">
             <ol style={{ paddingLeft: 20, lineHeight: 2.2 }}>
-              <li><strong>申請</strong>　市役所高齢者支援課または地域包括支援センターへ申請書を提出</li>
+              <li><strong>申請</strong>　市役所介護保険課または地域包括支援センターへ申請書を提出</li>
               <li><strong>認定調査</strong>　市の調査員が自宅等を訪問し、心身の状況を調査（約1時間）</li>
               <li><strong>主治医意見書</strong>　市から主治医へ意見書の作成を依頼</li>
               <li><strong>一次判定</strong>　コンピューターによる判定</li>
@@ -117,7 +118,7 @@ export default function KaigoPage() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※低所得の方には保険料の減額制度があります。詳しくは高齢者支援課までお問い合わせください。</p>
+            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>※低所得の方には保険料の減額制度があります。詳しくは介護保険課までお問い合わせください。</p>
           </div>
 
           {/* サービスの種類 */}
@@ -172,8 +173,8 @@ export default function KaigoPage() {
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            高齢者支援課（市役所1階）<br />
-            <Glyph name="phone" /> 0100-88-1121　受付時間：平日 8:30〜17:15
+            介護保険課（市役所3階）<br />
+            <Glyph name="phone" /> 0100-88-1162　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>介護保険 関連情報</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
@@ -189,7 +190,7 @@ export default function KaigoPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="高齢者支援課" tel="0100-88-1121" updated="令和6年4月1日" />
+          <PageInfo department="介護保険課" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

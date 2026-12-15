@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <a href="/kenko/kosodate">子育て・保育</a><span>›</span>
             <span>ひとり親家庭への支援</span>
@@ -28,7 +29,7 @@ export default function Page() {
               <tbody>
                 <tr><th>支給対象</th><td>18歳に達する日以後の最初の3月31日までの子を養育するひとり親家庭の親（所得制限あり）</td></tr>
                 <tr><th>支給額（全部支給）</th><td>月額 45,500円（第2子加算 10,750円、第3子以降 6,450円）</td></tr>
-                <tr><th>申請窓口</th><td>市役所1階 福祉課 <Glyph name="phone" /> 0100-88-1120</td></tr>
+                <tr><th>申請窓口</th><td>市役所3階 福祉課 <Glyph name="phone" /> 0100-88-1161</td></tr>
                 <tr><th>支払月</th><td>1月・3月・5月・7月・9月・11月の11日前後</td></tr>
               </tbody>
             </table>
@@ -46,9 +47,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1120
+            <strong>お問い合わせ</strong>　福祉課　<Glyph name="phone" /> 0100-88-1161
           </div>
-          <PageInfo department="福祉課" tel="0100-88-1120" updated="令和6年4月1日" />
+          <PageInfo department="福祉課" updated="令和6年4月1日" />
         </main>
         <Sidebar />
       </div>

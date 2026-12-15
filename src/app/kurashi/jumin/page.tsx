@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function JuminPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/kurashi">くらし・手続き</a> › 住民登録・戸籍・マイナンバー
+            <Link href="/">トップ</Link> › <a href="/kurashi">くらし・手続き</a> › 住民登録・戸籍・マイナンバー
           </nav>
 
           <h1 className="page-title">住民登録・戸籍・マイナンバー</h1>
@@ -165,7 +166,7 @@ export default function JuminPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="市民課" division="窓口班" tel="0100-88-1113（内線 212）" updated="令和7年10月1日" />
+          <PageInfo department="市民課" division="窓口班" updated="令和7年10月1日" />
         </main>
         <Sidebar />
       </div>

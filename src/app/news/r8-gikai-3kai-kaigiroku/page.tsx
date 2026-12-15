@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,7 +16,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>令和8年第3回 市議会定例会（9月定例会）会議録の公開について</span>
           </div>
@@ -116,7 +117,7 @@ export default function Page() {
             </p>
           </div>
 
-          <PageInfo department="議会事務局" division="議事係" tel="0100-88-8321（内線 321）" updated="令和8年10月30日" />
+          <PageInfo department="議会事務局" division="議事係" updated="令和8年10月30日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

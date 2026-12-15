@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -23,7 +24,7 @@ export default function SuidoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kurashi">くらし・手続き</a><span>›</span>
             <span>水道・下水道</span>
           </div>
@@ -188,7 +189,7 @@ export default function SuidoPage() {
             </table>
           </div>
 
-          <PageInfo department="上下水道課" tel="0100-88-1170（内線 170）" updated="令和8年4月1日" />
+          <PageInfo department="上下水道課" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

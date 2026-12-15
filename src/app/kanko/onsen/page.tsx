@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -105,7 +106,7 @@ export default function OnsenPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kanko">観光・移住</a><span>›</span>
             <span>白嶺温泉郷</span>
           </div>
@@ -206,7 +207,7 @@ export default function OnsenPage() {
             <a href="/kanko/access">アクセス情報 →</a>
           </div>
 
-          <PageInfo department="産業振興課" division="観光係" tel="0100-88-1144（内線 144）" updated="令和8年4月1日" />
+          <PageInfo department="産業振興課" division="観光係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

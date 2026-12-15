@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function HarunoShoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kyoiku">教育・文化</a><span>›</span>
             <a href="/kyoiku/gakko">小学校・中学校</a><span>›</span>
             <span>日野原市立原野小学校</span>
@@ -103,10 +104,10 @@ export default function HarunoShoPage() {
               受付時間：平日 8:00〜17:00
             </p>
             <p style={{ margin: "8px 0 0", fontSize: 12, color: "#666" }}>
-              ※学校へのご意見・ご要望は、日野原市教育委員会 学校教育課（0100-88-1140）でも受け付けております。
+              ※学校へのご意見・ご要望は、日野原市教育委員会 教育総務課（0100-88-8301）でも受け付けております。
             </p>
           </div>
-          <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和4年4月1日" />
+          <PageInfo department="教育総務課" division="学校教育係" updated="令和4年4月1日" />
         </main>
         <Sidebar />
       </div>

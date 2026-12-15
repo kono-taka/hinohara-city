@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,14 +16,14 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>令和8年度 市内里芋直売所が開設されました</span>
           </div>
 
           <div style={{ background: "#f8f8f8", border: "1px solid var(--border-light)", padding: "8px 12px", marginBottom: 12, fontSize: 12, color: "#555", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <span>発信日：2026年11月6日</span>
-            <span>担当課：農林振興課</span>
+            <span>担当課：農林課</span>
             <span className="news-tag info" style={{ fontSize: 11 }}>お知らせ</span>
           </div>
 
@@ -88,7 +89,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="農林振興課" division="農業振興係" tel="0100-88-1271（内線 271）" updated="令和8年11月6日" />
+          <PageInfo department="農林課" division="農業振興係" updated="令和8年11月6日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

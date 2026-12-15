@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -8,8 +9,8 @@ export const metadata: Metadata = { title: "お知らせ・新着情報", descri
 
 const allNews = [
   { date: "2026.12.15", tag: "info", label: "お知らせ", text: "令和8年度 高齢者肺炎球菌ワクチン定期接種のご案内（65歳以上の方へ、令和9年3月31日まで）", dept: "健康推進課", href: "/news/r8-haienkyukin-yobo" },
-  { date: "2026.12.14", tag: "event", label: "イベント", text: "令和9年1月〜3月の行事予定を掲載しました（二十歳を祝う会、梅まつりなど）", dept: "観光振興課", href: "/kanko/event" },
-  { date: "2026.12.13", tag: "info", label: "お知らせ", text: "Web学習教材「まなびのはらっぱ」（試作版）を公開しました", dept: "学校教育課", href: "/manabi" },
+  { date: "2026.12.14", tag: "event", label: "イベント", text: "令和9年1月〜3月の行事予定を掲載しました（二十歳を祝う会、梅まつりなど）", dept: "産業振興課", href: "/kanko/event" },
+  { date: "2026.12.13", tag: "info", label: "お知らせ", text: "Web学習教材「まなびのはらっぱ」（試作版）を公開しました", dept: "教育総務課", href: "/manabi" },
   { date: "2026.12.13", tag: "info", label: "お知らせ", text: "市の無料ツールの特設サイト「ひのはらコモンズ」を開設し、家計の見直しシートを公開しました", dept: "企画政策課", href: "/commons" },
   { date: "2026.12.13", tag: "info", label: "お知らせ", text: "公共SaaS推進顧問に HINOHARAHIRO を招きました", dept: "企画政策課", href: "/news/r8-suishin-komon" },
   { date: "2026.12.11", tag: "info", label: "お知らせ", text: "年末年始の救急・在宅当番医のご案内（令和8〜9年）", dept: "健康推進課", href: "/news/r8-nenmatsu-iryo" },
@@ -19,9 +20,9 @@ const allNews = [
   { date: "2026.12.04", tag: "info", label: "お知らせ", text: "年末年始のごみ収集スケジュールについて（令和8年度）", dept: "環境対策課", href: "/news/r8-gomi-nenmatsu" },
   { date: "2026.11.13", tag: "info", label: "お知らせ", text: "令和8年第4回 市議会定例会（12月定例会）の開催について（12月3日開会）", dept: "議会事務局", href: "/news/r8-gikai-4kai-teireikai" },
   { date: "2026.11.13", tag: "info", label: "お知らせ", text: "令和8年度 市民税・県民税（普通徴収）第3期 納期限のご案内（11月30日）", dept: "税務課", href: "/news/r8-shiminzei-3ki" },
-  { date: "2026.11.06", tag: "info", label: "お知らせ", text: "令和8年度 市内里芋直売所が開設されました", dept: "農林振興課", href: "/news/r8-satoimo-chokubai" },
+  { date: "2026.11.06", tag: "info", label: "お知らせ", text: "令和8年度 市内里芋直売所が開設されました", dept: "農林課", href: "/news/r8-satoimo-chokubai" },
   { date: "2026.10.30", tag: "info", label: "お知らせ", text: "令和8年第3回 市議会定例会（9月定例会）会議録の公開について", dept: "議会事務局", href: "/news/r8-gikai-3kai-kaigiroku" },
-  { date: "2026.10.23", tag: "info", label: "お知らせ", text: "令和8年度 落花生・里芋 秋の農産物直売所のご案内", dept: "農林振興課", href: "/news/r8-rakkasei-chokubai" },
+  { date: "2026.10.23", tag: "info", label: "お知らせ", text: "令和8年度 落花生・里芋 秋の農産物直売所のご案内", dept: "農林課", href: "/news/r8-rakkasei-chokubai" },
   { date: "2026.10.13", tag: "info", label: "お知らせ", text: "令和8年度 固定資産税・都市計画税（第3期）納期限のご案内", dept: "税務課", href: "/news/r8-kotei-3ki" },
   { date: "2026.10.09", tag: "info", label: "お知らせ", text: "令和8年度 集団インフルエンザ予防接種（市民文化センター）のご案内", dept: "健康推進課", href: "/news/r8-influenza-shudan" },
   { date: "2026.09.11", tag: "info", label: "お知らせ", text: "令和8年度 インフルエンザ予防接種費用助成のご案内（10月1日接種開始）", dept: "健康推進課", href: "/news/r8-influenza-yobo" },
@@ -30,30 +31,30 @@ const allNews = [
   { date: "2026.08.04", tag: "info", label: "お知らせ", text: "お盆期間中の市役所窓口・業務取扱について（令和8年度）", dept: "市民課・総務課", href: "/news/r8-obon-shiyakusho" },
   { date: "2026.07.31", tag: "important", label: "重要", text: "原野地区 配水管布設替え工事に伴う断水のお知らせ（8月5日）", dept: "上下水道課", href: "/news/r8-suido-haranochi-0805" },
   { date: "2026.07.28", tag: "info", label: "お知らせ", text: "山の日・お盆期間中のごみ収集について（8月11日振替・環境センター休業のお知らせ）", dept: "環境対策課", href: "/news/r8-gomi-obon" },
-  { date: "2026.07.24", tag: "event", label: "イベント", text: "市民夏まつり2026 開催に伴う交通規制・臨時駐車場のご案内（8月3日）", dept: "観光振興課", href: "/news/r8-natsumatsuri-0803" },
+  { date: "2026.07.24", tag: "event", label: "イベント", text: "市民夏まつり2026 開催に伴う交通規制・臨時駐車場のご案内（8月3日）", dept: "産業振興課", href: "/news/r8-natsumatsuri-0803" },
   { date: "2026.07.21", tag: "info", label: "お知らせ", text: "令和8年度 特定健康診査・特定保健指導のご案内（受診票の有効期間は10月31日まで）", dept: "健康推進課", href: "/news/r8-tokutei-kenshin" },
-  { date: "2026.07.17", tag: "info", label: "お知らせ", text: "令和8年度 帯状疱疹予防接種費用助成のご案内（65歳以上の方へ）", dept: "健康推進課", href: "/news/r8-taijo-yobo" },
-  { date: "2026.07.17", tag: "info", label: "お知らせ", text: "令和8年度 市内びわ直売所の閉所について", dept: "農林振興課", href: "/news/r8-biwa-shuryo" },
+  { date: "2026.07.17", tag: "info", label: "お知らせ", text: "令和8年度 帯状疱疹ワクチンの定期接種のご案内", dept: "健康推進課", href: "/news/r8-taijo-yobo" },
+  { date: "2026.07.17", tag: "info", label: "お知らせ", text: "令和8年度 市内びわ直売所の閉所について", dept: "農林課", href: "/news/r8-biwa-shuryo" },
   { date: "2026.07.14", tag: "info", label: "お知らせ", text: "市道 北部幹線（新田地内）舗装打換工事のお知らせ（7月22日〜8月1日）", dept: "建設課", href: "/news/r8-doro-hokubu-0722" },
   { date: "2026.07.10", tag: "info", label: "お知らせ", text: "令和8年度 市民税・県民税（普通徴収）第1期 納期限のご案内（7月31日）", dept: "税務課", href: "/news/r8-shiminzei-1ki" },
   { date: "2026.06.23", tag: "info", label: "お知らせ", text: "令和8年度 各種がん検診の受診申込受付について（6月23日〜7月31日）", dept: "健康推進課", href: "/news/r8-gankenshin" },
   { date: "2026.06.19", tag: "info", label: "お知らせ", text: "令和8年第2回 市議会定例会（6月定例会）の開催について", dept: "議会事務局", href: "/news/r8-gikai-2kai-teireikai" },
   { date: "2026.06.16", tag: "important", label: "重要", text: "白嶺地区 配水管布設替え工事に伴う断水のお知らせ（6月23日・24日）", dept: "上下水道課", href: "/news/r8-dansu-hakuho" },
-  { date: "2026.06.12", tag: "info", label: "お知らせ", text: "第19回 日野原やまびこ祭り 開催に伴う交通規制・臨時駐車場のご案内", dept: "観光振興課", href: "/news/r8-yamabiko-koutsuu" },
+  { date: "2026.06.12", tag: "info", label: "お知らせ", text: "第19回 日野原やまびこ祭り 開催に伴う交通規制・臨時駐車場のご案内", dept: "産業振興課", href: "/news/r8-yamabiko-koutsuu" },
   { date: "2026.06.09", tag: "important", label: "重要", text: "夏の水難事故防止について（令和8年度）", dept: "消防本部 予防課", href: "/news/r8-suinan-yobo" },
   { date: "2026.06.05", tag: "important", label: "重要", text: "熱中症予防について（令和8年度）", dept: "健康推進課", href: "/news/r8-nessho-yobo" },
-  { date: "2026.06.03", tag: "info", label: "お知らせ", text: "令和8年度 市内びわ直売所が開設されました", dept: "農林振興課", href: "/news/r8-biwa-chokubai" },
+  { date: "2026.06.03", tag: "info", label: "お知らせ", text: "令和8年度 市内びわ直売所が開設されました", dept: "農林課", href: "/news/r8-biwa-chokubai" },
   { date: "2026.05.30", tag: "important", label: "重要", text: "令和8年度 市民税・固定資産税 納税通知書を発送しました", dept: "税務課", href: "/news/r8-nozei" },
   { date: "2026.05.28", tag: "info", label: "お知らせ", text: "日野原市ハザードマップ（改訂版）の全戸配布について", dept: "総務課", href: "/news/bousai-map" },
-  { date: "2026.05.27", tag: "event", label: "イベント", text: "第19回 日野原やまびこ祭り 開催のお知らせ（6月13日・14日）", dept: "観光振興課", href: "/news/yamabiko2026" },
+  { date: "2026.05.27", tag: "event", label: "イベント", text: "第19回 日野原やまびこ祭り 開催のお知らせ（6月13日・14日）", dept: "産業振興課", href: "/news/yamabiko2026" },
   { date: "2026.05.26", tag: "info", label: "お知らせ", text: "市道 中央幹線（下三区地内）の路面補修工事について（5月29日〜6月6日）", dept: "建設課", href: "/news/doro-r8-031" },
-  { date: "2026.05.23", tag: "info", label: "お知らせ", text: "令和8年度 介護保険負担割合証の送付について", dept: "高齢者支援課", href: "/news/kaigo-futanwariai" },
+  { date: "2026.05.23", tag: "info", label: "お知らせ", text: "令和8年度 介護保険負担割合証の送付について", dept: "介護保険課", href: "/news/kaigo-futanwariai" },
   { date: "2026.05.22", tag: "bid", label: "入札・契約", text: "日野原市立南部小学校 給食棟改修工事 一般競争入札のお知らせ", dept: "財政課", href: "/news/r8-018" },
   { date: "2026.05.21", tag: "event", label: "イベント", text: "市民文化センター主催「初夏の声楽コンサート」参加者募集（定員50名）", dept: "生涯学習課", href: "/news/concert0614" },
-  { date: "2026.05.20", tag: "info", label: "お知らせ", text: "白嶺地区 農業用水路 清掃作業への地域住民参加のお願い", dept: "農林振興課", href: "/news/seisosakugyou" },
+  { date: "2026.05.20", tag: "info", label: "お知らせ", text: "白嶺地区 農業用水路 清掃作業への地域住民参加のお願い", dept: "農林課", href: "/news/seisosakugyou" },
   { date: "2026.05.19", tag: "important", label: "重要", text: "個人番号（マイナンバー）の利用拡大に伴う各種手続きの変更について", dept: "市民課", href: "/news/mynumber-r8" },
   { date: "2026.05.16", tag: "info", label: "お知らせ", text: "令和8年度 市立保育所・認定こども園の一時預かり保育について", dept: "子育て支援課", href: "/news/kosodate-ichiji" },
-  { date: "2026.05.14", tag: "event", label: "イベント", text: "ひのはら市民農業まつり 参加農家・出店者募集（6月7日開催）", dept: "農林振興課" },
+  { date: "2026.05.14", tag: "event", label: "イベント", text: "ひのはら市民農業まつり 参加農家・出店者募集（6月7日開催）", dept: "農林課" },
   { date: "2026.05.13", tag: "info", label: "お知らせ", text: "令和8年度 狂犬病予防注射実施日程について", dept: "環境対策課" },
   { date: "2026.05.12", tag: "bid", label: "入札・契約", text: "白嶺高原ビジターセンター 展示更新業務 プロポーザル実施のお知らせ", dept: "財政課" },
   { date: "2026.05.09", tag: "info", label: "お知らせ", text: "水道料金の改定について（令和8年10月〜）", dept: "上下水道課" },
@@ -67,7 +68,7 @@ const allNews = [
   { date: "2026.04.21", tag: "info", label: "お知らせ", text: "令和8年度 国民健康保険税の算定について", dept: "市民課" },
   { date: "2026.04.18", tag: "event", label: "イベント", text: "「ひのはら子ども読書週間」開催（5月3日〜17日）", dept: "図書館" },
   { date: "2026.04.15", tag: "important", label: "重要", text: "令和8年度 新型インフルエンザ等対策行動計画の策定について", dept: "健康推進課" },
-  { date: "2026.04.10", tag: "info", label: "お知らせ", text: "令和8年度 部活動地域移行の実施状況について", dept: "学校教育課" },
+  { date: "2026.04.10", tag: "info", label: "お知らせ", text: "令和8年度 部活動地域移行の実施状況について", dept: "教育総務課" },
 ];
 
 export default function NewsPage() {
@@ -77,7 +78,7 @@ export default function NewsPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>お知らせ・新着情報</span>
+            <Link href="/">トップ</Link><span>›</span><span>お知らせ・新着情報</span>
           </div>
           <h1 className="page-title">お知らせ・新着情報</h1>
 
@@ -106,7 +107,7 @@ export default function NewsPage() {
           <div style={{ textAlign: "center", padding: "12px 0", borderTop: "1px solid var(--border-light)", fontSize: 13, color: "#888" }}>
             過去のお知らせはこちらから検索できます。　<a href="/news">過去のお知らせ（年別）</a>
           </div>
-          <PageInfo department="秘書広報課" division="広報係" tel="0100-88-1105（内線 105）" updated="令和8年6月1日" />
+          <PageInfo department="秘書広報課" division="広報係" updated="令和8年6月1日" />
         </main>
         <Sidebar />
       </div>

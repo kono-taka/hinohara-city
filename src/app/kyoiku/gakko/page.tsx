@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function GakkoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kyoiku">教育・文化・スポーツ</a><span>›</span>
             <span>小学校・中学校のご案内</span>
           </div>
@@ -26,7 +27,7 @@ export default function GakkoPage() {
             <h3 style={{ fontSize: 14, fontWeight: "bold", marginBottom: 8 }}>就学通知の発送</h3>
             <p style={{ lineHeight: 1.8 }}>翌年4月に小学校・中学校へ入学する児童・生徒の保護者に対し、毎年<strong>12月中旬</strong>に就学通知書を郵送します。通知書には入学する学校名・入学式の日程が記載されています。</p>
             <h3 style={{ fontSize: 14, fontWeight: "bold", margin: "14px 0 8px" }}>転入時の手続き</h3>
-            <p style={{ lineHeight: 1.8 }}>市外からの転入で子どもが学校へ転入する場合は、転入届の手続きと同時に学校教育課で転校の手続きを行ってください。</p>
+            <p style={{ lineHeight: 1.8 }}>市外からの転入で子どもが学校へ転入する場合は、転入届の手続きと同時に教育総務課で転校の手続きを行ってください。</p>
             <ul style={{ paddingLeft: 20, lineHeight: 2, marginTop: 8 }}>
               <li>前の学校から受け取った「在学証明書」と「教科書給与証明書」をお持ちください</li>
               <li>学校を指定した「転入学通知書」をお渡しします</li>
@@ -95,9 +96,9 @@ export default function GakkoPage() {
               <thead><tr><th>相談窓口</th><th>内容</th><th>連絡先</th></tr></thead>
               <tbody>
                 <tr>
-                  <td>学校教育課 教育相談</td>
+                  <td>教育総務課 教育相談</td>
                   <td>不登校・いじめ・学校生活全般の相談</td>
-                  <td><Glyph name="phone" /> 0100-88-1142（平日 8:30〜17:15）</td>
+                  <td><Glyph name="phone" /> 0100-88-8301（平日 8:30〜17:15）</td>
                 </tr>
                 <tr>
                   <td>スクールカウンセラー</td>
@@ -107,12 +108,12 @@ export default function GakkoPage() {
                 <tr>
                   <td>スクールソーシャルワーカー</td>
                   <td>家庭環境・福祉的支援を含む複合的な問題への対応</td>
-                  <td>学校または学校教育課経由</td>
+                  <td>学校または教育総務課経由</td>
                 </tr>
                 <tr>
                   <td>教育支援センター（ひのはらルーム）</td>
                   <td>不登校児童・生徒への学習支援・居場所提供</td>
-                  <td><Glyph name="phone" /> 0100-88-1142（事前申込制）</td>
+                  <td><Glyph name="phone" /> 0100-88-8301（事前申込制）</td>
                 </tr>
               </tbody>
             </table>
@@ -140,14 +141,14 @@ export default function GakkoPage() {
               <li>令和8年度：全運動部の休日活動を地域クラブへ移行、文化部も順次移行</li>
               <li>令和9年度以降：平日活動も含めた段階的な移行を検討</li>
             </ul>
-            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>地域クラブへの移行に伴う費用・申込方法等の詳細は、各学校または学校教育課へお問い合わせください。</p>
+            <p style={{ fontSize: 12, color: "#666", marginTop: 8 }}>地域クラブへの移行に伴う費用・申込方法等の詳細は、各学校または教育総務課へお問い合わせください。</p>
           </div>
 
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            学校教育課（市役所2階）<br />
-            <Glyph name="phone" /> 0100-88-1140　受付時間：平日 8:30〜17:15
+            教育総務課（教育委員会棟）<br />
+            <Glyph name="phone" /> 0100-88-8301　受付時間：平日 8:30〜17:15
           </div>
           <div className="section-title" style={{ marginTop: 16 }}>市立学校一覧</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
@@ -167,7 +168,7 @@ export default function GakkoPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="教育総務課" division="学校教育係" tel="0100-88-8301（内線 301）" updated="令和8年4月1日" />
+          <PageInfo department="教育総務課" division="学校教育係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

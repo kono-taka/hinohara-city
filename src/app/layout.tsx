@@ -76,7 +76,7 @@ const jsonLd = {
     addressCountry: "JP",
   },
   telephone: "0100-88-1111",
-  faxNumber: "0100-88-1119",
+  faxNumber: "0100-88-1199",
   email: "info@city.hinohara.lg.jp",
   openingHours: "Mo-Fr 08:30-17:15",
   contactPoint: {

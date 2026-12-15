@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <a href="/kenko/yobosesshu">予防接種・健康診断</a><span>›</span>
             <span>がん検診のご案内（令和8年度）</span>
@@ -40,7 +41,7 @@ export default function Page() {
             <table className="content-table">
               
               <tbody>
-                <tr><th>申込方法</th><td>健康推進課への電話申込（<Glyph name="phone" /> 0100-88-1122）または市ウェブフォーム</td></tr>
+                <tr><th>申込方法</th><td>健康推進課への電話申込（<Glyph name="phone" /> 0100-88-1165）または市ウェブフォーム</td></tr>
                 <tr><th>申込受付</th><td>令和8年度は6月23日〜7月31日に受け付けました（集団検診は8月〜11月）。令和9年度の日程は、決まりしだいお知らせします</td></tr>
                 <tr><th>自己負担の免除</th><td>市民税非課税世帯の方・生活保護を受けている方は、申込時にお申し出ください</td></tr>
                 <tr><th>受診場所</th><td>市保健センター・市内指定医療機関・巡回会場</td></tr>
@@ -50,9 +51,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　健康推進課　<Glyph name="phone" /> 0100-88-1122
+            <strong>お問い合わせ</strong>　健康推進課　<Glyph name="phone" /> 0100-88-1165
           </div>
-          <PageInfo department="健康推進課" division="保健係" tel="0100-88-1167（内線 167）" updated="令和7年4月1日" />
+          <PageInfo department="健康推進課" division="保健係" updated="令和7年4月1日" />
         </main>
         <Sidebar />
       </div>

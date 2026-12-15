@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -23,7 +24,7 @@ export default function NenkinPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kurashi">くらし・手続き</a><span>›</span>
             <span>国民年金</span>
           </div>
@@ -79,19 +80,19 @@ export default function NenkinPage() {
               <tbody>
                 <tr>
                   <th style={{ width: 180 }}>月額保険料</th>
-                  <td><strong>16,980円</strong>（令和8年度）</td>
+                  <td><strong>17,920円</strong>（令和8年度。令和9年度は18,290円）</td>
                 </tr>
                 <tr>
                   <th>前納割引</th>
                   <td>
-                    年度前納（4月〜翌3月一括）：約3,510円割引<br />
-                    半年前納（各4月・10月）：約860円割引<br />
-                    2年前納：約14,520円割引
+                    1年前納（4月〜翌3月分）：口座振替 4,510円・納付書やクレジットカード 3,820円の割引<br />
+                    6か月前納（4月〜9月分・10月〜翌3月分）：口座振替 1,220円・納付書やクレジットカード 870円の割引<br />
+                    2年前納（令和8年4月〜令和10年3月分）：口座振替 17,370円・納付書やクレジットカード 16,010円の割引
                   </td>
                 </tr>
                 <tr>
                   <th>口座振替割引</th>
-                  <td>当月分を当月末に引き落とす「早割」で月50円割引</td>
+                  <td>当月分を当月末に引き落とす「早割」で月60円割引</td>
                 </tr>
                 <tr>
                   <th>支払方法</th>
@@ -161,17 +162,17 @@ export default function NenkinPage() {
                 <tr>
                   <td><strong>老齢基礎年金</strong></td>
                   <td>受給資格期間10年以上を満たし、65歳から受給開始</td>
-                  <td>816,000円/年（月68,000円相当）</td>
+                  <td>847,300円/年（月70,608円）<br />昭和31年4月1日以前生まれの方は月70,408円</td>
                 </tr>
                 <tr>
                   <td><strong>障害基礎年金</strong></td>
                   <td>病気・けがで障害等級1・2級に認定された場合</td>
-                  <td>1級：1,020,000円/年　2級：816,000円/年</td>
+                  <td>1級：1,059,125円/年　2級：847,300円/年（子のある方は子の加算額を加算）</td>
                 </tr>
                 <tr>
                   <td><strong>遺族基礎年金</strong></td>
                   <td>国民年金加入者が亡くなり、子のある配偶者または子が対象</td>
-                  <td>816,000円＋子の加算額/年</td>
+                  <td>847,300円/年＋子の加算額</td>
                 </tr>
               </tbody>
             </table>
@@ -193,7 +194,7 @@ export default function NenkinPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>日野原市役所 市民課</th><td><Glyph name="phone" /> 0100-88-1102（内線 102）　市役所1階</td></tr>
+                <tr><th>日野原市役所 市民課</th><td><Glyph name="phone" /> 0100-88-1113（内線 212）　市役所1階</td></tr>
                 <tr><th>受付時間</th><td>平日 8:30〜17:15</td></tr>
                 <tr><th>年金事務所</th><td>お近くの年金事務所は、日本年金機構の「<a href="https://www.nenkin.go.jp/section/soudan/index.html" target="_blank" rel="noopener noreferrer">全国の相談・手続き窓口</a>」で確かめられます</td></tr>
                 <tr><th>年金ナビダイヤル</th><td><Glyph name="phone" /> 0570-05-1165（平日 8:30〜17:15）</td></tr>
@@ -201,7 +202,7 @@ export default function NenkinPage() {
             </table>
           </div>
 
-          <PageInfo department="市民課" division="年金係" tel="0100-88-1102（内線 102）" updated="令和8年4月1日" />
+          <PageInfo department="市民課" division="年金係" updated="令和8年12月14日" />
         </main>
         <Sidebar />
       </div>

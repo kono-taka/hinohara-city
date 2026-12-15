@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -33,7 +34,7 @@ export default function NogyoIinkaiPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/sangyo">産業・環境</a><span>›</span>
             <span>農業委員会</span>
           </div>
@@ -130,7 +131,7 @@ export default function NogyoIinkaiPage() {
           <div className="content-box" style={{ background: "#fffde7", borderLeft: "4px solid #f9a825" }}>
             <h2 className="section-title">農地の売買・貸借のご相談（移住就農希望者の方へ）</h2>
             <p style={{ fontSize: 13, lineHeight: 1.8 }}>
-              日野原市への移住と農業経営を希望される方には、農業委員会・農林振興課・農地中間管理機構が連携して農地のマッチングを支援します。
+              日野原市への移住と農業経営を希望される方には、農業委員会・農林課・農地中間管理機構が連携して農地のマッチングを支援します。
               まずは農業委員会事務局（<Glyph name="phone" /> 0100-88-1144）へお気軽にご相談ください。
             </p>
             <ul style={{ fontSize: 12, lineHeight: 1.9, paddingLeft: 18, marginTop: 8 }}>
@@ -166,7 +167,7 @@ export default function NogyoIinkaiPage() {
             <h2 className="section-title">窓口・お問い合わせ</h2>
             <table className="content-table">
               <tbody>
-                <tr><th>農業委員会事務局</th><td>産業振興課内（市役所2階）</td></tr>
+                <tr><th>農業委員会事務局</th><td>市役所4階</td></tr>
                 <tr><th>電話番号</th><td><Glyph name="phone" /> <strong>0100-88-1144</strong>（内線 144）</td></tr>
                 <tr><th>農業委員会開催</th><td>毎月第3木曜日（原則）</td></tr>
                 <tr><th>申請締切</th><td>毎月15日（土日祝は前平日）</td></tr>
@@ -174,7 +175,7 @@ export default function NogyoIinkaiPage() {
             </table>
           </div>
 
-          <PageInfo department="産業振興課（農業委員会事務局）" division="農政係" tel="0100-88-1144（内線 144）" updated="令和8年4月1日" />
+          <PageInfo department="農業委員会事務局" division="農政係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

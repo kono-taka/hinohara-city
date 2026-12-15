@@ -1,13 +1,17 @@
 import FeedbackWidget from "@/components/FeedbackWidget";
+import { telWithExt } from "@/lib/busho";
 
 type Props = {
+  /** 部署名。src/lib/busho.ts にある部署なら、電話番号と内線はそこから引く(tel は書かない) */
   department: string;
   division?: string;
+  /** 部署マスタにない窓口のときだけ書く */
   tel?: string;
   updated: string;
 };
 
-export default function PageInfo({ department, division, tel, updated }: Props) {
+export default function PageInfo({ department, division, tel: telProp, updated }: Props) {
+  const tel = telWithExt(department) ?? telProp;
   return (
     <>
       <FeedbackWidget />

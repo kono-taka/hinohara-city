@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -14,7 +15,7 @@ export default function RekishiPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisei">市政情報</a><span>›</span>
             <span>日野原市の歩み</span>
           </div>
@@ -204,7 +205,7 @@ export default function RekishiPage() {
                 </tr>
                 <tr>
                   <th>昭和55年（1980）</th>
-                  <td>3町村合計人口がピーク（約48,600人）に達する。白嶺温泉が観光開発され、旅館・宿泊施設が相次いで開業する。</td>
+                  <td>3町村合計人口がピーク（約58,600人）に達する。白嶺温泉が観光開発され、旅館・宿泊施設が相次いで開業する。</td>
                 </tr>
                 <tr>
                   <th>平成3年（1991）</th>
@@ -216,7 +217,7 @@ export default function RekishiPage() {
                 </tr>
                 <tr>
                   <th>平成17年（2005）</th>
-                  <td>合併協定書に調印。市名を「日野原市」とすることが決定される。合併前の3町村合計人口 約42,800人。</td>
+                  <td>合併協定書に調印。市名を「日野原市」とすることが決定される。合併前の3町村合計人口 約51,500人。</td>
                 </tr>
                 <tr>
                   <th>平成18年3月20日（2006）</th>
@@ -312,21 +313,21 @@ export default function RekishiPage() {
                   <th>日野町<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（ひのまち）</span></th>
                   <td>中央地区</td>
                   <td>約108km²</td>
-                  <td>約23,100人</td>
+                  <td>約27,800人</td>
                   <td>市域最大の町。旧代官所跡に役場が置かれ、商業・行政の中心。落花生・棚田米の産地。</td>
                 </tr>
                 <tr>
                   <th>原野村<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（はらのむら）</span></th>
                   <td>原野地区</td>
                   <td>約112km²</td>
-                  <td>約11,700人</td>
+                  <td>約14,100人</td>
                   <td>原野川の源流域に位置する農業・林業の村。里芋・菜の花の産地として知られる。本縄地区では在来系統のびわ栽培が受け継がれた。</td>
                 </tr>
                 <tr>
                   <th>白嶺村<br /><span style={{ fontSize: 11, fontWeight: "normal" }}>（しらみねむら）</span></th>
                   <td>白嶺地区</td>
                   <td>約92km²</td>
-                  <td>約8,000人</td>
+                  <td>約9,600人</td>
                   <td>市域南部の山間村。温泉地（白嶺温泉）として知られ、林業と山間観光を中心に発展した。スギ・ヒノキの人工林とシイ・カシ類を中心とした照葉樹林が広がる。</td>
                 </tr>
               </tbody>
@@ -366,7 +367,7 @@ export default function RekishiPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="企画政策課" tel="0100-88-1114（内線 101）" updated="令和8年6月1日" />
+          <PageInfo department="企画政策課" updated="令和8年6月1日" />
         </main>
         <Sidebar />
       </div>

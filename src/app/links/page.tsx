@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageInfo from "@/components/PageInfo";
@@ -49,7 +50,7 @@ export default function LinksPage() {
       <SiteHeader />
       <div style={{ maxWidth: 980, margin: "0 auto", padding: 16 }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><span>リンク集</span>
+          <Link href="/">トップ</Link><span>›</span><span>リンク集</span>
         </div>
         <h1 className="page-title">リンク集</h1>
         <p style={{ fontSize: 13, color: "#555", lineHeight: 1.8, marginBottom: 16 }}>
@@ -74,9 +75,9 @@ export default function LinksPage() {
         </div>
         <p style={{ fontSize: 11, color: "#888", marginTop: 16, lineHeight: 1.8 }}>
           ※本ページに掲載しているリンクは、情報提供を目的としたものです。リンク先のウェブサイトに関して、日野原市は内容を保証するものではありません。<br />
-          ※リンクの追加・修正のご要望は企画政策課 広報広聴係（<Glyph name="phone" /> 0100-88-1115）までお問い合わせください。
+          ※リンクの追加・修正のご要望は企画政策課 広報広聴係（<Glyph name="phone" /> 0100-88-1114）までお問い合わせください。
         </p>
-        <PageInfo department="企画政策課" division="広報広聴係" tel="0100-88-1115" updated="令和5年4月1日" />
+        <PageInfo department="企画政策課" division="広報広聴係" updated="令和5年4月1日" />
       </div>
       <SiteFooter />
     </>

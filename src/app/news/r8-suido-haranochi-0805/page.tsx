@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,7 +16,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>原野地区 配水管布設替え工事に伴う断水のお知らせ（8月5日）</span>
           </div>
@@ -105,7 +106,7 @@ export default function Page() {
             </p>
           </div>
 
-          <PageInfo department="上下水道課" division="管路整備係" tel="0100-88-3131（内線 281）" updated="令和8年7月31日" />
+          <PageInfo department="上下水道課" division="管路整備係" updated="令和8年7月31日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

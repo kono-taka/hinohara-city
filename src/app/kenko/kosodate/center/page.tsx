@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kenko">健康・福祉</a><span>›</span>
             <a href="/kenko/kosodate">子育て・保育</a><span>›</span>
             <span>子育て支援センター（ひのはらキッズひろば）</span>
@@ -49,9 +50,9 @@ export default function Page() {
             </table>
           </div>
           <div style={{ padding: 14, background: "var(--bg-section)", border: "1px solid var(--border-light)", fontSize: 12.5, lineHeight: 1.9, borderRadius: "0 0 var(--radius-sm) var(--radius-sm)" }}>
-            <strong>お問い合わせ</strong>　子育て支援課　<Glyph name="phone" /> 0100-88-1123
+            <strong>お問い合わせ</strong>　子育て支援課　<Glyph name="phone" /> 0100-88-1172
           </div>
-          <PageInfo department="子育て支援課" tel="0100-88-1172（内線 172）" updated="令和7年4月1日" />
+          <PageInfo department="子育て支援課" updated="令和7年4月1日" />
         </main>
         <Sidebar />
       </div>

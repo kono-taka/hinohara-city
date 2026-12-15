@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function DoroPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/kurashi">くらし・手続き</a><span>›</span><span>道路・河川・公共交通</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/kurashi">くらし・手続き</a><span>›</span><span>道路・河川・公共交通</span>
           </div>
 
           <h1 className="page-title">道路・河川・公共交通</h1>
@@ -28,7 +29,7 @@ export default function DoroPage() {
               <tbody>
                 <tr>
                   <th>通報先（建設課）</th>
-                  <td><Glyph name="phone" /> 0100-88-1130</td>
+                  <td><Glyph name="phone" /> 0100-88-1181</td>
                 </tr>
                 <tr>
                   <th>受付時間</th>
@@ -71,11 +72,11 @@ export default function DoroPage() {
               <tbody>
                 <tr>
                   <th>窓口</th>
-                  <td>建設課（市役所2階）</td>
+                  <td>建設課（市役所4階）</td>
                 </tr>
                 <tr>
                   <th>電話番号</th>
-                  <td><Glyph name="phone" /> 0100-88-1130</td>
+                  <td><Glyph name="phone" /> 0100-88-1181</td>
                 </tr>
                 <tr>
                   <th>開庁時間</th>
@@ -84,7 +85,7 @@ export default function DoroPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="建設課" division="道路係" tel="0100-88-1181（内線 181）" updated="令和8年4月1日" />
+          <PageInfo department="建設課" division="道路係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

@@ -1,26 +1,14 @@
 "use client";
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageInfo from "@/components/PageInfo";
 import { useState } from "react";
 
 import Glyph from "@/components/Glyph";
-const departments = [
-  { name: "市民課（住民登録・戸籍・マイナンバー）", tel: "0100-88-1113", mail: "shimin@city.hinohara.lg.jp" },
-  { name: "税務課（市税・固定資産税）", tel: "0100-88-1116", mail: "zeimu@city.hinohara.lg.jp" },
-  { name: "福祉課（生活保護・障がい福祉・生活困窮）", tel: "0100-88-1120", mail: "fukushi@city.hinohara.lg.jp" },
-  { name: "高齢者支援課（介護保険・高齢者支援）", tel: "0100-88-1121", mail: "koreisha@city.hinohara.lg.jp" },
-  { name: "健康推進課（国民健康保険・予防接種・健診）", tel: "0100-88-1122", mail: "kenko@city.hinohara.lg.jp" },
-  { name: "子育て支援課（保育所・児童手当）", tel: "0100-88-1123", mail: "kosodate@city.hinohara.lg.jp" },
-  { name: "企画政策課（総合計画・広報・移住定住）", tel: "0100-88-1114", mail: "kikaku@city.hinohara.lg.jp" },
-  { name: "財政課（予算・入札・契約）", tel: "0100-88-1117", mail: "zaisei@city.hinohara.lg.jp" },
-  { name: "建設課（道路・河川・公共交通）", tel: "0100-88-1130", mail: "kensetsu@city.hinohara.lg.jp" },
-  { name: "農林振興課（農林業・農地）", tel: "0100-88-1135", mail: "norin@city.hinohara.lg.jp" },
-  { name: "環境対策課（ごみ・リサイクル・自然環境）", tel: "0100-88-1136", mail: "kankyo@city.hinohara.lg.jp" },
-  { name: "学校教育課（小中学校・教育委員会）", tel: "0100-88-1140", mail: "gakko@city.hinohara.lg.jp" },
-  { name: "生涯学習課（図書館・文化・スポーツ）", tel: "0100-88-1141", mail: "shogai@city.hinohara.lg.jp" },
-  { name: "観光振興課（観光・イベント）", tel: "0100-88-1138", mail: "kanko@city.hinohara.lg.jp" },
-];
+import { BUSHO } from "@/lib/busho";
+// 担当課の一覧は、部署マスタ(src/lib/busho.ts)から作る
+const departments = BUSHO.filter((b) => b.inquiry).map((b) => ({ name: `${b.name}（${b.inquiry!.label}）`, tel: b.tel, mail: b.inquiry!.mail }));
 
 export default function InquiryPage() {
   const [name, setName] = useState("");
@@ -44,7 +32,7 @@ export default function InquiryPage() {
       <SiteHeader />
       <div style={{ maxWidth: 980, margin: "0 auto", padding: 16 }}>
         <div className="breadcrumb">
-          <a href="/">トップ</a><span>›</span><span>お問い合わせ</span>
+          <Link href="/">トップ</Link><span>›</span><span>お問い合わせ</span>
         </div>
         <h1 className="page-title">お問い合わせ</h1>
 
@@ -54,7 +42,7 @@ export default function InquiryPage() {
           <table className="content-table">
             <tbody>
               <tr><th>代表電話</th><td>0100-88-1111（平日 午前8時30分〜午後5時15分）</td></tr>
-              <tr><th>代表FAX</th><td>0100-88-1119</td></tr>
+              <tr><th>代表FAX</th><td>0100-88-1199</td></tr>
               <tr><th>代表メール</th><td>info@city.hinohara.lg.jp</td></tr>
               <tr><th>所在地</th><td>〒299-1401　千葉県日野原市中央一丁目1番地1号</td></tr>
               <tr><th>休日・時間外</th><td>土日祝・年末年始（12月29日〜1月3日）は窓口を閉めています。水道管の破裂や道路の陥没など急ぎの連絡は、代表電話で当直が受け付けます。火事・救急は119番、事件・事故は110番へ。</td></tr>
@@ -96,9 +84,9 @@ export default function InquiryPage() {
                 お時間をいただく場合がございます（概ね5営業日以内）。<br />
                 緊急の場合はお電話（0100-88-1111）でお問い合わせください。
               </p>
-              <a href="/" style={{ display: "inline-block", background: "var(--city-primary)", color: "#fff", padding: "8px 24px", fontSize: 13, borderRadius: 2, fontWeight: "bold" }}>
+              <Link href="/" style={{ display: "inline-block", background: "var(--city-primary)", color: "#fff", padding: "8px 24px", fontSize: 13, borderRadius: 2, fontWeight: "bold" }}>
                 トップページへ戻る
-              </a>
+              </Link>
             </div>
           ) : (
             <>
@@ -156,7 +144,7 @@ export default function InquiryPage() {
             </>
           )}
         </div>
-        <PageInfo department="総務課" division="広聴係" tel="0100-88-1111" updated="令和5年4月1日" />
+        <PageInfo department="企画政策課" division="広聴係" updated="令和5年4月1日" />
       </div>
       <SiteFooter />
     </>

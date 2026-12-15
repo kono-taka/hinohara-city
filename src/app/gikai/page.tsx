@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -34,7 +35,7 @@ export default function GikaiPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisei">市政情報</a><span>›</span>
             <span>市議会</span>
           </div>
@@ -130,7 +131,7 @@ export default function GikaiPage() {
               </div>
             ))}
           </div>
-          <PageInfo department="議会事務局" division="議事係" tel="0100-88-8321（内線 321）" updated="令和5年5月1日" />
+          <PageInfo department="議会事務局" division="議事係" updated="令和5年5月1日" />
         </main>
         <Sidebar />
       </div>

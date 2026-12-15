@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -43,7 +44,7 @@ export default function GaiyouPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/shisei">市政情報</a><span>›</span>
             <span>日野原市の紹介</span>
           </div>
@@ -438,7 +439,7 @@ export default function GaiyouPage() {
             </div>
           </div>
 
-          <PageInfo department="企画政策課" tel="0100-88-1114（内線 101）" updated="令和8年6月11日" />
+          <PageInfo department="企画政策課" updated="令和8年6月11日" />
         </main>
         <Sidebar />
       </div>

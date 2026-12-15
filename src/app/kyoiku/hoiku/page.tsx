@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function HoikuPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/kyoiku">教育・文化・スポーツ</a><span>›</span>
             <span>保育所・幼稚園のご案内</span>
           </div>
@@ -189,17 +190,17 @@ export default function HoikuPage() {
               <li><strong>入所（4月1日）</strong>　入所説明会は3月中旬に各施設で実施</li>
             </ol>
             <p style={{ fontSize: 12, color: "#666", marginTop: 8, lineHeight: 1.8 }}>
-              ※年度途中の入所は随時受け付けています。空き状況は子育て支援課（<Glyph name="phone" /> 0100-88-1123）にお問い合わせください。
+              ※年度途中の入所は随時受け付けています。空き状況は子育て支援課（<Glyph name="phone" /> 0100-88-1172）にお問い合わせください。
             </p>
           </div>
 
           {/* 窓口 */}
           <div style={{ padding: 14, background: "#f4f6fb", border: "1px solid var(--border-light)", fontSize: 12, lineHeight: 1.8, marginTop: 16 }}>
             <strong>お問い合わせ先</strong><br />
-            子育て支援課（市役所1階）<br />
-            <Glyph name="phone" /> 0100-88-1123　受付時間：平日 8:30〜17:15
+            子育て支援課（市役所3階）<br />
+            <Glyph name="phone" /> 0100-88-1172　受付時間：平日 8:30〜17:15
           </div>
-          <PageInfo department="子育て支援課" division="保育係" tel="0100-88-1172（内線 172）" updated="令和8年4月1日" />
+          <PageInfo department="子育て支援課" division="保育係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

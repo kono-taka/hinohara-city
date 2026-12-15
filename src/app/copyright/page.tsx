@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function CopyrightPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><span>著作権について</span>
+            <Link href="/">トップ</Link><span>›</span><span>著作権について</span>
           </div>
           <h1 className="page-title">著作権について</h1>
 
@@ -56,12 +57,12 @@ export default function CopyrightPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>企画政策課 広報広聴係</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1115</td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" />0100-88-1114</td></tr>
                 <tr><th>メール</th><td>koho@city.hinohara.lg.jp</td></tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="企画政策課" division="広報広聴係" tel="0100-88-1115" updated="令和元年5月1日" />
+          <PageInfo department="企画政策課" division="広報広聴係" updated="令和元年5月1日" />
         </main>
         <Sidebar />
       </div>

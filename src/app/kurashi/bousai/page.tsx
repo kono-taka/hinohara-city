@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function BousaiPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/kurashi">くらし・手続き</a> › 防災・安全のご案内
+            <Link href="/">トップ</Link> › <a href="/kurashi">くらし・手続き</a> › 防災・安全のご案内
           </nav>
 
           <h1 className="page-title">防災・安全のご案内</h1>
@@ -218,7 +219,7 @@ export default function BousaiPage() {
                 </tr>
                 <tr>
                   <th>電話番号</th>
-                  <td><Glyph name="phone" /> 0100-88-1112</td>
+                  <td><Glyph name="phone" /> 0100-88-1121</td>
                 </tr>
                 <tr>
                   <th>開庁時間</th>
@@ -226,12 +227,12 @@ export default function BousaiPage() {
                 </tr>
                 <tr>
                   <th>緊急時</th>
-                  <td>災害発生時は<Glyph name="phone" /> 0100-88-1112（時間外も転送対応）</td>
+                  <td>災害発生時は<Glyph name="phone" /> 0100-88-1121（時間外も転送対応）</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="総務課" division="防災係" tel="0100-88-1112" updated="令和8年4月1日" />
+          <PageInfo department="総務課" division="防災係" updated="令和8年4月1日" />
         </main>
         <Sidebar />
       </div>

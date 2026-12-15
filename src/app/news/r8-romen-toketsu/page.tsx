@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>冬期間の路面凍結・積雪に関する注意喚起（令和8年度）</span>
           </div>
@@ -81,7 +82,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="建設課" division="道路維持係" tel="0100-88-1261（内線 261）" updated="令和8年12月4日" />
+          <PageInfo department="建設課" division="道路維持係" updated="令和8年12月4日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

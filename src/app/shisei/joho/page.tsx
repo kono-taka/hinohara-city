@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -14,7 +15,7 @@ export default function JohoPage() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span><a href="/shisei">市政情報</a><span>›</span><span>情報公開・個人情報保護</span>
+            <Link href="/">トップ</Link><span>›</span><a href="/shisei">市政情報</a><span>›</span><span>情報公開・個人情報保護</span>
           </div>
           <h1 className="page-title">情報公開・個人情報保護</h1>
 
@@ -24,7 +25,7 @@ export default function JohoPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>請求できる方</th><td>どなたでも（市民に限りません）</td></tr>
-                <tr><th>請求書の提出先</th><td>総務課情報公開係（市役所1階）または郵送・FAX・電子申請</td></tr>
+                <tr><th>請求書の提出先</th><td>総務課情報公開係（市役所2階）または郵送・FAX・電子申請</td></tr>
                 <tr><th>様式</th><td>窓口配布・市ウェブサイトよりダウンロード可</td></tr>
                 <tr><th>審査期間</th><td>請求を受けた日から<strong>15日以内</strong>に公開・非公開を決定（延長する場合は通知）</td></tr>
                 <tr><th>不服申立て</th><td>非公開等の決定に不服がある場合は、審査請求（情報公開審査会への諮問）が可能</td></tr>
@@ -75,7 +76,7 @@ export default function JohoPage() {
                 <tr><th>請求できる方</th><td>本人（代理人による請求も可・委任状が必要）</td></tr>
                 <tr><th>本人確認</th><td>マイナンバーカード・運転免許証・パスポート等の本人確認書類</td></tr>
                 <tr><th>審査期間</th><td>30日以内に決定通知</td></tr>
-                <tr><th>申請窓口</th><td>総務課情報公開係（市役所1階）</td></tr>
+                <tr><th>申請窓口</th><td>総務課情報公開係（市役所2階）</td></tr>
               </tbody>
             </table>
           </div>
@@ -95,14 +96,14 @@ export default function JohoPage() {
             <table className="content-table">
               <tbody>
                 <tr><th>担当課</th><td>総務課 情報公開係</td></tr>
-                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1112</strong></td></tr>
+                <tr><th>電話</th><td><Glyph name="phone" /><strong>0100-88-1121</strong></td></tr>
                 <tr><th>FAX</th><td>0100-88-1199</td></tr>
                 <tr><th>メール</th><td>joho@city.hinohara.lg.jp</td></tr>
                 <tr><th>窓口時間</th><td>平日 8:30〜17:15（祝日・年末年始を除く）</td></tr>
               </tbody>
             </table>
           </div>
-          <PageInfo department="総務課" division="情報公開係" tel="0100-88-1121（内線 201）" updated="令和5年4月1日" />
+          <PageInfo department="総務課" division="情報公開係" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

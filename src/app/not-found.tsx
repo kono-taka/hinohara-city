@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -23,10 +24,10 @@ export default function NotFound() {
             お手数ですが、トップページから再度お探しいただくか、サイト内検索をご利用ください。
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/"
+            <Link href="/"
               style={{ display: "inline-block", background: "var(--city-blue)", color: "#fff", padding: "10px 28px", fontWeight: "bold", fontSize: 13, borderRadius: 2 }}>
               トップページへ戻る
-            </a>
+            </Link>
             <a href="/sitemap"
               style={{ display: "inline-block", background: "#f4f6fb", color: "var(--city-blue)", border: "1px solid var(--border-light)", padding: "10px 28px", fontWeight: "bold", fontSize: 13, borderRadius: 2 }}>
               サイトマップ

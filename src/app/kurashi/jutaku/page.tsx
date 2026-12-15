@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +17,7 @@ export default function JutakuPage() {
       <div className="main-container">
         <main className="main-content">
           <nav className="breadcrumb">
-            <a href="/">トップ</a> › <a href="/kurashi">くらし・手続き</a> › 住宅・建築のご案内
+            <Link href="/">トップ</Link> › <a href="/kurashi">くらし・手続き</a> › 住宅・建築のご案内
           </nav>
 
           <h1 className="page-title">住宅・建築のご案内</h1>
@@ -78,7 +79,7 @@ export default function JutakuPage() {
                 </tr>
               </tbody>
             </table>
-            <p>家賃は所得に応じて決定されます（公営住宅法に基づく応能応益家賃制度）。ペット飼育・楽器演奏は原則禁止です。入居資格・申込方法の詳細は建設課住宅係までお問い合わせください。</p>
+            <p>家賃は所得に応じて決定されます（公営住宅法に基づく応能応益家賃制度）。ペット飼育・楽器演奏は原則禁止です。入居資格・申込方法の詳細は住宅課までお問い合わせください。</p>
           </div>
 
           <div className="content-box">
@@ -115,7 +116,7 @@ export default function JutakuPage() {
             <h2 className="section-title">建築確認申請</h2>
             <p>建築物の新築・増改築・用途変更を行う場合は、建築基準法に基づく確認申請が必要です。</p>
             <ul>
-              <li><strong>申請窓口：</strong>建設課（市役所2階）または千葉県建築確認機関</li>
+              <li><strong>申請窓口：</strong>建設課（市役所4階）または千葉県建築確認機関</li>
               <li><strong>対象：</strong>床面積10㎡を超える建築物の新築・増改築等</li>
               <li><strong>必要書類：</strong>建築確認申請書・設計図書・その他添付書類</li>
               <li><strong>審査期間：</strong>木造2階建て以下は7日、その他は35日が目安</li>
@@ -129,7 +130,7 @@ export default function JutakuPage() {
             <p>日野原市では空き家の利活用を促進するため、「空き家バンク」を運営しています。移住・定住をお考えの方は、登録物件一覧・利用方法を移住・定住情報ページでご覧ください。</p>
             <p><a href="/kanko/iju">移住・定住のご案内（空き家バンク情報）</a></p>
             <ul>
-              <li>空き家の登録（売却・賃貸）をご希望の方も建設課住宅係にご相談ください</li>
+              <li>空き家の登録（売却・賃貸）をご希望の方も住宅課にご相談ください</li>
               <li>空き家の適切な管理についての相談も受け付けています</li>
             </ul>
           </div>
@@ -140,11 +141,11 @@ export default function JutakuPage() {
               <tbody>
                 <tr>
                   <th>窓口</th>
-                  <td>建設課 住宅係（市役所2階）</td>
+                  <td>住宅課（市役所4階）</td>
                 </tr>
                 <tr>
                   <th>電話番号</th>
-                  <td><Glyph name="phone" /> 0100-88-1131</td>
+                  <td><Glyph name="phone" /> 0100-88-1182</td>
                 </tr>
                 <tr>
                   <th>開庁時間</th>
@@ -153,7 +154,7 @@ export default function JutakuPage() {
               </tbody>
             </table>
           </div>
-          <PageInfo department="建設課" division="住宅係" tel="0100-88-1182（内線 182）" updated="令和5年4月1日" />
+          <PageInfo department="住宅課" updated="令和5年4月1日" />
         </main>
         <Sidebar />
       </div>

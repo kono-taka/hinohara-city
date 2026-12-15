@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -15,7 +16,7 @@ export default function Page() {
       <div className="main-container">
         <main className="main-content">
           <div className="breadcrumb">
-            <a href="/">トップ</a><span>›</span>
+            <Link href="/">トップ</Link><span>›</span>
             <a href="/news">お知らせ</a><span>›</span>
             <span>令和8年度 集団インフルエンザ予防接種（市民文化センター）のご案内</span>
           </div>
@@ -86,7 +87,7 @@ export default function Page() {
               電話または市ホームページの申込フォームにてお申し込みください。定員に達し次第、受付を終了します。
             </p>
             <ul style={{ paddingLeft: 18, marginTop: 4 }}>
-              <li>電話：健康推進課 <strong>0100-88-1161（内線 161）</strong><br />
+              <li>電話：健康推進課 <strong>0100-88-1165（内線 165）</strong><br />
                 受付時間：平日 8:30〜17:15</li>
               <li style={{ marginTop: 6 }}>ホームページ申込フォーム：令和8年10月9日（金）〜各回前日まで受付</li>
             </ul>
@@ -112,7 +113,7 @@ export default function Page() {
             </div>
           </div>
 
-          <PageInfo department="健康推進課" division="感染症対策係" tel="0100-88-1161（内線 161）" updated="令和8年10月9日" />
+          <PageInfo department="健康推進課" division="感染症対策係" updated="令和8年10月9日" />
           <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border-light)" }}>
             <a href="/news" style={{ fontSize: 13, color: "var(--link-color)" }}>← お知らせ・新着情報 一覧に戻る</a>
           </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -50,7 +51,7 @@ const newsItems = [
   { date: "2026.07.28", tag: "info",      label: "お知らせ",   text: "山の日・お盆期間中のごみ収集について（8月11日振替・環境センター休業のお知らせ）",          href: "/news/r8-gomi-obon" },
   { date: "2026.07.24", tag: "event",     label: "イベント",   text: "市民夏まつり2026 開催に伴う交通規制・臨時駐車場のご案内（8月3日）",                    href: "/news/r8-natsumatsuri-0803" },
   { date: "2026.07.21", tag: "info",      label: "お知らせ",   text: "令和8年度 特定健康診査・特定保健指導のご案内（受診票の有効期間は10月31日まで）",         href: "/news/r8-tokutei-kenshin" },
-  { date: "2026.07.17", tag: "info",      label: "お知らせ",   text: "令和8年度 帯状疱疹予防接種費用助成のご案内（65歳以上の方へ）",                       href: "/news/r8-taijo-yobo" },
+  { date: "2026.07.17", tag: "info",      label: "お知らせ",   text: "令和8年度 帯状疱疹ワクチンの定期接種のご案内",                       href: "/news/r8-taijo-yobo" },
   { date: "2026.07.17", tag: "info",      label: "お知らせ",   text: "令和8年度 市内びわ直売所の閉所について",                                             href: "/news/r8-biwa-shuryo" },
   { date: "2026.07.14", tag: "info",      label: "お知らせ",   text: "市道 北部幹線（新田地内）舗装打換工事のお知らせ（7月22日〜8月1日）",                 href: "/news/r8-doro-hokubu-0722" },
   { date: "2026.07.10", tag: "info",      label: "お知らせ",   text: "令和8年度 市民税・県民税（普通徴収）第1期 納期限のご案内（7月31日）",               href: "/news/r8-shiminzei-1ki" },
@@ -252,7 +253,7 @@ export default function Home() {
           </div>
 
           {/* Web担当者の奮闘ブログ（最新記事） */}
-          <a
+          <Link
             href="/blog"
             style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", margin: "12px 0 16px", padding: "10px 14px", textDecoration: "none", color: "inherit", background: "linear-gradient(135deg, #eaf3ef 0%, #f5faf7 100%)", border: "1px solid var(--border-light)", borderLeft: "4px solid #1a6e5a", borderRadius: 3 }}
           >
@@ -262,7 +263,7 @@ export default function Home() {
               <strong style={{ color: "var(--link-color)" }}>{latestPost.title}</strong>
             </span>
             <span style={{ fontSize: 12, color: "var(--link-color)", whiteSpace: "nowrap" }}>ブログを読む &gt;&gt;</span>
-          </a>
+          </Link>
 
           {/* ⑥ お知らせ */}
           <div className="section-title">
@@ -324,7 +325,7 @@ export default function Home() {
               <div style={{ fontSize: 12, fontWeight: "bold", color: "#a07000", marginBottom: 2 }}>日野原市マスコットキャラクター</div>
               <div style={{ fontSize: 15, fontWeight: "bold", color: "#333", marginBottom: 2 }}>ひのぽん</div>
               <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6 }}>ぽんなわびわの妖精だぽん！日野原市の魅力をみんなに届けるぽん！</div>
-              <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6, marginTop: 2 }}>Web学習教材「<a href="/manabi" style={{ color: "var(--link-color)" }}>まなびのはらっぱ</a>」では、ひのぽんが学習の案内役をしています。</div>
+              <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6, marginTop: 2 }}>Web学習教材「<Link href="/manabi" style={{ color: "var(--link-color)" }}>まなびのはらっぱ</Link>」では、ひのぽんが学習の案内役をしています。</div>
             </div>
             <a href="/shisei/mascot" style={{ flexShrink: 0, fontSize: 12, color: "var(--city-primary)", fontWeight: "bold", border: "1px solid var(--city-primary)", padding: "5px 12px", borderRadius: 2, whiteSpace: "nowrap" }}>
               ひのぽんを知る ▶
