@@ -1,6 +1,6 @@
 /* がくねんの まち(ちずの 上の 絵。Machi.tsx) */
 .mx .mc { margin: 0 0 var(--mx-sp-4); }
-.mx .mc svg { display: block; width: 100%; height: auto; border-radius: var(--mx-r-l); box-shadow: var(--mx-sh-1); background: #e9f4d9; }
+.mx .mc > svg { display: block; width: 100%; height: auto; border-radius: var(--mx-r-l); box-shadow: var(--mx-sh-1); background: #e9f4d9; }
 .mx .mc text { font-family: inherit; }
 .mx .mc-area { cursor: var(--mx-cur-pointer, pointer); -webkit-tap-highlight-color: transparent; }
 .mx .mc-area:focus-visible { outline: none; }
@@ -35,3 +35,11 @@
 .mx .mn-end-kaiketsu .stamp { margin-top: -6px; white-space: nowrap; padding: 1px 7px; border: 3px solid #e5484d; border-radius: 10px; color: #e5484d; background: #fff; font-size: 14px; font-weight: 900; transform: rotate(-8deg); animation: mc-stamp 600ms var(--mx-ease-spring) 400ms both; }
 @keyframes mc-stamp { 0% { transform: rotate(-8deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-8deg) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mx .mn-end-kaiketsu .stamp { animation: none; } }
+/* ちずの 下の「○○に △△が ふえたよ」。何が どこに ふえたかを 絵と いっしょに 出す */
+.mx .mc-cap .mc-last { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
+.mx .mc-cap .mc-last .mc-piece { flex: none; background: #e9f4d9; border-radius: 16px; }
+.mx .mc-cap .mc-last > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.6; }
+.mx .mc-cap .mc-last small { font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .mc-cap .mc-last b { font-size: 18px; font-weight: 900; }
+.mx .mc-cap .mc-rule { display: block; margin-top: var(--mx-sp-2); font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .mc-hi { opacity: 0.85; }

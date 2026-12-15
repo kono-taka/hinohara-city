@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { characterInner } from "@/lib/hinopon/art";
-import { DISTRICTS, SEEN_KEY, pieceOf, type District, type LandmarkKind, type PieceKind } from "@/lib/manabi/machi";
+import { DISTRICTS, PIECE_NAME, SEEN_KEY, pieceOf, type District, type LandmarkKind, type PieceKind } from "@/lib/manabi/machi";
 import { useProgress } from "@/lib/manabi/progress";
 import { cardsOf } from "@/lib/manabi/nakama-card";
+import { bun } from "./bun";
 import "./machi.css";
 
 /*
@@ -408,7 +409,7 @@ const SKY = 64;
 const PW = 168; // かくの 幅
 const PH = 116; // かくの 高さ
 const GAP = 8;
-export type MachiArea = { key: string; total: number; ids: string[] };
+export type MachiArea = { key: string; total: number; ids: string[]; titles?: string[] };
 
 const LM_W = 72; // たてものの 場所(左下)
 const LM_H = 60;
@@ -475,6 +476,16 @@ export default function Machi({ grade, areas }: { grade: number; areas: MachiAre
   const rows = Math.ceil(areas.length / 2);
   const H = SKY + rows * (PH + GAP) + GAP;
   const got = done.size;
+  // いちばん あたらしく ふえた もの(何が どこに ふえたかを 絵と ことばで 見せる。「1こ ふえた」だけでは わからない)
+  const latest = useMemo(() => {
+    let best: { key: string; i: number; title?: string; at: number; id: string } | null = null;
+    for (const a of areas)
+      a.ids.forEach((id, i) => {
+        const at = units[id]?.done;
+        if (at && (!best || at > best.at)) best = { key: a.key, i, title: a.titles?.[i], at, id };
+      });
+    return best as { key: string; i: number; title?: string; at: number; id: string } | null;
+  }, [areas, units]);
   const cards = areas.flatMap((a) => {
     const k = a.ids.filter((id) => done.has(id)).length;
     return cardsOf(grade, a.key, a.total).map((c) => k >= c.need);
@@ -526,6 +537,8 @@ export default function Machi({ grade, areas }: { grade: number; areas: MachiAre
                   if (!on) return <ellipse key={id} cx={sx} cy={sy - 1} rx={4 * scale} ry={1.6 * scale} fill={d.color} opacity={0.3} />;
                   return (
                     <g key={id} transform={`translate(${sx} ${sy}) scale(${scale * 0.9})`}>
+                      {/* いちばん あたらしい ものは まるで かこむ(下の ことばと つなげる) */}
+                      {latest?.id === id && <circle className="mc-hi" cx={0} cy={-11} r={16} fill="#fff" stroke={d.deep} strokeWidth={1.6} strokeDasharray="3 3" />}
                       <g className={fresh.has(id) ? "mc-p new" : "mc-p"}>{pieceArt(pieceOf(a.key, i), d.color, d.deep, i)}</g>
                     </g>
                   );
@@ -544,13 +557,20 @@ export default function Machi({ grade, areas }: { grade: number; areas: MachiAre
         )}
       </svg>
       <figcaption className="mc-cap" aria-live="polite">
-        {fresh.size > 0 ? (
-          <b>まちに {fresh.size}こ ふえたよ!</b>
+        {latest && DISTRICTS[latest.key] ? (
+          <>
+            <span className="mc-last">
+              <MachiPiece k={latest.key} i={latest.i} size={56} />
+              <span>
+                {latest.title && <small>{bun(`「${latest.title}」を おえて`)}</small>}
+                <b>{bun(`${DISTRICTS[latest.key].place}に ${PIECE_NAME[pieceOf(latest.key, latest.i)]}が ふえたよ${fresh.has(latest.id) ? "!" : "。"}`)}</b>
+              </span>
+            </span>
+            <span className="mc-rule">たんげんを 1つ おえるたびに、まちに 1つ ふえるよ。</span>
+          </>
         ) : got === 0 ? (
           <>たんげんを 1つ おえると、まちに ものが 1つ ふえるよ。</>
-        ) : (
-          <>まちに <b>{got}</b>こ ふえたよ。</>
-        )}
+        ) : null}
       </figcaption>
       <Link href={`/manabi/card/${grade}`} className="mc-card-link">
         <span className="t">なかまカード</span>
