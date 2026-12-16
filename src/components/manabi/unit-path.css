@@ -11,7 +11,7 @@
 .mx .up-band span { font-size: 14px; font-weight: 900; white-space: nowrap; opacity: 0.95; }
 
 .mx .up-path { list-style: none; margin: 0; padding: 8px 0 0; }
-.mx .up-u { position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 0 6px; }
+.mx .up-u { position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 0 6px; min-height: 124px; box-sizing: border-box; }
 .mx .up-u:first-child { padding-top: 16px; }
 .mx .up-u:first-child .up-line { top: 52px; }
 
@@ -32,8 +32,14 @@
 @keyframes up-pulse { 0%, 100% { box-shadow: 0 6px 0 var(--mx-subj-deep), 0 0 0 8px var(--mx-subj-soft); } 50% { box-shadow: 0 6px 0 var(--mx-subj-deep), 0 0 0 14px var(--mx-subj-soft); } }
 @media (prefers-reduced-motion: reduce) { .mx .up-u.goal .up-node { animation: none; } }
 
-/* 名前の ふだ */
-.mx .up-tag { position: relative; z-index: 1; transform: translateX(var(--off)); margin-top: 12px; max-width: 230px; padding: 8px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--mx-line); color: var(--mx-ink-2); font-size: 16px; font-weight: 900; line-height: 1.45; text-align: center; text-decoration: none; display: grid; justify-items: center; gap: 2px; }
+/* 名前の ふだ: 丸の よこに ならべ、しっぽで その 丸を さす(丸の 下に 置くと、つぎの 丸との あいだの 文に 見える) */
+.mx .up-tag { position: absolute; z-index: 1; top: 76px; transform: translateY(-50%); width: max-content; padding: 8px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--mx-line); color: var(--mx-ink-2); font-size: 16px; font-weight: 900; line-height: 1.45; text-decoration: none; display: grid; gap: 2px; }
+.mx .up-tag.r { left: calc(50% + var(--off) + 50px); max-width: calc(50% - var(--off) - 54px); justify-items: start; text-align: left; }
+.mx .up-tag.l { right: calc(50% - var(--off) + 50px); max-width: calc(50% + var(--off) - 54px); justify-items: start; text-align: left; }
+.mx .up-tag::before { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; background: inherit; border: inherit; border-width: 0 0 2px 2px; transform: translateY(-50%) rotate(45deg); }
+.mx .up-tag.r::before { left: -8px; }
+.mx .up-tag.l::before { right: -8px; border-width: 2px 2px 0 0; }
+.mx .up-u:first-child .up-tag { top: 52px; }
 .mx .up-u.done .up-tag { background: var(--mx-subj-soft); border-color: var(--mx-subj); color: var(--mx-subj-deep); }
 .mx .up-tag em { font-style: normal; font-size: 13px; line-height: 1; padding: 3px 8px; border-radius: 8px; background: var(--mx-subj); color: #fff; }
 
@@ -48,3 +54,27 @@
 
 .mx .up-all { margin: var(--mx-sp-5) auto 0; max-width: 340px; padding: 14px 18px; border-radius: var(--mx-r-m); background: var(--mx-subj-soft); color: var(--mx-subj-deep); font-weight: 900; text-align: center; }
 .mx .up-note { margin-top: var(--mx-sp-5); font-size: 14px; color: var(--mx-ink-2); }
+
+/* みちばたの まち(town)。まちの かくの たてものから 道が はじまり、できた 単元の よこに ものが たつ */
+.mx .up-town { display: flex; align-items: flex-end; gap: 12px; margin-bottom: var(--mx-sp-4); padding: 12px 16px 10px; border-radius: var(--mx-r-l); background: linear-gradient(#e3f4ff, #f1fae6 70%); }
+.mx .up-town svg { flex: none; }
+.mx .up-town p { margin: 0 0 6px; font-size: 15px; line-height: 1.6; color: var(--mx-ink-2); }
+.mx .up-town b { display: block; font-size: 20px; color: var(--mx-subj-deep); }
+.mx .up-path { background: #f1f8e8; border-radius: 0 0 var(--mx-r-l) var(--mx-r-l); padding-bottom: 20px; margin-top: -4px; }
+.mx .up-curve path { stroke: #eadfc6; }
+.mx .up-line { background: #eadfc6; }
+.mx .up-spot { position: absolute; top: 40px; width: 72px; height: 72px; display: grid; place-items: center; left: calc(50% + var(--off) + 44px); }
+.mx .up-spot.l { left: calc(50% + var(--off) - 116px); }
+.mx .up-u:first-child .up-spot { top: 16px; }
+.mx .up-spot i { width: 34px; height: 34px; border-radius: 50%; border: 3px dashed #cfdcbf; }
+.mx .up-spot .mc-piece { animation: mx-pop-in 0.5s var(--mx-ease-spring) both; }
+
+/* みちの ふしめの なかまカード */
+.mx .up-stop { position: relative; display: flex; justify-content: center; padding: 18px 0 10px; }
+.mx .up-stop .up-line { top: 0; }
+.mx .up-stop-card { position: relative; z-index: 1; transform: translateX(var(--off)); width: 150px; display: grid; gap: 6px; text-decoration: none; color: inherit; }
+.mx .up-stop-card small { justify-self: center; white-space: nowrap; font-size: 14px; font-weight: 900; padding: 3px 10px; border-radius: 10px; background: #fff; color: var(--mx-ink-2); border: 2px solid var(--mx-line); }
+.mx .up-stop-card .nk-body p { font-size: 14px; }
+/* みちの 上では 絵と ほしだけ(ことばは カードの ページで) */
+.mx .up-stop-card .nk-body { display: none; }
+.mx .up-stop-card .nk { border-radius: 14px; }

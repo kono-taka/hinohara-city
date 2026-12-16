@@ -118,6 +118,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         {!hashira && c.units.length > 0 && (
           <UnitPath
             course={c.slug}
+            town={c.key}
+            grade={c.grade}
             terms={([1, 2, 3] as const)
               .map((t) => ({
                 name: termName[t],
