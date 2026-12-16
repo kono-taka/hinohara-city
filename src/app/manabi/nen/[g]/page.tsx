@@ -1,4 +1,4 @@
-import { Resume } from "@/components/manabi/Marks";
+import { Kyou, Resume } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import { bun } from "@/components/manabi/bun";
@@ -51,6 +51,16 @@ export default async function GradePage({ params }: { params: Params }) {
   const full = open.length >= 5;
   const mono = MONOGATARI[g];
   const scenes = bamenOf(g);
+  // きょうの 1つ: さんすう と こくご を かわりばんこに
+  const pickOf = (key: string) => open.find((c) => c.key === key);
+  const sa = pickOf("sansu"), ko = pickOf("kokugo");
+  const kyou: { id: string; href: string; label: string; subj: string }[] = [];
+  for (let i = 0; i < Math.max(sa?.units.length ?? 0, ko?.units.length ?? 0); i++) {
+    for (const [c, subj] of [[sa, g <= 2 ? "さんすう" : "算数{さんすう}"], [ko, g <= 2 ? "こくご" : "国語{こくご}"]] as const) {
+      const u = c?.units[i];
+      if (c && u) kyou.push({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, label: u.title, subj });
+    }
+  }
   const soon = SUBJECTS[g].filter((s) => !open.some((c) => c.key === s.key)).length;
 
   const wordsBlock = (
@@ -98,6 +108,7 @@ export default async function GradePage({ params }: { params: Params }) {
 
       <div className="mx-wrap">
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
+        <Kyou items={kyou} under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
         <p style={{ margin: "12px 0 0" }}><Link href={`/manabi/chizu/${g}`} className="mx-btn ghost sm">{bun(gk(`${g}ねんせいの ちずを みる`, g))}</Link></p>
         {mono && scenes.length > 0 && (
           <section className="gr-mono mx-kids mx-reveal" id="monogatari">
@@ -120,6 +131,7 @@ export default async function GradePage({ params }: { params: Params }) {
         )}
         {open.length < 3 && wordsBlock}
         <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうか", g))}</h2>
+        {full && <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "こくごと さんすうは じかんが いちばん おおい きょうか。まいにち すこしずつ すすめよう。" : "国語{こくご}と算数{さんすう}は、時間{じかん}がいちばん多{おお}い教科{きょうか}。毎日{まいにち}少{すこ}しずつ進{すす}めよう。")}</p>}
         <div className="mx-grid subjects">
           {SUBJECTS[g].map((s, i) => {
             const c = open.find((x) => x.key === s.key);
