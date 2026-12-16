@@ -53,11 +53,6 @@
 .mx .eg-ja-btn, .mx .eg-slow { font: inherit; font-size: 13px; font-weight: 900; border: 0; border-radius: 22px; background: var(--mx-sunken); color: var(--mx-ink-2); cursor: pointer; justify-self: start; min-height: 44px; padding: 0 12px; }
 .mx .eg-slow { width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--mx-subj-soft); color: var(--mx-subj-deep); }
 .mx .eg-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.mx .eg-typing { display: flex; gap: 6px; padding: 18px 22px; }
-.mx .eg-typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--mx-subj); animation: eg-dot 1s var(--mx-ease-inout) infinite; }
-.mx .eg-typing i:nth-child(2) { animation-delay: 0.15s; }
-.mx .eg-typing i:nth-child(3) { animation-delay: 0.3s; }
-@keyframes eg-dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
 
 .mx .eg-all { margin: var(--mx-sp-2) 0; gap: 8px; }
 
@@ -99,9 +94,6 @@
 .mx .eg-reply { font: inherit; font-size: 18px; font-weight: 800; min-height: 52px; padding: 0 20px; border-radius: 26px; border: 0; background: #fff; color: var(--mx-subj-deep); box-shadow: inset 0 -4px 0 var(--mx-edge, #d9d4c8), var(--mx-sh-1); cursor: pointer; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
 .mx .eg-reply:hover { transform: translateY(-2px); }
 .mx .eg-reply:disabled { opacity: 0.5; }
-.mx .eg-type { display: flex; gap: 8px; margin-top: 8px; }
-.mx .eg-type input { flex: 1; min-width: 0; min-height: 48px; border-radius: 24px; border: 2px solid var(--mx-line); padding: 0 18px; font-size: 17px; font-family: system-ui, -apple-system, sans-serif; }
-.mx .eg-type input:focus { outline: none; border-color: var(--mx-subj); }
 
 @media (max-width: 480px) {
   .mx .eg-bubble { max-width: 82%; }
@@ -112,7 +104,7 @@
   .mx .eg-point-ic { width: 60px; height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mx .eg-mic-btn.on, .mx .eg-typing i { animation: none; }
+  .mx .eg-mic-btn.on { animation: none; }
 }
 
 /* 英語の 声が ない 端末への 案内(大人向け) */

@@ -109,7 +109,7 @@ export default async function EigoScenePage({ params }: { params: Params }) {
             <p>{s.home}</p>
             <p className="mx-adult-aim"><b>ねらい</b>「{s.point.en}」({plain(s.point.ja)})を、{plain(s.place)}の場面で、相手に向かって口に出して使えるようにする。</p>
           </AdultBlock>
-          <AdultMore title="AIとの会話・声・記録の扱い">
+          <AdultMore title="声と記録の扱い">
             <EigoAdult />
           </AdultMore>
         </AdultZone>
