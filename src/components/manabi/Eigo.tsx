@@ -306,7 +306,6 @@ function Bubble({ line, s }: { line: EigoLine; s: EigoScene }) {
 
 /* ---------- ばめん 1: きく ---------- */
 export function Kiku({ s }: { s: EigoScene }) {
-  const kids = s.meyasu <= 2;
   const [cur, setCur] = useState(-1);
   const playAll = () => {
     let i = 0;
@@ -325,7 +324,6 @@ export function Kiku({ s }: { s: EigoScene }) {
   return (
     <div className="eg-stage">
       <h2 className="mn-stage-h">きいて みよう</h2>
-      <p>{bun(kids ? "ふきだしを おすと、その ことばが きこえるよ。" : "ふきだしをおすと、その言葉{ことば}が聞{き}こえるよ。")}</p>
       <button type="button" className="mx-btn eg-all" onClick={playAll}>
         <Spk /> さいしょから きく
       </button>

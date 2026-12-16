@@ -79,7 +79,7 @@ export default async function GradePage({ params }: { params: Params }) {
               <span className="big" aria-hidden="true">あ</span>
               <span>
                 <h3>50おんひょう</h3>
-                <p>もじを タッチすると ことばが でて くるよ</p>
+                <p>あ から ん まで、はじまる ことば</p>
               </span>
             </Link>
           )}
