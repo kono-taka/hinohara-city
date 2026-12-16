@@ -1,0 +1,46 @@
+/* みぢかな 草花と 虫の ずかん(Zukan.tsx) */
+.mx .zk-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: var(--mx-sp-4); }
+.mx .zk-tabs button { min-height: 52px; border-radius: 26px; border: 3px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink-2); font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+.mx .zk-tabs button[aria-selected="true"] { background: var(--mx-subj); border-color: var(--mx-subj); color: #fff; }
+.mx .zk-lead { margin: 0 0 var(--mx-sp-4); font-size: 18px; font-weight: 700; line-height: var(--mx-lh-kid); color: var(--mx-ink); }
+.mx .zk-season { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--mx-sp-3); }
+.mx .zk-season button { min-height: 44px; min-width: 64px; padding: 0 14px; border-radius: 22px; border: 2px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink-2); font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+.mx .zk-season button[aria-pressed="true"] { background: var(--mx-ink); border-color: var(--mx-ink); color: #fff; }
+.mx .zk-sum { margin: 0 0 var(--mx-sp-4); font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .zk-sum b { font-size: 22px; color: var(--mx-ink); }
+.mx .zk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .mx .zk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mx .zk-card { position: relative; display: flex; flex-direction: column; width: 100%; padding: 0; border: 3px solid var(--mx-line); border-radius: 16px; overflow: hidden; background: var(--mx-surface); box-shadow: var(--mx-sh-1); font: inherit; color: var(--mx-ink); cursor: pointer; text-align: left; }
+.mx .zk-card:hover { border-color: var(--mx-subj); }
+.mx .zk-card.got { border-color: var(--mx-good); }
+.mx .zk-ph { display: block; aspect-ratio: 1200 / 896; background: var(--mx-subj-soft); }
+.mx .zk-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mx .zk-none { display: grid; place-items: center; color: var(--mx-subj-deep); }
+.mx .zk-name { display: block; padding: 8px 10px 10px; font-size: 17px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.mx .zk-stamp { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 14px; background: var(--mx-good); color: #fff; font-size: 14px; font-weight: 900; line-height: 1.4; }
+.mx .zk-stamp rt { color: #fff; }
+/* ひらいた カード */
+.mx .zk-back { position: fixed; inset: 0; z-index: 50; background: rgba(30, 34, 70, 0.55); display: grid; place-items: center; padding: 12px; overflow-y: auto; }
+.mx .zk-dlg { width: min(600px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto; background: var(--mx-surface); border-radius: var(--mx-r-m); box-shadow: var(--mx-sh-3); }
+.mx .zk-body { padding: var(--mx-sp-4) var(--mx-sp-5) var(--mx-sp-5); }
+.mx .zk-body h2 { margin: 0 0 var(--mx-sp-2); font-size: 26px; overflow-wrap: anywhere; }
+.mx .zk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--mx-sp-3); }
+.mx .zk-tags > span { padding: 2px 10px; border-radius: 6px; background: var(--mx-sunken); color: var(--mx-ink-2); font-size: 14px; font-weight: 900; line-height: 1.8; }
+.mx .zk-tags > .zk-k { background: var(--mx-subj-soft); color: var(--mx-subj-deep); }
+.mx .zk-tags > .zk-nk { background: var(--mx-retry-soft); color: var(--mx-retry); }
+.mx .zk-body dl { margin: 0; }
+.mx .zk-body dt { margin-top: var(--mx-sp-3); font-size: 15px; font-weight: 900; color: var(--mx-subj-deep); }
+.mx .zk-body dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; line-height: var(--mx-lh-kid); color: var(--mx-ink); }
+.mx .zk-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--mx-sp-5); }
+.mx .zk-found { flex: 1 1 220px; min-height: 52px; border-radius: 26px; border: 3px solid var(--mx-good); background: var(--mx-surface); color: var(--mx-good); font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
+.mx .zk-found.on { background: var(--mx-good); color: #fff; }
+.mx .zk-found.on rt { color: #fff; }
+.mx .zk-close { flex: 0 0 auto; min-height: 52px; padding: 0 20px; border-radius: 26px; border: 2px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink-2); font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+.mx .zk-back-unit { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: var(--mx-sp-3); padding: 0 16px; border-radius: 22px; border: 2px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink); font-size: 16px; font-weight: 900; text-decoration: none; }
+.mx .zk-how { margin: 0 0 var(--mx-sp-4); padding: 10px 14px; border-radius: 12px; background: var(--mx-subj-soft); font-size: 16px; font-weight: 700; line-height: var(--mx-lh-kid); color: var(--mx-ink); }
+.mx .zk-dlg .zk-how { margin: var(--mx-sp-5) 0 0; }
+.mx .zk-dlg .zk-acts { margin-top: var(--mx-sp-3); }
+.mx .zk-q { margin: 0 0 6px; font-size: 15px; font-weight: 900; color: var(--mx-ink-2); }
+/* 名前は とちゅうで 折らない。長い 名前は カードの はばに 入る 大きさまで 小さく する */
+.mx .zk-card { container-type: inline-size; }
+.mx .zk-name { white-space: nowrap; font-size: min(17px, calc((100cqi - 24px) / var(--n, 8))); }

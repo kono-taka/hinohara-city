@@ -17,6 +17,7 @@ import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
 import { WAKES } from "@/lib/manabi/wakes";
+import { ZUKAN_UNITS } from "@/lib/manabi/zukan";
 import { bamenForUnit } from "@/lib/manabi/bamen";
 import BackToBamen from "@/components/manabi/BackToBamen";
 import "@/components/manabi/bamen.css";
@@ -97,6 +98,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const gameFirst = !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
 
   const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
+  const zukan = ZUKAN_UNITS[`${c.slug}/${u.slug}`];
 
   const hook = HOOKS[`${c.slug}/${u.slug}`];
   const wakeHook = wake?.scenes.find((s) => s.photo);
@@ -233,6 +235,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           trouble={trouble}
           gift={c.extra ? undefined : { grade: c.grade, key: c.key, i: u.no - 1, ids: c.units.map((x) => `${c.slug}/${x.slug}`) }}
           drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
+          zukan={zukan ? { href: `/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`, label: bun(zukan === "kusa" ? "草{くさ}花{ばな}の ずかん" : "虫{むし}の ずかん") } : undefined}
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
         />
       {scenes.length > 0 && (
