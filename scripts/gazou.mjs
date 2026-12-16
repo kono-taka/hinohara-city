@@ -26,6 +26,7 @@ import { CHUMON_F } from "./gazou/chumon-f.mjs";
 import { CHUMON_G } from "./gazou/chumon-g.mjs";
 import { CHUMON_H } from "./gazou/chumon-h.mjs";
 import { CHUMON_Z } from "./gazou/chumon-z.mjs";
+import { CHUMON_O } from "./gazou/chumon-okane.mjs";
 import { WAKES } from "../src/lib/manabi/wakes";
 
 /** C: 1年の「どこで つかう?」場面カード。まだ 写真の ない 場面を 文から 注文に する */
@@ -35,16 +36,18 @@ const WAKE_HAJIME = process.env.GAZOU_WAKE_HAJIME === "1";
 const kanji = (t) => t.replace(/\{[^}]*\}/g, "");
 let nth = 0;
 let nin = 0; // 主役の 男の子・女の子を 交互に
+/** GAZOU_WAKE_OKANE=1 なら おかね・しゃかい(学年で 区切らない)の 1まいめも 足す(注文 O、学年は 単元の めやす) */
+const WAKE_OKANE = process.env.GAZOU_WAKE_OKANE === "1";
 const WAKE_ORDERS = courses
-  .filter((c) => WAKE_GRADES.includes(c.grade) && !c.extra)
+  .filter((c) => (WAKE_GRADES.includes(c.grade) && !c.extra) || (WAKE_OKANE && c.slug === "okane"))
   .flatMap((c) =>
     c.units.flatMap((u) => {
       const w = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
       const style = WAKE_STYLES[nth++ % WAKE_STYLES.length]; // 単元の 中は 3まい そろえ、単元ごとに かえる
       return (w?.scenes ?? []).map((s, i) =>
         s.photo || (WAKE_HAJIME && i > 0) ? null : {
-          id: `wake-${c.slug}-${u.slug}-${i + 1}`, yuusen: "C", page: `/manabi/${c.slug}/${u.slug}`, basho: `どこで つかう? ${i + 1}「${kanji(s.text)}」`,
-          kata: "wake", style, size: "4:5", nen: c.grade,
+          id: `wake-${c.slug}-${u.slug}-${i + 1}`, yuusen: c.slug === "okane" ? "O" : "C", page: `/manabi/${c.slug}/${u.slug}`, basho: `どこで つかう? ${i + 1}「${kanji(s.text)}」`,
+          kata: "wake", style, size: "4:5", nen: c.slug === "okane" ? u.meyasu ?? c.grade : c.grade,
           prompt: `次の場面を、ひと目でわかる1まいの画像にする: 「${kanji(s.text)}」。場面の主役(人・もの)を画面の中心に大きく。日本の家・学校・まちの日常。コマわりや 写真の ならべは しない(1まいの 場面)。かんばん・本の 表紙・ポスター・ふきだし・カードにも 字を 書かない。${shuyakuOf(nin++)}${WAKE_HOSOKU[`wake-${c.slug}-${u.slug}-${i + 1}`] ?? ""}`,
           kazu: ["場面の 文と 写真が 合って いるか", "字が 写って いないか"],
           alt: "", slot: { key: `${c.slug}/${u.slug}`, i },
@@ -52,7 +55,7 @@ const WAKE_ORDERS = courses
       ).filter(Boolean);
     }),
   );
-const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...CHUMON_H, ...CHUMON_Z, ...WAKE_ORDERS];
+const CHUMON = [...BASE.filter((c) => c.kata !== "wake"), ...CHUMON_D, ...CHUMON_E, ...CHUMON_F, ...CHUMON_G, ...CHUMON_H, ...CHUMON_Z, ...CHUMON_O, ...WAKE_ORDERS];
 for (const c of CHUMON) {
   if (!MAEOKI[c.style]) throw new Error(`絵柄が ない: ${c.id} ${c.style}`);
   if (c.kata === "photocount" && !HAKKIRI.includes(c.style)) throw new Error(`数える 画像は ${HAKKIRI.join("・")}: ${c.id}`);

@@ -54,8 +54,7 @@ function KomaBody({ k, slug, n }: { k: Koma; slug: string; n: number }) {
           // わき道に それない: ばめんの 中で 考えられる ように し、単元は「わからない とき」の よりみち(もどり道つき)
           return (
             <p key={id} className="bm-yorimichi">
-              {bun("わからない ときは、たんげんで ゆっくり たしかめられるよ。")}{" "}
-              <Link href={`/manabi/${id}?from=${slug}&step=${n}`}>{bun(f.u.title)}</Link>
+              {bun("わからない ときは、たんげん")}「<Link href={`/manabi/${id}?from=${slug}&step=${n}`}>{bun(f.u.title)}</Link>」{bun("で ゆっくり たしかめられるよ。")}
             </p>
           );
         })}

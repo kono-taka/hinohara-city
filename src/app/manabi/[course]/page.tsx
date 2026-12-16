@@ -103,7 +103,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
               <li className="mx-in">
                 <Link href="/manabi/kotoba" className="mx-card mx-unit-card">
                   <span className="mx-unit-no">あ</span>
-                  <span><span className="t">50おんひょう・ことばずかん</span><span className="s"><span className="mx-chip subj">もじを おすと ことばが でる</span></span></span>
+                  <span><span className="t">50おんひょう・ことばずかん</span><span className="s"><span className="mx-chip subj">あ〜んの ことば</span></span></span>
                 </Link>
               </li>
               <li className="mx-in" style={{ ["--i" as string]: 1 }}>

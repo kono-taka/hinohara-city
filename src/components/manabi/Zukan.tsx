@@ -117,7 +117,7 @@ export default function Zukan({ items = ZUKAN, units = {} }: { items?: ZukanItem
       <p className="zk-lead">
         {bun(kind === "kusa" ? "校庭{こうてい}や 道{みち}ばたで 見{み}つかる 草{くさ}花{ばな}。名前{なまえ}が わかると、いつもの 道{みち}が 楽{たの}しく なるよ。" : "校庭{こうてい}や 道{みち}ばたで 見{み}つかる 虫{むし}。あしが 6本{ぽん}で、体{からだ}が 頭{あたま}・むね・はらの 3つに 分{わ}かれる 虫{むし}を、こん虫{ちゅう}と いうよ。")}
       </p>
-      <p className="zk-how">{bun("しゃしんを おすと、くわしく 見{み}られるよ。外{そと}で 本物{ほんもの}を 見{み}つけたら、「見{み}つけた!」を おそう。")}</p>
+      <p className="zk-how">{bun("外{そと}で 本物{ほんもの}を 見{み}つけたら、「見{み}つけた!」を おそう。")}</p>
       <p className="zk-q">{bun("いつ 見{み}られる?")}</p>
       <div className="zk-season" role="group" aria-label="いつ 見られるかで えらぶ">
         <button type="button" aria-pressed={season === "all"} onClick={() => setSeason("all")}>ぜんぶ</button>

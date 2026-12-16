@@ -73,9 +73,9 @@
 .mx .mn-end h2 { margin: 0; font-size: 28px; line-height: 1.3; }
 .mx .mn-end p { margin: 4px 0 0; font-size: 19px; line-height: 1.7; font-weight: 700; }
 .mx .mn-end p a { color: var(--mx-subj-deep); font-weight: 900; }
-.mx .mn-end-next { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 84px; padding: 14px 24px 18px; border-radius: 24px; text-align: left; width: 100%; }
+.mx .mn-end-next { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 10px 20px 12px; border-radius: 16px; text-align: left; width: 100%; }
 .mx .mn-end-next small { font-size: 15px; opacity: 0.92; }
-.mx .mn-end-next .t { font-size: 21px; line-height: 1.4; }
+.mx .mn-end-next .t { font-size: 19px; line-height: 1.4; }
 .mx .mn-end-sub { display: flex; flex-wrap: wrap; gap: 10px; }
 .mx .mx-btn.sm { min-height: 44px; font-size: 16px; }
 

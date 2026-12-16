@@ -1,0 +1,348 @@
+/*
+ * まなびのはらっぱ DS v2「子ども扱いしすぎない」(12/16 たか)
+ *
+ * たか「古風な子ども向けの UI。今の子はいろんなサービスに触れている。もうちょっと大人びた、
+ *       子ども扱いしない UI に。見ればわかる UI は説明しない。名前を毎回書かない」
+ *       「これまでの部品・しくみは そのまま使う」
+ *
+ * だから 部品も しくみも 変えず、この 1まいで 見た目だけを 上から かぶせる(manabi.css などの あとに 読む)。
+ * 手本は 学習アプリ(Duolingo・Speak)の 型:
+ *   1. 学ぶ 画面は「集中モード」。上は 細い 進みぐあいの バーだけ、下は 横いっぱいの「つぎへ」1つ
+ *   2. 進みぐあいの しるしは 1か所に 1つ(ばめんの バー + ステップの 点)。「ステップ 1」「5こ ちゅう 0こ」などの 言いなおしは 読み上げだけ
+ *   3. なかまは 顔で わかる。ふきだしに 名前を 書かない(読み上げには のこす)
+ *   4. 文字は 太すぎず、字間は つめる。かざりの まるい 図形・色の ふち・立体の 影を へらし、面と 線で 見せる
+ *   5. 押せる ボタンは 立体の まま(押せる ことが 見て わかる。ここは 学習アプリと 同じ)
+ * 「動きを減らす」設定は これまでどおり。
+ */
+
+/* ---------- 1. 文字と 面 ---------- */
+.mx {
+  --mx-font-d: 700;
+  --mx-fs-display: clamp(34px, 6vw, 60px);
+  --mx-fs-h1: clamp(26px, 4.2vw, 40px);
+  --mx-fs-h2: clamp(20px, 2.8vw, 26px);
+  --mx-ls-kid: 0;
+  --mx-ls-head: 0;
+  --mx-bg: #fbfaf7;
+  --mx-line-soft: #ebe8e1;
+  --mx-r-l: 20px;
+  --mx-r-xl: 28px;
+}
+:where(.mx) :is(h1, h2, h3) { letter-spacing: -0.005em; }
+.mx-logo { font-weight: 700; letter-spacing: 0; }
+.mx-logo small { letter-spacing: 0.02em; font-weight: 500; }
+.mx-chip { font-weight: 700; letter-spacing: 0; }
+.mx-btn, .mn-answer button, .mn-btn { font-weight: 700; letter-spacing: 0.01em; }
+
+/* かざりの まるい 図形は 出さない */
+.mx-hero-shape { display: none !important; }
+.mx-hero { border-radius: 0; }
+
+
+/* ---------- 2. 学ぶ 画面(集中モード) ---------- */
+/* 単元・ばめん・えいごの ように 1本道(.mn-flow)を 持つ ページ */
+.mx main:has(.mn-flow) .mx-unit-hero {
+  background: none;
+  color: var(--mx-ink);
+}
+.mx main:has(.mn-flow) .mx-unit-hero .mx-wrap { padding-top: var(--mx-sp-4); padding-bottom: 0; }
+/* パンくずと「たんげん 1」は ヘッダーの「← もくじ」と 同じ ことを 言って いるので 出さない(構造化データには のこる) */
+.mx main:has(.mn-flow) .mx-unit-hero .mx-crumb,
+.mx main:has(.mn-flow) .mx-unit-hero > .mx-wrap > .mx-chip { display: none; }
+.mx main:has(.mn-flow) .mx-unit-hero h1 { font-size: 17px; line-height: 1.5; color: var(--mx-ink-2); font-weight: 700; }
+.mx main:has(.mn-flow) .mx-unit-hero p { font-size: 15px; color: var(--mx-ink-2); margin-top: 4px; opacity: 1; }
+.mx main:has(.mn-flow) .mx-unit-hero a { color: inherit; }
+
+/* 上の みちしるべ → 細い 進みぐあいの バー(押すと その ばめんへ。名前は 読み上げだけ) */
+.mx .mn-flow > .mn-trail { margin: 6px 0 var(--mx-sp-5); }
+.mx .mn-flow > .mn-trail ol { gap: 4px; padding: 0; overflow: visible; }
+.mx .mn-flow > .mn-trail li { flex: 1 1 0; min-width: 0; gap: 0; }
+.mx .mn-flow > .mn-trail li + li::before { display: none; }
+.mx .mn-flow > .mn-trail button,
+.mx .mn-flow > .mn-trail li:not(.cur) button,
+.mx .mn-flow > .mn-trail li.cur button {
+  width: 100%; min-width: 0; min-height: 28px; padding: 0; border: 0; border-radius: 0; background: none;
+  display: flex; align-items: center;
+}
+.mx .mn-flow > .mn-trail button i,
+.mx .mn-flow > .mn-trail li.cur button i {
+  width: 100%; height: 8px; border: 0; border-radius: 4px; background: var(--mx-line);
+  transition: background var(--mx-dur-3) var(--mx-ease-out);
+}
+.mx .mn-flow > .mn-trail li.seen button i { background: color-mix(in srgb, var(--mx-subj) 45%, #fff); }
+.mx .mn-flow > .mn-trail li.cur button i { background: var(--mx-subj); }
+.mx .mn-flow > .mn-trail button span,
+.mx .mn-flow > .mn-trail li.cur button span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ばめんの 見出し(かんがえよう・まとめ…)は 小さな ラベルに。絵と 下線は 出さない */
+.mx .mn-stage > .mx-sec > .mx-sec-h,
+.mx .mn-stage > .mx-sec-h { border: 0; padding: 0; margin-bottom: var(--mx-sp-3); gap: 0; }
+.mx .mn-stage .mx-sec-h .ic { display: none; }
+.mx .mn-stage .mx-sec-h h2 { font-size: 14px; line-height: 1.5; color: var(--mx-subj-deep); font-weight: 700; letter-spacing: 0.04em; }
+.mx .mn-stage > .mx-sec { padding-top: 0; margin-top: 0; }
+
+/* ステップの ばんごう → 小さな 点(いまは 横長)。数字と「5こ ちゅう 0こ」「ステップ 1」は 読み上げだけ */
+.mx .mn-steps-bar { margin: 0 0 var(--mx-sp-3); gap: 0; }
+.mx .mn-steps-bar ol { margin: 0 0 0 -4px; }
+.mx .mn-steps-bar button { width: 24px; height: 32px; }
+.mx .mn-steps-bar button span,
+.mx .mn-steps-bar li.cur button span,
+.mx .mn-steps-bar li.done button span {
+  width: 8px; height: 8px; border: 0; border-radius: 4px; font-size: 0; color: transparent; background: var(--mx-line); transform: none; box-shadow: none;
+  transition: width var(--mx-dur-3) var(--mx-ease-out), background var(--mx-dur-2);
+}
+.mx .mn-steps-bar li.done button span { background: var(--mx-good); }
+.mx .mn-steps-bar li.cur button span, .mx .mn-steps-bar li.done.cur button span { width: 20px; background: var(--mx-subj); box-shadow: none; }
+.mx .mn-steps-bar li.cur button { width: 36px; }
+.mx .mn-steps-count,
+.mx .mn-step-n {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+/* ステップの 題が その 画面の 見出し */
+.mx .mn-step > header h3 { font-size: clamp(22px, 3.2vw, 26px); line-height: 1.45; font-weight: 700; }
+
+/* 下の「つぎへ」: 横いっぱい・スマホでは 下に はりつく(学習アプリの 型)。「もどる」は 小さな まる */
+.mx .mn-pager { gap: 10px; }
+.mx .mn-pager-next { flex: 1 1 auto; justify-content: center; min-height: 56px; border-radius: 16px; font-size: 18px; }
+.mx .mn-pager-back {
+  flex: none; width: 56px; min-height: 56px; padding: 0; border-radius: 16px; font-size: 0; position: relative;
+}
+.mx .mn-pager-back::before {
+  content: ""; width: 22px; height: 22px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H6M11 6l-6 6 6 6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H6M11 6l-6 6 6 6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mx .mn-pager > span:empty { display: none; }
+@media (max-width: 760px) {
+  .mx .mn-flow .mn-pager {
+    position: sticky; bottom: 0; z-index: 20;
+    margin: var(--mx-sp-5) calc(-1 * var(--mx-sp-5)) 0; padding: 12px var(--mx-sp-5) calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--mx-bg) 0%, transparent), var(--mx-bg) 28%);
+  }
+}
+
+/* ---------- 3. なかまの ふきだし ---------- */
+/* 名前は 書かない(顔で わかる。読み上げには のこす) */
+.mx .mn-say .who small,
+.mx .mn-key-who small {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.mx .mn-say { gap: 10px; align-items: flex-end; }
+.mx .mn-say .who { position: relative; }
+.mx-kids .mn-say p, .mx .mn-say p { font-weight: 500; border-radius: 20px 20px 20px 6px; }
+.mx .mn-say p::before { display: none; }
+/*
+ * スマホでは 顔を 上に のせ、吹き出しを 横いっぱいに(もとの 形)。
+ * 顔を 横に ならべると 吹き出しが せまく なり、文節ごとの 折れない かたまり(bun.tsx)で 行が みじかく 切れる
+ * (12/16 たか「また改行くずれ」。2026-12 にも 同じ ことが あった)
+ */
+@media (max-width: 480px) {
+  .mx .mn-say { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .mx .mn-say .who svg { width: 40px; height: 40px; }
+  .mx-kids .mn-say p { margin: 0; width: 100%; padding: 12px 16px; border-radius: 6px 20px 20px 20px; }
+}
+
+/* ---------- 4. 一覧の 画面 ---------- */
+.mx-hero h1 { font-weight: 700; }
+/*
+ * 見分けの ルール(manabi.css 8.)は そのまま まもる:
+ *   押せる …… ふち + 下に 厚み + › / ▼。のせると 浮き、押すと しずむ
+ *   読むだけ … ふち・影・厚み なし(うすい 面 か 左の 線)
+ * v2 では 押せる カードの 厚みを 4px → 3px、ふちを 2px → 1.5px に うすく する だけ(なくさない)。
+ */
+a.mx-card, a.mx-card.flat { border: 1.5px solid var(--mx-line); box-shadow: 0 3px 0 var(--mx-edge); }
+a.mx-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--mx-edge), 0 12px 24px -16px rgba(30, 34, 70, 0.3); }
+a.mx-card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mx-edge); }
+a.mx-unit-card::after {
+  content: ""; width: 9px; height: 9px; border-radius: 0; background: none;
+  border-right: 2.5px solid var(--mx-ink-3); border-top: 2.5px solid var(--mx-ink-3); transform: rotate(45deg); margin-right: 6px;
+}
+a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotate(45deg); border-color: var(--mx-subj); }
+.mx-unit-card .t { font-weight: 700; }
+.mx-unit-no { font-weight: 700; border-radius: 14px; }
+
+/* 学年の タイル: 学年の 色は 数字だけ。ふちと 厚みは しずかに */
+.mx .gr-pick .gr-tile { border: 1.5px solid var(--mx-line); box-shadow: 0 3px 0 var(--mx-edge); border-radius: 18px; }
+.mx .gr-pick .gr-tile .n { font-weight: 700; }
+.mx .gr-pick .gr-tile .t { font-weight: 700; }
+.mx .gr-pick .gr-tile:hover { border-color: color-mix(in srgb, var(--g) 50%, var(--mx-line)); box-shadow: 0 5px 0 var(--mx-edge), 0 12px 24px -16px var(--g); }
+.mx .gr-pick .gr-tile:active { box-shadow: 0 1px 0 var(--mx-edge); }
+.mx .gr-pick .gr-tile.on { box-shadow: 0 3px 0 var(--g-deep); }
+.mx .gr-ask { font-weight: 700; letter-spacing: 0; }
+
+/* パンくずは 出さない(ヘッダーの「← ひとつ上」と 同じ ことを 言う。構造化データには のこる) */
+.mx .mx-crumb { display: none; }
+/* 学年・教科の 色の 面は のこし、上の 余白を つめる */
+.mx .mx-hero .mx-wrap { padding-top: var(--mx-sp-6); }
+/* 学ぶ 画面は 広い 画面でも 1本の 列(目が 横に 泳がない) */
+.mx main:has(.mn-flow) > .mx-wrap,
+.mx main:has(.mn-flow) .mx-unit-hero > .mx-wrap { max-width: 760px; }
+
+/* 学ぶ ページの ヘッダー: 左上の「×」だけ(HeaderNav が 出しわける)。ロゴは 出さない */
+.mx:has(.mx-hnav-lesson) .mx-header .mx-logo { display: none; }
+.mx:has(.mx-hnav-lesson) .mx-header { background: var(--mx-bg); border-bottom-color: transparent; }
+.mx .mx-close {
+  width: 44px; height: 44px; margin-left: -10px; border-radius: 12px; display: grid; place-items: center;
+  color: var(--mx-ink-3); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background var(--mx-dur-2), color var(--mx-dur-2);
+}
+.mx .mx-close:hover { background: var(--mx-sunken); color: var(--mx-ink); }
+.mx .mx-close:active { transform: scale(0.92); }
+.mx:has(.mx-hnav-lesson) .mx-header .mx-wrap { height: 52px; }
+.mx:has(.mx-hnav-lesson) { --mx-header-h: 54px; }
+.mx main:has(.mn-flow) .mx-unit-hero .mx-wrap { padding-top: 0; }
+
+/*
+ * 12/16 たか「スクロールは下に進むのに、ページは右に進む。上のインジケーターが固定されていないから わけが わからなくなる」
+ * → 進みぐあいの バーを ヘッダーの 行(× の となり)に 固定する(学習アプリの 型: × と バーが 1行)。
+ *   単元の 題は 見出しとして 読み上げに のこし、画面には 出さない(どの 単元かは もくじで えらんで 来て いる)。
+ */
+.mx main:has(.mn-flow) .mx-unit-hero h1,
+.mx main:has(.mn-flow) .mx-unit-hero p {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.mx main:has(.mn-flow) .mx-unit-hero .mx-wrap { padding: 0; }
+.mx:has(.mx-hnav-lesson) .mn-flow > .mn-trail {
+  position: sticky; top: 0; z-index: 31;
+  height: 52px; margin: -52px 0 var(--mx-sp-4) 44px;
+  display: flex; align-items: center;
+  pointer-events: none;
+}
+.mx:has(.mx-hnav-lesson) .mn-flow > .mn-trail ol { flex: 1; }
+.mx:has(.mx-hnav-lesson) .mn-flow > .mn-trail button { pointer-events: auto; }
+.mx:has(.mx-hnav-lesson) .mn-flow,
+.mx:has(.mx-hnav-lesson) .mn-steps,
+.mx:has(.mx-hnav-lesson) .mn-step-part { scroll-margin-top: 64px; }
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) { padding-top: 0; }
+/* いまの こまは、ステップ・もんだいの 進みぐあい(--sub)の ぶんだけ ぬる。ステップの 点は 読み上げ用に のこし、画面には 出さない */
+.mx:has(.mx-hnav-lesson) .mn-flow > .mn-trail li.cur button i {
+  background: linear-gradient(to right, var(--mx-subj) calc(var(--sub, 1) * 100%), color-mix(in srgb, var(--mx-subj) 18%, var(--mx-line)) 0);
+}
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-steps-bar {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0;
+}
+/* れんしゅうの ばんごうと「7もん ちゅう 0もん せいかい」も 上の バーが 見せるので、読み上げだけ */
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-q-bar:not(.mn-step-checks-bar),
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-score:not(.all) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0;
+}
+/* ステップの たしかめ(4〜5もん)の ばんごうは 小さな 点に */
+.mx .mn-step-checks-bar button { width: 24px; height: 32px; }
+.mx .mn-step-checks-bar button span,
+.mx .mn-step-checks-bar .mn-q-dot > span,
+.mx .mn-step-checks-bar li.cur button span,
+.mx .mn-step-checks-bar li.cur .mn-q-dot > span,
+.mx .mn-step-checks-bar li.done button span,
+.mx .mn-step-checks-bar li.done .mn-q-dot > span {
+  width: 8px; height: 8px; border: 0; border-radius: 4px; font-size: 0; color: transparent; background: var(--mx-line); transform: none; box-shadow: none;
+  transition: width var(--mx-dur-3) var(--mx-ease-out), background var(--mx-dur-2);
+}
+.mx .mn-step-checks-bar li.done button span, .mx .mn-step-checks-bar li.done .mn-q-dot > span { background: var(--mx-good); }
+.mx .mn-step-checks-bar li.cur button span, .mx .mn-step-checks-bar li.cur .mn-q-dot > span { width: 20px; background: var(--mx-subj); }
+.mx .mn-step-checks-bar li.cur button { width: 36px; }
+
+/* えらぶ 問題: 長い えらびが ある ときは、ぜんぶ 同じ 幅・左よせの 1列(学習アプリの 型)。2行に なるので ピルに しない */
+.mx .mn-choices.list { flex-direction: column; align-items: stretch; }
+.mx .mn-choices.list .mn-choice {
+  width: 100%; justify-content: flex-start; text-align: left; border-radius: 16px;
+  min-height: 56px; padding: 10px 18px; line-height: 1.5;
+}
+.mx .mn-choice { font-weight: 700; }
+/* 押し方の 説明(「えの なかを タッチ」「キーボードの すうじでも えらべるよ」)は 出さない。問題文が「〜を タッチしよう」と 言う */
+.mx .mn-tap-cap, .mx .mn-kbd { display: none; }
+
+/*
+ * 12/16 たか「つぎへ・もどるは ずっと 一番下に 出して、ぜんぶ 終わると つぎへが 有効に なる UI に。
+ *   いまは 位置や 大きさが ブレて、どんどん 押すとき やりづらい。終わったかも、スクロールしないと わからない」
+ * → 学ぶ ページの「もどる」「つぎへ」は、どの 画面でも 画面の 下に 固定(同じ 位置・同じ 大きさ)。
+ *   まだ = 灰色(押すと 1回だけ 声を かける)、できた = 教科の 色。さいしょの 画面の「もどる」も 灰色で 出して おく。
+ */
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+  margin: 0; padding: 12px max(var(--mx-sp-5), calc((100% - 760px) / 2 + var(--mx-sp-5))) calc(12px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--mx-bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--mx-line-soft);
+}
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) { padding-bottom: 104px; }
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager-nudge {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 26;
+  width: min(calc(100% - 32px), 720px); margin: 0;
+}
+.mx .mn-pager-next.wait { --b: var(--mx-sunken); --b-deep: var(--mx-line); --b-ink: var(--mx-ink-3); }
+.mx .mn-pager-next.wait svg { opacity: 0.6; }
+.mx .mn-pager-back:disabled { opacity: 0.4; pointer-events: none; }
+.mx .mn-pager-next { width: auto; }
+.mx:has(.mx-hnav-lesson) .mx-header .mx-wrap { max-width: 760px; }
+
+/*
+ * 12/16 たか「つぎへ・もどるは よく使う ボタン。矢印を ふつうの 文字の 矢印に しないで デザインした方が いい。文字も」
+ * → つぎへ: 文字は 太めで 少し 大きく、右に まるい バッジ + 太い 山形(›)。押せる ときは バッジが 白、まだは 灰。
+ *   もどる: 山形(‹)だけの 四角い ボタン。どちらも 同じ 山形の 形(角を まるめた 太線)。
+ */
+.mx .mn-pager-next svg { display: none; }
+.mx .mn-pager-next {
+  gap: 12px; font-size: 19px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 0 10px 0 28px; justify-content: center; position: relative;
+}
+.mx .mn-pager-next::after {
+  content: ""; flex: none; width: 36px; height: 36px; border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.22);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 5.5 16 12l-6.5 6.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 22px 22px; background-position: center; background-repeat: no-repeat;
+  position: absolute; right: 10px;
+  transition: transform var(--mx-dur-2) var(--mx-ease-spring);
+}
+.mx .mn-pager-next.ready:hover::after { transform: translateX(3px); }
+.mx .mn-pager-next.wait::after {
+  background-color: rgba(30, 34, 70, 0.06);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 5.5 16 12l-6.5 6.5' fill='none' stroke='%238a8ea8' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.mx .mn-pager-back::before {
+  width: 24px; height: 24px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 5.5 8 12l6.5 6.5' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 5.5 8 12l6.5 6.5' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/*
+ * 12/16 たか「つぎへ、目立ち過ぎ。インジケーターとのバランスが悪い」
+ * → 高さ 48px・文字 17px・厚み 3px。光る影と 脈打つ うごきを やめる。バッジも 小さく。下の 帯は 線だけで しずかに。
+ */
+.mx .mn-pager-next, .mx .mn-pager-back { min-height: 48px; border-radius: 14px; }
+.mx .mn-pager-back { width: 48px; }
+.mx .mn-pager-next {
+  font-size: 17px; letter-spacing: 0.04em; padding: 0 8px 0 24px;
+  box-shadow: inset 0 -3px 0 var(--b-deep);
+}
+.mx .mn-pager-next.ready { animation: none; }
+.mx .mn-pager-next::after { width: 30px; height: 30px; border-radius: 10px; background-size: 18px 18px; right: 9px; }
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) { padding-bottom: 92px; }
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager-nudge { bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/*
+ * 12/16 たか「一番下まで行った時の おうちのかたへ と フッターの 整合性が 取れていない」
+ * → 学ぶ ページの 下は、地の 色の まま 細い 線で 区切る 2だん(おうちのかた・先生へ → 小さな フッター)。
+ *   濃い 帯の フッターは 出さない。下に 固定した「つぎへ」の ぶん あけて おく。
+ */
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) { padding-bottom: var(--mx-sp-5); }
+.mx:has(.mx-hnav-lesson) main .mx-adult-zone {
+  margin-top: var(--mx-sp-6); padding: var(--mx-sp-3) 0; background: none; border-radius: 0;
+  border-top: 1px solid var(--mx-line-soft);
+}
+.mx:has(.mx-hnav-lesson) main .mx-adult-zone[open] { padding-bottom: var(--mx-sp-4); }
+.mx:has(.mx-hnav-lesson) .mx-footer {
+  margin-top: 0; background: none; color: var(--mx-ink-3); font-size: 12px; line-height: 1.8;
+  padding: var(--mx-sp-4) 0 calc(96px + env(safe-area-inset-bottom));
+}
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap { max-width: 760px; border-top: 1px solid var(--mx-line-soft); padding-top: var(--mx-sp-4); }
+.mx:has(.mx-hnav-lesson) .mx-footer strong { font-size: 13px; color: var(--mx-ink-2); margin-bottom: 2px; }
+.mx:has(.mx-hnav-lesson) .mx-footer a { color: var(--mx-ink-2); }
+/* 学ぶ ページの フッターは「架空の まち」の 1文と リンクだけ(はらっぱの 説明は ホーム・一覧・about に ある) */
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > strong,
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > span:nth-of-type(1) { display: none; }
+/* 12/16 たか「出しとくのは くわしく まで。くわしく を 押したら リンクが 出れば いい」 */
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > span:nth-of-type(3) { display: none; }
