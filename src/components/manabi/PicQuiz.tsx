@@ -53,7 +53,7 @@ export default function PicQuiz({ img, w, h, alt, spots }: { img: string; w: num
         ))}
       </div>
       </div>
-      <p className="pq-tip">{bun("えの なかの へやの なまえを タッチしよう。")}</p>
+      <p className="pq-tip">{bun("えの なかの へやの なまえを タッチしよう。えは よこに うごかせるよ。")}</p>
       <div className="pq-box" aria-live="polite">
         {s ? (
           <>
