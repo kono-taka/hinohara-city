@@ -14,6 +14,7 @@ import "./steps.css";
 import "./flow.css";
 import "./cursor.css";
 import "./ima.css";
+import "./note.css";
 
 /*
  * まなびのはらっぱ は、市サイト(hinohara.city)の中にある独自の専門サイト。

@@ -1,0 +1,140 @@
+/*
+ * まなび 見た目 v3 試作「ノート」(12/17 たか)
+ * 「ふつうの ノートは 白黒。勉強ノートみたいに、基本は白黒モノトーン。
+ *   でも子ども向けだし視認性も大事だから、柄や動きはリッチに。挿絵とキャラは色つき」
+ * 「道(進みぐあい)は色を残してよいが、原色ではない感じに」
+ *
+ * 部品は変えず、色の変数を 墨(すみ)に まとめて 置きかえる 1枚の層。layout.tsx で いちばん 後に 読む。
+ * - 色が つくのは: 挿絵・キャラ・写真、道の 進みぐあい(--mx-tint、くすんだ 教科色)、正誤の しるし(おちついた 緑・朱)
+ * - 柄: 紙は 方眼の 点、帯は 方眼、たいせつは 蛍光ペンの 線
+ */
+
+:root .mx {
+  --nt-ink: #24262c;
+  --nt-ink-2: #5d5f66;
+  --nt-paper: #fcfbf8;
+  --nt-rule: #e7e4dc;
+  --nt-dot: #dcd8cf;
+  --nt-marker: #f6e38c;
+
+  --mx-ink: var(--nt-ink);
+  --mx-bg: var(--nt-paper);
+  --mx-sunken: #f2f0eb;
+  --mx-line: #dedad1;
+  --mx-sun: var(--nt-marker);
+  --mx-sun-deep: #d9c25e;
+  --mx-good: #3d8a68;
+  --mx-good-soft: #e7f1ec;
+  --mx-retry: #bf6748;
+  --mx-retry-soft: #f6ebe5;
+  background-color: var(--nt-paper);
+  /* 方眼ノートの 点(うすく。文の じゃまに ならない 濃さ) */
+  background-image: radial-gradient(circle, var(--nt-dot) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+
+/* 教科の 色は ぜんぶ 墨に。教科の 見分けは 名前・アイコン・挿絵で。
+   くすんだ 教科色(--mx-tint)は 道の 進みぐあいと アイコンの 台だけに 使う */
+:root .mx, :root .mx * {
+  --mx-subj: var(--nt-ink);
+  --mx-subj-deep: #0f1013;
+  --mx-subj-soft: #efede8;
+  --g: var(--nt-ink);
+  --g-deep: #0f1013;
+}
+:root .mx { --mx-tint: #6f7f9e; --mx-tint-soft: #e6e9ef; }
+:root .mx .mx-s-sansu, :root .mx [class*="gr-5"] { --mx-tint: #6c82ad; --mx-tint-soft: #e4e9f2; }
+:root .mx .mx-s-kokugo, :root .mx .gr-1 { --mx-tint: #c07a6c; --mx-tint-soft: #f4e7e3; }
+:root .mx .mx-s-seikatsu, :root .mx .gr-4 { --mx-tint: #6a9e90; --mx-tint-soft: #e3efeb; }
+:root .mx .mx-s-ongaku, :root .mx .gr-6 { --mx-tint: #8f84b0; --mx-tint-soft: #ebe8f2; }
+:root .mx .mx-s-zuko, :root .mx .gr-2 { --mx-tint: #c39556; --mx-tint-soft: #f4ece0; }
+:root .mx .mx-s-taiiku, :root .mx .gr-3 { --mx-tint: #78996a; --mx-tint-soft: #e7eee3; }
+:root .mx .mx-s-doutoku { --mx-tint: #b98297; --mx-tint-soft: #f2e7eb; }
+:root .mx .mx-s-shakai { --mx-tint: #5e8792; --mx-tint-soft: #e1ebee; }
+:root .mx .mx-s-rika { --mx-tint: #8b9b5f; --mx-tint-soft: #ecefe1; }
+:root .mx .mx-s-gaikoku { --mx-tint: #6993ad; --mx-tint-soft: #e3edf3; }
+:root .mx .mx-s-katei { --mx-tint: #c08a6f; --mx-tint-soft: #f4eae4; }
+:root .mx .mx-s-okane { --mx-tint: #b39a5a; --mx-tint-soft: #f2eddf; }
+
+/* ── ヘッダー: 紙の 上の 白い 帯。ロゴは 墨の 四角 ── */
+:root .mx .mx-header { background: rgba(252, 251, 248, 0.88); border-bottom: 1.5px solid var(--nt-ink); }
+:root .mx .mx-logo-mark { background: #fff; box-shadow: none; border: 1.5px solid var(--nt-ink); }
+
+/* ── 帯(ページの 頭): 色の 帯を やめて 方眼の 紙。下に 墨の 線 ── */
+:root .mx .mx-hero, :root .mx .gr-hero {
+  background-color: #fff;
+  background-image:
+    linear-gradient(var(--nt-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nt-rule) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: -1px -1px;
+  color: var(--nt-ink);
+  border-bottom: 1.5px solid var(--nt-ink);
+}
+:root .mx .mx-hero h1, :root .mx .mx-hero p, :root .mx .gr-hero .mx-crumb a { color: var(--nt-ink); }
+:root .mx .mx-hero h1 .n { color: var(--nt-ink); }
+:root .mx .mx-home-hero h1 em { background: linear-gradient(transparent 60%, var(--nt-marker) 60%, var(--nt-marker) 92%, transparent 92%); }
+
+/* 学年の えらび: 白い ます+墨の ふち。いまの 学年は 墨で ぬる */
+:root .mx .gr-hero .gr-tile, :root .mx .gr-tile { background: #fff; border: 1.5px solid var(--nt-ink); box-shadow: 0 3px 0 var(--nt-ink); color: var(--nt-ink); }
+:root .mx .gr-hero .gr-tile .n, :root .mx .gr-tile .n { color: var(--nt-ink); }
+:root .mx .gr-hero .gr-tile.on, :root .mx .gr-tile.on { background: var(--nt-ink); color: #fff; box-shadow: 0 3px 0 #000; }
+:root .mx .gr-hero .gr-tile.on .n, :root .mx .gr-tile.on .n, :root .mx .gr-tile.on .s { color: #fff; }
+
+/* ── 押せる カード: 白+墨の ふち+下の 厚み(見分けの ルールは そのまま、色だけ 墨に) ── */
+:root .mx a.mx-card, :root .mx .mx-subject, :root .mx .mn-resume {
+  background: #fff;
+  border: 1.5px solid var(--nt-ink);
+  box-shadow: 0 3px 0 var(--nt-ink);
+  color: var(--nt-ink);
+}
+:root .mx .mx-subject.main { background: #fff; color: var(--nt-ink); }
+:root .mx .mx-subject.main h3, :root .mx .mx-subject h3 { color: var(--nt-ink); }
+:root .mx .mx-subject .icon { background: var(--mx-tint); box-shadow: none; border: 1.5px solid var(--nt-ink); }
+:root .mx .mx-subject .arrow { background: #fff; color: var(--nt-ink); border: 1.5px solid var(--nt-ink); }
+:root .mx .mx-chip.subj { background: #fff; color: var(--nt-ink); border: 1px solid var(--nt-ink-2); }
+:root .mx .mn-resume small { color: var(--nt-ink-2); }
+
+/* ── ボタン: 主は 墨ぬり、ほかは 白+墨の ふち ── */
+:root .mx .mn-pager-back { background: #fff; border: 1.5px solid var(--nt-ink); }
+
+/* ── たいせつ: 黄色い 面を やめて 蛍光ペンで 引いた 線 ── */
+:root .mx .mn-key { background: #fff; box-shadow: none; border: 1.5px solid var(--nt-ink); }
+:root .mx .mn-key::before { background: var(--nt-ink); color: #fff; }
+:root .mx .mn-key > *:not(:first-child), :root .mx .mn-key p {
+  background: linear-gradient(transparent 58%, var(--nt-marker) 58%, var(--nt-marker) 94%, transparent 94%);
+  display: inline;
+}
+
+/* ── ふきだし: 白い 紙に 墨の 細い ふち ── */
+:root .mx-kids .mn-say p { border: 1.5px solid var(--nt-ink); box-shadow: none; }
+
+/* ── 道(もくじ): 色が 残るのは ここ。くすんだ 教科色で ぬる ── */
+:root .mx .up-path { background: transparent; }
+:root .mx .up-band { background: #fff; color: var(--nt-ink); border: 1.5px solid var(--nt-ink); box-shadow: 0 3px 0 var(--nt-ink); }
+:root .mx .up-bar { background: var(--nt-rule); }
+:root .mx .up-bar i { background: var(--mx-tint); }
+:root .mx .up-curve path, :root .mx .up-line { stroke: var(--nt-rule); background: var(--nt-rule); }
+/* まだの 道は 点線(ノートの 下書き)、できた 道は くすんだ 色の 実線 */
+:root .mx .up-curve path { stroke-dasharray: 2 18; stroke-width: 10; stroke: #cfcac0; }
+:root .mx .up-curve.lit path { stroke: var(--mx-tint); stroke-dasharray: none; stroke-width: 12; }
+:root .mx .up-line { background: repeating-linear-gradient(#cfcac0 0 6px, transparent 6px 20px); }
+:root .mx .up-line.lit { background: var(--mx-tint); }
+:root .mx .up-u.done .up-node.ph, :root .mx .up-u.goal .up-node.ph { box-shadow: 0 0 0 3px var(--mx-tint), 0 10px 22px rgba(40, 40, 40, 0.16); }
+:root .mx .up-u.goal .up-node.ph { animation-name: nt-pulse; }
+@keyframes nt-pulse { 0%, 100% { box-shadow: 0 0 0 3px var(--mx-tint), 0 0 0 9px var(--mx-tint-soft), 0 10px 22px rgba(40, 40, 40, 0.16); } 50% { box-shadow: 0 0 0 3px var(--mx-tint), 0 0 0 15px var(--mx-tint-soft), 0 10px 22px rgba(40, 40, 40, 0.16); } }
+:root .mx .up-badge { background: var(--mx-tint); }
+:root .mx .up-u.done .up-tag { background: var(--mx-tint-soft); border-color: var(--mx-tint); color: var(--nt-ink); }
+:root .mx .up-tag em { background: var(--nt-ink); }
+:root .mx .up-card { background: #fff; color: var(--nt-ink); border: 1.5px solid var(--nt-ink); box-shadow: 0 4px 0 var(--nt-ink); }
+:root .mx .up-card::before { background: #fff; border-left: 1.5px solid var(--nt-ink); border-top: 1.5px solid var(--nt-ink); }
+:root .mx .up-go { background: var(--nt-ink); color: #fff; box-shadow: 0 3px 0 #000; }
+:root .mx .up-all { background: #fff; border: 1.5px dashed var(--nt-ink-2); color: var(--nt-ink); }
+
+/* 進みバー(学ぶ ページの 上)も くすんだ 色 */
+:root .mx .mn-trail li.done, :root .mx .mn-trail li.done *, :root .mx .mn-trail li.cur, :root .mx .mn-trail li.cur * { --mx-subj: var(--mx-tint); --mx-subj-deep: var(--mx-tint); }
+
+/* メニューの ボタン: 黄色を やめて 白+墨の ふち。しらせの 数は 朱 */
+:root .mx .mx-header nav button.mx-menu-btn, :root .mx .mx-header nav a.mx-up { background: #fff; border: 1.5px solid var(--nt-ink); box-shadow: 0 3px 0 var(--nt-ink); color: var(--nt-ink); }
+:root .mx .mx-menu-dot { background: var(--mx-retry); }
