@@ -92,12 +92,6 @@ const jsonLd = {
       closes: "17:15",
     },
   },
-  sameAs: [
-    "https://line.me/R/ti/p/@hinohara_city",
-    "https://www.instagram.com/hinohara_city_official/",
-    "https://x.com/hinohara_city",
-    "https://www.youtube.com/@city_hinohara",
-  ],
 };
 
 export default function RootLayout({

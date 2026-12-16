@@ -2,23 +2,6 @@ import { SITE_ABOUT } from "@/lib/site-about";
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
-      {/* SNSリンク */}
-      <div style={{ background: "#111a17", borderBottom: "1px solid #2a3d38", padding: "10px 20px" }}>
-        <div style={{ maxWidth: 1160, margin: "0 auto", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 11, color: "#6a8a7e", flexShrink: 0 }}>日野原市 公式SNS</span>
-          {[
-            { label: "𝕏（旧Twitter）", href: "https://x.com/hinohara_city" },
-            { label: "Instagram",       href: "https://www.instagram.com/hinohara_city_official/" },
-            { label: "LINE",            href: "https://line.me/R/ti/p/@hinohara_city" },
-            { label: "YouTube",         href: "https://www.youtube.com/@city_hinohara" },
-          ].map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-              style={{ fontSize: 12, color: "#8aaa9e", border: "1px solid #2a3d38", padding: "3px 10px", borderRadius: 2, textDecoration: "none" }}>
-              {s.label}
-            </a>
-          ))}
-        </div>
-      </div>
       <div className="footer-nav">
         <div className="footer-nav-inner">
           <div className="footer-nav-col">

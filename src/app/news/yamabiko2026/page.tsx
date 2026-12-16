@@ -56,7 +56,7 @@ export default function Page() {
             </p>
             <h3 style={{ fontSize: 13, marginTop: 16, marginBottom: 4 }}>荒天時の対応</h3>
             <p>
-              荒天等による中止・変更の場合は、市公式SNS（X・Instagram・LINE公式アカウント）にてお知らせします。
+              荒天等による中止・変更の場合は、このページと市ホームページの「お知らせ」でお知らせします。
             </p>
           </div>
 

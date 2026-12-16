@@ -102,17 +102,6 @@ export default function Sidebar() {
         </div>
       </div>
 
-      {/* SNS */}
-      <div className="sidebar-box">
-        <div className="sidebar-title">公式SNS</div>
-        <div className="sns-links">
-          <a href="https://line.me/R/ti/p/@hinohara_city" target="_blank" rel="noopener noreferrer" className="sns-link line">LINE</a>
-          <a href="https://www.instagram.com/hinohara_city_official/" target="_blank" rel="noopener noreferrer" className="sns-link instagram">Instagram</a>
-          <a href="https://x.com/hinohara_city" target="_blank" rel="noopener noreferrer" className="sns-link twitter">𝕏（旧Twitter）</a>
-          <a href="https://www.youtube.com/@city_hinohara" target="_blank" rel="noopener noreferrer" className="sns-link youtube">YouTube</a>
-        </div>
-      </div>
-
       {/* 関連リンク */}
       <div className="sidebar-box">
         <div className="sidebar-title">関連リンク</div>
