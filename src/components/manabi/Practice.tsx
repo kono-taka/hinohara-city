@@ -480,25 +480,46 @@ export function StepCheck({ ex, n, onDone }: { ex: Exercise; n: number; onDone?:
   );
 }
 
-/** ステップの たしかめを 1もんずつ。できたら「つぎの もんだい」。ぜんぶ できたら onDone */
-export function StepChecks({ exs, n, onDone }: { exs: Exercise[]; n: number; onDone?: () => void }) {
-  const [k, setK] = useState(0);
-  const [ok, setOk] = useState(false);
+/**
+ * ステップの たしかめを 1もんずつ。上に もんだいの 番号の 丸(れんしゅうと 同じ 形)。
+ * すすむ ボタンは 下の「つぎへ」1つだけ(たか 12/16「つぎの もんだいに 気づかないで つぎへ を おしちゃう」):
+ * k を わたすと Steps が「つぎへ」で つぎの もんだいへ すすめる。k が ない(?all=1 など)ときだけ 中に「つぎの もんだい」を 出す。
+ */
+export function StepChecks({ exs, n, k: kOut, onOk, onDone }: { exs: Exercise[]; n: number; /** いまの もんだい(Steps が もつ) */ k?: number; /** いまの もんだいが できた */ onOk?: (k: number) => void; onDone?: () => void }) {
+  const [kIn, setKIn] = useState(0);
+  const [okAt, setOkAt] = useState(-1);
+  const k = kOut ?? kIn;
+  const ok = okAt === k;
   const many = exs.length > 1;
   return (
     <div className="mn-step-checks">
-      {many && <p className="mn-step-checks-n" aria-live="polite">{exs.length}もん ちゅう {k + 1}もんめ</p>}
+      {many && (
+        <div className="mn-q-bar mn-step-checks-bar">
+          <ol>
+            {exs.map((_, i) => {
+              const did = i < k || (i === k && ok);
+              return (
+                <li key={i} className={`${did ? "done" : ""} ${i === k ? "cur" : ""}`}>
+                  <span className="mn-q-dot" aria-hidden="true"><span>{i + 1}</span></span>
+                </li>
+              );
+            })}
+          </ol>
+          <span className="mx-sr" aria-live="polite">{`${exs.length}もんの うち ${k + 1}もんめ`}</span>
+        </div>
+      )}
       <StepCheck
         key={k}
         ex={exs[k]}
         n={n}
         onDone={() => {
-          setOk(true);
+          setOkAt(k);
+          onOk?.(k);
           if (k === exs.length - 1) onDone?.();
         }}
       />
-      {many && ok && k < exs.length - 1 && (
-        <button type="button" className="mx-btn sun mn-step-checks-next" onClick={() => { setK(k + 1); setOk(false); }}>
+      {kOut === undefined && many && ok && k < exs.length - 1 && (
+        <button type="button" className="mx-btn sun mn-step-checks-next" onClick={() => setKIn(k + 1)}>
           つぎの もんだい
         </button>
       )}

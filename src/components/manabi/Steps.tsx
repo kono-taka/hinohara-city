@@ -46,6 +46,9 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const n = done.filter(Boolean).length;
   const total = steps.filter((s) => s.check).length;
   const root = useRef<HTMLDivElement>(null);
+  // たしかめの いまの もんだい(ステップごと)と、それが できたか
+  const [chk, setChk] = useState<number[]>(() => steps.map(() => 0));
+  const [chkOk, setChkOk] = useState<number[]>(() => steps.map(() => -1));
 
   const go = useCallback((i: number, scroll = true) => {
     setCur(i);
@@ -78,9 +81,33 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const more = open[cur] < unitsOf(steps[cur]);
   const lastPart = open[cur] - 1;
   const last = cur === steps.length - 1;
-  const ready = more ? !steps[cur].wait?.[lastPart] || sig.has(`${cur}-${lastPart}`) : done[cur] || !steps[cur].check;
+  // たしかめの とちゅう(まだ つぎの もんだいが ある): 「つぎへ」は つぎの もんだいへ。中に べつの ボタンは 出さない
+  const nChecks = steps[cur].check ? 1 + (steps[cur].more?.length ?? 0) : 0;
+  const inChecks = !more && !done[cur] && chk[cur] < nChecks - 1;
+  const chkReady = chkOk[cur] === chk[cur];
+  const ready = more ? !steps[cur].wait?.[lastPart] || sig.has(`${cur}-${lastPart}`) : inChecks ? chkReady : done[cur] || !steps[cur].check;
   // うごかす 図を おわりまで 見ずに「つぎへ」を おした ときは、1回だけ 声を かける(2回目は すすむ)
   const [nudge, setNudge] = useState<string | null>(null);
+  const nextCheck = () => {
+    const key = `${cur}-q${chk[cur]}`;
+    if (!chkReady && nudge !== key) {
+      setNudge(key);
+      return;
+    }
+    setNudge(null);
+    if (!chkReady) {
+      // 2回目は これまでと 同じく さきへ(できていなくても すすめる)
+      if (!last) go(cur + 1);
+      else if (flow.inFlow) flow.next();
+      else document.getElementById("learn")?.scrollIntoView({ block: "start" });
+      return;
+    }
+    setChk((v) => v.map((x, j) => (j === cur ? x + 1 : x)));
+    requestAnimationFrame(() => {
+      const el = root.current?.querySelector(`#step-${cur + 1} .mn-step-try`);
+      el?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  };
   const reveal = () => {
     const key = `${cur}-${lastPart}`;
     if (!ready && nudge !== key) {
@@ -140,6 +167,8 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
               <StepChecks
                 exs={[s.check, ...(s.more ?? [])]}
                 n={i + 1}
+                k={all ? undefined : chk[i]}
+                onOk={(q) => setChkOk((v) => v.map((x, j) => (j === i ? q : x)))}
                 onDone={() => {
                   setNow((d) => d.map((v, k) => (k === i ? true : v)));
                   if (id) markStep(id, i);
@@ -149,6 +178,9 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
           )}
         </section>
       ))}
+      {!all && inChecks && nudge === `${cur}-q${chk[cur]}` && !chkReady && (
+        <p className="mn-pager-nudge" role="status">{bun("うえの もんだいに こたえて みよう。")}</p>
+      )}
       {!all && nudge === `${cur}-${lastPart}` && !ready && (
         <p className="mn-pager-nudge" role="status">{bun("うえの 図{ず}の ボタンを おして、さいごまで 見{み}て みよう。")}</p>
       )}
@@ -161,7 +193,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
           ) : (
             <span />
           )}
-          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (more ? reveal() : last ? (flow.inFlow ? flow.next() : toAfter()) : go(cur + 1))}>
+          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (more ? reveal() : inChecks ? nextCheck() : last ? (flow.inFlow ? flow.next() : toAfter()) : go(cur + 1))}>
             {last && !more && !flow.inFlow ? after : "つぎへ"}
             <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
