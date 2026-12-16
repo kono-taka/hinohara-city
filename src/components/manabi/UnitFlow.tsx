@@ -14,8 +14,12 @@ import { useShowAll } from "@/lib/manabi/progress";
  */
 export type Stage = { id: string; label: string; node: ReactNode; /** 中に「つぎへ」を 持つ ばめん(ステップ・れんしゅう) */ own?: boolean; /** おしまいの ばめん */ end?: boolean };
 
-type Ctx = { inFlow: boolean; next: () => void; back: () => void; first: boolean };
-const FlowCtx = createContext<Ctx>({ inFlow: false, next: () => {}, back: () => {}, first: true });
+type Ctx = {
+  inFlow: boolean; next: () => void; back: () => void; first: boolean;
+  /** この ばめんの 中の 進みぐあい(0〜1)を 上の バーに しらせる(ステップ・れんしゅう) */
+  setSub: (f: number) => void;
+};
+const FlowCtx = createContext<Ctx>({ inFlow: false, next: () => {}, back: () => {}, first: true, setSub: () => {} });
 export const useFlow = () => useContext(FlowCtx);
 
 const Arrow = () => (
@@ -26,6 +30,8 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
   const all = useShowAll();
   const [cur, setCur] = useState(0);
   const [seen, setSeen] = useState(0);
+  // ばめんの 中の 進みぐあい(上の バーの いまの こまを その ぶんだけ ぬる。12/16 たか「上のインジケーターが固定されてないと わけが わからなくなる」)
+  const [subs, setSubs] = useState<Record<number, number>>({});
   const root = useRef<HTMLDivElement>(null);
   const trail = useRef<HTMLOListElement>(null);
 
@@ -70,7 +76,12 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
     if (ol && li) ol.scrollLeft = Math.max(0, li.offsetLeft - ol.clientWidth / 2 + li.offsetWidth / 2);
   }, [cur]);
 
-  const ctx = useMemo<Ctx>(() => ({ inFlow: !all, next: () => go(cur + 1), back: () => go(cur - 1), first: cur === 0 }), [all, cur, go]);
+  const ctx = useMemo<Ctx>(() => ({ inFlow: !all, next: () => go(cur + 1), back: () => go(cur - 1), first: cur === 0, setSub: () => {} }), [all, cur, go]);
+  // ばめんごとに setSub を むすびつけた ctx
+  const stageCtx = useMemo(
+    () => stages.map((_, i) => ({ ...ctx, setSub: (f: number) => setSubs((s) => (s[i] === f ? s : { ...s, [i]: f })) })),
+    [ctx, stages],
+  );
 
   if (all) {
     return (
@@ -88,7 +99,7 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
         <nav className="mn-trail" aria-label="この たんげんの みち">
           <ol ref={trail}>
             {stages.map((s, i) => (
-              <li key={s.id} className={`${i === cur ? "cur" : ""} ${i < cur || i <= seen ? "seen" : ""}`}>
+              <li key={s.id} className={`${i === cur ? "cur" : ""} ${i < cur || i <= seen ? "seen" : ""}`} style={subs[i] !== undefined ? { ["--sub" as string]: subs[i] } : undefined}>
                 <button type="button" onClick={() => go(i)} aria-current={i === cur ? "step" : undefined} aria-label={`${s.label}${i === cur ? "(いま ここ)" : ""}`}>
                   <i aria-hidden="true" />
                   <span>{s.label}</span>
@@ -99,7 +110,7 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
         </nav>
         {stages.map((s, i) => (
           <div key={s.id} id={s.id} className="mn-stage" hidden={i !== cur}>
-            {s.node}
+            <FlowCtx.Provider value={stageCtx[i]}>{s.node}</FlowCtx.Provider>
           </div>
         ))}
         {!st.own && !st.end && (
@@ -109,7 +120,7 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
                 もどる
               </button>
             ) : (
-              <span />
+              <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>
             )}
             {nextSt && (
               <button type="button" className="mx-btn mn-pager-next ready" onClick={() => go(cur + 1)}>

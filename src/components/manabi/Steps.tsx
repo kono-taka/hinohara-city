@@ -129,6 +129,11 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
     setNow((d) => d.map((v, k) => (k === cur ? true : v)));
     if (id) markStep(id, cur);
   };
+  // 上の バーに いまの ステップを しらせる(1ステップめ = 1/n)
+  const { setSub } = flow;
+  useEffect(() => {
+    setSub((cur + 1) / steps.length);
+  }, [cur, steps.length, setSub]);
   const toAfter = () => document.getElementById("learn")?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
   return (
@@ -195,7 +200,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
               もどる
             </button>
           ) : (
-            <span />
+            <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>
           )}
           <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => {
             if (more) return reveal();
