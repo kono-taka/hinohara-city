@@ -6,7 +6,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
-import { Resume, UnitKey, UnitNo } from "@/components/manabi/Marks";
+import UnitPath from "@/components/manabi/UnitPath";
+import "@/components/manabi/unit-path.css";
+import { plain } from "@/components/manabi/bun";
 import { HASHIRA } from "@/lib/manabi/michi";
 import MichiMap from "@/components/manabi/MichiMap";
 import { TAIKEN_NOTE } from "@/lib/manabi/taiken";
@@ -77,7 +79,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             <h1 className="mx-in">{bun(name)}</h1>
           </div>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
-          {c.units.length > 0 && <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>}
+          {/* 3つの力は 道すじの 地図(MichiMap)なので、入口の ボタンを のこす。教科は 下の みちの「はじめる」1つに まとめた */}
+          {hashira && c.units.length > 0 && <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>}
           {c.key === "gaikoku" && (
             <Link href="/manabi/eigo" className="mx-btn ghost mx-in" style={{ marginTop: 12, marginLeft: 10, ["--i" as string]: 3 }}>えいごで はなそう</Link>
           )}
@@ -92,8 +95,6 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           </div>
         )}
         {c.units.length === 0 && links}
-        <Resume under={`/manabi/${c.slug}`} />
-        {!hashira && <UnitKey course={c.slug} order={c.units.map((x) => x.slug)} />}
         {c.slug === "kokugo1" && (
           <section className="mx-overview">
             <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>ぜんたいを みる</h2>
@@ -114,31 +115,26 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           </section>
         )}
         {hashira && <MichiMap h={hashira} course={c.slug} />}
-        {!hashira && ([1, 2, 3] as const).map((t) => {
-          const list = c.units.filter((u) => u.term === t);
-          if (!list.length) return null;
-          return (
-            <section key={t}>
-              <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>{termName[t]}</h2>
-              <ul className="mx-units">
-                {list.map((u, i) => (
-                  <li key={u.slug} className="mx-in" style={{ ["--i" as string]: i }}>
-                    <Link href={`/manabi/${c.slug}/${u.slug}`} className="mx-card mx-unit-card">
-                      <UnitNo course={c.slug} slug={u.slug} no={u.no} order={c.units.map((x) => x.slug)} />
-                      <span>
-                        <span className="t">{bun(u.title)}</span>
-                        <span className="s">
-                          {u.practice.length > 0 && <span className="mx-chip subj">{u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} {u.practice.length}もん</span>}
-                          {u.game && <span className="mx-chip sun">ゲーム</span>}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+        {!hashira && c.units.length > 0 && (
+          <UnitPath
+            course={c.slug}
+            terms={([1, 2, 3] as const)
+              .map((t) => ({
+                name: termName[t],
+                units: c.units.filter((u) => u.term === t).map((u) => ({
+                  slug: u.slug,
+                  no: u.no,
+                  title: u.title,
+                  label: plain(u.title),
+                  tags: [
+                    ...(u.practice.length > 0 ? [`${u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} ${u.practice.length}もん`] : []),
+                    ...(u.game ? ["ゲーム"] : []),
+                  ],
+                })),
+              }))
+              .filter((t) => t.units.length > 0)}
+          />
+        )}
 
         {c.units.length > 0 && links}
         {!c.extra && (

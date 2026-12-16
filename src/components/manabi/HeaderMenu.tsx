@@ -148,7 +148,7 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
           <h2 className="mx-menu-h">{k(`${g}ねんせい`)}</h2>
           <ul className="mx-menu-list">
             <Item href={nenHref} here={path === nenHref} icon={<Illust name="book" size={36} />} title={k(`${g}ねんせいの べんきょう`)} sub={k("こくご・さんすう など")} />
-            <Item href={`/manabi/chizu/${g}`} here={path === `/manabi/chizu/${g}`} icon={<MapIcon />} title={k(`${g}ねんせいの ちず`)} sub="べんきょうが おわると、まちに いえや おみせが たつよ" />
+            <Item href={`/manabi/chizu/${g}`} here={path === `/manabi/chizu/${g}`} icon={<MapIcon />} title={k(`${g}ねんせいの まち`)} sub="べんきょうが おわると、まちに いえや おみせが たつよ" />
             <Item href={`/manabi/card/${g}`} here={path === `/manabi/card/${g}`} icon={<Illust name="hinopon" size={36} />} title="なかまカード" sub={cardSub && bun(cardSub)} badge={fresh > 0 ? "あたらしい カード!" : undefined} />
             <Item href="/manabi/zukan" here={path === "/manabi/zukan"} icon={<Illust name="flower" size={36} />} title="くさばなと むしの ずかん" sub="みつけた くさばなや むしを あつめよう" />
             <Item href={`/manabi/drill/${g}`} here={path === `/manabi/drill/${g}`} icon={<Illust name="pencil" size={36} />} title="れんしゅう ドリル" sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />

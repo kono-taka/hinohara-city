@@ -447,11 +447,11 @@ function readSeen(): Set<string> | null {
   }
 }
 
-/** 学年の まち(ちずの いちばん 上) */
+/** 学年の まち(/manabi/chizu/[g]) */
 export default function Machi({ grade, areas }: { grade: number; areas: MachiArea[] }) {
   const { units } = useProgress();
   const done = useMemo(() => new Set(areas.flatMap((a) => a.ids.filter((id) => units[id]?.done))), [areas, units]);
-  // あたらしく ふえた もの(まえに ちずを 見た ときに なかった もの)
+  // あたらしく ふえた もの(まえに まちを 見た ときに なかった もの)
   const [fresh, setFresh] = useState<Set<string>>(new Set());
   useEffect(() => {
     if (done.size === 0) return;

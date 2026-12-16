@@ -24,7 +24,7 @@ import { bun } from "./bun";
  */
 type To = { href: string; title: ReactNode };
 
-export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, zukan, map, gift, trouble }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** みぢかな 草花・虫の ずかん(ZUKAN_UNITS) */ zukan?: { href: string; label: ReactNode }; /** 学年の ちず */ map?: string; /** まちに ふえる もの */ gift?: MachiGift; /** はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する) */ trouble?: { who: CharacterId; text: string } }) {
+export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, zukan, map, gift, trouble }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** みぢかな 草花・虫の ずかん(ZUKAN_UNITS) */ zukan?: { href: string; label: ReactNode }; /** 学年の まち(URL は /manabi/chizu/[g]) */ map?: string; /** まちに ふえる もの */ gift?: MachiGift; /** はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する) */ trouble?: { who: CharacterId; text: string } }) {
   const units = useProgress().units;
   const done = !!units[id]?.done;
   const all = useShowAll();
@@ -124,7 +124,7 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
         )}
         {map && (
           <Link className="mx-btn ghost sm" href={showGift && gift ? `${map}#machi` : map}>
-            {showGift && gift ? "まちを みに いく" : "ちずを みる"}
+            {showGift && gift ? "まちを みに いく" : "まちを みる"}
           </Link>
         )}
         {card && gift && (
