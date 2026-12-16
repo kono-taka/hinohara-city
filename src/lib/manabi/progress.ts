@@ -10,7 +10,7 @@ const EVENT = "manabi:shinchoku";
 
 export type UnitRecord = { /** できた ステップ(0はじまり) */ steps?: number[]; /** さいごまで できた とき(ミリ秒) */ done?: number };
 export type Last = { path: string; label: string; at: number };
-export type Store = { units: Record<string, UnitRecord>; last?: Last };
+export type Store = { units: Record<string, UnitRecord>; last?: Last; /** さいごに ひらいた 単元を おえて いる とき(つづきからには しない。「つぎ」を えらぶ 手がかり) */ lastDone?: Last };
 
 const EMPTY: Store = { units: {} };
 
@@ -71,7 +71,20 @@ function subscribe(cb: () => void) {
 /** きろくを 読む。サーバーと さいしょの 描画では 空(あとから 入る) */
 export function useProgress(): Store {
   const s = useSyncExternalStore(subscribe, raw, () => "");
-  return useMemo(() => parse(s), [s]);
+  return useMemo(() => withoutDoneLast(parse(s)), [s]);
+}
+
+/** ページの パス(/manabi/sansu1/kazu-10 や /manabi/bamen/x)から 単元の id(sansu1/kazu-10) */
+export function idOfPath(path: string): string {
+  return path.replace(/[?#].*$/, "").replace(/^\/manabi\//, "").replace(/\/+$/, "");
+}
+
+/**
+ * ゴールまで おえた 単元は「つづきから」に しない(2026-12-16 たか: ゴールから まち・もくじへ 行くと、
+ * つづきからが おえた 単元の 頭を さして いた)。おえたら つぎは もくじの みち・学年ページの「きょうの 1つ」が さす。
+ */
+function withoutDoneLast(s: Store): Store {
+  return s.last && s.units[idOfPath(s.last.path)]?.done ? { ...s, last: undefined, lastDone: s.last } : s;
 }
 
 const noop = () => () => {};

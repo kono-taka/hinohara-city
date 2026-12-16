@@ -26,9 +26,11 @@ export function Resume({ under }: { under?: string | string[] }) {
  * (12/16 子ども役レビュー「きょう なにを やるの?」)。さんすう・こくごを かわりばんこに ならべた 中から えらぶ。
  */
 export function Kyou({ items, under }: { items: { id: string; href: string; label: string; subj: string }[]; under: string[] }) {
-  const { last, units } = useProgress();
+  const { last, lastDone, units } = useProgress();
   if (last && under.some((u) => last.path.startsWith(u + "/"))) return null;
-  const it = items.find((x) => !units[x.id]?.done);
+  // さっき おえた 単元が あれば、同じ 教科の つぎを すすめる(こくごと さんすうを かわりばんこに する のは はじめての とき)
+  const same = lastDone && lastDone.path.split("/")[2];
+  const it = (same && items.find((x) => !units[x.id]?.done && x.id.startsWith(same + "/"))) || items.find((x) => !units[x.id]?.done);
   if (!it) return null;
   return (
     <Link href={it.href} className="mx-card mn-resume mn-kyou">
