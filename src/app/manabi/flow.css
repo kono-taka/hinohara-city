@@ -143,7 +143,7 @@
 }
 
 /* ---- メニュー(HeaderMenu)。右から 出る ひきだし ---- */
-.mx .mx-header nav button.mx-menu-btn { font: inherit; font-size: 15px; font-weight: 900; color: var(--mx-ink); min-height: 44px; display: inline-flex; align-items: center; gap: 6px; background: var(--mx-sun, #ffd84d); border: 2px solid var(--mx-sun-deep, #e0b400); box-shadow: 0 3px 0 var(--mx-sun-deep, #e0b400); padding: 0 16px 0 12px; border-radius: 22px; cursor: var(--mx-cur-pointer, pointer); -webkit-tap-highlight-color: transparent; }
+.mx .mx-header nav button.mx-menu-btn { font: inherit; font-size: 15px; font-weight: 900; color: var(--mx-ink); min-height: 44px; display: inline-flex; align-items: center; gap: 6px; background: var(--mx-sun, #ffd84d); border: 2px solid var(--mx-sun-deep, #e0b400); box-shadow: 0 3px 0 var(--mx-sun-deep, #e0b400); width: 52px; justify-content: center; padding: 0; border-radius: 22px; cursor: var(--mx-cur-pointer, pointer); -webkit-tap-highlight-color: transparent; }
 .mx .mx-header nav button.mx-menu-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mx-sun-deep, #e0b400); }
 html.mx-menu-open { overflow: hidden; }
 .mx dialog.mx-menu { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(380px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; border-radius: 22px 0 0 22px; background: var(--mx-bg, #faf8f4); color: var(--mx-ink); box-shadow: -8px 0 40px rgba(30, 34, 70, 0.18); overflow-y: auto; overscroll-behavior: contain; }

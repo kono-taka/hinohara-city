@@ -12,7 +12,7 @@ import { Illust, type IllustName } from "./Illust";
 import { bun } from "./bun";
 
 /*
- * ヘッダーの「メニュー」(ハンバーガー)。どの ページからでも、同じ 場所で ひらける。
+ * ヘッダーの「メニュー」(ハンバーガー。≡ だけで 字は 書かない。たか 12/16「子どもの 方が リテラシー 高い」)。どの ページからでも、同じ 場所で ひらける。
  * 2026-12 たか「なかまカードは いいけど、どこから 見るのか わかりづらい。メニューに 入れたら」。
  * 中みは「いまの 学年で いける ところ」を 上に、学年を かえる・おうちのかたへ を 下に。
  * なかまカードは あつめた 数を 出して、つづけたく なるように する。
@@ -112,9 +112,8 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
 
   return (
     <>
-      <button type="button" className="mx-up mx-menu-btn" aria-haspopup="dialog" aria-expanded={open} onClick={show}>
-        <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
-        メニュー
+      <button type="button" className="mx-up mx-menu-btn" aria-label="メニュー" aria-haspopup="dialog" aria-expanded={open} onClick={show}>
+        <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
         {fresh > 0 && <i className="mx-menu-dot" aria-label={`あたらしい カードが ${fresh}まい あるよ`}>{fresh}</i>}
       </button>
       {host && createPortal(
