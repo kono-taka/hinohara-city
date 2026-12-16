@@ -82,7 +82,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         title: "ボールを かぞえよう",
         body: [
           { t: "say", who: "harasensei", text: "ボールが いっぱい あるね。あか・あお・きいろ、どの いろが いちばん 多{おお}いかな。いろごとに タッチして かぞえて みよう。" },
-          { t: "photocount", src: "/manabi/photo/ball.webp", w: 1400, h: 1050, alt: "ゆかに あか・あお・きいろの ボールが ころがって いる", compare: true, groups: [
+          { t: "photocount", src: "/manabi/photo/ball.webp", w: 1400, h: 1050, alt: "ゆかに あか・あお・きいろの ボールが ころがって いる", groups: [
             { name: "あかい ボール", unit: "こ", verb: "ある", spots: [{ x: 17.4, y: 34 }, { x: 29.3, y: 49 }, { x: 18.6, y: 71 }, { x: 83.5, y: 68.3 }] },
             { name: "あおい ボール", unit: "こ", verb: "ある", spots: [{ x: 40.9, y: 27.9 }, { x: 86.1, y: 41.9 }, { x: 42.5, y: 64.5 }] },
             { name: "きいろい ボール", unit: "こ", verb: "ある", spots: [{ x: 77.3, y: 22.9 }, { x: 62.5, y: 32 }, { x: 50.9, y: 44.2 }, { x: 68.5, y: 52.5 }, { x: 62.4, y: 77.5 }] },

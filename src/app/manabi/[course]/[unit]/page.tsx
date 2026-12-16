@@ -148,7 +148,7 @@ export default async function UnitPage({ params }: { params: Params }) {
                 return {
                   title: st.title,
                   body: parts.map((p, k) => <Blocks key={k} blocks={p} seen={parts.slice(0, k).flat().flatMap((b) => (b.t === "say" ? [b.who] : []))} />),
-                  wait: parts.map((p) => p.some((b) => b.t === "play" && WAIT_PLAY.has(b.w.k))),
+                  wait: parts.map((p) => p.some((b) => (b.t === "play" && WAIT_PLAY.has(b.w.k)) || b.t === "photocount")),
                   check: st.check,
                   more: st.more,
                 };

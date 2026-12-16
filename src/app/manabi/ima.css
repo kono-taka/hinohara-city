@@ -134,10 +134,15 @@
 .mx .mn-say .who { position: relative; }
 .mx-kids .mn-say p, .mx .mn-say p { font-weight: 500; border-radius: 20px 20px 20px 6px; }
 .mx .mn-say p::before { display: none; }
+/*
+ * スマホでは 顔を 上に のせ、吹き出しを 横いっぱいに(もとの 形)。
+ * 顔を 横に ならべると 吹き出しが せまく なり、文節ごとの 折れない かたまり(bun.tsx)で 行が みじかく 切れる
+ * (12/16 たか「また改行くずれ」。2026-12 にも 同じ ことが あった)
+ */
 @media (max-width: 480px) {
-  .mx .mn-say { flex-direction: row; gap: 8px; }
+  .mx .mn-say { flex-direction: column; align-items: flex-start; gap: 6px; }
   .mx .mn-say .who svg { width: 40px; height: 40px; }
-  .mx-kids .mn-say p { margin: 0; width: auto; flex: 1 1 auto; min-width: 0; padding: 12px 16px; }
+  .mx-kids .mn-say p { margin: 0; width: 100%; padding: 12px 16px; border-radius: 6px 20px 20px 20px; }
 }
 
 /* ---------- 4. 一覧の 画面 ---------- */
@@ -339,3 +344,5 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 /* 学ぶ ページの フッターは「架空の まち」の 1文と リンクだけ(はらっぱの 説明は ホーム・一覧・about に ある) */
 .mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > strong,
 .mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > span:nth-of-type(1) { display: none; }
+/* 12/16 たか「出しとくのは くわしく まで。くわしく を 押したら リンクが 出れば いい」 */
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > span:nth-of-type(3) { display: none; }

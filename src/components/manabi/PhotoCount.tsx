@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useStepPartDone } from "./stepPart";
 import Image from "next/image";
 import TalkIcon from "./TalkIcon";
 import Cheer from "./Cheer";
@@ -31,6 +32,14 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
   };
   const big = groups.reduce((a, x, i) => (x.spots.length > groups[a].spots.length ? i : a), 0);
   const tie = groups.every((x) => x.spots.length === groups[0].spots.length);
+  // 1つの いろを かぞえおえたら、すこし 見せてから つぎの いろへ(中に「つぎへ」を おかない。下の「つぎへ」と ぶつかる。12/16 たか「つぎへが 競合してる?」)
+  useEffect(() => {
+    if (!found) return;
+    const t = window.setTimeout(() => setG((x) => x + 1), 1100);
+    return () => window.clearTimeout(t);
+  }, [found]);
+  // ぜんぶ かぞえて、くらべる ときは 正しく えらべたら おわり → 下の「つぎへ」が 光る
+  useStepPartDone(!counting && (!compare || (tie ? pick !== null : pick === big)));
   return (
     <figure className="pc mx-reveal">
       <div className="pc-pic" style={{ aspectRatio: `${w} / ${h}` }}>
@@ -66,7 +75,6 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
             {found ? (
               <>
                 <p className="pc-a">{bun(`${cur.name}は ${cnt(cur.spots.length, cur.unit)}!`)}</p>
-                <button type="button" className="mx-btn sun pc-next" onClick={() => setG(g + 1)}>{g < groups.length - 1 || compare ? "つぎへ" : "おしまい"}</button>
               </>
             ) : (
               <p className="pc-n">{bun(`いま ${cnt(mine.length, cur.unit)}`)}</p>
@@ -78,9 +86,9 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
               <TalkIcon id="harasensei" face="think" size={44} />
               <span>{bun(groups.length > 2 ? `${groups.map((x) => x.name).join("、")}。どれが いちばん 多{おお}いかな?` : `${groups.map((x) => x.name).join("と ")}、どちらが 多{おお}いかな?`)}</span>
             </p>
-            <div className="pc-choices">
+            <div className={`mn-choices pc-choices${groups.some((x) => x.name.length > 6) ? " list" : ""}`}>
               {groups.map((x, k) => (
-                <button key={k} type="button" className={`mx-btn ghost${pick === k ? " on" : ""}`} onClick={() => setPick(k)}>{x.name}</button>
+                <button key={k} type="button" className={`mn-choice${pick === k ? " picked" : ""}`} onClick={() => setPick(k)}>{x.name}</button>
               ))}
             </div>
             {pick !== null && (pick === big && !tie ? (
