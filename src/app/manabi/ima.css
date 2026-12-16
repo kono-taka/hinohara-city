@@ -38,9 +38,6 @@
 .mx-hero-shape { display: none !important; }
 .mx-hero { border-radius: 0; }
 
-/* カード: 影より 線。押せる カードは 押した ときだけ しずむ */
-.mx-card { box-shadow: none; border: 1.5px solid var(--mx-line-soft); }
-a.mx-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -12px rgba(30, 34, 70, 0.18); }
 
 /* ---------- 2. 学ぶ 画面(集中モード) ---------- */
 /* 単元・ばめん・えいごの ように 1本道(.mn-flow)を 持つ ページ */
@@ -145,12 +142,15 @@ a.mx-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -12px rgba
 
 /* ---------- 4. 一覧の 画面 ---------- */
 .mx-hero h1 { font-weight: 700; }
-/* 押せる カード: 厚みを やめ、細い ふち + 右の ›(一覧の 行の ふつうの 形)。押すと すこし しずむ */
-a.mx-card, a.mx-card.flat { border: 1.5px solid var(--mx-line-soft); box-shadow: none; }
-a.mx-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -16px rgba(30, 34, 70, 0.3); border-color: var(--mx-line); }
-a.mx-card:active { transform: scale(0.985); box-shadow: none; }
-a.mx-subject.main { box-shadow: none; }
-a.mx-subject.main:hover { box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--mx-subj) 60%, transparent); }
+/*
+ * 見分けの ルール(manabi.css 8.)は そのまま まもる:
+ *   押せる …… ふち + 下に 厚み + › / ▼。のせると 浮き、押すと しずむ
+ *   読むだけ … ふち・影・厚み なし(うすい 面 か 左の 線)
+ * v2 では 押せる カードの 厚みを 4px → 3px、ふちを 2px → 1.5px に うすく する だけ(なくさない)。
+ */
+a.mx-card, a.mx-card.flat { border: 1.5px solid var(--mx-line); box-shadow: 0 3px 0 var(--mx-edge); }
+a.mx-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--mx-edge), 0 12px 24px -16px rgba(30, 34, 70, 0.3); }
+a.mx-card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mx-edge); }
 a.mx-unit-card::after {
   content: ""; width: 9px; height: 9px; border-radius: 0; background: none;
   border-right: 2.5px solid var(--mx-ink-3); border-top: 2.5px solid var(--mx-ink-3); transform: rotate(45deg); margin-right: 6px;
@@ -160,11 +160,12 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 .mx-unit-no { font-weight: 700; border-radius: 14px; }
 
 /* 学年の タイル: 学年の 色は 数字だけ。ふちと 厚みは しずかに */
-.mx .gr-pick .gr-tile { border: 1.5px solid var(--mx-line-soft); box-shadow: none; border-radius: 18px; }
+.mx .gr-pick .gr-tile { border: 1.5px solid var(--mx-line); box-shadow: 0 3px 0 var(--mx-edge); border-radius: 18px; }
 .mx .gr-pick .gr-tile .n { font-weight: 700; }
 .mx .gr-pick .gr-tile .t { font-weight: 700; }
-.mx .gr-pick .gr-tile:hover { border-color: color-mix(in srgb, var(--g) 50%, var(--mx-line)); box-shadow: 0 10px 24px -16px var(--g); }
-.mx .gr-pick .gr-tile.on { box-shadow: none; }
+.mx .gr-pick .gr-tile:hover { border-color: color-mix(in srgb, var(--g) 50%, var(--mx-line)); box-shadow: 0 5px 0 var(--mx-edge), 0 12px 24px -16px var(--g); }
+.mx .gr-pick .gr-tile:active { box-shadow: 0 1px 0 var(--mx-edge); }
+.mx .gr-pick .gr-tile.on { box-shadow: 0 3px 0 var(--g-deep); }
 .mx .gr-ask { font-weight: 700; letter-spacing: 0; }
 
 /* パンくずは 出さない(ヘッダーの「← ひとつ上」と 同じ ことを 言う。構造化データには のこる) */
