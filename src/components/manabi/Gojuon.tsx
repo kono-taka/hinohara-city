@@ -11,7 +11,7 @@ import "./gojuon.css";
 /*
  * 50おんひょう。丸あんきに しないで、しくみ・こえ・かたち・ことばで おぼえる。
  * - ひょうの しくみ: 「あいうえお」の だん と「あかさたな」の ぎょう。ぎょうの なまえを おすと、その ぎょうを じゅんに よみあげる
- * - 1もじ: みる(かきじゅん と にている もじ)/ことば(その おとで はじまる ことば)/かく(なぞる)の 3つ。1つの タブに 1つの こと
+ * - 1もじ: みる(かきじゅん)/ことば(その おとで はじまる ことば)/かく(なぞる)の 3つ。1つの タブに 1つの こと
  * - れんしゅう: 絵を 見て、はじめの もじを 3つから えらぶ(思い出す れんしゅう)
  * よみあげは 端末の 声(Web Speech API)を つかい、どこにも 送らない。かきじゅんの 線は KanjiVG(CC BY-SA 3.0)。
  */
@@ -184,20 +184,7 @@ export default function Gojuon() {
           </div>
           <div className="kj-pane" key={`${cur}-${kata}-${tab}`}>
             {tab === "miru" && (
-              <>
-                <KanjiStrokes c={show(cur)} grade="kana" />
-                {lookalike(show(cur)).length > 0 && (
-                  <div className="gj-alike">
-                    <p>かたちが にている もじ。ちがう ところを さがそう。</p>
-                    <div>
-                      <span className="me">{show(cur)}</span>
-                      {lookalike(show(cur)).map((x) => (
-                        <span key={x}>{x}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </>
+              <KanjiStrokes c={show(cur)} grade="kana" />
             )}
             {tab === "kotoba" &&
               (words.length > 0 ? (

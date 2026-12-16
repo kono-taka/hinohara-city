@@ -346,3 +346,9 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 .mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > span:nth-of-type(1) { display: none; }
 /* 12/16 たか「出しとくのは くわしく まで。くわしく を 押したら リンクが 出れば いい」 */
 .mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > span:nth-of-type(3) { display: none; }
+
+/* 学年ページ: 教科まで すぐ とどくように(12/16 たか「教科が でてくるまでが 長い」)。
+   上の帯は うすく、「つづきから/きょうの 1つ」と 教科の 見出しの あいだを つめる */
+.mx main[data-g] .gr-hero .mx-wrap { padding-top: var(--mx-sp-5); padding-bottom: var(--mx-sp-5); }
+.mx main[data-g] .mn-resume + .mx-sec-title,
+.mx main[data-g] > .mx-wrap > .mx-sec-title:first-child { margin-top: var(--mx-sp-6); }

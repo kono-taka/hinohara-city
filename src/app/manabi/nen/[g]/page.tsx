@@ -61,7 +61,6 @@ export default async function GradePage({ params }: { params: Params }) {
       if (c && u) kyou.push({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, label: u.title, subj });
     }
   }
-  const soon = SUBJECTS[g].filter((s) => !open.some((c) => c.key === s.key)).length;
 
   const wordsBlock = (
     <>
@@ -95,13 +94,9 @@ export default async function GradePage({ params }: { params: Params }) {
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{bun(gk(`${g}ねんせい`, g))}</span></nav>
           <h1 className="mx-in"><span className="n">{g}</span>{bun(gk(`${g}ねんせい`, g).replace(/^\d+/, ""))}</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1, marginTop: 8 }}>
-            {open.length === 0
-              ? bun(gk("きょうかは じゅんびちゅう。かんじは もう まなべるよ。", g))
-              : g <= 2
-              ? bun(gk(`${open.length}つの きょうかを まなべるよ。${soon > 0 ? "ほかの きょうかは じゅんびちゅう。" : ""}`, g))
-              : bun(`${open.length}つの教科{きょうか}を学{まな}べるよ。${soon > 0 ? "ほかの教科{きょうか}はじゅんびちゅう。" : ""}`)}
-          </p>
+          {open.length === 0 && (
+            <p className="mx-in" style={{ ["--i" as string]: 1, marginTop: 8 }}>{bun(gk("きょうかは じゅんびちゅう。かんじは もう まなべるよ。", g))}</p>
+          )}
           <GradePicker current={g} compact />
         </div>
       </section>
@@ -109,29 +104,8 @@ export default async function GradePage({ params }: { params: Params }) {
       <div className="mx-wrap">
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
         <Kyou items={kyou} under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
-        {mono && scenes.length > 0 && (
-          <section className="gr-mono mx-kids mx-reveal" id="monogatari">
-            <h2>{mono.title}</h2>
-            <Blocks blocks={mono.intro} />
-            <p className="gr-mono-lead">{bun(mono.lead)}</p>
-            <div className="bm-list">
-              {scenes.map((b) => (
-                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
-                  <span className="ic"><Illust name={b.icon} size={44} /></span>
-                  {/* ひと目で 読める ように、カードは きせつと 題だけ(問いは ばめんの ページで) */}
-                  <span>
-                    <small>{b.kisetsu}</small>
-                    <span className="t">{b.title}</span>
-                    <DoneMark id={`bamen/${b.slug}`} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
         {open.length < 3 && wordsBlock}
         <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうか", g))}</h2>
-        {full && <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "こくごと さんすうは じかんが いちばん おおい きょうか。まいにち すこしずつ すすめよう。" : "国語{こくご}と算数{さんすう}は、時間{じかん}がいちばん多{おお}い教科{きょうか}。毎日{まいにち}少{すこ}しずつ進{すす}めよう。")}</p>}
         <div className="mx-grid subjects">
           {SUBJECTS[g].map((s, i) => {
             const c = open.find((x) => x.key === s.key);
@@ -167,6 +141,26 @@ export default async function GradePage({ params }: { params: Params }) {
           })}
         </div>
 
+        {mono && scenes.length > 0 && (
+          <section className="gr-mono mx-kids mx-reveal" id="monogatari">
+            <h2>{mono.title}</h2>
+            <Blocks blocks={mono.intro} />
+            <p className="gr-mono-lead">{bun(mono.lead)}</p>
+            <div className="bm-list">
+              {scenes.map((b) => (
+                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
+                  <span className="ic"><Illust name={b.icon} size={44} /></span>
+                  {/* ひと目で 読める ように、カードは きせつと 題だけ(問いは ばめんの ページで) */}
+                  <span>
+                    <small>{b.kisetsu}</small>
+                    <span className="t">{b.title}</span>
+                    <DoneMark id={`bamen/${b.slug}`} />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         <>
             <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうかの ほかに", g))}</h2>
             <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>
