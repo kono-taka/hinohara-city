@@ -73,9 +73,9 @@
 .mx .mn-end h2 { margin: 0; font-size: 28px; line-height: 1.3; }
 .mx .mn-end p { margin: 4px 0 0; font-size: 19px; line-height: 1.7; font-weight: 700; }
 .mx .mn-end p a { color: var(--mx-subj-deep); font-weight: 900; }
-.mx .mn-end-next { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 84px; padding: 14px 24px 18px; border-radius: 24px; text-align: left; width: 100%; }
+.mx .mn-end-next { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 10px 20px 12px; border-radius: 16px; text-align: left; width: 100%; }
 .mx .mn-end-next small { font-size: 15px; opacity: 0.92; }
-.mx .mn-end-next .t { font-size: 21px; line-height: 1.4; }
+.mx .mn-end-next .t { font-size: 19px; line-height: 1.4; }
 .mx .mn-end-sub { display: flex; flex-wrap: wrap; gap: 10px; }
 .mx .mx-btn.sm { min-height: 44px; font-size: 16px; }
 
@@ -203,19 +203,13 @@ html.mx-menu-open { overflow: hidden; }
 .mx .mn-steps-bar button:disabled span { opacity: 0.4; }
 
 /* もくじの すすみぐあい: ばんごうの 丸が しるしに なる(ちずの 丸と 同じ 色と ことば)。ラベルの 列には 出さない */
-.mx .mx-unit-no { position: relative; }
-.mx .mx-unit-no em { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); font-style: normal; font-size: 12px; font-weight: 900; line-height: 1; padding: 3px 7px; border-radius: 8px; background: var(--mx-ink); color: #fff; white-space: nowrap; letter-spacing: 0.04em; }
-.mx .mx-unit-no.st-done { background: var(--mx-good); color: #fff; }
-.mx .mx-unit-no.st-done em { background: var(--mx-good); box-shadow: 0 0 0 2px #fff; }
-.mx .mx-unit-no.st-now { background: #ffd43b; color: var(--mx-ink); box-shadow: inset 0 0 0 2px #e0a800; }
-.mx .mx-unit-no.st-next { background: var(--mx-subj-soft); color: var(--mx-subj-deep); box-shadow: inset 0 0 0 3px var(--mx-subj); }
-.mx .mx-unit-no.st-next em { background: var(--mx-subj-deep); }
-a.mx-unit-card:hover .mx-unit-no.st-done { background: var(--mx-good); color: #fff; }
-.mx .mn-unit-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--mx-sp-5) 0 0; padding: 0; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
-.mx .mn-unit-key li { display: inline-flex; align-items: center; gap: 6px; }
-.mx .mn-unit-key i { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; background: var(--mx-subj-soft); }
-.mx .mn-unit-key i.st-done { background: var(--mx-good); color: #fff; }
-.mx .mn-unit-key i.st-now { background: #ffd43b; box-shadow: inset 0 0 0 2px #e0a800; }
-.mx .mn-unit-key i.st-next { box-shadow: inset 0 0 0 3px var(--mx-subj); }
 /* 単元カードの 中みの ラベルは うすい色。こい色は すすみぐあいの しるし(ばんごうの 丸)だけに のこす */
 .mx .mx-unit-card .mx-chip.sun { background: #fff4c7; color: #6b5200; }
+/* 学年ページの 教科カードの すすみぐあい(SubjBar)・ばめんの できた(DoneMark) */
+.mx .mn-subj-bar { display: grid; gap: 4px; margin-top: 10px; max-width: 220px; }
+.mx .mn-subj-bar .bar { height: 10px; border-radius: 5px; background: rgba(0, 0, 0, 0.1); overflow: hidden; }
+.mx .mn-subj-bar .bar i { display: block; height: 100%; border-radius: 5px; background: var(--mx-subj); }
+.mx .mx-subject.main .mn-subj-bar .bar { background: rgba(255, 255, 255, 0.3); }
+.mx .mx-subject.main .mn-subj-bar .bar i { background: #fff; }
+.mx .mn-subj-bar .n { font-size: 14px; font-weight: 900; }
+.mx .mn-done-mark { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: var(--mx-good); color: #fff; }

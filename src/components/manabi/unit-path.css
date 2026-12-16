@@ -1,0 +1,81 @@
+/* 教科の もくじの みち(UnitPath.tsx) */
+.mx .up { margin-top: var(--mx-sp-5); }
+.mx .up-sum { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--mx-sp-5); font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .up-sum b { font-size: 20px; color: var(--mx-ink); }
+.mx .up-bar { flex: 1; max-width: 260px; height: 12px; border-radius: 6px; background: #e6e2da; overflow: hidden; }
+.mx .up-bar i { display: block; height: 100%; border-radius: 6px; background: var(--mx-subj); transition: width var(--mx-dur-3) var(--mx-ease-out, ease-out); }
+
+.mx .up-term + .up-term { margin-top: var(--mx-sp-6, 40px); }
+.mx .up-band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: var(--mx-r-m); background: var(--mx-subj); color: #fff; box-shadow: 0 4px 0 var(--mx-subj-deep); }
+.mx .up-band h2 { font-size: 22px; color: #fff; margin: 0; }
+.mx .up-band span { font-size: 14px; font-weight: 700; white-space: nowrap; opacity: 0.95; }
+
+.mx .up-path { list-style: none; margin: 0; padding: 8px 0 0; }
+.mx .up-u { position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 0 6px; min-height: 124px; box-sizing: border-box; }
+.mx .up-u:first-child { padding-top: 16px; }
+.mx .up-u:first-child .up-line { top: 52px; }
+
+/* 道の 線: まえの 丸から この 丸へ(上の まがり) + この 丸から 下へ(まっすぐ) */
+.mx .up-curve { position: absolute; top: 0; left: calc(50% - 100px); overflow: visible; }
+.mx .up-curve path { fill: none; stroke: #e2ded5; stroke-width: 12; stroke-linecap: round; }
+.mx .up-curve.lit path { stroke: var(--mx-subj); }
+.mx .up-line { position: absolute; top: 76px; bottom: 0; left: calc(50% + var(--off) - 6px); width: 12px; background: #e2ded5; border-radius: 6px; }
+.mx .up-line.lit { background: var(--mx-subj); }
+
+/* 丸 */
+.mx .up-node { position: relative; z-index: 1; transform: translateX(var(--off)); width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; background: #ece9e2; color: #8b867c; box-shadow: 0 6px 0 #d3cec4; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .up-node:active { transform: translateX(var(--off)) translateY(4px); box-shadow: 0 2px 0 #d3cec4; }
+.mx .up-u.done .up-node { background: var(--mx-subj); color: #fff; box-shadow: 0 6px 0 var(--mx-subj-deep); }
+.mx .up-u.goal .up-node { width: 84px; height: 84px; font-size: 30px; background: var(--mx-subj); color: #fff; box-shadow: 0 6px 0 var(--mx-subj-deep), 0 0 0 8px var(--mx-subj-soft); animation: up-pulse 1.8s ease-in-out infinite; }
+.mx .up-u.goal .up-line { top: 82px; }
+.mx .up-u.goal:first-child .up-line { top: 58px; }
+@keyframes up-pulse { 0%, 100% { box-shadow: 0 6px 0 var(--mx-subj-deep), 0 0 0 8px var(--mx-subj-soft); } 50% { box-shadow: 0 6px 0 var(--mx-subj-deep), 0 0 0 14px var(--mx-subj-soft); } }
+@media (prefers-reduced-motion: reduce) { .mx .up-u.goal .up-node { animation: none; } }
+
+/* 名前の ふだ: 丸の よこに ならべ、しっぽで その 丸を さす(丸の 下に 置くと、つぎの 丸との あいだの 文に 見える) */
+.mx .up-tag { position: absolute; z-index: 1; top: 76px; transform: translateY(-50%); width: max-content; padding: 8px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--mx-line); color: var(--mx-ink-2); font-size: 16px; font-weight: 700; line-height: 1.45; text-decoration: none; display: grid; gap: 2px; }
+.mx .up-tag.r { left: calc(50% + var(--off) + 50px); max-width: calc(50% - var(--off) - 54px); justify-items: start; text-align: left; }
+.mx .up-tag.l { right: calc(50% - var(--off) + 50px); max-width: calc(50% + var(--off) - 54px); justify-items: start; text-align: left; }
+.mx .up-tag::before { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; background: inherit; border: inherit; border-width: 0 0 2px 2px; transform: translateY(-50%) rotate(45deg); }
+.mx .up-tag.r::before { left: -8px; }
+.mx .up-tag.l::before { right: -8px; border-width: 2px 2px 0 0; }
+.mx .up-u:first-child .up-tag { top: 52px; }
+.mx .up-u.done .up-tag { background: var(--mx-subj-soft); border-color: var(--mx-subj); color: var(--mx-subj-deep); }
+.mx .up-tag em { font-style: normal; font-size: 13px; line-height: 1; padding: 3px 8px; border-radius: 8px; background: var(--mx-subj); color: #fff; }
+
+/* つぎに やる 単元の カード(Speak の スタート) */
+.mx .up-card { position: relative; z-index: 1; margin-top: 16px; width: min(100%, 340px); box-sizing: border-box; padding: 16px 18px 18px; border-radius: var(--mx-r-l); background: var(--mx-subj); color: #fff; box-shadow: 0 6px 0 var(--mx-subj-deep); display: grid; gap: 6px; text-align: center; }
+.mx .up-card::before { content: ""; position: absolute; top: -9px; left: calc(50% + var(--off) - 10px); width: 20px; height: 20px; background: var(--mx-subj); transform: rotate(45deg); border-radius: 4px; }
+.mx .up-card small { font-size: 14px; font-weight: 700; opacity: 0.95; }
+.mx .up-card .t { font-size: 20px; font-weight: 700; line-height: 1.45; }
+.mx .up-card .tags { font-size: 15px; font-weight: 700; opacity: 0.95; }
+.mx .up-go { margin-top: 6px; min-height: 52px; display: grid; place-items: center; border-radius: 26px; background: #fff; color: var(--mx-subj-deep); font-size: 19px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18); }
+.mx .up-go:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18); }
+
+.mx .up-all { margin: var(--mx-sp-5) auto 0; max-width: 340px; padding: 14px 18px; border-radius: var(--mx-r-m); background: var(--mx-subj-soft); color: var(--mx-subj-deep); font-weight: 700; text-align: center; }
+.mx .up-note { margin-top: var(--mx-sp-5); font-size: 14px; color: var(--mx-ink-2); }
+
+/* みちの 地面 */
+.mx .up-path { background: #f3f7ec; border-radius: 0 0 var(--mx-r-l) var(--mx-r-l); padding-bottom: 20px; margin-top: -4px; }
+.mx .up-curve path { stroke: #e6dcc6; }
+.mx .up-line { background: #e6dcc6; }
+
+/* 写真の 丸: 下の かたい 厚み(ボタンの 立体)は 写真に 合わないので、白い ふちと やわらかい 影に する。
+ * まだは うすい はい色、できたら 色が つき、教科の 色の 輪(しるしは 右上の バッジ) */
+.mx .up-node.ph { background: #fff; border: 4px solid #fff; box-sizing: border-box; box-shadow: 0 0 0 2px #e2ddd2, 0 8px 18px rgba(60, 50, 30, 0.16); }
+.mx .up-node.ph .up-photo { border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(0.85); opacity: 0.5; }
+.mx .up-u.done .up-node.ph, .mx .up-u.goal .up-node.ph { box-shadow: 0 0 0 3px var(--mx-subj), 0 10px 22px rgba(40, 50, 120, 0.22); }
+.mx .up-u.goal .up-node.ph { animation: up-pulse-ph 1.8s ease-in-out infinite; }
+@keyframes up-pulse-ph { 0%, 100% { box-shadow: 0 0 0 3px var(--mx-subj), 0 0 0 9px var(--mx-subj-soft), 0 10px 22px rgba(40, 50, 120, 0.22); } 50% { box-shadow: 0 0 0 3px var(--mx-subj), 0 0 0 15px var(--mx-subj-soft), 0 10px 22px rgba(40, 50, 120, 0.22); } }
+@media (prefers-reduced-motion: reduce) { .mx .up-u.goal .up-node.ph { animation: none; } }
+.mx .up-u.done .up-photo, .mx .up-u.goal .up-photo { filter: none; opacity: 1; }
+.mx .up-node.ph:active { transform: translateX(var(--off)) scale(0.96); box-shadow: 0 0 0 2px #e2ddd2, 0 3px 8px rgba(60, 50, 30, 0.16); }
+.mx .up-badge { position: absolute; z-index: 1; top: -6px; right: -8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mx-subj); color: #fff; box-shadow: 0 0 0 3px #fff; font-size: 15px; font-weight: 700; }
+.mx .up-badge.no { background: #fff; color: #8b867c; box-shadow: 0 0 0 2px #d3cec4; }
+.mx .up-node.ph:active { box-shadow: 0 0 0 4px #fff, 0 2px 0 4px #d3cec4; }
+
+/* ゴールから もどって きた ときの、いま おえた 丸 */
+.mx .up-u.just .up-node { animation: up-just 900ms var(--mx-ease-spring) 200ms both; }
+.mx .up-u.just .up-badge { animation: mx-pop-in 600ms var(--mx-ease-spring) 700ms both; }
+@keyframes up-just { 0% { transform: translateX(var(--off)) scale(0.8); } 55% { transform: translateX(var(--off)) scale(1.12); } 100% { transform: translateX(var(--off)) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mx .up-u.just .up-node, .mx .up-u.just .up-badge { animation: none; } }

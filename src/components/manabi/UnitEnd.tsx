@@ -4,13 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
 import type { CharacterId } from "@/lib/hinopon/art";
-import { DISTRICTS, PIECE_NAME, pieceOf, type MachiGift } from "@/lib/manabi/machi";
-import { cardAt } from "@/lib/manabi/nakama-card";
+import type { UnitCardData } from "@/lib/manabi/unit-card";
 import { markDone, setLast, useProgress, useShowAll } from "@/lib/manabi/progress";
 import Burst from "./Burst";
 import { CheerAnim } from "./Cheer";
-import { MachiPiece } from "./Machi";
-import NakamaCard from "./NakamaCard";
+import UnitCard from "./UnitCard";
 import { bun } from "./bun";
 
 /*
@@ -18,13 +16,13 @@ import { bun } from "./bun";
  * - れんしゅうが ぜんぶ できて いたら、なかま(ランダム)が 大きく よろこぶ(ごほうびの 山は ここに 1つ)
  * - まだなら、せめずに「つづきは また こんどでも いいよ」と 言い、れんしゅうへ もどれる
  * - 大きな「つぎの たんげんへ」。まえ・もくじは 小さく
- * - できたら、学年の まちに ふえた もの(gift)を 見せて、まちへ さそう(Machi.tsx)
+ * - できたら、その 単元の カード(写真と なかまの ひとこと、UnitCard)を 1まい わたす
  * ひらいた 単元は「つづきから」の ために 端末に おぼえて おく。
  * れんしゅうの ない 単元・ばめんは、おしまいまで 来たら「できた」に する。
  */
 type To = { href: string; title: ReactNode };
 
-export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, zukan, map, gift, trouble }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** みぢかな 草花・虫の ずかん(ZUKAN_UNITS) */ zukan?: { href: string; label: ReactNode }; /** 学年の ちず */ map?: string; /** まちに ふえる もの */ gift?: MachiGift; /** はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する) */ trouble?: { who: CharacterId; text: string } }) {
+export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, zukan, card, cards, michi = false, trouble }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** みぢかな 草花・虫の ずかん(ZUKAN_UNITS) */ zukan?: { href: string; label: ReactNode }; /** ゴールで もらう 単元カード */ card?: UnitCardData; /** もくじが みち(UnitPath)の 教科。ゴールの あとは みちに もどって つぎを えらぶ */ michi?: boolean; /** カードを ぜんぶ 見る ページ */ cards?: string; /** はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する) */ trouble?: { who: CharacterId; text: string } }) {
   const units = useProgress().units;
   const done = !!units[id]?.done;
   const all = useShowAll();
@@ -46,10 +44,7 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
     return () => io.disconnect();
   }, [hasPractice, all, id]);
   const cheer = done || !hasPractice;
-  const d = gift && DISTRICTS[gift.key];
-  const showGift = !!(gift && d && done && map);
-  // この 単元で かくの「はじめ・はんぶん・ぜんぶ」に とどいたら、なかまカードを 1まい
-  const card = showGift && gift ? cardAt(gift.grade, gift.key, gift.ids.length, gift.ids.filter((x) => units[x]?.done).length) : undefined;
+  const showCard = !!(card && done);
   return (
     <section ref={ref} className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の ゴール`}>
       <div className="mn-end-top">
@@ -83,23 +78,27 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
           </p>
         </div>
       )}
-      {showGift && gift && d && (
+      {showCard && card && (
         // ごほうびは 見せる だけ(押せる ように 見えない ものは 押せなく する)。行き先は 下の ボタンで はっきり 出す
-        <div className="mn-end-gift">
-          <MachiPiece k={gift.key} i={gift.i} />
-          <span>
-            <small>{d.place}に</small>
-            <b>{bun(`${PIECE_NAME[pieceOf(gift.key, gift.i)]}が ふえたよ`)}</b>
-          </span>
-        </div>
-      )}
-      {card && gift && (
         <div className="mn-end-card">
-          <small>なかまカードを もらったよ</small>
-          <NakamaCard card={card} got isNew />
+          <small>カードを もらったよ</small>
+          <UnitCard card={card} got isNew />
         </div>
       )}
-      {next ? (
+      {showCard && card?.line && (
+        <div className="mn-end-say">
+          <CharacterIcon id={card.who} face="happy" size={48} label="" />
+          <p>{bun(card.line)}</p>
+        </div>
+      )}
+      {michi ? (
+        // 2026-12-16 たか「1単元 おわったら 1回 みちに もどって つぎを えらばせる方が 迷わない。いま どこに いるか わかる」
+        // みちでは、いま おえた 丸が はねて、つぎの 丸まで すすんで 見える(UnitPath)
+        <Link className="mx-btn mn-end-next" href={toc}>
+          <small>{next ? "つぎは みちで えらぼう" : "さいごの たんげんまで きたよ"}</small>
+          <span className="t">みちに もどる</span>
+        </Link>
+      ) : next ? (
         <Link className="mx-btn mn-end-next" href={next.href}>
           <small>つぎの {word}へ</small>
           <span className="t">{next.title}</span>
@@ -111,24 +110,19 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
         </Link>
       )}
       <nav className="mn-end-sub" aria-label={`${word}の いどう`}>
-        {prev && (
+        {!michi && prev && (
           <Link className="mx-btn ghost sm" href={prev.href}>
             ← まえの {word}
           </Link>
         )}
         {/* さいごの 単元で 大きな ボタンが もくじに もどる ときは、同じ リンクを 2回 出さない */}
-        {(next || up) && (
+        {!michi && (next || up) && (
           <Link className="mx-btn ghost sm" href={toc}>
             {tocLabel}
           </Link>
         )}
-        {map && (
-          <Link className="mx-btn ghost sm" href={showGift && gift ? `${map}#machi` : map}>
-            {showGift && gift ? "まちを みに いく" : "ちずを みる"}
-          </Link>
-        )}
-        {card && gift && (
-          <Link className="mx-btn ghost sm" href={`/manabi/card/${gift.grade}`}>
+        {showCard && cards && (
+          <Link className="mx-btn ghost sm" href={cards}>
             カードを ぜんぶ みる
           </Link>
         )}

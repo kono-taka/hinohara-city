@@ -6,6 +6,8 @@ import { bun, plain } from "@/components/manabi/bun";
 import Blocks from "@/components/manabi/Blocks";
 import Steps from "@/components/manabi/Steps";
 import Erabu from "@/components/manabi/Erabu";
+import { gradeCards } from "@/lib/manabi/unit-card";
+import type { Grade } from "@/lib/manabi/grades";
 import UnitEnd from "@/components/manabi/UnitEnd";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust } from "@/components/manabi/Illust";
@@ -147,8 +149,8 @@ export default async function BamenPage({ params }: { params: Params }) {
           prev={prev ? { href: `/manabi/bamen/${prev.slug}`, title: prev.title } : undefined}
           next={next ? { href: `/manabi/bamen/${next.slug}`, title: next.title } : undefined}
           up={{ href: nen, title: bun(gk(`${b.grade}ねんせいの ページへ`, b.grade)) }}
-          map={`/manabi/chizu/${b.grade}`}
-          gift={{ grade: b.grade, key: "bamen", i: list.findIndex((x) => x.slug === b.slug), ids: list.map((x) => `bamen/${x.slug}`) }}
+          card={gradeCards(b.grade as Grade).find((s) => s.key === "bamen")?.cards.find((x) => x.id === `bamen/${b.slug}`)}
+          cards={`/manabi/card/${b.grade}`}
         />
       </>
     ) },

@@ -9,10 +9,10 @@ import { bun } from "./bun";
 
 /*
  * ヘッダーの「ひとつ 上へ もどる」。どの ページでも、同じ 場所から 1つ 上の ページへ もどれる。
- *   単元 → もくじ、ばめん → その 学年、もくじ → その 学年、漢字・50音・ドリル・ちず・なかまカード → その 学年、学年 → ホーム
+ *   単元 → もくじ、ばめん → その 学年、もくじ → その 学年、漢字・50音・ドリル・カード → その 学年、学年 → ホーム
  * ホームへは 左の ロゴ。
- * その となりの「メニュー」から、いまの 学年の ちず・なかまカード・ドリル などへ いける(HeaderMenu)。
- * 2026-12 たか: なかまカードの 入り口が わかりづらい → ちずと いっしょに メニューの 中へ。ヘッダーは「もどる」と「メニュー」の 2つだけ。
+ * その となりの「メニュー」から、いまの 学年の カード・ドリル などへ いける(HeaderMenu)。
+ * 2026-12 たか: なかまカードの 入り口が わかりづらい → まちと いっしょに メニューの 中へ。ヘッダーは「もどる」と「メニュー」の 2つだけ。
  * 12/16 たか「←もくじって 常に 出てる 必要ある?」: 学ぶ ページ(単元・ばめん・えいごの 場面)では、
  * 学習アプリの 型で 左上の「×」(とじて 1つ 上へ)だけに する。ロゴと メニューは 出さない(ima.css)。
  */
@@ -54,7 +54,7 @@ function gradeOf(path: string, courses: CourseInfo, bamen: Record<string, number
   return c && !c.extra ? c.grade : undefined;
 }
 
-export default function HeaderNav({ courses, bamen = {}, areas }: { courses: CourseInfo; /** ばめんの slug → 学年 */ bamen?: Record<string, number>; /** 学年ごとの まちの かく(なかまカードを 数える) */ areas: Record<number, MenuArea[]> }) {
+export default function HeaderNav({ courses, bamen = {}, areas }: { courses: CourseInfo; /** ばめんの slug → 学年 */ bamen?: Record<string, number>; /** 学年ごとの まちの かく(カードを 数える) */ areas: Record<number, MenuArea[]> }) {
   const path = usePathname() ?? "/manabi";
   const to = up(path, courses, bamen);
   const { last } = useProgress();

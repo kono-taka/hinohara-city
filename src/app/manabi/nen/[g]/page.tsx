@@ -1,4 +1,4 @@
-import { Kyou, Resume } from "@/components/manabi/Marks";
+import { DoneMark, Kyou, Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import { bun } from "@/components/manabi/bun";
@@ -109,7 +109,6 @@ export default async function GradePage({ params }: { params: Params }) {
       <div className="mx-wrap">
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
         <Kyou items={kyou} under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
-        <p style={{ margin: "12px 0 0" }}><Link href={`/manabi/chizu/${g}`} className="mx-btn ghost sm">{bun(gk(`${g}ねんせいの ちずを みる`, g))}</Link></p>
         {mono && scenes.length > 0 && (
           <section className="gr-mono mx-kids mx-reveal" id="monogatari">
             <h2>{mono.title}</h2>
@@ -123,6 +122,7 @@ export default async function GradePage({ params }: { params: Params }) {
                   <span>
                     <small>{b.kisetsu}</small>
                     <span className="t">{b.title}</span>
+                    <DoneMark id={`bamen/${b.slug}`} />
                   </span>
                 </Link>
               ))}
@@ -152,6 +152,7 @@ export default async function GradePage({ params }: { params: Params }) {
                 <span>
                   <h3>{bun(gk(c.subjectKana, g))}</h3>
                   <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
+                  {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} />}
                 </span>
                 {lk.art.length > 0 && (
                   <span className="mx-subject-art" aria-hidden="true">
