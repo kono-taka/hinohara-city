@@ -280,7 +280,8 @@ export function ExItem({
         fig && <div className="mn-fig">{fig}</div>
       )}
       {tap ? null : ex.choices ? (
-        <div className="mn-choices">
+        // 長い えらびが 1つでも あれば、ぜんぶ 横いっぱいの 1列に そろえる(12/16 たか「選択肢のサイズ/文字寄せがブレる」)
+        <div className={`mn-choices${ex.choices.some((c) => c.length > 6) ? " list" : ""}`}>
           {orderChoices(ex).map((c, i) => (
             <button key={c} type="button" data-v={c} className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
               {!digitNames && i < 9 && <span className="mn-choice-n" aria-hidden="true">{i + 1}</span>}
@@ -362,6 +363,11 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
   const [cur, setCur] = useState(0);
   const all = useShowAll();
   const flow = useFlow();
+  // 上の バーに いまの もんだいを しらせる(1もんめ = 1/n)
+  const { setSub } = flow;
+  useEffect(() => {
+    if (items.length > 1) setSub((cur + 1) / items.length);
+  }, [cur, items.length, setSub]);
   const solved = (s: State) => s.result === "ok" || s.result === "open";
   const okCount = state.filter(solved).length;
   const allOpen = items.every((x) => x.open);
@@ -426,7 +432,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
               もどる
             </button>
           ) : (
-            <span />
+            <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>
           )}
           <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (cur < items.length - 1 ? setCur(cur + 1) : flow.next())}>
             {/* さいごの 問題までは「つぎの もんだい」、さいごだけ「つぎへ」(12/16 たか「つぎの ページに すすむ ように 見える」) */}
@@ -437,7 +443,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
       ) : (
         !all && items.length > 1 && !finished && nextOpen !== undefined && (
           <div className="mn-pager">
-            <span />
+            <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>
             <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => setCur(nextOpen)}>
               {ready ? "つぎの もんだい" : "あとで やる"}
               <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>

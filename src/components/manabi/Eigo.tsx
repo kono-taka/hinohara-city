@@ -306,7 +306,6 @@ function Bubble({ line, s }: { line: EigoLine; s: EigoScene }) {
 
 /* ---------- ばめん 1: きく ---------- */
 export function Kiku({ s }: { s: EigoScene }) {
-  const kids = s.meyasu <= 2;
   const [cur, setCur] = useState(-1);
   const playAll = () => {
     let i = 0;
@@ -325,7 +324,6 @@ export function Kiku({ s }: { s: EigoScene }) {
   return (
     <div className="eg-stage">
       <h2 className="mn-stage-h">きいて みよう</h2>
-      <p>{bun(kids ? "ふきだしを おすと、その ことばが きこえるよ。" : "ふきだしをおすと、その言葉{ことば}が聞{き}こえるよ。")}</p>
       <button type="button" className="mx-btn eg-all" onClick={playAll}>
         <Spk /> さいしょから きく
       </button>
@@ -411,7 +409,7 @@ export function Mane({ s }: { s: EigoScene }) {
       <div className="mn-pager">
         {k > 0 || !flow.first ? (
           <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => (k > 0 ? (hear.reset(), setK(k - 1)) : flow.back())}>もどる</button>
-        ) : <span />}
+        ) : <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>}
         <button type="button" className={`mx-btn mn-pager-next ${tried || rec.url || (!canHear && !rec.can) ? "ready" : "wait"}`} onClick={next}>
           {tried || rec.url || (!canHear && !rec.can) ? "つぎへ" : "いえた"}
         </button>

@@ -13,6 +13,7 @@ import "./manabi.css";
 import "./steps.css";
 import "./flow.css";
 import "./cursor.css";
+import "./ima.css";
 
 /*
  * まなびのはらっぱ は、市サイト(hinohara.city)の中にある独自の専門サイト。
@@ -20,7 +21,7 @@ import "./cursor.css";
  */
 
 const font = Zen_Maru_Gothic({
-  weight: ["500", "700", "900"],
+  weight: ["500", "700"],
   subsets: ["latin"],
   display: "swap",
   preload: false,
