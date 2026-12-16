@@ -221,6 +221,7 @@ const pages: PageDef[] = [
   // ── サイト情報 ──
   { path: "/inquiry",                       freq: "monthly", priority: 0.7 },
   { path: "/faq",                           freq: "monthly", priority: 0.7 },
+  { path: "/about",                         freq: "yearly",  priority: 0.5 },
   { path: "/sitemap",                       freq: "weekly",  priority: 0.5 },
   { path: "/accessibility",                 freq: "yearly",  priority: 0.4 },
   { path: "/privacy",                       freq: "yearly",  priority: 0.4 },

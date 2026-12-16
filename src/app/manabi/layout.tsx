@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_ABOUT } from "@/lib/site-about";
 import type { Metadata } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
 import { Illust } from "@/components/manabi/Illust";
@@ -56,8 +57,8 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
       <footer className="mx-footer">
         <div className="mx-wrap">
           <strong>まなびのはらっぱ</strong>
-          <span>運営: 日野原市教育委員会 学校教育課(電話 0100-88-1140)</span>
           <span>無料・登録不要・広告なし。名前などの個人情報は集めません。</span>
+          <span>{SITE_ABOUT.short}<Link href="/about" style={{ marginLeft: 8 }}>くわしく</Link></span>
           <span>
             <Link href="/manabi/about">このサイトについて</Link>　
             <Link href="/">日野原市のホームページへ</Link>

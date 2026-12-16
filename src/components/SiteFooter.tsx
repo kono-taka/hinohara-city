@@ -1,3 +1,4 @@
+import { SITE_ABOUT } from "@/lib/site-about";
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -107,6 +108,7 @@ export default function SiteFooter() {
             FAX：0100-88-1199　　電子メール：info@city.hinohara.lg.jp
           </div>
           <div className="footer-links">
+            <Link href="/about">このサイトについて</Link>
             <a href="/sitemap">サイトマップ</a>
             <a href="/accessibility">アクセシビリティ</a>
             <a href="/privacy">個人情報保護方針</a>
@@ -115,6 +117,9 @@ export default function SiteFooter() {
             <a href="/disclaimer">免責事項</a>
           </div>
         </div>
+      </div>
+      <div className="footer-copyright" style={{ borderBottom: "1px solid #2a3d38" }}>
+        {SITE_ABOUT.short}<Link href="/about" style={{ color: "inherit", marginLeft: 8 }}>このサイトについて</Link>
       </div>
       <div className="footer-copyright">
         Copyright © 日野原市 All Rights Reserved.
