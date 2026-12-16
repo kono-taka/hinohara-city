@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
 import { Illust } from "@/components/manabi/Illust";
 import { characters } from "@/lib/manabi/characters";
+import { SITE_ABOUT } from "@/lib/site-about";
 
 export const metadata: Metadata = manabiMeta({
   title: "おうちのかた・先生へ(使い方と考え方)",
@@ -64,6 +65,13 @@ export default function AboutPage() {
             <p>「まなびのはらっぱ」という名前は、原っぱで遊ぶように、のびのびと学べる場所になってほしいという思いから付けました。「ひのはら」の「はら」もかけています。</p>
           </div>
         </section>
+        <section className="mx-sec" id="unei">
+          <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={34} /></span><h2>日野原市と運営について</h2></div>
+          <div className="mx-adult">
+            <p>日野原市は架空のまちです。架空の市が子どもたちのために教材を用意したら、という形で作っています。教育委員会などの名前や連絡先は物語の設定で、実在しません。</p>
+            <p>教材そのものは、どなたでも実際に使えるものとして作っています。運営は <a href={SITE_ABOUT.operatorUrl} target="_blank" rel="noopener noreferrer">{SITE_ABOUT.operator}</a> です。くわしくは<Link href="/about">このサイトについて</Link>をご覧ください。</p>
+          </div>
+        </section>
         <section className="mx-sec">
           <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={34} /></span><h2>安心して使えるように</h2></div>
           <div className="mx-adult">
@@ -73,7 +81,7 @@ export default function AboutPage() {
               <li>「できた」「つづきから」のしるしは、お使いの端末の中だけに保存しています。市には送られません。別の端末やブラウザには引き継がれず、ブラウザの履歴やサイトデータを消すと消えます。</li>
               <li>市内の子どもでなくても、大人でも、どなたでも使えます。</li>
               <li>学校では国の検定教科書が主な教材です。まなびは家庭学習や復習、授業の補助としてお使いください。</li>
-              <li>試作版です。内容の誤りやご意見は、日野原市教育委員会 学校教育課(電話 0100-88-1140)へお寄せください。</li>
+              <li>試作版です。内容の誤りやご意見は、運営者の <a href={SITE_ABOUT.operatorUrl} target="_blank" rel="noopener noreferrer">{SITE_ABOUT.operator}</a> のサイトからお寄せください。</li>
             </ul>
           </div>
         </section>

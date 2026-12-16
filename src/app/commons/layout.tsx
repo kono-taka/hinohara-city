@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { SITE_ABOUT } from "@/lib/site-about";
 import { Inter, Noto_Sans_JP } from "next/font/google";
 import Brand from "@/components/commons/Logo";
 import Motion from "@/components/commons/Motion";
@@ -78,6 +79,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
                 <li>日野原市 {COMMONS.department}</li>
                 <li>監修 <a href={ADVISOR.url} target="_blank" rel="noopener noreferrer">{ADVISOR.name}</a>（{ADVISOR.shortTitle}）</li>
                 <li><Link href="/">日野原市 公式サイト</Link></li>
+                <li><Link href="/about">このサイトについて</Link></li>
                 <li><Link href="/privacy">個人情報の取り扱い</Link></li>
                 <li><Link href="/commons/design">Commons Design System</Link></li>
               </ul>
@@ -86,6 +88,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
           <div className="cm-footer__bottom">
             <span>© 日野原市 ひのはらコモンズ</span>
             <span>入力した内容は市に送られず、お使いの端末の中だけに保存されます。</span>
+            <span>{SITE_ABOUT.short}<Link href="/about" style={{ marginLeft: 8 }}>このサイトについて</Link></span>
           </div>
         </div>
       </footer>

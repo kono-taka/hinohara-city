@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_ABOUT } from "@/lib/site-about";
 import type { Metadata } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
 import Character from "@/components/hinopon/Character";
@@ -43,6 +44,7 @@ export default function HinoponLayout({ children }: { children: React.ReactNode 
             <Link href="/commons">ひのはらコモンズ</Link>　
             <Link href="/">日野原市 公式サイト</Link>
           </p>
+          <p>{SITE_ABOUT.short}<Link href="/about" style={{ marginLeft: 8 }}>このサイトについて</Link></p>
         </div>
       </footer>
     </div>
