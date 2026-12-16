@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useProgress } from "@/lib/manabi/progress";
+import { bun } from "./bun";
 
 /*
  * もくじ・トップに 出す、すすみぐあいの しるし(端末の 中の きろくから)。
@@ -55,5 +56,22 @@ export function UnitKey({ course, order }: { course: string; order: string[] }) 
       <li><i className="st-now" aria-hidden="true" />いま やって いる</li>
       <li><i className="st-next" aria-hidden="true" />つぎに やる</li>
     </ul>
+  );
+}
+
+/**
+ * 学年の ページの「きょうの 1つ」。つづきが ない ときに、まだ できて いない たんげんを 1つ すすめる
+ * (12/16 子ども役レビュー「きょう なにを やるの?」)。さんすう・こくごを かわりばんこに ならべた 中から えらぶ。
+ */
+export function Kyou({ items, under }: { items: { id: string; href: string; label: string; subj: string }[]; under: string[] }) {
+  const { last, units } = useProgress();
+  if (last && under.some((u) => last.path.startsWith(u + "/"))) return null;
+  const it = items.find((x) => !units[x.id]?.done);
+  if (!it) return null;
+  return (
+    <Link href={it.href} className="mx-card mn-resume mn-kyou">
+      <small>{bun(`きょうの 1つ(${it.subj})`)}</small>
+      <span className="t">{bun(it.label)}</span>
+    </Link>
   );
 }

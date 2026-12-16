@@ -380,3 +380,6 @@
 .mx .pl-nedan { display: grid; gap: 8px; justify-items: center; width: 100%; max-width: 520px; }
 .mx .pl-nedan .row { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; min-height: 32px; }
 .mx .pl-tag { font-size: 22px; padding: 6px 16px; border: 2px solid var(--mx-ink); border-radius: 10px; background: #fff4d6; }
+
+/* 長い 単元の ひと息(Steps.tsx) */
+.mx .mn-step-milestone { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--mx-sp-3); padding: 8px 14px; border-radius: 14px; background: #fff6d6; font-weight: 900; font-size: 16px; }

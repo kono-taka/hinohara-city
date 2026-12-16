@@ -7,6 +7,7 @@ import { markStep, useProgress, useShowAll } from "@/lib/manabi/progress";
 import { StepChecks } from "./Practice";
 import { useFlow } from "./UnitFlow";
 import { StepPartCtx } from "./stepPart";
+import { CheerAnim } from "./Cheer";
 
 /* ステップの 中の 1まとまり。「やって みる」が おわったら Steps に しらせる */
 function Part({ i, k, onDone, children }: { i: number; k: number; onDone: (i: number, k: number) => void; children: React.ReactNode }) {
@@ -117,6 +118,13 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
       </div>
       {steps.map((s, i) => (
         <section key={i} id={`step-${i + 1}`} className={`mn-step ${done[i] ? "done" : ""}`} hidden={!all && i !== cur}>
+          {/* 長い 単元は 4つごとに ひと息(12/16 子ども役レビュー「まだ おわらない…」) */}
+          {!all && i === cur && steps.length >= 7 && i % 4 === 0 && i > 0 && (
+            <p className="mn-step-milestone" role="status">
+              <CheerAnim size={44} />
+              <span>{`ここまで ${i}つ すすんだ! のこりは ${steps.length - i}つ。`}</span>
+            </p>
+          )}
           <header>
             <span className="mn-step-n">{label} {i + 1}</span>
             <h3>{bun(s.title)}</h3>

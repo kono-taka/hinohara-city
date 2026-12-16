@@ -41,17 +41,17 @@ export default function ManabiHome() {
       <section className="mx-hero mx-home-hero">
         <div className="mx-wrap">
           <div>
-            <span className="mx-chip sun mx-in">しさくばん</span>
+            <span className="mx-chip sun mx-in">ためしの はん</span>
             <h1 className="mx-in" style={{ ["--i" as string]: 1, marginTop: 18 }}>
               <span>まなびは、</span>
               <br />
               <span><em>どこでも</em> ひらける。</span>
             </h1>
-            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい?</p>
+            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい? えらぶと、きょう やる ことが わかるよ。</p>
             <GradePicker />
             <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
-              日野原市がつくる、だれでも無料で学べるWeb教科書です。さわって試し、「なぜ?」を考え、くらしとつなげて学びます。
+              {bun("日野原市{ひのはらし}が つくった、だれでも つかえる きょうかしょ。さわって ためして、「なぜ?」を かんがえよう。")}
             </p>
             <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
           </div>
