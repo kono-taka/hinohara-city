@@ -5,28 +5,31 @@ import { bun } from "./bun";
 import "./unit-card.css";
 
 /*
- * 単元カード 1まい。上は 単元の 写真、下は 題と なかまの ひとこと(「どこで つかう?」の さいごの ことば)。
- * まだ ゴールして いない 単元は、写真を ぼかして「ゴールすると もらえる」。
+ * 単元カード 1まい。どの カードも 同じ 形(たて長 5:7)に そろえる(2026-12-16 たか「カードって からには 全部 同じ サイズの フォーマット」)。
+ * 上から 写真・題(2行まで)・下の おび(教科と なかまの 顔)。長い ことばは カードに 入れない(ゴールでは カードの 外に ふきだしで 出す)。
+ * もらった カードの 写真には「よくできました」の はんこ(たか「終わった感が出る」)。新しく もらった ときは ぽんと 押す。
+ * まだ ゴールして いない 単元は、写真を ぼかして「?」。
  */
-export default function UnitCard({ card, got, isNew = false, short = false }: { card: UnitCardData; got: boolean; isNew?: boolean; /** ひとことを 出さない(ならべて 見る とき) */ short?: boolean }) {
+export default function UnitCard({ card, got, isNew = false, subjName }: { card: UnitCardData; got: boolean; isNew?: boolean; /** おびに 出す 教科の 名前 */ subjName?: string }) {
   return (
     <div className={`uc mx-s-${card.subj} ${got ? "got" : "lock"} ${isNew ? "new" : ""}`}>
       <div className="uc-ph">
-        {card.photo ? <Image src={card.photo} alt="" fill sizes="(max-width: 640px) 50vw, 240px" quality={75} /> : <span className="uc-noph" />}
+        {card.photo ? <Image src={card.photo} alt="" fill sizes="(max-width: 640px) 50vw, 260px" quality={75} /> : <span className="uc-noph" />}
         <b className="uc-no">{card.no}</b>
         {!got && <span className="uc-q" aria-hidden="true">?</span>}
-      </div>
-      <div className="uc-body">
-        <span className="uc-t">{bun(card.title)}</span>
-        {got && !short && card.line && (
-          <p className="uc-say">
-            <CharacterIcon id={card.who} face="happy" size={40} label="" />
-            <span>{bun(card.line)}</span>
-          </p>
+        {got && (
+          <span className="uc-stamp" aria-hidden="true">
+            <span>よく</span>
+            <span>できました</span>
+          </span>
         )}
-        {!got && <small className="uc-hint">ゴールすると もらえる</small>}
-        <span className="mx-sr">{got ? "(もらった)" : "(まだ)"}</span>
       </div>
+      <div className="uc-t">{bun(card.title)}</div>
+      <div className="uc-foot">
+        <span>{got ? subjName && bun(subjName) : "ゴールで もらえる"}</span>
+        {got && <CharacterIcon id={card.who} face="happy" size={28} label="" />}
+      </div>
+      <span className="mx-sr">{got ? "(もらった)" : "(まだ)"}</span>
     </div>
   );
 }

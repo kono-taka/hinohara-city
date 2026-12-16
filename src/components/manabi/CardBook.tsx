@@ -32,7 +32,7 @@ export default function CardBook({ grade, shelves }: { grade: number; shelves: C
                 const ok = !!units[c.id]?.done;
                 return (
                   <Link key={c.id} href={c.href} aria-label={`${c.no}. ${c.title.replace(/\{[^}]*\}/g, "")}${ok ? "(もらった)" : "(まだ)"}`}>
-                    <UnitCard card={c} got={ok} short />
+                    <UnitCard card={c} got={ok} subjName={s.name} />
                   </Link>
                 );
               })}

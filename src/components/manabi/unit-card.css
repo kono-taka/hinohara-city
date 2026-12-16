@@ -1,19 +1,19 @@
 /* 単元カード(UnitCard.tsx) */
-.mx .uc { position: relative; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; border: 3px solid var(--mx-subj); box-shadow: 0 4px 0 var(--mx-subj-deep); }
-.mx .uc-ph { position: relative; aspect-ratio: 4 / 3; background: var(--mx-subj-soft); }
+.mx .uc { position: relative; aspect-ratio: 5 / 7; display: grid; grid-template-rows: 1fr auto auto; border-radius: 16px; overflow: hidden; background: #fff; border: 4px solid var(--mx-subj); box-shadow: 0 4px 0 var(--mx-subj-deep); }
+.mx .uc-ph { position: relative; min-height: 0; background: var(--mx-subj-soft); }
 .mx .uc-ph img { object-fit: cover; }
 .mx .uc-noph { position: absolute; inset: 0; background: var(--mx-subj-soft); }
-.mx .uc-no { position: absolute; left: 8px; top: 8px; min-width: 30px; height: 30px; padding: 0 8px; box-sizing: border-box; border-radius: 15px; display: grid; place-items: center; background: var(--mx-subj); color: #fff; font-size: 15px; font-weight: 900; box-shadow: 0 0 0 2px #fff; }
-.mx .uc-body { padding: 10px 12px 12px; display: grid; gap: 6px; }
-.mx .uc-t { font-size: 16px; font-weight: 900; line-height: 1.45; color: var(--mx-ink); }
-.mx .uc-say { display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: start; margin: 0; padding: 8px 10px; border-radius: 12px; background: var(--mx-subj-soft); font-size: 14px; line-height: 1.6; color: var(--mx-ink); }
-.mx .uc-say > :first-child { width: 32px !important; height: 32px !important; }
+.mx .uc-no { position: absolute; left: 8px; top: 8px; min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box; border-radius: 14px; display: grid; place-items: center; background: var(--mx-subj); color: #fff; font-size: 14px; font-weight: 900; box-shadow: 0 0 0 2px #fff; }
+/* 題は 2行ぶんの 高さで そろえる(1行でも 2行でも カードの 形が かわらない) */
+.mx .uc-t { height: calc(1.4em * 2); padding: 8px 10px 0; box-sizing: content-box; font-size: 15px; font-weight: 900; line-height: 1.4; color: var(--mx-ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mx .uc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 36px; padding: 0 8px 0 10px; margin-top: 6px; background: var(--mx-subj); color: #fff; font-size: 13px; font-weight: 900; }
+.mx .uc-foot svg { flex: none; background: #fff; border-radius: 8px; }
 .mx .uc.lock { border-color: var(--mx-line); border-style: dashed; box-shadow: none; background: #f7f6f2; }
 .mx .uc.lock .uc-ph img { filter: grayscale(0.9) blur(4px); opacity: 0.7; transform: scale(1.1); }
 .mx .uc.lock .uc-no { background: #fff; color: var(--mx-ink-2); box-shadow: 0 0 0 2px var(--mx-line); }
 .mx .uc-q { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; font-weight: 900; color: rgba(0, 0, 0, 0.28); }
 .mx .uc.lock .uc-t { color: var(--mx-ink-2); }
-.mx .uc-hint { font-size: 14px; color: var(--mx-ink-2); }
+.mx .uc.lock .uc-foot { background: #ebe8e0; color: var(--mx-ink-2); }
 .mx .uc.new { animation: uc-flip 900ms var(--mx-ease-spring) 300ms both; }
 @keyframes uc-flip { 0% { transform: perspective(600px) rotateY(90deg) scale(0.8); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mx .uc.new { animation: none; } }
@@ -27,5 +27,15 @@
 .mx .uc-sum { margin: 0 0 var(--mx-sp-4); font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .uc-sum b { font-size: 22px; color: var(--mx-ink); }
 /* ゴールで もらう カード */
-.mx .mn-end-card { display: block; max-width: 340px; margin: 0 auto var(--mx-sp-4); }
+.mx .mn-end-card { display: block; max-width: 230px; margin: 0 auto var(--mx-sp-4); }
 .mx .mn-end-card > small { display: block; text-align: center; font-size: 16px; font-weight: 900; color: var(--mx-ink); margin-bottom: 6px; }
+/* ゴールで カードの 外に 出す なかまの ひとこと */
+.mx .mn-end-say { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: start; max-width: 520px; margin: 0 auto var(--mx-sp-5); }
+.mx .mn-end-say p { position: relative; margin: 0; padding: 12px 14px; border-radius: 16px; background: #fff; border: 2px solid var(--mx-line); font-size: 16px; line-height: 1.7; color: var(--mx-ink); }
+/* よくできました の はんこ(朱の 二重の まる、少し かたむける) */
+.mx .uc-stamp { position: absolute; right: 6%; bottom: 6%; width: 38%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; gap: 0; text-align: center; color: #d2372b; background: rgba(255, 255, 255, 0.82); border: 3px solid #d2372b; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #d2372b; transform: rotate(-14deg); font-weight: 900; line-height: 1.15; pointer-events: none; container-type: inline-size; }
+.mx .uc-stamp span:first-child { font-size: 22cqi; }
+.mx .uc-stamp span:last-child { font-size: 15cqi; letter-spacing: -0.02em; }
+.mx .uc.new .uc-stamp { animation: uc-pon 0.5s 0.45s both cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes uc-pon { 0% { opacity: 0; transform: rotate(-14deg) scale(2.2); } 70% { opacity: 1; transform: rotate(-14deg) scale(0.92); } 100% { opacity: 1; transform: rotate(-14deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mx .uc.new .uc-stamp { animation: none; } }

@@ -85,6 +85,12 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
           <UnitCard card={card} got isNew />
         </div>
       )}
+      {showCard && card?.line && (
+        <div className="mn-end-say">
+          <CharacterIcon id={card.who} face="happy" size={48} label="" />
+          <p>{bun(card.line)}</p>
+        </div>
+      )}
       {michi ? (
         // 2026-12-16 たか「1単元 おわったら 1回 みちに もどって つぎを えらばせる方が 迷わない。いま どこに いるか わかる」
         // みちでは、いま おえた 丸が はねて、つぎの 丸まで すすんで 見える(UnitPath)
