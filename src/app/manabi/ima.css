@@ -175,3 +175,17 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 /* 学ぶ 画面は 広い 画面でも 1本の 列(目が 横に 泳がない) */
 .mx main:has(.mn-flow) > .mx-wrap,
 .mx main:has(.mn-flow) .mx-unit-hero > .mx-wrap { max-width: 760px; }
+
+/* 学ぶ ページの ヘッダー: 左上の「×」だけ(HeaderNav が 出しわける)。ロゴは 出さない */
+.mx:has(.mx-hnav-lesson) .mx-header .mx-logo { display: none; }
+.mx:has(.mx-hnav-lesson) .mx-header { background: var(--mx-bg); border-bottom-color: transparent; }
+.mx .mx-close {
+  width: 44px; height: 44px; margin-left: -10px; border-radius: 12px; display: grid; place-items: center;
+  color: var(--mx-ink-3); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background var(--mx-dur-2), color var(--mx-dur-2);
+}
+.mx .mx-close:hover { background: var(--mx-sunken); color: var(--mx-ink); }
+.mx .mx-close:active { transform: scale(0.92); }
+.mx:has(.mx-hnav-lesson) .mx-header .mx-wrap { height: 52px; }
+.mx:has(.mx-hnav-lesson) { --mx-header-h: 54px; }
+.mx main:has(.mn-flow) .mx-unit-hero .mx-wrap { padding-top: 0; }

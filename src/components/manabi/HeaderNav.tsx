@@ -13,6 +13,8 @@ import { bun } from "./bun";
  * ホームへは 左の ロゴ。
  * その となりの「メニュー」から、いまの 学年の ちず・なかまカード・ドリル などへ いける(HeaderMenu)。
  * 2026-12 たか: なかまカードの 入り口が わかりづらい → ちずと いっしょに メニューの 中へ。ヘッダーは「もどる」と「メニュー」の 2つだけ。
+ * 12/16 たか「←もくじって 常に 出てる 必要ある?」: 学ぶ ページ(単元・ばめん・えいごの 場面)では、
+ * 学習アプリの 型で 左上の「×」(とじて 1つ 上へ)だけに する。ロゴと メニューは 出さない(ima.css)。
  */
 export type CourseInfo = Record<string, { grade: number; extra: boolean }>;
 
@@ -27,10 +29,18 @@ function up(path: string, courses: CourseInfo, bamen: Record<string, number>): {
   if (a === "kanji" || a === "drill") return nen(b && /^[1-6]$/.test(b) ? b : 1);
   if (a === "kotoba") return nen(1);
   if (a === "bamen") return nen(b ? bamen[b] ?? 1 : 1);
+  if (a === "eigo" && b) return { href: "/manabi/eigo", label: "えいご" };
   const c = courses[a];
   if (!c) return home;
   if (b) return { href: `/manabi/${a}`, label: "もくじ" };
   return c.extra ? home : nen(c.grade);
+}
+
+/** 1本道で 学ぶ ページか(単元・ばめん・えいごの 場面) */
+function isLesson(path: string, courses: CourseInfo): boolean {
+  const [a, b] = path.replace(/\/+$/, "").split("/").slice(2);
+  if (!a || !b) return false;
+  return a === "bamen" || a === "eigo" || !!courses[a];
 }
 
 /** その ページの 学年(わからない ページは undefined) */
@@ -52,6 +62,15 @@ export default function HeaderNav({ courses, bamen = {}, areas }: { courses: Cou
   const g = gradeOf(path, courses, bamen) ?? (last ? gradeOf(last.path, courses, bamen) : undefined) ?? 1;
   // 見出しの 漢字は、いま 見て いる ページの 学年で きめる(学年が ない ページは かなのまま)
   const pg = gradeOf(path, courses, bamen) ?? 0;
+  if (to && isLesson(path, courses)) {
+    return (
+      <nav aria-label="まなびのメニュー" className="mx-hnav-lesson">
+        <Link href={to.href} className="mx-close" aria-label={`とじて ${to.label.replace(/\{[^}]*\}/g, "")}へ もどる`}>
+          <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
+        </Link>
+      </nav>
+    );
+  }
   return (
     <nav aria-label="まなびのメニュー">
       {to && (
