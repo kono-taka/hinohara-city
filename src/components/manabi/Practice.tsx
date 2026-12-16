@@ -429,7 +429,8 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
             <span />
           )}
           <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (cur < items.length - 1 ? setCur(cur + 1) : flow.next())}>
-            つぎへ
+            {/* さいごの 問題までは「つぎの もんだい」、さいごだけ「つぎへ」(12/16 たか「つぎの ページに すすむ ように 見える」) */}
+            {cur < items.length - 1 ? "つぎの もんだい" : "つぎへ"}
             <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>

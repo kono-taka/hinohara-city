@@ -44,7 +44,6 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const saved = useProgress().units[id ?? ""]?.steps;
   const done = steps.map((_, i) => now[i] || !!saved?.includes(i));
   const n = done.filter(Boolean).length;
-  const total = steps.filter((s) => s.check).length;
   const root = useRef<HTMLDivElement>(null);
   // たしかめの いまの もんだい(ステップごと)と、それが できたか
   const [chk, setChk] = useState<number[]>(() => steps.map(() => 0));
@@ -83,18 +82,20 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const last = cur === steps.length - 1;
   // たしかめの とちゅう(まだ つぎの もんだいが ある): 「つぎへ」は つぎの もんだいへ。中に べつの ボタンは 出さない
   const nChecks = steps[cur].check ? 1 + (steps[cur].more?.length ?? 0) : 0;
-  const inChecks = !more && !done[cur] && chk[cur] < nChecks - 1;
+  // まえに できた ステップでも、もどって きたら もんだいは 1もんめから。答えたら つぎの もんだいへ(12/16 たか: つぎへ で つぎの ページに とんだ)
+  const inChecks = !more && chk[cur] < nChecks - 1;
   const chkReady = chkOk[cur] === chk[cur];
   const ready = more ? !steps[cur].wait?.[lastPart] || sig.has(`${cur}-${lastPart}`) : inChecks ? chkReady : done[cur] || !steps[cur].check;
   // うごかす 図を おわりまで 見ずに「つぎへ」を おした ときは、1回だけ 声を かける(2回目は すすむ)
   const [nudge, setNudge] = useState<string | null>(null);
   const nextCheck = () => {
     const key = `${cur}-q${chk[cur]}`;
-    if (!chkReady && nudge !== key) {
+    if (!chkReady && !done[cur] && nudge !== key) {
       setNudge(key);
       return;
     }
     setNudge(null);
+    // こたえて いない ときは さきへ(まえに できた ステップ、または 2回目)
     if (!chkReady) {
       // 2回目は これまでと 同じく さきへ(できていなくても すすめる)
       if (!last) go(cur + 1);
@@ -122,6 +123,12 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
       el?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   };
+  // たしかめの ない ステップ(よむ・であう など)は、「つぎへ」で 通ったら できた(たか 12/16「たんげんに いかないと おわった ことに ならないの?」)
+  const pass = () => {
+    if (steps[cur].check || done[cur]) return;
+    setNow((d) => d.map((v, k) => (k === cur ? true : v)));
+    if (id) markStep(id, cur);
+  };
   const toAfter = () => document.getElementById("learn")?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
   return (
@@ -137,11 +144,8 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
             </li>
           ))}
         </ol>
-        {total > 0 && (
-          <span className="mn-steps-count" aria-live="polite">
-            {total}こ ちゅう {n}こ できた
-          </span>
-        )}
+        {/* 「〜こ ちゅう 〜こ できた」の 文字は 出さない。丸の 色で わかる(たか 12/16「3こ ちゅう 2こ」と 5つの 丸が あわない) */}
+        <span className="mx-sr" aria-live="polite">{`${steps.length}こ ちゅう ${n}こ できた`}</span>
       </div>
       {steps.map((s, i) => (
         <section key={i} id={`step-${i + 1}`} className={`mn-step ${done[i] ? "done" : ""}`} hidden={!all && i !== cur}>
@@ -193,8 +197,15 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
           ) : (
             <span />
           )}
-          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (more ? reveal() : inChecks ? nextCheck() : last ? (flow.inFlow ? flow.next() : toAfter()) : go(cur + 1))}>
-            {last && !more && !flow.inFlow ? after : "つぎへ"}
+          <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => {
+            if (more) return reveal();
+            if (inChecks) return nextCheck();
+            pass();
+            if (last) return flow.inFlow ? flow.next() : toAfter();
+            go(cur + 1);
+          }}>
+            {/* 押すと どう なるかを 文字で: もんだいが のこって いて、いまのが できたら「つぎの もんだい」 */}
+            {inChecks && chkReady ? "つぎの もんだい" : last && !more && !flow.inFlow ? after : "つぎへ"}
             <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
