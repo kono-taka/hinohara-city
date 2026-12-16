@@ -56,11 +56,14 @@ export const type = {
 
 export const motion = [
   { name: "dur-1 / 2", value: "120ms / 200ms", use: "押す・さわる(すぐ返す)" },
-  { name: "dur-3", value: "320ms", use: "カードが持ち上がる・答えの表示" },
-  { name: "dur-4", value: "560ms", use: "あらわれる・正解のはずみ・きらきら" },
+  { name: "dur-3", value: "320ms", use: "小さなしるしの ぷるん・答えの表示" },
+  { name: "dur-4", value: "560ms", use: "あらわれる・正解の ぷるん・ぴょん・きらきら" },
   { name: "dur-5", value: "900ms", use: "ヒーローの大きな形" },
   { name: "ease-out", value: "cubic-bezier(.22,1,.36,1)", use: "あらわれる・持ち上がる(すっと止まる)" },
-  { name: "ease-spring", value: "cubic-bezier(.34,1.56,.64,1)", use: "押す・ぽんっ・はずむ(少し行きすぎて戻る)" },
+  { name: "ease-spring", value: "cubic-bezier(.34,1.56,.64,1)", use: "押したあと ぽよんと戻る(少し行きすぎて戻る)" },
+  { name: "ease-jelly", value: "cubic-bezier(.33,0,.3,1)", use: "ぷるんの1こま1こま。はずみはキーフレームに書く" },
+  { name: "squash & stretch", value: "scale(1.05, .9)", use: "押すと横にふくらんで ぷにっとつぶれる。高さが縮んだぶん横にのびる" },
+  { name: "--j", value: "1(横長の面は .35)", use: "ぷるんの大きさ。文の入った広い面は小さく(読みにくくしない)" },
   { name: "stagger", value: "60ms", use: "並んだものを順番に出す" },
   { name: "scroll reveal", value: "animation-timeline: view()", use: "スクロールで見えたら出る(対応ブラウザのみ)" },
   { name: "reduced motion", value: "prefers-reduced-motion", use: "設定があればすべて止める" },

@@ -67,6 +67,7 @@
   --mx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --mx-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --mx-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --mx-ease-jelly: cubic-bezier(0.33, 0, 0.3, 1); /* ぷるんの1こま1こま(はずみはキーフレームに書く) */
   --mx-dur-1: 120ms;
   --mx-dur-2: 200ms;
   --mx-dur-3: 320ms;
@@ -127,15 +128,81 @@
 /* ============================================================
    2. うごき(キーフレーム)
    ============================================================ */
-@keyframes mx-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes mx-pop-in { 0% { opacity: 0; transform: scale(0.6) translateY(10px); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-@keyframes mx-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
-@keyframes mx-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
-@keyframes mx-wiggle { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-8deg); } 60% { transform: rotate(6deg); } }
-@keyframes mx-burst { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3) rotate(0); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--dx) - 50%), calc(var(--dy) - 50%)) scale(1) rotate(var(--r)); } }
+/*
+ * かわいい うごき(12/16): 「ぷにっ」とつぶれて「ぽよん」と戻る(スクワッシュ&ストレッチ)。
+ * はずみの行きすぎは キーフレームの中に書く(イージングに頼らない)。
+ * --j で はずみの大きさを変えられる(1 = ふつう。横に長い面は 0.4 くらいに下げる)。
+ */
+@keyframes mx-rise {
+  0% { opacity: 0; transform: translateY(18px) scale(0.97, 1.04); animation-timing-function: var(--mx-ease-jelly); }
+  55% { opacity: 1; transform: translateY(-4px) scale(1.01, 0.99); animation-timing-function: var(--mx-ease-jelly); }
+  78% { transform: translateY(1px) scale(0.995, 1.005); animation-timing-function: var(--mx-ease-jelly); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mx-pop-in {
+  0% { opacity: 0; transform: scale(0.3) translateY(14px); animation-timing-function: var(--mx-ease-jelly); }
+  40% { opacity: 1; transform: scale(calc(1 + 0.14 * var(--j, 1)), calc(1 - 0.12 * var(--j, 1))) translateY(0); animation-timing-function: var(--mx-ease-jelly); }
+  60% { transform: scale(calc(1 - 0.07 * var(--j, 1)), calc(1 + 0.08 * var(--j, 1))); animation-timing-function: var(--mx-ease-jelly); }
+  78% { transform: scale(calc(1 + 0.03 * var(--j, 1)), calc(1 - 0.03 * var(--j, 1))); animation-timing-function: var(--mx-ease-jelly); }
+  100% { opacity: 1; transform: none; }
+}
+/* ぷるん: 正解・できた */
+@keyframes mx-pop {
+  0% { transform: scale(1); animation-timing-function: var(--mx-ease-jelly); }
+  22% { transform: scale(calc(1 + 0.12 * var(--j, 1)), calc(1 - 0.1 * var(--j, 1))); animation-timing-function: var(--mx-ease-jelly); }
+  42% { transform: scale(calc(1 - 0.06 * var(--j, 1)), calc(1 + 0.09 * var(--j, 1))); animation-timing-function: var(--mx-ease-jelly); }
+  62% { transform: scale(calc(1 + 0.04 * var(--j, 1)), calc(1 - 0.03 * var(--j, 1))); animation-timing-function: var(--mx-ease-jelly); }
+  80% { transform: scale(calc(1 - 0.015 * var(--j, 1)), calc(1 + 0.015 * var(--j, 1))); animation-timing-function: var(--mx-ease-jelly); }
+  100% { transform: scale(1); }
+}
+/* いやいや: もういちど。首をふるように小さく(こわくない) */
+@keyframes mx-shake {
+  0%, 100% { transform: none; animation-timing-function: var(--mx-ease-jelly); }
+  16% { transform: translateX(-6px) rotate(-2.5deg); animation-timing-function: var(--mx-ease-jelly); }
+  34% { transform: translateX(5px) rotate(2deg); animation-timing-function: var(--mx-ease-jelly); }
+  52% { transform: translateX(-3px) rotate(-1.2deg); animation-timing-function: var(--mx-ease-jelly); }
+  70% { transform: translateX(2px) rotate(0.6deg); animation-timing-function: var(--mx-ease-jelly); }
+  86% { transform: translateX(-1px); animation-timing-function: var(--mx-ease-jelly); }
+}
+/* ふりふり: アイコンにさわったとき */
+@keyframes mx-wiggle {
+  0%, 100% { transform: rotate(0) scale(1); animation-timing-function: var(--mx-ease-jelly); }
+  18% { transform: rotate(-12deg) scale(1.08); animation-timing-function: var(--mx-ease-jelly); }
+  38% { transform: rotate(10deg) scale(1.08); animation-timing-function: var(--mx-ease-jelly); }
+  58% { transform: rotate(-6deg) scale(1.04); animation-timing-function: var(--mx-ease-jelly); }
+  78% { transform: rotate(3deg) scale(1.02); animation-timing-function: var(--mx-ease-jelly); }
+}
+/* ぴょん: しゃがんで とんで 着地で つぶれる */
+@keyframes mx-hop {
+  0%, 100% { transform: none; animation-timing-function: var(--mx-ease-jelly); }
+  15% { transform: translateY(0) scale(1.1, 0.88); animation-timing-function: var(--mx-ease-jelly); }
+  40% { transform: translateY(-14px) scale(0.94, 1.08); animation-timing-function: var(--mx-ease-jelly); }
+  62% { transform: translateY(0) scale(1.08, 0.92); animation-timing-function: var(--mx-ease-jelly); }
+  80% { transform: translateY(-2px) scale(0.98, 1.02); animation-timing-function: var(--mx-ease-jelly); }
+}
+@keyframes mx-burst {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.2) rotate(0); }
+  35% { opacity: 1; transform: translate(calc(var(--dx) * 0.8 - 50%), calc(var(--dy) * 0.8 - 50%)) scale(1.25) rotate(calc(var(--r) * 0.5)); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) - 50%), calc(var(--dy) + 14px - 50%)) scale(0.5) rotate(var(--r)); }
+}
 @keyframes mx-ring { 0% { opacity: 0.55; transform: translate(-50%, -50%) scale(0); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
-@keyframes mx-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(3deg); } }
-@keyframes mx-blob-in { from { transform: scale(0.2) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+/* ふわふわ: 浮かびながら すこし のびちぢみ(いきをしているように) */
+@keyframes mx-float {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
+  25% { transform: translateY(-5px) rotate(1.5deg) scale(0.99, 1.015); }
+  50% { transform: translateY(-8px) rotate(3deg) scale(1, 1); }
+  75% { transform: translateY(-3px) rotate(1.5deg) scale(1.015, 0.99); }
+}
+@keyframes mx-blob-in {
+  0% { transform: scale(0.2) rotate(-30deg); opacity: 0; animation-timing-function: var(--mx-ease-jelly); }
+  55% { transform: scale(1.12, 0.92) rotate(4deg); opacity: 1; animation-timing-function: var(--mx-ease-jelly); }
+  75% { transform: scale(0.96, 1.05) rotate(-1deg); animation-timing-function: var(--mx-ease-jelly); }
+  100% { transform: none; opacity: 1; }
+}
+
+/* 横に長い面は はずみを小さく(ぷるんが大きすぎると読みにくい) */
+.mx .pq-a, .mx .dr-run, .mx .kj-pane, .mx .kj-quiz, .mx .dr-box, .mn-sort-card, .mn-shop-item { --j: 0.35; }
 
 /* 読み込み時に下から出る。--i で順番にずらす */
 .mx-in { animation: mx-rise var(--mx-dur-4) var(--mx-ease-out) both; animation-delay: calc(var(--i, 0) * var(--mx-stagger)); }
@@ -153,7 +220,7 @@
 .mx-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 1.15; letter-spacing: 0.02em; }
 .mx-logo small { display: block; font-size: 11px; font-weight: 700; color: var(--mx-ink-2); letter-spacing: 0.06em; }
 .mx-logo-mark { width: 40px; height: 40px; border-radius: 13px; background: var(--mx-sun); display: grid; place-items: center; box-shadow: inset 0 -3px 0 var(--mx-sun-deep); transition: transform var(--mx-dur-3) var(--mx-ease-spring); flex: none; }
-.mx-logo:hover .mx-logo-mark { transform: rotate(-10deg) scale(1.06); }
+.mx-logo:hover .mx-logo-mark { transform-origin: 50% 100%; animation: mx-hop var(--mx-dur-4) var(--mx-ease-jelly); }
 .mx-header nav { display: flex; gap: 2px; }
 .mx-header nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 18px; transition: background var(--mx-dur-2) var(--mx-ease-out); }
 .mx-header nav a:hover { background: rgba(30, 34, 70, 0.06); }
@@ -176,7 +243,7 @@
   -webkit-tap-highlight-color: transparent; user-select: none;
 }
 .mx-btn:hover, .mn-answer button:hover, .mn-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
-.mx-btn:active, .mn-answer button:active, .mn-btn:active { transform: translateY(2px) scale(0.97); box-shadow: inset 0 -1px 0 var(--b-deep), 0 2px 6px -4px var(--b); transition-duration: var(--mx-dur-1); }
+.mx-btn:active, .mn-answer button:active, .mn-btn:active { transform: translateY(2px) scale(1.05, 0.9); box-shadow: inset 0 -1px 0 var(--b-deep), 0 2px 6px -4px var(--b); transition-duration: var(--mx-dur-1); }
 .mx-btn.sun { --b: var(--mx-sun); --b-deep: var(--mx-sun-deep); --b-ink: var(--mx-ink); }
 .mx-btn.ghost { --b: #fff; --b-deep: #dcd8ce; --b-ink: var(--mx-ink); }
 .mx-btn.dark { --b: var(--mx-ink); --b-deep: #0c0f2a; }
@@ -279,9 +346,9 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
 .mn-practice { padding-left: 0; list-style: none; counter-reset: ex; display: grid; gap: var(--mx-sp-4); margin: 0; }
 .mn-ex { counter-increment: ex; border-radius: var(--mx-r-l); padding: var(--mx-sp-5) var(--mx-sp-5) var(--mx-sp-5) 84px; position: relative; background: var(--mx-surface); box-shadow: var(--mx-sh-1); transition: background var(--mx-dur-3), box-shadow var(--mx-dur-3); }
 .mn-ex::before { content: counter(ex); position: absolute; left: 22px; top: 22px; width: 44px; height: 44px; border-radius: 14px; background: var(--mx-subj-soft); color: var(--mx-subj-deep); display: grid; place-items: center; font-weight: 900; font-size: 18px; transition: background var(--mx-dur-2), color var(--mx-dur-2); }
-.mn-ex.ok { background: var(--mx-good-soft); box-shadow: none; animation: mx-pop var(--mx-dur-3) var(--mx-ease-spring); }
+.mn-ex.ok { --j: 0.35; background: var(--mx-good-soft); box-shadow: none; animation: mx-pop var(--mx-dur-4) var(--mx-ease-spring); }
 .mn-ex.ok::before { content: ""; background: var(--mx-good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M12 23l7 7 14-15' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; animation: mx-badge var(--mx-dur-4) var(--mx-ease-spring); }
-@keyframes mx-badge { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes mx-badge { 0% { transform: scale(0.3) rotate(-20deg); animation-timing-function: var(--mx-ease-jelly); } 45% { transform: scale(1.25, 1.05) rotate(6deg); animation-timing-function: var(--mx-ease-jelly); } 65% { transform: scale(0.92, 1.1) rotate(-2deg); animation-timing-function: var(--mx-ease-jelly); } 82% { transform: scale(1.04, 0.97); animation-timing-function: var(--mx-ease-jelly); } 100% { transform: none; } }
 .mn-ex.ng .mn-answer, .mn-ex.ng .mn-choices { animation: mx-shake var(--mx-dur-4) var(--mx-ease-out); }
 .mn-ex .mn-fig { box-shadow: none; padding: 0; background: none; border: 0; border-radius: 0; }
 .mn-ex .mn-ex-photo { width: 100%; }
@@ -298,7 +365,7 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
 .mn-more { margin-top: var(--mx-sp-5, 20px); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 .mn-more-btn { font: inherit; font-weight: 900; font-size: 17px; min-height: 52px; padding: 0 24px; border-radius: 26px; border: 0; background: var(--mx-subj); color: #fff; cursor: var(--mx-cur-pointer, pointer); box-shadow: var(--mx-sh-1); transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
 .mn-more-btn:hover { transform: translateY(-2px); }
-.mn-more-btn:active { transform: translateY(1px) scale(0.97); }
+.mn-more-btn:active { transform: translateY(1px) scale(1.05, 0.9); }
 .mn-choice.picked { background: var(--mx-subj-soft); border-color: var(--mx-subj); box-shadow: inset 0 -3px 0 var(--mx-subj); }
 .mn-res { margin-top: var(--mx-sp-3); font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 8px; animation: mx-rise var(--mx-dur-3) var(--mx-ease-out); }
 .mn-res.ok { color: var(--mx-good); }
@@ -309,7 +376,8 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
 /* せいかいの きらきら */
 .mx-burst { position: relative; display: inline-block; width: 0; height: 0; }
 .mx-burst { margin-right: 4px; }
-.mx-burst i { position: absolute; left: 10px; top: 0; animation: mx-burst 820ms cubic-bezier(0.15, 0.9, 0.3, 1) both; pointer-events: none; }
+.mx-burst i { position: absolute; left: 10px; top: 0; animation: mx-burst 900ms cubic-bezier(0.2, 0.8, 0.3, 1) both; pointer-events: none; }
+.mx-burst i.star { clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 100%, 50% 78%, 19% 100%, 29% 61%, 0 38%, 37% 35%); }
 .mx-burst::before { content: ""; position: absolute; left: 10px; top: 0; width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--mx-good); animation: mx-ring 600ms var(--mx-ease-out) both; pointer-events: none; }
 
 /* あそんで まなぶ */
@@ -320,7 +388,7 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
 .mn-game svg g[role="button"]:active { transform: scale(0.92); }
 @keyframes mx-hint { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
 .mn-game svg circle.mx-empty { animation: mx-hint 1.6s var(--mx-ease-inout) infinite; }
-@keyframes mx-drop { 0% { opacity: 0; transform: translateY(-24px) scale(0.6); } 100% { opacity: 1; transform: none; } }
+@keyframes mx-drop { 0% { opacity: 0; transform: translateY(-24px) scale(0.7, 1.2); animation-timing-function: var(--mx-ease-jelly); } 50% { opacity: 1; transform: translateY(0) scale(1.22, 0.78); animation-timing-function: var(--mx-ease-jelly); } 70% { transform: translateY(-3px) scale(0.92, 1.08); animation-timing-function: var(--mx-ease-jelly); } 86% { transform: scale(1.04, 0.96); animation-timing-function: var(--mx-ease-jelly); } 100% { opacity: 1; transform: none; } }
 .mn-game svg circle.mx-drop { animation: mx-drop var(--mx-dur-3) var(--mx-ease-spring) both; transform-box: fill-box; transform-origin: center; }
 .mn-game-eq { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; margin: var(--mx-sp-4) 0 0; display: inline-flex; gap: 10px; align-items: baseline; background: #fff; border-radius: 22px; padding: 6px 22px; box-shadow: var(--mx-sh-1); }
 .mn-game-eq b { color: var(--mx-subj); font-size: 30px; display: inline-block; animation: mx-pop var(--mx-dur-3) var(--mx-ease-spring); }
@@ -329,7 +397,7 @@ a.mx-unit-card:hover .mx-unit-no { background: var(--mx-subj); color: #fff; tran
 .mn-coin small { display: block; font-size: 12px; letter-spacing: 0.04em; }
 .mn-coin.ten { background: radial-gradient(circle at 35% 30%, #f6c9a0, #d48a52 60%, #a8602c); color: #fff; box-shadow: inset 0 -4px 0 #87481c, 0 6px 14px -6px rgba(135, 72, 28, 0.8); }
 .mn-coin:hover { transform: translateY(-3px) rotate(-6deg); }
-.mn-coin:active { transform: translateY(2px) scale(0.92); }
+.mn-coin:active { transform: translateY(2px) scale(1.1, 0.86); }
 .mn-shop-item { display: flex; align-items: center; gap: var(--mx-sp-4); background: #fff; border-radius: var(--mx-r-m); padding: var(--mx-sp-3) var(--mx-sp-5) var(--mx-sp-3) var(--mx-sp-3); width: fit-content; margin-bottom: var(--mx-sp-3); box-shadow: var(--mx-sh-1); animation: mx-pop-in var(--mx-dur-4) var(--mx-ease-spring); }
 .mn-shop-pic { width: 84px; height: 84px; border-radius: 20px; background: var(--mx-sunken); display: grid; place-items: center; }
 .mn-shop-name { font-size: 17px; font-weight: 900; }
@@ -586,7 +654,7 @@ a.mx-card, a.mx-card.flat {
   background: #fff; border: 2px solid var(--mx-line); box-shadow: 0 4px 0 var(--mx-edge);
 }
 a.mx-card:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--mx-edge), 0 14px 24px -14px rgba(30,34,70,0.25); border-color: color-mix(in srgb, var(--mx-subj) 45%, var(--mx-line)); }
-a.mx-card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge); }
+a.mx-card:active { transform: translateY(3px) scale(1.008, 0.985); box-shadow: 0 1px 0 var(--mx-edge); }
 a.mx-subject.main { border-color: transparent; box-shadow: 0 5px 0 var(--mx-subj-deep); }
 a.mx-subject.main:hover { box-shadow: 0 8px 0 var(--mx-subj-deep), 0 18px 30px -14px color-mix(in srgb, var(--mx-subj) 60%, transparent); border-color: transparent; }
 a.mx-subject.main:active { box-shadow: 0 1px 0 var(--mx-subj-deep); }
@@ -601,13 +669,13 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 /* えらぶ ボタン・ゲームの 部品 */
 .mn-choice { border: 2px solid var(--mx-line); box-shadow: 0 4px 0 var(--mx-edge); }
 .mn-choice:hover { box-shadow: 0 6px 0 var(--mx-edge); }
-.mn-choice:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge); }
+.mn-choice:active { transform: translateY(3px) scale(1.05, 0.92); box-shadow: 0 1px 0 var(--mx-edge); }
 .mn-choice.picked { box-shadow: 0 4px 0 var(--mx-subj); }
 .mn-tile, .mn-char, .mn-paint { border: 2px solid var(--mx-line); box-shadow: 0 4px 0 var(--mx-edge); }
-.mn-tile:active, .mn-char:active, .mn-paint:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge); }
+.mn-tile:active, .mn-char:active, .mn-paint:active { transform: translateY(3px) scale(1.06, 0.9); box-shadow: 0 1px 0 var(--mx-edge); }
 .mn-char { background-color: #fff; }
 .mn-bin-btn { box-shadow: 0 4px 0 var(--mx-subj-deep); }
-.mn-bin-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-subj-deep); }
+.mn-bin-btn:active { transform: translateY(3px) scale(1.03, 0.94); box-shadow: 0 1px 0 var(--mx-subj-deep); }
 .mn-answer input { border: 2.5px solid #c4c6d8; background: #fff; }
 .mn-speak { border: 2px solid color-mix(in srgb, var(--mx-subj) 35%, transparent); box-shadow: 0 3px 0 color-mix(in srgb, var(--mx-subj) 30%, transparent); }
 .mn-cell { box-shadow: inset 0 -2px 0 rgba(30,34,70,0.08); }
