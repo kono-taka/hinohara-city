@@ -336,3 +336,6 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 .mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap { max-width: 760px; border-top: 1px solid var(--mx-line-soft); padding-top: var(--mx-sp-4); }
 .mx:has(.mx-hnav-lesson) .mx-footer strong { font-size: 13px; color: var(--mx-ink-2); margin-bottom: 2px; }
 .mx:has(.mx-hnav-lesson) .mx-footer a { color: var(--mx-ink-2); }
+/* 学ぶ ページの フッターは「架空の まち」の 1文と リンクだけ(はらっぱの 説明は ホーム・一覧・about に ある) */
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > strong,
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap > span:nth-of-type(1) { display: none; }
