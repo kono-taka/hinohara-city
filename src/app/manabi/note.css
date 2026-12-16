@@ -6,16 +6,19 @@
  *
  * 部品は変えず、色の変数を 墨(すみ)に まとめて 置きかえる 1枚の層。layout.tsx で いちばん 後に 読む。
  * - 色が つくのは: 挿絵・キャラ・写真、道の 進みぐあい(--mx-tint、くすんだ 教科色)、正誤の しるし(おちついた 緑・朱)
- * - 柄: 紙は 方眼の 点、帯は 方眼、たいせつは 蛍光ペンの 線
+ * 2版(12/17 たか「悪くないけど安っぽい」): 方眼・点・蛍光ペン・太い墨の ふちと 厚みを やめ、
+ *   細い 線(1px)・やわらかい 影・広い 余白で 上質に。押せる/読むだけの 見分けは 線と 影の 有無で
  */
 
 :root .mx {
-  --nt-ink: #24262c;
-  --nt-ink-2: #5d5f66;
-  --nt-paper: #fcfbf8;
-  --nt-rule: #e7e4dc;
-  --nt-dot: #dcd8cf;
-  --nt-marker: #f6e38c;
+  --nt-ink: #26282d;
+  --nt-ink-2: #6b6d72;
+  --nt-paper: #f7f5f0;
+  --nt-rule: #e4e0d7;
+  --nt-hair: #d6d2c8;
+  --nt-edge: #cbc6ba;
+  --nt-marker: #ece4c8;
+  --nt-lift: 0 1px 0 var(--nt-edge), 0 6px 16px -10px rgba(38, 40, 45, 0.18);
 
   --mx-ink: var(--nt-ink);
   --mx-bg: var(--nt-paper);
@@ -28,10 +31,6 @@
   --mx-retry: #bf6748;
   --mx-retry-soft: #f6ebe5;
   background-color: var(--nt-paper);
-  /* 方眼ノートの 点(うすく。文の じゃまに ならない 濃さ) */
-  background-image: radial-gradient(circle, var(--nt-dot) 1px, transparent 1.3px);
-  background-size: 22px 22px;
-  background-attachment: fixed;
 }
 
 /* 教科の 色は ぜんぶ 墨に。教科の 見分けは 名前・アイコン・挿絵で。
@@ -57,84 +56,95 @@
 :root .mx .mx-s-katei { --mx-tint: #c08a6f; --mx-tint-soft: #f4eae4; }
 :root .mx .mx-s-okane { --mx-tint: #b39a5a; --mx-tint-soft: #f2eddf; }
 
-/* ── ヘッダー: 紙の 上の 白い 帯。ロゴは 墨の 四角 ── */
-:root .mx .mx-header { background: rgba(252, 251, 248, 0.88); border-bottom: 1.5px solid var(--nt-ink); }
-:root .mx .mx-logo-mark { background: #fff; box-shadow: none; border: 1.5px solid var(--nt-ink); }
+/* ── ヘッダー: 紙と 同じ 色に、細い 線 1本 ── */
+:root .mx .mx-header { background: rgba(247, 245, 240, 0.9); border-bottom: 1px solid var(--nt-rule); }
+:root .mx .mx-logo-mark { background: var(--nt-ink); box-shadow: none; border: 0; }
+:root .mx .mx-logo-mark svg { color: #fff; }
+:root .mx .mx-header nav button.mx-menu-btn, :root .mx .mx-header nav a.mx-up { background: #fff; border: 1px solid var(--nt-hair); box-shadow: var(--nt-lift); color: var(--nt-ink); }
+:root .mx .mx-menu-dot { background: var(--mx-retry); }
 
-/* ── 帯(ページの 頭): 色の 帯を やめて 方眼の 紙。下に 墨の 線 ── */
-:root .mx .mx-hero, :root .mx .gr-hero {
-  background-color: #fff;
-  background-image:
-    linear-gradient(var(--nt-rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--nt-rule) 1px, transparent 1px);
-  background-size: 18px 18px;
-  background-position: -1px -1px;
-  color: var(--nt-ink);
-  border-bottom: 1.5px solid var(--nt-ink);
-}
+/* ── ページの 頭: 色の 帯も 柄も なし。紙の 上に 大きな 文字と 余白だけ ── */
+:root .mx .mx-hero, :root .mx .gr-hero { background: transparent; color: var(--nt-ink); border-bottom: 1px solid var(--nt-rule); }
 :root .mx .mx-hero h1, :root .mx .mx-hero p, :root .mx .gr-hero .mx-crumb a { color: var(--nt-ink); }
+:root .mx .mx-hero p { color: var(--nt-ink-2); }
 :root .mx .mx-hero h1 .n { color: var(--nt-ink); }
-:root .mx .mx-home-hero h1 em { background: linear-gradient(transparent 60%, var(--nt-marker) 60%, var(--nt-marker) 92%, transparent 92%); }
+:root .mx .mx-home-hero h1 em { background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: var(--nt-edge); }
 
-/* 学年の えらび: 白い ます+墨の ふち。いまの 学年は 墨で ぬる */
-:root .mx .gr-hero .gr-tile, :root .mx .gr-tile { background: #fff; border: 1.5px solid var(--nt-ink); box-shadow: 0 3px 0 var(--nt-ink); color: var(--nt-ink); }
+/* 学年の えらび: 白い ます+細い 線。いまの 学年は 墨で ぬる */
+:root .mx .gr-hero .gr-tile, :root .mx .gr-tile { background: #fff; border: 1px solid var(--nt-hair); box-shadow: var(--nt-lift); color: var(--nt-ink); }
 :root .mx .gr-hero .gr-tile .n, :root .mx .gr-tile .n { color: var(--nt-ink); }
-:root .mx .gr-hero .gr-tile.on, :root .mx .gr-tile.on { background: var(--nt-ink); color: #fff; box-shadow: 0 3px 0 #000; }
+:root .mx .gr-hero .gr-tile.on, :root .mx .gr-tile.on { background: var(--nt-ink); border-color: var(--nt-ink); color: #fff; box-shadow: none; }
 :root .mx .gr-hero .gr-tile.on .n, :root .mx .gr-tile.on .n, :root .mx .gr-tile.on .s { color: #fff; }
 
-/* ── 押せる カード: 白+墨の ふち+下の 厚み(見分けの ルールは そのまま、色だけ 墨に) ── */
+/* ── 押せる カード: 白+細い 線+下に 1pxの 厚みと やわらかい 影(見分けの ルールは そのまま、線を 細く) ── */
 :root .mx a.mx-card, :root .mx .mx-subject, :root .mx .mn-resume {
   background: #fff;
-  border: 1.5px solid var(--nt-ink);
-  box-shadow: 0 3px 0 var(--nt-ink);
+  border: 1px solid var(--nt-hair);
+  box-shadow: var(--nt-lift);
   color: var(--nt-ink);
 }
 :root .mx .mx-subject.main { background: #fff; color: var(--nt-ink); }
 :root .mx .mx-subject.main h3, :root .mx .mx-subject h3 { color: var(--nt-ink); }
-:root .mx .mx-subject .icon { background: var(--mx-tint); box-shadow: none; border: 1.5px solid var(--nt-ink); }
-:root .mx .mx-subject .arrow { background: #fff; color: var(--nt-ink); border: 1.5px solid var(--nt-ink); }
-:root .mx .mx-chip.subj { background: #fff; color: var(--nt-ink); border: 1px solid var(--nt-ink-2); }
+:root .mx .mx-subject .icon { background: var(--mx-tint); box-shadow: none; border: 0; }
+:root .mx .mx-subject .arrow { background: transparent; color: var(--nt-ink-2); border: 0; }
+:root .mx .mx-chip.subj { background: transparent; color: var(--nt-ink-2); border: 0; padding: 0; }
 :root .mx .mn-resume small { color: var(--nt-ink-2); }
 
-/* ── ボタン: 主は 墨ぬり、ほかは 白+墨の ふち ── */
-:root .mx .mn-pager-back { background: #fff; border: 1.5px solid var(--nt-ink); }
+/* ── ボタン: 主は 墨ぬり、もどるは 白+細い 線 ── */
+:root .mx .mn-pager-back { background: #fff; border: 1px solid var(--nt-hair); }
 
-/* ── たいせつ: 黄色い 面を やめて 蛍光ペンで 引いた 線 ── */
-:root .mx .mn-key { background: #fff; box-shadow: none; border: 1.5px solid var(--nt-ink); }
-:root .mx .mn-key::before { background: var(--nt-ink); color: #fff; }
-:root .mx .mn-key > *:not(:first-child), :root .mx .mn-key p {
-  background: linear-gradient(transparent 58%, var(--nt-marker) 58%, var(--nt-marker) 94%, transparent 94%);
-  display: inline;
-}
+/* ── たいせつ: 色の 面を やめて 左に 墨の 細い 線 ── */
+:root .mx .mn-key { background: #fff; box-shadow: none; border: 0; border-left: 3px solid var(--nt-ink); border-radius: 4px 14px 14px 4px; }
+:root .mx .mn-key::before { background: transparent; color: var(--nt-ink-2); padding: 0; }
 
-/* ── ふきだし: 白い 紙に 墨の 細い ふち ── */
-:root .mx-kids .mn-say p { border: 1.5px solid var(--nt-ink); box-shadow: none; }
+/* ── ふきだし: 読むだけなので 線も 影も なし。白い 面だけ ── */
+:root .mx-kids .mn-say p { border: 0; box-shadow: none; background: #fff; }
 
 /* ── 道(もくじ): 色が 残るのは ここ。くすんだ 教科色で ぬる ── */
 :root .mx .up-path { background: transparent; }
-:root .mx .up-band { background: #fff; color: var(--nt-ink); border: 1.5px solid var(--nt-ink); box-shadow: 0 3px 0 var(--nt-ink); }
-:root .mx .up-bar { background: var(--nt-rule); }
+:root .mx .up-band { background: #fff; color: var(--nt-ink); border: 1px solid var(--nt-hair); box-shadow: none; }
+:root .mx .up-band h2 { color: var(--nt-ink); }
+:root .mx .up-bar { background: var(--nt-rule); height: 6px; }
 :root .mx .up-bar i { background: var(--mx-tint); }
-:root .mx .up-curve path, :root .mx .up-line { stroke: var(--nt-rule); background: var(--nt-rule); }
-/* まだの 道は 点線(ノートの 下書き)、できた 道は くすんだ 色の 実線 */
-:root .mx .up-curve path { stroke-dasharray: 2 18; stroke-width: 10; stroke: #cfcac0; }
-:root .mx .up-curve.lit path { stroke: var(--mx-tint); stroke-dasharray: none; stroke-width: 12; }
-:root .mx .up-line { background: repeating-linear-gradient(#cfcac0 0 6px, transparent 6px 20px); }
-:root .mx .up-line.lit { background: var(--mx-tint); }
-:root .mx .up-u.done .up-node.ph, :root .mx .up-u.goal .up-node.ph { box-shadow: 0 0 0 3px var(--mx-tint), 0 10px 22px rgba(40, 40, 40, 0.16); }
+:root .mx .up-curve path { stroke: var(--nt-hair); stroke-width: 3; stroke-dasharray: 1 9; }
+:root .mx .up-curve.lit path { stroke: var(--mx-tint); stroke-dasharray: none; stroke-width: 6; }
+:root .mx .up-line { width: 3px; margin-left: 4px; background: repeating-linear-gradient(var(--nt-hair) 0 1px, transparent 1px 10px); }
+:root .mx .up-line.lit { width: 6px; margin-left: 3px; background: var(--mx-tint); }
+:root .mx .up-node.ph { box-shadow: 0 0 0 1px var(--nt-hair), 0 6px 14px -6px rgba(38, 40, 45, 0.2); }
+:root .mx .up-u.done .up-node.ph, :root .mx .up-u.goal .up-node.ph { box-shadow: 0 0 0 2px var(--mx-tint), 0 6px 14px -6px rgba(38, 40, 45, 0.2); }
 :root .mx .up-u.goal .up-node.ph { animation-name: nt-pulse; }
-@keyframes nt-pulse { 0%, 100% { box-shadow: 0 0 0 3px var(--mx-tint), 0 0 0 9px var(--mx-tint-soft), 0 10px 22px rgba(40, 40, 40, 0.16); } 50% { box-shadow: 0 0 0 3px var(--mx-tint), 0 0 0 15px var(--mx-tint-soft), 0 10px 22px rgba(40, 40, 40, 0.16); } }
-:root .mx .up-badge { background: var(--mx-tint); }
-:root .mx .up-u.done .up-tag { background: var(--mx-tint-soft); border-color: var(--mx-tint); color: var(--nt-ink); }
-:root .mx .up-tag em { background: var(--nt-ink); }
-:root .mx .up-card { background: #fff; color: var(--nt-ink); border: 1.5px solid var(--nt-ink); box-shadow: 0 4px 0 var(--nt-ink); }
-:root .mx .up-card::before { background: #fff; border-left: 1.5px solid var(--nt-ink); border-top: 1.5px solid var(--nt-ink); }
-:root .mx .up-go { background: var(--nt-ink); color: #fff; box-shadow: 0 3px 0 #000; }
-:root .mx .up-all { background: #fff; border: 1.5px dashed var(--nt-ink-2); color: var(--nt-ink); }
+@keyframes nt-pulse { 0%, 100% { box-shadow: 0 0 0 2px var(--mx-tint), 0 0 0 8px var(--mx-tint-soft); } 50% { box-shadow: 0 0 0 2px var(--mx-tint), 0 0 0 14px var(--mx-tint-soft); } }
+:root .mx .up-badge { background: var(--mx-tint); box-shadow: 0 0 0 2px #fff; }
+:root .mx .up-badge.no { background: #fff; color: var(--nt-ink-2); box-shadow: 0 0 0 1px var(--nt-hair); }
+:root .mx .up-tag { border: 1px solid var(--nt-hair); background: #fff; color: var(--nt-ink-2); }
+:root .mx .up-u.done .up-tag { background: #fff; border-color: var(--nt-hair); color: var(--nt-ink); }
+:root .mx .up-tag em { background: transparent; color: var(--mx-tint); padding: 0; font-weight: 700; }
+:root .mx .up-card { background: #fff; color: var(--nt-ink); border: 1px solid var(--nt-hair); box-shadow: 0 12px 28px -14px rgba(38, 40, 45, 0.3); }
+:root .mx .up-card::before { background: #fff; border-left: 1px solid var(--nt-hair); border-top: 1px solid var(--nt-hair); border-radius: 2px; }
+:root .mx .up-card small, :root .mx .up-card .tags { color: var(--nt-ink-2); }
+:root .mx .up-go { background: var(--nt-ink); color: #fff; box-shadow: none; }
+:root .mx .up-all { background: transparent; border: 1px solid var(--nt-hair); color: var(--nt-ink); }
 
 /* 進みバー(学ぶ ページの 上)も くすんだ 色 */
 :root .mx .mn-trail li.done, :root .mx .mn-trail li.done *, :root .mx .mn-trail li.cur, :root .mx .mn-trail li.cur * { --mx-subj: var(--mx-tint); --mx-subj-deep: var(--mx-tint); }
 
-/* メニューの ボタン: 黄色を やめて 白+墨の ふち。しらせの 数は 朱 */
-:root .mx .mx-header nav button.mx-menu-btn, :root .mx .mx-header nav a.mx-up { background: #fff; border: 1.5px solid var(--nt-ink); box-shadow: 0 3px 0 var(--nt-ink); color: var(--nt-ink); }
-:root .mx .mx-menu-dot { background: var(--mx-retry); }
+/* ── 教科の カード: ぜんぶ 同じ 大きさ(12/17 たか「国語と算数だけ大きいのが気になる」)。
+   上に 教科の 顔(静物写真)、下に 名前。2列(広い 画面は 4列) ── */
+:root .mx .mx-grid.subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { :root .mx .mx-grid.subjects { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+:root .mx .mx-grid.subjects .mx-subject { grid-column: auto; min-height: 0; padding: 0; justify-content: flex-start; border-radius: 18px; }
+:root .mx .mx-grid.subjects .mx-subject > span:not(.mx-subject-face):not(.icon):not(.arrow) { display: block; padding: 10px 14px 14px; }
+:root .mx .mx-grid.subjects .mx-subject h3 { font-size: 17px; margin: 0; }
+:root .mx .mx-grid.subjects .mx-subject .mx-chip { margin-top: 2px !important; font-size: 13px; }
+:root .mx .mx-grid.subjects .mx-subject .arrow { display: none; }
+:root .mx .mx-grid.subjects .mx-subject .icon { margin: 14px 14px 0; width: 44px; height: 44px; border-radius: 12px; }
+:root .mx .mx-subject-face { display: block; aspect-ratio: 1; overflow: hidden; background: var(--mx-sunken); border-bottom: 1px solid var(--nt-rule); }
+:root .mx .mx-subject-face img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); transition: transform var(--mx-dur-3) var(--mx-ease-out); }
+:root .mx a.mx-subject:hover .mx-subject-face img { transform: scale(1.36); }
+:root .mx .mx-grid.subjects .mx-subject .mn-subj-bar { margin-top: 6px; }
+:root .mx .mx-grid.subjects .mn-subj-bar .bar { height: 4px; background: var(--nt-rule); }
+:root .mx .mx-grid.subjects .mn-subj-bar .bar i { background: var(--mx-tint); }
+:root .mx .mx-grid.subjects .mn-subj-bar .n { font-size: 12px; color: var(--nt-ink-2); line-height: 1.5; }
+:root .mx .mx-subject-face.big { width: 76px; height: 76px; flex: none; border-radius: 18px; border: 1px solid var(--nt-hair); }
+:root .mx .gr-mono { border: 1px solid var(--nt-hair); border-top: 1px solid var(--nt-hair); }
+:root .mx .mn-story { border-top: 1px solid var(--nt-hair); }

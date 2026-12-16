@@ -1,11 +1,12 @@
 import { DoneMark, Kyou, Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
+import SubjFace from "@/components/manabi/SubjFace";
 import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
-import { Illust, type IllustName } from "@/components/manabi/Illust";
+import { Illust } from "@/components/manabi/Illust";
 import { courses } from "@/lib/manabi/courses";
 import { EIGO } from "@/lib/manabi/eigo";
 import { HASHIRA, startHere } from "@/lib/manabi/michi";
@@ -35,11 +36,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /* 教科カードの 大きさと、のせる イラスト(1年の ように 教科が そろった 学年で つかう) */
-const look: Record<string, { size: "main" | "wide" | "std"; art: IllustName[] }> = {
-  kokugo: { size: "main", art: ["book", "pencil", "notebook"] },
-  sansu: { size: "main", art: ["apple", "orange", "candy"] },
-  doutoku: { size: "wide", art: ["heart", "hands"] },
-};
 
 export default async function GradePage({ params }: { params: Params }) {
   const n = Number((await params).g);
@@ -48,7 +44,6 @@ export default async function GradePage({ params }: { params: Params }) {
   const open = gradeCourses(g);
   // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
   const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
-  const full = open.length >= 5;
   const mono = MONOGATARI[g];
   const scenes = bamenOf(g);
   // きょうの 1つ: さんすう と こくご を かわりばんこに
@@ -119,22 +114,14 @@ export default async function GradePage({ params }: { params: Params }) {
                   </span>
                 </div>
               );
-            const lk = full ? look[c.key] ?? { size: "std", art: [] } : { size: "std" as const, art: [] as IllustName[] };
             return (
-              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject ${lk.size} mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
-                <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
+              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject std mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
+                <SubjFace k={c.key} />
                 <span>
                   <h3>{bun(gk(c.subjectKana, g))}</h3>
                   <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
                   {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} />}
                 </span>
-                {lk.art.length > 0 && (
-                  <span className="mx-subject-art" aria-hidden="true">
-                    {lk.art.map((a, j) => (
-                      <span key={a} className="mx-float" style={{ ["--i" as string]: j }}><Illust name={a} size={lk.size === "main" ? 64 : 52} /></span>
-                    ))}
-                  </span>
-                )}
                 <span className="arrow" aria-hidden="true">→</span>
               </Link>
             );
@@ -167,7 +154,7 @@ export default async function GradePage({ params }: { params: Params }) {
             <div className="mx-grid subjects">
               {extra.map(({ h, c, here }, i) => (
                 <Link key={h.key} href={`/manabi/${c!.slug}`} className={`mx-card mx-subject std mx-s-${c!.key} mx-in`} style={{ ["--i" as string]: i }}>
-                  <span className="icon mx-wiggle"><Illust name={`s-${c!.key}` as IllustName} size={36} /></span>
+                  <SubjFace k={c!.key} />
                   <span>
                     <h3>{bun(gk(c!.subjectKana, g))}</h3>
                     <span className="mx-chip subj" style={{ marginTop: 8 }}>{here.length > 0 ? `${g}ねんから: ${here.map((x) => x.title).join("・")}` : "どこからでも はじめられる"}</span>
@@ -176,7 +163,7 @@ export default async function GradePage({ params }: { params: Params }) {
                 </Link>
               ))}
               <Link href="/manabi/eigo" className="mx-card mx-subject std mx-s-gaikoku mx-in" style={{ ["--i" as string]: extra.length }}>
-                <span className="icon mx-wiggle"><Illust name="s-gaikoku" size={36} /></span>
+                <SubjFace k="gaikoku" />
                 <span>
                   <h3>えいごで はなそう</h3>
                   <span className="mx-chip subj" style={{ marginTop: 8 }}>{`${g}ねんから: ${EIGO.filter((x) => x.meyasu <= g).length}この ばめん`}</span>

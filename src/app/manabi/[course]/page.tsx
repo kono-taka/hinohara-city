@@ -1,6 +1,9 @@
 import { bun } from "@/components/manabi/bun";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
+import fs from "node:fs";
+import path from "node:path";
+import SubjFace from "@/components/manabi/SubjFace";
 import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -76,7 +79,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span>{!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{bun(gk(`${c.grade}ねんせい`, c.grade))}</Link><span>›</span></>}<span>{bun(c.extra ? c.subjectKana : gk(c.subjectKana, c.grade))}</span></nav>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>
+            {fs.existsSync(path.join(process.cwd(), "public", `/manabi/photo/kyouka-${c.key}.webp`)) ? <SubjFace k={c.key} big /> : <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>}
             <h1 className="mx-in">{bun(name)}</h1>
           </div>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
