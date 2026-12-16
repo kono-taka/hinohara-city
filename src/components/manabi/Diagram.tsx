@@ -1242,7 +1242,8 @@ export default function Diagram({ d, caption }: { d: D; caption?: string }) {
     case "steps": return <Steps items={d.items} caption={caption} />;
     case "flow": return <Flow items={d.items} arrows={d.arrows} caption={caption} />;
     case "cycle": return <Cycle items={d.items} center={d.center} caption={caption} />;
-    case "timeline": return <Timeline items={d.items} caption={caption} />;
+    // 絵の ない timeline は 中が からの ぼうに なる(12/16 子ども役レビュー「ピンクの はこだけ」)。順番の 図(steps)で 出す
+    case "timeline": return d.items.some((x) => x.icon) ? <Timeline items={d.items} caption={caption} /> : <Steps items={d.items} caption={caption} />;
     case "list": return <List items={d.items} caption={caption} />;
     case "kinds": return <Kinds groups={d.groups} caption={caption} />;
     case "compare": return <Compare a={d.a} b={d.b} good={d.good} caption={caption} />;

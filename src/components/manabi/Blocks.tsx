@@ -34,7 +34,7 @@ function Dot({ text }: { text: string }) {
  */
 const KEY_TALK = [
   { who: "hinopon", face: "proud", lead: "ここが たいせつだぽん!" },
-  { who: "noppy", face: "happy", lead: "わかった! つまり、こういう ことだね。" },
+  { who: "noppy", face: "happy", lead: "ここ、おぼえて おこうっと!" },
   { who: "harasensei", face: "happy", lead: "ほうほう、ここが たいせつ。" },
 ] as const;
 function KeyTalk({ text }: { text: string }) {
