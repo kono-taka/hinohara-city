@@ -36,9 +36,6 @@
 .mx .zk-found.on { background: var(--mx-good); color: #fff; }
 .mx .zk-found.on rt { color: #fff; }
 .mx .zk-close { flex: 0 0 auto; min-height: 52px; padding: 0 20px; border-radius: 26px; border: 2px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink-2); font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
-/* 単元からの 入口 */
-.mx .zk-link { display: flex; align-items: center; gap: 12px; margin: var(--mx-sp-5) 0; padding: 12px 16px; border-radius: 16px; border: 3px solid var(--mx-subj-soft); background: var(--mx-surface); color: var(--mx-ink); font-size: 17px; font-weight: 900; text-decoration: none; }
-.mx .zk-link:hover { border-color: var(--mx-subj); }
 .mx .zk-back-unit { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: var(--mx-sp-3); padding: 0 16px; border-radius: 22px; border: 2px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink); font-size: 16px; font-weight: 900; text-decoration: none; }
 .mx .zk-how { margin: 0 0 var(--mx-sp-4); padding: 10px 14px; border-radius: 12px; background: var(--mx-subj-soft); font-size: 16px; font-weight: 700; line-height: var(--mx-lh-kid); color: var(--mx-ink); }
 .mx .zk-dlg .zk-how { margin: var(--mx-sp-5) 0 0; }

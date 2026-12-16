@@ -18,7 +18,6 @@ import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone"
 import { HOOKS } from "@/lib/manabi/hooks";
 import { WAKES } from "@/lib/manabi/wakes";
 import { ZUKAN_UNITS } from "@/lib/manabi/zukan";
-import "@/components/manabi/zukan.css";
 import { bamenForUnit } from "@/lib/manabi/bamen";
 import BackToBamen from "@/components/manabi/BackToBamen";
 import "@/components/manabi/bamen.css";
@@ -190,12 +189,6 @@ export default async function UnitPage({ params }: { params: Params }) {
               <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
               <p>{bun(wake.wow)}</p>
             </div>
-            {zukan && (
-              <Link className="zk-link" href={`/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`}>
-                <Illust name={zukan === "kusa" ? "leaf" : "bug"} size={40} />
-                <span>{bun(zukan === "kusa" ? "みぢかな 草{くさ}花{ばな}の ずかんを 見{み}る" : "みぢかな 虫{むし}の ずかんを 見{み}る")}</span>
-              </Link>
-            )}
           </section>
       )}
       {u.kurashi && (
@@ -242,6 +235,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           trouble={trouble}
           gift={c.extra ? undefined : { grade: c.grade, key: c.key, i: u.no - 1, ids: c.units.map((x) => `${c.slug}/${x.slug}`) }}
           drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
+          zukan={zukan ? { href: `/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`, label: bun(zukan === "kusa" ? "草{くさ}花{ばな}の ずかん" : "虫{むし}の ずかん") } : undefined}
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
         />
       {scenes.length > 0 && (
