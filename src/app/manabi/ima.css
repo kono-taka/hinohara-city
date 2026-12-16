@@ -317,3 +317,22 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 .mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 .mx:has(.mx-hnav-lesson) .mn-flow:not(.all) { padding-bottom: 92px; }
 .mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager-nudge { bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/*
+ * 12/16 たか「一番下まで行った時の おうちのかたへ と フッターの 整合性が 取れていない」
+ * → 学ぶ ページの 下は、地の 色の まま 細い 線で 区切る 2だん(おうちのかた・先生へ → 小さな フッター)。
+ *   濃い 帯の フッターは 出さない。下に 固定した「つぎへ」の ぶん あけて おく。
+ */
+.mx:has(.mx-hnav-lesson) .mn-flow:not(.all) { padding-bottom: var(--mx-sp-5); }
+.mx:has(.mx-hnav-lesson) main .mx-adult-zone {
+  margin-top: var(--mx-sp-6); padding: var(--mx-sp-3) 0; background: none; border-radius: 0;
+  border-top: 1px solid var(--mx-line-soft);
+}
+.mx:has(.mx-hnav-lesson) main .mx-adult-zone[open] { padding-bottom: var(--mx-sp-4); }
+.mx:has(.mx-hnav-lesson) .mx-footer {
+  margin-top: 0; background: none; color: var(--mx-ink-3); font-size: 12px; line-height: 1.8;
+  padding: var(--mx-sp-4) 0 calc(96px + env(safe-area-inset-bottom));
+}
+.mx:has(.mx-hnav-lesson) .mx-footer .mx-wrap { max-width: 760px; border-top: 1px solid var(--mx-line-soft); padding-top: var(--mx-sp-4); }
+.mx:has(.mx-hnav-lesson) .mx-footer strong { font-size: 13px; color: var(--mx-ink-2); margin-bottom: 2px; }
+.mx:has(.mx-hnav-lesson) .mx-footer a { color: var(--mx-ink-2); }
