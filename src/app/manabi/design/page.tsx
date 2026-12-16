@@ -91,7 +91,7 @@ export default function DesignPage() {
         </div>
 
         <H>うごき</H>
-        <p className="mx-sec-lead">速く・短く・意味のある動きだけを使います。端末の「視差効果を減らす」設定では、すべての動きを止めます。</p>
+        <p className="mx-sec-lead">速く・短く・意味のある動きだけを使います。かわいさは、ゴムまりのように「ぷにっ」とつぶれて「ぽよん」と戻る はずみで出します。端末の「視差効果を減らす」設定では、すべての動きを止めます。</p>
         <div className="mx-adult" style={{ marginBottom: 20 }}>
           <table className="mx-table">
             <thead><tr><th>名前</th><th>値</th><th>使う場面</th></tr></thead>

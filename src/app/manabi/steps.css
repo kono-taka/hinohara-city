@@ -225,7 +225,7 @@
 .mx .pl-btn.wide { padding: 0 18px; font-size: 17px; }
 .mx .pl-btn.ghost { font-size: 14px; color: var(--mx-ink-2); }
 .mx .pl-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--mx-subj); }
-.mx .pl-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--mx-edge, #d9d3c4); }
+.mx .pl-btn:active:not(:disabled) { transform: translateY(3px) scale(1.06, 0.9); box-shadow: 0 1px 0 var(--mx-edge, #d9d3c4); }
 .mx .pl-btn:disabled { opacity: 0.4; cursor: var(--mx-cur, default); }
 .mx .pl-eq { margin: 0; font-size: 26px; color: var(--mx-subj-deep); text-align: center; }
 .mx .pl-sub { margin: -6px 0 0; font-size: 15px; color: var(--mx-ink-2); text-align: center; word-break: break-all; }
