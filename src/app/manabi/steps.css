@@ -316,7 +316,8 @@
 .mx .pl-kb-who.got { background: #fff6d6; border-color: #ffd23f; }
 .mx .pl-kb-who.none { border-style: dashed; border-color: var(--mx-red, #ff4d4d); background: #fff0ee; }
 .mx .pl-kb-slot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mx-surface-2, #f3f0ea); }
-.mx .mn-step-checks-n { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--mx-ink-2); }
+.mx .mn-q-bar .mn-q-dot { width: 40px; height: 40px; display: grid; place-items: center; }
+.mx .mn-step-checks-bar { margin: 0 0 var(--mx-sp-2); }
 .mx .mn-step-checks-next { margin-top: 12px; }
 
 /* ものの 燃え方(Nenshou.tsx) */

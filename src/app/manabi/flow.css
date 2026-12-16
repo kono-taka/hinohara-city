@@ -15,10 +15,10 @@
 .mx .mn-steps-bar ol, .mx .mn-q-bar ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 0 -5px; padding: 0; }
 .mx .mn-steps-bar li, .mx .mn-q-bar li { font-size: inherit; line-height: 1; }
 .mx .mn-steps-bar button, .mx .mn-q-bar button { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: var(--mx-cur-pointer, pointer); font: inherit; -webkit-tap-highlight-color: transparent; }
-.mx .mn-steps-bar button span, .mx .mn-q-bar button span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 16px; letter-spacing: 0; color: var(--mx-subj-deep); background: var(--mx-subj-soft); box-sizing: border-box; transition: background var(--mx-dur-2), color var(--mx-dur-2), transform var(--mx-dur-2) var(--mx-ease-spring); }
-.mx .mn-steps-bar li.cur button span, .mx .mn-q-bar li.cur button span { background: #fff; border: 3px solid var(--mx-subj); transform: scale(1.12); }
-.mx .mn-steps-bar li.done button span, .mx .mn-q-bar li.done button span { background: var(--mx-good); color: #fff; border-color: var(--mx-good); }
-.mx .mn-steps-bar li.done.cur button span, .mx .mn-q-bar li.done.cur button span { box-shadow: 0 0 0 3px var(--mx-subj); }
+.mx .mn-steps-bar button span, .mx .mn-q-bar button span, .mx .mn-q-bar .mn-q-dot > span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 16px; letter-spacing: 0; color: var(--mx-subj-deep); background: var(--mx-subj-soft); box-sizing: border-box; transition: background var(--mx-dur-2), color var(--mx-dur-2), transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .mn-steps-bar li.cur button span, .mx .mn-q-bar li.cur button span, .mx .mn-q-bar li.cur .mn-q-dot > span { background: #fff; border: 3px solid var(--mx-subj); transform: scale(1.12); }
+.mx .mn-steps-bar li.done button span, .mx .mn-q-bar li.done button span, .mx .mn-q-bar li.done .mn-q-dot > span { background: var(--mx-good); color: #fff; border-color: var(--mx-good); }
+.mx .mn-steps-bar li.done.cur button span, .mx .mn-q-bar li.done.cur button span, .mx .mn-q-bar li.done.cur .mn-q-dot > span { box-shadow: 0 0 0 3px var(--mx-subj); }
 .mx .mn-steps-count { padding: 0; font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
 
 /* 1ステップ = 1がめん。つみあげの 線は いらないので、はばを ぜんぶ 中身に つかう */
