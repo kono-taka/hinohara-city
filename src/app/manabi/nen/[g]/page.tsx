@@ -109,7 +109,6 @@ export default async function GradePage({ params }: { params: Params }) {
       <div className="mx-wrap">
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
         <Kyou items={kyou} under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
-        <p style={{ margin: "12px 0 0" }}><Link href={`/manabi/chizu/${g}`} className="mx-btn ghost sm">{bun(gk(`${g}ねんせいの まちを みる`, g))}</Link></p>
         {mono && scenes.length > 0 && (
           <section className="gr-mono mx-kids mx-reveal" id="monogatari">
             <h2>{mono.title}</h2>

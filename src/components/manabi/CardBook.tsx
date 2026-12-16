@@ -1,34 +1,45 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { useProgress } from "@/lib/manabi/progress";
 import { setCardSeen } from "@/lib/manabi/card-seen";
-import { cardsOf } from "@/lib/manabi/nakama-card";
-import type { MachiArea } from "./Machi";
-import NakamaCard from "./NakamaCard";
+import type { CardShelf } from "@/lib/manabi/unit-card";
+import UnitCard from "./UnitCard";
+import { bun } from "./bun";
 
-/** 学年の なかまカード ぜんぶ。もらった ものは 絵と ひとこと、まだの ものは かげと 目あて */
-export default function CardBook({ grade, areas }: { grade: number; areas: MachiArea[] }) {
+/** 学年の 単元カード ぜんぶ(教科ごと)。もらった ものは 写真と ひとこと、まだの ものは ぼかした 写真 */
+export default function CardBook({ grade, shelves }: { grade: number; shelves: CardShelf[] }) {
   const { units } = useProgress();
-  const all = areas.flatMap((a) => {
-    const k = a.ids.filter((id) => units[id]?.done).length;
-    return cardsOf(grade, a.key, a.total).map((c) => ({ c, got: k >= c.need }));
-  });
-  const got = all.filter((x) => x.got).length;
+  const all = shelves.flatMap((s) => s.cards);
+  const got = all.filter((c) => units[c.id]?.done).length;
   // ここで 見たので、メニューの「あたらしい カード」の しるしを けす
   useEffect(() => {
     setCardSeen(grade, got);
   }, [grade, got]);
   return (
     <>
-      <p className="nk-sum" aria-live="polite">
-        <b>{all.length}</b>まい ちゅう <b>{got}</b>まい もらったよ
+      <p className="uc-sum" aria-live="polite">
+        <b>{got}</b>まい もらったよ(ぜんぶで {all.length}まい)
       </p>
-      <div className="nk-grid">
-        {all.map(({ c, got }) => (
-          <NakamaCard key={c.id} card={c} got={got} />
-        ))}
-      </div>
+      {shelves.map((s) => {
+        const n = s.cards.filter((c) => units[c.id]?.done).length;
+        return (
+          <section key={s.key} className="uc-shelf">
+            <h2>{bun(s.name)}<small>{n}まい(ぜんぶで {s.cards.length}まい)</small></h2>
+            <div className="uc-grid">
+              {s.cards.map((c) => {
+                const ok = !!units[c.id]?.done;
+                return (
+                  <Link key={c.id} href={c.href} aria-label={`${c.no}. ${c.title.replace(/\{[^}]*\}/g, "")}${ok ? "(もらった)" : "(まだ)"}`}>
+                    <UnitCard card={c} got={ok} short />
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 }

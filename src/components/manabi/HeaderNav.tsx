@@ -9,9 +9,9 @@ import { bun } from "./bun";
 
 /*
  * ヘッダーの「ひとつ 上へ もどる」。どの ページでも、同じ 場所から 1つ 上の ページへ もどれる。
- *   単元 → もくじ、ばめん → その 学年、もくじ → その 学年、漢字・50音・ドリル・まち・なかまカード → その 学年、学年 → ホーム
+ *   単元 → もくじ、ばめん → その 学年、もくじ → その 学年、漢字・50音・ドリル・カード → その 学年、学年 → ホーム
  * ホームへは 左の ロゴ。
- * その となりの「メニュー」から、いまの 学年の まち・なかまカード・ドリル などへ いける(HeaderMenu)。
+ * その となりの「メニュー」から、いまの 学年の カード・ドリル などへ いける(HeaderMenu)。
  * 2026-12 たか: なかまカードの 入り口が わかりづらい → まちと いっしょに メニューの 中へ。ヘッダーは「もどる」と「メニュー」の 2つだけ。
  */
 export type CourseInfo = Record<string, { grade: number; extra: boolean }>;
@@ -44,7 +44,7 @@ function gradeOf(path: string, courses: CourseInfo, bamen: Record<string, number
   return c && !c.extra ? c.grade : undefined;
 }
 
-export default function HeaderNav({ courses, bamen = {}, areas }: { courses: CourseInfo; /** ばめんの slug → 学年 */ bamen?: Record<string, number>; /** 学年ごとの まちの かく(なかまカードを 数える) */ areas: Record<number, MenuArea[]> }) {
+export default function HeaderNav({ courses, bamen = {}, areas }: { courses: CourseInfo; /** ばめんの slug → 学年 */ bamen?: Record<string, number>; /** 学年ごとの まちの かく(カードを 数える) */ areas: Record<number, MenuArea[]> }) {
   const path = usePathname() ?? "/manabi";
   const to = up(path, courses, bamen);
   const { last } = useProgress();

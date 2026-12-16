@@ -11,6 +11,7 @@ import Figure from "@/components/manabi/Figure";
 import Practice from "@/components/manabi/Practice";
 import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
+import { unitCard } from "@/lib/manabi/unit-card";
 import UnitEnd from "@/components/manabi/UnitEnd";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
@@ -231,9 +232,10 @@ export default async function UnitPage({ params }: { params: Params }) {
           toc={`/manabi/${c.slug}`}
           prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
           up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: bun(gk(`${c.grade}ねんせいの きょうかへ`, c.grade)) }}
-          map={c.extra ? undefined : `/manabi/chizu/${c.grade}`}
           trouble={trouble}
-          gift={c.extra ? undefined : { grade: c.grade, key: c.key, i: u.no - 1, ids: c.units.map((x) => `${c.slug}/${x.slug}`) }}
+          card={c.extra ? undefined : unitCard(c.slug, c.key, u)}
+          cards={c.extra ? undefined : `/manabi/card/${c.grade}`}
+          michi={!c.extra}
           drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
           zukan={zukan ? { href: `/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`, label: bun(zukan === "kusa" ? "草{くさ}花{ばな}の ずかん" : "虫{むし}の ずかん") } : undefined}
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}

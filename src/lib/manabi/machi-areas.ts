@@ -1,5 +1,5 @@
 /*
- * 学年の まちの かく(サーバーで 作る)。ちず・なかまカードの ページで 同じ ものを つかう。
+ * 学年の 単元の id(教科ごと・ものがたり)。メニューで カード(ゴールした 単元)を 数える。
  */
 import { bamenOf } from "./bamen";
 import { gradeCourses, type Grade } from "./grades";

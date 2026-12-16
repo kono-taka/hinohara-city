@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
 import UnitPath from "@/components/manabi/UnitPath";
+import { unitPhoto } from "@/lib/manabi/unit-card";
 import "@/components/manabi/unit-path.css";
 import { plain } from "@/components/manabi/bun";
 import { HASHIRA } from "@/lib/manabi/michi";
@@ -118,8 +119,6 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         {!hashira && c.units.length > 0 && (
           <UnitPath
             course={c.slug}
-            town={c.key}
-            grade={c.grade}
             terms={([1, 2, 3] as const)
               .map((t) => ({
                 name: termName[t],
@@ -128,6 +127,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                   no: u.no,
                   title: u.title,
                   label: plain(u.title),
+                  photo: unitPhoto(c.slug, u),
                   tags: [
                     ...(u.practice.length > 0 ? [`${u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} ${u.practice.length}もん`] : []),
                     ...(u.game ? ["ゲーム"] : []),
