@@ -284,7 +284,7 @@ export function ExItem({
           {orderChoices(ex).map((c, i) => (
             <button key={c} type="button" data-v={c} className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
               {!digitNames && i < 9 && <span className="mn-choice-n" aria-hidden="true">{i + 1}</span>}
-              {c}
+              {c.includes("{") ? bun(c) : c}
             </button>
           ))}
           <span className="mn-kbd" aria-hidden="true">キーボードの すうじでも えらべるよ</span>
@@ -335,7 +335,7 @@ export function ExItem({
           {s.miss >= 2 &&
             (s.shown ? (
               <p className="mn-why">
-                こたえは <b>{ex.a}</b>。{why && bun(why)}
+                こたえは <b>{ex.a.includes("{") ? bun(ex.a) : ex.a}</b>。{why && bun(why)}
               </p>
             ) : (
               <button type="button" className="mn-why-btn" onClick={() => onChange({ shown: true })}>

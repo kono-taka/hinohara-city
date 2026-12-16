@@ -383,3 +383,18 @@
 
 /* 長い 単元の ひと息(Steps.tsx) */
 .mx .mn-step-milestone { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--mx-sp-3); padding: 8px 14px; border-radius: 14px; background: #fff6d6; font-weight: 900; font-size: 16px; }
+/* おかね・しゃかい の ためす(とりかえっこ・まわる・税金の 使い道) */
+.mx .pl-hold { display: inline-flex; align-items: center; gap: 6px; }
+.mx .pl-want { font-size: 14px; color: var(--mx-ink-2); }
+.mx .pl-goods:disabled { opacity: 0.6; cursor: var(--mx-cur, default); transform: none; }
+.mx .pl-mawaru { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; max-width: 420px; }
+.mx .pl-mawaru li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px; border-radius: 14px; border: 2px solid var(--mx-line); background: #fff; font-size: 16px; font-weight: 700; }
+.mx .pl-mawaru li.done { opacity: 0.55; }
+.mx .pl-mawaru li.on { border-color: var(--mx-subj); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mx-subj) 25%, transparent); }
+.mx .pl-mawaru li .pl-pop { margin-left: auto; }
+.mx .pl-yosan { display: grid; gap: 8px; width: 100%; max-width: 440px; }
+.mx .pl-yosan .row { display: grid; grid-template-columns: 32px 1fr 48px 32px 48px; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.mx .pl-yosan .n { text-align: center; font-size: 22px; color: var(--mx-subj); }
+.mx .pl-otoku { width: 100%; max-width: 420px; font-size: 15px; }
+.mx .pl-otoku th, .mx .pl-otoku td { padding: 6px 4px; }
+.mx .pl-mawaru .pl-tag { font-size: 15px; }

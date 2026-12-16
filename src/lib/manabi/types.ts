@@ -193,7 +193,15 @@ export type PlayW =
   /** かかる お金: もうけ(gain)から、costs を 1つずつ はらうと のこりが へる */
   | { k: "hiyou"; gain: number; costs: { name: string; yen: number }[] }
   /** ねだんの きまり方: とれた 量と 買いたい 人の 多さを かえると、ねだんが 動く(たとえばの 数) */
-  | { k: "nedan"; item: string; icon: IllustName; base: number };
+  | { k: "nedan"; item: string; icon: IllustName; base: number }
+  /** りんごしか ない → とりかえっこを くりかえして パン。お金なら 1かい(おかね・しゃかい) */
+  | { k: "koukan" }
+  /** 1まいの 100円玉が 店 → はたらく 人 → 店 と まわる */
+  | { k: "mawaru" }
+  /** 市の 税金を 使い道に 分ける(かぎりが ある) */
+  | { k: "yosan"; total?: number }
+  /** わりびきと ポイントを 今日 はらう お金で くらべる */
+  | { k: "otoku"; price?: number };
 
 export type Exercise = {
   q: string;
