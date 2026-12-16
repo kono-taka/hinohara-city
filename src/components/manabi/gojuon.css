@@ -179,11 +179,6 @@
 @keyframes gj-sing { 40% { transform: translateY(-6px) scale(1.08); } }
 .mx .gj-panel .gj-head { position: relative; }
 .mx .gj-head .lead { font-size: 15px; color: var(--mx-ink-2); }
-.mx .gj-alike { margin-top: 14px; background: var(--mx-sunken); border-radius: 16px; padding: 12px 14px; }
-.mx .gj-alike p { margin: 0 0 8px; font-weight: 800; font-size: 15px; }
-.mx .gj-alike div { display: flex; gap: 8px; }
-.mx .gj-alike span { width: 56px; height: 56px; display: grid; place-items: center; font-size: 36px; font-weight: 900; background: #fff; border-radius: 14px; border: 2px solid var(--mx-line); }
-.mx .gj-alike span.me { border-color: var(--mx-subj); color: var(--mx-subj-deep); }
 .mx .gj-q-art { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 14px; }
 .mx .gj-q-art .kj-q-word { margin: 0; }
 .mx .gj-q-art .kj-q-word div { font-family: inherit; font-weight: 900; }
