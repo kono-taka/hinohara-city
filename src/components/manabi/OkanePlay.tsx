@@ -195,3 +195,176 @@ export function NedanPlay({ item, icon, base }: { item: string; icon: IllustName
     </div>
   );
 }
+
+/* ---------- とりかえっこの たび: りんごで パンを 手に 入れる(お金が ない とき → ある とき) ---------- */
+const KOUKAN_MISE: { name: string; icon: IllustName; has: IllustName; want: IllustName }[] = [
+  { name: "パンやさん", icon: "bread", has: "bread", want: "fish" },
+  { name: "魚{さかな}やさん", icon: "fish", has: "fish", want: "apple" },
+  { name: "やおやさん", icon: "orange", has: "orange", want: "ball" },
+];
+const KOUKAN_NA: Partial<Record<IllustName, string>> = { apple: "りんご", bread: "パン", fish: "魚{さかな}", orange: "みかん", ball: "ボール", coin10: "お金{かね}" };
+export function KoukanPlay() {
+  const [hold, setHold] = useState<IllustName>("apple");
+  const [money, setMoney] = useState(false);
+  const [n, setN] = useState(0);
+  const [say, setSay] = useState<{ who: CharacterId; face?: Face; text: string } | null>(null);
+  const got = hold === "bread";
+  const tap = (i: number) => {
+    if (got) return;
+    const m = KOUKAN_MISE[i];
+    if (hold === "coin10") {
+      if (m.has !== "bread") { setSay({ who: "harasensei", text: `お金{かね}なら、${m.name}でも かえるね。でも、ほしいのは パンだよ。` }); return; }
+      setHold("bread"); setN(n + 1);
+      setSay({ who: "hinopon", face: "proud", text: "お金{かね}なら 1かいで パンが かえたぽん! とりかえっこより らくだね。" });
+      return;
+    }
+    if (m.want !== hold) { setSay({ who: "noppy", face: "worried", text: `${m.name}は「${KOUKAN_NA[hold]}は いらない」って…。` }); return; }
+    setHold(m.has); setN(n + 1);
+    setSay(m.has === "bread"
+      ? { who: "noppy", face: "happy", text: `やっと パンに なった! ${n + 1}かいも とりかえたよ。` }
+      : { who: "harasensei", text: `${m.name}は ${KOUKAN_NA[hold]}が ほしかった。${KOUKAN_NA[m.has]}と とりかえて くれたよ。` });
+  };
+  const again = (withMoney: boolean) => { setHold(withMoney ? "coin10" : "apple"); setMoney(withMoney); setN(0); setSay(null); };
+  return (
+    <div className="pl">
+      <div className="pl-wallet" aria-live="polite">
+        <span>もって いる もの</span>
+        <b className="pl-hold"><Illust name={hold} size={36} />{bun(KOUKAN_NA[hold] ?? "")}</b>
+      </div>
+      <div className="pl-shelf">
+        {KOUKAN_MISE.map((m, i) => (
+          <button key={m.name} type="button" className="pl-goods" onClick={() => tap(i)} disabled={got}>
+            <Illust name={m.icon} size={44} />
+            <span>{bun(m.name)}</span>
+            {money ? null : <small className="pl-want">ほしい: {bun(KOUKAN_NA[m.want] ?? "")}</small>}
+          </button>
+        ))}
+      </div>
+      {say ? <Line who={say.who} face={say.face}>{say.text}</Line> : (
+        <Line who="harasensei">{money ? "こんどは お金{かね}を もって いるよ。パンやさんを おして みよう。" : "りんごしか もって いないよ。お店{みせ}を おして、とりかえっこで パンを 手{て}に 入{い}れよう。"}</Line>
+      )}
+      <div className="pl-ctrl">
+        {got && !money ? <button type="button" className="pl-btn wide" onClick={() => again(true)}>お金{"⁠"}で やって みる</button> : null}
+        <button type="button" className="pl-btn wide ghost" onClick={() => again(false)} disabled={n === 0 && !money}>はじめから</button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- お金は まわる: 1まいの 100円玉を 手わたして いく ---------- */
+const MAWARU: { who: string; icon: IllustName; buy?: string }[] = [
+  { who: "のっぴーの 家{いえ}", icon: "home" },
+  { who: "パンやさん", icon: "bread", buy: "パン" },
+  { who: "パンやさんで はたらく 人{ひと}", icon: "girl" },
+  { who: "魚{さかな}やさん", icon: "fish", buy: "魚{さかな}" },
+  { who: "魚{さかな}やさんで はたらく 人{ひと}", icon: "boy" },
+  { who: "やおやさん", icon: "apple", buy: "やさい" },
+];
+export function MawaruPlay() {
+  const [at, setAt] = useState(0);
+  const end = at === MAWARU.length - 1;
+  const bought = MAWARU.slice(1, at + 1).filter((x) => x.buy).map((x) => x.buy as string);
+  const prev = at > 0 ? MAWARU[at - 1] : null;
+  const say = at === 0 ? "100円玉{えんだま}が 1まい あるよ。「わたす」を おして、お金{かね}の 行{い}き先{さき}を おいかけよう。"
+    : MAWARU[at].buy ? `${prev?.who}が ${MAWARU[at].buy}を かって、100円{えん}は ${MAWARU[at].who}へ。`
+    : `${prev?.who}は、はたらいた 人{ひと}に 給料{きゅうりょう}を はらう。100円{えん}は ${MAWARU[at].who}へ。`;
+  return (
+    <div className="pl">
+      <ol className="pl-mawaru">
+        {MAWARU.map((x, i) => (
+          <li key={x.who} className={i === at ? "on" : i < at ? "done" : undefined}>
+            <Illust name={x.icon} size={32} />
+            <span>{bun(x.who)}</span>
+            {i === at ? <b className="pl-pop pl-tag">{bun("100円{えん}")}</b> : null}
+          </li>
+        ))}
+      </ol>
+      {end ? <Line who="noppy" face="surprise">{"おなじ 100円{えん}で、パンも 魚{さかな}も やさいも かえた! お金{かね}は なくならずに まわって いるんだ。"}</Line> : <Line who="harasensei">{say}</Line>}
+      {at > 0 ? <p className="pl-eq"><b>この 100円{"⁠"}で かった もの: {bun(bought.join("・"))}</b></p> : null}
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide" onClick={() => setAt(at + 1)} disabled={end}>わたす</button>
+        <button type="button" className="pl-btn wide ghost" onClick={() => setAt(0)} disabled={at === 0}>はじめから</button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 税金の 使い道: かぎられた お金を わける ---------- */
+const YOSAN: { key: string; name: string; icon: IllustName; nai: string }[] = [
+  { key: "gakkou", name: "学校{がっこう}・教科書{きょうかしょ}", icon: "school", nai: "教室{きょうしつ}がこわれても直{なお}せない" },
+  { key: "douro", name: "道路{どうろ}・橋{はし}", icon: "car", nai: "あながあいた道路{どうろ}がそのまま" },
+  { key: "shoubou", name: "消防{しょうぼう}・救急{きゅうきゅう}", icon: "heart", nai: "火事{かじ}やけがのとき、来{き}てもらえない" },
+  { key: "gomi", name: "ごみの収集{しゅうしゅう}", icon: "home", nai: "ごみが集{あつ}められず、まちにたまる" },
+];
+export function YosanPlay({ total = 10 }: { total?: number }) {
+  const [v, setV] = useState<number[]>(YOSAN.map(() => 0));
+  const used = v.reduce((s, x) => s + x, 0);
+  const left = total - used;
+  const add = (i: number, d: number) => setV(v.map((x, j) => (j === i ? Math.max(0, x + d) : x)));
+  const zero = YOSAN.filter((_, i) => v[i] === 0);
+  return (
+    <div className="pl">
+      <div className="pl-wallet" aria-live="polite">
+        <span>市{"⁠"}の 税金 {total}まい</span>
+        <b>のこり {left}まい</b>
+      </div>
+      <div className="pl-yosan">
+        {YOSAN.map((y, i) => (
+          <div key={y.key} className="row">
+            <Illust name={y.icon} size={32} />
+            <span className="nm">{bun(y.name)}</span>
+            <button type="button" className="pl-btn" aria-label={`${y.name}を へらす`} onClick={() => add(i, -1)} disabled={v[i] === 0}>−</button>
+            <b className="n">{v[i]}</b>
+            <button type="button" className="pl-btn" aria-label={`${y.name}に ふやす`} onClick={() => add(i, 1)} disabled={left === 0}>+</button>
+          </div>
+        ))}
+      </div>
+      {left > 0 ? (
+        <Line who="harasensei">{used === 0 ? "1まいは 市{し}の 税金{ぜいきん}の 10分{ぶん}の1。+で 使{つか}い道{みち}に 分{わ}けてみよう。" : `まだ ${left}まい のこっているよ。ぜんぶ 分{わ}けてみよう。`}</Line>
+      ) : zero.length ? (
+        <Line who="noppy" face="worried">{`${zero.map((z) => z.name).join("と")}が0まい…。${zero[0].nai}よ。`}</Line>
+      ) : (
+        <Line who="harasensei">{"どれにも分{わ}けられたね。でも、どれかをふやすと、ほかがへる。だから使{つか}い道{みち}は、選挙{せんきょ}で選{えら}ばれた議員{ぎいん}が議会{ぎかい}で話{はな}し合{あ}って決{き}めるんだ。"}</Line>
+      )}
+      <div className="pl-ctrl">
+        <button type="button" className="pl-btn wide ghost" onClick={() => setV(YOSAN.map(() => 0))} disabled={used === 0}>はじめから</button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- わりびきと ポイント: 今日 へる お金で くらべる ---------- */
+export function OtokuPlay({ price = 1000 }: { price?: number }) {
+  const [p, setP] = useState(20);
+  const [again, setAgain] = useState<boolean | null>(null);
+  const off = (price * p) / 100;
+  return (
+    <div className="pl">
+      <div className="pl-pick" role="group" aria-label="何%">
+        <span>{price}円{"⁠"}の 品物。何%に するか えらんでね</span>
+        <span className="row">{[10, 20, 30].map((x) => <button key={x} type="button" className="pl-btn wide" aria-pressed={p === x} onClick={() => setP(x)}>{x}%</button>)}</span>
+      </div>
+      <table className="pl-table pl-otoku">
+        <thead><tr><th></th><th>今日{"⁠"}払う お金</th><th>次に 使える おまけ</th></tr></thead>
+        <tbody>
+          <tr><td>A店<br />{p}%引き</td><td>{(price - off).toLocaleString()}円</td><td>なし</td></tr>
+          <tr><td>B店<br />{p}%ポイント</td><td>{price.toLocaleString()}円</td><td>{off.toLocaleString()}円分</td></tr>
+        </tbody>
+      </table>
+      <div className="pl-pick" role="group" aria-label="また来る?">
+        <span>また 来る? 来ない? 押して くらべよう</span>
+        <span className="row">
+          <button type="button" className="pl-btn wide" aria-pressed={again === true} onClick={() => setAgain(true)}>来る</button>
+          <button type="button" className="pl-btn wide" aria-pressed={again === false} onClick={() => setAgain(false)}>来ない</button>
+        </span>
+      </div>
+      {again === null ? (
+        <Line who="harasensei">{`どちらも「${p}%」。でも、今日{きょう}へるお金{かね}は同{おな}じかな。表{ひょう}をくらべてみよう。`}</Line>
+      ) : again ? (
+        <Line who="harasensei">{`また来{く}るなら、B店{てん}のポイント${off}円分{えんぶん}は次{つぎ}の買{か}い物{もの}で使{つか}える。でも今日{きょう}は${price}円{えん}全部{ぜんぶ}払{はら}うよ。`}</Line>
+      ) : (
+        <Line who="noppy" face="surprise">{`もう来{こ}ないなら、B店{てん}のポイントは使{つか}えない! 今日{きょう}${off}円{えん}安{やす}くなるA店{てん}がおとくだね。`}</Line>
+      )}
+    </div>
+  );
+}

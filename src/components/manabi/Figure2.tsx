@@ -186,6 +186,21 @@ export function Angle({ deg, showDeg }: { deg: number; showDeg?: boolean }) {
 /** 文字の はば(全角=1、半角=0.6)の 合計 */
 const emWidth = (t: string) => [...t].reduce((a, c) => a + (/[ -~]/.test(c) ? 0.6 : 1), 0);
 
+/* テープの 区切りの 文字。せまくて 12px より 小さく なる ときは「やちん / 2000円」の ように 2行に わける(2026-12-16 おかね「文字が つぶれる」) */
+function tapeLabel(text: string, cx: number, w: number) {
+  const one = Math.min(15, (w - 6) / Math.max(1, emWidth(text)));
+  const sp = text.indexOf(" ");
+  if (one >= 14 || sp < 0) return <text x={cx} y={27} textAnchor="middle" fontSize={one} fontWeight={700} fill={INK}>{text}</text>;
+  const lines = [text.slice(0, sp), text.slice(sp + 1)];
+  const fs = Math.min(15, ...lines.map((l) => (w - 6) / Math.max(1, emWidth(l))));
+  return (
+    <text x={cx} textAnchor="middle" fontSize={fs} fontWeight={700} fill={INK}>
+      <tspan x={cx} y={19}>{lines[0]}</tspan>
+      <tspan x={cx} y={19 + fs + 1}>{lines[1]}</tspan>
+    </text>
+  );
+}
+
 export function Tape({ rows, total }: { rows: { label?: string; parts: { len: number; text: string; q?: boolean }[] }[]; total?: string }) {
   // ラベルの 長さに あわせて 左の はばを とる(文字が 左で 切れないように)
   const longest = Math.max(0, ...rows.map((r) => (r.label ? [...r.label].length : 0)));
@@ -219,8 +234,7 @@ export function Tape({ rows, total }: { rows: { label?: string; parts: { len: nu
                   {tiny(p.len) ? (
                     <text x={px + (p.len * u) / 2} y={56} textAnchor="end" fontSize={13} fontWeight={700} fill={INK}>{p.text}</text>
                   ) : (
-                    /* せまい 区切りでも はみ出さない 大きさに */
-                    <text x={px + (p.len * u) / 2} y={27} textAnchor="middle" fontSize={Math.min(15, (p.len * u - 6) / Math.max(1, emWidth(p.text)))} fontWeight={700} fill={INK}>{p.text}</text>
+                    tapeLabel(p.text, px + (p.len * u) / 2, p.len * u)
                   )}
                 </g>
               );
