@@ -14,7 +14,7 @@ import { CheerAnim } from "./Cheer";
  * - 英語の 声は 端末の よみあげ(speechSynthesis)。声は どこにも 送らない
  * - 子どもの 声は ブラウザの 文字おこし(SpeechRecognition)。端末の 中で できる ときは そちらを 使う(processLocally)
  * - 文字おこしが ない ときは、じぶんの 声を 録って 聞きくらべる(録音は 端末の 中だけ)。マイクが なければ ボタンで こたえる
- * - はなそう は、市の サーバーの AI と 話す。AI が 使えない ときは 台本で 話す
+ * - はなそう は、場面ごとの 台本(free.steps)で 相手と 話す。費用の かかる 外の AI は つかわない(2026-12 たか)
  */
 
 /* ---------- 英語の よみあげ ---------- */
@@ -429,28 +429,13 @@ export function Hanasu({ s }: { s: EigoScene }) {
   const canHear = useCan("SpeechRecognition");
   const sendRef = useRef<(t: string) => void>(() => {});
   const hear = useHear((t) => sendRef.current(t));
-  const [ai, setAi] = useState<boolean | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [replies, setReplies] = useState<string[]>([]);
-  const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [step, setStep] = useState(0);
-  const [typed, setTyped] = useState("");
   const [showJa, setShowJa] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const textOn = useContext(TextCtx);
-
-  // AI と 話せるか(市の サーバーに 聞く)
-  useEffect(() => {
-    let off = false;
-    fetch("/api/manabi/eigo")
-      .then((r) => r.json())
-      .then((j: { ai?: boolean }) => !off && setAi(!!j.ai))
-      .catch(() => !off && setAi(false));
-    return () => {
-      off = true;
-    };
-  }, []);
 
   const begin = () => {
     setTurns([{ role: "you", text: s.free.open.en, ja: s.free.open.ja }]);
@@ -479,40 +464,17 @@ export function Hanasu({ s }: { s: EigoScene }) {
     }
   };
 
-  const send = async (text: string) => {
+  const send = (text: string) => {
     const t = text.trim();
-    if (!t || busy || done) return;
+    if (!t || done) return;
     hear.reset();
-    setTyped("");
     const now: Turn[] = [...turns, { role: "me", text: t }];
     setTurns(now);
-    setReplies([]);
-    if (ai) {
-      setBusy(true);
-      try {
-        const r = await fetch("/api/manabi/eigo", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ scene: s.slug, turns: now.map(({ role, text: x }) => ({ role, text: x })) }),
-        });
-        if (!r.ok) throw new Error(String(r.status));
-        const j = (await r.json()) as { say: string; ja: string; replies: string[]; done: boolean };
-        setTurns([...now, { role: "you", text: j.say, ja: j.ja }]);
-        setReplies(j.replies);
-        setDone(j.done);
-        sayEn(j.say);
-      } catch {
-        // AI に つながらない ときは 台本に きりかえて つづける
-        setAi(false);
-        scripted(now);
-      } finally {
-        setBusy(false);
-      }
-    } else scripted(now);
+    scripted(now);
   };
 
   useEffect(() => {
-    sendRef.current = (t: string) => void send(t);
+    sendRef.current = send;
   });
 
 
@@ -529,8 +491,8 @@ export function Hanasu({ s }: { s: EigoScene }) {
 
       {turns.length === 0 ? (
         <div className="eg-start">
-          <p className="eg-mode">{ai === null ? "…" : bun(ai ? (kids ? "AIの あいてと、じゆうに はなせるよ。" : "AIの相手{あいて}と、自由{じゆう}に話{はな}せるよ。") : kids ? "あいての ことばに こたえて いこう。" : "相手{あいて}の言葉{ことば}に答{こた}えていこう。")}</p>
-          <button type="button" className="mx-btn eg-begin" onClick={begin} disabled={ai === null}>はじめる</button>
+          <p className="eg-mode">{bun(kids ? "あいての ことばに こたえて いこう。" : "相手{あいて}の言葉{ことば}に答{こた}えていこう。")}</p>
+          <button type="button" className="mx-btn eg-begin" onClick={begin}>はじめる</button>
         </div>
       ) : (
         <>
@@ -549,14 +511,13 @@ export function Hanasu({ s }: { s: EigoScene }) {
                 </div>
               </div>
             ))}
-            {busy && <div className="eg-line you"><span className="eg-who"><Illust name={s.partner.who} size={44} /></span><div className="eg-bubble static eg-typing"><i /><i /><i /></div></div>}
           </div>
 
           {!done ? (
             <div className="eg-answer">
               {canHear && (
                 <div className="eg-mic">
-                  <button type="button" className={`eg-mic-btn ${hear.state === "on" ? "on" : ""}`} onClick={() => (hear.state === "on" ? hear.stop() : hear.start())} disabled={busy} aria-label={hear.state === "on" ? "とめる" : "マイクで いう"}>
+                  <button type="button" className={`eg-mic-btn ${hear.state === "on" ? "on" : ""}`} onClick={() => (hear.state === "on" ? hear.stop() : hear.start())} aria-label={hear.state === "on" ? "とめる" : "マイクで いう"}>
                     <Mic size={34} />
                   </button>
                   <p className="eg-mic-say">{bun(hear.state === "on" ? (kids ? "きいて いるよ" : "聞{き}いているよ") : kids ? "おして、えいごで こたえよう" : "おして、英語{えいご}で答{こた}えよう")}</p>
@@ -567,15 +528,9 @@ export function Hanasu({ s }: { s: EigoScene }) {
                 <div className="eg-replies">
                   <p className="eg-replies-h">{bun(canHear ? (kids ? "こまったら、ことばを えらぼう" : "困{こま}ったら、言葉{ことば}を選{えら}ぼう") : kids ? "いいながら、ことばを えらぼう" : "言{い}いながら、言葉{ことば}を選{えら}ぼう")}</p>
                   {replies.map((r) => (
-                    <button key={r} type="button" className="eg-reply" lang="en" onClick={() => void send(r)} disabled={busy}>{r}</button>
+                    <button key={r} type="button" className="eg-reply" lang="en" onClick={() => send(r)}>{r}</button>
                   ))}
                 </div>
-              )}
-              {!kids && ai && (
-                <form className="eg-type" onSubmit={(e) => { e.preventDefault(); void send(typed); }}>
-                  <input value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={160} lang="en" placeholder="Type in English" aria-label="英語で書く" autoComplete="off" />
-                  <button type="submit" className="mx-btn sm" disabled={busy || !typed.trim()}>送る</button>
-                </form>
               )}
             </div>
           ) : (

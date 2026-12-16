@@ -7,7 +7,7 @@ import type { IllustName } from "@/components/manabi/Illust";
  *
  * 1つの 場面で 新しく 教える 言い方は 1つだけ(point)。前の 場面で 習った 言い方は 使って よい。
  * 1場面は 3つの ばめん: きく(お手本の 会話)→ いってみよう(まねして 言う)→ はなそう(相手と 自由に 話す)。
- * 「はなそう」は、市の サーバーに AI(Claude)が つながって いれば AI と、つながって いなければ 台本(free.steps)で 話す。
+ * 「はなそう」は、場面ごとの 台本(free.steps)で 話す。子どもの こたえは 声でも ボタンでも よい。
  *
  * 文の 書き方は meyasu に あわせる: 1・2年(meyasu <= 2)は 分かち書き、3年からは ふつうに 書く。
  * 英語の 文字は 1・2年の 場面では はじめは かくし(耳と 口で まなぶ)、ボタンで 出せる。
@@ -32,7 +32,7 @@ export type EigoScene = {
     who: IllustName;
     /** 子ども向けの 説明 */
     role: string;
-    /** AI に わたす 役の 説明(英語) */
+    /** 役の 説明(英語。台本を 書く ときの めやす) */
     brief: string;
   };
   /** この 場面で 新しく 言えるように なる 言い方(1つ) */
@@ -44,11 +44,11 @@ export type EigoScene = {
   /** はなそうの めあて(子ども向け) */
   goal: string;
   free: {
-    /** AI に わたす めあて(英語) */
+    /** 会話の めあて(英語。台本を 書く ときの めやす) */
     aim: string;
     /** 相手の さいしょの ひとこと */
     open: { en: string; ja: string; replies: string[] };
-    /** 台本(AI が つかえない とき)。相手の ことばと、子どもが 言える こたえ */
+    /** 台本。相手の ことばと、子どもが 言える こたえ */
     steps: { en: string; ja: string; replies: string[] }[];
     /** さいごの ひとこと */
     end: { en: string; ja: string };
@@ -112,7 +112,7 @@ export const EIGO: EigoScene[] = [
       steps: [{ en: "Nice to meet you!", ja: "よろしくね!", replies: ["Nice to meet you, too!", "Thank you!"] }],
       end: { en: "See you!", ja: "またね!" },
     },
-    home: "名前は、本名でもニックネームでもかまいません。AIとの会話でも名字や学校名は求めません。",
+    home: "名前は、本名でもニックネームでもかまいません。声や名前はどこにも送らず、保存もしません。",
   },
   {
     slug: "arigatou",

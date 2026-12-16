@@ -14,7 +14,7 @@ import "./eigo.css";
 export const metadata: Metadata = manabiMeta({
   path: "/manabi/eigo",
   title: "えいごで はなそう(小学生の英会話練習)",
-  description: "あいさつ、お店での注文、道案内。生活の場面で、英語を聞いて、まねして、AIの相手と話して身につける、日野原市の無料の英会話練習。1年生から。",
+  description: "あいさつ、お店での注文、道案内。生活の場面で、英語を聞いて、まねして、相手との会話で身につける、日野原市の無料の英会話練習。1年生から。",
 });
 
 export default function EigoTop() {
@@ -62,7 +62,7 @@ export default function EigoTop() {
               機械翻訳に頼らず、その場で人と向き合って英語を口に出せることを目指す、市独自の英会話練習です。1つの場面で新しく覚える言い方は1つだけにし、聞く、まねして言う、相手と話す、の順に進みます。1・2年生向けの場面は、英語の文字を出さずに、耳と口だけで進められます。
             </p>
           </AdultBlock>
-          <AdultMore title="AIとの会話・声・記録の扱い">
+          <AdultMore title="声と記録の扱い">
             <EigoAdult />
           </AdultMore>
         </AdultZone>
