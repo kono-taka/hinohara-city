@@ -76,7 +76,23 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
     if (ol && li) ol.scrollLeft = Math.max(0, li.offsetLeft - ol.clientWidth / 2 + li.offsetWidth / 2);
   }, [cur]);
 
-  const ctx = useMemo<Ctx>(() => ({ inFlow: !all, next: () => go(cur + 1), back: () => go(cur - 1), first: cur === 0, setSub: () => {} }), [all, cur, go]);
+  // 最初の ばめんで「もどる」を 押したら、来た ところ(道・もくじ)へ もどる。
+  // 12/17 たか「はじめてすぐ戻りたいとき、押せない もどるは UX が悪い」→ 最初から 押せる、×と 同じ 行き先
+  const leave = useCallback(() => {
+    const close = document.querySelector<HTMLAnchorElement>(".mx-close");
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.origin === window.location.origin && ref.pathname !== window.location.pathname && window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+    } catch {
+      /* 来た ところが わからなければ ×と 同じ ところへ */
+    }
+    if (close) close.click();
+    else window.history.back();
+  }, []);
+  const ctx = useMemo<Ctx>(() => ({ inFlow: !all, next: () => go(cur + 1), back: () => (cur === 0 ? leave() : go(cur - 1)), first: cur === 0, setSub: () => {} }), [all, cur, go, leave]);
   // ばめんごとに setSub を むすびつけた ctx
   const stageCtx = useMemo(
     () => stages.map((_, i) => ({ ...ctx, setSub: (f: number) => setSubs((s) => (s[i] === f ? s : { ...s, [i]: f })) })),
@@ -115,13 +131,9 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
         ))}
         {!st.own && !st.end && (
           <div className="mn-pager mn-flow-pager">
-            {cur > 0 ? (
-              <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => go(cur - 1)}>
-                もどる
-              </button>
-            ) : (
-              <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>
-            )}
+            <button type="button" className="mx-btn ghost mn-pager-back" onClick={ctx.back}>
+              もどる
+            </button>
             {nextSt && (
               <button type="button" className="mx-btn mn-pager-next ready" onClick={() => go(cur + 1)}>
                 つぎへ

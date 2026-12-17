@@ -195,7 +195,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
       )}
       {!all && (
         <div className="mn-pager">
-          {cur > 0 || (flow.inFlow && !flow.first) ? (
+          {cur > 0 || flow.inFlow ? (
             <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => (cur > 0 ? go(cur - 1) : flow.back())}>
               もどる
             </button>
