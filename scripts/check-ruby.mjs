@@ -52,6 +52,7 @@ function inspect() {
     if (!(n.nodeValue ?? "").trim()) continue;
     const p = n.parentElement;
     if (!p || p.closest("rt,script,style,noscript,[aria-hidden='true'],.mx-sr,.sr-only") || p.closest("details:not([open]) > :not(summary)")) continue;
+    if (srOnly(p)) continue; // 読み上げ だけの 字(clip で かくした 物)は 画面に 出ない
     const ps = getComputedStyle(p);
     if (ps.visibility === "hidden" || ps.opacity === "0") continue;
     range.selectNodeContents(n);
