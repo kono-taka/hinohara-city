@@ -109,7 +109,7 @@ export type Block =
   /** 写真で かぞえる: はら先生が きき、写真の ものを タッチして 1、2、3 … と かぞえる。さいごに どちらが 多いか(PhotoCount.tsx) */
   | { t: "photocount"; src: string; w: number; h: number; alt: string; groups: CountGroup[]; compare?: boolean }
   /** 絵を しらべる: ばしょを タッチ → 「〜は なにを する ところ?」→「こたえ」で 答え。自分の ペースで すすむ(src/components/manabi/PicQuiz.tsx) */
-  | { t: "picquiz"; img: string; w: number; h: number; alt: string; spots: Spot[] }
+  | { t: "picquiz"; img: string; w: number; h: number; alt: string; spots: Spot[]; noun?: string }
   /** 写真で さがそう(ミッケ風): はら先生が「〜は どこかな?」→ 写真を タッチ → 見つけたら つぎへ(src/components/manabi/Sagasu.tsx) */
   | { t: "sagasu"; src: string; w: number; h: number; alt: string; items: SagasuItem[] }
   | { t: "fig"; fig: Figure; caption?: string }
@@ -208,7 +208,15 @@ export type PlayW =
    * 出るのは、入れた ことば ぜんぶが tags に ある ページ(広告は 上)。notes は 入れた ことば(words の じゅんに 空白で つなぐ)ごとの はら先生の ひとこと。
    * 本物の インターネットには つながない。ページは 教材の ために 市が 書いた たとえ。
    */
-  | { k: "kensaku"; words: string[]; pages: KPage[]; notes?: Record<string, string>; start?: string[] };
+  | { k: "kensaku"; words: string[]; pages: KPage[]; notes?: Record<string, string>; start?: string[] }
+  /** あやしい ところ さがし: とどいた メッセージの 文を タッチ。mark が ある 文は あやしい(mark が その わけ) */
+  | { k: "ayashii"; from: string; lines: { text: string; mark?: string }[] }
+  /** 文字だけの ことば: 送る 人の 顔を かえても、受け取る 人に 見えるのは text だけ。more で 言葉を 足せる */
+  | { k: "kimochi"; text: string; more?: string }
+  /** 消しても のこる: 送る → 画面の 写真 → 広がる → 自分の 画面から 消す */
+  | { k: "kopii"; text: string }
+  /** おすすめの しくみ: 見た 動画の なかまが おすすめに ふえる */
+  | { k: "osusume" };
 
 /** れんしゅうの けんさく画面の ページ。who=だれの ページか、date=いつ 書いたか、body=ひらくと 読める 文 */
 export type KPage = { title: string; site: string; text: string; tags: string[]; ad?: boolean; who?: string; date?: string; body?: string };
@@ -319,7 +327,7 @@ export type Unit = {
    * まなぶ わけ(まとめの すぐ後)。この 単元で わかった ことが、くらしや 社会の どこで つかわれて いるか(場面 3つ)と、
    * 人が なぜ それを 大切に して きたか・どこが おもしろいか(なかまの ひとこと 1つ)。新しい ことばは 出さない。
    */
-  wake?: { scenes: { icon: IllustName; text: string; photo?: string }[]; wow: string; who?: "harasensei" | "hinopon" | "noppy"; photo?: { src: string; w: number; h: number; alt: string } };
+  wake?: { scenes: { icon: IllustName; text: string; photo?: string }[]; wow: string; who?: "harasensei" | "hinopon" | "noppy" | "pokosensei"; photo?: { src: string; w: number; h: number; alt: string } };
   /** なぜ?を かんがえよう(答えが一つでない問い。丸暗記にしないため) */
   think?: string[];
   /** あそんで まなぶ */

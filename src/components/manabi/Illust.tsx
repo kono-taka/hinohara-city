@@ -131,6 +131,7 @@ export const illusts = {
   noppy: chara("noppy"),
   harasensei: chara("harasensei"),
   kurumisensei: chara("kurumisensei"),
+  pokosensei: chara("pokosensei"),
   /* ---------- きせつ・しぜん ---------- */
   sun: (
     <g>
