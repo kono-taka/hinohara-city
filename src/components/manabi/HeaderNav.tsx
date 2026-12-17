@@ -30,6 +30,7 @@ function up(path: string, courses: CourseInfo, bamen: Record<string, number>): {
   if (a === "kotoba") return nen(1);
   if (a === "bamen") return nen(b ? bamen[b] ?? 1 : 1);
   if (a === "eigo" && b) return { href: "/manabi/eigo", label: "えいご" };
+  if (a === "kaimono") return { href: "/manabi/okane", label: "もくじ" };
   const c = courses[a];
   if (!c) return home;
   if (b) return { href: `/manabi/${a}`, label: "もくじ" };
@@ -39,6 +40,7 @@ function up(path: string, courses: CourseInfo, bamen: Record<string, number>): {
 /** 1本道で 学ぶ ページか(単元・ばめん・えいごの 場面) */
 function isLesson(path: string, courses: CourseInfo): boolean {
   const [a, b] = path.replace(/\/+$/, "").split("/").slice(2);
+  if (a === "kaimono") return true; // おかいもの シミュレーション(1本道)
   if (!a || !b) return false;
   return a === "bamen" || a === "eigo" || !!courses[a];
 }
