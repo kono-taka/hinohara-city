@@ -91,6 +91,8 @@ for (const [k, cs] of Object.entries(CHIHOU)) {
   for (const f of jp) if (cs.includes(code(f)) && code(f) !== 47) for (const r of rings(f.geometry)) for (const p of r) { const q = jproj(p); sx += q[0]; sy += q[1]; n++; }
   cen[k] = [Math.round(sx / n), Math.round(sy / n)];
 }
+// 関東は 東京湾・房総の 海岸線の 点が 多く、平均が 海の 上に 出る(12/17 たか「ずれてる かんとう」)→ 内陸(埼玉の あたり)に 置く
+cen.kanto = [214, 232];
 out.push(`/** 地方の まん中あたり */\nexport const CHIHOU_PT: Record<string, number[]> = ${JSON.stringify(cen)};`);
 out.push(`export const NIHON = { w: ${JW}, h: ${JH}, pref: ${JSON.stringify(pref)} as Record<number, string>, okinawa: ${JSON.stringify(okiR.d)} };`);
 out.push(`export const CHIHOU: Record<string, number[]> = ${JSON.stringify(CHIHOU)};`);

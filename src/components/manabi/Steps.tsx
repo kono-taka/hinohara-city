@@ -32,7 +32,7 @@ function Part({ i, k, onDone, children }: { i: number; k: number; onDone: (i: nu
  */
 type StepItem = { title: string; /** まとまりの ならびで わたすと、上から 1つずつ 出す */ body: React.ReactNode | React.ReactNode[]; /** その まとまりの「やって みる」が おわるまで まつ */ wait?: boolean[]; check?: Exercise; more?: Exercise[] };
 
-export default function Steps({ steps, id, after = "まとめへ", label = "ステップ", lead }: { steps: StepItem[]; id?: string; after?: string; /** ばんごうの 前の ことば(ばめんでは「その」) */ label?: string; /** ステップ 1の 上にだけ 出す はじめの ことば */ lead?: React.ReactNode }) {
+export default function Steps({ steps, id, after = "まとめへ", label = "ステップ", lead, base = 0 }: { steps: StepItem[]; id?: string; after?: string; /** こまに 分けた とき、この こまの はじめの ステップの ばんごう(0はじまり)。きろく・ばんごう・#step- は 単元の 中の 通し番号 */ base?: number; /** ばんごうの 前の ことば(ばめんでは「その」) */ label?: string; /** ステップ 1の 上にだけ 出す はじめの ことば */ lead?: React.ReactNode }) {
   const [now, setNow] = useState<boolean[]>(() => steps.map(() => false));
   const [cur, setCur] = useState(0);
   const [far, setFar] = useState(0);
@@ -42,7 +42,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const all = useShowAll();
   const flow = useFlow();
   const saved = useProgress().units[id ?? ""]?.steps;
-  const done = steps.map((_, i) => now[i] || !!saved?.includes(i));
+  const done = steps.map((_, i) => now[i] || !!saved?.includes(base + i));
   const n = done.filter(Boolean).length;
   const root = useRef<HTMLDivElement>(null);
   // たしかめの いまの もんだい(ステップごと)と、それが できたか
@@ -61,7 +61,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
     const onHash = () => {
       const m = /^#step-(\d+)$/.exec(window.location.hash);
       const i = m ? Number(m[1]) - 1 : -1;
-      if (i >= 0 && i < steps.length) go(i, false);
+      if (i >= base && i < base + steps.length) go(i - base, false);
     };
     window.addEventListener("hashchange", onHash);
     const t = window.setTimeout(onHash, 0);
@@ -69,7 +69,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
       window.removeEventListener("hashchange", onHash);
       window.clearTimeout(t);
     };
-  }, [go, steps.length]);
+  }, [go, steps.length, base]);
 
   const partsOf = (s: StepItem) => (Array.isArray(s.body) ? s.body : [s.body]);
   const unitsOf = (s: StepItem) => partsOf(s).length + (s.check ? 1 : 0);
@@ -105,7 +105,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
     }
     setChk((v) => v.map((x, j) => (j === cur ? x + 1 : x)));
     requestAnimationFrame(() => {
-      const el = root.current?.querySelector(`#step-${cur + 1} .mn-step-try`);
+      const el = root.current?.querySelector(`#step-${base + cur + 1} .mn-step-try`);
       el?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   };
@@ -119,7 +119,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
     const k = open[cur];
     setShown((v) => v.map((x, j) => (j === cur ? k + 1 : x)));
     requestAnimationFrame(() => {
-      const el = root.current?.querySelector(`#step-${cur + 1} [data-part="${k}"]`);
+      const el = root.current?.querySelector(`#step-${base + cur + 1} [data-part="${k}"]`);
       el?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   };
@@ -127,7 +127,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const pass = () => {
     if (steps[cur].check || done[cur]) return;
     setNow((d) => d.map((v, k) => (k === cur ? true : v)));
-    if (id) markStep(id, cur);
+    if (id) markStep(id, base + cur);
   };
   // 上の バーに いまの ステップを しらせる(1ステップめ = 1/n)
   const { setSub } = flow;
@@ -143,8 +143,8 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
         <ol>
           {steps.map((s, i) => (
             <li key={i} className={`${done[i] ? "done" : ""} ${!all && i === cur ? "cur" : ""}`}>
-              <button type="button" disabled={!all && i > reach} onClick={() => (all ? document.getElementById(`step-${i + 1}`)?.scrollIntoView({ block: "start" }) : go(i))} aria-current={!all && i === cur ? "step" : undefined} aria-label={`${label} ${i + 1}: ${plain(s.title)}${done[i] ? "(できた)" : ""}`}>
-                <span>{i + 1}</span>
+              <button type="button" disabled={!all && i > reach} onClick={() => (all ? document.getElementById(`step-${base + i + 1}`)?.scrollIntoView({ block: "start" }) : go(i))} aria-current={!all && i === cur ? "step" : undefined} aria-label={`${label} ${base + i + 1}: ${plain(s.title)}${done[i] ? "(できた)" : ""}`}>
+                <span>{base + i + 1}</span>
               </button>
             </li>
           ))}
@@ -153,7 +153,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
         <span className="mx-sr" aria-live="polite">{`${steps.length}こ ちゅう ${n}こ できた`}</span>
       </div>
       {steps.map((s, i) => (
-        <section key={i} id={`step-${i + 1}`} className={`mn-step ${done[i] ? "done" : ""}`} hidden={!all && i !== cur}>
+        <section key={i} id={`step-${base + i + 1}`} className={`mn-step ${done[i] ? "done" : ""}`} hidden={!all && i !== cur}>
           {/* 長い 単元は 4つごとに ひと息(12/16 子ども役レビュー「まだ おわらない…」) */}
           {!all && i === cur && steps.length >= 7 && i % 4 === 0 && i > 0 && (
             <p className="mn-step-milestone" role="status">
@@ -162,7 +162,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
             </p>
           )}
           <header>
-            <span className="mn-step-n">{label} {i + 1}</span>
+            <span className="mn-step-n">{label} {base + i + 1}</span>
             <h3>{bun(s.title)}</h3>
           </header>
           <div className="mn-step-body">
@@ -175,12 +175,12 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
               <p className="mn-step-try-h">たしかめよう</p>
               <StepChecks
                 exs={[s.check, ...(s.more ?? [])]}
-                n={i + 1}
+                n={base + i + 1}
                 k={all ? undefined : chk[i]}
                 onOk={(q) => setChkOk((v) => v.map((x, j) => (j === i ? q : x)))}
                 onDone={() => {
                   setNow((d) => d.map((v, k) => (k === i ? true : v)));
-                  if (id) markStep(id, i);
+                  if (id) markStep(id, base + i);
                 }}
               />
             </div>

@@ -79,3 +79,24 @@
 .mx .up-u.just .up-badge { animation: mx-pop-in 600ms var(--mx-ease-spring) 700ms both; }
 @keyframes up-just { 0% { transform: translateX(var(--off)) scale(0.8); } 55% { transform: translateX(var(--off)) scale(1.12); } 100% { transform: translateX(var(--off)) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .mx .up-u.just .up-node, .mx .up-u.just .up-badge { animation: none; } }
+
+/* こま(単元を 数分ずつに 分けた まとまり、koma.ts)。2つめから あとの 丸は 小さく、写真も 名前も なし。
+ * 単元の はじめの 丸(写真と 名前の ふだ)の 前は すこし あける(単元の 区切り) */
+:root .mx .up-u.sub { min-height: 100px; padding-top: 34px; }
+:root .mx .up-u.sub .up-node { width: 58px; height: 58px; font-size: 22px; }
+:root .mx .up-u.sub .up-line { top: 62px; }
+:root .mx .up-u.sub.goal .up-node { width: 68px; height: 68px; }
+:root .mx .up-u.sub.goal .up-line { top: 68px; }
+:root .mx .up-u.head { margin-top: 18px; }
+:root .mx .up-u.head .up-curve { top: -18px; height: 58px; }
+:root .mx .up-koma { display: grid; justify-items: center; gap: 4px; }
+:root .mx .up-koma .dots { display: flex; gap: 6px; }
+:root .mx .up-koma .dots i { width: 10px; height: 10px; border-radius: 50%; background: #dcd8cf; }
+:root .mx .up-koma .dots i.on { background: var(--mx-pop, var(--mx-subj)); }
+:root .mx .up-koma .dots i.cur { background: var(--mx-pop, var(--mx-subj)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mx-pop, var(--mx-subj)) 30%, transparent); }
+/* 同じ 単元の こまどうしは 太い 実線で つなぐ(単元と 単元の あいだは 点線のまま)。子ども役レビュー「ほし・本が みかんの つづきと わからない」 */
+:root .mx .up-u.sub .up-curve path { stroke: #dedad2; stroke-width: 10; stroke-dasharray: none; }
+:root .mx .up-u.sub .up-curve.lit path { stroke: var(--mx-tint, var(--mx-subj)); }
+:root .mx .up-line.in { width: 10px; margin-left: 1px; background: #dedad2; }
+:root .mx .up-line.in.lit { background: var(--mx-tint, var(--mx-subj)); }
+:root .mx .up-name { margin: 0 0 var(--mx-sp-3, 12px); font-size: 22px; font-weight: 700; color: var(--mx-ink); }

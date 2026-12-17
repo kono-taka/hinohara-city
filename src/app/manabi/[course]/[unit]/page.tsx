@@ -14,6 +14,8 @@ import GameBox from "@/components/manabi/Games";
 import Steps from "@/components/manabi/Steps";
 import { unitCard } from "@/lib/manabi/unit-card";
 import UnitEnd from "@/components/manabi/UnitEnd";
+import KomaEnd from "@/components/manabi/KomaEnd";
+import { komaOf, usesKoma } from "@/lib/manabi/koma";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
@@ -142,13 +144,15 @@ export default async function UnitPage({ params }: { params: Params }) {
           <Blocks blocks={u.intro} />
         </section>
   ) });
-  if (u.steps && u.steps.length > 0) stages.push({ id: "steps", label: "やって みよう", own: true, node: (
+  // ステップ [from, to) の ばめん(こまに 分ける ときは こまごとに 1つ)
+  const stepsStage = (from: number, to: number, sid: string): Stage => ({ id: sid, label: "やって みよう", own: true, node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="practice" title="すこしずつ やって みよう" />
             <Steps
               id={`${c.slug}/${u.slug}`}
-              lead={u.stepsLead && <Blocks blocks={u.stepsLead} />}
-              steps={u.steps.map((st) => {
+              base={from}
+              lead={from === 0 && u.stepsLead && <Blocks blocks={u.stepsLead} />}
+              steps={(u.steps ?? []).slice(from, to).map((st) => {
                 const parts = stepParts(st.body);
                 return {
                   title: st.title,
@@ -161,6 +165,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             />
           </section>
   ) });
+  if (u.steps && u.steps.length > 0) stages.push(stepsStage(0, u.steps.length, "steps"));
   stages.push({ id: "learn", label: u.steps?.length ? "まとめ" : L.learn, node: (
         <section className="mx-sec mx-kids">
           <SecHead icon="book" title={u.steps?.length ? "まとめ" : L.learn} />
@@ -226,12 +231,15 @@ export default async function UnitPage({ params }: { params: Params }) {
             <p className="mn-cap">{level >= 3 ? bun("自分{じぶん}のことばで わけを言{い}えたら、家{いえ}の人{ひと}や友{とも}だちに話{はな}してみよう。") : bun("わけが いえたら、おうちの 人{ひと}や ともだちに はなして みよう。")}</p>
           </section>
   ) });
+  const komas = usesKoma(c.slug, u) ? komaOf(u, { wake: !!wake }) : undefined;
+  const unitPath = `/manabi/${c.slug}/${u.slug}`;
+  const unitLabel = `${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`;
   stages.push({ id: "owari", label: "ゴール", end: true, node: (
     <>
         <UnitEnd
           id={`${c.slug}/${u.slug}`}
-          path={`/manabi/${c.slug}/${u.slug}`}
-          label={`${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`}
+          path={komas ? `${unitPath}?k=${komas.length}` : unitPath}
+          label={unitLabel}
           hasPractice={u.practice.length > 0}
           toc={`/manabi/${c.slug}`}
           prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(toiOf(prev))}</> } : undefined}
@@ -262,6 +270,14 @@ export default async function UnitPage({ params }: { params: Params }) {
       )}
     </>
   ) });
+
+  // こまに 分ける 単元(koma.ts)。こまごとの ばめんの ならびを つくる。こまの さいごは KomaEnd、さいごの こまは ゴール
+  const byId = new Map(stages.map((x) => [x.id, x]));
+  const komaStages = komas?.map((km, ki) => {
+    const list = km.stages.flatMap((sid) => (sid === "steps" && km.steps ? [stepsStage(km.steps[0], km.steps[1], ki === 0 ? "steps" : `steps-${ki + 1}`)] : byId.has(sid) ? [byId.get(sid)!] : []));
+    if (ki < komas.length - 1) list.push({ id: `koma-${ki + 1}`, label: "できた", end: true, node: <KomaEnd id={`${c.slug}/${u.slug}`} k={ki} n={komas.length} path={`${unitPath}?k=${ki + 1}`} label={unitLabel} toc={`/manabi/${c.slug}`} title={bun(toiOf(u))} /> });
+    return list;
+  });
 
   return (
     <main className={`mx-s-${c.key}${level >= 3 ? " mx-kanji" : ""}`} data-g={level}>
@@ -311,7 +327,7 @@ export default async function UnitPage({ params }: { params: Params }) {
 
       <div className="mx-wrap">
         <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
-        <UnitFlow stages={stages} />
+        {komaStages ? <UnitFlow komas={komaStages} /> : <UnitFlow stages={stages} />}
         <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
 
         <AdultZone>
