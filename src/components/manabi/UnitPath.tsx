@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { idOfPath, useProgress } from "@/lib/manabi/progress";
+import { MICHI_TITLE } from "@/lib/manabi/koma";
 import { bun } from "./bun";
 import { Fragment } from "react";
 import { Dekita } from "./Marks";
@@ -92,6 +93,8 @@ export default function UnitPath({ course, terms, grade }: { course: string; ter
 
   return (
     <div className="up">
+      {/* 道の 呼び名を もくじにも 出す(子ども役レビュー「みちに もどるの みちが どこか わからない」) */}
+      <p className="up-name">{MICHI_TITLE}</p>
       {/* きろくが ない ときは 出さない(はじめての 子には「0こ できた」を 見せない) */}
       {started && <p className="up-sum" aria-live="polite">
         <span className="up-bar" aria-hidden="true"><i style={{ width: `${all.length ? (got / all.length) * 100 : 0}%` }} /></span>

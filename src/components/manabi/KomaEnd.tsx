@@ -1,5 +1,6 @@
 "use client";
 
+import { MICHI_NAME } from "@/lib/manabi/koma";
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { markKoma, setLast, useShowAll } from "@/lib/manabi/progress";
@@ -49,8 +50,8 @@ export default function KomaEnd({ id, k, n, path, label, toc, title }: { /** 単
         ))}
       </ol>
       <Link className="mx-btn mn-end-next" href={toc}>
-        <small>つぎは みちから</small>
-        <span className="t">みちに もどる</span>
+        <small>{`つぎは ${MICHI_NAME}から`}</small>
+        <span className="t">{MICHI_NAME}に もどる</span>
       </Link>
     </section>
   );

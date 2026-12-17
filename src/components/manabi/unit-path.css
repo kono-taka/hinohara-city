@@ -99,3 +99,4 @@
 :root .mx .up-u.sub .up-curve.lit path { stroke: var(--mx-tint, var(--mx-subj)); }
 :root .mx .up-line.in { width: 10px; margin-left: 1px; background: #dedad2; }
 :root .mx .up-line.in.lit { background: var(--mx-tint, var(--mx-subj)); }
+:root .mx .up-name { margin: 0 0 var(--mx-sp-3, 12px); font-size: 22px; font-weight: 700; color: var(--mx-ink); }
