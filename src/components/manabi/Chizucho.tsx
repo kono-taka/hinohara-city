@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Map as MlMap, LngLatBoundsLike } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { bun, plain } from "./bun";
@@ -34,19 +34,11 @@ const noop = () => () => {};
 /** 単元から 来たとき(?from=shakai4/todoufuken) */
 const readFrom = () => new URLSearchParams(location.search).get("from");
 
-/** 県名の さがす用(ひらがな・漢字・「県」なし どれでも) */
-const norm = (s: string) => s.replace(/\s/g, "").replace(/[ァ-ン]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
 /** 漢字だけ(ふりがなを とる) */
 const kanji = (s: string) => s.replace(/\{[^}]*\}/g, "");
 /** 地図の ふだ: 「県」「都」「府」を とる(北海道は そのまま) */
 const short = (k: Ken) => (k.c === 1 ? "北海道" : kanji(k.name).replace(/[都府県]$/, ""));
 const shortYomi = (k: Ken) => (k.c === 1 ? k.yomi : k.yomi.replace(/(けん|と|ふ)$/, ""));
-function search(q: string): Ken[] {
-  const n = norm(q);
-  if (!n) return [];
-  return KEN.filter((k) => k.yomi.startsWith(n) || kanji(k.name).startsWith(n) || short(k).startsWith(n) || (n.length >= 2 && k.yomi.includes(n))).slice(0, 6);
-}
-
 /** 大きい 県から ふだを 出す(かさなったら 小さい ほうを かくす) */
 const FIRST = [13, 1, 27, 47];
 const ORDER = [...KEN].sort((a, b) => {
@@ -72,9 +64,7 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
   const cur = TOI[order[qi % order.length]];
   // 地方の 色(はじめは ぬって おく。白地図にも できる)
   const [color, setColor] = useState(true);
-  const [q, setQ] = useState("");
   const from = useSyncExternalStore(noop, readFrom, () => null);
-  const hits = useMemo(() => search(q), [q]);
 
   // ---------- 地図を つくる(1回だけ) ----------
   useEffect(() => {
@@ -331,7 +321,6 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
         return;
       }
       setSel(c);
-      setQ("");
       const [w, s, e, n] = KEN_GEO[c].box;
       fly([[w, s], [e, n]], 7);
     },
@@ -399,50 +388,15 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
       <div className="czc-map" ref={box} aria-label="日本の 地図。県を 押すと、その 県の ことが 出ます。" role="region" />
       {broken && <p className="czc-broken">{bun("この 画面{がめん}では 地図{ちず}を 出{だ}せませんでした。下{した}の 名前{なまえ}から 県{けん}を えらんでね。")}</p>}
 
-      {/* 上: もどる・さがす・問い */}
+      {/* 上: もどる・問い */}
       <div className="czc-top">
-        <div className="czc-bar">
-          {back ? (
+        {back && (
+          <div className="czc-bar">
             <Link className="czc-back" href={back.href} aria-label={`「${plain(back.title)}」に もどる`}>
               <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Link>
-          ) : null}
-          <label className="czc-search">
-            <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true"><circle cx={10.5} cy={10.5} r={6.5} fill="none" stroke="currentColor" strokeWidth={2.6} /><path d="M15.5 15.5 20 20" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" /></svg>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && hits[0]) pick(hits[0].c);
-              }}
-              placeholder="県の 名前で さがす"
-              aria-label="県の 名前で さがす"
-              enterKeyHint="search"
-            />
-            {q && (
-              <button type="button" className="czc-x" aria-label="けす" onClick={() => setQ("")}>
-                <svg viewBox="0 0 24 24" width={16} height={16} aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
-              </button>
-            )}
-          </label>
-          {q && (
-            <ul className="czc-hits" role="listbox" aria-label="さがした 県">
-              {hits.length ? (
-                hits.map((h) => (
-                  <li key={h.c}>
-                    <button type="button" onClick={() => pick(h.c)}>
-                      <i style={{ background: CHIHOU[h.chihou].color }} aria-hidden="true" />
-                      <span>{bun(h.name)}</span>
-                      <small>{bun(CHIHOU[h.chihou].name)}</small>
-                    </button>
-                  </li>
-                ))
-              ) : (
-                <li className="none">{bun("見{み}つからないよ。ひらがなでも さがせるよ。")}</li>
-              )}
-            </ul>
-          )}
-        </div>
+          </div>
+        )}
         {!toi && cur && (
           <div className="czc-q1" key={cur.id} aria-live="polite">
             <p className="czc-q1-th">{bun(TH[cur.th])}</p>

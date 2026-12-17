@@ -49,29 +49,9 @@
   flex: none; width: 48px; height: 48px; border-radius: 24px; background: #fff; box-shadow: var(--czc-shadow);
   display: grid; place-items: center; color: var(--mx-ink);
 }
-.mx .czc-search {
-  flex: 1; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px 0 16px;
-  background: #fff; border-radius: 24px; box-shadow: var(--czc-shadow); color: #6b7280;
-}
-.mx .czc-search input { all: unset; flex: 1; min-width: 0; font-size: 16px; color: var(--mx-ink); font-family: inherit; }
-.mx .czc-search input::placeholder { color: #8b93a3; }
-.mx .czc-x { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; color: #6b7280; }
-.mx .czc-x:hover { background: #f3f4f6; }
-.mx .czc-hits {
-  position: absolute; top: 56px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none;
-  background: #fff; border-radius: 18px; box-shadow: var(--czc-shadow);
-}
-.mx .czc-hits button {
-  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; border-radius: 12px; font-size: 16px; font-weight: 700; color: var(--mx-ink);
-}
-.mx .czc-hits button:hover, .mx .czc-hits button:focus-visible { background: #f3f4f6; }
-.mx .czc-hits small { margin-left: auto; font-size: 12px; color: var(--mx-ink-2); font-weight: 500; }
-.mx .czc-hits i, .mx .czc-nb i, .mx .czc-chihou i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
-.mx .czc-hits .none { padding: 10px 12px; color: var(--mx-ink-2); font-size: 14px; }
+.mx .czc-nb i, .mx .czc-chihou i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
 
-/* スマホは よこに ならべて、つぎの ボタンが 半分 見える ように(右はしを うすく)。続きが あると わかる */
-/* 問いは 1つずつ(さがす の 下に 1まい) */
+/* 問いは 1つずつ(地図の 上に 1まい) */
 .mx .czc-q1 {
   max-width: 420px; box-sizing: border-box; padding: 14px 16px 14px; border-radius: 20px; background: #fff; box-shadow: var(--czc-shadow);
   animation: czc-q1 0.35s var(--mx-ease-spring, cubic-bezier(0.2, 0.9, 0.3, 1.2));
