@@ -53,7 +53,7 @@ function NihonChihou({ caption }: { caption?: string }) {
       {Object.entries(NAME8).map(([k, [n, x, y, a]]) => (
         <Tag key={k} x={x} y={y} to={CHIHOU_PT[k] as [number, number]} anchor={a} size={16}>{n}</Tag>
       ))}
-      <Tag x={334} y={340} to={NIHON_PT.hinohara as [number, number]} anchor="end" hi size={16}>ちばけん</Tag>
+      <Tag x={334} y={340} to={NIHON_PT.chiba as [number, number]} anchor="end" hi size={16}>ちばけん</Tag>
     </Pict>
   );
 }
@@ -106,11 +106,11 @@ function NihonNagasaki({ caption }: { caption?: string }) {
   );
 }
 
-/** 千葉県(主な市と日野原市、東京湾と太平洋) */
+/** 千葉県(主な市、東京湾と太平洋)。日野原市は 架空の まちなので 実在の 地図には 置かない(たか 12/17) */
 function ChibaKen({ caption }: { caption?: string }) {
   const P = CHIBA_PT;
   return (
-    <Pict w={CHIBA.w} h={CHIBA.h} label="千葉県の 地図。西は 東京湾、東と 南は 太平洋。北には 利根川。千葉市・成田市・銚子市と、県の 南の 山の 中に 日野原市が ある。" caption={caption}>
+    <Pict w={CHIBA.w} h={CHIBA.h} label="千葉県の 地図。西は 東京湾、東と 南は 太平洋。北には 利根川。千葉市・成田市・銚子市の しるしが ある。" caption={caption}>
       <rect width={CHIBA.w} height={CHIBA.h} fill={SEA} rx={8} />
       {Object.entries(CHIBA.ken).map(([k, d]) => <path key={k} d={d} fill={k === "chiba" ? "#fbe7c6" : "#ece9e2"} stroke={k === "chiba" ? INK : "#bbb"} strokeWidth={k === "chiba" ? 1.4 : 0.8} />)}
       <text x={P.tokyowan[0]} y={P.tokyowan[1]} textAnchor="middle" fontSize={15} fontWeight={900} fill="#3a6bff">とうきょうわん</text>
@@ -120,7 +120,6 @@ function ChibaKen({ caption }: { caption?: string }) {
       <Mark at={P.chibashi} color={INK}>ちばし</Mark>
       <Mark at={P.narita} color={INK}>なりた</Mark>
       <Mark at={P.choshi} color={INK} dx={-8} dy={22} anchor="end">ちょうし</Mark>
-      <Mark at={P.hinohara} dx={10} dy={6}>ひのはらし</Mark>
       <Kita x={306} y={196} />
     </Pict>
   );
@@ -140,7 +139,7 @@ function Kita({ x, y }: { x: number; y: number }) {
 function ChibaTakasa({ caption }: { caption?: string }) {
   const P = CHIBA_PT;
   return (
-    <Pict w={CHIBA.w} h={CHIBA.h} label="千葉県の 土地の 高さの 地図。北や まん中は みどり色で 平らな 土地。南は ちゃいろで 低い 山や 丘。日野原市は 南の 山の 中。" caption={caption}>
+    <Pict w={CHIBA.w} h={CHIBA.h} label="千葉県の 土地の 高さの 地図。北や まん中は みどり色で 平らな 土地。南は ちゃいろで 低い 山や 丘。" caption={caption}>
       <defs><clipPath id="cz-chiba"><path d={CHIBA.ken.chiba} /></clipPath></defs>
       <rect width={CHIBA.w} height={CHIBA.h} fill={SEA} rx={8} />
       {Object.entries(CHIBA.ken).map(([k, d]) => <path key={k} d={d} fill={k === "chiba" ? "#bfe3b0" : "#ece9e2"} stroke={k === "chiba" ? INK : "#bbb"} strokeWidth={k === "chiba" ? 1.4 : 0.8} />)}
@@ -149,7 +148,6 @@ function ChibaTakasa({ caption }: { caption?: string }) {
         <rect x={0} y={208} width={CHIBA.w} height={14} fill="#dcc08a" />
       </g>
       <path d={CHIBA.ken.chiba} fill="none" stroke={INK} strokeWidth={1.4} />
-      <Mark at={P.hinohara} dx={10} dy={6}>ひのはらし</Mark>
       <Mark at={P.chibashi} color={INK}>ちばし</Mark>
       <Kita x={300} y={300} />
       <rect x={196} y={6} width={130} height={52} rx={6} fill="#fff" opacity={0.9} />

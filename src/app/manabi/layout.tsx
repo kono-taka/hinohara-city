@@ -62,7 +62,7 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
         <div className="mx-wrap">
           <strong>まなびのはらっぱ</strong>
           <span>無料・登録不要・広告なし。名前などの個人情報は集めません。</span>
-          <span>{SITE_ABOUT.short}<Link href="/about" style={{ marginLeft: 8 }}>くわしく</Link></span>
+          <span id="mx-kakuu">※ {SITE_ABOUT.short}<Link href="/about" style={{ marginLeft: 8 }}>くわしく</Link></span>
           <span>
             <Link href="/manabi/about">このサイトについて</Link>　
             <Link href="/">日野原市のホームページへ</Link>
