@@ -69,9 +69,9 @@ export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この �
         </div>,
       );
     } else if (b.t === "p") out.push(<p key={i}><Dot text={b.text} /></p>);
-    else if (b.t === "photocount") out.push(<PhotoCount key={i} src={b.src} w={b.w} h={b.h} alt={b.alt} groups={b.groups} compare={b.compare} />);
-    else if (b.t === "sagasu") out.push(<Sagasu key={i} src={b.src} w={b.w} h={b.h} alt={b.alt} items={b.items} />);
-    else if (b.t === "picquiz") out.push(<PicQuiz key={i} img={b.img} w={b.w} h={b.h} alt={b.alt} spots={b.spots} noun={b.noun} />);
+    else if (b.t === "photocount") out.push(<PhotoCount key={i} src={b.src} w={b.w} h={b.h} alt={plain(b.alt)} groups={b.groups} compare={b.compare} />);
+    else if (b.t === "sagasu") out.push(<Sagasu key={i} src={b.src} w={b.w} h={b.h} alt={plain(b.alt)} items={b.items} />);
+    else if (b.t === "picquiz") out.push(<PicQuiz key={i} img={b.img} w={b.w} h={b.h} alt={plain(b.alt)} spots={b.spots} noun={b.noun} />);
     else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
     else if (b.t === "key") out.push(<KeyTalk key={i} text={b.text} />);
     else if (b.t === "eq") out.push(<div key={i}><span className={b.text.length > 12 ? "mn-eq long" : "mn-eq"}>{b.text}</span></div>); // 長い しきは スマホで 折り返さない 大きさに
@@ -116,7 +116,7 @@ export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この �
         <figure key={i} className="mn-photo mx-reveal">
           {b.labels ? (
             <div className="mn-photo-pic">
-              <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+              <Image src={b.src} alt={plain(b.alt)} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
               {b.labels.map((l, j) => (
                 <span key={j} className="mn-photo-lb" style={{ left: `${l.x}%`, top: `${l.y}%` }}>
                   {bun(l.text)}
@@ -124,7 +124,7 @@ export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この �
               ))}
             </div>
           ) : (
-            <Image src={b.src} alt={b.alt} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+            <Image src={b.src} alt={plain(b.alt)} width={b.w} height={b.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
           )}
           {b.caption && <figcaption className="mn-cap">{bun(b.caption)}</figcaption>}
         </figure>,
