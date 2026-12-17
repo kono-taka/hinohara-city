@@ -362,3 +362,30 @@
 :root .mx .gr-pick.compact .gr-tile .t { font-size: 13px; line-height: 1; }
 :root .mx .gr-pick.compact .gr-tile .t rt { display: none; }
 :root .mx .gr-hero .gr-pick.compact + h1 { margin-top: 40px; }
+
+/* =====================================================================
+ * 押せる ものは パキッと した 色(たか 12/17「ボタンとかはパキッとした色の方がいい」)
+ * - 地・道の 線・進みの 棒は くすんだ まま(--mx-tint)。押せる ものの 枠・奥行き・主ボタン だけ 鮮やかに(--mx-pop)
+ * - 原色 そのまま では なく、ポケモンスマイルくらいの 明るく 澄んだ 色
+ * ===================================================================== */
+:root .mx { --ac: #14b8a6; --ac-deep: #0d8f81; --ac-frame: #5fd3c4; --ac-line: #9fe3da; --mx-pop: #14b8a6; }
+:root .mx .mx-s-sansu { --mx-pop: #2f7cf6; }
+:root .mx .mx-s-kokugo { --mx-pop: #f2574a; }
+:root .mx .mx-s-seikatsu { --mx-pop: #1fb57a; }
+:root .mx .mx-s-ongaku { --mx-pop: #8b5cf6; }
+:root .mx .mx-s-zuko { --mx-pop: #f59e0b; }
+:root .mx .mx-s-taiiku { --mx-pop: #3fae4a; }
+:root .mx .mx-s-doutoku { --mx-pop: #ec4f93; }
+:root .mx .mx-s-shakai { --mx-pop: #0ea5c6; }
+:root .mx .mx-s-rika { --mx-pop: #6cb81c; }
+:root .mx .mx-s-gaikoku { --mx-pop: #3b8fe8; }
+:root .mx .mx-s-katei { --mx-pop: #f2803a; }
+:root .mx .mx-s-okane { --mx-pop: #e0a400; }
+:root .mx main[class*="mx-s-"] {
+  --ac: var(--mx-pop);
+  --ac-deep: color-mix(in oklab, var(--mx-pop) 78%, #10141f);
+  --ac-frame: color-mix(in oklab, var(--mx-pop) 62%, #fff);
+  --ac-line: color-mix(in oklab, var(--mx-pop) 40%, #fff);
+  --ac-soft: color-mix(in oklab, var(--mx-pop) 14%, #fff);
+  --ac-pale: color-mix(in oklab, var(--mx-pop) 6%, #fff);
+}
