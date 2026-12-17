@@ -6,10 +6,13 @@ import { oto } from "@/lib/manabi/oto";
 /**
  * まなび ぜんたいの 押した 音。押せる ものを 押した ときに 小さく 鳴らす。
  * 「つぎへ」は のぼる 音、こたえの 正誤・ゴールは それぞれの 部品が 鳴らす。
+ * 押した 音は click で 鳴らす。pointerdown だと、スクロールしようと 指を おいた だけで
+ * 鳴って しまう(12/17 たか「スクロールしてる だけなのに ポイ、ポイ ってなる」)。
+ * click は スクロールに なった ときには 出ない。capture で 受けて、正誤の 音より 先に 鳴らす。
  */
 export default function OtoRoot() {
   useEffect(() => {
-    const down = (e: PointerEvent) => {
+    const down = (e: MouseEvent) => {
       const el = (e.target as HTMLElement | null)?.closest?.(".mx a, .mx button, .mx [role=button]");
       if (!el || (el as HTMLButtonElement).disabled) return;
       if (el.classList.contains("mn-pager-next")) {
@@ -18,7 +21,7 @@ export default function OtoRoot() {
       }
       oto("tap");
     };
-    document.addEventListener("pointerdown", down, { passive: true });
+    document.addEventListener("click", down, { capture: true, passive: true });
     // こたえの 正誤・ゴールは 出てきた しるしで 鳴らす(部品を さわらずに すむ)
     const pick = (el: Element) =>
       el.matches(".mn-cheer, .mn-end-top") || el.querySelector(".mn-cheer, .mn-end-top") ? "goal"
@@ -35,7 +38,7 @@ export default function OtoRoot() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
-      document.removeEventListener("pointerdown", down);
+      document.removeEventListener("click", down, { capture: true });
       mo.disconnect();
     };
   }, []);
