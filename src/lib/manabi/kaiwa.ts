@@ -18,7 +18,9 @@ const NOPPY_ORDER = /(て|で) みよう[。!！]?$/;
 const plain = (s: string) => s.replace(/\{[^}]*\}/g, "").replace(/\s+/g, " ").trim();
 const says = (bs: Block[] = []) => bs.filter((b): b is Extract<Block, { t: "say" }> => b.t === "say");
 const who = (bs: Block[]) => new Set(says(bs).map((b) => b.who));
-const isHara = (b: Block) => b.t === "say" && b.who === "harasensei";
+/** 先生(説明・問いかけの 役)。じょうほうの力では ぽこ先生も 先生 */
+const TEACHERS = new Set<string>(["harasensei", "pokosensei"]);
+const isHara = (b: Block) => b.t === "say" && TEACHERS.has(b.who);
 
 /** はじめの ひとこと(hooks.ts)が 画面に 出るか。単元ページと 同じ 条件 */
 export function hookShown(u: Unit, hook?: Hook) {
@@ -50,9 +52,9 @@ export function checkUnit(id: string, u: Unit, hook?: Hook, wow?: string): Kaiwa
   blockRules(`${id} まとめ`, u.learn, out);
 
   // はじめ: のっぴーが こまる → はら先生が 問いかける。なかま2人の やりとりで はじまる ときは、つぎの ばめんの はじめで はら先生
-  const asks = says(intro).some((b) => b.who === "harasensei" && ASK_ANY.test(plain(b.text)));
+  const asks = says(intro).some((b) => TEACHERS.has(b.who) && ASK_ANY.test(plain(b.text)));
   if (!asks) {
-    const kids = new Set(says(intro).map((b) => b.who).filter((x) => x !== "harasensei"));
+    const kids = new Set(says(intro).map((b) => b.who).filter((x) => !TEACHERS.has(x)));
     const next = (u.stepsLead ?? u.steps?.[0]?.body ?? u.learn).find((b) => b.t === "say");
     if (!(kids.size >= 2 && next && isHara(next))) out.push({ at: `${id} はじめ`, rule: "はじめに はら先生が 子どもに 問いかける(〜かな/〜して みよう)" });
   }

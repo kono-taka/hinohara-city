@@ -7,12 +7,12 @@
  * - 見本とルール: /hinopon
  */
 
-export type CharacterId = "hinopon" | "noppy" | "harasensei" | "kurumisensei";
+export type CharacterId = "hinopon" | "noppy" | "harasensei" | "kurumisensei" | "pokosensei";
 export type Face =
   | "normal" | "happy" | "laugh" | "wink" | "proud" | "shy"
   | "surprise" | "think" | "worried" | "sad" | "angry" | "sleepy";
 
-export const CHARACTER_IDS: CharacterId[] = ["hinopon", "noppy", "harasensei", "kurumisensei"];
+export const CHARACTER_IDS: CharacterId[] = ["hinopon", "noppy", "harasensei", "kurumisensei", "pokosensei"];
 export const FACES: Face[] = ["normal", "happy", "laugh", "wink", "proud", "shy", "surprise", "think", "worried", "sad", "angry", "sleepy"];
 
 /** 漫符(まんぷ)。顔の左上に そえる記号。表情ごとの きまった組み合わせは FACE_MARK */
@@ -31,6 +31,7 @@ export const LINE: Record<CharacterId, string> = {
   noppy: "#2f7d58",
   harasensei: "#71502f",
   kurumisensei: "#56637c",
+  pokosensei: "#6e4c30",
 };
 export const EYE = "#3d302b";
 
@@ -40,6 +41,7 @@ export const PALETTE = {
   noppy: { body: "#9be6bb", leaf: "#4ade80", stem: "#16a34a", overall: "#6b9bd8", button: "#ffd23f", shoe: "#c76b4a", belly: "#effbe6" },
   harasensei: { body: "#b98559", ear: "#9a6a44", face: "#ffe9c7", feather: "#c99a6a", beak: "#ff9f1c" },
   kurumisensei: { body: "#8e9bb0", tail: "#7a879d", tailTip: "#c5cedb", belly: "#f3ebdd", innerEar: "#f2b8b0", bow: "#167060" },
+  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f" },
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
 } as const;
 
@@ -342,7 +344,42 @@ function kurumisensei(f: Face, { ink, eye }: Opt) {
   ].join("");
 }
 
-const DRAW: Record<CharacterId, (face: Face, o: Opt) => string> = { hinopon, noppy, harasensei, kurumisensei };
+function pokosensei(f: Face, { ink, eye }: Opt) {
+  const c = PALETTE.pokosensei;
+  const s = stroke(ink);
+  return [
+    // しっぽ(ふさふさ。先が こい茶)
+    `<g class="hp-tail"><path d="M30.4 38.6C36.6 41.4 42.6 39.4 43.6 34.6C44.4 30.6 41.2 28.4 38.6 30C36.6 31.4 34.4 33.8 30.6 34.4Z" fill="${c.body}" ${s}/><path d="M43.4 35C42.8 37.8 40.4 39.6 37.4 39.8C39.6 38.4 41.4 36.6 42 33.6Z" fill="${c.dark}"/></g>`,
+    // あし(こい茶)
+    `<ellipse cx="18.8" cy="43.1" rx="3.1" ry="2" fill="${c.dark}" ${s}/>`,
+    `<ellipse cx="29.2" cy="43.1" rx="3.1" ry="2" fill="${c.dark}" ${s}/>`,
+    // からだ(まるい おなか)
+    `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8C33.4 40.2 29.6 42.4 24 42.4S14.6 40.2 14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
+    `<ellipse cx="24" cy="36.4" rx="5.4" ry="4.4" fill="${c.belly}"/>`,
+    // 左うで
+    `<g class="hp-arm-l"><ellipse cx="14.6" cy="33.2" rx="2.1" ry="3.4" transform="rotate(28 14.6 33.2)" fill="${c.dark}" ${s}/></g>`,
+    // 右うでと 虫めがね(見やぶる 先生の 目じるし)
+    `<g class="hp-arm-r"><path d="M35.6 33.6L39.6 37.4" fill="none" ${stroke(ink, 3.6)}/><path d="M35.6 33.6L39.6 37.4" fill="none" stroke="${c.rim}" stroke-width="1.6" stroke-linecap="round"/>` +
+      `<circle cx="38.6" cy="28.8" r="4.2" fill="${c.lens}" stroke="${c.rim}" stroke-width="2.2"/><path d="M36.4 27.4C36.8 26.4 37.6 25.8 38.6 25.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>` +
+      `<ellipse cx="33.6" cy="32.6" rx="2.1" ry="3.2" transform="rotate(-40 33.6 32.6)" fill="${c.dark}" ${s}/></g>`,
+    // みみ(まるく 小さい)
+    `<path d="M12.6 14.2C11.2 10.6 12 7.2 14.4 6.6C17 6.2 19.2 8.6 19.8 10.8Z" fill="${c.body}" ${s}/><path d="M14 11.6C13.6 9.8 14.2 8.6 15.2 8.4C16.4 8.4 17.2 9.4 17.6 10.4Z" fill="${c.dark}"/>`,
+    `<path d="M35.4 14.2C36.8 10.6 36 7.2 33.6 6.6C31 6.2 28.8 8.6 28.2 10.8Z" fill="${c.body}" ${s}/><path d="M34 11.6C34.4 9.8 33.8 8.6 32.8 8.4C31.6 8.4 30.8 9.4 30.4 10.4Z" fill="${c.dark}"/>`,
+    // あたま
+    `<ellipse cx="24" cy="19.4" rx="12.8" ry="10.6" fill="${c.body}" ${s}/>`,
+    // たぬきの めのまわりの もよう(外がわが 下がる)
+    `<path d="M13.4 20.8C13.4 17.4 16.4 16.4 19.4 17.2C21.6 17.8 22.4 19.6 21.8 21.6C21 23.8 17.6 25.2 15.4 24.6C14 24.2 13.4 22.6 13.4 20.8Z" fill="${c.mask}"/>`,
+    `<path d="M34.6 20.8C34.6 17.4 31.6 16.4 28.6 17.2C26.4 17.8 25.6 19.6 26.2 21.6C27 23.8 30.4 25.2 32.6 24.6C34 24.2 34.6 22.6 34.6 20.8Z" fill="${c.mask}"/>`,
+    `<circle cx="18.4" cy="20.4" r="3" fill="${c.muzzle}"/><circle cx="29.6" cy="20.4" r="3" fill="${c.muzzle}"/>`,
+    // はなの まわり
+    `<ellipse cx="24" cy="24.6" rx="4.6" ry="3.4" fill="${c.muzzle}"/>`,
+    `<ellipse cx="24" cy="22.9" rx="1.5" ry="1.05" fill="${eye}"/>`,
+    shine("M13.6 15.6C14.6 12.6 17 10.4 20 9.8"),
+    face(f, eye, { lx: 18.4, rx: 29.6, y: 20.4, r: 1.9, mx: 24, my: 25.4, browGap: 5.2 }, [13.4, 34.6, 26]),
+  ].join("");
+}
+
+const DRAW: Record<CharacterId, (face: Face, o: Opt) => string> = { hinopon, noppy, harasensei, kurumisensei, pokosensei };
 
 /** <svg> の中身だけ(viewBox 0 0 48 48 に入れて使う) */
 /** 線の太さの倍率。全部の線をまとめて細くする(ごちゃごちゃして見えないように) */
@@ -367,6 +404,7 @@ const ICON_CROP: Record<CharacterId, [number, number, number]> = {
   noppy: [5, 1, 38],
   harasensei: [5, 4, 38],
   kurumisensei: [3, 1, 38],
+  pokosensei: [5, 2, 38],
 };
 /** 枠の地の色(キャラクターの色を うすくしたもの) */
 export const ICON_BG: Record<CharacterId, string> = {
@@ -374,6 +412,7 @@ export const ICON_BG: Record<CharacterId, string> = {
   noppy: "#e3f7ea",
   harasensei: "#f6ead9",
   kurumisensei: "#e8edf4",
+  pokosensei: "#f5ead9",
 };
 
 /** 顔アップのアイコン(角の丸い四角の枠)。<svg> の中身と viewBox を返す */
