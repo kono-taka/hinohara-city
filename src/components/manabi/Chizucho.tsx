@@ -122,6 +122,8 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
       // UMD なので、まとめかたに よって default の 下に 入る
       const ml = ((mod as unknown as { default?: typeof mod }).default ?? mod) as typeof mod;
       if (dead || !box.current) return;
+      // worker は 配布物を そのまま 読む(scripts/copy-ort.mjs が public/maplibre に 置く)。まとめ直した worker は 本番で 動かなかった
+      ml.setWorkerUrl(`${location.origin}/maplibre/maplibre-gl-csp-worker.js`);
       let m: MlMap;
       try {
         m = new ml.Map({
