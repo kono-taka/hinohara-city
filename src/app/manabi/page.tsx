@@ -39,25 +39,37 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
   { name: "note", left: "44%", top: "76%", size: "16%" },
 ];
 
-export default function ManabiHome() {
+/*
+ * いちばん上の ことば(たか 12/17「はらっぱ=無料・開かれている・明るく安心。どこでも ひらける ではない」「ためしの はん は謎」)。
+ * 試作: ?an=1〜3 で 3つの 案を 見くらべる。きまったら 1つに する。
+ */
+const AN: { h: [string, string]; lead: string }[] = [
+  { h: ["みんなの はらっぱで", "まなぼう。"], lead: "日野原市{ひのはらし}が ひらいて いる、だれでも はいれる きょうかしょ。さわって ためして、「なぜ?」を かんがえよう。" },
+  { h: ["いつでも あいてる、", "まなびの はらっぱ。"], lead: "1年生{ねんせい}から 6年生{ねんせい}の きょうかしょが ぜんぶ。だれでも、すきな ときに はいって いいよ。" },
+  { h: ["ひろくて あかるい、", "まなびの はらっぱ。"], lead: "日野原市{ひのはらし}が みんなに ひらいて いる きょうかしょ。あんしんして、じぶんの ペースで あそびながら まなべるよ。" },
+];
+
+export default async function ManabiHome({ searchParams }: { searchParams: Promise<{ an?: string }> }) {
+  const n = Math.min(Math.max(Number((await searchParams).an) || 1, 1), AN.length);
+  const an = AN[n - 1];
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(siteLd()) }} />
       <section className="mx-hero mx-home-hero">
         <div className="mx-wrap">
           <div>
-            <span className="mx-chip sun mx-in">ためしの はん</span>
-            <h1 className="mx-in" style={{ ["--i" as string]: 1, marginTop: 18 }}>
-              <span>まなびは、</span>
+            <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>
+              <span>{an.h[0]}</span>
               <br />
-              <span><em>どこでも</em> ひらける。</span>
+              <span>{an.h[1]}</span>
             </h1>
-            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい? えらぶと、きょう やる ことが わかるよ。</p>
+            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい?</p>
             <GradePicker />
             <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
-              {bun("日野原市{ひのはらし}が つくった、だれでも つかえる きょうかしょ。さわって ためして、「なぜ?」を かんがえよう。")}
+              {bun(an.lead)}
             </p>
+            <p className="gr-home-facts mx-in" style={{ ["--i" as string]: 4 }}>学習指導要領にそった小学1〜6年の全教科を、無料・広告なし・登録なしで。</p>
             <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
           </div>
           <div className="mx-stage" aria-hidden="true">

@@ -348,3 +348,7 @@
 :root .mx .up-band h2 { font-size: 20px; color: var(--nt-ink); display: flex; align-items: center; gap: 10px; }
 :root .mx .up-band h2::before { content: ""; width: 8px; height: 20px; border-radius: 4px; background: var(--ac); flex: none; }
 :root .mx .up-band span { color: var(--nt-ink-2, #5b6070); font-weight: 700; }
+
+/* トップの 書き出し: 大人むけの 事実は 1行で しずかに(言いすぎない) */
+:root .mx .gr-home-facts { margin: 18px 0 0; font-size: 14px; line-height: 1.7; color: var(--ac-deep); font-weight: 700; }
+:root .mx .mx-home-hero .gr-ask { font-size: 16px; font-weight: 700; margin: 22px 0 10px; }
