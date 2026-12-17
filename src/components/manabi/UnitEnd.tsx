@@ -7,6 +7,7 @@ import { CharacterIcon } from "@/components/hinopon/Character";
 import type { CharacterId } from "@/lib/hinopon/art";
 import type { UnitCardData } from "@/lib/manabi/unit-card";
 import { markDone, setLast, useProgress, useShowAll } from "@/lib/manabi/progress";
+import { useKiroku } from "@/lib/manabi/kiroku";
 import Burst from "./Burst";
 import { CheerAnim } from "./Cheer";
 import UnitCard from "./UnitCard";
@@ -45,6 +46,10 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
     return () => io.disconnect();
   }, [hasPractice, all, id]);
   const cheer = done || !hasPractice;
+  // はじめの 2つの ゴールで 1回だけ「おうちの 人に かぎを 見せよう」(きろくを なくさない ように。2026-12-17 たか)
+  const kr = useKiroku();
+  const goals = Object.values(units).filter((u) => u.done).length;
+  const kagiTip = done && !all && !!kr.k && !kr.kireta && goals <= 2;
   const showCard = !!(card && done);
   return (
     <section ref={ref} className={`mn-end ${cheer ? "done" : ""}`} aria-label={`この ${word}の ゴール`}>
@@ -91,6 +96,12 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
           <CharacterIcon id={card.who} face="happy" size={48} label="" />
           <p>{bun(card.line)}</p>
         </div>
+      )}
+      {kagiTip && (
+        <p className="mn-end-kagi">
+          {bun("きろくを なくさない ように、おうちの 人に「きろくの かぎ」を 見せてね。")}
+          <Link href="/manabi/kiroku">きろくの かぎ</Link>
+        </p>
       )}
       {michi ? (
         // 2026-12-16 たか「1単元 おわったら 1回 みちに もどって つぎを えらばせる方が 迷わない。いま どこに いるか わかる」

@@ -1,0 +1,74 @@
+/* きろくの かぎ(/manabi/kiroku)と 見守りページ(/manabi/mimamori) */
+.mx .kg-page { padding: var(--mx-sp-5) 0 var(--mx-sp-8); min-height: 40vh; }
+.mx .kg-h { font-size: 22px; margin: 0 0 var(--mx-sp-3); }
+.mx .kg-lead { font-size: 18px; line-height: 1.8; margin: 0 0 var(--mx-sp-4); }
+.mx .kg-sub { font-size: 16px; color: var(--mx-ink-2); text-align: center; margin: var(--mx-sp-3) 0; }
+.mx .kg-msg { padding: 12px 16px; border-radius: 14px; font-size: 16px; line-height: 1.7; margin: 0 0 var(--mx-sp-4); }
+.mx .kg-msg.ok { background: var(--mx-good-soft); }
+.mx .kg-msg.ng { background: var(--mx-retry-soft); }
+.mx .kg-acts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: var(--mx-sp-4) 0; }
+.mx .kg-acts.left { justify-content: flex-start; }
+.mx .kg-confirm { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.mx .kg-note { font-size: 14px; color: var(--mx-ink-2); }
+
+/* かぎの カード */
+.mx .kg-card { margin: 0 auto; max-width: 420px; padding: 18px 16px 14px; border-radius: 24px; background: #fff; border: 3px solid var(--mx-ink); box-shadow: 0 6px 0 var(--mx-line); text-align: center; }
+.mx .kg-card figcaption { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+.mx .kg-row { display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+.mx .kg-e { display: grid; justify-items: center; gap: 2px; width: 64px; }
+.mx .kg-e small { font-size: 13px; color: var(--mx-ink-2); white-space: nowrap; }
+.mx .kg-n { align-self: center; min-width: 36px; padding: 4px 6px; border-radius: 12px; background: var(--mx-sun); font-size: 30px; font-weight: 700; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.mx .kg-qr { display: grid; justify-items: center; gap: 4px; margin-top: 12px; }
+.mx .kg-qr span { display: block; width: 148px; height: 148px; }
+.mx .kg-qr svg { width: 100%; height: 100%; display: block; }
+.mx .kg-qr small { font-size: 13px; color: var(--mx-ink-2); }
+.mx .kg-site { margin: 8px 0 0; font-size: 12px; color: var(--mx-ink-3); }
+
+/* かぎを 入れる */
+.mx .kg-in { display: grid; gap: 12px; }
+.mx .kg-slots { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mx .kg-slot { width: 54px; height: 54px; border-radius: 14px; border: 2px dashed var(--mx-line); display: grid; place-items: center; background: #fff; font-size: 26px; font-weight: 700; }
+.mx .kg-slot.n { width: 44px; background: var(--mx-sun); border-style: solid; }
+.mx .kg-slot.now { border: 3px solid var(--mx-subj); }
+.mx .kg-back { margin-left: 4px; }
+.mx .kg-ask { font-size: 17px; text-align: center; margin: 4px 0; }
+.mx .kg-grid { display: grid; gap: 6px; }
+.mx .kg-grow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--mx-sunken); }
+.mx .kg-pick { display: grid; place-items: center; aspect-ratio: 1; min-height: 40px; padding: 2px; border: 0; border-radius: 10px; background: #fff; box-shadow: 0 2px 0 var(--mx-line); cursor: var(--mx-cur-pointer, pointer); }
+.mx .kg-pick svg { width: 80%; height: auto; max-width: 44px; }
+.mx .kg-pick:active { transform: translateY(2px); box-shadow: none; }
+.mx .kg-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 360px; margin: 0 auto; width: 100%; }
+.mx .kg-key { min-height: 52px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--mx-line); font: inherit; font-size: 24px; font-weight: 700; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer); }
+.mx .kg-go { justify-self: center; }
+
+/* おうちのかたへ */
+.mx .kg-otona { margin-top: var(--mx-sp-7); }
+.mx .kg-modosu { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.mx .kg-modosu li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--mx-sunken); flex-wrap: wrap; }
+.mx .kg-modosu li > span { display: grid; font-size: 15px; }
+.mx .kg-modosu small { font-size: 13px; color: var(--mx-ink-2); }
+
+/* 見守りページ */
+.mx .mi { padding: var(--mx-sp-5) 0 var(--mx-sp-8); }
+.mx .mi-wait { padding: var(--mx-sp-6) 0; font-size: 16px; line-height: 1.8; }
+.mx .mi-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mx .mi-nums > div { display: grid; gap: 2px; padding: 14px 10px; border-radius: 16px; background: #fff; box-shadow: var(--mx-sh-1); text-align: center; }
+.mx .mi-nums b { font-size: 30px; line-height: 1.2; }
+.mx .mi-nums b.sm { font-size: 17px; line-height: 1.6; }
+.mx .mi-nums small { font-size: 13px; color: var(--mx-ink-2); }
+.mx .mi-sec { margin-top: var(--mx-sp-6); font-size: 16px; line-height: 1.8; }
+.mx .mi-sec h2 { font-size: 19px; margin: 0 0 var(--mx-sp-3); }
+.mx .mi-bars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.mx .mi-bars li { display: grid; grid-template-columns: 9em 1fr auto; align-items: center; gap: 10px; font-size: 15px; }
+.mx .mi-bars .bar { height: 12px; border-radius: 6px; background: var(--mx-sunken); overflow: hidden; }
+.mx .mi-bars .bar i { display: block; height: 100%; background: var(--mx-good); border-radius: 6px; }
+.mx .mi-bars .n { font-variant-numeric: tabular-nums; color: var(--mx-ink-2); }
+.mx .mi-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.mx .mi-list li { padding: 8px 12px; border-radius: 12px; background: #fff; box-shadow: var(--mx-sh-1); font-size: 15px; }
+.mx .mi-list small { display: block; font-size: 13px; color: var(--mx-ink-2); }
+@media (max-width: 480px) {
+  .mx .mi-bars li { grid-template-columns: 1fr auto; }
+  .mx .mi-bars .bar { grid-column: 1 / -1; grid-row: 2; }
+  .mx .kg-e { width: 56px; }
+  .mx .kg-e svg { width: 48px; height: 48px; }
+}

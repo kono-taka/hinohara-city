@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/manabi/progress";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import { Illust, type IllustName } from "./Illust";
+import KagiPic from "./KagiPic";
 import { bun } from "./bun";
 import { otoOn, setOto } from "@/lib/manabi/oto";
 
@@ -140,6 +141,7 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
             <Item href={`/manabi/drill/${g}`} here={path === `/manabi/drill/${g}`} icon={<Illust name="pencil" size={36} />} title="れんしゅう ドリル" sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
             <Item href={kanjiHref} here={path === kanjiHref} icon={<Illust name="notebook" size={36} />} title={k(`${g}ねんせいの かんじ`)} sub={k("かきじゅんと よみかた")} />
             <Item href="/manabi/eigo" here={path === "/manabi/eigo"} icon={<Illust name={"s-gaikoku" as IllustName} size={36} />} title={k("えいごで はなそう")} sub={k("こえで えいごの おしゃべり")} />
+            <Item href="/manabi/kiroku" here={path === "/manabi/kiroku"} icon={<KagiPic i={52} size={36} />} title="きろくの かぎ" sub="タブレットや スマホを かえても つづきから" />
           </ul>
 
           <h2 className="mx-menu-h">ほかの がくねんを みる</h2>

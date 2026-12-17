@@ -41,3 +41,7 @@
 @media (prefers-reduced-motion: reduce) { .mx .uc.new .uc-stamp { animation: none; } }
 /* ゴールで もらった カードは 見せる だけ(押せない)なので 厚みを つけない(見分けの ルール) */
 .mx .mn-end-card .uc { box-shadow: none; }
+
+/* はじめの ゴールで「おうちの 人に かぎを 見せよう」(KagiCard / kiroku) */
+.mx .mn-end-kagi { max-width: 520px; margin: 0 auto var(--mx-sp-5); padding: 12px 16px; border-radius: 16px; background: var(--mx-sunken); font-size: 16px; line-height: 1.7; color: var(--mx-ink); text-align: left; }
+.mx .mn-end-kagi a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 6px; font-weight: 700; }
