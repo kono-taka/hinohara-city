@@ -71,18 +71,31 @@
 .mx .czc-hits .none { padding: 10px 12px; color: var(--mx-ink-2); font-size: 14px; }
 
 /* スマホは よこに ならべて、つぎの ボタンが 半分 見える ように(右はしを うすく)。続きが あると わかる */
-.mx .czc-tois {
-  display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: max-content; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 2px 12px 8px;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+/* 問いは 1つずつ(さがす の 下に 1まい) */
+.mx .czc-q1 {
+  max-width: 420px; box-sizing: border-box; padding: 14px 16px 14px; border-radius: 20px; background: #fff; box-shadow: var(--czc-shadow);
+  animation: czc-q1 0.35s var(--mx-ease-spring, cubic-bezier(0.2, 0.9, 0.3, 1.2));
 }
-.mx .czc-tois::-webkit-scrollbar { display: none; }
-.mx .czc-tois button {
-  all: unset; flex: none; cursor: pointer; padding: 8px 12px; border-radius: 20px; background: #fff; box-shadow: var(--czc-shadow);
-  font-size: 13px; font-weight: 700; color: var(--mx-ink); white-space: nowrap; transition: transform 0.2s var(--mx-ease-spring, ease), background 0.2s;
+@keyframes czc-q1 { from { transform: translateY(-6px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+.mx .czc-q1-th { margin: 0 0 2px; font-size: 12px; font-weight: 700; color: #c96a22; }
+.mx .czc-q1-th rt { color: #c96a22; }
+.mx .czc-q1-q { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--mx-ink); }
+.mx .czc-q1-do { display: flex; gap: 8px; }
+.mx .czc-q1-do button {
+  all: unset; cursor: pointer; flex: 1; text-align: center; padding: 10px 12px; border-radius: 14px; font-size: 15px; font-weight: 700;
+  transition: transform 0.2s var(--mx-ease-spring, ease);
 }
-.mx .czc-tois button:active { transform: scale(0.96); }
-.mx .czc-tois button[aria-pressed="true"] { background: #f08a3c; color: #fff; }
-.mx .czc-tois button[aria-pressed="true"] rt { color: #fff; }
+.mx .czc-q1-do button:active { transform: scale(0.96); }
+.mx .czc-q1-do .see { background: #f08a3c; color: #fff; }
+.mx .czc-q1-do .see rt { color: #fff; }
+.mx .czc-q1-do .next { background: #f3f4f6; color: var(--mx-ink); }
+.mx .czc-next {
+  all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; width: 100%;
+  margin-top: 16px; padding: 12px; border-radius: 14px; background: #f08a3c; color: #fff; font-size: 16px; font-weight: 700;
+  transition: transform 0.2s var(--mx-ease-spring, ease);
+}
+.mx .czc-next:active { transform: scale(0.97); }
+.mx .czc-next rt { color: #fff; }
 
 /* ---------- 右: 大きく・小さく ---------- */
 .mx .czc-zoom {
@@ -93,9 +106,9 @@
 .mx .czc-zoom button + button { border-top: 1px solid #eef0f3; }
 .mx .czc-zoom button:hover { background: #f6f7f9; }
 .mx .czc[data-sheet] .czc-zoom { top: 30%; }
-/* スマホで カードが 出て いる ときは、問いの ボタンを しまって 地図を 広く */
+/* スマホで 県の カードが 出て いる ときは、問いを しまって 地図を 広く */
 @media (max-width: 899px) {
-  .mx .czc[data-sheet] .czc-tois { display: none; }
+  .mx .czc[data-sheet] .czc-q1 { display: none; }
 }
 
 /* ---------- 県庁の ある 所(えらんだ 県だけ。地図記号の ◎ に 似せる) ---------- */
@@ -170,7 +183,6 @@
 /* ---------- 大きい 画面: カードは 左に ---------- */
 @media (min-width: 900px) {
   .mx .czc-top { left: 20px; top: 20px; right: 80px; }
-  .mx .czc-tois { display: flex; margin: 0; padding: 2px 0 8px; flex-wrap: wrap; max-width: 760px; -webkit-mask-image: none; mask-image: none; }
   .mx .czc[data-sheet] .czc-top { left: 420px; }
   .mx .czc-sheet {
     left: 20px; right: auto; top: 20px; bottom: auto; width: 380px; max-height: calc(100% - 40px); border-radius: 24px; box-shadow: var(--czc-shadow);

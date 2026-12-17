@@ -6,7 +6,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { Map as MlMap, LngLatBoundsLike } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { bun, plain } from "./bun";
-import { CHIHOU, CHO_AT, KEN, KEN_BY, KEN_E, TOI, choName, type Ken, type Toi } from "@/lib/manabi/chizucho";
+import { CHIHOU, CHO_AT, KEN, KEN_BY, KEN_E, choName, type Ken } from "@/lib/manabi/chizucho";
+import { TH, TOI, TOI_BY, type Toi } from "@/lib/manabi/chizucho-toi";
 import { KEN_GEO } from "@/lib/manabi/chizucho-geo";
 
 /*
@@ -60,12 +61,15 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const tags = useRef<Map<number, HTMLElement>>(new Map());
-  const toisRef = useRef<HTMLDivElement>(null);
   const choRef = useRef<{ el: HTMLElement; marker: import("maplibre-gl").Marker } | null>(null);
   const [ready, setReady] = useState(false);
   const [broken, setBroken] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
   const [toi, setToi] = useState<Toi | null>(null);
+  // 問いは 1つずつ。ならびは 地図が できたら まぜる(はじめの 表示は いつも 同じに して、サーバーと そろえる)
+  const [order, setOrder] = useState<number[]>(() => TOI.map((_, i) => i));
+  const [qi, setQi] = useState(0);
+  const cur = TOI[order[qi % order.length]];
   // 地方の 色(はじめは ぬって おく。白地図にも できる)
   const [color, setColor] = useState(true);
   const [q, setQ] = useState("");
@@ -204,6 +208,15 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
         const k = Number(p.get("ken"));
         // ぬりや ふだの 用意が できてから うごかす
         setTimeout(() => {
+          const want = TOI.findIndex((t) => t.id === p.get("toi"));
+          const o = TOI.map((_, i) => i);
+          for (let i = o.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [o[i], o[j]] = [o[j], o[i]];
+          }
+          if (want >= 0) o.unshift(...o.splice(o.indexOf(want), 1));
+          setOrder(o);
+          setQi(0);
           if (KEN_BY[k]) window.dispatchEvent(new CustomEvent("czc:pick", { detail: k }));
           else if (p.get("toi")) window.dispatchEvent(new CustomEvent("czc:toi", { detail: p.get("toi") }));
         }, 60);
@@ -281,19 +294,6 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
     }
   }, [ready, toi, sel, color]);
 
-  // 問いの ボタンは よこに 続く。はじめに 1回だけ 少し 動かして、続きが あると 見せる(スマホ)
-  useEffect(() => {
-    const el = toisRef.current;
-    if (!el || !ready || el.scrollWidth <= el.clientWidth + 4) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t1 = setTimeout(() => el.scrollTo({ left: 120, behavior: "smooth" }), 900);
-    const t2 = setTimeout(() => el.scrollTo({ left: 0, behavior: "smooth" }), 1700);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
-  }, [ready]);
-
   // 県庁の ◎
   useEffect(() => {
     const c = choRef.current;
@@ -359,6 +359,11 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
     [fly],
   );
 
+  const nextToi = () => {
+    setQi((i) => i + 1);
+    home();
+  };
+
   const home = () => {
     setSel(null);
     setToi(null);
@@ -368,7 +373,7 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
   // 入口(?ken= / ?toi=)は 地図が できた ときに 1回だけ(load で 送る)
   useEffect(() => {
     const on = (e: Event) => {
-      const t = TOI.find((x) => x.id === (e as CustomEvent<string>).detail);
+      const t = TOI_BY[(e as CustomEvent<string>).detail];
       if (t) ask(t);
     };
     window.addEventListener("czc:toi", on);
@@ -438,13 +443,20 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
             </ul>
           )}
         </div>
-        <div className="czc-tois" ref={toisRef} role="group" aria-label="問いから さがす">
-          {TOI.map((t) => (
-            <button key={t.id} type="button" aria-pressed={toi?.id === t.id} onClick={() => ask(toi?.id === t.id ? null : t)}>
-              {bun(t.chip)}
-            </button>
-          ))}
-        </div>
+        {!toi && cur && (
+          <div className="czc-q1" key={cur.id} aria-live="polite">
+            <p className="czc-q1-th">{bun(TH[cur.th])}</p>
+            <p className="czc-q1-q">{bun(cur.q)}</p>
+            <div className="czc-q1-do">
+              <button type="button" className="see" onClick={() => ask(cur)}>
+                {bun("地図{ちず}で 見{み}る")}
+              </button>
+              <button type="button" className="next" onClick={() => setQi((i) => i + 1)}>
+                {bun("ほかの 問{と}い")}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 右: 大きく・小さく・ぜんたい */}
@@ -538,6 +550,10 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
               </li>
             ))}
           </ul>
+          <button type="button" className="czc-next" onClick={nextToi}>
+            {bun("つぎの 問{と}い")}
+            <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
         </section>
       )}
 
