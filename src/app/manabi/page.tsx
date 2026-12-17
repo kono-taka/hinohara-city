@@ -30,6 +30,13 @@ export const metadata: Metadata = manabiMeta({
   path: "/manabi",
 });
 
+/** 教科の ほかの まなび(3つの力・えいご)。12/18 たか「トップから導線ある?」 */
+const EXTRA: { href: string; key: string; title: string; sub: string }[] = [
+  { href: "/manabi/joho", key: "joho", title: "じょうほうの力{ちから}", sub: "けんさく・ネットの きまり・SNS" },
+  { href: "/manabi/okane", key: "okane", title: "おかね・しゃかい", sub: "おかねの つかいかたと しごと" },
+  { href: "/manabi/eigo", key: "gaikoku", title: "えいごで はなそう", sub: "こえで えいごの おしゃべり" },
+];
+
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
   { name: "hinopon", left: "26%", top: "26%", size: "44%" },
   { name: "noppy", left: "64%", top: "50%", size: "30%" },
@@ -87,7 +94,7 @@ export default function ManabiHome() {
 
       <div className="mx-wrap">
         <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
-        <p className="mx-sec-lead mx-reveal">「日」「野」「原」から うまれた 3にん。どの きょうかにも でて くるよ。</p>
+        <p className="mx-sec-lead mx-reveal">「日」「野」「原」から うまれた 3にんと、じょうほうの せんせい。</p>
         <div className="mx-grid mx-chars-grid">
           {characters.map((c, i) => (
             <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
@@ -99,6 +106,21 @@ export default function ManabiHome() {
               <span className="mx-chip">{c.role}</span>
               <p>{c.text}</p>
             </div>
+          ))}
+        </div>
+
+        <h2 className="mx-sec-title mx-reveal">きょうかの ほかに</h2>
+        <p className="mx-sec-lead mx-reveal">{bun("学年{がくねん}で わけて いないので、どこからでも はじめられるよ。")}</p>
+        <div className="mx-grid subjects">
+          {EXTRA.map((x, i) => (
+            <Link key={x.href} href={x.href} className={`mx-card mx-subject std mx-s-${x.key} mx-reveal`} style={{ ["--i" as string]: i }}>
+              <Illust name={`s-${x.key}` as IllustName} size={56} />
+              <span>
+                <h3>{bun(x.title)}</h3>
+                <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--mx-ink-2)" }}>{bun(x.sub)}</p>
+              </span>
+              <span className="arrow" aria-hidden="true">→</span>
+            </Link>
           ))}
         </div>
 

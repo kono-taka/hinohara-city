@@ -141,6 +141,8 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
             <Item href={`/manabi/drill/${g}`} here={path === `/manabi/drill/${g}`} icon={<Illust name="pencil" size={36} />} title="れんしゅう ドリル" sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
             <Item href={kanjiHref} here={path === kanjiHref} icon={<Illust name="notebook" size={36} />} title={k(`${g}ねんせいの かんじ`)} sub={k("かきじゅんと よみかた")} />
             <Item href="/manabi/eigo" here={path === "/manabi/eigo"} icon={<Illust name={"s-gaikoku" as IllustName} size={36} />} title={k("えいごで はなそう")} sub={k("こえで えいごの おしゃべり")} />
+            <Item href="/manabi/okane" here={path.startsWith("/manabi/okane")} icon={<Illust name={"s-okane" as IllustName} size={36} />} title="おかね・しゃかい" sub={k("おかねの つかいかたと しごと")} />
+            <Item href="/manabi/joho" here={path.startsWith("/manabi/joho")} icon={<Illust name={"s-joho" as IllustName} size={36} />} title="じょうほうの ちから" sub={k("けんさく・ネットの きまり・SNS")} />
           </ul>
 
           <h2 className="mx-menu-h">ほかの がくねんを みる</h2>
