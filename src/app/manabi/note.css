@@ -389,3 +389,54 @@
   --ac-soft: color-mix(in oklab, var(--mx-pop) 14%, #fff);
   --ac-pale: color-mix(in oklab, var(--mx-pop) 6%, #fff);
 }
+
+/* =====================================================================
+ * 4版: Speak の トーン(たか 12/17「Speakの色・トンマナが好き。パキッとしてるけど白が基調」
+ *      「子ども向けにはつまらないので悩ましい」)
+ * - 骨組み(地・ボタン・進みバー・文字)は Speak に よせる: うすい灰の 地、白い カード、
+ *   はっきりした 1色、平らな ボタン(奥行き なし)、影は ごく うすく、線は 細く
+ * - 子ども向けの 楽しさは 中身で 出す: 挿絵・なかま・教科の 写真・ぷにっと 動く・効果音・正解の 演出
+ * - 見分け: 押せる=白い カード(うすい 影)か 色の ボタン、読むだけ=地の 上に 文字だけ
+ * ===================================================================== */
+:root .mx {
+  --nt-paper: #f3f4f6;
+  --sp-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 6px 18px -6px rgba(17, 24, 39, 0.08);
+  --sp-line: #e5e7eb;
+  background: #f3f4f6;
+  background-image: none;
+}
+:root .mx main[class*="mx-s-"] { background: none; }
+:root .mx .mx-header { background: rgba(243, 244, 246, 0.92); border-bottom: 0; }
+:root .mx .mx-logo-mark { background: var(--ac); box-shadow: none; }
+
+/* 押せる カード: 白・枠なし・うすい 影 */
+:root .mx a.mx-card, :root .mx .mx-subject, :root .mx .mn-resume, :root .mx .mn-choice, :root .mx .up-card {
+  background: #fff; border: 0; box-shadow: var(--sp-card); border-radius: 20px;
+}
+:root .mx .up-card::before { border-left: 0; border-top: 0; background: #fff; box-shadow: -2px -2px 4px -2px rgba(17, 24, 39, 0.06); }
+:root .mx .mx-subject-face { border-bottom: 1px solid var(--sp-line); background: #f7f7f5; }
+:root .mx .up-bamen-card { border: 0; box-shadow: var(--sp-card); background: #fff; }
+
+/* 学年: 白い 丸み+えらんだ ものは 淡い 色の 面と 色の 輪(Speak の「10分」) */
+:root .mx .gr-hero .gr-tile, :root .mx .gr-tile { background: #fff; border: 2px solid var(--sp-line); box-shadow: none; }
+:root .mx .gr-hero .gr-tile.on, :root .mx .gr-tile.on { background: var(--ac-soft); border-color: var(--ac); box-shadow: none; color: var(--ac-deep); }
+:root .mx .gr-hero .gr-tile.on .n, :root .mx .gr-hero .gr-tile.on .t, :root .mx .gr-tile.on .n, :root .mx .gr-tile.on .t, :root .mx .gr-tile.on .s { color: var(--ac-deep); }
+
+/* 主な ボタン: 平らな 1色(奥行き・内がわの 輪・グラデーション なし) */
+:root .mx .up-go, :root .mx .mn-pager-next:not(:disabled):not([aria-disabled="true"]):not(.wait) {
+  background: var(--ac); box-shadow: none; border-radius: 18px;
+}
+:root .mx .mn-pager-next.wait { background: #e5e7eb; color: #9ca3af; box-shadow: none; border-radius: 18px; }
+:root .mx .mn-pager-back, :root .mx .mx-header nav button.mx-menu-btn, :root .mx .mx-header nav a.mx-up {
+  background: #fff; border: 1.5px solid var(--sp-line); box-shadow: none; color: #111827;
+}
+:root .mx .mn-choice.picked { background: var(--ac-soft); box-shadow: inset 0 0 0 2px var(--ac); }
+:root .mx :is(a.mx-card, .mx-subject, .mn-resume, .gr-tile, .mn-choice, .mx-menu-btn, a.mx-up, .mn-pager-back, .up-card, .up-go, .mn-pager-next):active { box-shadow: none; }
+
+/* 区切り・見出し: 細い 線 */
+:root .mx .up-band { border-bottom: 1.5px solid var(--sp-line); }
+:root .mx .mx-sec-title::before { width: 6px; height: 18px; border-radius: 3px; }
+
+/* 進みの 棒: はっきりした 1色(グラデーション なし) */
+:root .mx .up-bar i, :root .mx .mx-grid.subjects .mn-subj-bar .bar i { background: var(--ac); }
+:root .mx .up-bar, :root .mx .mn-subj-bar .bar { background: #e5e7eb; }
