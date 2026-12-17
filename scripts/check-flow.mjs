@@ -43,6 +43,20 @@ async function crawl(prefix) {
   return [...seen].filter((p) => !ONLY || ONLY.some((o) => p.startsWith(o)));
 }
 
+/**
+ * ページを ひらく。CI で ページが ふえると(こま ?k= で 約1200ページ)、まれに networkidle が 30秒で そろわず
+ * 点検できなかった ことに なる(2026-12-17 PR 177 で 2回、毎回 べつの ページ)。そのときは load まで 待って、少し おいて つづける
+ */
+async function open(page, url) {
+  try {
+    await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+  } catch (e) {
+    if (!String(e).includes("Timeout")) throw e;
+    await page.goto(url, { waitUntil: "load", timeout: 60000 });
+    await page.waitForTimeout(1500);
+  }
+}
+
 // ---------- ページの中で 動かす ----------
 
 /** いま 画面に 出ている ようすを 数える(page.evaluate で 動かす) */
@@ -120,7 +134,7 @@ async function walkRuns(page, path, out) {
   for (const sel of STARTERS) {
     const count = await page.locator(sel).count();
     for (let i = 0; i < count; i++) {
-      await page.goto(BASE + path, { waitUntil: "networkidle" });
+      await open(page, BASE + path);
       await page.waitForTimeout(300); // 押せるように なるまで(hydration)
       const btn = page.locator(sel).nth(i);
       if (!(await btn.isVisible().catch(() => false))) {
@@ -145,7 +159,7 @@ async function walkRuns(page, path, out) {
 async function walkYorimichi(page, path, out) {
   const hrefs = await page.evaluate(() => [...document.querySelectorAll(".bm-yorimichi a[href]")].map((a) => a.getAttribute("href")));
   for (const href of [...new Set(hrefs)]) {
-    await page.goto(BASE + href, { waitUntil: "networkidle" });
+    await open(page, BASE + href);
     const back = await page.waitForSelector(".bm-back", { timeout: 3000 }).catch(() => null);
     if (!back) {
       out.push(`${path}: よりみち ${href} に「もどる」が 出ない`);
@@ -153,7 +167,7 @@ async function walkYorimichi(page, path, out) {
     }
     const to = await back.getAttribute("href");
     if (!to?.startsWith(path)) out.push(`${path}: よりみち ${href} の「もどる」が ${to} を さしている`);
-    await page.goto(BASE + to, { waitUntil: "networkidle" });
+    await open(page, BASE + to);
     await page.waitForTimeout(200);
     const step = Number(/#step-(\d+)/.exec(to)?.[1] ?? 0);
     if (step) {
@@ -177,14 +191,14 @@ async function worker() {
   while (k < paths.length) {
     const path = paths[k++];
     try {
-      await page.goto(BASE + path, { waitUntil: "networkidle" });
+      await open(page, BASE + path);
       await page.evaluate(() => localStorage.clear());
       const s = await page.evaluate(look);
       if (s.unflowed) problems.push(`${path}: ステップ・れんしゅう・えらぶ が あるのに 1本道(.mn-flow)に のっていない`);
       if (s.flow) {
         stats.flow++;
         stats.yorimichi += await walkYorimichi(page, path, problems);
-        await page.goto(BASE + path, { waitUntil: "networkidle" });
+        await open(page, BASE + path);
         const n = await walkFlow(page, path, problems);
         stats.screens += n;
         if (args.verbose) console.log(path, n);
