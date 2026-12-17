@@ -10,6 +10,8 @@ import { courses } from "@/lib/manabi/courses";
 import { EIGO } from "@/lib/manabi/eigo";
 import { HASHIRA, startHere } from "@/lib/manabi/michi";
 import GradePicker from "@/components/manabi/GradePicker";
+import CardEntry, { CardNews } from "@/components/manabi/CardEntry";
+import { gradeAreas } from "@/lib/manabi/machi-areas";
 import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
 
 export const dynamicParams = false;
@@ -38,6 +40,7 @@ export default async function GradePage({ params }: { params: Params }) {
   if (!isGrade(n)) notFound();
   const g: Grade = n;
   const open = gradeCourses(g);
+  const cardIds = gradeAreas(g).flatMap((a) => a.ids);
   // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
   const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
   const wordsBlock = (
@@ -81,6 +84,7 @@ export default async function GradePage({ params }: { params: Params }) {
       </section>
 
       <div className="mx-wrap">
+        <CardNews grade={g} ids={cardIds} />
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
         {/* 「きょうの 1つ」は やめた(たか 12/17「あまり使われない」)。学んだ きろくが ある ときだけ「つづきから」 */}
         {open.length < 3 && wordsBlock}
@@ -137,8 +141,9 @@ export default async function GradePage({ params }: { params: Params }) {
             </div>
         </>
 
-        <h2 className="mx-sec-title mx-reveal">れんしゅう ドリル</h2>
+        <h2 className="mx-sec-title mx-reveal">れんしゅう ドリルと カード</h2>
         <div className="gr-words">
+          <CardEntry grade={g} ids={cardIds} />
           <Link href={`/manabi/drill/${g}`} className="mx-card gr-word mx-reveal">
             <span className="big" aria-hidden="true">{g <= 3 ? "+" : "字"}</span>
             <span>

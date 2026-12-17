@@ -16,8 +16,8 @@ export default function GradePicker({ current, compact = false }: { current?: nu
         <Link
           key={g}
           href={`/manabi/nen/${g}`}
-          className={`gr-tile gr-${g}${current === g ? " on" : ""} mx-in`}
-          style={{ ["--i" as string]: i }}
+          className={`gr-tile gr-${g}${current === g ? " on" : ""}${compact ? "" : " mx-in"}`}
+          style={compact ? undefined : { ["--i" as string]: i }}
           aria-current={current === g ? "page" : undefined}
         >
           <span className="n">{g}</span>
