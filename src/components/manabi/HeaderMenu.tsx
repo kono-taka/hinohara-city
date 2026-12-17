@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/manabi/progress";
-import { useCardSeen } from "@/lib/manabi/card-seen";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import { Illust, type IllustName } from "./Illust";
 import { bun } from "./bun";
@@ -88,9 +87,6 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
   // 単元カード: いまの 学年で ゴールした 単元の 数(1単元 1まい)
   const cards = (areas[g] ?? []).flatMap((a) => a.ids);
   const got = cards.filter((id) => units[id]?.done).length;
-  // まだ カードの ページで 見て いない カードが あるか(メニューの ボタンにも しるし)
-  const seen = useCardSeen(g);
-  const fresh = seen !== null && got > seen ? got - seen : 0;
   const cardSub = !cards.length
     ? undefined
     : got === cards.length
@@ -106,7 +102,6 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
     <>
       <button type="button" className="mx-up mx-menu-btn" aria-label="メニュー" aria-haspopup="dialog" aria-expanded={open} onClick={show}>
         <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
-        {fresh > 0 && <i className="mx-menu-dot" aria-label={`あたらしい カードが ${fresh}まい あるよ`}>{fresh}</i>}
       </button>
       {host && createPortal(
       <dialog
@@ -140,7 +135,7 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
           <h2 className="mx-menu-h">{k(`${g}ねんせい`)}</h2>
           <ul className="mx-menu-list">
             <Item href={nenHref} here={path === nenHref} icon={<Illust name="book" size={36} />} title={k(`${g}ねんせいの べんきょう`)} sub={k("こくご・さんすう など")} />
-            <Item href={`/manabi/card/${g}`} here={path === `/manabi/card/${g}`} icon={<Illust name="hinopon" size={36} />} title="カード" sub={cardSub && bun(cardSub)} badge={fresh > 0 ? "あたらしい カード!" : undefined} />
+            <Item href={`/manabi/card/${g}`} here={path === `/manabi/card/${g}`} icon={<Illust name="hinopon" size={36} />} title="カード" sub={cardSub && bun(cardSub)} />
             <Item href="/manabi/zukan" here={path === "/manabi/zukan"} icon={<Illust name="flower" size={36} />} title="くさばなと むしの ずかん" sub="みつけた くさばなや むしを あつめよう" />
             <Item href={`/manabi/drill/${g}`} here={path === `/manabi/drill/${g}`} icon={<Illust name="pencil" size={36} />} title="れんしゅう ドリル" sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
             <Item href={kanjiHref} here={path === kanjiHref} icon={<Illust name="notebook" size={36} />} title={k(`${g}ねんせいの かんじ`)} sub={k("かきじゅんと よみかた")} />

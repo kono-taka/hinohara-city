@@ -455,3 +455,11 @@
  * ふわっと 浮く */
 :root .mx .mx-stage-item .mx-stage-e { display: block; width: 100%; height: auto; transform-origin: 50% 92%; animation: mx-float 6s var(--mx-ease-inout) infinite; animation-delay: calc(var(--i, 0) * -0.9s); }
 @media (prefers-reduced-motion: reduce) { :root .mx .mx-stage-item .mx-stage-e { animation: none; } }
+
+/* 学年ページの カードの 入口: あたらしい カードの しるしは ここに(メニューには 出さない。たか 12/17) */
+:root .mx .gr-cardentry .big { color: var(--ac-deep); }
+:root .mx .gr-cardentry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+:root .mx .gr-new { font-style: normal; font-size: 13px; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 999px; background: #ef4a3a; color: #fff; }
+:root .mx .gr-news { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 12px 16px; min-height: 52px; box-sizing: border-box; border-radius: 16px; background: #fff; box-shadow: var(--sp-card); color: var(--mx-ink, #1f2328); font-weight: 700; text-decoration: none; }
+:root .mx .gr-news span { flex: 1; }
+:root .mx .gr-news svg { color: var(--ac-deep); }
