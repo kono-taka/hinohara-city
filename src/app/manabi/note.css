@@ -463,3 +463,9 @@
 :root .mx .gr-news { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 12px 16px; min-height: 52px; box-sizing: border-box; border-radius: 16px; background: #fff; box-shadow: var(--sp-card); color: var(--mx-ink, #1f2328); font-weight: 700; text-decoration: none; }
 :root .mx .gr-news span { flex: 1; }
 :root .mx .gr-news svg { color: var(--ac-deep); }
+
+/* 日野原市の ※(架空の まち。押すと ページの 下の 注へ。たか 12/17) */
+:root .mx .mx-kome { font-size: 0.6em; font-weight: 700; color: var(--mx-rt-ink, #6b7280); margin: 0 1px; vertical-align: super; line-height: 0; cursor: var(--mx-cur-pointer, pointer); padding: 6px 2px; }
+:root .mx #mx-kakuu { border-radius: 8px; transition: background-color 0.6s; }
+:root .mx #mx-kakuu.mx-kakuu-hi { animation: mx-kakuu-hi 1.6s ease-out; }
+@keyframes mx-kakuu-hi { 0%, 40% { background: #fff3b0; } 100% { background: transparent; } }

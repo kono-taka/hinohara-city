@@ -55,6 +55,8 @@ function ruby(text: string, red = false): ReactNode {
   for (const m of text.matchAll(RUBY)) {
     if (m.index > last) out.push(dots(text.slice(last, m.index), red, `d${m.index}`));
     out.push(<ruby key={m.index} data-k={wordGrade(m[1])}>{m[1]}<rt>{m[2]}</rt></ruby>);
+    // 日野原市は 架空の まち。小さな ※ を つけ、押すと ページの 下の 注へ うごく(たか 12/17。RubyTap が うけもつ)
+    if (/^日野原市?$/.test(m[1])) out.push(<sup key={`k${m.index}`} className="mx-kome" aria-label="ちゅうい: 日野原市は 架空の まち">※</sup>);
     last = m.index + m[0].length;
   }
   out.push(dots(text.slice(last), red, "dz"));
