@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useShowAll } from "@/lib/manabi/progress";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { komaOfPath, useShowAll } from "@/lib/manabi/progress";
 
 /*
  * 単元の 1本道。
@@ -26,8 +26,20 @@ const Arrow = () => (
   <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
-export default function UnitFlow({ stages }: { stages: Stage[] }) {
+const noop = () => () => {};
+/** ?k=2 の こま(0はじまり)。サーバーと さいしょの 描画では -1(まだ わからない) */
+function useKoma(): number {
+  return useSyncExternalStore(noop, () => komaOfPath(window.location.search), () => -1);
+}
+
+/*
+ * komas を わたすと、単元を こま(数分の まとまり、koma.ts)に 分けて、?k= の こま だけを 1本道に する。
+ * こまの さいごは KomaEnd(みちに もどる)、さいごの こまの さいごは ゴール。
+ */
+export default function UnitFlow({ stages: flat, komas }: { stages?: Stage[]; komas?: Stage[][] }) {
   const all = useShowAll();
+  const k = useKoma();
+  const stages = useMemo(() => (komas ? (all ? komas.flat() : komas[Math.min(Math.max(k, 0), komas.length - 1)]) : flat ?? []), [komas, flat, all, k]);
   const [cur, setCur] = useState(0);
   const [seen, setSeen] = useState(0);
   // ばめんの 中の 進みぐあい(上の バーの いまの こまを その ぶんだけ ぬる。12/16 たか「上のインジケーターが固定されてないと わけが わからなくなる」)
@@ -107,6 +119,8 @@ export default function UnitFlow({ stages }: { stages: Stage[] }) {
     );
   }
 
+  // こまが まだ わからない あいだ(サーバー・さいしょの 描画)は 中みを 出さない(1こめが 一瞬 見えて きりかわる のを ふせぐ)
+  if (komas && k < 0) return <div className="mn-flow mn-flow-wait" ref={root} aria-busy="true" />;
   const st = stages[cur];
   const nextSt = stages[cur + 1];
   return (

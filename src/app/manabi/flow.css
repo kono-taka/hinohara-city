@@ -213,3 +213,11 @@ html.mx-menu-open { overflow: hidden; }
 .mx .mx-subject.main .mn-subj-bar .bar i { background: #fff; }
 .mx .mn-subj-bar .n { font-size: 14px; font-weight: 900; }
 .mx .mn-done-mark { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: var(--mx-good); color: #fff; }
+
+/* こまの おわり(KomaEnd)。この 単元の 中の どこまで 来たかを 点で */
+.mx .mn-koma-dots { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; justify-content: center; }
+.mx .mn-koma-dots li { width: 16px; height: 16px; border-radius: 50%; background: #dcd8cf; }
+.mx .mn-koma-dots li.done { background: var(--mx-pop, var(--mx-subj)); }
+.mx .mn-koma-dots li.now { animation: mx-pop-in 600ms var(--mx-ease-spring) 300ms both; }
+@media (prefers-reduced-motion: reduce) { .mx .mn-koma-dots li.now { animation: none; } }
+.mx .mn-koma-end .mn-koma-t { margin-top: 0; font-size: 16px; color: var(--mx-ink-2); }

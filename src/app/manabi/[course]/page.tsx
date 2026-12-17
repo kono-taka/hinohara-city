@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
 import UnitPath from "@/components/manabi/UnitPath";
+import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import { unitPhoto } from "@/lib/manabi/unit-card";
 import { bamenOnPath } from "@/lib/manabi/bamen";
 import "@/components/manabi/unit-path.css";
@@ -136,6 +137,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                   title: toiOf(u),
                   label: plain(toiOf(u)),
                   photo: unitPhoto(c.slug, u),
+                  koma: usesKoma(c.slug, u) ? komaOf(u).map((k) => ({ kind: k.kind, label: komaLabel(k, u) })) : undefined,
                   bamen: (bamenAt.get(u.slug) ?? []).map(({ b, before }) => ({
                     before,
                     slug: b.slug,
