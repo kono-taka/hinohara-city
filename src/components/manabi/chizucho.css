@@ -130,7 +130,7 @@
 .mx .czc-sheet h2.czc-q { font-size: 20px; margin-top: 8px; }
 .mx .czc-e { margin: 0 0 14px; border-radius: 16px; overflow: hidden; background: #f6f5f1; aspect-ratio: 2 / 1; }
 @media (min-width: 900px) { .mx .czc-e { aspect-ratio: 4 / 3; } }
-.mx .czc-e img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mx .czc-e img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); }
 .mx .czc-sheet dl { margin: 0; display: grid; gap: 12px; }
 .mx .czc-sheet dl > div { display: grid; gap: 2px; }
 .mx .czc-sheet dt { font-size: 12px; font-weight: 700; color: var(--mx-ink-2); }
