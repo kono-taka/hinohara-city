@@ -24,16 +24,19 @@ const S = {
   taiiku: { key: "taiiku", kana: "たいいく", mark: "体" },
   gaikoku: { key: "gaikoku", kana: "えいご", mark: "英" },
   doutoku: { key: "doutoku", kana: "どうとく", mark: "道" },
+  // 音楽・図工・体育を まとめた 教科(3年から。matome.ts)。色と アイコンは 音楽の ものを 使う
+  jitsugi: { key: "ongaku", kana: "おんがく・ずこう・たいいく", mark: "音" },
 } satisfies Record<string, Subject>;
 
 /** 学年ごとに 習う 教科(3・4年の えいごは 外国語活動) */
 export const SUBJECTS: Record<Grade, Subject[]> = {
-  1: [S.kokugo, S.sansu, S.seikatsu, S.ongaku, S.zuko, S.taiiku, S.doutoku],
-  2: [S.kokugo, S.sansu, S.seikatsu, S.ongaku, S.zuko, S.taiiku, S.doutoku],
-  3: [S.kokugo, S.shakai, S.sansu, S.rika, S.ongaku, S.zuko, S.taiiku, S.gaikoku, S.doutoku],
-  4: [S.kokugo, S.shakai, S.sansu, S.rika, S.ongaku, S.zuko, S.taiiku, S.gaikoku, S.doutoku],
-  5: [S.kokugo, S.shakai, S.sansu, S.rika, S.ongaku, S.zuko, S.katei, S.taiiku, S.gaikoku, S.doutoku],
-  6: [S.kokugo, S.shakai, S.sansu, S.rika, S.ongaku, S.zuko, S.katei, S.taiiku, S.gaikoku, S.doutoku],
+  // 単元の 少ない 教科は まとめた(matome.ts): 1・2年は 生活・音楽・図工・体育 →せいかつ、3年からは 音楽・図工・体育 → 1つ
+  1: [S.kokugo, S.sansu, S.seikatsu, S.doutoku],
+  2: [S.kokugo, S.sansu, S.seikatsu, S.doutoku],
+  3: [S.kokugo, S.shakai, S.sansu, S.rika, S.jitsugi, S.gaikoku, S.doutoku],
+  4: [S.kokugo, S.shakai, S.sansu, S.rika, S.jitsugi, S.gaikoku, S.doutoku],
+  5: [S.kokugo, S.shakai, S.sansu, S.rika, S.katei, S.jitsugi, S.gaikoku, S.doutoku],
+  6: [S.kokugo, S.shakai, S.sansu, S.rika, S.katei, S.jitsugi, S.gaikoku, S.doutoku],
 };
 
 /** 土台の 教科(指導要領どおり) */

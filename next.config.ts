@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { CLOSED } from "./src/lib/manabi/taiken";
+import { MATOME, MATOME_RENAME, matomeCourse } from "./src/lib/manabi/matome";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options",      value: "nosniff" },
@@ -36,7 +37,15 @@ const nextConfig: NextConfig = {
       { source: "/manabi/okane3/:unit", destination: "/manabi/okane/:unit", permanent: true },
       // まなび: 体験で 学ぶ 単元を 閉じた(2026-12-14)。前の URL は 教科の ページへ(また 開く かもしれないので 一時的な 転送)
       ...Object.entries(CLOSED).flatMap(([course, units]) =>
-        units.map((u) => ({ source: `/manabi/${course}/${u}`, destination: `/manabi/${course}`, permanent: false })),
+        units.map((u) => ({ source: `/manabi/${course}/${u}`, destination: `/manabi/${matomeCourse(course)}`, permanent: false })),
+      ),
+      // まなび: 単元の 少ない 教科を まとめた(2026-12-18、matome.ts)。元の 教科の URL は まとめた 先へ(名前を かえた 単元は 先に)
+      ...Object.entries(MATOME_RENAME).map(([id, to]) => ({ source: `/manabi/${id}`, destination: `/manabi/${matomeCourse(id.split("/")[0])}/${to}`, permanent: true })),
+      ...MATOME.flatMap((m) =>
+        m.from.filter((c) => c !== m.into).flatMap((c) => [
+          { source: `/manabi/${c}`, destination: `/manabi/${m.into}`, permanent: true },
+          { source: `/manabi/${c}/:unit`, destination: `/manabi/${m.into}/:unit`, permanent: true },
+        ]),
       ),
     ];
   },

@@ -44,7 +44,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const name = c.extra ? c.subjectKana : gk(`${c.grade}ねん ${c.subjectKana}`, c.grade);
   const hashira = c.extra ? HASHIRA.find((h) => h.course === c.slug) : undefined;
   // 体験で 学ぶ 単元を 閉じた 教科は、入口に「これは 学校や おうちで」の ひとことを そえる(taiken.ts)
-  const taiken = c.closedUnits?.length ? TAIKEN_NOTE[c.key] : undefined;
+  const taiken = c.closedUnits?.length ? (TAIKEN_NOTE[c.slug.replace(/\d+$/, "")] ?? TAIKEN_NOTE[c.key]) : undefined;
   // 運動の お手本の 動画(大人向け)。単元が のこる 学年では、単元の 一覧の あとに 出す
   const links = taiken?.links && (
     <section className="mx-adult mx-taiken-links" aria-labelledby="taiken-links">
