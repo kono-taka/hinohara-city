@@ -9,6 +9,7 @@ import { useCardSeen } from "@/lib/manabi/card-seen";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import { Illust, type IllustName } from "./Illust";
 import { bun } from "./bun";
+import { otoOn, setOto } from "@/lib/manabi/oto";
 
 /*
  * ヘッダーの「メニュー」(ハンバーガー。≡ だけで 字は 書かない。たか 12/16「子どもの 方が リテラシー 高い」)。どの ページからでも、同じ 場所で ひらける。
@@ -49,6 +50,11 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
   const path = (usePathname() ?? "/manabi").replace(/\/+$/, "");
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const oto = useSyncExternalStore(
+    (f) => (window.addEventListener("manabi:oto", f), () => window.removeEventListener("manabi:oto", f)),
+    otoOn,
+    () => true,
+  );
   const { units, last } = useProgress();
   const g = grade;
   const host = useHost();
@@ -152,6 +158,11 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
               </li>
             ))}
           </ul>
+
+          <button type="button" className="mx-menu-oto" role="switch" aria-checked={oto} onClick={() => setOto(!oto)}>
+            <span>おと</span>
+            <i aria-hidden="true" />
+          </button>
 
           <ul className="mx-menu-sub">
             <li><Link href="/manabi">いちばん さいしょの ページ</Link></li>
