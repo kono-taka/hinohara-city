@@ -34,8 +34,9 @@ async function crawl(prefix) {
   while (queue.length && seen.size < LIMIT) {
     const path = queue.shift();
     const html = await (await fetch(BASE + path)).text().catch(() => "");
-    for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
-      const href = m[1].replace(/\/$/, "") || "/";
+    // ?k=2 は 単元の こま(koma.ts)。こまごとに べつの 1本道なので べつに 歩く
+    for (const m of html.matchAll(/href="(\/[^"#?]*)(\?k=\d+)?/g)) {
+      const href = (m[1].replace(/\/$/, "") || "/") + (m[2] ?? "");
       if (href.startsWith(prefix) && !seen.has(href) && !/\.(png|jpg|webp|svg|pdf|json|xml|txt)$/.test(href)) { seen.add(href); queue.push(href); }
     }
   }

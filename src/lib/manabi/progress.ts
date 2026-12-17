@@ -8,7 +8,7 @@ import { useMemo, useSyncExternalStore } from "react";
 const KEY = "manabi:shinchoku:v1";
 const EVENT = "manabi:shinchoku";
 
-export type UnitRecord = { /** できた ステップ(0はじまり) */ steps?: number[]; /** さいごまで できた とき(ミリ秒) */ done?: number };
+export type UnitRecord = { /** できた ステップ(0はじまり) */ steps?: number[]; /** おえた こま(0はじまり。単元を 数分ずつに 分けた まとまり、koma.ts) */ koma?: number[]; /** さいごまで できた とき(ミリ秒) */ done?: number };
 export type Last = { path: string; label: string; at: number };
 export type Store = { units: Record<string, UnitRecord>; last?: Last; /** さいごに ひらいた 単元を おえて いる とき(つづきからには しない。「つぎ」を えらぶ 手がかり) */ lastDone?: Last };
 
@@ -51,6 +51,14 @@ export function markStep(id: string, i: number) {
   });
 }
 
+export function markKoma(id: string, k: number) {
+  update((s) => {
+    const u = s.units[id] ?? {};
+    if (u.koma?.includes(k)) return s;
+    return { ...s, units: { ...s.units, [id]: { ...u, koma: [...(u.koma ?? []), k].sort((a, b) => a - b) } } };
+  });
+}
+
 export function markDone(id: string) {
   update((s) => (s.units[id]?.done ? s : { ...s, units: { ...s.units, [id]: { ...s.units[id], done: Date.now() } } }));
 }
@@ -75,6 +83,12 @@ export function useProgress(): Store {
 }
 
 /** ページの パス(/manabi/sansu1/kazu-10 や /manabi/bamen/x)から 単元の id(sansu1/kazu-10) */
+/** ?k=2 の こま(0はじまり。なければ 0) */
+export function komaOfPath(path: string): number {
+  const m = /[?&]k=(\d+)/.exec(path);
+  return m ? Math.max(0, Number(m[1]) - 1) : 0;
+}
+
 export function idOfPath(path: string): string {
   return path.replace(/[?#].*$/, "").replace(/^\/manabi\//, "").replace(/\/+$/, "");
 }

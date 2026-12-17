@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { useProgress } from "@/lib/manabi/progress";
+import { idOfPath, useProgress } from "@/lib/manabi/progress";
 import { bun } from "./bun";
 import { Fragment } from "react";
 import { Dekita } from "./Marks";
@@ -18,7 +18,11 @@ import { Dekita } from "./Marks";
  */
 /** みちの とちゅうに 置く「ばめん」(習った ことを くらしで 使う 場面。単元の すぐ あとに 出す) */
 export type PathBamen = { /** 単元の まえに 置く(学期の はじめ) */ before?: boolean; slug: string; title: string; kisetsu: string; photo?: string };
-export type PathUnit = { slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[] };
+/** 単元を こま(数分の まとまり)に 分けた ときの 1つ(koma.ts) */
+export type PathKoma = { kind: "hajime" | "steps" | "matome" | "renshu"; label: string };
+export type PathUnit = { slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[]; /** こまに 分けた 単元。丸は こまごとに 1つ */ koma?: PathKoma[] };
+/** みちの 丸 1つ(単元 まるごと、または 単元の 中の 1こま) */
+type Node = { u: PathUnit; ki?: number; first: boolean; last: boolean };
 export type PathTerm = { name: string; units: PathUnit[] };
 
 /** 丸の よこの ずれ(px)。左右 かわりばんこ。名前の ふだは 丸の よこの ひろい がわに おく */
@@ -30,19 +34,39 @@ const Check = ({ size = 30 }: { size?: number }) => (
   </svg>
 );
 
+/** こまの 丸の しるし(白ぬき)。はじめは 写真、まとめ=本、れんしゅう=えんぴつ、ステップ=ほし */
+const KomaGlyph = ({ kind }: { kind: PathKoma["kind"] }) => (
+  <svg viewBox="0 0 24 24" width={26} height={26} aria-hidden="true">
+    {kind === "matome" ? (
+      <path d="M4 5.5c2.6-1 5.3-1 8 .8 2.7-1.8 5.4-1.8 8-.8v13c-2.6-1-5.3-1-8 .8-2.7-1.8-5.4-1.8-8-.8z M12 6.3v13" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinejoin="round" />
+    ) : kind === "renshu" ? (
+      <path d="M15.5 4.5l4 4L9 19l-5 1 1-5z M13.5 6.5l4 4" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" />
+    ) : (
+      <path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="currentColor" />
+    )}
+  </svg>
+);
+
 export default function UnitPath({ course, terms, grade }: { course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number }) {
   const { units, last, lastDone } = useProgress();
   const all = terms.flatMap((t) => t.units);
-  const done = (u: PathUnit) => !!units[`${course}/${u.slug}`]?.done;
+  const uid = (u: PathUnit) => `${course}/${u.slug}`;
+  const done = (u: PathUnit) => !!units[uid(u)]?.done;
   const href = (u: PathUnit) => `/manabi/${course}/${u.slug}`;
-  // とちゅうで さいごに ひらいた 単元が あれば それ、なければ まだの 1つめ
-  const now = all.find((u) => !done(u) && units[`${course}/${u.slug}`] && last?.path === href(u));
-  const goal = now ?? all.find((u) => !done(u));
-  const started = all.some((u) => units[`${course}/${u.slug}`]);
+  // 丸の ならび。こまに 分けた 単元は こまごとに 丸を 1つ
+  const nodesOf = (u: PathUnit): Node[] => (u.koma ? u.koma.map((_, ki) => ({ u, ki, first: ki === 0, last: ki === u.koma!.length - 1 })) : [{ u, first: true, last: true }]);
+  const nodes = all.flatMap(nodesOf);
+  const nDone = (x: Node) => done(x.u) || (x.ki !== undefined && !!units[uid(x.u)]?.koma?.includes(x.ki));
+  const nHref = (x: Node) => (x.ki === undefined ? href(x.u) : `${href(x.u)}?k=${x.ki + 1}`);
+  // とちゅうで さいごに ひらいた 単元が あれば その つぎの 丸、なければ まだの 1つめ
+  const nowUnit = all.find((u) => !done(u) && units[uid(u)] && last && idOfPath(last.path) === uid(u));
+  const now = nowUnit && nodes.find((x) => x.u === nowUnit && !nDone(x));
+  const goal = now ?? nodes.find((x) => !nDone(x));
+  const started = all.some((u) => units[uid(u)]);
   const got = all.filter(done).length;
   // とちゅうから ひらいた ときは、つぎの 丸まで みちを すすめて 見せる(さわって 下へ うごかさなくても「つづける」が 見える)
   const goalRef = useRef<HTMLLIElement>(null);
-  const goalSlug = goal?.slug;
+  const goalSlug = goal ? nHref(goal) : undefined;
   useEffect(() => {
     if (!started || !goalSlug || !goalRef.current) return;
     const r = goalRef.current.getBoundingClientRect();
@@ -82,54 +106,64 @@ export default function UnitPath({ course, terms, grade }: { course: string; ter
               <span><Dekita got={tGot} all={t.units.length} grade={grade} /></span>
             </header>
             <ol className="up-path">
-              {t.units.map((u, j) => {
+              {t.units.flatMap(nodesOf).map((x, j, list) => {
+                const u = x.u;
                 const k = i++;
                 const off = SWAY[k % SWAY.length];
                 const prevOff = j === 0 ? null : SWAY[(k - 1) % SWAY.length];
-                const st = done(u) ? "done" : u === goal ? "goal" : "";
-                // ここまでの 線: まえの 単元が できて いれば 色を つける
-                const lit = j > 0 && done(t.units[j - 1]);
-                const nextLit = st === "done" && j < t.units.length - 1;
+                const st = nDone(x) ? "done" : goal && nHref(x) === nHref(goal) ? "goal" : "";
+                // ここまでの 線: まえの 丸が できて いれば 色を つける
+                const lit = j > 0 && nDone(list[j - 1]);
+                const nextLit = st === "done" && j < list.length - 1;
                 // 名前の ふだを 丸の どちらに 出すか(丸が 左なら 右)。ふだの 下や 丸の あいだに 置くと、どの 丸の 名前か わからない(2026-12-16 たか)
                 const side = off < 0 ? "r" : "l";
-                // ゴールから もどって きた とき、いま おえた 丸を はねさせる
-                const just = st === "done" && lastDone?.path === href(u);
-                const word = st === "done" ? "できた" : st === "goal" ? (u === now ? "いま やって いる" : "つぎに やる") : "";
+                // ゴール・こまの おわりから もどって きた とき、いま おえた 丸を はねさせる
+                const just = st === "done" && (lastDone?.path === nHref(x) || (x.ki !== undefined && last?.path === nHref(x)));
+                const word = st === "done" ? "できた" : st === "goal" ? (now ? "いま やって いる" : "つぎに やる") : "";
+                // こまの 2つめから あとは 小さな 丸(写真は 単元の はじめの 丸だけ。名前の ふだも はじめの 丸だけ)
+                const sub = !x.first;
+                const kn = u.koma?.length ?? 1;
                 return (
-                  <Fragment key={u.slug}>
-                  {u.bamen?.filter((b) => b.before).map((b) => bamenLi(b, lit, prevOff ?? off))}
-                  <li ref={st === "goal" ? goalRef : undefined} className={`up-u ${st}${just ? " just" : ""}`} style={{ ["--off" as string]: `${off}px` }}>
+                  <Fragment key={nHref(x)}>
+                  {x.first && u.bamen?.filter((b) => b.before).map((b) => bamenLi(b, lit, prevOff ?? off))}
+                  <li ref={st === "goal" ? goalRef : undefined} className={`up-u ${st}${just ? " just" : ""}${sub ? " sub" : ""}${x.first && j > 0 && u.koma ? " head" : ""}`} style={{ ["--off" as string]: `${off}px` }}>
                     {prevOff !== null && (
                       <svg className={`up-curve${lit ? " lit" : ""}`} viewBox="-100 0 200 40" width={200} height={40} aria-hidden="true">
                         <path d={`M${prevOff} 0 C${prevOff} 22 ${off} 18 ${off} 40`} />
                       </svg>
                     )}
-                    {j < t.units.length - 1 && <span className={`up-line${nextLit ? " lit" : ""}`} aria-hidden="true" />}
-                    <Link href={href(u)} className={`up-node${u.photo ? " ph" : ""}`} aria-label={`${u.no}. ${u.label}${word ? `(${word})` : ""}`}>
-                      {u.photo ? (
+                    {j < list.length - 1 && <span className={`up-line${nextLit ? " lit" : ""}${!x.last ? " in" : ""}`} aria-hidden="true" />}
+                    <Link href={nHref(x)} className={`up-node${u.photo && !sub ? " ph" : ""}`} aria-label={`${u.no}. ${u.label}${x.ki !== undefined ? ` その${x.ki + 1}(ぜんぶで ${kn}つ)` : ""}${word ? `(${word})` : ""}`}>
+                      {u.photo && !sub ? (
                         <>
                           {/* 単元の 写真(Speak の 顔の 丸のように、どんな 単元かを 絵で)。まだの 単元は うすく */}
                           <Image src={u.photo} alt="" fill sizes="96px" quality={75} className="up-photo" />
-                          {st === "done" ? <b className="up-badge"><Check size={18} /></b> : st !== "goal" && <b className="up-badge no">{u.no}</b>}
+                          {/* こまに 分けた 単元の 写真の 丸は、単元ぜんぶ できた ときだけ チェック(1こめだけで チェックに しない) */}
+                          {(u.koma ? done(u) : st === "done") ? <b className="up-badge"><Check size={18} /></b> : st !== "goal" && <b className="up-badge no">{u.no}</b>}
                         </>
-                      ) : st === "done" ? <Check /> : <span>{u.no}</span>}
+                      ) : st === "done" ? <Check size={sub ? 26 : 30} /> : sub && u.koma ? <KomaGlyph kind={u.koma[x.ki!].kind} /> : <span>{u.no}</span>}
                     </Link>
                     {st === "goal" ? (
                       <div className="up-card">
                         <small>{now ? "つづきから" : started ? "つぎは これ" : "ここから はじめよう"}</small>
                         <span className="t">{bun(u.title)}</span>
-                        {/* 中みは ボタンに 見えない ように、ふつうの 文字で */}
-                        {u.tags.length > 0 && <span className="tags">{u.tags.join("・")}</span>}
-                        <Link href={href(u)} className="up-go">{now ? "つづける" : "はじめる"}</Link>
+                        {u.koma ? (
+                          // こまの どこか: 点の ならびと、その こまの 名前
+                          <span className="up-koma">
+                            <span className="dots" aria-hidden="true">{u.koma.map((_, q) => <i key={q} className={done(u) || units[uid(u)]?.koma?.includes(q) ? "on" : q === x.ki ? "cur" : ""} />)}</span>
+                            <span className="tags">{bun(u.koma[x.ki!].label)}</span>
+                          </span>
+                        ) : u.tags.length > 0 && <span className="tags">{u.tags.join("・")}</span>}
+                        <Link href={nHref(x)} className="up-go">{now ? "つづける" : "はじめる"}</Link>
                       </div>
-                    ) : (
-                      <Link href={href(u)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
-                        {st === "done" && <em>できた</em>}
+                    ) : x.first ? (
+                      <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
+                        {done(u) && <em>できた</em>}
                         <span>{bun(u.title)}</span>
                       </Link>
-                    )}
+                    ) : null}
                   </li>
-                  {u.bamen?.filter((b) => !b.before).map((b) => bamenLi(b, nextLit, off))}
+                  {x.last && u.bamen?.filter((b) => !b.before).map((b) => bamenLi(b, nextLit, off))}
                   </Fragment>
                 );
               })}
