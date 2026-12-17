@@ -8,7 +8,12 @@ import Diagram from "@/components/manabi/Diagram";
 import { Resume } from "@/components/manabi/Marks";
 import { characters } from "@/lib/manabi/characters";
 import Cast from "@/components/manabi/Cast";
+import Image from "next/image";
 import type { AnimId } from "@/lib/hinopon/anim";
+
+/** なかまを しょうかいの 絵(Gemini で 描きこんだ 版。12/17 たか「3人はトップの紹介のところだけ、このリアルなやつに」)。
+ *  ほかの 場所(ふきだし・正解)は これまでの 線の 絵と うごきの まま */
+const NAKAMA_E: string[] = ["hinopon", "noppy", "harasensei"];
 
 /** なかまごとの うごき(1つめは 見えた ときに 1回。あとは じゅんばんに) */
 const CAST: Record<string, AnimId[]> = {
@@ -72,7 +77,11 @@ export default function ManabiHome() {
         <div className="mx-grid mx-chars-grid">
           {characters.map((c, i) => (
             <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
-              <span className="pic">{CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}</span>
+              <span className="pic">
+                {NAKAMA_E.includes(c.icon) ? (
+                  <Image className="mx-char-e" src={`/manabi/nakama/${c.icon}-e.webp`} alt="" width={240} height={240} quality={90} />
+                ) : CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}
+              </span>
               <span className="kanji" aria-hidden="true">{c.kanji}</span>
               <h3>{bun(c.name.replace("先生", "先生{せんせい}"))}</h3>
               <span className="mx-chip">{c.role}</span>

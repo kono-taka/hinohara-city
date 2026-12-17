@@ -265,3 +265,15 @@
 :root .mx :is(a.mx-card, .mx-subject, .mn-resume, .gr-tile, .mn-choice, .mx-menu-btn, a.mx-up, .mn-pager-back, .up-card):active { box-shadow: 0 1px 0 var(--ac); }
 :root .mx .mn-choice.picked { border-color: var(--ac); background: var(--ac-soft); box-shadow: 0 5px 0 var(--ac-deep); }
 :root .mx .mn-pager-next.wait { background: #eef1f0; color: #9aa3a1; border-radius: 999px; box-shadow: 0 5px 0 #dfe4e2; }
+
+/* なかまを しょうかい: Gemini の 描きこみ版(白地の 絵なので カードの 白に とけこませる) */
+:root .mx .mx-char-card .pic .mx-char-e { display: block; width: 140px; height: 140px; transform-origin: 50% 92%; animation: nt-iki 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.1s); }
+@keyframes nt-iki { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.975) translateY(1px); } }
+@media (max-width: 480px) { :root .mx .mx-char-card .pic .mx-char-e { width: 120px; height: 120px; } }
+@media (prefers-reduced-motion: reduce) { :root .mx .mx-char-card .pic .mx-char-e { animation: none; } }
+
+/* もどる・つぎへの 矢印は 同じ 大きさ・同じ 太さ(12/17 たか「情報のレベルは同じ。右だけ四角がつくのも違和感」) */
+:root .mx .mn-pager-next::after, :root .mx .mn-pager-next.wait::after {
+  width: 24px; height: 24px; border-radius: 0; background-color: transparent; background-size: 24px 24px; right: 18px;
+}
+:root .mx .mn-pager-back::before { width: 24px; height: 24px; }
