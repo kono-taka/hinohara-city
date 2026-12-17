@@ -83,11 +83,12 @@ export default async function GradePage({ params }: { params: Params }) {
         <div className="mx-hero-shape b" />
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{bun(gk(`${g}ねんせい`, g))}</span></nav>
+          {/* 学年の えらびが 上、えらんだ 学年の 題は その 下(たか 12/17「情報の順番」) */}
+          <GradePicker current={g} compact />
           <h1 className="mx-in"><span className="n">{g}</span>{bun(gk(`${g}ねんせい`, g).replace(/^\d+/, ""))}</h1>
           {open.length === 0 && (
             <p className="mx-in" style={{ ["--i" as string]: 1, marginTop: 8 }}>{bun(gk("きょうかは じゅんびちゅう。かんじは もう まなべるよ。", g))}</p>
           )}
-          <GradePicker current={g} compact />
         </div>
       </section>
 
