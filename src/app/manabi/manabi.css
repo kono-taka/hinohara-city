@@ -774,7 +774,22 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .mx [data-g="6"] ruby[data-k="2"]:not(.mx-yomi) > rt,
 .mx [data-g="6"] ruby[data-k="3"]:not(.mx-yomi) > rt,
 .mx [data-g="6"] ruby[data-k="4"]:not(.mx-yomi) > rt,
-.mx [data-g="6"] ruby[data-k="5"]:not(.mx-yomi) > rt { visibility: hidden; }
+.mx [data-g="6"] ruby[data-k="5"]:not(.mx-yomi) > rt,
+.mx [data-g="2"] ruby[data-k="1"]:not(.mx-yomi)::before,
+.mx [data-g="3"] ruby[data-k="1"]:not(.mx-yomi)::before,
+.mx [data-g="3"] ruby[data-k="2"]:not(.mx-yomi)::before,
+.mx [data-g="4"] ruby[data-k="1"]:not(.mx-yomi)::before,
+.mx [data-g="4"] ruby[data-k="2"]:not(.mx-yomi)::before,
+.mx [data-g="4"] ruby[data-k="3"]:not(.mx-yomi)::before,
+.mx [data-g="5"] ruby[data-k="1"]:not(.mx-yomi)::before,
+.mx [data-g="5"] ruby[data-k="2"]:not(.mx-yomi)::before,
+.mx [data-g="5"] ruby[data-k="3"]:not(.mx-yomi)::before,
+.mx [data-g="5"] ruby[data-k="4"]:not(.mx-yomi)::before,
+.mx [data-g="6"] ruby[data-k="1"]:not(.mx-yomi)::before,
+.mx [data-g="6"] ruby[data-k="2"]:not(.mx-yomi)::before,
+.mx [data-g="6"] ruby[data-k="3"]:not(.mx-yomi)::before,
+.mx [data-g="6"] ruby[data-k="4"]:not(.mx-yomi)::before,
+.mx [data-g="6"] ruby[data-k="5"]:not(.mx-yomi)::before { visibility: hidden; }
 .mx [data-g="2"] ruby[data-k="1"],
 .mx [data-g="3"] ruby[data-k="1"],
 .mx [data-g="3"] ruby[data-k="2"],
@@ -798,7 +813,12 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 :is(button, a, label) ruby[data-k="2"] > rt,
 :is(button, a, label) ruby[data-k="3"] > rt,
 :is(button, a, label) ruby[data-k="4"] > rt,
-:is(button, a, label) ruby[data-k="5"] > rt { visibility: visible !important; }
+:is(button, a, label) ruby[data-k="5"] > rt,
+:is(button, a, label) ruby[data-k="1"]::before,
+:is(button, a, label) ruby[data-k="2"]::before,
+:is(button, a, label) ruby[data-k="3"]::before,
+:is(button, a, label) ruby[data-k="4"]::before,
+:is(button, a, label) ruby[data-k="5"]::before { visibility: visible !important; }
 :is(button, a, label) ruby[data-k] { text-decoration: none; cursor: inherit; }
 
 /* どこで つかう?(まなぶ わけ): くらし・社会の 場面 3つ + なかまの ひとこと */

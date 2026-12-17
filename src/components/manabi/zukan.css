@@ -18,7 +18,7 @@
 .mx .zk-none { display: grid; place-items: center; color: var(--mx-subj-deep); }
 .mx .zk-name { display: block; padding: 8px 10px 10px; font-size: 17px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
 .mx .zk-stamp { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 14px; background: var(--mx-good); color: #fff; font-size: 14px; font-weight: 900; line-height: 1.4; }
-.mx .zk-stamp rt { color: #fff; }
+.mx .zk-stamp rt, :root .mx .zk-stamp ruby.mx-rb::before { color: #fff; }
 /* ひらいた カード */
 .mx .zk-back { position: fixed; inset: 0; z-index: 50; background: rgba(30, 34, 70, 0.55); display: grid; place-items: center; padding: 12px; overflow-y: auto; }
 .mx .zk-dlg { width: min(600px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto; background: var(--mx-surface); border-radius: var(--mx-r-m); box-shadow: var(--mx-sh-3); }
@@ -34,7 +34,7 @@
 .mx .zk-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--mx-sp-5); }
 .mx .zk-found { flex: 1 1 220px; min-height: 52px; border-radius: 26px; border: 3px solid var(--mx-good); background: var(--mx-surface); color: var(--mx-good); font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
 .mx .zk-found.on { background: var(--mx-good); color: #fff; }
-.mx .zk-found.on rt { color: #fff; }
+.mx .zk-found.on rt, :root .mx .zk-found.on ruby.mx-rb::before { color: #fff; }
 .mx .zk-close { flex: 0 0 auto; min-height: 52px; padding: 0 20px; border-radius: 26px; border: 2px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink-2); font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
 .mx .zk-back-unit { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: var(--mx-sp-3); padding: 0 16px; border-radius: 22px; border: 2px solid var(--mx-line); background: var(--mx-surface); color: var(--mx-ink); font-size: 16px; font-weight: 900; text-decoration: none; }
 .mx .zk-how { margin: 0 0 var(--mx-sp-4); padding: 10px 14px; border-radius: 12px; background: var(--mx-subj-soft); font-size: 16px; font-weight: 700; line-height: var(--mx-lh-kid); color: var(--mx-ink); }
