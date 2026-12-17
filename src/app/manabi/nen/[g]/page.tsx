@@ -1,3 +1,4 @@
+import { toiOf } from "@/lib/manabi/toi";
 import { Kyou, Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
@@ -47,7 +48,7 @@ export default async function GradePage({ params }: { params: Params }) {
   for (let i = 0; i < Math.max(sa?.units.length ?? 0, ko?.units.length ?? 0); i++) {
     for (const [c, subj] of [[sa, g <= 2 ? "さんすう" : "算数{さんすう}"], [ko, g <= 2 ? "こくご" : "国語{こくご}"]] as const) {
       const u = c?.units[i];
-      if (c && u) kyou.push({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, label: u.title, subj });
+      if (c && u) kyou.push({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, label: toiOf(u), subj });
     }
   }
 

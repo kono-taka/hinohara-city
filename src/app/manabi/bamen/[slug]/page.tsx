@@ -1,3 +1,4 @@
+import { toiOf } from "@/lib/manabi/toi";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -54,7 +55,7 @@ function KomaBody({ k, slug, n }: { k: Koma; slug: string; n: number }) {
           // わき道に それない: ばめんの 中で 考えられる ように し、単元は「わからない とき」の よりみち(もどり道つき)
           return (
             <p key={id} className="bm-yorimichi">
-              {bun("わからない ときは、たんげん")}「<Link href={`/manabi/${id}?from=${slug}&step=${n}`}>{bun(f.u.title)}</Link>」{bun("で ゆっくり たしかめられるよ。")}
+              {bun("わからない ときは、たんげん")}「<Link href={`/manabi/${id}?from=${slug}&step=${n}`}>{bun(toiOf(f.u))}</Link>」{bun("で ゆっくり たしかめられるよ。")}
             </p>
           );
         })}
@@ -130,7 +131,7 @@ export default async function BamenPage({ params }: { params: Params }) {
                 <li key={id}>
                   <Link href={`/manabi/${id}`} className={`mx-s-${f.c.key}`}>
                     <span className="mx-chip subj">{bun(f.c.extra ? f.c.subjectKana : gk(f.c.subjectKana, b.grade))}</span>
-                    <span>{bun(f.u.title)}</span>
+                    <span>{bun(toiOf(f.u))}</span>
                   </Link>
                 </li>
               );

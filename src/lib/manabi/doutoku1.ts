@@ -36,7 +36,8 @@ const units: Unit[] = [
   {
     slug: "aisatsu",
     no: 1,
-    title: "あいさつって いいね",
+    title: "あいさつ",
+    toi: "あいさつって、なんの ため?",
     term: 1,
     hours: 3,
     cs: ["B3", "C5"],
@@ -88,7 +89,8 @@ const units: Unit[] = [
   {
     slug: "shoujiki",
     no: 2,
-    title: "ほんとうの ことを いう",
+    title: "しょうじき",
+    toi: "ほんとうの ことを いうのは、なぜ むずかしい?",
     term: 1,
     hours: 3,
     cs: ["A2", "A1"],
@@ -139,7 +141,8 @@ const units: Unit[] = [
   {
     slug: "nakayoku",
     no: 3,
-    title: "ともだちと なかよく",
+    title: "ともだち",
+    toi: "ともだちって、どんな ひと?",
     term: 1,
     hours: 3,
     cs: ["B4", "C2"],
@@ -213,7 +216,8 @@ const units: Unit[] = [
   {
     slug: "kimari",
     no: 4,
-    title: "きまりって なんの ため?",
+    title: "きまり",
+    toi: "きまりって、なんの ため?",
     term: 2,
     hours: 3,
     cs: ["C1", "A3"],
@@ -265,7 +269,8 @@ const units: Unit[] = [
   {
     slug: "arigatou",
     no: 5,
-    title: "ありがとうの きもち",
+    title: "ありがとう",
+    toi: "「ありがとう」は、どんな ときに いいたく なる?",
     term: 2,
     hours: 3,
     cs: ["B2", "C4"],
@@ -315,7 +320,8 @@ const units: Unit[] = [
   {
     slug: "shinsetsu",
     no: 6,
-    title: "こまって いる ひとが いたら",
+    title: "しんせつ",
+    toi: "こまって いる ひとが いたら、どう する?",
     term: 2,
     hours: 3,
     cs: ["B1"],
@@ -368,7 +374,8 @@ const units: Unit[] = [
   {
     slug: "jibun-no-iitokoro",
     no: 7,
-    title: "じぶんの いいところ",
+    title: "じぶんの よさ",
+    toi: "じぶんの いいところって、どこだろう?",
     term: 2,
     hours: 3,
     cs: ["A4", "A5"],
@@ -421,7 +428,8 @@ const units: Unit[] = [
   {
     slug: "minna-no-tame",
     no: 8,
-    title: "みんなの ために はたらく",
+    title: "はたらく こと",
+    toi: "みんなの ために はたらくって、どういう こと?",
     term: 3,
     hours: 3,
     cs: ["C3", "C5"],
@@ -470,7 +478,8 @@ const units: Unit[] = [
   {
     slug: "inochi",
     no: 9,
-    title: "いのちって ふしぎ",
+    title: "いのち",
+    toi: "いきて いるって、どういう こと?",
     term: 3,
     hours: 3,
     cs: ["D1", "D2"],
@@ -520,7 +529,8 @@ const units: Unit[] = [
   {
     slug: "kirei-dana",
     no: 10,
-    title: "きれいだな",
+    title: "うつくしい もの",
+    toi: "「きれいだな」と おもうのは、どんな とき?",
     term: 3,
     hours: 2,
     cs: ["D3"],
@@ -570,7 +580,8 @@ const units: Unit[] = [
   {
     slug: "machi-to-sekai",
     no: 11,
-    title: "まちの むかし・せかいの ともだち",
+    title: "まちと せかい",
+    toi: "ちがう くにの ひとと、なにが おなじ?",
     term: 3,
     hours: 3,
     cs: ["C6", "C7"],
@@ -621,7 +632,8 @@ const units: Unit[] = [
   {
     slug: "yoi-koto",
     no: 12,
-    title: "よい こと・わるい こと、どう きめる?",
+    title: "よい こと・わるい こと",
+    toi: "よい こと・わるい こと、どう きめる?",
     term: 3,
     hours: 2,
     cs: ["A1", "A3"],

@@ -7,7 +7,8 @@ import type { Hashira } from "@/lib/manabi/michi";
  * できた 単元は 押せる カード、まだの 単元は うすい カード(じゅんびちゅう)。
  * 「めやす ○ねん〜」は 鍵では なく 目安。どこからでも 始められる。
  */
-export default function MichiMap({ h, course }: { h: Hashira; course: string }) {
+/** toi: できあがった 単元の 問い(slug → 問い)。あれば 題の かわりに 出す(docs/manabi-hensan.md 4.10) */
+export default function MichiMap({ h, course, toi }: { h: Hashira; course: string; toi?: Record<string, string> }) {
   return (
     <>
       {h.michi.map((m) => (
@@ -19,7 +20,7 @@ export default function MichiMap({ h, course }: { h: Hashira; course: string }) 
               <li key={x.code} className={x.slug ? "open" : "soon"}>
                 {x.slug ? (
                   <Link href={`/manabi/${course}/${x.slug}`} className="mx-card mx-michi-card">
-                    <span className="t">{x.title}</span>
+                    <span className="t">{toi?.[x.slug] ? bun(toi[x.slug]) : x.title}</span>
                     <span className="mx-chip subj">めやす {x.meyasu}ねん〜</span>
                   </Link>
                 ) : (

@@ -385,6 +385,7 @@ const units: Unit[] = [
     slug: "kenkou-seikatsu",
     no: 10,
     title: "けんこうな 生活(ほけん)",
+    toi: "けんこうに すごすには、何が 大切?",
     term: 3,
     hours: 4,
     cs: ["TG1"],
