@@ -109,6 +109,7 @@ const units: Unit[] = [
     slug: "nihon-bijutsu",
     no: 4,
     title: "日本の 美じゅつを 味わう",
+    toi: "日本の 美じゅつの よさは、どこに ある?",
     term: 2,
     hours: 6,
     cs: ["Z5", "ZK2"],

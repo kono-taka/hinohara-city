@@ -38,7 +38,8 @@ const units: Unit[] = [
   {
     slug: "seijitsu",
     no: 1,
-    title: "だれも 見て いなくても",
+    title: "せいじつ",
+    toi: "だれも 見て いない とき、どう する?",
     term: 1,
     hours: 3,
     cs: ["A2"],
@@ -93,7 +94,8 @@ const units: Unit[] = [
   {
     slug: "kosei",
     no: 2,
-    title: "自分の よさを 見つける",
+    title: "自分の よさ",
+    toi: "自分の よさって、何だろう?",
     term: 1,
     hours: 3,
     cs: ["A4"],
@@ -146,7 +148,8 @@ const units: Unit[] = [
   {
     slug: "omoiyari-5",
     no: 3,
-    title: "手つだうって どういう こと",
+    title: "思いやり",
+    toi: "手つだうのは、いつも 親切?",
     term: 1,
     hours: 3,
     cs: ["B1"],
@@ -200,7 +203,8 @@ const units: Unit[] = [
   {
     slug: "kanyou",
     no: 4,
-    title: "ちがう 意見を 聞く",
+    title: "広い 心",
+    toi: "ちがう 意見は、どう 聞けば いい?",
     term: 1,
     hours: 3,
     cs: ["B5"],
@@ -252,7 +256,8 @@ const units: Unit[] = [
   {
     slug: "kisoku",
     no: 5,
-    title: "きまりは だれの ため",
+    title: "きまり",
+    toi: "きまりは、だれを 守って いる?",
     term: 2,
     hours: 3,
     cs: ["C1"],
@@ -305,7 +310,8 @@ const units: Unit[] = [
   {
     slug: "kinrou-5",
     no: 6,
-    title: "委員会の 仕事",
+    title: "はたらく こと",
+    toi: "見えない 仕事には、どんな 意味が ある?",
     term: 2,
     hours: 3,
     cs: ["C3", "C5"],
@@ -358,7 +364,8 @@ const units: Unit[] = [
   {
     slug: "dentou-5",
     no: 7,
-    title: "祭りの おはやし",
+    title: "伝とう",
+    toi: "祭りは、なぜ 受けつがれて きた?",
     term: 2,
     hours: 3,
     cs: ["C6"],
@@ -410,7 +417,8 @@ const units: Unit[] = [
   {
     slug: "kokusai-5",
     no: 8,
-    title: "海を こえて きた 友だち",
+    title: "国さい親ぜん",
+    toi: "ちがう 国の 文化と、どう つき合う?",
     term: 3,
     hours: 3,
     cs: ["C7", "B4"],
@@ -464,7 +472,8 @@ const units: Unit[] = [
   {
     slug: "inochi-5",
     no: 9,
-    title: "命の つながり",
+    title: "命",
+    toi: "命の つながりって、何だろう?",
     term: 3,
     hours: 3,
     cs: ["D1", "B2"],
@@ -517,7 +526,8 @@ const units: Unit[] = [
   {
     slug: "yoriyoku",
     no: 10,
-    title: "弱い 心と 強い 心",
+    title: "よりよく 生きる",
+    toi: "弱い 心に 負けそうな とき、どう する?",
     term: 3,
     hours: 3,
     cs: ["D4", "A5"],

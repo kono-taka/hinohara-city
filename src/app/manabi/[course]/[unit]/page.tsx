@@ -1,3 +1,4 @@
+import { toiOf } from "@/lib/manabi/toi";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -230,7 +231,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           label={`${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`}
           hasPractice={u.practice.length > 0}
           toc={`/manabi/${c.slug}`}
-          prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(prev.title)}</> } : undefined}
+          prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(toiOf(prev))}</> } : undefined}
           up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: bun(gk(`${c.grade}ねんせいの きょうかへ`, c.grade)) }}
           trouble={trouble}
           card={c.extra ? undefined : unitCard(c.slug, c.key, u)}
@@ -238,7 +239,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           michi={!c.extra}
           drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
           zukan={zukan ? { href: `/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`, label: bun(zukan === "kusa" ? "草{くさ}花{ばな}の ずかん" : "虫{むし}の ずかん") } : undefined}
-          next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(next.title)}</> } : undefined}
+          next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(toiOf(next))}</> } : undefined}
         />
       {scenes.length > 0 && (
           <section className="mx-sec mx-kids mx-s-seikatsu">
@@ -286,11 +287,11 @@ export default async function UnitPage({ params }: { params: Params }) {
             <span>{c.extra ? u.title : u.no}</span>
           </nav>
           {michi ? (
-            <span className="mx-chip glass mx-in">{michi.m.title} ・ めやす {michi.x.meyasu}ねん〜</span>
+            <span className="mx-chip glass mx-in">{michi.m.title} ・ めやす {michi.x.meyasu}ねん〜{u.toi && <> ・ {bun(u.title)}</>}</span>
           ) : (
-            <span className="mx-chip glass mx-in">{bun(gk("たんげん", c.grade))} {u.no}</span>
+            <span className="mx-chip glass mx-in">{bun(gk("たんげん", c.grade))} {u.no}{u.toi && <> ・ {bun(u.title)}</>}</span>
           )}
-          <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(u.title)}</h1>
+          <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(toiOf(u))}</h1>
           {mae.length > 0 && (
             <p className="mx-in mx-mae" style={{ ["--i" as string]: 2 }}>
               {bun("先{さき}にやっておくといい単元{たんげん}: ")}

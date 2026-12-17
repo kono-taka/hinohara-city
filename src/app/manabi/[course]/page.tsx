@@ -1,3 +1,4 @@
+import { toiOf } from "@/lib/manabi/toi";
 import { bun } from "@/components/manabi/bun";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
@@ -115,7 +116,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             </ul>
           </section>
         )}
-        {hashira && <MichiMap h={hashira} course={c.slug} />}
+        {hashira && <MichiMap h={hashira} course={c.slug} toi={Object.fromEntries(c.units.map((u) => [u.slug, toiOf(u)]))} />}
         {!hashira && c.units.length > 0 && (
           <UnitPath
             course={c.slug}
@@ -125,8 +126,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                 units: c.units.filter((u) => u.term === t).map((u) => ({
                   slug: u.slug,
                   no: u.no,
-                  title: u.title,
-                  label: plain(u.title),
+                  title: toiOf(u),
+                  label: plain(toiOf(u)),
                   photo: unitPhoto(c.slug, u),
                   tags: [
                     ...(u.practice.length > 0 ? [`${u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} ${u.practice.length}もん`] : []),

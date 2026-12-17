@@ -178,6 +178,7 @@ const units: Unit[] = [
     slug: "kanshou-4",
     no: 6,
     title: "名画を よく 見よう",
+    toi: "名画の 中に、何が 見える?",
     term: 3,
     hours: 4,
     cs: ["Z5", "ZK1", "ZK2"],

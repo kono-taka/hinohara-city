@@ -14,7 +14,8 @@ const units: Unit[] = [
   {
     slug: "jiyuu-sekinin-6",
     no: 1,
-    title: "その 投こう、だいじょうぶ?",
+    title: "自由と せきにん",
+    toi: "その 投こう、だいじょうぶ?",
     term: 1,
     hours: 3,
     cs: ["A1"],
@@ -69,6 +70,7 @@ const units: Unit[] = [
     slug: "shinri",
     no: 2,
     title: "なぜを 追いかける",
+    toi: "「なぜ?」を 追いかけると、何が 見える?",
     term: 1,
     hours: 3,
     cs: ["A6", "A5"],
@@ -120,7 +122,8 @@ const units: Unit[] = [
   {
     slug: "kansha-6",
     no: 3,
-    title: "見えない ありがとう",
+    title: "かんしゃ",
+    toi: "毎日の くらしを、だれが ささえて いる?",
     term: 1,
     hours: 3,
     cs: ["B2"],
@@ -172,7 +175,8 @@ const units: Unit[] = [
   {
     slug: "reigi-6",
     no: 4,
-    title: "心を こめた あいさつ",
+    title: "れいぎ",
+    toi: "心を こめた あいさつって、何が ちがう?",
     term: 2,
     hours: 3,
     cs: ["B3"],
@@ -224,7 +228,8 @@ const units: Unit[] = [
   {
     slug: "yuujou-6",
     no: 5,
-    title: "本当の 友だち",
+    title: "友じょう",
+    toi: "友だちだから 言える ことって?",
     term: 2,
     hours: 3,
     cs: ["B4"],
@@ -277,7 +282,8 @@ const units: Unit[] = [
   {
     slug: "kousei-6",
     no: 6,
-    title: "うわさと 思いこみ",
+    title: "公正",
+    toi: "うわさを 聞いたら、どう する?",
     term: 2,
     hours: 3,
     cs: ["C2"],
@@ -330,7 +336,8 @@ const units: Unit[] = [
   {
     slug: "kazokuai-6",
     no: 7,
-    title: "家族の ために できること",
+    title: "家族",
+    toi: "家族の ために、自分に できる ことは?",
     term: 2,
     hours: 3,
     cs: ["C4"],
@@ -383,7 +390,8 @@ const units: Unit[] = [
   {
     slug: "shizen-6",
     no: 8,
-    title: "自然と ともに",
+    title: "自然",
+    toi: "人の くらしは、自然と どう つながって いる?",
     term: 3,
     hours: 3,
     cs: ["D2"],
@@ -435,7 +443,8 @@ const units: Unit[] = [
   {
     slug: "ikei",
     no: 9,
-    title: "言葉に ならない 感動",
+    title: "かんどう",
+    toi: "言葉に ならない 感動って、どんな もの?",
     term: 3,
     hours: 3,
     cs: ["D3"],
@@ -489,7 +498,8 @@ const units: Unit[] = [
   {
     slug: "sotsugyou-doutoku",
     no: 10,
-    title: "12年後の 自分へ",
+    title: "未来の 自分",
+    toi: "12年後の 自分に、何を つたえる?",
     term: 3,
     hours: 3,
     cs: ["D4", "A5", "C5"],

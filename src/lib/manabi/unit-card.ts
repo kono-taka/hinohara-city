@@ -5,6 +5,7 @@
  *   →「まち」と「なかまカード(かくの だんかい)」を やめて、これに した。
  * もらった かどうかは 進みぐあい(progress.ts)の done だけで きまる。べつの きろくは もたない。
  */
+import { toiOf } from "@/lib/manabi/toi";
 import type { CharacterId } from "@/lib/hinopon/art";
 import { bamenOf } from "./bamen";
 import { gradeCourses, type Grade } from "./grades";
@@ -33,7 +34,7 @@ export function unitPhoto(course: string, u: Unit): string | undefined {
 
 export function unitCard(course: string, subj: string, u: Unit): UnitCardData {
   const w = u.wake ?? WAKES[`${course}/${u.slug}`];
-  return { id: `${course}/${u.slug}`, href: `/manabi/${course}/${u.slug}`, no: u.no, title: u.title, subj, photo: unitPhoto(course, u), who: w?.who ?? "harasensei", line: w?.wow };
+  return { id: `${course}/${u.slug}`, href: `/manabi/${course}/${u.slug}`, no: u.no, title: toiOf(u), subj, photo: unitPhoto(course, u), who: w?.who ?? "harasensei", line: w?.wow };
 }
 
 export type CardShelf = { key: string; name: string; cards: UnitCardData[] };

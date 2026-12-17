@@ -14,7 +14,8 @@ const units: Unit[] = [
   {
     slug: "jiyuu-sekinin",
     no: 1,
-    title: "自分で 決めた こと",
+    title: "自分で 決める",
+    toi: "自分で 決めるって、どういう こと?",
     term: 1,
     hours: 3,
     cs: ["A1", "A3"],
@@ -70,7 +71,8 @@ const units: Unit[] = [
   {
     slug: "kansha-4",
     no: 2,
-    title: "ありがとうを とどけよう",
+    title: "かんしゃ",
+    toi: "今の くらしは、だれが つくって きた?",
     term: 1,
     hours: 3,
     cs: ["B2"],
@@ -124,7 +126,8 @@ const units: Unit[] = [
   {
     slug: "reigi",
     no: 3,
-    title: "あいさつの ちから",
+    title: "れいぎ",
+    toi: "あいさつや 言葉づかいは、なぜ 場面で かわる?",
     term: 1,
     hours: 3,
     cs: ["B3"],
@@ -174,7 +177,8 @@ const units: Unit[] = [
   {
     slug: "yuujou-4",
     no: 4,
-    title: "本当の 友だち",
+    title: "友じょう",
+    toi: "本当の 友だちって、どんな 人?",
     term: 2,
     hours: 3,
     cs: ["B4", "A1"],
@@ -229,7 +233,8 @@ const units: Unit[] = [
   {
     slug: "kousei",
     no: 5,
-    title: "だれに 対しても",
+    title: "公せい",
+    toi: "なかまはずれは、どうして 起きる?",
     term: 2,
     hours: 3,
     cs: ["C2", "B5"],
@@ -279,7 +284,8 @@ const units: Unit[] = [
   {
     slug: "kinrou",
     no: 6,
-    title: "みんなの ための しごと",
+    title: "はたらく こと",
+    toi: "当番や 係の しごとは、なぜ ある?",
     term: 2,
     hours: 3,
     cs: ["C3", "C5"],
@@ -329,7 +335,8 @@ const units: Unit[] = [
   {
     slug: "shizen-aigo",
     no: 7,
-    title: "うみを まもる",
+    title: "自ぜん",
+    toi: "海の ごみは、どこから 来る?",
     term: 3,
     hours: 3,
     cs: ["D2", "C3"],
@@ -384,7 +391,8 @@ const units: Unit[] = [
   {
     slug: "kandou",
     no: 8,
-    title: "心が ふるえる とき",
+    title: "かんどう",
+    toi: "心が ふるえるのは、どんな とき?",
     term: 3,
     hours: 3,
     cs: ["D3"],
@@ -435,7 +443,8 @@ const units: Unit[] = [
   {
     slug: "kojinsa",
     no: 9,
-    title: "ちがいを みとめる",
+    title: "一人一人の ちがい",
+    toi: "とくいと 苦手は、なぜ 人に よって ちがう?",
     term: 3,
     hours: 3,
     cs: ["A4", "B5"],
@@ -486,7 +495,8 @@ const units: Unit[] = [
   {
     slug: "inochi-4",
     no: 10,
-    title: "かけがえの ない いのち",
+    title: "いのち",
+    toi: "いのちが 一つしか ないって、どういう こと?",
     term: 3,
     hours: 3,
     cs: ["D1"],
