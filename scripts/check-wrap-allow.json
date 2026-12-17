@@ -20,6 +20,12 @@
    "path": "/manabi/sansu5/sei-takakkei",
    "kind": "語の途中",
    "text": "…かける。正六角|形なら360…"
+  },
+  {
+   "path": "/manabi/chizucho",
+   "kind": "文節の印なし",
+   "text": "形: Natural Earth | 国",
+   "why": "MapLibre の 出典表示(地図ライブラリの 部品。子ども向けの 文では ない)"
   }
  ]
 }
