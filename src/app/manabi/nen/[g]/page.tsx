@@ -1,5 +1,4 @@
-import { toiOf } from "@/lib/manabi/toi";
-import { Kyou, Resume, SubjBar } from "@/components/manabi/Marks";
+import { Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import SubjFace from "@/components/manabi/SubjFace";
@@ -41,17 +40,6 @@ export default async function GradePage({ params }: { params: Params }) {
   const open = gradeCourses(g);
   // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
   const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
-  // きょうの 1つ: さんすう と こくご を かわりばんこに
-  const pickOf = (key: string) => open.find((c) => c.key === key);
-  const sa = pickOf("sansu"), ko = pickOf("kokugo");
-  const kyou: { id: string; href: string; label: string; subj: string }[] = [];
-  for (let i = 0; i < Math.max(sa?.units.length ?? 0, ko?.units.length ?? 0); i++) {
-    for (const [c, subj] of [[sa, g <= 2 ? "さんすう" : "算数{さんすう}"], [ko, g <= 2 ? "こくご" : "国語{こくご}"]] as const) {
-      const u = c?.units[i];
-      if (c && u) kyou.push({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, label: toiOf(u), subj });
-    }
-  }
-
   const wordsBlock = (
     <>
         <h2 className="mx-sec-title mx-reveal">もじと ことば</h2>
@@ -94,7 +82,7 @@ export default async function GradePage({ params }: { params: Params }) {
 
       <div className="mx-wrap">
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
-        <Kyou items={kyou} under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
+        {/* 「きょうの 1つ」は やめた(たか 12/17「あまり使われない」)。学んだ きろくが ある ときだけ「つづきから」 */}
         {open.length < 3 && wordsBlock}
         <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうか", g))}</h2>
         <div className="mx-grid subjects">
