@@ -62,7 +62,7 @@ function TaishouSen({ caption }: { caption?: string }) {
         <circle cx={230} cy={136} r={5.5} fill={BLUE} />
       </g>
       <T x={170} y={234}>かさなる てんを むすぶと</T>
-      <T x={170} y={260}>じくと ちょくかくに なる</T>
+      <T x={170} y={260}>じくと ちょっかくに なる</T>
     </Pict>
   );
 }
