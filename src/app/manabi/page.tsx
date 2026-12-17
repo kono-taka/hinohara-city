@@ -41,12 +41,13 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
 
 /*
  * いちばん上の ことば(たか 12/17「はらっぱ=無料・開かれている・明るく安心。どこでも ひらける ではない」「ためしの はん は謎」)。
+ * トップは 全学年 共通なので、ひらがなだけに しない(漢字+ふりがな。たか「6年生からしたら子ども扱い」)。
  * 試作: ?an=1〜3 で 3つの 案を 見くらべる。きまったら 1つに する。
  */
 const AN: { h: [string, string]; lead: string }[] = [
-  { h: ["みんなの はらっぱで", "まなぼう。"], lead: "日野原市{ひのはらし}が ひらいて いる、だれでも はいれる きょうかしょ。さわって ためして、「なぜ?」を かんがえよう。" },
-  { h: ["いつでも あいてる、", "まなびの はらっぱ。"], lead: "1年生{ねんせい}から 6年生{ねんせい}の きょうかしょが ぜんぶ。だれでも、すきな ときに はいって いいよ。" },
-  { h: ["ひろくて あかるい、", "まなびの はらっぱ。"], lead: "日野原市{ひのはらし}が みんなに ひらいて いる きょうかしょ。あんしんして、じぶんの ペースで あそびながら まなべるよ。" },
+  { h: ["みんなの はらっぱで", "学{まな}ぼう。"], lead: "日野原市{ひのはらし}が 開{ひら}いて いる、だれでも 入{はい}れる 教科書{きょうかしょ}。さわって 試{ため}して、「なぜ?」を 考{かんが}えよう。" },
+  { h: ["いつでも 開{あ}いてる、", "まなびの はらっぱ。"], lead: "1年生{ねんせい}から 6年生{ねんせい}の 教科書{きょうかしょ}が 全部{ぜんぶ}。だれでも、好{す}きな ときに 入{はい}って いいよ。" },
+  { h: ["広{ひろ}くて 明{あか}るい、", "まなびの はらっぱ。"], lead: "日野原市{ひのはらし}が みんなに 開{ひら}いて いる 教科書{きょうかしょ}。安心{あんしん}して、自分{じぶん}の ペースで 学{まな}べるよ。" },
 ];
 
 export default async function ManabiHome({ searchParams }: { searchParams: Promise<{ an?: string }> }) {
@@ -59,11 +60,11 @@ export default async function ManabiHome({ searchParams }: { searchParams: Promi
         <div className="mx-wrap">
           <div>
             <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>
-              <span>{an.h[0]}</span>
+              <span>{bun(an.h[0])}</span>
               <br />
-              <span>{an.h[1]}</span>
+              <span>{bun(an.h[1])}</span>
             </h1>
-            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい?</p>
+            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>{bun("何年生{なんねんせい}?")}</p>
             <GradePicker />
             <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
