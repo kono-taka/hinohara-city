@@ -183,9 +183,10 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "きみから 見て 右・左",
         body: [
-          { t: "say", who: "harasensei", text: "むかいあうと、右{みぎ}と 左{ひだり}が ぎゃくに なるよ。" },
-          { t: "diagram", d: { k: "e", id: "s1-nanbanme-mukai" }, caption: "きみの 右手{みぎて}と、いぬの 右手{みぎて}は ぎゃくがわ" },
-          { t: "say", who: "harasensei", text: "だから ここでは、いつも「きみから 見{み}て」で きくよ。" },
+          { t: "say", who: "harasensei", text: "まず、きみの 右手{みぎて}を あげて みよう。" },
+          { t: "say", who: "harasensei", text: "つぎは、ともだちや おうちの 人{ひと}と かおを 見{み}あって、ふたりで 右手{みぎて}を あげて みよう。" },
+          { t: "diagram", d: { k: "e", id: "s1-nanbanme-mukai" }, caption: "ともだちの 右手{みぎて}は、きみから 見{み}ると 左{ひだり}がわ" },
+          { t: "say", who: "harasensei", text: "むかいあうと、あいての 右手{みぎて}は、きみの 左{ひだり}がわに 見{み}えるよ。だから ここでは、いつも「きみから 見{み}て」で きくよ。" },
           { t: "fig", fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"], mark: [0] }, caption: "きみから 見{み}て 一番{いちばん} 左{ひだり}は いぬ" },
         ],
         check: ch("きみから 見{み}て、一番{いちばん} 右{みぎ}に いる どうぶつを タッチしよう", "パンダ", ["パンダ", "いぬ", "うさぎ"], { fig: { k: "row", items: ["dog", "cat", "rabbit", "bear", "panda"] }, hint: "きみの 右手{みぎて}の ほうだよ。" }),
