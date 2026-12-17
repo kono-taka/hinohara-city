@@ -352,3 +352,6 @@
 /* トップの 書き出し: 大人むけの 事実は 1行で しずかに(言いすぎない) */
 :root .mx .gr-home-facts { margin: 18px 0 0; font-size: 14px; line-height: 1.7; color: var(--ac-deep); font-weight: 700; }
 :root .mx .mx-home-hero .gr-ask { font-size: 16px; font-weight: 700; margin: 22px 0 10px; }
+
+/* ふりがなを 漢字に 近づける(たか 12/17「漢字とルビの距離が遠い」、iPhone)。Safari は rt の 行の 高さぶん 上に はなれるので 1 に。Chrome は もとから 近く、変わらない */
+:root .mx ruby rt { line-height: 1; }
