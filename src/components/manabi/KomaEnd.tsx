@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { markKoma, setLast, useShowAll } from "@/lib/manabi/progress";
 import Burst from "./Burst";
+import { bun } from "./bun";
+import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { CheerAnim } from "./Cheer";
 
 /*
@@ -15,7 +17,7 @@ import { CheerAnim } from "./Cheer";
  * - 行き先は「みちに もどる」1つ(ほかの 入口は 出さない。1本道)
  * ゴールの こま(さいご)は UnitEnd。
  */
-export default function KomaEnd({ id, k, n, path, label, toc, title }: { /** 単元の 題(ふりがな つき) */ title: ReactNode; id: string; /** この こま(0はじまり) */ k: number; /** こまの かず */ n: number; /** この こまの パス(?k= つき。つづきからに つかう) */ path: string; label: string; toc: string }) {
+export default function KomaEnd({ id, k, n, path, label, toc, title, next, grade = 0 }: { /** つぎの こまの 名前(ふりがなの 書き方) */ next?: string; /** 学年(ことばを 学年の 漢字に) */ grade?: number; /** 単元の 題(ふりがな つき) */ title: ReactNode; id: string; /** この こま(0はじまり) */ k: number; /** こまの かず */ n: number; /** この こまの パス(?k= つき。つづきからに つかう) */ path: string; label: string; toc: string }) {
   const all = useShowAll();
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -41,7 +43,7 @@ export default function KomaEnd({ id, k, n, path, label, toc, title }: { /** 単
         <div>
           <h2>できた!</h2>
           <p className="mn-koma-t">{title}</p>
-          <p>{left === 1 ? "あと 1つで この たんげんの ゴール。" : `あと ${left}つで この たんげんの ゴール。`}</p>
+          <p>{bun(gkBtn(`あと ${left}つで この たんげんの ゴール。`, grade))}</p>
         </div>
       </div>
       <ol className="mn-koma-dots" aria-label={`${n}つの うち ${k + 1}つ できた`}>
@@ -50,7 +52,8 @@ export default function KomaEnd({ id, k, n, path, label, toc, title }: { /** 単
         ))}
       </ol>
       <Link className="mx-btn mn-end-next" href={toc}>
-        <small>{`つぎは ${MICHI_NAME}から`}</small>
+        {/* 12/17 たか「つぎは こみちから って よく わかんない」→ つぎに やる こまの 名前を 出す */}
+        {next && <small>{bun(gkBtn("つぎは", grade))}「{bun(next)}」</small>}
         <span className="t">{MICHI_NAME}に もどる</span>
       </Link>
     </section>

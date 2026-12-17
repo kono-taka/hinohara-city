@@ -4,6 +4,7 @@ import { bun, plain } from "./bun";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exercise } from "@/lib/manabi/types";
 import { markStep, useProgress, useShowAll } from "@/lib/manabi/progress";
+import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { StepChecks } from "./Practice";
 import { useFlow } from "./UnitFlow";
 import { StepPartCtx } from "./stepPart";
@@ -210,7 +211,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
             go(cur + 1);
           }}>
             {/* 押すと どう なるかを 文字で: もんだいが のこって いて、いまのが できたら「つぎの もんだい」 */}
-            {inChecks && chkReady ? "つぎの もんだい" : last && !more && !flow.inFlow ? after : "つぎへ"}
+            {bun(gkBtn(inChecks && chkReady ? "つぎの もんだい" : last && !more && !flow.inFlow ? after : "つぎへ", flow.g))}
             <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
