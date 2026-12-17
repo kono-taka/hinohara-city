@@ -1,0 +1,170 @@
+/*
+ * まなびの 地図帳(/manabi/chizucho)。
+ * Speak トーン(白い カード・うすい 影・押せる ものは 白+影 か 教科の 1色)。地図が 主役なので、画面 いっぱいに 出す。
+ * 色: 地図の 地は うすい 海と 白い 陸。ひらいた 県だけ 地方の くすんだ 色。光る 県は だいだい 1色。
+ */
+.mx .czc-main { position: relative; }
+.mx .czc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.mx .czc {
+  position: relative;
+  height: calc(100svh - 64px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #d8ebf3;
+  --czc-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 6px 18px rgba(16, 24, 40, 0.1);
+}
+.mx .czc-map { position: absolute; inset: 0; }
+.mx .czc-map:focus-visible { outline: 3px solid var(--mx-pop); outline-offset: -3px; }
+.mx .czc-broken { position: absolute; inset: 40% 24px auto; text-align: center; color: var(--mx-ink-2); }
+
+/* ---------- 地名の ふだ ---------- */
+.mx .czc-tag {
+  all: unset;
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  display: grid;
+  justify-items: center;
+  line-height: 1.05;
+  cursor: pointer;
+  pointer-events: auto;
+  color: #2b3245;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 6px rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+.mx .czc-tag b { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.mx .czc-tag small { font-size: 9px; font-weight: 700; color: #5b6478; letter-spacing: 0.04em; order: -1; }
+.mx .czc-tag.off { visibility: hidden; pointer-events: none; }
+.mx .czc-tag.hi b { color: #b4520f; }
+.mx .czc-tag.sel { z-index: 2; }
+.mx .czc-tag.sel b { font-size: 15px; color: #1e2246; }
+
+/* ---------- 上: さがす・問い ---------- */
+.mx .czc-top { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 5; display: grid; gap: 10px; pointer-events: none; }
+.mx .czc-top > * { pointer-events: auto; }
+.mx .czc-bar { position: relative; display: flex; gap: 8px; max-width: 420px; }
+.mx .czc-back {
+  flex: none; width: 48px; height: 48px; border-radius: 24px; background: #fff; box-shadow: var(--czc-shadow);
+  display: grid; place-items: center; color: var(--mx-ink);
+}
+.mx .czc-search {
+  flex: 1; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px 0 16px;
+  background: #fff; border-radius: 24px; box-shadow: var(--czc-shadow); color: #6b7280;
+}
+.mx .czc-search input { all: unset; flex: 1; min-width: 0; font-size: 16px; color: var(--mx-ink); font-family: inherit; }
+.mx .czc-search input::placeholder { color: #8b93a3; }
+.mx .czc-x { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; color: #6b7280; }
+.mx .czc-x:hover { background: #f3f4f6; }
+.mx .czc-hits {
+  position: absolute; top: 56px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none;
+  background: #fff; border-radius: 18px; box-shadow: var(--czc-shadow);
+}
+.mx .czc-hits button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px; font-size: 16px; font-weight: 700; color: var(--mx-ink);
+}
+.mx .czc-hits button:hover, .mx .czc-hits button:focus-visible { background: #f3f4f6; }
+.mx .czc-hits small { margin-left: auto; font-size: 12px; color: var(--mx-ink-2); font-weight: 500; }
+.mx .czc-hits i, .mx .czc-nb i, .mx .czc-chihou i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.mx .czc-hits .none { padding: 10px 12px; color: var(--mx-ink-2); font-size: 14px; }
+
+.mx .czc-tois { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 2px 12px 8px; }
+.mx .czc-tois::-webkit-scrollbar { display: none; }
+.mx .czc-tois button {
+  all: unset; flex: none; cursor: pointer; padding: 9px 14px; border-radius: 20px; background: #fff; box-shadow: var(--czc-shadow);
+  font-size: 14px; font-weight: 700; color: var(--mx-ink); white-space: nowrap; transition: transform 0.2s var(--mx-ease-spring, ease), background 0.2s;
+}
+.mx .czc-tois button:active { transform: scale(0.96); }
+.mx .czc-tois button[aria-pressed="true"] { background: #f08a3c; color: #fff; }
+.mx .czc-tois button[aria-pressed="true"] rt { color: #fff; }
+
+/* ---------- 右: 大きく・小さく ---------- */
+.mx .czc-zoom {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%); z-index: 4;
+  display: grid; background: #fff; border-radius: 16px; box-shadow: var(--czc-shadow); overflow: hidden;
+}
+.mx .czc-zoom button { all: unset; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; color: var(--mx-ink); }
+.mx .czc-zoom button + button { border-top: 1px solid #eef0f3; }
+.mx .czc-zoom button:hover { background: #f6f7f9; }
+.mx .czc[data-sheet] .czc-zoom { top: 30%; }
+/* スマホで カードが 出て いる ときは、問いの ボタンを しまって 地図を 広く */
+@media (max-width: 899px) {
+  .mx .czc[data-sheet] .czc-tois { display: none; }
+}
+
+/* ---------- 下: ひらいた 数・ぬりかた ---------- */
+.mx .czc-foot { position: absolute; left: 12px; right: 12px; bottom: 16px; z-index: 4; display: flex; gap: 10px; align-items: flex-end; justify-content: space-between; pointer-events: none; }
+.mx .czc-foot > * { pointer-events: auto; }
+.mx .czc-count {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 12px; padding: 12px 16px; min-width: 210px;
+  background: #fff; border-radius: 18px; box-shadow: var(--czc-shadow);
+}
+.mx .czc-count b { font-size: 26px; font-weight: 700; color: var(--mx-ink); font-variant-numeric: tabular-nums; }
+.mx .czc-count small { font-size: 13px; color: var(--mx-ink-2); font-weight: 700; }
+.mx .czc-count span { font-size: 13px; color: var(--mx-ink-2); font-weight: 700; line-height: 1.5; }
+.mx .czc-count i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--mx-pop) var(--p), #eef0f3 var(--p)); }
+.mx .czc-mode {
+  all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px;
+  background: #fff; box-shadow: var(--czc-shadow); font-size: 14px; font-weight: 700; color: var(--mx-ink);
+}
+.mx .czc-mode i { width: 40px; height: 24px; border-radius: 12px; background: #d6dae1; position: relative; transition: background 0.2s; }
+.mx .czc-mode i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.25s var(--mx-ease-spring, ease); }
+.mx .czc-mode[aria-checked="true"] i { background: var(--mx-pop); }
+.mx .czc-mode[aria-checked="true"] i::after { transform: translateX(16px); }
+
+/* ---------- 県・問いの カード ---------- */
+.mx .czc-sheet {
+  position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; max-height: 46%; overflow-y: auto; overscroll-behavior: contain;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); background: #fff; border-radius: 24px 24px 0 0;
+  box-shadow: 0 -4px 24px rgba(16, 24, 40, 0.14);
+  animation: czc-up 0.38s var(--mx-ease-spring, cubic-bezier(0.2, 0.9, 0.3, 1.2));
+}
+.mx .czc-sheet::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #e3e6ea; }
+@keyframes czc-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mx .czc-sheet { animation: none; } }
+.mx .czc-close { all: unset; cursor: pointer; position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 20px; background: #f3f4f6; display: grid; place-items: center; color: var(--mx-ink); }
+.mx .czc-chihou { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .czc-sheet h2 { margin: 4px 56px 12px 0; font-size: 28px; line-height: 1.4; color: var(--mx-ink); }
+.mx .czc-sheet h2.czc-q { font-size: 20px; margin-top: 8px; }
+.mx .czc-sheet dl { margin: 0; display: grid; gap: 12px; }
+.mx .czc-sheet dl > div { display: grid; gap: 2px; }
+.mx .czc-sheet dt { font-size: 12px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .czc-sheet dd { margin: 0; font-size: 16px; line-height: 1.7; color: var(--mx-ink); }
+.mx .czc-sheet h3 { margin: 18px 0 8px; font-size: 12px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .czc-note { margin: 0 0 14px; font-size: 15px; line-height: 1.8; color: var(--mx-ink); }
+.mx .czc-toku { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mx .czc-toku li { padding: 8px 12px; border-radius: 12px; background: #f6f5f1; font-size: 15px; font-weight: 700; color: var(--mx-ink); line-height: 1.6; }
+.mx .czc-nb { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mx .czc-nb button {
+  all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 22px;
+  background: #fff; box-shadow: 0 0 0 1.5px #e5e7eb, 0 2px 0 #e5e7eb; font-size: 15px; font-weight: 700; color: var(--mx-ink);
+  transition: transform 0.2s var(--mx-ease-spring, ease);
+}
+.mx .czc-nb button:active { transform: translateY(2px); box-shadow: 0 0 0 1.5px #e5e7eb; }
+
+/* 地図が 出せない とき */
+.mx .czc-list:not(.czc-sr) { position: absolute; inset: auto 12px 12px; z-index: 5; max-height: 40%; overflow: auto; background: #fff; border-radius: 18px; padding: 12px; }
+.mx .czc-list ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mx .czc-list button { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 10px; background: #f3f4f6; font-size: 14px; }
+
+/* MapLibre の 出典 */
+.mx .czc .maplibregl-ctrl-attrib { font-size: 11px; }
+.mx .czc .maplibregl-ctrl-bottom-right { bottom: 0; }
+.mx .czc[data-sheet] .maplibregl-ctrl-bottom-right { display: none; }
+
+/* ---------- 大きい 画面: カードは 左に ---------- */
+@media (min-width: 900px) {
+  .mx .czc-top { left: 20px; top: 20px; right: 80px; }
+  .mx .czc-tois { margin: 0; padding: 2px 0 8px; flex-wrap: wrap; max-width: 760px; }
+  .mx .czc[data-sheet] .czc-top { left: 420px; }
+  .mx .czc-sheet {
+    left: 20px; right: auto; top: 20px; bottom: auto; width: 380px; max-height: calc(100% - 40px); border-radius: 24px; box-shadow: var(--czc-shadow);
+    animation-name: czc-in;
+  }
+  .mx .czc-sheet::before { display: none; }
+  .mx .czc[data-sheet] .czc-zoom { top: 50%; }
+  .mx .czc-foot { left: 20px; right: 20px; bottom: 24px; justify-content: flex-start; }
+  @keyframes czc-in { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+}

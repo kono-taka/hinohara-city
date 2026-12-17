@@ -259,6 +259,7 @@ const manabiPages: PageDef[] = [
   ...GRADES.map((g) => m(`/manabi/drill/${g}`, 0.6)),
   ...BAMEN.map((b) => m(`/manabi/bamen/${b.slug}`, 0.6)),
   m("/manabi/zukan", 0.6),
+  m("/manabi/chizucho", 0.6),
   m("/manabi/eigo", 0.7),
   ...EIGO.map((x) => m(`/manabi/eigo/${x.slug}`, 0.6)),
 ];
