@@ -649,7 +649,7 @@ export const joho: Course = {
   slug: "joho",
   key: "joho",
   extra: true,
-  lead: "けんさくで ほしいページを見{み}つけ、本当{ほんとう}か確{たし}かめる。じょうほうとのつきあい方{かた}を、1つずつ。",
+  lead: "けんさくのしかたから、本当{ほんとう}か確{たし}かめるまで。",
   csTitle: "3つの力じょうほう",
   grade: 3,
   subject: "じょうほうの力",
