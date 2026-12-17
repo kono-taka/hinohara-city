@@ -55,6 +55,7 @@
 :root .mx .mx-s-gaikoku { --mx-tint: #6993ad; --mx-tint-soft: #e3edf3; }
 :root .mx .mx-s-katei { --mx-tint: #c08a6f; --mx-tint-soft: #f4eae4; }
 :root .mx .mx-s-okane { --mx-tint: #b39a5a; --mx-tint-soft: #f2eddf; }
+:root .mx .mx-s-joho { --mx-tint: #7a78b8; --mx-tint-soft: #ececf6; }
 
 /* ── ヘッダー: 紙と 同じ 色に、細い 線 1本 ── */
 :root .mx .mx-header { background: rgba(247, 245, 240, 0.9); border-bottom: 1px solid var(--nt-rule); }
@@ -381,6 +382,7 @@
 :root .mx .mx-s-gaikoku { --mx-pop: #3b8fe8; }
 :root .mx .mx-s-katei { --mx-pop: #f2803a; }
 :root .mx .mx-s-okane { --mx-pop: #e0a400; }
+:root .mx .mx-s-joho { --mx-pop: #6464e0; }
 :root .mx main[class*="mx-s-"] {
   --ac: var(--mx-pop);
   --ac-deep: color-mix(in oklab, var(--mx-pop) 78%, #10141f);

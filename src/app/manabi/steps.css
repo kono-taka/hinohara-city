@@ -399,3 +399,22 @@
 .mx .pl-otoku { width: 100%; max-width: 420px; font-size: 15px; }
 .mx .pl-otoku th, .mx .pl-otoku td { padding: 6px 4px; }
 .mx .pl-mawaru .pl-tag { font-size: 15px; }
+
+/* ---------- じょうほう: れんしゅうの けんさく画面(JohoPlay) ---------- */
+.mx .jh { justify-items: stretch; width: 100%; max-width: 560px; margin: 0 auto; }
+.mx .jh-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; }
+.mx .jh-box { flex: 1 1 240px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 14px; border: 2px solid var(--mx-line); border-radius: 26px; background: #fff; }
+.mx .jh-w { font-weight: 900; font-size: 17px; }
+.mx .jh-ph { color: var(--mx-ink-2); font-size: 15px; white-space: nowrap; }
+.mx .jh-go { display: inline-flex; align-items: center; gap: 4px; min-height: 52px; }
+.mx .jh .pl-say { max-width: none; }
+.mx .jh-res { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mx .jh-r { padding: 12px 14px; border: 1.5px solid var(--mx-line); border-radius: var(--mx-r-m); background: #fff; display: grid; gap: 2px; }
+.mx .jh-r.ad { background: #fffaf0; }
+.mx .jh-site { margin: 0; font-size: 14px; color: #2f7d4f; display: flex; gap: 6px; align-items: center; word-break: break-all; }
+.mx .jh-ad { font-size: 13px; padding: 1px 6px; border-radius: 4px; background: #333; color: #fff; }
+.mx .jh-t { margin: 0; padding: 0; font: inherit; font-weight: 900; font-size: 18px; color: #1a4fd6; text-align: left; background: none; border: 0; }
+.mx button.jh-t { cursor: var(--mx-cur-pointer, pointer); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.mx .jh-x { margin: 0; font-size: 16px; line-height: 1.7; }
+.mx .jh-who { margin: 0; font-size: 14px; color: var(--mx-ink-2); }
+.mx .jh-body { margin: 6px 0 0; padding: 10px 12px; background: var(--mx-sunken); border-radius: var(--mx-r-s, 8px); font-size: 16px; line-height: 1.8; }

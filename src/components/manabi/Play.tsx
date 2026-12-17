@@ -14,6 +14,7 @@ import { useStepPartDone } from "./stepPart";
 import Taishou from "./Taishou";
 import Nenshou from "./Nenshou";
 import Karada from "./Karada";
+import { KensakuPlay } from "./JohoPlay";
 import { ChokinPlay, GinkoPlay, HiyouPlay, KaimonoPlay, KoukanPlay, MawaruPlay, NedanPlay, OtokuPlay, YosanPlay } from "./OkanePlay";
 
 /*
@@ -1029,5 +1030,6 @@ export default function Play({ w }: { w: PlayW }) {
     case "mawaru": return <MawaruPlay />;
     case "yosan": return <YosanPlay total={w.total} />;
     case "otoku": return <OtokuPlay price={w.price} />;
+    case "kensaku": return <KensakuPlay words={w.words} pages={w.pages} notes={w.notes} start={w.start} />;
   }
 }
