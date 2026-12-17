@@ -128,3 +128,6 @@ export const CHIZUCHO_UNITS: Record<string, number[]> = {
   "shakai4/todoufuken": [],
   "shakai4/tokushoku": [],
 };
+
+/** 県カードの 頭の 絵(Gemini の 静物。scripts/gazou/chumon-j.mjs)。入って いる 県だけ。値は alt */
+export const KEN_E: Record<number, string> = {};

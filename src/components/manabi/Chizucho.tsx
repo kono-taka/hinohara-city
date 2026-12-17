@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Map as MlMap, LngLatBoundsLike } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { bun, plain } from "./bun";
-import { CHIHOU, KEN, KEN_BY, TOI, choName, type Ken, type Toi } from "@/lib/manabi/chizucho";
+import { CHIHOU, KEN, KEN_BY, KEN_E, TOI, choName, type Ken, type Toi } from "@/lib/manabi/chizucho";
 import { KEN_GEO } from "@/lib/manabi/chizucho-geo";
 
 /*
@@ -490,6 +491,11 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
             {bun(CHIHOU[k.chihou].name)}
           </p>
           <h2>{bun(k.name)}</h2>
+          {KEN_E[k.c] && (
+            <div className="czc-e">
+              <Image src={`/manabi/photo/chizucho-${k.c}.webp`} alt={KEN_E[k.c]} width={1200} height={896} sizes="(min-width: 900px) 340px, 92vw" quality={85} />
+            </div>
+          )}
           <dl>
             <div>
               <dt>{bun(`${choName(k)}の ある 所{ところ}`)}</dt>
