@@ -7,6 +7,7 @@ import { setCardSeen } from "@/lib/manabi/card-seen";
 import type { CardShelf } from "@/lib/manabi/unit-card";
 import UnitCard from "./UnitCard";
 import { bun } from "./bun";
+import { Dekita } from "./Marks";
 
 /** 学年の 単元カード ぜんぶ(教科ごと)。もらった ものは 写真と ひとこと、まだの ものは ぼかした 写真 */
 export default function CardBook({ grade, shelves }: { grade: number; shelves: CardShelf[] }) {
@@ -20,13 +21,14 @@ export default function CardBook({ grade, shelves }: { grade: number; shelves: C
   return (
     <>
       <p className="uc-sum" aria-live="polite">
-        <b>{got}</b>まい もらったよ(ぜんぶで {all.length}まい)
+        {/* 3年から 分数(習った ことは UI にも。たか 12/17「6年生ならひらがなじゃない方が」) */}
+        {grade >= 3 ? <Dekita got={got} all={all.length} grade={grade} word="もらった" /> : <><b>{got}</b>まい もらったよ(ぜんぶで {all.length}まい)</>}
       </p>
       {shelves.map((s) => {
         const n = s.cards.filter((c) => units[c.id]?.done).length;
         return (
           <section key={s.key} className="uc-shelf">
-            <h2>{bun(s.name)}<small>{n}まい(ぜんぶで {s.cards.length}まい)</small></h2>
+            <h2>{bun(s.name)}<small><Dekita got={n} all={s.cards.length} grade={grade} word="" unit="まい" /></small></h2>
             <div className="uc-grid">
               {s.cards.map((c) => {
                 const ok = !!units[c.id]?.done;

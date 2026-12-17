@@ -44,12 +44,17 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
  * ひらけた は ひらがな(開けた=いつでも入れる と 拓けた=見晴らしがよく明るい の 両方に 読める)。
  * トップは 全学年 共通なので、ひらがなだけに しない(漢字+ふりがな。たか「6年生からしたら子ども扱い」)。
  */
-const an = {
-  h: ["いつでも ひらけた、", "まなびの はらっぱ。"],
-  lead: "1年生{ねんせい}から 6年生{ねんせい}までの 教科書{きょうかしょ}が そろって いるよ。さわって 試{ため}して、「なぜ?」を 考{かんが}えよう。",
-};
+const an = { h: ["いつでも ひらけた、", "まなびの はらっぱ。"] };
+/* 見出しの 下の 1文(たか 12/17「教科書が そろってる、さわって試して は微妙」)。試作: ?lead=1〜4 で 見くらべる */
+const LEAD = [
+  "学校{がっこう}で 習{なら}う ことが、ここで 全部{ぜんぶ} 学{まな}べるよ。",
+  "学校{がっこう}で 習{なら}う ことを、1年生{ねんせい}から 6年生{ねんせい}まで 全部{ぜんぶ}。自分{じぶん}の ペースで 学{まな}ぼう。",
+  "「なぜ?」から はじまる、1年生{ねんせい}から 6年生{ねんせい}までの 学{まな}び。",
+  "学校{がっこう}で 習{なら}う ことを、1人{ひとり}でも、何度{なんど}でも。",
+];
 
-export default function ManabiHome() {
+export default async function ManabiHome({ searchParams }: { searchParams: Promise<{ lead?: string }> }) {
+  const lead = LEAD[Math.min(Math.max(Number((await searchParams).lead) || 1, 1), LEAD.length) - 1];
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(siteLd()) }} />
@@ -65,7 +70,7 @@ export default function ManabiHome() {
             <GradePicker />
             <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
-              {bun(an.lead)}
+              {bun(lead)}
             </p>
             <p className="gr-home-facts mx-in" style={{ ["--i" as string]: 4 }}>学習指導要領にそった小学1〜6年の全教科を、無料・広告なし・登録なしで。</p>
             <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>

@@ -355,3 +355,4 @@
 
 /* ふりがなを 漢字に 近づける(たか 12/17「漢字とルビの距離が遠い」、iPhone)。Safari は rt の 行の 高さぶん 上に はなれるので 1 に。Chrome は もとから 近く、変わらない */
 :root .mx ruby rt { line-height: 1; }
+:root .mx .uc.lock .uc-foot { color: #a9a69c; }

@@ -26,7 +26,13 @@ export default function UnitCard({ card, got, isNew = false, subjName }: { card:
       </div>
       <div className="uc-t">{bun(card.title)}</div>
       <div className="uc-foot">
-        <span>{got ? subjName && bun(subjName) : "ゴールで もらえる"}</span>
+        {/* まだの カードに「ゴールで もらえる」と 毎まい 書かない。かぎの しるしだけ(たか 12/17「見ればわかる、アイコン化」) */}
+        {got ? <span>{subjName && bun(subjName)}</span> : (
+          <svg className="uc-lock" viewBox="0 0 24 24" width={20} height={20} aria-hidden="true">
+            <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" />
+            <path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        )}
         {got && <CharacterIcon id={card.who} face="happy" size={28} label="" />}
       </div>
       <span className="mx-sr">{got ? "(もらった)" : "(まだ)"}</span>

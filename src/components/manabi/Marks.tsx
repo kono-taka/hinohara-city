@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useProgress } from "@/lib/manabi/progress";
 import { bun } from "./bun";
+import { gk } from "@/lib/manabi/gakunen-ji";
 
 /*
  * もくじ・トップに 出す、すすみぐあいの しるし(端末の 中の きろくから)。
@@ -44,12 +45,12 @@ export function Kyou({ items, under }: { items: { id: string; href: string; labe
  * 「どれだけ できたか」の 言い方。習った ことは UI でも つかう(2026-12-17 たか「分数を習ってからは 3分の1 のように。大きくなった感」)。
  * 1・2年(と 学年で 分けない 教科)は「2こ できた(ぜんぶで 20こ)」、分数を 習う 3年から は 分数で「2/20 できた」。
  */
-export function Dekita({ got, all, grade = 0 }: { got: number; all: number; grade?: number }) {
-  if (grade < 3) return <>{got}こ できた(ぜんぶで {all}こ)</>;
+export function Dekita({ got, all, grade = 0, word = "できた", unit = "こ" }: { got: number; all: number; grade?: number; /** 分数の あとの ことば(なしは "") */ word?: string; /** 1・2年の かずの 単位 */ unit?: string }) {
+  if (grade < 3) return <>{got}{unit}{word ? ` ${word}` : ""}(ぜんぶで {all}{unit})</>;
   return (
-    <span className="mx-dekita" aria-label={`${all}ぶんの ${got} できた`}>
+    <span className="mx-dekita" aria-label={`${all}ぶんの ${got} ${word}`}>
       <span className="mx-frac" aria-hidden="true"><span className="ue">{got}</span><span className="sita">{all}</span></span>
-      <span aria-hidden="true"> できた</span>
+      {word && <span aria-hidden="true"> {bun(gk(word, grade))}</span>}
     </span>
   );
 }
