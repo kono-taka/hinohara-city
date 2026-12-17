@@ -46,7 +46,7 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
  */
 const an = { h: ["いつでも ひらけた、", "まなびの はらっぱ。"] };
 /* 見出しの 下の 1文(たか 12/17「全部は言い過ぎ。体育・音楽は全部は教えられない。短く」) */
-const lead = "学校{がっこう}で 習{なら}う ことを、自分{じぶん}の ペースで 学{まな}ぼう。";
+const lead = "小学校{しょうがっこう}で 習{なら}う ことを、自分{じぶん}の ペースで 学{まな}ぼう。";
 
 export default function ManabiHome() {
   return (
