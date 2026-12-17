@@ -450,3 +450,8 @@
   background: linear-gradient(180deg, color-mix(in oklab, var(--mx-pop) 12%, #f3f4f6) 0, color-mix(in oklab, var(--mx-pop) 4%, #f3f4f6) 480px, rgba(243, 244, 246, 0) 1000px) no-repeat;
 }
 :root .mx .mx-header { background: rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+
+/* トップの 舞台の なかま = Gemini の 描きこみ絵(たか 12/17「上は Gemini、下の 紹介は アニメーション」)。
+ * ふわっと 浮く */
+:root .mx .mx-stage-item .mx-stage-e { display: block; width: 100%; height: auto; transform-origin: 50% 92%; animation: mx-float 6s var(--mx-ease-inout) infinite; animation-delay: calc(var(--i, 0) * -0.9s); }
+@media (prefers-reduced-motion: reduce) { :root .mx .mx-stage-item .mx-stage-e { animation: none; } }

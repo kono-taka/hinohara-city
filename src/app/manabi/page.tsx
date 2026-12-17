@@ -46,7 +46,8 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
  */
 const an = { h: ["いつでも ひらけた、", "まなびの はらっぱ。"] };
 /* 見出しの 下の 1文(たか 12/17「全部は言い過ぎ。体育・音楽は全部は教えられない。短く」) */
-const lead = "学校{がっこう}で 習{なら}う ことを、自分{じぶん}の ペースで 学{まな}ぼう。";
+// 読点で 2行に 分ける(スマホで「自分の|ペースで」と 切れないように)
+const lead = ["小学校{しょうがっこう}で 習{なら}う ことを、", "自分{じぶん}の ペースで 学{まな}ぼう。"];
 
 export default function ManabiHome() {
   return (
@@ -64,7 +65,9 @@ export default function ManabiHome() {
             <GradePicker />
             <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
-              {bun(lead)}
+              <span>{bun(lead[0])}</span>
+              <br />
+              <span>{bun(lead[1])}</span>
             </p>
             <p className="gr-home-facts mx-in" style={{ ["--i" as string]: 4 }}>学習指導要領にそった小学1〜6年の教科を、無料・広告なし・登録なしで。</p>
             <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
@@ -73,7 +76,9 @@ export default function ManabiHome() {
             <div className="mx-stage-bg" />
             {stage.map((it, i) => (
               <div key={it.name} className="mx-stage-item mx-pop-in" style={{ left: it.left, top: it.top, width: it.size, ["--i" as string]: i + 2 }}>
-                {CAST[it.name] ? <Cast id={it.name as "hinopon"} anims={CAST[it.name]} every={9} /> : <Illust name={it.name} size={160} />}
+                {NAKAMA_E.includes(it.name) ? (
+                  <Image className="mx-stage-e" src={`/manabi/nakama/${it.name}-e.webp`} alt="" width={320} height={320} quality={90} priority />
+                ) : CAST[it.name] ? <Cast id={it.name as "hinopon"} anims={CAST[it.name]} every={9} /> : <Illust name={it.name} size={160} />}
               </div>
             ))}
           </div>
@@ -87,9 +92,7 @@ export default function ManabiHome() {
           {characters.map((c, i) => (
             <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
               <span className="pic">
-                {NAKAMA_E.includes(c.icon) ? (
-                  <Image className="mx-char-e" src={`/manabi/nakama/${c.icon}-e.webp`} alt="" width={240} height={240} quality={90} />
-                ) : CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}
+                {CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}
               </span>
               <span className="kanji" aria-hidden="true">{c.kanji}</span>
               <h3>{bun(c.name.replace("先生", "先生{せんせい}"))}</h3>
