@@ -46,7 +46,8 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
  */
 const an = { h: ["いつでも ひらけた、", "まなびの はらっぱ。"] };
 /* 見出しの 下の 1文(たか 12/17「全部は言い過ぎ。体育・音楽は全部は教えられない。短く」) */
-const lead = "小学校{しょうがっこう}で 習{なら}う ことを、自分{じぶん}の ペースで 学{まな}ぼう。";
+// 読点で 2行に 分ける(スマホで「自分の|ペースで」と 切れないように)
+const lead = ["小学校{しょうがっこう}で 習{なら}う ことを、", "自分{じぶん}の ペースで 学{まな}ぼう。"];
 
 export default function ManabiHome() {
   return (
@@ -64,7 +65,9 @@ export default function ManabiHome() {
             <GradePicker />
             <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
-              {bun(lead)}
+              <span>{bun(lead[0])}</span>
+              <br />
+              <span>{bun(lead[1])}</span>
             </p>
             <p className="gr-home-facts mx-in" style={{ ["--i" as string]: 4 }}>学習指導要領にそった小学1〜6年の教科を、無料・広告なし・登録なしで。</p>
             <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
