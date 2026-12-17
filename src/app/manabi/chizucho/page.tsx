@@ -7,7 +7,7 @@ import "@/components/manabi/chizucho.css";
 
 export const metadata: Metadata = manabiMeta({
   title: "地図帳(日本の 47都道府県)",
-  description: "日本の47都道府県を、指で動かせる地図で調べる地図帳。県を押すと、県庁のある市・土地と天気・よく知られているものが出ます。おぼえるテストはなく、ひらいた県が色づいていきます。",
+  description: "日本の47都道府県を、指で動かせる地図で調べる地図帳。県を押すと、県庁のある市・土地と天気・よく知られているものが出ます。おぼえるテストはなく、問いから県をさがすこともできます。",
   path: "/manabi/chizucho",
 });
 

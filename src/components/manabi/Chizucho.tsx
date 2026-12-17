@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { Map as MlMap, LngLatBoundsLike } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { bun, plain } from "./bun";
-import { CHIHOU, KEN, KEN_BY, KEN_E, TOI, choName, type Ken, type Toi } from "@/lib/manabi/chizucho";
+import { CHIHOU, CHO_AT, KEN, KEN_BY, KEN_E, TOI, choName, type Ken, type Toi } from "@/lib/manabi/chizucho";
 import { KEN_GEO } from "@/lib/manabi/chizucho-geo";
 
 /*
@@ -16,60 +16,18 @@ import { KEN_GEO } from "@/lib/manabi/chizucho-geo";
  * - 地図は MapLibre(WebGL)。指で つまんで 大きく、なめらかに 動かせる。形は Natural Earth の 本物の 形、
  *   下じきに 国土地理院の 陰影起伏図(山の でこぼこ。字の ない タイル)を うすく かさねる。
  * - 県を 押すと 下(大きい 画面は 左)に カードが 出て、県庁の ある 市・気候・よく 知られて いる もの・となりの 県。
- * - おぼえる テストは おかない。ひらいた 県は、地方の 色で ぬられて いく(端末の 中だけ)。
+ * - おぼえる テストは おかない。ひらいた 数も 数えない(たか 12/17「開いてからがスタート。開くことが目的化しても仕方ない」)。
  * - 「問いから さがす」: みかんが たくさん とれるのは どこ? を 押すと、その 県が 光る。
  * - 地名の ふだは DOM で 出す(ふりがなを つける ため)。かさなる ふだは かくす(大きい 県を さき)。
  * - 日野原市は 架空の まちなので、この 地図には おかない。
  * 入口: ?ken=12(その 県を ひらく)・?toi=mikan・?from=shakai4/todoufuken(単元へ もどる)
  */
 
-const KEY = "manabi:chizucho:v1";
 const JAPAN: LngLatBoundsLike = [[122.9, 24.0], [146.0, 45.6]];
 const SEA = "#d8ebf3";
 const LAND_OUT = "#ece9e1";
 const BLANK = "#fbfaf6";
 const HI = "#f08a3c";
-
-// ---------- ひらいた 県(端末の 中だけ) ----------
-const subs = new Set<() => void>();
-function subscribe(cb: () => void) {
-  subs.add(cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    subs.delete(cb);
-    window.removeEventListener("storage", cb);
-  };
-}
-const readRaw = () => {
-  try {
-    return localStorage.getItem(KEY) || "{}";
-  } catch {
-    return "{}";
-  }
-};
-function useOpened() {
-  const raw = useSyncExternalStore(subscribe, readRaw, () => "{}");
-  const opened = useMemo<Record<string, true>>(() => {
-    try {
-      return JSON.parse(raw);
-    } catch {
-      return {};
-    }
-  }, [raw]);
-  const mark = useCallback((c: number) => {
-    let cur: Record<string, true> = {};
-    try {
-      cur = JSON.parse(readRaw());
-    } catch {}
-    if (cur[c]) return;
-    cur[c] = true;
-    try {
-      localStorage.setItem(KEY, JSON.stringify(cur));
-    } catch {}
-    subs.forEach((f) => f());
-  }, []);
-  return { opened, mark };
-}
 
 const noop = () => () => {};
 /** 単元から 来たとき(?from=shakai4/todoufuken) */
@@ -102,15 +60,16 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const tags = useRef<Map<number, HTMLElement>>(new Map());
+  const toisRef = useRef<HTMLDivElement>(null);
+  const choRef = useRef<{ el: HTMLElement; marker: import("maplibre-gl").Marker } | null>(null);
   const [ready, setReady] = useState(false);
   const [broken, setBroken] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
   const [toi, setToi] = useState<Toi | null>(null);
-  const [color, setColor] = useState(false);
+  // 地方の 色(はじめは ぬって おく。白地図にも できる)
+  const [color, setColor] = useState(true);
   const [q, setQ] = useState("");
   const from = useSyncExternalStore(noop, readFrom, () => null);
-  const { opened, mark } = useOpened();
-  const n = Object.keys(opened).length;
   const hits = useMemo(() => search(q), [q]);
 
   // ---------- 地図を つくる(1回だけ) ----------
@@ -215,6 +174,16 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
         tags.current.set(k.c, el);
       }
 
+      // 県庁の ある 所の ◎(えらんだ 県だけ 出す)
+      {
+        const el = document.createElement("div");
+        el.className = "czc-cho";
+        el.hidden = true;
+        el.innerHTML = "<i></i><span></span>";
+        const marker = new ml.Marker({ element: el, anchor: "left", offset: [-8, 0] }).setLngLat(CHO_AT[1]).addTo(m);
+        choRef.current = { el, marker };
+      }
+
       m.on("click", "ken", (e) => {
         const c = e.features?.[0]?.properties?.c;
         if (c) window.dispatchEvent(new CustomEvent("czc:pick", { detail: Number(c) }));
@@ -249,6 +218,7 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
       map?.remove();
       mapRef.current = null;
       tagEls.clear();
+      choRef.current = null;
     };
   }, []);
 
@@ -293,7 +263,7 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
     };
   }, [ready, layoutTags]);
 
-  // ---------- 県の ぬり(ひらいた・光る・えらんだ) ----------
+  // ---------- 県の ぬり(地方の 色・光る・えらんだ) ----------
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
@@ -301,7 +271,7 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
       map.setFeatureState(
         { source: "ken", id: k.c },
         {
-          on: color || !!opened[k.c],
+          on: color,
           col: CHIHOU[k.chihou].color,
           hi: !!toi?.ans.includes(k.c),
           dim: !!toi && !toi.ans.includes(k.c),
@@ -309,7 +279,36 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
         },
       );
     }
-  }, [ready, opened, toi, sel, color]);
+  }, [ready, toi, sel, color]);
+
+  // 問いの ボタンは よこに 続く。はじめに 1回だけ 少し 動かして、続きが あると 見せる(スマホ)
+  useEffect(() => {
+    const el = toisRef.current;
+    if (!el || !ready || el.scrollWidth <= el.clientWidth + 4) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t1 = setTimeout(() => el.scrollTo({ left: 120, behavior: "smooth" }), 900);
+    const t2 = setTimeout(() => el.scrollTo({ left: 0, behavior: "smooth" }), 1700);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [ready]);
+
+  // 県庁の ◎
+  useEffect(() => {
+    const c = choRef.current;
+    if (!c || !ready) return;
+    if (!sel) {
+      c.el.hidden = true;
+      return;
+    }
+    c.marker.setLngLat(CHO_AT[sel]);
+    c.el.querySelector("span")!.textContent = kanji(KEN_BY[sel].cho).replace(/\(.*\)$/, "");
+    // 出しなおして ぽんと 出す
+    c.el.hidden = true;
+    void c.el.offsetWidth;
+    c.el.hidden = false;
+  }, [sel, ready]);
 
   // ---------- うごき ----------
   const pad = useCallback(() => {
@@ -333,11 +332,10 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
       }
       setSel(c);
       setQ("");
-      mark(c);
       const [w, s, e, n] = KEN_GEO[c].box;
       fly([[w, s], [e, n]], 7);
     },
-    [fly, mark],
+    [fly],
   );
 
   useEffect(() => {
@@ -440,7 +438,7 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
             </ul>
           )}
         </div>
-        <div className="czc-tois" role="group" aria-label="問いから さがす">
+        <div className="czc-tois" ref={toisRef} role="group" aria-label="問いから さがす">
           {TOI.map((t) => (
             <button key={t.id} type="button" aria-pressed={toi?.id === t.id} onClick={() => ask(toi?.id === t.id ? null : t)}>
               {bun(t.chip)}
@@ -462,17 +460,9 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
         </button>
       </div>
 
-      {/* ひらいた 数と ぬりかた */}
+      {/* ぬりかた */}
       {!k && !toi && (
         <div className="czc-foot">
-          <div className="czc-count" aria-live="polite">
-            <div>
-              <b>{n}</b>
-              <small> / 47</small>
-            </div>
-            <span>{bun(n === 0 ? "県{けん}を 押{お}すと、色{いろ}が つくよ" : n === 47 ? "ぜんぶの 都道府県{とどうふけん}を ひらいたね" : "ひらいた 都道府県{とどうふけん}")}</span>
-            <i style={{ ["--p" as string]: `${(n / 47) * 100}%` }} aria-hidden="true" />
-          </div>
           <button type="button" className="czc-mode" role="switch" aria-checked={color} onClick={() => setColor(!color)}>
             {bun("地方{ちほう}の 色{いろ}")}
             <i aria-hidden="true" />
