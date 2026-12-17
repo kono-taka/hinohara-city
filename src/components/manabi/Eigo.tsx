@@ -407,7 +407,7 @@ export function Mane({ s }: { s: EigoScene }) {
       ) : null}
 
       <div className="mn-pager">
-        {k > 0 || !flow.first ? (
+        {k > 0 || flow.inFlow ? (
           <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => (k > 0 ? (hear.reset(), setK(k - 1)) : flow.back())}>もどる</button>
         ) : <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>}
         <button type="button" className={`mx-btn mn-pager-next ${tried || rec.url || (!canHear && !rec.can) ? "ready" : "wait"}`} onClick={next}>

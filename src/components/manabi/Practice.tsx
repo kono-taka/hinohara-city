@@ -427,7 +427,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
       {!all && flow.inFlow ? (
         // 単元の 1本道の 中: 「つぎへ」は 1つだけ。まえから じゅんに すすみ、さいごの 問題の つぎは つぎの ばめん
         <div className="mn-pager">
-          {cur > 0 || !flow.first ? (
+          {cur > 0 || flow.inFlow ? (
             <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => (cur > 0 ? setCur(cur - 1) : flow.back())}>
               もどる
             </button>
