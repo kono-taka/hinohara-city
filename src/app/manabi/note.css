@@ -440,3 +440,13 @@
 /* 進みの 棒: はっきりした 1色(グラデーション なし) */
 :root .mx .up-bar i, :root .mx .mx-grid.subjects .mn-subj-bar .bar i { background: var(--ac); }
 :root .mx .up-bar, :root .mx .mn-subj-bar .bar { background: #e5e7eb; }
+
+/* 4版の 地: ページ全体に ゆるやかな グラデーション(たか 12/17「ページ全体の 緩やかな グラデーションは 残して」)
+ * 上に その ページの 色(入口=ミント、教科の 中=教科の 色)が ほんのり さし、下へ ゆっくり 灰の 地に もどる */
+:root .mx {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ac) 13%, #f3f4f6) 0, color-mix(in oklab, var(--ac) 5%, #f3f4f6) 520px, #f3f4f6 1100px) no-repeat, #f3f4f6;
+}
+:root .mx main[class*="mx-s-"] {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--mx-pop) 12%, #f3f4f6) 0, color-mix(in oklab, var(--mx-pop) 4%, #f3f4f6) 480px, rgba(243, 244, 246, 0) 1000px) no-repeat;
+}
+:root .mx .mx-header { background: rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
