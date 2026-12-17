@@ -1,18 +1,14 @@
-import { toiOf } from "@/lib/manabi/toi";
-import { DoneMark, Kyou, Resume, SubjBar } from "@/components/manabi/Marks";
+import { Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
+import SubjFace from "@/components/manabi/SubjFace";
 import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
-import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses } from "@/lib/manabi/courses";
 import { EIGO } from "@/lib/manabi/eigo";
 import { HASHIRA, startHere } from "@/lib/manabi/michi";
-import Blocks from "@/components/manabi/Blocks";
-import { MONOGATARI, bamenOf } from "@/lib/manabi/bamen";
-import "@/components/manabi/bamen.css";
 import GradePicker from "@/components/manabi/GradePicker";
 import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
 
@@ -36,11 +32,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /* 教科カードの 大きさと、のせる イラスト(1年の ように 教科が そろった 学年で つかう) */
-const look: Record<string, { size: "main" | "wide" | "std"; art: IllustName[] }> = {
-  kokugo: { size: "main", art: ["book", "pencil", "notebook"] },
-  sansu: { size: "main", art: ["apple", "orange", "candy"] },
-  doutoku: { size: "wide", art: ["heart", "hands"] },
-};
 
 export default async function GradePage({ params }: { params: Params }) {
   const n = Number((await params).g);
@@ -49,20 +40,6 @@ export default async function GradePage({ params }: { params: Params }) {
   const open = gradeCourses(g);
   // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
   const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
-  const full = open.length >= 5;
-  const mono = MONOGATARI[g];
-  const scenes = bamenOf(g);
-  // きょうの 1つ: さんすう と こくご を かわりばんこに
-  const pickOf = (key: string) => open.find((c) => c.key === key);
-  const sa = pickOf("sansu"), ko = pickOf("kokugo");
-  const kyou: { id: string; href: string; label: string; subj: string }[] = [];
-  for (let i = 0; i < Math.max(sa?.units.length ?? 0, ko?.units.length ?? 0); i++) {
-    for (const [c, subj] of [[sa, g <= 2 ? "さんすう" : "算数{さんすう}"], [ko, g <= 2 ? "こくご" : "国語{こくご}"]] as const) {
-      const u = c?.units[i];
-      if (c && u) kyou.push({ id: `${c.slug}/${u.slug}`, href: `/manabi/${c.slug}/${u.slug}`, label: toiOf(u), subj });
-    }
-  }
-
   const wordsBlock = (
     <>
         <h2 className="mx-sec-title mx-reveal">もじと ことば</h2>
@@ -94,17 +71,18 @@ export default async function GradePage({ params }: { params: Params }) {
         <div className="mx-hero-shape b" />
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span><span>{bun(gk(`${g}ねんせい`, g))}</span></nav>
+          {/* 学年の えらびが 上、えらんだ 学年の 題は その 下(たか 12/17「情報の順番」) */}
+          <GradePicker current={g} compact />
           <h1 className="mx-in"><span className="n">{g}</span>{bun(gk(`${g}ねんせい`, g).replace(/^\d+/, ""))}</h1>
           {open.length === 0 && (
             <p className="mx-in" style={{ ["--i" as string]: 1, marginTop: 8 }}>{bun(gk("きょうかは じゅんびちゅう。かんじは もう まなべるよ。", g))}</p>
           )}
-          <GradePicker current={g} compact />
         </div>
       </section>
 
       <div className="mx-wrap">
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
-        <Kyou items={kyou} under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
+        {/* 「きょうの 1つ」は やめた(たか 12/17「あまり使われない」)。学んだ きろくが ある ときだけ「つづきから」 */}
         {open.length < 3 && wordsBlock}
         <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうか", g))}</h2>
         <div className="mx-grid subjects">
@@ -120,55 +98,27 @@ export default async function GradePage({ params }: { params: Params }) {
                   </span>
                 </div>
               );
-            const lk = full ? look[c.key] ?? { size: "std", art: [] } : { size: "std" as const, art: [] as IllustName[] };
             return (
-              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject ${lk.size} mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
-                <span className="icon mx-wiggle"><Illust name={`s-${c.key}` as IllustName} size={36} /></span>
+              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject std mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
+                <SubjFace k={c.key} />
                 <span>
                   <h3>{bun(gk(c.subjectKana, g))}</h3>
                   <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
-                  {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} />}
+                  {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} grade={g} />}
                 </span>
-                {lk.art.length > 0 && (
-                  <span className="mx-subject-art" aria-hidden="true">
-                    {lk.art.map((a, j) => (
-                      <span key={a} className="mx-float" style={{ ["--i" as string]: j }}><Illust name={a} size={lk.size === "main" ? 64 : 52} /></span>
-                    ))}
-                  </span>
-                )}
                 <span className="arrow" aria-hidden="true">→</span>
               </Link>
             );
           })}
         </div>
 
-        {mono && scenes.length > 0 && (
-          <section className="gr-mono mx-kids mx-reveal" id="monogatari">
-            <h2>{mono.title}</h2>
-            <Blocks blocks={mono.intro} />
-            <p className="gr-mono-lead">{bun(mono.lead)}</p>
-            <div className="bm-list">
-              {scenes.map((b) => (
-                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
-                  <span className="ic"><Illust name={b.icon} size={44} /></span>
-                  {/* ひと目で 読める ように、カードは きせつと 題だけ(問いは ばめんの ページで) */}
-                  <span>
-                    <small>{b.kisetsu}</small>
-                    <span className="t">{b.title}</span>
-                    <DoneMark id={`bamen/${b.slug}`} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
         <>
             <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうかの ほかに", g))}</h2>
             <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>
             <div className="mx-grid subjects">
               {extra.map(({ h, c, here }, i) => (
                 <Link key={h.key} href={`/manabi/${c!.slug}`} className={`mx-card mx-subject std mx-s-${c!.key} mx-in`} style={{ ["--i" as string]: i }}>
-                  <span className="icon mx-wiggle"><Illust name={`s-${c!.key}` as IllustName} size={36} /></span>
+                  <SubjFace k={c!.key} />
                   <span>
                     <h3>{bun(gk(c!.subjectKana, g))}</h3>
                     <span className="mx-chip subj" style={{ marginTop: 8 }}>{here.length > 0 ? `${g}ねんから: ${here.map((x) => x.title).join("・")}` : "どこからでも はじめられる"}</span>
@@ -177,7 +127,7 @@ export default async function GradePage({ params }: { params: Params }) {
                 </Link>
               ))}
               <Link href="/manabi/eigo" className="mx-card mx-subject std mx-s-gaikoku mx-in" style={{ ["--i" as string]: extra.length }}>
-                <span className="icon mx-wiggle"><Illust name="s-gaikoku" size={36} /></span>
+                <SubjFace k="gaikoku" />
                 <span>
                   <h3>えいごで はなそう</h3>
                   <span className="mx-chip subj" style={{ marginTop: 8 }}>{`${g}ねんから: ${EIGO.filter((x) => x.meyasu <= g).length}この ばめん`}</span>

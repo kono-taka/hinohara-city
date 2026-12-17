@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { useProgress } from "@/lib/manabi/progress";
 import { bun } from "./bun";
 import { Fragment } from "react";
+import { Dekita } from "./Marks";
 
 /*
  * 教科の もくじの「みち」。単元を くねくねの 1本道に ならべる(Speak・Duolingo を 参考に)。
@@ -15,7 +16,9 @@ import { Fragment } from "react";
  * - 丸も ふだも そのまま 単元へ 行く(えらんでから 押す、の 2だんかいに しない)
  * むかしの「ちず」の 教科ごとの 丸の 列と 同じ 役なので、ちずからは 外した(ちずは まちだけ)。
  */
-export type PathUnit = { slug: string; no: number; title: string; label: string; photo?: string; tags: string[] };
+/** みちの とちゅうに 置く「ばめん」(習った ことを くらしで 使う 場面。単元の すぐ あとに 出す) */
+export type PathBamen = { /** 単元の まえに 置く(学期の はじめ) */ before?: boolean; slug: string; title: string; kisetsu: string; photo?: string };
+export type PathUnit = { slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[] };
 export type PathTerm = { name: string; units: PathUnit[] };
 
 /** 丸の よこの ずれ(px)。左右 かわりばんこ。名前の ふだは 丸の よこの ひろい がわに おく */
@@ -27,7 +30,7 @@ const Check = ({ size = 30 }: { size?: number }) => (
   </svg>
 );
 
-export default function UnitPath({ course, terms }: { course: string; terms: PathTerm[] }) {
+export default function UnitPath({ course, terms, grade }: { course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number }) {
   const { units, last, lastDone } = useProgress();
   const all = terms.flatMap((t) => t.units);
   const done = (u: PathUnit) => !!units[`${course}/${u.slug}`]?.done;
@@ -46,6 +49,21 @@ export default function UnitPath({ course, terms }: { course: string; terms: Pat
     if (r.top > 120 && r.bottom < window.innerHeight) return;
     goalRef.current.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [started, goalSlug]);
+  const bamenLi = (b: PathBamen, lineLit: boolean, off: number) => {
+                    const bDone = !!units[`bamen/${b.slug}`]?.done;
+                    return (
+                      <li key={b.slug} className={`up-bamen${bDone ? " done" : ""}${lineLit ? " lit" : ""}`} style={{ ["--off" as string]: `${off}px` }}>
+                        <Link href={`/manabi/bamen/${b.slug}`} className="up-bamen-card">
+                          {b.photo && <Image src={b.photo} alt="" width={320} height={240} quality={75} sizes="120px" className="up-bamen-ph" />}
+                          <span className="tx">
+                            <small>{bDone ? "できた" : `ばめん・${b.kisetsu}`}</small>
+                            <span className="t">{bun(b.title)}</span>
+                            <span className="s">ならった ことを つかう ばめん</span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+  };
   let i = 0;
 
   return (
@@ -53,7 +71,7 @@ export default function UnitPath({ course, terms }: { course: string; terms: Pat
       {/* きろくが ない ときは 出さない(はじめての 子には「0こ できた」を 見せない) */}
       {started && <p className="up-sum" aria-live="polite">
         <span className="up-bar" aria-hidden="true"><i style={{ width: `${all.length ? (got / all.length) * 100 : 0}%` }} /></span>
-        <span><b>{got}</b>こ できた(ぜんぶで {all.length}こ)</span>
+        <span>{(grade ?? 0) >= 3 ? <Dekita got={got} all={all.length} grade={grade} /> : <><b>{got}</b>こ できた(ぜんぶで {all.length}こ)</>}</span>
       </p>}
       {terms.map((t) => {
         const tGot = t.units.filter(done).length;
@@ -61,7 +79,7 @@ export default function UnitPath({ course, terms }: { course: string; terms: Pat
           <section key={t.name} className="up-term" aria-label={t.name}>
             <header className="up-band">
               <h2>{t.name}</h2>
-              <span>{tGot}こ できた(ぜんぶで {t.units.length}こ)</span>
+              <span><Dekita got={tGot} all={t.units.length} grade={grade} /></span>
             </header>
             <ol className="up-path">
               {t.units.map((u, j) => {
@@ -79,6 +97,7 @@ export default function UnitPath({ course, terms }: { course: string; terms: Pat
                 const word = st === "done" ? "できた" : st === "goal" ? (u === now ? "いま やって いる" : "つぎに やる") : "";
                 return (
                   <Fragment key={u.slug}>
+                  {u.bamen?.filter((b) => b.before).map((b) => bamenLi(b, lit, prevOff ?? off))}
                   <li ref={st === "goal" ? goalRef : undefined} className={`up-u ${st}${just ? " just" : ""}`} style={{ ["--off" as string]: `${off}px` }}>
                     {prevOff !== null && (
                       <svg className={`up-curve${lit ? " lit" : ""}`} viewBox="-100 0 200 40" width={200} height={40} aria-hidden="true">
@@ -110,6 +129,7 @@ export default function UnitPath({ course, terms }: { course: string; terms: Pat
                       </Link>
                     )}
                   </li>
+                  {u.bamen?.filter((b) => !b.before).map((b) => bamenLi(b, nextLit, off))}
                   </Fragment>
                 );
               })}

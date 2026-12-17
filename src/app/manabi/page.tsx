@@ -8,7 +8,12 @@ import Diagram from "@/components/manabi/Diagram";
 import { Resume } from "@/components/manabi/Marks";
 import { characters } from "@/lib/manabi/characters";
 import Cast from "@/components/manabi/Cast";
+import Image from "next/image";
 import type { AnimId } from "@/lib/hinopon/anim";
+
+/** なかまを しょうかいの 絵(Gemini で 描きこんだ 版。12/17 たか「3人はトップの紹介のところだけ、このリアルなやつに」)。
+ *  ほかの 場所(ふきだし・正解)は これまでの 線の 絵と うごきの まま */
+const NAKAMA_E: string[] = ["hinopon", "noppy", "harasensei"];
 
 /** なかまごとの うごき(1つめは 見えた ときに 1回。あとは じゅんばんに) */
 const CAST: Record<string, AnimId[]> = {
@@ -34,6 +39,15 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
   { name: "note", left: "44%", top: "76%", size: "16%" },
 ];
 
+/*
+ * いちばん上の ことば(たか 12/17「はらっぱ=無料・開かれている・明るく安心」→ 5案から「いつでも ひらけた」)。
+ * ひらけた は ひらがな(開けた=いつでも入れる と 拓けた=見晴らしがよく明るい の 両方に 読める)。
+ * トップは 全学年 共通なので、ひらがなだけに しない(漢字+ふりがな。たか「6年生からしたら子ども扱い」)。
+ */
+const an = { h: ["いつでも ひらけた、", "まなびの はらっぱ。"] };
+/* 見出しの 下の 1文(たか 12/17「全部は言い過ぎ。体育・音楽は全部は教えられない。短く」) */
+const lead = "学校{がっこう}で 習{なら}う ことを、自分{じぶん}の ペースで 学{まな}ぼう。";
+
 export default function ManabiHome() {
   return (
     <main>
@@ -41,18 +55,18 @@ export default function ManabiHome() {
       <section className="mx-hero mx-home-hero">
         <div className="mx-wrap">
           <div>
-            <span className="mx-chip sun mx-in">ためしの はん</span>
-            <h1 className="mx-in" style={{ ["--i" as string]: 1, marginTop: 18 }}>
-              <span>まなびは、</span>
+            <h1 className="mx-in" style={{ ["--i" as string]: 1 }}>
+              <span>{bun(an.h[0])}</span>
               <br />
-              <span><em>どこでも</em> ひらける。</span>
+              <span>{bun(an.h[1])}</span>
             </h1>
-            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>なんねんせい? えらぶと、きょう やる ことが わかるよ。</p>
+            <p className="gr-ask mx-in" style={{ ["--i" as string]: 3 }}>{bun("何年生{なんねんせい}?")}</p>
             <GradePicker />
             <Resume />
             <p className="gr-lead mx-in" style={{ ["--i" as string]: 2 }}>
-              {bun("日野原市{ひのはらし}が つくった、だれでも つかえる きょうかしょ。さわって ためして、「なぜ?」を かんがえよう。")}
+              {bun(lead)}
             </p>
+            <p className="gr-home-facts mx-in" style={{ ["--i" as string]: 4 }}>学習指導要領にそった小学1〜6年の教科を、無料・広告なし・登録なしで。</p>
             <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
           </div>
           <div className="mx-stage" aria-hidden="true">
@@ -72,7 +86,11 @@ export default function ManabiHome() {
         <div className="mx-grid mx-chars-grid">
           {characters.map((c, i) => (
             <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
-              <span className="pic">{CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}</span>
+              <span className="pic">
+                {NAKAMA_E.includes(c.icon) ? (
+                  <Image className="mx-char-e" src={`/manabi/nakama/${c.icon}-e.webp`} alt="" width={240} height={240} quality={90} />
+                ) : CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}
+              </span>
               <span className="kanji" aria-hidden="true">{c.kanji}</span>
               <h3>{bun(c.name.replace("先生", "先生{せんせい}"))}</h3>
               <span className="mx-chip">{c.role}</span>

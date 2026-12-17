@@ -2,6 +2,9 @@ import { toiOf } from "@/lib/manabi/toi";
 import { bun } from "@/components/manabi/bun";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
+import fs from "node:fs";
+import path from "node:path";
+import SubjFace from "@/components/manabi/SubjFace";
 import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -9,6 +12,7 @@ import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
 import UnitPath from "@/components/manabi/UnitPath";
 import { unitPhoto } from "@/lib/manabi/unit-card";
+import { bamenOnPath } from "@/lib/manabi/bamen";
 import "@/components/manabi/unit-path.css";
 import { plain } from "@/components/manabi/bun";
 import { HASHIRA } from "@/lib/manabi/michi";
@@ -77,7 +81,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         <div className="mx-wrap">
           <nav className="mx-crumb"><Link href="/manabi">まなび</Link><span>›</span>{!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{bun(gk(`${c.grade}ねんせい`, c.grade))}</Link><span>›</span></>}<span>{bun(c.extra ? c.subjectKana : gk(c.subjectKana, c.grade))}</span></nav>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>
+            {fs.existsSync(path.join(process.cwd(), "public", `/manabi/photo/kyouka-${c.key}.webp`)) ? <SubjFace k={c.key} big /> : <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>}
             <h1 className="mx-in">{bun(name)}</h1>
           </div>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
@@ -99,7 +103,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         {c.units.length === 0 && links}
         {c.slug === "kokugo1" && (
           <section className="mx-overview">
-            <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>ぜんたいを みる</h2>
+            <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>いつでも みられる ひょう</h2>
             <ul className="mx-units">
               <li className="mx-in">
                 <Link href="/manabi/kotoba" className="mx-card mx-unit-card">
@@ -117,9 +121,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           </section>
         )}
         {hashira && <MichiMap h={hashira} course={c.slug} toi={Object.fromEntries(c.units.map((u) => [u.slug, toiOf(u)]))} />}
-        {!hashira && c.units.length > 0 && (
+        {!hashira && c.units.length > 0 && (() => {
+          const bamenAt = bamenOnPath(c.slug, c.units);
+          return (
           <UnitPath
             course={c.slug}
+            grade={c.extra ? 0 : c.grade}
             terms={([1, 2, 3] as const)
               .map((t) => ({
                 name: termName[t],
@@ -129,6 +136,13 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                   title: toiOf(u),
                   label: plain(toiOf(u)),
                   photo: unitPhoto(c.slug, u),
+                  bamen: (bamenAt.get(u.slug) ?? []).map(({ b, before }) => ({
+                    before,
+                    slug: b.slug,
+                    title: b.title,
+                    kisetsu: b.kisetsu,
+                    photo: fs.existsSync(path.join(process.cwd(), "public/manabi/photo", `bamen-${b.slug}.webp`)) ? `/manabi/photo/bamen-${b.slug}.webp` : undefined,
+                  })),
                   tags: [
                     ...(u.practice.length > 0 ? [`${u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} ${u.practice.length}もん`] : []),
                     ...(u.game ? ["ゲーム"] : []),
@@ -137,7 +151,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
               }))
               .filter((t) => t.units.length > 0)}
           />
-        )}
+          );
+        })()}
 
         {c.units.length > 0 && links}
         {!c.extra && (

@@ -5,6 +5,7 @@ import { Zen_Maru_Gothic } from "next/font/google";
 import { Illust } from "@/components/manabi/Illust";
 import RubyTap from "@/components/manabi/RubyTap";
 import HeaderNav from "@/components/manabi/HeaderNav";
+import OtoRoot from "@/components/manabi/Oto";
 import { courses } from "@/lib/manabi/courses";
 import { BAMEN } from "@/lib/manabi/bamen";
 import { GRADES } from "@/lib/manabi/grades";
@@ -14,6 +15,7 @@ import "./steps.css";
 import "./flow.css";
 import "./cursor.css";
 import "./ima.css";
+import "./note.css";
 
 /*
  * まなびのはらっぱ は、市サイト(hinohara.city)の中にある独自の専門サイト。
@@ -55,6 +57,7 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
         </div>
       </header>
       {children}
+      <OtoRoot />
       <footer className="mx-footer">
         <div className="mx-wrap">
           <strong>まなびのはらっぱ</strong>
