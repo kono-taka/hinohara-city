@@ -55,7 +55,8 @@ function ruby(text: string, red = false): ReactNode {
   for (const m of text.matchAll(RUBY)) {
     if (m.index > last) out.push(dots(text.slice(last, m.index), red, `d${m.index}`));
     // 読みは 漢字の 上に うかせる(note.css DS #furigana)ので、読みが 漢字より 長い ときは その ぶん 左右を あける(となりの 読みと かさならない)
-    const over = Math.max(0, [...m[2]].length * 0.5 - [...m[1]].length) / 2;
+    // 0.2 は 読みどうしの すきま(フォントで かなの はばが すこし ちがっても くっつかない)
+    const over = Math.max(0, [...m[2]].length * 0.5 + 0.2 - [...m[1]].length) / 2;
     out.push(<ruby key={m.index} data-k={wordGrade(m[1])} style={over ? { marginInline: `${over}em` } : undefined}>{m[1]}<rt>{m[2]}</rt></ruby>);
     // 日野原市は 架空の まち。小さな ※ を つけ、押すと ページの 下の 注へ うごく(たか 12/17。RubyTap が うけもつ)
     if (/^日野原市?$/.test(m[1])) out.push(<sup key={`k${m.index}`} className="mx-kome" aria-label="ちゅうい: 日野原市は 架空の まち">※</sup>);
