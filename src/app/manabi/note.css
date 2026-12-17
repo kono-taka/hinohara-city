@@ -356,4 +356,9 @@
 /* ふりがなを 漢字に 近づける(たか 12/17「漢字とルビの距離が遠い」、iPhone)。Safari は rt の 行の 高さぶん 上に はなれるので 1 に。Chrome は もとから 近く、変わらない */
 :root .mx ruby rt { line-height: 1; }
 :root .mx .uc.lock .uc-foot { color: #a9a69c; }
-:root .mx .gr-hero .gr-pick.compact + h1 { margin-top: 22px; }
+/* 学年ページの 上の 学年の えらびは 小さく 1行(「3年」)。題との 間は ひろく(たか 12/17「えらんだ後は そんなに 重要でない」「距離が近い」) */
+:root .mx .gr-pick.compact .gr-tile { display: flex; align-items: baseline; justify-content: center; gap: 1px; padding: 9px 4px 10px; border-radius: 14px; }
+:root .mx .gr-pick.compact .gr-tile .n { font-size: 20px; line-height: 1; }
+:root .mx .gr-pick.compact .gr-tile .t { font-size: 13px; line-height: 1; }
+:root .mx .gr-pick.compact .gr-tile .t rt { display: none; }
+:root .mx .gr-hero .gr-pick.compact + h1 { margin-top: 40px; }
