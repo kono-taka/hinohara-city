@@ -35,7 +35,8 @@ const units: Unit[] = [
   {
     slug: "shoujiki-3",
     no: 1,
-    title: "われた 花びん",
+    title: "しょうじき",
+    toi: "しっぱいを かくしたく なるのは、なぜ?",
     term: 1,
     hours: 3,
     cs: ["A2", "A1"],
@@ -91,7 +92,8 @@ const units: Unit[] = [
   {
     slug: "kosei",
     no: 2,
-    title: "じぶんの いい ところ",
+    title: "じぶんの よさ",
+    toi: "じぶんの いい ところは、どう したら 見つかる?",
     term: 1,
     hours: 3,
     cs: ["A4"],
@@ -140,7 +142,8 @@ const units: Unit[] = [
   {
     slug: "doryoku",
     no: 3,
-    title: "あきらめない 心",
+    title: "どりょく",
+    toi: "あきらめたく なったら、どう する?",
     term: 1,
     hours: 3,
     cs: ["A5"],
@@ -195,7 +198,8 @@ const units: Unit[] = [
   {
     slug: "omoiyari-3",
     no: 4,
-    title: "こまって いる 人に",
+    title: "しんせつ",
+    toi: "「しんせつ」って、どういう こと?",
     term: 1,
     hours: 3,
     cs: ["B1", "B3"],
@@ -252,7 +256,8 @@ const units: Unit[] = [
   {
     slug: "sougo-rikai",
     no: 5,
-    title: "ちがう いけんを きく",
+    title: "考えの ちがい",
+    toi: "ちがう 考えには、どんな わけが ある?",
     term: 2,
     hours: 3,
     cs: ["B5", "B4"],
@@ -305,7 +310,8 @@ const units: Unit[] = [
   {
     slug: "kimari-3",
     no: 6,
-    title: "みんなの 公園",
+    title: "きまり",
+    toi: "公園に きまりが なかったら、どう なる?",
     term: 2,
     hours: 3,
     cs: ["C1", "C3"],
@@ -361,7 +367,8 @@ const units: Unit[] = [
   {
     slug: "kazoku-3",
     no: 7,
-    title: "家ぞくの ために できる こと",
+    title: "家ぞく",
+    toi: "家ぞくの ために、何が できる?",
     term: 2,
     hours: 3,
     cs: ["C4", "B2"],
@@ -411,7 +418,8 @@ const units: Unit[] = [
   {
     slug: "kyoudo",
     no: 8,
-    title: "ふるさとの おまつり",
+    title: "ふるさと",
+    toi: "むかしからの おまつりを、なぜ つづけるの?",
     term: 3,
     hours: 3,
     cs: ["C6", "C5"],
@@ -467,6 +475,7 @@ const units: Unit[] = [
     slug: "kokusai",
     no: 9,
     title: "せかいの 友だち",
+    toi: "国が ちがうと、何が ちがう?",
     term: 3,
     hours: 3,
     cs: ["C7", "C2"],
@@ -517,7 +526,8 @@ const units: Unit[] = [
   {
     slug: "inochi-3",
     no: 10,
-    title: "いのちの つながり",
+    title: "いのち",
+    toi: "自分の いのちは、何と つながって いる?",
     term: 3,
     hours: 3,
     cs: ["D1", "D2", "D3"],

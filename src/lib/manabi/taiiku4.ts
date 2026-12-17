@@ -339,6 +339,7 @@ const units: Unit[] = [
     slug: "hatsuiku",
     no: 10,
     title: "そだって いく 体(ほけん)",
+    toi: "体は、これから どう かわる?",
     term: 3,
     hours: 4,
     cs: ["TG2"],

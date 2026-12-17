@@ -140,6 +140,18 @@ for (const f of files) {
   }
 }
 
+/* ---------- 4c. まなび: 子どもに 見せる 題は 問いの 形(Unit.toi、docs/manabi-hensan.md 4.10) ---------- */
+// 2026-12-17 たか「あいさつっていいね・友達を大切に、は答えを決めつけていて嫌。なるべく問いの形に。なんでかなって」
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  for (const c of courses) for (const u of c.units ?? []) {
+    const t = u.toi ?? u.title;
+    if (!/[?？]$/.test(t)) found.push({ level: "error", name: "単元の 題は 問いの 形にする(toi を 書く。答えを 先に 言わない)", path: `${c.slug}/${u.slug}`, line: "", hit: t });
+  }
+}
+
 /* ---------- 5. 部署名・電話番号・内線は部署マスタ(src/lib/busho.ts)に合わせる ---------- */
 {
   const { createJiti } = await import("jiti");

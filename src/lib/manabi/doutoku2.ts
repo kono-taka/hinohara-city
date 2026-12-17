@@ -15,7 +15,8 @@ const units: Unit[] = [
   {
     slug: "kimari-to-jiyuu",
     no: 1,
-    title: "やりたい ことと やる べき こと",
+    title: "じぶんで きめる",
+    toi: "やりたい ことと やる べき こと、どう えらぶ?",
     term: 1,
     hours: 3,
     cs: ["A3", "A5"],
@@ -69,7 +70,8 @@ const units: Unit[] = [
   {
     slug: "yuuki",
     no: 2,
-    title: "「やめよう」と いう ゆうき",
+    title: "ゆうき",
+    toi: "「やめよう」と いうには、なにが いる?",
     term: 1,
     hours: 3,
     cs: ["A1", "B4"],
@@ -122,7 +124,8 @@ const units: Unit[] = [
   {
     slug: "omoiyari-2",
     no: 3,
-    title: "あいての 気もちを そうぞうする",
+    title: "おもいやり",
+    toi: "あいての 気もちは、どう したら わかる?",
     term: 1,
     hours: 3,
     cs: ["B1", "B3"],
@@ -175,7 +178,8 @@ const units: Unit[] = [
   {
     slug: "kouhei",
     no: 4,
-    title: "すきな 人も、そうでない 人も",
+    title: "こうへい",
+    toi: "すきじゃない 人にも、おなじように できる?",
     term: 2,
     hours: 3,
     cs: ["C2", "B4"],
@@ -227,7 +231,8 @@ const units: Unit[] = [
   {
     slug: "kansha-2",
     no: 5,
-    title: "まちで ささえて くれる 人",
+    title: "かんしゃ",
+    toi: "まちで ささえて くれて いるのは、だれ?",
     term: 2,
     hours: 3,
     cs: ["B2", "C3"],
@@ -280,7 +285,8 @@ const units: Unit[] = [
   {
     slug: "kazoku-2",
     no: 6,
-    title: "かぞくの 一人として",
+    title: "かぞく",
+    toi: "かぞくの 中で、じぶんに できる ことは?",
     term: 2,
     hours: 3,
     cs: ["C4", "A5"],
@@ -333,7 +339,8 @@ const units: Unit[] = [
   {
     slug: "furusato",
     no: 7,
-    title: "ひのはらの おまつり",
+    title: "ふるさと",
+    toi: "おまつりは、なぜ ずっと つづいて いるの?",
     term: 2,
     hours: 3,
     cs: ["C6", "C5"],
@@ -385,7 +392,8 @@ const units: Unit[] = [
   {
     slug: "sekai-no-tomodachi",
     no: 8,
-    title: "ことばが ちがっても",
+    title: "せかいの 人",
+    toi: "ことばが ちがっても、なかよく なれる?",
     term: 3,
     hours: 3,
     cs: ["C7", "B4"],
@@ -438,7 +446,8 @@ const units: Unit[] = [
   {
     slug: "inochi-2",
     no: 9,
-    title: "生きて いる って すごい",
+    title: "いのち",
+    toi: "生きて いるって、どんな ときに かんじる?",
     term: 3,
     hours: 3,
     cs: ["D1", "D2"],
@@ -491,7 +500,8 @@ const units: Unit[] = [
   {
     slug: "utsukushii-2",
     no: 10,
-    title: "こころが うごく とき",
+    title: "かんどう",
+    toi: "こころが うごくのは、どんな とき?",
     term: 3,
     hours: 3,
     cs: ["D3", "A4"],
