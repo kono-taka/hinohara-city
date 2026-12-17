@@ -356,6 +356,9 @@ function NumLine({ from, to, marks = [], blank = [] }: { from: number; to: numbe
   );
 }
 
+/** 向きの ある 絵(もとの 絵が どちらを むいて いるか)。ならびでは「まえ」の ほうへ むける */
+const FACING: Partial<Record<IllustName, "left" | "right">> = { run: "right", car: "left", fish: "left" };
+
 function Row({ items, mark = [], pick, front }: { items: IllustName[]; mark?: number[]; pick?: Pick; front?: "left" | "right" }) {
   // front を 書くと、まえの がわに「まえ」の やじるしを 出す(まえは 場面で かわる。左に 決めつけない)
   const s = 52;
@@ -381,7 +384,14 @@ function Row({ items, mark = [], pick, front }: { items: IllustName[]; mark?: nu
         return (
           <T key={i} v={ICON_NAME[it] ?? it} pick={pick} box={[x, 2, s - 4, s + 4]}>
             {mark.includes(i) && <rect x={x} y={2} width={s - 4} height={s + 4} rx={12} fill="#ffd23f" stroke={INK} strokeWidth={2.5} />}
-            <IllustAt name={it} x={x + 2} y={6} size={s - 8} />
+            {front && FACING[it] && FACING[it] !== front ? (
+              // 絵の むきを「まえ」に そろえる(はしる 人が まえと はんたいを むかないように)
+              <g transform={`translate(${2 * (x + 2) + (s - 8)} 0) scale(-1 1)`}>
+                <IllustAt name={it} x={x + 2} y={6} size={s - 8} />
+              </g>
+            ) : (
+              <IllustAt name={it} x={x + 2} y={6} size={s - 8} />
+            )}
           </T>
         );
       })}

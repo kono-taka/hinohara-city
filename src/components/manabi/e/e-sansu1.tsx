@@ -207,26 +207,52 @@ function LineTobu({ caption }: { caption?: string }) {
 
 /* ---------------- なんばんめ・ずを つかって ---------------- */
 
-/** きみと いぬが むかいあうと、右手が ぎゃくがわに なる(いぬは まえを むいた すがた、きみは うしろすがた) */
+/**
+ * ともだちと むかいあって、ふたりで 右手を あげた ところを、きみの 目から 見た 絵。
+ * ともだちの 右手は 画面の 左に、きみの 右手は 画面の 右に 見える。
+ * (前の 絵は いぬの 顔と きみの うしろすがたを 上から 見て いて、だれの 目で 見て いるのか わからなかった。たか 12/17)
+ */
 function NanbanmeMukai({ caption }: { caption?: string }) {
+  const SKIN = "#f6d2b0";
+  const HAND_OFF = "#e6e8f2";
+  const arm = (x1: number, y1: number, x2: number, y2: number, w: number, fill: string) => (
+    <g>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={w + 5} strokeLinecap="round" />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={fill} strokeWidth={w} strokeLinecap="round" />
+    </g>
+  );
   return (
-    <Pict w={340} h={270} label="きみと いぬが むかいあって いる。いぬは こちらを むいて いて、いぬの みぎては 画面の 左がわ。きみは 画面の 下で うしろむきで、きみの みぎては 画面の 右がわ。" caption={caption}>
-      {/* いぬ(上。こちらを むく) */}
-      <IllustAt name="dog" x={128} y={6} size={84} />
-      <circle cx={112} cy={86} r={10} fill={RED} stroke={INK} strokeWidth={2} />
-      <circle cx={228} cy={86} r={10} fill="#cfd3e6" stroke={INK} strokeWidth={2} />
-      <T x={8} y={50} anchor="start" size={16} color={RED}>いぬの みぎて</T>
-      <line x1={50} y1={58} x2={106} y2={82} stroke={RED} strokeWidth={2} />
-      <T x={240} y={50} anchor="start" size={16}>いぬ</T>
-      <T x={170} y={128} size={16} color={SOFT}>むかいあって いるよ</T>
-      {/* きみ(下。うしろすがた) */}
-      <circle cx={170} cy={168} r={24} fill="#6b4a2b" stroke={INK} strokeWidth={2.5} />
-      <ellipse cx={170} cy={226} rx={52} ry={30} fill="#cfe0ff" stroke={INK} strokeWidth={2.5} />
-      <circle cx={232} cy={222} r={10} fill={RED} stroke={INK} strokeWidth={2} />
-      <circle cx={108} cy={222} r={10} fill="#cfd3e6" stroke={INK} strokeWidth={2} />
-      <T x={332} y={262} anchor="end" size={16} color={RED}>きみの みぎて</T>
-      <line x1={290} y1={246} x2={238} y2={230} stroke={RED} strokeWidth={2} />
-      <T x={20} y={176} anchor="start" size={16}>きみ(うしろ)</T>
+    <Pict w={340} h={340} label="きみの 目から 見た 絵。下に、きみから 見て ひだりと みぎが 書いて ある。まえに ともだちが こちらを むいて 立って いる。ふたりとも みぎてを あげて いる。ともだちの みぎては 画面の 左がわ、きみの みぎては 画面の 右がわに 見える。" caption={caption}>
+      {/* ともだち(こちらを むいて 立つ) */}
+      {arm(146, 122, 112, 58, 13, "#8fd0a0")}
+      {arm(194, 122, 208, 168, 13, "#8fd0a0")}
+      <line x1={158} y1={176} x2={156} y2={214} stroke={INK} strokeWidth={9} strokeLinecap="round" />
+      <line x1={182} y1={176} x2={184} y2={214} stroke={INK} strokeWidth={9} strokeLinecap="round" />
+      <rect x={140} y={108} width={60} height={72} rx={18} fill="#8fd0a0" stroke={INK} strokeWidth={2.5} />
+      <circle cx={170} cy={80} r={29} fill={SKIN} stroke={INK} strokeWidth={2.5} />
+      <path d="M141 76Q144 47 170 47Q196 47 199 76Q186 62 170 63Q154 62 141 76Z" fill="#5b3a22" stroke={INK} strokeWidth={2} />
+      <circle cx={160} cy={83} r={3.2} fill={INK} />
+      <circle cx={180} cy={83} r={3.2} fill={INK} />
+      <path d="M161 95Q170 102 179 95" fill="none" stroke={INK} strokeWidth={2.2} strokeLinecap="round" />
+      <circle cx={109} cy={50} r={13} fill={RED} stroke={INK} strokeWidth={2.5} />
+      <circle cx={209} cy={174} r={10} fill={HAND_OFF} stroke={INK} strokeWidth={2} />
+      <T x={8} y={24} anchor="start" size={16} color={RED}>ともだちの みぎて</T>
+      <line x1={70} y1={32} x2={98} y2={44} stroke={RED} strokeWidth={2} />
+      <T x={250} y={98} anchor="start" size={16}>ともだち</T>
+      {/* きみの 手(きみの 目から 見える。下から のびる) */}
+      {arm(322, 330, 282, 200, 24, "#cfe0ff")}
+      {arm(22, 330, 58, 266, 24, "#cfe0ff")}
+      <circle cx={278} cy={190} r={17} fill={RED} stroke={INK} strokeWidth={2.5} />
+      <circle cx={62} cy={258} r={15} fill={HAND_OFF} stroke={INK} strokeWidth={2.5} />
+      <T x={334} y={146} anchor="end" size={16} color={RED}>きみの みぎて</T>
+      <line x1={304} y1={152} x2={286} y2={174} stroke={RED} strokeWidth={2} />
+      <T x={86} y={264} anchor="start" size={15} color={SOFT}>きみの ひだりて</T>
+      {/* きみから 見た ひだり・みぎ */}
+      <rect x={0} y={300} width={340} height={40} fill="#fff" />
+      <line x1={8} y1={304} x2={332} y2={304} stroke={SOFT} strokeWidth={1.5} strokeDasharray="4 4" />
+      <T x={8} y={330} anchor="start" size={17}>← ひだり</T>
+      <T x={332} y={330} anchor="end" size={17}>みぎ →</T>
+      <T x={170} y={329} size={14} color={SOFT}>きみから 見て</T>
     </Pict>
   );
 }
