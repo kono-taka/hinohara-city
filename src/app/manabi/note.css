@@ -277,3 +277,74 @@
   width: 24px; height: 24px; border-radius: 0; background-color: transparent; background-size: 24px 24px; right: 18px;
 }
 :root .mx .mn-pager-back::before { width: 24px; height: 24px; }
+
+/* みちの とちゅうの「ばめん」(12/17 たか「のっぴーの1年が浮いていて、やり時がわからない。道のどこかに」)。
+   単元の 丸の 列の あいだに、横長の カードを 1まい。道の 線は カードの うしろを 通る */
+:root .mx .up-bamen { position: relative; list-style: none; display: flex; justify-content: center; padding: 18px 0 6px; }
+:root .mx .up-bamen::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% + var(--off) - 1.5px); width: 3px; background: repeating-linear-gradient(var(--nt-hair) 0 1px, transparent 1px 10px); }
+:root .mx .up-bamen.lit::before { left: calc(50% + var(--off) - 3px); width: 6px; background: var(--mx-tint); }
+:root .mx .up-bamen-card {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; width: min(100%, 340px); box-sizing: border-box;
+  padding: 10px 14px 10px 10px; border-radius: 20px; background: #fff; text-decoration: none; color: var(--mx-ink);
+  border: 3px solid #f3c98b; box-shadow: 0 5px 0 #e3a04a;
+}
+:root .mx .up-bamen-card:active { transform: translateY(3px) scale(0.97); box-shadow: 0 1px 0 #e3a04a; }
+:root .mx .up-bamen-ph { width: 88px; height: 66px; object-fit: cover; border-radius: 12px; flex: none; }
+:root .mx .up-bamen-card .tx { display: grid; gap: 2px; min-width: 0; }
+:root .mx .up-bamen-card small { font-size: 13px; font-weight: 700; color: #b8701c; }
+:root .mx .up-bamen-card .t { font-size: 17px; font-weight: 700; line-height: 1.4; }
+:root .mx .up-bamen-card .s { font-size: 12px; color: var(--nt-ink-2); }
+:root .mx .up-bamen.done .up-bamen-card small { color: var(--mx-good); }
+
+/* できた数を 分数で(3年から。たか 12/17「習ったことは UI にも」) */
+:root .mx .mx-dekita { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+:root .mx .mx-frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; font-variant-numeric: tabular-nums; font-weight: 700; vertical-align: middle; }
+:root .mx .mx-frac .ue { padding: 0 4px 1px; border-bottom: 2px solid currentColor; }
+:root .mx .mx-frac .sita { padding: 1px 4px 0; }
+
+/* 入口は ミント 1色、教科の 中(道・学ぶページ)は 枠と 奥行きを その 教科の くすんだ 色に(たか 12/17 「教科ごとの色か 1色か」→ あいだで 試作) */
+:root .mx main[class*="mx-s-"] {
+  --ac: var(--mx-tint);
+  --ac-deep: color-mix(in oklab, var(--mx-tint) 72%, #1d2230);
+  --ac-soft: var(--mx-tint-soft);
+  --ac-line: color-mix(in oklab, var(--mx-tint) 38%, #fff);
+  --ac-pale: color-mix(in oklab, var(--mx-tint) 7%, #fff);
+  --ac-frame: color-mix(in oklab, var(--mx-tint) 58%, #fff);
+}
+
+/* =====================================================================
+ * しぜんな グラデーション(たか 12/17「派手だと うるさい・下品。ポケモンスリープの ような 自然な もの」)
+ * - 色の 差は 小さく(同じ 色の 明るさ ちがい だけ)、上が 明るく 下へ 落ちつく = 光が 上から 当たる 向き
+ * - 地は 上だけ ほんのり 色が さす(空の ように)。教科の 中は その 教科の 色
+ * ===================================================================== */
+:root .mx {
+  background-image:
+    linear-gradient(180deg, #e4f4f0 0, rgba(228, 244, 240, 0) 560px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='%23e3f2ef'%3E%3Cpath d='M18 22c-5-1-8-5-8-9 5 0 8 3 8 9zm0 0c1-6 5-9 10-9 0 5-4 9-10 9z'/%3E%3Crect x='17.2' y='21' width='1.6' height='6' rx='.8'/%3E%3Cpath d='M54 58c-5-1-8-5-8-9 5 0 8 3 8 9zm0 0c1-6 5-9 10-9 0 5-4 9-10 9z'/%3E%3Crect x='53.2' y='57' width='1.6' height='6' rx='.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 560px, 72px 72px;
+  background-repeat: no-repeat, repeat;
+}
+:root .mx main[class*="mx-s-"] { background: linear-gradient(180deg, color-mix(in oklab, var(--mx-tint-soft) 85%, transparent) 0, rgba(255, 255, 255, 0) 480px) no-repeat; }
+/* 主な ボタン・えらんだ 学年・ロゴ: 上が すこし 明るい */
+:root .mx .up-go, :root .mx .mn-pager-next:not(:disabled):not([aria-disabled="true"]):not(.wait),
+:root .mx .gr-hero .gr-tile.on, :root .mx .gr-tile.on, :root .mx .mx-logo-mark {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ac) 74%, #fff) 0%, var(--ac) 62%);
+}
+/* 進みの 棒: 左から 右へ こく */
+:root .mx .up-bar i, :root .mx .mx-grid.subjects .mn-subj-bar .bar i {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--mx-tint) 50%, #fff), var(--mx-tint));
+}
+/* つぎの 単元の カード・ばめんの カード: 下へ ほんのり 色 */
+:root .mx .up-card { background: linear-gradient(180deg, #fff 55%, var(--ac-pale)); }
+:root .mx .up-bamen-card { background: linear-gradient(180deg, #fff 50%, #fff6e8); }
+:root .mx .mx-subject-face { background: linear-gradient(180deg, #fbfaf6, #f1efe8); }
+
+/* 学期の 区切り: ボタンに 見えない ように 箱を やめて 見出し+下線(たか 12/17「区切りは塗りつぶしか下線。ボタンと似てる」)
+   きまり: 押せる=ふち+下の 厚み、区切り・見出し=箱なし(線か 地の 色だけ) */
+:root .mx .up-band {
+  background: transparent; border: 0; border-bottom: 3px solid var(--ac-line); border-radius: 0; box-shadow: none;
+  padding: 6px 2px 10px; margin-top: 8px;
+}
+:root .mx .up-band h2 { font-size: 20px; color: var(--nt-ink); display: flex; align-items: center; gap: 10px; }
+:root .mx .up-band h2::before { content: ""; width: 8px; height: 20px; border-radius: 4px; background: var(--ac); flex: none; }
+:root .mx .up-band span { color: var(--nt-ink-2, #5b6070); font-weight: 700; }

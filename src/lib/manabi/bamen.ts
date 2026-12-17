@@ -950,3 +950,39 @@ export function related(b: Bamen): Bamen[] {
   const tags = new Set(b.koma.flatMap((k) => k.tags));
   return BAMEN.filter((x) => x.slug !== b.slug && x.grade === b.grade && x.koma.some((k) => k.tags.some((t) => tags.has(t))));
 }
+
+/**
+ * ばめんを 置く 教科(12/17 たか「浮いていると やり時が わからない。道の どこかに」)。
+ * いちばん 多く つながる 教科。同じ 数なら はじめの コマの 教科。
+ */
+export function bamenHome(b: Bamen): string {
+  const cnt = new Map<string, number>();
+  const order: string[] = [];
+  for (const k of b.koma)
+    for (const u of k.units) {
+      const c = u.split("/")[0];
+      if (!cnt.has(c)) order.push(c);
+      cnt.set(c, (cnt.get(c) ?? 0) + 1);
+    }
+  return order.reduce((best, c) => ((cnt.get(c) ?? 0) > (cnt.get(best) ?? 0) ? c : best), order[0] ?? "");
+}
+
+/**
+ * その 教科の みちに 置く ばめん と、置く 場所。
+ * 習った ことを 使う 場面なので、同じ 学期の つながる 単元の うち いちばん 後の 単元の すぐ あと。
+ * その 学期に つながる 単元が なければ、その 学期の はじめ(学期の 1つめの 単元の まえ)。
+ */
+export function bamenOnPath(course: string, units: { slug: string; term?: number }[]): Map<string, { b: Bamen; before: boolean }[]> {
+  const at = new Map<string, { b: Bamen; before: boolean }[]>();
+  const put = (slug: string, v: { b: Bamen; before: boolean }) => at.set(slug, [...(at.get(slug) ?? []), v]);
+  for (const b of BAMEN) {
+    if (bamenHome(b) !== course) continue;
+    const linked = new Set(b.koma.flatMap((k) => k.units).filter((u) => u.startsWith(course + "/")).map((u) => u.split("/")[1]));
+    const inTerm = units.filter((u) => (u.term ?? 1) === b.term);
+    const last = [...inTerm].reverse().find((u) => linked.has(u.slug));
+    if (last) put(last.slug, { b, before: false });
+    else if (inTerm[0]) put(inTerm[0].slug, { b, before: true });
+    else if (units.length) put(units[units.length - 1].slug, { b, before: false });
+  }
+  return at;
+}

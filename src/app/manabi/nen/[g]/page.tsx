@@ -1,4 +1,4 @@
-import { DoneMark, Kyou, Resume, SubjBar } from "@/components/manabi/Marks";
+import { Kyou, Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import SubjFace from "@/components/manabi/SubjFace";
@@ -6,13 +6,9 @@ import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
-import { Illust } from "@/components/manabi/Illust";
 import { courses } from "@/lib/manabi/courses";
 import { EIGO } from "@/lib/manabi/eigo";
 import { HASHIRA, startHere } from "@/lib/manabi/michi";
-import Blocks from "@/components/manabi/Blocks";
-import { MONOGATARI, bamenOf } from "@/lib/manabi/bamen";
-import "@/components/manabi/bamen.css";
 import GradePicker from "@/components/manabi/GradePicker";
 import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
 
@@ -44,8 +40,6 @@ export default async function GradePage({ params }: { params: Params }) {
   const open = gradeCourses(g);
   // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
   const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
-  const mono = MONOGATARI[g];
-  const scenes = bamenOf(g);
   // きょうの 1つ: さんすう と こくご を かわりばんこに
   const pickOf = (key: string) => open.find((c) => c.key === key);
   const sa = pickOf("sansu"), ko = pickOf("kokugo");
@@ -120,7 +114,7 @@ export default async function GradePage({ params }: { params: Params }) {
                 <span>
                   <h3>{bun(gk(c.subjectKana, g))}</h3>
                   <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
-                  {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} />}
+                  {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} grade={g} />}
                 </span>
                 <span className="arrow" aria-hidden="true">→</span>
               </Link>
@@ -128,26 +122,6 @@ export default async function GradePage({ params }: { params: Params }) {
           })}
         </div>
 
-        {mono && scenes.length > 0 && (
-          <section className="gr-mono mx-kids mx-reveal" id="monogatari">
-            <h2>{mono.title}</h2>
-            <Blocks blocks={mono.intro} />
-            <p className="gr-mono-lead">{bun(mono.lead)}</p>
-            <div className="bm-list">
-              {scenes.map((b) => (
-                <Link key={b.slug} href={`/manabi/bamen/${b.slug}`} className="mx-card bm-card">
-                  <span className="ic"><Illust name={b.icon} size={44} /></span>
-                  {/* ひと目で 読める ように、カードは きせつと 題だけ(問いは ばめんの ページで) */}
-                  <span>
-                    <small>{b.kisetsu}</small>
-                    <span className="t">{b.title}</span>
-                    <DoneMark id={`bamen/${b.slug}`} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
         <>
             <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうかの ほかに", g))}</h2>
             <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>

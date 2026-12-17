@@ -11,6 +11,7 @@ import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
 import UnitPath from "@/components/manabi/UnitPath";
 import { unitPhoto } from "@/lib/manabi/unit-card";
+import { bamenOnPath } from "@/lib/manabi/bamen";
 import "@/components/manabi/unit-path.css";
 import { plain } from "@/components/manabi/bun";
 import { HASHIRA } from "@/lib/manabi/michi";
@@ -119,9 +120,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           </section>
         )}
         {hashira && <MichiMap h={hashira} course={c.slug} />}
-        {!hashira && c.units.length > 0 && (
+        {!hashira && c.units.length > 0 && (() => {
+          const bamenAt = bamenOnPath(c.slug, c.units);
+          return (
           <UnitPath
             course={c.slug}
+            grade={c.extra ? 0 : c.grade}
             terms={([1, 2, 3] as const)
               .map((t) => ({
                 name: termName[t],
@@ -131,6 +135,13 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                   title: u.title,
                   label: plain(u.title),
                   photo: unitPhoto(c.slug, u),
+                  bamen: (bamenAt.get(u.slug) ?? []).map(({ b, before }) => ({
+                    before,
+                    slug: b.slug,
+                    title: b.title,
+                    kisetsu: b.kisetsu,
+                    photo: fs.existsSync(path.join(process.cwd(), "public/manabi/photo", `bamen-${b.slug}.webp`)) ? `/manabi/photo/bamen-${b.slug}.webp` : undefined,
+                  })),
                   tags: [
                     ...(u.practice.length > 0 ? [`${u.practice.some((x) => x.open) ? "かんがえる" : "れんしゅう"} ${u.practice.length}もん`] : []),
                     ...(u.game ? ["ゲーム"] : []),
@@ -139,7 +150,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
               }))
               .filter((t) => t.units.length > 0)}
           />
-        )}
+          );
+        })()}
 
         {c.units.length > 0 && links}
         {!c.extra && (
