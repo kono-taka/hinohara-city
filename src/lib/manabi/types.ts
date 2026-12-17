@@ -201,7 +201,17 @@ export type PlayW =
   /** 市の 税金を 使い道に 分ける(かぎりが ある) */
   | { k: "yosan"; total?: number }
   /** わりびきと ポイントを 今日 はらう お金で くらべる */
-  | { k: "otoku"; price?: number };
+  | { k: "otoku"; price?: number }
+  /* ---- 3つの力: じょうほう ---- */
+  /**
+   * れんしゅうの けんさく画面(JohoPlay.tsx)。words の ことばを タッチして まどに 入れ、「けんさく」で pages から 出す。
+   * 出るのは、入れた ことば ぜんぶが tags に ある ページ(広告は 上)。notes は 入れた ことば(words の じゅんに 空白で つなぐ)ごとの はら先生の ひとこと。
+   * 本物の インターネットには つながない。ページは 教材の ために 市が 書いた たとえ。
+   */
+  | { k: "kensaku"; words: string[]; pages: KPage[]; notes?: Record<string, string>; start?: string[] };
+
+/** れんしゅうの けんさく画面の ページ。who=だれの ページか、date=いつ 書いたか、body=ひらくと 読める 文 */
+export type KPage = { title: string; site: string; text: string; tags: string[]; ad?: boolean; who?: string; date?: string; body?: string };
 
 export type Exercise = {
   q: string;
@@ -327,7 +337,7 @@ export type Unit = {
 export type Course = {
   slug: string;
   /** 教科の色・アイコンの名前(sansu, kokugo …) */
-  key: "sansu" | "kokugo" | "seikatsu" | "ongaku" | "zuko" | "taiiku" | "doutoku" | "shakai" | "rika" | "gaikoku" | "katei" | "okane";
+  key: "sansu" | "kokugo" | "seikatsu" | "ongaku" | "zuko" | "taiiku" | "doutoku" | "shakai" | "rika" | "gaikoku" | "katei" | "okane" | "joho";
   /**
    * 市独自の 上乗せ(3つの力)の 教科。学年ページでは 教科の 下の「3つの ちから」に 出す。
    * cs には 指導要領の 内容ではなく「単元表の 概念」と「土台の 教科の 内容」を 書く(docs/manabi-3chikara.md)。
