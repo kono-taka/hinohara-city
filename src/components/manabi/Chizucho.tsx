@@ -451,9 +451,6 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
               <button type="button" className="see" onClick={() => ask(cur)}>
                 {bun("地図{ちず}で 見{み}る")}
               </button>
-              <button type="button" className="next" onClick={() => setQi((i) => i + 1)}>
-                {bun("ほかの 問{と}い")}
-              </button>
             </div>
           </div>
         )}
