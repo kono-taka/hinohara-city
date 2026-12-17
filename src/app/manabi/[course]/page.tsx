@@ -103,7 +103,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
         {c.units.length === 0 && links}
         {c.slug === "kokugo1" && (
           <section className="mx-overview">
-            <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>ぜんたいを みる</h2>
+            <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>いつでも みられる ひょう</h2>
             <ul className="mx-units">
               <li className="mx-in">
                 <Link href="/manabi/kotoba" className="mx-card mx-unit-card">
