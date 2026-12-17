@@ -15,7 +15,7 @@ import Steps from "@/components/manabi/Steps";
 import { unitCard } from "@/lib/manabi/unit-card";
 import UnitEnd from "@/components/manabi/UnitEnd";
 import KomaEnd from "@/components/manabi/KomaEnd";
-import { komaOf, usesKoma } from "@/lib/manabi/koma";
+import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
@@ -272,7 +272,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const byId = new Map(stages.map((x) => [x.id, x]));
   const komaStages = komas?.map((km, ki) => {
     const list = km.stages.flatMap((sid) => (sid === "steps" && km.steps ? [stepsStage(km.steps[0], km.steps[1], ki === 0 ? "steps" : `steps-${ki + 1}`)] : byId.has(sid) ? [byId.get(sid)!] : []));
-    if (ki < komas.length - 1) list.push({ id: `koma-${ki + 1}`, label: "できた", end: true, node: <KomaEnd id={`${c.slug}/${u.slug}`} k={ki} n={komas.length} path={`${unitPath}?k=${ki + 1}`} label={unitLabel} toc={`/manabi/${c.slug}`} title={bun(toiOf(u))} /> });
+    if (ki < komas.length - 1) list.push({ id: `koma-${ki + 1}`, label: "できた", end: true, node: <KomaEnd id={`${c.slug}/${u.slug}`} k={ki} n={komas.length} path={`${unitPath}?k=${ki + 1}`} label={unitLabel} toc={`/manabi/${c.slug}`} title={bun(toiOf(u))} next={komaLabel(komas[ki + 1], u)} grade={level} /> });
     return list;
   });
 
@@ -324,7 +324,7 @@ export default async function UnitPage({ params }: { params: Params }) {
 
       <div className="mx-wrap">
         <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
-        {komaStages ? <UnitFlow komas={komaStages} /> : <UnitFlow stages={stages} />}
+        {komaStages ? <UnitFlow komas={komaStages} grade={level} /> : <UnitFlow stages={stages} grade={level} />}
         <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
 
         <AdultZone>

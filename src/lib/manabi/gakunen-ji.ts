@@ -32,10 +32,10 @@ export const WORDS: [kana: string, kanji: string][] = [
 export const canKanji = (kanji: string, g: number) => [...kanji].every((c) => kanjiGrade(c) <= g);
 
 /** 学年 g の 子が 読める 書き方に する(ふりがなの 書き方つき) */
-export function gk(text: string, g: number): string {
+export function gk(text: string, g: number, words: [string, string][] = WORDS): string {
   if (!g) return text;
   let out = text;
-  for (const [kana, kanji] of WORDS) {
+  for (const [kana, kanji] of words) {
     if (!canKanji(kanji, g)) continue;
     // 「ねん」は 数字の あとだけ(ざんねん などを かえない)。ほかは ことばの 切れ目にあるときだけ
     // うしろは かな以外か 助詞(の・を・は…)だけ(かんじる などを かえない)
@@ -47,6 +47,13 @@ export function gk(text: string, g: number): string {
   }
   return out;
 }
+
+/**
+ * 学ぶ 画面の ボタンの ことば(つぎへ・つぎの もんだい など)。3年から「次へ」「次の 問題」(2026-12-17 たか「6年生なら 次とか わかる」)。
+ * 「もどる」の 戻は 小学校で 習わない 字なので かなの まま
+ */
+export const BTN_WORDS: [string, string][] = [["もんだい", "問題"], ["たんげん", "単元"], ["つぎ", "次"]];
+export const gkBtn = (text: string, g: number) => gk(text, g, BTN_WORDS);
 
 /** ふりがなの 書き方を はずす(title や aria-label 用) */
 export const gkPlain = (text: string, g: number) => gk(text, g).replace(/\{[^}]*\}/g, "");
