@@ -131,6 +131,7 @@ export const illusts = {
   noppy: chara("noppy"),
   harasensei: chara("harasensei"),
   kurumisensei: chara("kurumisensei"),
+  pokosensei: chara("pokosensei"),
   /* ---------- きせつ・しぜん ---------- */
   sun: (
     <g>
@@ -635,6 +636,14 @@ export const illusts = {
       <circle cx={24} cy={24} r={16} fill="#fff" {...st} />
       <circle cx={24} cy={24} r={10.5} fill="none" {...st} strokeWidth={2} />
       <path d="M19 17l5 7 5-7M24 24v8M19.5 25.5h9M19.5 29h9" fill="none" {...st} strokeWidth={2.2} />
+    </g>
+  ),
+  "s-joho": (
+    <g>
+      <rect x={6} y={8} width={30} height={22} rx={3} fill="#fff" {...st} />
+      <path d="M15 36h12M21 30v6" fill="none" {...st} />
+      <circle cx={30} cy={28} r={7} fill="#fff" {...st} />
+      <path d="M35 33l6 6" fill="none" {...st} strokeWidth={3} />
     </g>
   ),
 } as const;

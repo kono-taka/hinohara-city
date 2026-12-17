@@ -192,7 +192,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             </ul>
             {wake.photo && (
               <figure className="mn-photo mx-reveal">
-                <Image src={wake.photo.src} alt={wake.photo.alt} width={wake.photo.w} height={wake.photo.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+                <Image src={wake.photo.src} alt={plain(wake.photo.alt)} width={wake.photo.w} height={wake.photo.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
               </figure>
             )}
             <div className="mn-say mn-wow">

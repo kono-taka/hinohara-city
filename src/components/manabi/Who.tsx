@@ -2,8 +2,8 @@ import type { CharacterId, Face } from "@/lib/hinopon/art";
 import { Illust, type IllustName } from "./Illust";
 import TalkIcon from "./TalkIcon";
 
-const CHARS = ["hinopon", "noppy", "harasensei", "kurumisensei"] as const;
-const NAMES: Record<string, string> = { hinopon: "ひのぽん", noppy: "のっぴー", harasensei: "はら先生{せんせい}", kurumisensei: "くるみ先生{せんせい}" };
+const CHARS = ["hinopon", "noppy", "harasensei", "kurumisensei", "pokosensei"] as const;
+const NAMES: Record<string, string> = { hinopon: "ひのぽん", noppy: "のっぴー", harasensei: "はら先生{せんせい}", kurumisensei: "くるみ先生{せんせい}", pokosensei: "ぽこ先生{せんせい}" };
 /** なかまなら その なまえ(ふきだしの 下に 出す) */
 export const charName = (name: string) => NAMES[name];
 

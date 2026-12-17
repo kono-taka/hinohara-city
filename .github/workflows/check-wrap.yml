@@ -26,3 +26,6 @@ jobs:
       # まなびの 1本道(npm run check:flow)。全ページを「つぎへ」だけで歩き、流れの途中に入口が出ていないかを数える
       - if: ${{ !cancelled() }}
         run: npm run check:flow -- --conc 6
+      # まなびの ふりがなの 置き場(npm run check:ruby)。読みが 字・絵・わくに かぶったら 失敗
+      - if: ${{ !cancelled() }}
+        run: npm run check:ruby -- --width 375,390 --conc 6

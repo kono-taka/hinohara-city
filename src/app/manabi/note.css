@@ -55,6 +55,7 @@
 :root .mx .mx-s-gaikoku { --mx-tint: #6993ad; --mx-tint-soft: #e3edf3; }
 :root .mx .mx-s-katei { --mx-tint: #c08a6f; --mx-tint-soft: #f4eae4; }
 :root .mx .mx-s-okane { --mx-tint: #b39a5a; --mx-tint-soft: #f2eddf; }
+:root .mx .mx-s-joho { --mx-tint: #7a78b8; --mx-tint-soft: #ececf6; }
 
 /* ── ヘッダー: 紙と 同じ 色に、細い 線 1本 ── */
 :root .mx .mx-header { background: rgba(247, 245, 240, 0.9); border-bottom: 1px solid var(--nt-rule); }
@@ -355,6 +356,19 @@
 
 /* ふりがなを 漢字に 近づける(たか 12/17「漢字とルビの距離が遠い」、iPhone)。Safari は rt の 行の 高さぶん 上に はなれるので 1 に。Chrome は もとから 近く、変わらない */
 :root .mx ruby rt { line-height: 1; }
+/* ふりがな(DS #furigana)。たか 12/17「ふりがな付きの 字が 一段 下がる」「漢字と 読みの 距離が 遠い」。
+   ブラウザ本来の ruby は 読みの ぶん 行を 上にだけ のばす(かくした 読みも 場所を とる)ので、ボタン・わく・見出しの 中で
+   漢字だけ 下に ずれて 見えた。Safari は 読みを 行間の 上の はしに 置くので、漢字から 遠く はなれた。
+   そこで 読みは 漢字の すぐ 上に うかせ(absolute)、その ぶんの すきまは ruby の 行の 高さで 上と 下に 同じだけ とる。
+   行の まん中は かわらないので、まわりの 字・アイコン・わくと そろう。行間が もともと ひろい 文は のびない。
+   置き場(字・絵・わくに かぶらないか)は npm run check:ruby が 点検する */
+:root .mx ruby { position: relative; line-height: max(1lh, 2em); }
+/* ボタン・リンク・タブは 1行の 部品なので、読みが ふちに かからない ように 行を もう少し たかく とる(上下 同じだけ) */
+:root .mx :is(button, a, label, summary, [role="tab"]) ruby { line-height: max(1lh, 2.3em); }
+/* 読みの 下の はしは 漢字の まん中から 0.65字 上(rt の em は 漢字の 半分)。ruby が flex の 子で block に なっても 同じ 所に 出る */
+:root .mx ruby > rt { position: absolute; left: 50%; bottom: calc(50% + 1.3em); transform: translateX(-50%); white-space: nowrap; text-align: center; text-indent: 0; line-height: 1; pointer-events: none; }
+:root .mx ruby.mx-yomi > rt { animation-name: mx-yomi-in-abs; }
+@keyframes mx-yomi-in-abs { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translateX(-50%); } }
 :root .mx .uc.lock .uc-foot { color: #a9a69c; }
 /* 学年ページの 上の 学年の えらびは 小さく 1行(「3年」)。題との 間は ひろく(たか 12/17「えらんだ後は そんなに 重要でない」「距離が近い」) */
 :root .mx .gr-pick.compact .gr-tile { display: flex; align-items: baseline; justify-content: center; gap: 1px; padding: 9px 4px 10px; border-radius: 14px; }
@@ -381,6 +395,7 @@
 :root .mx .mx-s-gaikoku { --mx-pop: #3b8fe8; }
 :root .mx .mx-s-katei { --mx-pop: #f2803a; }
 :root .mx .mx-s-okane { --mx-pop: #e0a400; }
+:root .mx .mx-s-joho { --mx-pop: #6464e0; }
 :root .mx main[class*="mx-s-"] {
   --ac: var(--mx-pop);
   --ac-deep: color-mix(in oklab, var(--mx-pop) 78%, #10141f);
@@ -469,3 +484,5 @@
 :root .mx #mx-kakuu { border-radius: 8px; transition: background-color 0.6s; }
 :root .mx #mx-kakuu.mx-kakuu-hi { animation: mx-kakuu-hi 1.6s ease-out; }
 @keyframes mx-kakuu-hi { 0%, 40% { background: #fff3b0; } 100% { background: transparent; } }
+/* 写真の すぐ 下の 説明は、ふりがなの ぶん 写真から はなす(DS #furigana、check:ruby) */
+:root .mx .mn-photo > .mn-cap { margin-top: 0.5em; }

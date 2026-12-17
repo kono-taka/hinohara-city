@@ -34,6 +34,7 @@ export default function KaimonoPage() {
       </section>
 
       <div className="mx-wrap">
+        <div className="mx-kids">
         <Kaimono
           end={
             <UnitEnd
@@ -47,6 +48,7 @@ export default function KaimonoPage() {
             />
           }
         />
+        </div>
 
         <AdultZone>
           <AdultBlock title="このページについて">

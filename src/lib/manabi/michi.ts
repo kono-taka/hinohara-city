@@ -24,7 +24,7 @@ export type MichiUnit = {
 
 export type Michi = { key: string; title: string; lead: string; units: MichiUnit[] };
 
-export type Hashira = { key: "okane" | "kangaeru"; course: string; title: string; michi: Michi[] };
+export type Hashira = { key: "okane" | "kangaeru" | "joho"; course: string; title: string; michi: Michi[] };
 
 const u = (code: string, title: string, idea: string, meyasu: number, mae: string[], more: Partial<MichiUnit> = {}): MichiUnit => ({ code, title, idea, meyasu, mae, ...more });
 
@@ -162,7 +162,69 @@ export const KANGAERU: Hashira = {
   ],
 };
 
-export const HASHIRA: Hashira[] = [OKANE, KANGAERU];
+/*
+ * じょうほうの力(ITリテラシー。2026-12-17 たか「辞書を引けるより、Google で検索できるほうが今の力。検索に始まり、SNS でやっていいこと・いけないこと、個人情報」)。
+ * 学習指導要領 総則は 情報活用能力(情報モラルを含む)を 学習の基盤と する。教科には まとまって ないので、道すじで 上乗せする。
+ * 記号は「じ+目安の学年-順番」。
+ */
+export const JOHO: Hashira = {
+  key: "joho",
+  course: "joho",
+  title: "じょうほうの力",
+  michi: [
+    {
+      key: "shiraberu",
+      title: "しらべる",
+      lead: "けんさくの言葉{ことば}えらびから、ほんとうか確{たし}かめるまで。",
+      units: [
+        u("じ3-1", "なんて 入れたら 見つかる?", "検索のことば(何について+知りたいこと)", 3, [], { chikara: "国語3年 必要な語句の書き留め方", slug: "kensaku-kotoba" }),
+        u("じ3-2", "見つからない ときは どうする?", "ことばを足す・かえる(しぼる・言いかえる)", 3, ["じ3-1"], { slug: "kotoba-wo-kaeru" }),
+        u("じ3-3", "いちばん 上が いちばん いい?", "広告(お金をはらって上に出しているページ)", 3, ["じ3-2"], { slug: "kokoku" }),
+        u("じ4-1", "だれが 書いた ページ?", "発信者(だれが・いつ書いたか)", 4, ["じ3-3"], { slug: "dare-ga-kaita" }),
+        u("じ4-2", "1つの ページだけで 決めて いい?", "2つ以上で確かめる", 4, ["じ4-1"], { chikara: "国語4年 比較や分類の仕方", slug: "futatsu-de-tashikameru" }),
+        u("じ5-1", "AIの こたえは そのまま 信じて いい?", "生成AIはまちがえることがある(もとの情報で確かめる)", 5, ["じ4-2"], { slug: "ai-no-kotae" }),
+        u("じ5-2", "しらべた ことを つかう ときは?", "出典を書く(人が作ったものを借りるとき)", 5, ["じ4-1"], { chikara: "国語5年 引用・出典", slug: "shutten" }),
+      ],
+    },
+    {
+      key: "mamoru",
+      title: "まもる",
+      lead: "自分{じぶん}と友{とも}だちの じょうほうを まもる。",
+      units: [
+        u("じ3-4", "どこまで 教えて いい?", "個人情報(その人がだれか分かる情報)", 3, [], { slug: "kojin-jouhou" }),
+        u("じ3-5", "パスワードは だれの もの?", "パスワード(自分だけのかぎ)", 3, ["じ3-4"], { slug: "password" }),
+        u("じ4-3", "しゃしんから 何が 分かる?", "写真にうつる情報(場所・学校が分かる)", 4, ["じ3-4"], { slug: "shashin-kara" }),
+        u("じ4-4", "「当たりました!」は ほんとう?", "あやしいメッセージ(急がせる・ただ・ひみつ)", 4, ["じ3-5"], { slug: "ayashii-message" }),
+      ],
+    },
+    {
+      key: "tsunagaru",
+      title: "つながる",
+      lead: "顔{かお}が見{み}えない あいてと、ことばで つながる。",
+      units: [
+        u("じ3-6", "文字だけで 気もちは つたわる?", "顔が見えないことば(受け取り方がちがう)", 3, [], { slug: "moji-dake" }),
+        u("じ4-5", "おくった ことばは けせる?", "一度出したら消せない(コピーされる)", 4, ["じ3-6", "じ4-3"], { slug: "kesenai" }),
+        u("じ5-4", "友だちの しゃしん、のせて いい?", "人の写真はその人のもの(聞いてからのせる)", 5, ["じ4-5"], { slug: "hito-no-shashin" }),
+        u("じ5-5", "ネットで 知りあった 人は だれ?", "ネットの相手(名前も顔も本当とはかぎらない)", 5, ["じ3-4", "じ4-5"], { slug: "net-no-aite" }),
+        u("じ6-1", "いやな ことが あったら?", "こまったとき(のこす・ブロック・大人に話す)", 6, ["じ5-5"], { slug: "komatta-toki" }),
+        u("じ6-2", "おすすめは だれが えらぶ?", "おすすめのしくみ(見たものに似たものが出る)", 6, ["じ3-3"], { slug: "osusume" }),
+      ],
+    },
+    {
+      key: "shikumi",
+      title: "しくみ",
+      lead: "ただの ゲームや ガチャの、お金{かね}の しくみを 知{し}る。",
+      units: [
+        u("じ4-6", "ただの ゲームは どうやって もうける?", "広告でもうけるしくみ(使う人は時間をはらう)", 4, ["じ3-3"], { slug: "tada-no-shikumi" }),
+        u("じ5-3", "ボタン 1つで お金が かかる?", "ネットの課金(画面の中でもお金が動く)", 5, ["じ4-4", "じ4-6"], { slug: "kakin" }),
+        u("じ5-6", "ガチャは なぜ また ひきたくなる?", "ガチャ(出る割合・ひかせるしかけ)", 5, ["じ5-3"], { slug: "gacha" }),
+        u("じ6-3", "わたしの じょうほうは だれが ほしがる?", "集められる情報(広告に使われる・権限)", 6, ["じ4-6", "じ6-2"], { slug: "joho-wo-atsumeru" }),
+      ],
+    },
+  ],
+};
+
+export const HASHIRA: Hashira[] = [OKANE, KANGAERU, JOHO];
 
 /** 柱の中の すべての 単元 */
 export function allUnits(h: Hashira): MichiUnit[] {

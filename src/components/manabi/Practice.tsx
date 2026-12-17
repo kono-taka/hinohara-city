@@ -276,7 +276,7 @@ export function ExItem({
           </p>
         </div>
       ) : ex.photo ? (
-        <div className="mn-fig mn-ex-photo"><Image src={ex.photo.src} alt={ex.photo.alt} width={ex.photo.w} height={ex.photo.h} sizes="(max-width: 760px) 100vw, 640px" quality={90} /></div>
+        <div className="mn-fig mn-ex-photo"><Image src={ex.photo.src} alt={plain(ex.photo.alt)} width={ex.photo.w} height={ex.photo.h} sizes="(max-width: 760px) 100vw, 640px" quality={90} /></div>
       ) : (
         fig && <div className="mn-fig">{fig}</div>
       )}
