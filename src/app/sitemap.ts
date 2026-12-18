@@ -251,6 +251,7 @@ const m = (path: string, priority: number, freq: Freq = "monthly"): PageDef => (
 const manabiPages: PageDef[] = [
   m("/manabi", 0.9, "weekly"),
   m("/manabi/about", 0.6),
+  m("/manabi/doutoku", 0.7),
   ...GRADES.map((g) => m(`/manabi/nen/${g}`, 0.8, "weekly")),
   ...courses.map((c) => m(`/manabi/${c.slug}`, c.units.length ? 0.8 : 0.4)),
   ...courses.flatMap((c) => c.units.map((u) => m(`/manabi/${c.slug}/${u.slug}`, 0.7))),
