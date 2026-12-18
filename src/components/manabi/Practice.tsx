@@ -13,6 +13,8 @@ import Cheer from "./Cheer";
 import Figure, { pickValues } from "./Figure";
 import { Speak } from "./Speak";
 import { markDone, markTobi, useShowAll } from "@/lib/manabi/progress";
+import { useFromRoad } from "./useRoadToc";
+import Link from "next/link";
 import { useFlow } from "./UnitFlow";
 import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { CheerDone } from "./Cheer";
@@ -359,7 +361,7 @@ function TapIcon() {
   );
 }
 
-function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; figs: React.ReactNode[]; /** clean: どれも 1かいめで できた(まちがい・こたえを 見る なし) */ onAllDone?: (clean: boolean) => void; /** ぜんぶ できた あとに 出す もの(べつの もんだい) */ more?: React.ReactNode }) {
+function PracticeList({ items, figs, onAllDone, onStuck, more }: { items: Exercise[]; figs: React.ReactNode[]; /** 1つの 問題で 2回 まちがえた(学年の ない みちの「もとの なぞ」) */ onStuck?: () => void; /** clean: どれも 1かいめで できた(まちがい・こたえを 見る なし) */ onAllDone?: (clean: boolean) => void; /** ぜんぶ できた あとに 出す もの(べつの もんだい) */ more?: React.ReactNode }) {
   const [state, setState] = useState<State[]>(() => items.map(blank));
   const [cur, setCur] = useState(0);
   const all = useShowAll();
@@ -376,6 +378,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
   const set = (i: number, patch: Partial<State>) => {
     const next = state.map((s, k) => (k === i ? { ...s, ...patch } : s));
     if (!state.every(solved) && next.every(solved)) onAllDone?.(next.every((x) => x.miss === 0 && !x.shown));
+    if ((patch.miss ?? 0) >= 2 && state[i].miss < 2) onStuck?.();
     setState(next);
   };
   // つぎ = この あとの まだの 問題。なければ はじめから さがす
@@ -545,12 +548,17 @@ export default function Practice({
   figs,
   course,
   unit,
+  mae,
 }: {
   items: Exercise[];
   figs: React.ReactNode[];
   course?: string;
   unit?: string;
+  /** 学年の ない みちの「もと」(michi-mae.ts)。つまずいたら この なぞを 見せる */
+  mae?: { href: string; toi: string };
 }) {
+  const fromRoad = useFromRoad(course);
+  const [stuck, setStuck] = useState<"no" | "open" | "closed">("no");
   const [round, setRound] = useState<{ n: number; items: Exercise[] } | null>(null);
   const can = !!course && !!unit && canGenerate(course, unit);
   const next = () => {
@@ -569,6 +577,7 @@ export default function Practice({
         items={list}
         figs={listFigs}
         onAllDone={course && unit ? () => markDone(`${course}/${unit}`) : undefined}
+        onStuck={mae && fromRoad ? () => setStuck((x) => (x === "no" ? "open" : x)) : undefined}
         more={
           can && (
             <div className="mn-more">
@@ -580,6 +589,15 @@ export default function Practice({
           )
         }
       />
+      {/* みちから 来た 子が つまずいたら、もとの なぞを 1つ 見せる(1回だけ)。学年・単元名は 言わない(設計案 4.5) */}
+      {stuck === "open" && mae && (
+        <div className="mn-modoru" role="dialog" aria-labelledby="mn-modoru-h">
+          <p id="mn-modoru-h" className="mn-modoru-h">{bun("この なぞが とけると、いまの なぞも とけるよ")}</p>
+          <p className="mn-modoru-nazo"><span className="q" aria-hidden="true">?</span><span>{bun(mae.toi)}</span></p>
+          <Link className="mx-btn mn-modoru-go" href={mae.href}>いって みる</Link>
+          <button type="button" className="mx-btn ghost mn-modoru-stay" onClick={() => setStuck("closed")}>このまま つづける</button>
+        </div>
+      )}
     </div>
   );
 }

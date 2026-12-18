@@ -23,3 +23,19 @@ export default function useRoadToc(toc: string): string {
     () => toc,
   );
 }
+
+/** みちから ひらいた 単元か(この 教科が その みちに ある とき) */
+export function useFromRoad(course?: string): boolean {
+  return useSyncExternalStore(
+    noop,
+    () => {
+      try {
+        const r = findRoad(window.sessionStorage.getItem(FROM) ?? "");
+        return !!(r && course && r.courses.includes(course));
+      } catch {
+        return false;
+      }
+    },
+    () => false,
+  );
+}

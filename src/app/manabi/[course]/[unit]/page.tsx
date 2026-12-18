@@ -29,10 +29,21 @@ import "@/components/manabi/bamen.css";
 import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
+import { SANSU_MAE } from "@/lib/manabi/michi-mae";
 import Blocks from "@/components/manabi/Blocks";
 import type { Block } from "@/lib/manabi/types";
 import Image from "next/image";
 import { breadcrumbLd, courseLabel, ldJson, manabiMeta, plainText, unitDescription, unitLd, unitTitle } from "@/lib/manabi/seo";
+
+
+/** 学年の ない みちの「もと」の なぞ(つまずいた ときに れんしゅうで 見せる。michi-mae.ts) */
+function maeOf(id: string): { href: string; toi: string } | undefined {
+  const m = SANSU_MAE[id];
+  if (!m) return undefined;
+  const [mc, mu] = m.split("/");
+  const hit = findCourseUnit(mc, mu);
+  return hit ? { href: `/manabi/${m}`, toi: toiOf(hit.u) } : undefined;
+}
 
 export const dynamicParams = false;
 
@@ -218,7 +229,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (u.practice.length > 0) stages.push({ id: "practice", label: L.practice, own: true, node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="practice" title={L.practice} />
-            <Practice course={course} unit={unit} items={practice} figs={practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
+            <Practice course={course} unit={unit} mae={maeOf(`${c.slug}/${u.slug}`)} items={practice} figs={practice.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))} />
           </section>
   ) });
   if (u.think) stages.push({ id: "think", label: "なぜ?", node: (
