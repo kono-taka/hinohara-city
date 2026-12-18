@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import TalkIcon from "./TalkIcon";
@@ -59,8 +60,13 @@ export default function Sagasu({ src, w, h, alt, items }: { src: string; w: numb
     const x = ((e.clientX - r.left) / r.width) * 100;
     const y = ((e.clientY - r.top) / r.height) * 100;
     setTap({ x, y });
-    if (hit(cur, x, y)) setFound(true);
-    else setMiss((m) => m + 1);
+    if (hit(cur, x, y)) {
+      oto("ok");
+      setFound(true);
+    } else {
+      oto("ng");
+      setMiss((m) => m + 1);
+    }
   };
   return (
     <figure className="sg mx-reveal">

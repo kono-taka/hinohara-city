@@ -1,5 +1,7 @@
 "use client";
 
+import { useOtoWhen } from "./Oto";
+import { oto } from "@/lib/manabi/oto";
 import Image from "next/image";
 import { useMemo, useState, type ReactNode } from "react";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
@@ -64,9 +66,10 @@ function Mise({ budget, cart, setCart, mae }: { budget: number; cart: string[]; 
   const [miss, setMiss] = useState<string | null>(null);
   const used = cart.reduce((s, id) => s + (shinaOf(id)?.price ?? 0), 0);
   const left = budget - used;
+  useOtoWhen(cart.length > 0 && left === 0);
   const tap = (s: Shina) => {
     if (cart.includes(s.id)) { setCart(cart.filter((x) => x !== s.id)); setMiss(null); return; }
-    if (s.price > left) { setMiss(s.id); return; }
+    if (s.price > left) { oto("ng"); setMiss(s.id); return; }
     setCart([...cart, s.id]);
     setMiss(null);
   };

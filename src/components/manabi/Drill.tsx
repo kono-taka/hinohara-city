@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import Cheer from "./Cheer";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CharacterAnim, CharacterIcon } from "@/components/hinopon/Character";
@@ -223,6 +224,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
     if (pick) setGot(pick);
     const firstTry = tries === 0 && !missed.current.has(q.key);
     if (q.kind === "kaki" && tries === 0 && !requeued.current[q.key]) recordKanji(q.key, ok);
+    oto(ok ? "ok" : "ng");
     if (ok) {
       if (firstTry) first.current.add(q.key);
       setStreak((s) => s + 1);

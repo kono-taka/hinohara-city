@@ -1,5 +1,6 @@
 "use client";
 
+import { useOtoWhen } from "./Oto";
 import { Fragment, useState } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
 import TalkIcon from "./TalkIcon";
@@ -390,6 +391,7 @@ function SharePlay({ n: n0, d, icon }: { n: number; d: number; icon?: IllustName
   const left = n - k * d;
   const done = left < d;
   const q = Math.floor(n / d), r = n % d;
+  useOtoWhen(done && r === 0);
   const plateW = 84;
   const W = Math.max(d * (plateW + 8) + 8, 260);
   const pileCols = 10;
@@ -455,6 +457,7 @@ function KubaruPlay({ who, item, n }: { who: IllustName[]; item: IllustName; n: 
   useStepPartDone(done);
   const whoName = ICON_NAME[who[0]] && who.every((w) => w === who[0]) ? ICON_NAME[who[0]] : "どうぶつ";
   const itemName = ICON_NAME[item] ?? "もの";
+  useOtoWhen(left === 0 && given === who.length);
   const give = (i: number) => { if (got[i] || left === 0) return; setGot((g) => g.map((v, j) => (j === i ? true : v))); };
   return (
     <div className="pl">
@@ -493,6 +496,7 @@ function DeciPlay({ max = 20 }: { max?: number }) {
   const [n, setN] = useState(3);
   const v = n % 10 === 0 ? String(n / 10) : `${Math.floor(n / 10)}.${n % 10}`;
   const bars = Math.ceil(max / 10);
+  useOtoWhen(n === 10);
   return (
     <div className="pl">
       <svg viewBox={`0 0 ${bars * 120 + 10} 230`} width="100%" style={{ maxWidth: bars * 120 + 10 }} role="img" aria-label={`${v}L`}>

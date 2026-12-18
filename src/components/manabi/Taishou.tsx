@@ -1,5 +1,6 @@
 "use client";
 
+import { useOtoWhen } from "./Oto";
 import { useState } from "react";
 import TalkIcon from "./TalkIcon";
 import type { CharacterId, Face } from "@/lib/hinopon/art";
@@ -68,6 +69,7 @@ function Oru({ shapes }: { shapes: TaishouShape[] }) {
   const [shape, setShape] = useState(shapes[0]);
   const [stage, setStage] = useState(0); // 0 ひらいて いる 1 おった 2 重なる 点
   const fit = FITS.sen[shape];
+  useOtoWhen(stage === 1 && fit);
   const p = PTS[shape];
   const choose = (s: TaishouShape) => { setShape(s); setStage(0); };
   const folded = stage === 1; // 重なる 点は ひらいて 見せる
@@ -120,6 +122,7 @@ function Mawasu({ shapes }: { shapes: TaishouShape[] }) {
   const [shape, setShape] = useState(shapes[0]);
   const [stage, setStage] = useState(0); // 0 もとの 形 1 まわした 2 重なる 点
   const fit = FITS.ten[shape];
+  useOtoWhen(stage === 1 && fit);
   const p = PTS[shape];
   const choose = (s: TaishouShape) => { setShape(s); setStage(0); };
   const turned = stage >= 1;

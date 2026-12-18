@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import { oto } from "@/lib/manabi/oto";
+import { useEffect, useRef } from "react";
+import { oto, type Oto } from "@/lib/manabi/oto";
 
 /**
  * まなび ぜんたいの 押した 音。押せる ものを 押した ときに 小さく 鳴らす。
@@ -13,7 +13,8 @@ import { oto } from "@/lib/manabi/oto";
 export default function OtoRoot() {
   useEffect(() => {
     const down = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest?.(".mx a, .mx button, .mx [role=button]");
+      // 絵の 中の 押せる こま(svg)も 押せる ものと して 鳴らす
+      const el = (e.target as HTMLElement | null)?.closest?.(".mx a, .mx button, .mx [role=button], .mx .pl-piece, .mx .pl-lid");
       if (!el || (el as HTMLButtonElement).disabled) return;
       if (el.classList.contains("mn-pager-next")) {
         if (el.getAttribute("aria-disabled") !== "true") oto("next");
@@ -43,4 +44,16 @@ export default function OtoRoot() {
     };
   }, []);
   return null;
+}
+
+/**
+ * 部品の 中で「できた」に なった ときに 鳴らす(正誤の しるしを 出さない あそび用)。
+ * false → true に かわった ときだけ 鳴る。はじめから true の ときは 鳴らさない。
+ */
+export function useOtoWhen(on: boolean, kind: Oto = "ok") {
+  const prev = useRef(on);
+  useEffect(() => {
+    if (on && !prev.current) oto(kind);
+    prev.current = on;
+  }, [on, kind]);
 }

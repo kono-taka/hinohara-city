@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import { useState } from "react";
 import TalkIcon from "./TalkIcon";
 import type { KPage } from "@/lib/manabi/types";
@@ -93,8 +94,14 @@ export function AyashiiPlay({ from, lines }: { from: string; lines: { text: stri
   const [miss, setMiss] = useState<number | null>(null);
   const marks = lines.filter((l) => l.mark).length;
   const tap = (i: number) => {
-    if (lines[i].mark) { setHit((h) => (h.includes(i) ? h : [...h, i])); setMiss(null); }
-    else setMiss(i);
+    if (lines[i].mark) {
+      if (!hit.includes(i)) oto("ok");
+      setHit((h) => (h.includes(i) ? h : [...h, i]));
+      setMiss(null);
+    } else {
+      oto("ng");
+      setMiss(i);
+    }
   };
   const last = hit.length ? lines[hit[hit.length - 1]].mark! : "";
   const say = hit.length === marks
