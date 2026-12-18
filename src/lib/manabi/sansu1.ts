@@ -146,7 +146,7 @@ const units: Unit[] = [
     no: 3,
     title: "いくつと いくつ",
     toi: "5は、いくつと いくつに わけられる?",
-    nazo: { zu: { k: "fig", fig: { k: "parts", n: 5, show: 2, cover: true } }, imi: "ぜんぶで 5こ。2こ 見えて いて、のこりは はこの 中", line: "はこの 中は いくつ?", choices: ["2", "3", "4", "わからない"], seikai: "3", shiki: "2 + 3 = 5", kotae: "5は 2と 3" },
+    nazo: { zu: { k: "fig", fig: { k: "parts", n: 5, show: 2, cover: true }, note: "ぜんぶで 5" }, imi: "ぜんぶで 5こ。2こ 見えて いて、のこりは はこの 中", line: "はこの 中は いくつ?", choices: ["2", "3", "4", "わからない"], seikai: "3", shiki: "2 + 3 = 5", kotae: "5は 2と 3" },
     term: 1,
     hours: 7,
     cs: ["A1d"],

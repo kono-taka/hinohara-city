@@ -1,3 +1,4 @@
+import { bun } from "./bun";
 import type { NazoZu as Zu } from "@/lib/manabi/types";
 import Figure from "./Figure";
 
@@ -28,6 +29,11 @@ export default function NazoZu({ zu, imi }: { zu: Zu; imi: string }) {
       </svg>
     );
   }
-  if (zu.k === "fig") return <div className="nz-fig" role="img" aria-label={imi}><Figure fig={zu.fig} /></div>;
+  if (zu.k === "fig") return (
+    <div className="nz-fig" role="img" aria-label={imi}>
+      <Figure fig={zu.fig} />
+      {zu.note && <p className="nz-note">{bun(zu.note)}</p>}
+    </div>
+  );
   return null;
 }
