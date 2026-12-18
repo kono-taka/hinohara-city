@@ -27,7 +27,7 @@ export type Figure =
   /** とけい */
   | { k: "clock"; h: number; m: number }
   /** 長さくらべ(テープ) */
-  | { k: "bars"; items: { label: string; len: number }[]; unit?: boolean }
+  | { k: "bars"; items: { label: string; len: number; /** はしの ずれ(ますの 数)。ずらすと そろえる 線が 消え、ますを しく */ x?: number }[]; unit?: boolean }
   /** かずの線 */
   | { k: "line"; from: number; to: number; marks?: number[]; blank?: number[] }
   /** 絵をならべる(なんばんめ・なかまづくり) */
@@ -241,6 +241,15 @@ export type Exercise = {
   help?: Figure;
   /** こたえを 見た ときの かんがえかた */
   why?: string;
+  /**
+   * ぱっと見: 図を すこしの あいだ(約1.5秒)だけ 見せて かくす。まとまり(5・10・たば)で 見る 力を はかる 問いで、
+   * 1つずつ 数える ひまを あたえない。「もういちど みる」で また 見られる(つまずいた 子は 数えて よい)。
+   */
+  flash?: boolean;
+  /** せいかいの あとに 出す 図(こたえを 図で 見せる。くばった あと・そろえた あと・かくれた ●が 出た あと など) */
+  after?: Figure;
+  /** せいかいの あとの 1行(やって みた あとに ことばに する) */
+  then?: string;
 };
 
 /** ステップ: 1つの ことだけを まなび、すぐ 1もん たしかめる */

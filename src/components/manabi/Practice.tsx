@@ -18,6 +18,7 @@ import Link from "next/link";
 import { useFlow } from "./UnitFlow";
 import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { CheerDone } from "./Cheer";
+import Flash from "./Flash";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
@@ -268,6 +269,7 @@ export function ExItem({
       }}
     >
       <div className="mn-ex-q"><span>{bun(ex.q)}</span><Speak text={plain(ex.q)} mini /></div>
+      <Flash on={!!ex.flash} hidden={hidden} done={s.result === "ok"}>
       {tap ? (
         <div className="mn-fig mn-tap">
           <Figure fig={tap} pick={{ value: s.value || null, on: check, result: s.result === "ok" || s.result === "ng" ? s.result : null }} />
@@ -282,6 +284,7 @@ export function ExItem({
       ) : (
         fig && <div className="mn-fig">{fig}</div>
       )}
+      </Flash>
       {tap ? null : ex.choices ? (
         // 長い えらびが 1つでも あれば、ぜんぶ 横いっぱいの 1列に そろえる(12/16 たか「選択肢のサイズ/文字寄せがブレる」)
         <div className={`mn-choices${ex.choices.some((c) => c.length > 6) ? " list" : ""}`}>
@@ -328,6 +331,12 @@ export function ExItem({
         </form>
       )}
       {s.result === "ok" && <div className="mn-res ok"><Burst /><Cheer /></div>}
+      {s.result === "ok" && (ex.after || ex.then) && (
+        <div className="mn-after">
+          {ex.after && <div className="mn-fig"><Figure fig={ex.after} /></div>}
+          {ex.then && <p className="mn-after-t">{bun(ex.then)}</p>}
+        </div>
+      )}
       {s.result === "ng" && <div key={s.miss} className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" /><span>{bun(retryLine(ex, s.value, s.miss))}</span></div>}
       {s.result === "open" && (
         <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
