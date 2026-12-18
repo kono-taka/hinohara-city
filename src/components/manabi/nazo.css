@@ -15,3 +15,4 @@
 .mx .nz-ans .nz-ans-t { font-size: 20px; font-weight: 700; color: #177a4c; }
 .mx .nz-shiki { font-size: 28px !important; font-weight: 700; letter-spacing: 0.04em; }
 :root .mx .nz-ch.wide { grid-column: 1 / -1; font-size: 17px; }
+.mx .nz-fig { display: flex; justify-content: center; }
