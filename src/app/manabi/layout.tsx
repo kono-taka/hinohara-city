@@ -36,6 +36,11 @@ export const metadata: Metadata = {
     default: "まなびのはらっぱ｜だれでも学べるWeb教科書",
     template: "%s｜まなびのはらっぱ",
   },
+  // まなびのはらっぱ の タブの しるしは のっぴー(市サイトの /icon.png と 分ける)
+  icons: {
+    icon: { url: "/manabi/icon.svg", type: "image/svg+xml" },
+    apple: "/manabi/apple-icon.png",
+  },
 };
 
 /** メニューで なかまカードを 数える ための、学年ごとの まちの かく(題は いらない) */

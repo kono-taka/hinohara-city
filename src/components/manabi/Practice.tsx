@@ -14,6 +14,7 @@ import Figure, { pickValues } from "./Figure";
 import { Speak } from "./Speak";
 import { markDone, useShowAll } from "@/lib/manabi/progress";
 import { useFlow } from "./UnitFlow";
+import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { CheerDone } from "./Cheer";
 
 /*
@@ -275,7 +276,7 @@ export function ExItem({
           </p>
         </div>
       ) : ex.photo ? (
-        <div className="mn-fig mn-ex-photo"><Image src={ex.photo.src} alt={ex.photo.alt} width={ex.photo.w} height={ex.photo.h} sizes="(max-width: 760px) 100vw, 640px" quality={90} /></div>
+        <div className="mn-fig mn-ex-photo"><Image src={ex.photo.src} alt={plain(ex.photo.alt)} width={ex.photo.w} height={ex.photo.h} sizes="(max-width: 760px) 100vw, 640px" quality={90} /></div>
       ) : (
         fig && <div className="mn-fig">{fig}</div>
       )}
@@ -436,7 +437,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
           )}
           <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => (cur < items.length - 1 ? setCur(cur + 1) : flow.next())}>
             {/* さいごの 問題までは「つぎの もんだい」、さいごだけ「つぎへ」(12/16 たか「つぎの ページに すすむ ように 見える」) */}
-            {cur < items.length - 1 ? "つぎの もんだい" : "つぎへ"}
+            {bun(gkBtn(cur < items.length - 1 ? "つぎの もんだい" : "つぎへ", flow.g))}
             <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
@@ -445,7 +446,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
           <div className="mn-pager">
             <button type="button" className="mx-btn ghost mn-pager-back" disabled aria-hidden="true" tabIndex={-1}>もどる</button>
             <button type="button" className={`mx-btn mn-pager-next ${ready ? "ready" : "wait"}`} onClick={() => setCur(nextOpen)}>
-              {ready ? "つぎの もんだい" : "あとで やる"}
+              {bun(gkBtn(ready ? "つぎの もんだい" : "あとで やる", flow.g))}
               <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </div>
@@ -493,6 +494,7 @@ export function StepCheck({ ex, n, onDone }: { ex: Exercise; n: number; onDone?:
  * k を わたすと Steps が「つぎへ」で つぎの もんだいへ すすめる。k が ない(?all=1 など)ときだけ 中に「つぎの もんだい」を 出す。
  */
 export function StepChecks({ exs, n, k: kOut, onOk, onDone }: { exs: Exercise[]; n: number; /** いまの もんだい(Steps が もつ) */ k?: number; /** いまの もんだいが できた */ onOk?: (k: number) => void; onDone?: () => void }) {
+  const flowG = useFlow().g;
   const [kIn, setKIn] = useState(0);
   const [okAt, setOkAt] = useState(-1);
   const k = kOut ?? kIn;
@@ -527,7 +529,7 @@ export function StepChecks({ exs, n, k: kOut, onOk, onDone }: { exs: Exercise[];
       />
       {kOut === undefined && many && ok && k < exs.length - 1 && (
         <button type="button" className="mx-btn sun mn-step-checks-next" onClick={() => setKIn(k + 1)}>
-          つぎの もんだい
+          {bun(gkBtn("つぎの もんだい", flowG))}
         </button>
       )}
     </div>

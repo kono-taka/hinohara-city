@@ -172,7 +172,7 @@ const pages: PageDef[] = [
   { path: "/furusato/H008",                 freq: "monthly", priority: 0.6 },
 
   // ── お知らせ ──
-  { path: "/news",                           freq: "daily",   priority: 0.9, lastmod: "2026-12-15" },
+  { path: "/news",                           freq: "daily",   priority: 0.9, lastmod: "2026-12-18" },
   { path: "/news/r8-haienkyukin-yobo",     freq: "monthly", priority: 0.5, lastmod: "2026-12-15" },
   { path: "/news/r8-suishin-komon",        freq: "monthly", priority: 0.5, lastmod: "2026-12-13" },
   { path: "/news/r8-nenmatsu-iryo",        freq: "monthly", priority: 0.5, lastmod: "2026-12-11" },
@@ -212,6 +212,7 @@ const pages: PageDef[] = [
   { path: "/news/kosodate-ichiji",         freq: "monthly", priority: 0.5 },
   { path: "/news/r8-018",                  freq: "monthly", priority: 0.5 },
   { path: "/news/r8-biwa-chokubai",        freq: "monthly", priority: 0.5 },
+  { path: "/news/r8-nenmatsu-shisetsu", freq: "monthly", priority: 0.5, lastmod: "2026-12-18" },
   { path: "/news/r8-nozei",                freq: "monthly", priority: 0.5 },
   { path: "/news/renewal2026",             freq: "monthly", priority: 0.4 },
   { path: "/news/r8-yamabiko-koutsuu",     freq: "monthly", priority: 0.5, lastmod: "2026-06-12" },
@@ -250,6 +251,7 @@ const m = (path: string, priority: number, freq: Freq = "monthly"): PageDef => (
 const manabiPages: PageDef[] = [
   m("/manabi", 0.9, "weekly"),
   m("/manabi/about", 0.6),
+  m("/manabi/doutoku", 0.7),
   ...GRADES.map((g) => m(`/manabi/nen/${g}`, 0.8, "weekly")),
   ...courses.map((c) => m(`/manabi/${c.slug}`, c.units.length ? 0.8 : 0.4)),
   ...courses.flatMap((c) => c.units.map((u) => m(`/manabi/${c.slug}/${u.slug}`, 0.7))),
@@ -259,6 +261,8 @@ const manabiPages: PageDef[] = [
   ...GRADES.map((g) => m(`/manabi/drill/${g}`, 0.6)),
   ...BAMEN.map((b) => m(`/manabi/bamen/${b.slug}`, 0.6)),
   m("/manabi/zukan", 0.6),
+  m("/manabi/chizucho", 0.6),
+  m("/manabi/kaimono", 0.6),
   m("/manabi/eigo", 0.7),
   ...EIGO.map((x) => m(`/manabi/eigo/${x.slug}`, 0.6)),
 ];

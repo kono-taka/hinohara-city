@@ -9,7 +9,7 @@ import TalkIcon from "./TalkIcon";
  * 絵の ばしょを タッチ → はら先生が「〜は なにを する ところ?」と きく →「こたえを みる」で 答え。
  * 自動では すすまない(家で 1人で、自分の ペースで)。見た ばしょには しるしが つく。
  */
-export default function PicQuiz({ img, w, h, alt, spots }: { img: string; w: number; h: number; alt: string; spots: Spot[] }) {
+export default function PicQuiz({ img, w, h, alt, spots, noun = "へや" }: { img: string; w: number; h: number; alt: string; spots: Spot[]; /** さがす もの(へや・ところ など) */ noun?: string }) {
   const [cur, setCur] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const [seen, setSeen] = useState<Set<number>>(new Set());
@@ -53,7 +53,7 @@ export default function PicQuiz({ img, w, h, alt, spots }: { img: string; w: num
         ))}
       </div>
       </div>
-      <p className="pq-tip">{bun("えの なかの へやの なまえを タッチしよう。えは よこに うごかせるよ。")}</p>
+      <p className="pq-tip">{bun(noun === "へや" ? "えの なかの へやの なまえを タッチしよう。えは よこに うごかせるよ。" : `しゃしんの なかで 気{き}に なる ${noun}を タッチしよう。よこに うごかせるよ。`)}</p>
       <div className="pq-box" aria-live="polite">
         {s ? (
           <>
@@ -68,9 +68,9 @@ export default function PicQuiz({ img, w, h, alt, spots }: { img: string; w: num
             )}
           </>
         ) : (
-          <p className="pq-hint">{bun("きに なる へやを えらんでね。")}</p>
+          <p className="pq-hint">{bun(`きに なる ${noun}を えらんでね。`)}</p>
         )}
-        <p className="pq-count">{bun(`しらべた へや ${seen.size} / ${spots.length}`)}</p>
+        <p className="pq-count">{bun(`しらべた ${noun} ${seen.size} / ${spots.length}`)}</p>
       </div>
     </figure>
   );

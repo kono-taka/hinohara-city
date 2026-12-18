@@ -141,6 +141,21 @@ export const SRC = src({
     title: "第522条(契約の成立と方式)・第5条(未成年者の法律行為)",
     url: "https://laws.e-gov.go.jp/law/129AC0000000089",
   },
+  /* 3つの力: じょうほう */
+  mextJohoTebiki: {
+    by: "文部科学省",
+    title: "教育の情報化に関する手引(追補版)(2020) 第2章 情報活用能力の育成・情報モラル教育",
+    url: "https://www.mext.go.jp/a_menu/shotou/zyouhou/detail/mext_00117.html",
+  },
+  mextSousoku: {
+    by: "文部科学省",
+    title: "小学校学習指導要領(平成29年告示) 第1章 総則 第2の2(1)(情報活用能力を学習の基盤となる資質・能力とする)",
+  },
+  soumuTrouble: {
+    by: "総務省",
+    title: "インターネットトラブル事例集(2025年版)",
+    url: "https://www.soumu.go.jp/use_the_internet_wisely/trouble/",
+  },
 });
 
 export const ref = (k: keyof typeof SRC, use: string): Ref => ({ ...SRC[k], use });

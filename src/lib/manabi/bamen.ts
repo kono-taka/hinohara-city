@@ -324,8 +324,8 @@ const BAMEN_SRC: Bamen[] = [
       {
         title: "たまを なげる",
         yaku: "tsukau",
-        tags: ["taiiku1:T2"],
-        units: ["taiiku1/ball"],
+        tags: ["seikatsu1:T2"],
+        units: ["seikatsu1/ball"],
         body: [
           { t: "photo", src: "/manabi/photo/bamen-tamaire.webp", w: 1200, h: 896, alt: "うんどうかいの 玉入{たまい}れ。赤{あか}い かごと 白{しろ}い かごに むかって、赤{あか}組{ぐみ}と 白{しろ}組{ぐみ}の 子{こ}どもが 玉{たま}を なげて いる" },
           p("秋{あき}の 運動会{うんどうかい}。1年生{ねんせい}は 玉入{たまい}れです。のっぴーは 赤組{あかぐみ}。ひのぽんは 白組{しろぐみ}。"),
@@ -538,8 +538,8 @@ const BAMEN_SRC: Bamen[] = [
       {
         title: "どの がっきに する?",
         yaku: "tsukau",
-        tags: ["ongaku1:M3", "ongaku1:K1"],
-        units: ["ongaku1/gakki-no-oto"],
+        tags: ["seikatsu1:M3", "seikatsu1:K1"],
+        units: ["seikatsu1/gakki-no-oto"],
         body: [
           { t: "photo", src: "/manabi/photo/bamen-ongakukai.webp", w: 1200, h: 896, alt: "音楽室{おんがくしつ}の つくえに トライアングル、すず、タンバリン、小{こ}だいこ。みどりの シャツの 男{おとこ}の子{こ}が カスタネットを 手{て}に もって いる", caption: "みどりの シャツの 子{こ}が のっぴー" },
           p("もうすぐ 音楽会{おんがくかい}。1年生{ねんせい}は、歌{うた}に あわせて がっきを たたきます。"),
@@ -551,8 +551,8 @@ const BAMEN_SRC: Bamen[] = [
       {
         title: "リズムを よむ",
         yaku: "tsukau",
-        tags: ["ongaku1:K2"],
-        units: ["ongaku1/rizumu"],
+        tags: ["seikatsu1:K2"],
+        units: ["seikatsu1/rizumu"],
         body: [
           p("先生{せんせい}が、カスタネットの リズムを 見{み}せて くれました。"),
           { t: "diagram", d: { k: "beat", pattern: "ta ta ta un" }, caption: "たん・たん・たん・うん" },
@@ -574,8 +574,8 @@ const BAMEN_SRC: Bamen[] = [
       {
         title: "じぶんの おとしか きこえない",
         yaku: "tsukau",
-        tags: ["ongaku1:K1"],
-        units: ["ongaku1/haku"],
+        tags: ["seikatsu1:K1"],
+        units: ["seikatsu1/haku"],
         body: [
           p("みんなで あわせて みました。数{かず}は あって いるのに、音{おと}が ばらばらに 聞{き}こえます。"),
           { t: "say", who: "noppy", face: "worried", text: "いっしょうけんめい たたくと、自分{じぶん}の 音{おと}しか 聞{き}こえない。どう すれば そろうんだろう。" },
@@ -861,8 +861,8 @@ const BAMEN_SRC: Bamen[] = [
       {
         title: "かみを きる",
         yaku: "tsukau",
-        tags: ["zuko1:Z4"],
-        units: ["zuko1/hasami"],
+        tags: ["seikatsu1:Z4"],
+        units: ["seikatsu1/hasami"],
         body: [
           { t: "photo", src: "/manabi/photo/bamen-kazari.webp", w: 1200, h: 896, alt: "きょうしつで、1ねんせいが おりがみの わっかを つないで かざりを つくって いる", caption: "みどりの シャツの 子{こ}が のっぴー" },
           p("3月{がつ}。6年生{ねんせい}を おくる 会{かい}が あります。1年生{ねんせい}は、体育館{たいいくかん}の かざりを 作{つく}ります。"),
@@ -874,8 +874,8 @@ const BAMEN_SRC: Bamen[] = [
       {
         title: "もようを つくる",
         yaku: "tsukau",
-        tags: ["zuko1:Z3", "zuko1:ZK2"],
-        units: ["zuko1/narabete"],
+        tags: ["seikatsu1:Z3", "seikatsu1:ZK2"],
+        units: ["seikatsu1/narabete"],
         body: [
           p("のっぴーは、わっかを あか、きいろ、あか、きいろの じゅんに つなぎました。"),
           { t: "fig", fig: { k: "palette", colors: ["あか", "きいろ", "あか", "きいろ"] } },
@@ -896,8 +896,8 @@ const BAMEN_SRC: Bamen[] = [
       {
         title: "ともだちの かざりを みる",
         yaku: "deau",
-        tags: ["zuko1:Z5"],
-        units: ["zuko1/kansho"],
+        tags: ["seikatsu1:Z5"],
+        units: ["seikatsu1/sakuhin-wo-miyou"],
         body: [
           p("みんなの かざりを ゆかに 並{なら}べました。あおだけの かざり。にじの じゅんばんの かざり。色{いろ}が つぎつぎ かわる かざり。"),
           { t: "say", who: "noppy", face: "think", text: "同{おな}じ わっかなのに、ぜんぜん ちがう。「いいな」と 思{おも}ったら、どう 言{い}えば つたわるんだろう。" },

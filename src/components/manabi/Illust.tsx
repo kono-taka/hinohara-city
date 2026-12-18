@@ -131,6 +131,7 @@ export const illusts = {
   noppy: chara("noppy"),
   harasensei: chara("harasensei"),
   kurumisensei: chara("kurumisensei"),
+  pokosensei: chara("pokosensei"),
   /* ---------- きせつ・しぜん ---------- */
   sun: (
     <g>
@@ -487,6 +488,14 @@ export const illusts = {
       <path d="M21 24l3 3 3-3" fill="none" {...st} strokeWidth={2} />
     </g>
   ),
+  map: (
+    <g>
+      <path d="M6 12l11-4 14 4 11-4v28l-11 4-14-4-11 4z" fill="#e6f3ef" {...st} />
+      <path d="M17 8v28M31 12v28" {...st} fill="none" strokeWidth={2} />
+      <path d="M10 26c3-4 6-2 8-5s5-6 9-3 5 1 7-2" fill="none" stroke="#34ad9f" strokeWidth={3} strokeLinecap="round" />
+      <circle cx={34} cy={22} r={3.5} fill="#ef6b5a" {...st} strokeWidth={2} />
+    </g>
+  ),
   book: (
     <g>
       <path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2z" fill="#fff" {...st} />
@@ -627,6 +636,14 @@ export const illusts = {
       <circle cx={24} cy={24} r={16} fill="#fff" {...st} />
       <circle cx={24} cy={24} r={10.5} fill="none" {...st} strokeWidth={2} />
       <path d="M19 17l5 7 5-7M24 24v8M19.5 25.5h9M19.5 29h9" fill="none" {...st} strokeWidth={2.2} />
+    </g>
+  ),
+  "s-joho": (
+    <g>
+      <rect x={6} y={8} width={30} height={22} rx={3} fill="#fff" {...st} />
+      <path d="M15 36h12M21 30v6" fill="none" {...st} />
+      <circle cx={30} cy={28} r={7} fill="#fff" {...st} />
+      <path d="M35 33l6 6" fill="none" {...st} strokeWidth={3} />
     </g>
   ),
 } as const;

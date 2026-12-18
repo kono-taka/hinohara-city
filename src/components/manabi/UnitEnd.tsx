@@ -107,7 +107,7 @@ export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ",
         // 2026-12-16 たか「1単元 おわったら 1回 みちに もどって つぎを えらばせる方が 迷わない。いま どこに いるか わかる」
         // みちでは、いま おえた 丸が はねて、つぎの 丸まで すすんで 見える(UnitPath)
         <Link className="mx-btn mn-end-next" href={toc}>
-          <small>{next ? `つぎは ${MICHI_NAME}で えらぼう` : "さいごの たんげんまで きたよ"}</small>
+          {/* 小さな 文字は 出さない(12/17 たか「ながい。こみちに もどる だけで いい」) */}
           <span className="t">{MICHI_NAME}に もどる</span>
         </Link>
       ) : next ? (

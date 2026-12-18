@@ -235,7 +235,7 @@ export const WAKES: Record<string, W> = {
   ),
 
   /* ---------- ずこう 1ねん ---------- */
-  "zuko1/crayon": w(
+  "seikatsu1/crayon": w(
     [
       { icon: "home", text: "家族{かぞく}への たんじょう日{び}カード。" },
       { icon: "leaf", text: "葉{は}っぱの こすりだしで、しおりを 作{つく}る。" },
@@ -243,7 +243,7 @@ export const WAKES: Record<string, W> = {
     ],
     "ほうほう、強{つよ}さや かさね方{かた}を かえるだけで、同{おな}じ クレヨンから いろいろな 色{いろ}が 生{う}まれるんだ。どう かくかを 自分{じぶん}で えらべるのが、絵{え}の おもしろさだよ。",
   ),
-  "zuko1/iro-wo-mazeru": w(
+  "seikatsu1/iro-wo-mazeru": w(
     [
       { photo: "/manabi/photo/wake-zuko1-iro-wo-mazeru-1.webp", icon: "orange", text: "みかんの だいだい色{いろ}は、赤{あか}と きいろの あいだ。" },
       { photo: "/manabi/photo/wake-zuko1-iro-wo-mazeru-2.webp", icon: "leaf", text: "葉{は}っぱの みどりにも、こい みどりと うすい みどりが ある。" },
@@ -251,7 +251,7 @@ export const WAKES: Record<string, W> = {
     ],
     "ほうほう、3つの 色{いろ}が あれば、まぜ方{かた}しだいで たくさんの 色{いろ}が 作{つく}れるんだ。テレビや 本{ほん}の いんさつも、少{すく}ない 色{いろ}を まぜて いろいろな 色{いろ}を 出{だ}して いるよ。",
   ),
-  "zuko1/narabete": w(
+  "seikatsu1/narabete": w(
     [
       { photo: "/manabi/photo/wake-zuko1-narabete-1.webp", icon: "school", text: "きゅうしょくの トレーに、おさらを ならべる。" },
       { photo: "/manabi/photo/wake-zuko1-narabete-2.webp", icon: "flower", text: "花{はな}だんの 花{はな}も、くりかえして ならべると もように なる。" },
@@ -259,7 +259,7 @@ export const WAKES: Record<string, W> = {
     ],
     "ほうほう、同{おな}じ ものでも、ならべ方{かた}で ぜんぜん ちがう 見{み}え方{かた}に なるんだ。かざりや もようの おおくは、くりかえしで できて いるよ。",
   ),
-  "zuko1/nendo": w(
+  "seikatsu1/nendo": w(
     [
       { icon: "bread", text: "パンや クッキーの きじを、まるめたり のばしたり する。" },
       { icon: "onigiri", text: "おにぎりを にぎる ときも、ねんどと 同{おな}じ わざ。" },
@@ -267,7 +267,7 @@ export const WAKES: Record<string, W> = {
     ],
     "ほうほう、まるめる・のばす などの わざは、りょうりや ものづくりの きほんなんだ。ねんどは 何{なん}ども やりなおせるから、ためして 見{み}つける たのしさが あるよ。",
   ),
-  "zuko1/hasami": w(
+  "seikatsu1/hasami": w(
     [
       { icon: "home", text: "家族{かぞく}への カードや かざりを 作{つく}る。" },
       { icon: "star", text: "おりがみを 切{き}って、ほしや ゆきの もように。" },
@@ -275,7 +275,7 @@ export const WAKES: Record<string, W> = {
     ],
     "ほうほう、はさみは、つかい方{かた}を 守{まも}れば、思{おも}った 形{かたち}を 作{つく}れる すごい どうぐなんだ。人{ひと}に わたす ときの やさしさも、どうぐの つかい方{かた}の 1つだよ。",
   ),
-  "zuko1/chigiri-e": w(
+  "seikatsu1/chigiri-e": w(
     [
       { icon: "home", text: "ちらしや つかい終{お}わった 紙{かみ}で、かべかざりを 作{つく}る。" },
       { icon: "book", text: "えほんの 中{なか}にも、ちぎった 紙{かみ}を はって 作{つく}った 絵{え}が ある。" },
@@ -283,7 +283,7 @@ export const WAKES: Record<string, W> = {
     ],
     "ほうほう、はさみで 切{き}った 形{かたち}と ちがって、ちぎった 形{かたち}は 2つと 同{おな}じに ならないんだ。すてる 紙{かみ}も、作{さく}品{ひん}の ざいりょうに かわるよ。",
   ),
-  "zuko1/ohanashi-no-e": w(
+  "seikatsu1/ohanashi-no-e": w(
     [
       { icon: "book", text: "えほんの 絵{え}は、お話{はなし}の 一{いち}ばん 大切{たいせつ}な ばめんを 大{おお}きく かいて いる。" },
       { icon: "school", text: "おゆうぎ会{かい}の ポスター。" },
@@ -291,7 +291,7 @@ export const WAKES: Record<string, W> = {
     ],
     "ほうほう、1まいの 絵{え}で、お話{はなし}の ようすや 気持{きも}ちまで つたえられるんだ。空{そら}の 色{いろ}を かえるだけで、うれしい ばめんにも さびしい ばめんにも なるよ。",
   ),
-  "zuko1/kansho": w(
+  "seikatsu1/sakuhin-wo-miyou": w(
     [
       { photo: "/manabi/photo/wake-zuko1-kansho-1.webp", icon: "star", text: "びじゅつかんで 絵{え}を 見{み}る とき。" },
       { photo: "/manabi/photo/wake-zuko1-kansho-2.webp", icon: "school", text: "えきや まちの ポスターを 見{み}る とき。" },

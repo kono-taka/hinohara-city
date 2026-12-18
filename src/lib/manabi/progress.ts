@@ -5,6 +5,7 @@
  * きろくが 使えない 端末(プライベートブラウズなど)では、なにも のこさずに そのまま 動く。
  */
 import { useMemo, useSyncExternalStore } from "react";
+import { matomeId } from "./matome";
 
 const KEY = "manabi:shinchoku:v1";
 export const EVENT = "manabi:shinchoku";
@@ -27,10 +28,27 @@ function parse(s: string): Store {
   if (!s) return EMPTY;
   try {
     const v = JSON.parse(s) as Store;
-    return v && typeof v === "object" && v.units && typeof v.units === "object" ? v : EMPTY;
+    return v && typeof v === "object" && v.units && typeof v.units === "object" ? matomeStore(v) : EMPTY;
   } catch {
     return EMPTY;
   }
+}
+
+/** まとめた 教科(matome.ts)の 前の きろくを、まとめた 先の 単元の id に うつして 読む */
+function matomeStore(v: Store): Store {
+  const ids = Object.keys(v.units);
+  const movePath = (l?: Last) => {
+    const m = l && /^\/manabi\/([^/?#]+\/[^/?#]+)(.*)$/.exec(l.path);
+    return l && m ? { ...l, path: `/manabi/${matomeId(m[1])}${m[2]}` } : l;
+  };
+  if (ids.every((id) => matomeId(id) === id) && movePath(v.last)?.path === v.last?.path) return v;
+  const units: Store["units"] = {};
+  for (const id of ids) {
+    const to = matomeId(id);
+    const a = units[to], b = v.units[id];
+    units[to] = a ? { steps: [...new Set([...(a.steps ?? []), ...(b.steps ?? [])])].sort((x, y) => x - y), koma: [...new Set([...(a.koma ?? []), ...(b.koma ?? [])])].sort((x, y) => x - y), done: a.done ?? b.done } : b;
+  }
+  return { ...v, units, last: movePath(v.last), lastDone: movePath(v.lastDone) };
 }
 
 function update(fn: (s: Store) => Store) {

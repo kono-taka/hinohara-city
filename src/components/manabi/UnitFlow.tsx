@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { komaOfPath, useShowAll } from "@/lib/manabi/progress";
+import { gkBtn } from "@/lib/manabi/gakunen-ji";
+import { bun } from "./bun";
 
 /*
  * 単元の 1本道。
@@ -18,8 +20,10 @@ type Ctx = {
   inFlow: boolean; next: () => void; back: () => void; first: boolean;
   /** この ばめんの 中の 進みぐあい(0〜1)を 上の バーに しらせる(ステップ・れんしゅう) */
   setSub: (f: number) => void;
+  /** 学年(ボタンの ことばを 学年の 漢字に する。0 は かなの まま) */
+  g: number;
 };
-const FlowCtx = createContext<Ctx>({ inFlow: false, next: () => {}, back: () => {}, first: true, setSub: () => {} });
+const FlowCtx = createContext<Ctx>({ inFlow: false, next: () => {}, back: () => {}, first: true, setSub: () => {}, g: 0 });
 export const useFlow = () => useContext(FlowCtx);
 
 const Arrow = () => (
@@ -36,7 +40,7 @@ function useKoma(): number {
  * komas を わたすと、単元を こま(数分の まとまり、koma.ts)に 分けて、?k= の こま だけを 1本道に する。
  * こまの さいごは KomaEnd(みちに もどる)、さいごの こまの さいごは ゴール。
  */
-export default function UnitFlow({ stages: flat, komas }: { stages?: Stage[]; komas?: Stage[][] }) {
+export default function UnitFlow({ stages: flat, komas, grade = 0 }: { stages?: Stage[]; komas?: Stage[][]; /** 学年(ボタンの ことば) */ grade?: number }) {
   const all = useShowAll();
   const k = useKoma();
   const stages = useMemo(() => (komas ? (all ? komas.flat() : komas[Math.min(Math.max(k, 0), komas.length - 1)]) : flat ?? []), [komas, flat, all, k]);
@@ -104,7 +108,7 @@ export default function UnitFlow({ stages: flat, komas }: { stages?: Stage[]; ko
     if (close) close.click();
     else window.history.back();
   }, []);
-  const ctx = useMemo<Ctx>(() => ({ inFlow: !all, next: () => go(cur + 1), back: () => (cur === 0 ? leave() : go(cur - 1)), first: cur === 0, setSub: () => {} }), [all, cur, go, leave]);
+  const ctx = useMemo<Ctx>(() => ({ inFlow: !all, next: () => go(cur + 1), back: () => (cur === 0 ? leave() : go(cur - 1)), first: cur === 0, setSub: () => {}, g: grade }), [all, cur, go, leave, grade]);
   // ばめんごとに setSub を むすびつけた ctx
   const stageCtx = useMemo(
     () => stages.map((_, i) => ({ ...ctx, setSub: (f: number) => setSubs((s) => (s[i] === f ? s : { ...s, [i]: f })) })),
@@ -150,7 +154,7 @@ export default function UnitFlow({ stages: flat, komas }: { stages?: Stage[]; ko
             </button>
             {nextSt && (
               <button type="button" className="mx-btn mn-pager-next ready" onClick={() => go(cur + 1)}>
-                つぎへ
+                {bun(gkBtn("つぎへ", grade))}
                 <Arrow />
               </button>
             )}

@@ -117,7 +117,7 @@ export default async function GradePage({ params }: { params: Params }) {
         </div>
 
         <>
-            <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうかの ほかに", g))}</h2>
+            <h2 className="mx-sec-title mx-reveal">{bun(g <= 2 ? "いまを いきる ちから" : "いまを 生{い}きる 力{ちから}")}</h2>
             <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>
             <div className="mx-grid subjects">
               {extra.map(({ h, c, here }, i) => (

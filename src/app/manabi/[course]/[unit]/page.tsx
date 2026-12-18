@@ -15,13 +15,14 @@ import Steps from "@/components/manabi/Steps";
 import { unitCard } from "@/lib/manabi/unit-card";
 import UnitEnd from "@/components/manabi/UnitEnd";
 import KomaEnd from "@/components/manabi/KomaEnd";
-import { komaOf, usesKoma } from "@/lib/manabi/koma";
+import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
 import { WAKES } from "@/lib/manabi/wakes";
 import { ZUKAN_UNITS } from "@/lib/manabi/zukan";
+import { CHIZUCHO_UNITS } from "@/lib/manabi/chizucho";
 import { bamenForUnit } from "@/lib/manabi/bamen";
 import BackToBamen from "@/components/manabi/BackToBamen";
 import "@/components/manabi/bamen.css";
@@ -103,6 +104,8 @@ export default async function UnitPage({ params }: { params: Params }) {
 
   const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
   const zukan = ZUKAN_UNITS[`${c.slug}/${u.slug}`];
+  // 地図帳(ずかんと 同じ 場所に 出す。ずかんの ある 単元は ずかんを さき)
+  const chizucho = zukan ? undefined : CHIZUCHO_UNITS[`${c.slug}/${u.slug}`];
 
   const hook = HOOKS[`${c.slug}/${u.slug}`];
   const wakeHook = wake?.scenes.find((s) => s.photo);
@@ -189,7 +192,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             </ul>
             {wake.photo && (
               <figure className="mn-photo mx-reveal">
-                <Image src={wake.photo.src} alt={wake.photo.alt} width={wake.photo.w} height={wake.photo.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
+                <Image src={wake.photo.src} alt={plain(wake.photo.alt)} width={wake.photo.w} height={wake.photo.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
               </figure>
             )}
             <div className="mn-say mn-wow">
@@ -246,7 +249,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           cards={c.extra ? undefined : `/manabi/card/${c.grade}`}
           michi={!c.extra}
           drill={!c.extra && (c.key === "sansu" || c.key === "kokugo") && existsSync(join(process.cwd(), "src/app/manabi/drill")) ? `/manabi/drill/${c.grade}` : undefined}
-          zukan={zukan ? { href: `/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`, label: bun(zukan === "kusa" ? "草{くさ}花{ばな}の ずかん" : "虫{むし}の ずかん") } : undefined}
+          zukan={zukan ? { href: `/manabi/zukan?from=${c.slug}/${u.slug}#${zukan}`, label: bun(zukan === "kusa" ? "草{くさ}花{ばな}の ずかん" : "虫{むし}の ずかん") } : chizucho ? { href: `/manabi/chizucho?from=${c.slug}/${u.slug}${chizucho.length ? `&ken=${chizucho[0]}` : ""}`, label: bun("地図帳{ちずちょう}で しらべる") } : undefined}
           next={next ? { href: `/manabi/${c.slug}/${next.slug}`, title: <>{!c.extra && `${next.no}. `}{bun(toiOf(next))}</> } : undefined}
         />
       {scenes.length > 0 && (
@@ -272,7 +275,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const byId = new Map(stages.map((x) => [x.id, x]));
   const komaStages = komas?.map((km, ki) => {
     const list = km.stages.flatMap((sid) => (sid === "steps" && km.steps ? [stepsStage(km.steps[0], km.steps[1], ki === 0 ? "steps" : `steps-${ki + 1}`)] : byId.has(sid) ? [byId.get(sid)!] : []));
-    if (ki < komas.length - 1) list.push({ id: `koma-${ki + 1}`, label: "できた", end: true, node: <KomaEnd id={`${c.slug}/${u.slug}`} k={ki} n={komas.length} path={`${unitPath}?k=${ki + 1}`} label={unitLabel} toc={`/manabi/${c.slug}`} title={bun(toiOf(u))} /> });
+    if (ki < komas.length - 1) list.push({ id: `koma-${ki + 1}`, label: "できた", end: true, node: <KomaEnd id={`${c.slug}/${u.slug}`} k={ki} n={komas.length} path={`${unitPath}?k=${ki + 1}`} label={unitLabel} toc={`/manabi/${c.slug}`} title={bun(toiOf(u))} next={komaLabel(komas[ki + 1], u)} grade={level} /> });
     return list;
   });
 
@@ -324,7 +327,7 @@ export default async function UnitPage({ params }: { params: Params }) {
 
       <div className="mx-wrap">
         <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
-        {komaStages ? <UnitFlow komas={komaStages} /> : <UnitFlow stages={stages} />}
+        {komaStages ? <UnitFlow komas={komaStages} grade={level} /> : <UnitFlow stages={stages} grade={level} />}
         <BackToBamen bamen={scenes.map((b) => ({ slug: b.slug, title: b.title }))} />
 
         <AdultZone>
