@@ -295,6 +295,24 @@ export type Game =
   /** うごきの コーチ(みる → コツ → やってみよう → ふりかえり) */
   | { kind: "coach"; motion: Motion; title: string; tips: { text: string; why?: string; focus?: "eyes" | "arms" | "knee" | "foot" | "goal"; hi?: ("arms" | "legs" | "head" | "body" | "eyes")[] }[]; sec: number; safety?: string };
 
+/** なぞの 絵(NazoZu.tsx)。sara = 同じ数ずつ のった おさら n まいと、ふえた 1まい */
+export type NazoZu = { k: "sara"; per: number; n: number; /** n まいの ときの ぜんぶ(絵の 下に 出す) */ total: number };
+export type Nazo = {
+  zu: NazoZu;
+  /** 裏の 定義: この 絵が 何を 説明して いるか(画面には 出さない) */
+  imi: string;
+  /** なぞの 1行(15字ほどまで) */
+  line: string;
+  /** よそうの えらびもの(数や 短い ことば) */
+  choices: string[];
+  /** こたえ(choices の 1つ) */
+  seikai: string;
+  /** こたえの しき(大きく 出す) */
+  shiki?: string;
+  /** こたえの 1行 */
+  kotae: string;
+};
+
 export type Unit = {
   slug: string;
   /** 3つの力: 何年生ごろから(目安。文の書き方=分かち書きや ふりがなの 出し方も これに 合わせる) */
@@ -332,6 +350,11 @@ export type Unit = {
   wake?: { scenes: { icon: IllustName; text: string; photo?: string }[]; wow: string; who?: "harasensei" | "hinopon" | "noppy" | "pokosensei"; photo?: { src: string; w: number; h: number; alt: string } };
   /** なぜ?を かんがえよう(答えが一つでない問い。丸暗記にしないため) */
   think?: string[];
+  /**
+   * 単元の 入口の なぞ(学年の ない みちの 設計案 4.6・4.11)。はじめに 絵と 1行で 出して よそうさせ、さいごに もう一度 こたえる。
+   * 文は すくなく: 絵が 言って いる ことを 文で くり返さない。imi は 裏の 定義(読み上げ・点検・作り手用で、画面には 出さない)。
+   */
+  nazo?: Nazo;
   /** あそんで まなぶ */
   game?: { title: string; game: Game };
   /** すこしずつ やってみよう(ステップ) */

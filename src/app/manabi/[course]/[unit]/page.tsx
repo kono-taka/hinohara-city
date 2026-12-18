@@ -30,6 +30,8 @@ import { courses, findCourseUnit } from "@/lib/manabi/courses";
 import { findMichiUnit, michiOf } from "@/lib/manabi/michi";
 import { scaffoldList } from "@/lib/manabi/gen";
 import { SANSU_MAE } from "@/lib/manabi/michi-mae";
+import Nazo from "@/components/manabi/Nazo";
+import "@/components/manabi/nazo.css";
 import Blocks from "@/components/manabi/Blocks";
 import type { Block } from "@/lib/manabi/types";
 import Image from "next/image";
@@ -133,6 +135,8 @@ export default async function UnitPage({ params }: { params: Params }) {
             <GameBox game={u.game.game} />
           </section>
   ) });
+  // 入口の なぞ(設計案 4.6)。さいごに もう一度 こたえる(kotae)
+  if (u.nazo) stages.push({ id: "nazo", label: "なぞ", node: <Nazo nazo={u.nazo} id={`${c.slug}/${u.slug}`} mode="toi" /> });
   stages.push({ id: "intro", label: L.intro, node: (
         <section className="mx-sec mx-kids">
           <SecHead icon="idea" title={L.intro} />
@@ -245,6 +249,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const komas = usesKoma(c.slug, u) ? komaOf(u, { wake: !!wake }) : undefined;
   const unitPath = `/manabi/${c.slug}/${u.slug}`;
   const unitLabel = `${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`;
+  if (u.nazo) stages.push({ id: "kotae", label: "こたえ", node: <Nazo nazo={u.nazo} id={`${c.slug}/${u.slug}`} mode="kotae" /> });
   stages.push({ id: "owari", label: "ゴール", end: true, node: (
     <>
         <UnitEnd

@@ -1,0 +1,17 @@
+/* 単元の 入口の なぞ(Nazo.tsx)。絵が 主役、文は 1行 */
+.mx .nz-k { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--ac-deep); }
+.mx .nz-k.sub { margin-top: 16px; color: var(--mx-ink-2); }
+.mx .nz-card { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 2px 8px rgba(31, 36, 48, 0.08); }
+.mx .nz-zu { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.mx .nz-q { margin: 10px 0 0; font-size: 20px; font-weight: 700; line-height: 1.6; }
+.mx .nz-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+:root .mx .nz-ch { min-height: 60px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(31, 36, 48, 0.08); font: inherit; font-size: 22px; font-weight: 700; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer); }
+:root .mx .nz-ch.on { background: var(--ac-soft, #e6f6f3); box-shadow: 0 0 0 3px var(--ac); }
+:root .mx .nz-ch.ok { background: #e9f7ef; box-shadow: 0 0 0 3px #1fb57a; }
+:root .mx .nz-ch.ng { background: #fdeeea; box-shadow: 0 0 0 3px #e0866f; }
+.mx .nz-yosou { margin: 12px 0 0; font-size: 15px; color: var(--mx-ink-2); text-align: center; }
+.mx .nz-ans { margin-top: 16px; background: #e9f7ef; border-radius: 20px; padding: 18px; }
+.mx .nz-ans p { margin: 0; font-size: 16px; line-height: 1.7; }
+.mx .nz-ans .nz-ans-t { font-size: 20px; font-weight: 700; color: #177a4c; }
+.mx .nz-shiki { font-size: 28px !important; font-weight: 700; letter-spacing: 0.04em; }
+:root .mx .nz-ch.wide { grid-column: 1 / -1; font-size: 17px; }

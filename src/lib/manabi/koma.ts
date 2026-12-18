@@ -42,7 +42,7 @@ const gameFirstOf = (u: Unit) => !!u.game && (u.game.game.kind === "beatgame" ||
 export function komaOf(u: Unit, opts: { wake?: boolean } = {}): Koma[] {
   const nSteps = u.steps?.length ?? 0;
   const gameFirst = gameFirstOf(u);
-  const head = [...(gameFirst ? ["game"] : []), "intro"];
+  const head = [...(u.nazo ? ["nazo"] : []), ...(gameFirst ? ["game"] : []), "intro"];
   const out: Koma[] = [];
   if (nSteps > 0) {
     const first = nSteps <= 3 ? nSteps : 2;
@@ -55,7 +55,7 @@ export function komaOf(u: Unit, opts: { wake?: boolean } = {}): Koma[] {
     ...(opts.wake || u.kurashi ? [opts.wake ? "wake" : "kurashi"] : []),
     ...(u.game && !gameFirst ? ["game"] : []),
   ];
-  const tail = [...(u.practice.length > 0 ? ["practice"] : []), ...(u.think ? ["think"] : []), "owari"];
+  const tail = [...(u.practice.length > 0 ? ["practice"] : []), ...(u.think ? ["think"] : []), ...(u.nazo ? ["kotae"] : []), "owari"];
   // れんしゅうと ゲームの おもさ(れんしゅう 1もん = 1、ゲーム = 2)
   const heavy = u.practice.length + (u.game && !gameFirst ? 2 : 0) > 6;
   if (heavy || (nSteps === 0 && u.practice.length > 3)) {
