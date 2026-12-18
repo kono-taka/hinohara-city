@@ -354,27 +354,33 @@
 :root .mx .gr-home-facts { margin: 18px 0 0; font-size: 14px; line-height: 1.7; color: var(--ac-deep); font-weight: 700; }
 :root .mx .mx-home-hero .gr-ask { font-size: 16px; font-weight: 700; margin: 22px 0 10px; }
 
-/* ふりがなを 漢字に 近づける(たか 12/17「漢字とルビの距離が遠い」、iPhone)。Safari は rt の 行の 高さぶん 上に はなれるので 1 に。Chrome は もとから 近く、変わらない */
-:root .mx ruby rt { line-height: 1; }
-/* ふりがな(DS #furigana)。たか 12/17「ふりがな付きの 字が 一段 下がる」「漢字と 読みの 距離が 遠い」。
+/* ふりがな(DS #furigana)。たか 12/17「ふりがな付きの 字が 一段 下がる」「漢字と 読みの 距離が 遠い」、12/18「よみがなが ずれてる」(iPhone)。
    ブラウザ本来の ruby は 読みの ぶん 行を 上にだけ のばす(かくした 読みも 場所を とる)ので、ボタン・わく・見出しの 中で
    漢字だけ 下に ずれて 見えた。Safari は 読みを 行間の 上の はしに 置くので、漢字から 遠く はなれた。
-   そこで 読みは 漢字の すぐ 上に うかせ(absolute)、その ぶんの すきまは ruby の 行の 高さで 上と 下に 同じだけ とる。
-   行の まん中は かわらないので、まわりの 字・アイコン・わくと そろう。行間が もともと ひろい 文は のびない。
+   そこで bun() の ふりがな(ruby.mx-rb)は ブラウザの ruby の 組み方を 使わない:
+   - ruby は ふつうの 文字の 並び(inline)。漢字の 途中では 折らない
+   - 読みは data-r を ::before で 漢字の すぐ 上に うかせる(absolute)。<rt> は 読み上げ・タップの しるし用に のこし、見せない。
+     Safari(WebKit)は ruby の 中の <rt> や 子を absolute に すると ruby で なく 外の 箱から 置き、読みが 左に ずれる。::before は ずれない
+   - 読みの ぶんの すきまは ruby の 行の 高さで 上と 下に 同じだけ とる。行の まん中は かわらないので、まわりの 字・アイコン・わくと そろう
    置き場(字・絵・わくに かぶらないか)は npm run check:ruby が 点検する */
-:root .mx ruby { position: relative; line-height: max(1lh, 2em); }
+:root .mx ruby.mx-rb { display: inline; white-space: nowrap; position: relative; line-height: max(1lh, 2em); }
 /* ボタン・リンク・タブは 1行の 部品なので、読みが ふちに かからない ように 行を もう少し たかく とる(上下 同じだけ) */
-:root .mx :is(button, a, label, summary, [role="tab"]) ruby { line-height: max(1lh, 2.3em); }
-/* 読みの 下の はしは 漢字の まん中から 0.65字 上(rt の em は 漢字の 半分)。ruby が flex の 子で block に なっても 同じ 所に 出る */
-:root .mx ruby > rt { position: absolute; left: 50%; bottom: calc(50% + 1.3em); transform: translateX(-50%); white-space: nowrap; text-align: center; text-indent: 0; line-height: 1; pointer-events: none; }
-:root .mx ruby.mx-yomi > rt { animation-name: mx-yomi-in-abs; }
+:root .mx :is(button, a, label, summary, [role="tab"]) ruby.mx-rb { line-height: max(1lh, 2.3em); }
+:root .mx ruby.mx-rb > rt { display: none; }
+/* 読みの 下の はしは 漢字の まん中から 0.65字 上(読みの 字の 大きさは 漢字の 半分なので 1.3em)。ruby が flex の 子で block に なっても 同じ 所 */
+:root .mx ruby.mx-rb::before {
+  content: attr(data-r); position: absolute; left: 50%; bottom: calc(50% + 1.3em); transform: translateX(-50%);
+  font-size: 0.5em; font-weight: 700; letter-spacing: 0; line-height: 1; white-space: nowrap; text-align: center; text-indent: 0; pointer-events: none;
+  color: #6d7090; color: color-mix(in srgb, currentColor var(--mx-rt-ink), transparent);
+}
+:root .mx ruby.mx-rb.mx-yomi::before { animation: mx-yomi-in-abs 0.28s var(--mx-ease-spring, ease-out); color: var(--mx-subj-deep, #b8432a); }
 @keyframes mx-yomi-in-abs { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translateX(-50%); } }
 :root .mx .uc.lock .uc-foot { color: #a9a69c; }
 /* 学年ページの 上の 学年の えらびは 小さく 1行(「3年」)。題との 間は ひろく(たか 12/17「えらんだ後は そんなに 重要でない」「距離が近い」) */
 :root .mx .gr-pick.compact .gr-tile { display: flex; align-items: baseline; justify-content: center; gap: 1px; padding: 9px 4px 10px; border-radius: 14px; }
 :root .mx .gr-pick.compact .gr-tile .n { font-size: 20px; line-height: 1; }
 :root .mx .gr-pick.compact .gr-tile .t { font-size: 13px; line-height: 1; }
-:root .mx .gr-pick.compact .gr-tile .t rt { display: none; }
+:root .mx .gr-pick.compact .gr-tile .t rt, :root .mx .gr-pick.compact .gr-tile .t ruby::before { display: none; }
 :root .mx .gr-hero .gr-pick.compact + h1 { margin-top: 40px; }
 
 /* =====================================================================
