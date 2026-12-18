@@ -41,7 +41,7 @@ export const PALETTE = {
   noppy: { body: "#9be6bb", leaf: "#4ade80", stem: "#16a34a", overall: "#6b9bd8", button: "#ffd23f", shoe: "#c76b4a", belly: "#effbe6" },
   harasensei: { body: "#b98559", ear: "#9a6a44", face: "#ffe9c7", feather: "#c99a6a", beak: "#ff9f1c" },
   kurumisensei: { body: "#8e9bb0", tail: "#7a879d", tailTip: "#c5cedb", belly: "#f3ebdd", innerEar: "#f2b8b0", bow: "#167060" },
-  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f" },
+  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f", ribbon: "#e0798a", ribbonDark: "#b9566a", frame: "#a8475b", pants: "#46557a", pantsDark: "#2f3b58" },
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
 } as const;
 
@@ -355,13 +355,22 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     `<ellipse cx="29.2" cy="43.1" rx="3.1" ry="2" fill="${c.dark}" ${s}/>`,
     // からだ(まるい おなか)
     `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8C33.4 40.2 29.6 42.4 24 42.4S14.6 40.2 14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
-    `<ellipse cx="24" cy="36.4" rx="5.4" ry="4.4" fill="${c.belly}"/>`,
+    // 白い シャツ(12/18 たか「白シャツ着せて」)
+    `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8L33.1 37.2C30 38.2 18 38.2 14.9 37.2L14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="#fff" ${s}/>`,
+    // パンツ(12/18 たか「少女に見えるから、パンツルックに」)
+    `<path d="M14.9 37.2C18 38.2 30 38.2 33.1 37.2L33.3 41.8C31.4 42.8 26.6 42.8 24.8 42.2L24 39.4L23.2 42.2C21.4 42.8 16.6 42.8 14.7 41.8Z" fill="${c.pants}" ${stroke(ink, 1.5)}/>`,
+    `<path d="M16 38.4H32" fill="none" stroke="${c.pantsDark}" stroke-width="1" stroke-linecap="round"/>`,
+    // 白い えりと リボン(女性の 先生。12/18 たか「女性にしたい」)
+    `<path d="M18.6 29.4L24 32.2L29.4 29.4L28.6 33.4L24 32.2L19.4 33.4Z" fill="#fff" ${stroke(ink, 1.4)}/>`,
+    `<path d="M24 32.4L19.6 30.2V34.8ZM24 32.4L28.4 30.2V34.8Z" fill="${c.ribbon}" ${stroke(ink, 1.3)}/>`,
+    `<path d="M23.4 33L22.2 37.2M24.6 33L25.8 37.2" fill="none" stroke="${c.ribbon}" stroke-width="1.6" stroke-linecap="round"/>`,
+    `<circle cx="24" cy="32.4" r="1.4" fill="${c.ribbonDark}" ${stroke(ink, 1.2)}/>`,
     // 左うで
-    `<g class="hp-arm-l"><ellipse cx="14.6" cy="33.2" rx="2.1" ry="3.4" transform="rotate(28 14.6 33.2)" fill="${c.dark}" ${s}/></g>`,
+    `<g class="hp-arm-l"><ellipse cx="14.6" cy="33.2" rx="2.1" ry="3.4" transform="rotate(28 14.6 33.2)" fill="#fff" ${s}/><circle cx="13.1" cy="36.3" r="1.6" fill="${c.dark}" ${stroke(ink, 1.2)}/></g>`,
     // 右うでと 虫めがね(見やぶる 先生の 目じるし)
     `<g class="hp-arm-r"><path d="M35.6 33.6L39.6 37.4" fill="none" ${stroke(ink, 3.6)}/><path d="M35.6 33.6L39.6 37.4" fill="none" stroke="${c.rim}" stroke-width="1.6" stroke-linecap="round"/>` +
       `<circle cx="38.6" cy="28.8" r="4.2" fill="${c.lens}" stroke="${c.rim}" stroke-width="2.2"/><path d="M36.4 27.4C36.8 26.4 37.6 25.8 38.6 25.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>` +
-      `<ellipse cx="33.6" cy="32.6" rx="2.1" ry="3.2" transform="rotate(-40 33.6 32.6)" fill="${c.dark}" ${s}/></g>`,
+      `<ellipse cx="33.6" cy="32.6" rx="2.1" ry="3.2" transform="rotate(-40 33.6 32.6)" fill="#fff" ${s}/><circle cx="35.5" cy="34.2" r="1.6" fill="${c.dark}" ${stroke(ink, 1.2)}/></g>`,
     // みみ(まるく 小さい)
     `<path d="M12.6 14.2C11.2 10.6 12 7.2 14.4 6.6C17 6.2 19.2 8.6 19.8 10.8Z" fill="${c.body}" ${s}/><path d="M14 11.6C13.6 9.8 14.2 8.6 15.2 8.4C16.4 8.4 17.2 9.4 17.6 10.4Z" fill="${c.dark}"/>`,
     `<path d="M35.4 14.2C36.8 10.6 36 7.2 33.6 6.6C31 6.2 28.8 8.6 28.2 10.8Z" fill="${c.body}" ${s}/><path d="M34 11.6C34.4 9.8 33.8 8.6 32.8 8.4C31.6 8.4 30.8 9.4 30.4 10.4Z" fill="${c.dark}"/>`,
@@ -376,6 +385,12 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     `<ellipse cx="24" cy="22.9" rx="1.5" ry="1.05" fill="${eye}"/>`,
     shine("M13.6 15.6C14.6 12.6 17 10.4 20 9.8"),
     face(f, eye, { lx: 18.4, rx: 29.6, y: 20.4, r: 1.9, mx: 24, my: 25.4, browGap: 5.2 }, [13.4, 34.6, 26]),
+    // まつげ(めがねの 外がわ)と、頭の 花かざり
+    `<path d="M13.8 18.6L11.6 17.4M14.4 16.8L12.6 15M15.6 15.6L14.6 13.8M34.2 18.6L36.4 17.4M33.6 16.8L35.4 15M32.4 15.6L33.4 13.8" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linecap="round"/>`,
+    `<g transform="translate(15 9.4)"><circle cx="0" cy="-2.2" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="2.1" cy="-0.7" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="1.3" cy="1.8" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="-1.3" cy="1.8" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="-2.1" cy="-0.7" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle r="1.3" fill="#ffe08a" ${stroke(ink, 0.8)}/></g>`,
+    // まるい めがね(本を よく 読む 先生)
+    `<circle cx="18.4" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/><circle cx="29.6" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/>`,
+    `<path d="M22.7 20.2Q24 19.2 25.3 20.2M14.1 19.6L12.4 18.6M33.9 19.6L35.6 18.6" fill="none" stroke="${c.frame}" stroke-width="1.3" stroke-linecap="round"/>`,
   ].join("");
 }
 

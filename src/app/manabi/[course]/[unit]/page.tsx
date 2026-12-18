@@ -82,7 +82,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (!f) notFound();
   const { c, u } = f;
   const units = c.units;
-  const name = c.extra ? c.subjectKana : gkPlain(`${c.grade}ねん ${c.subjectKana}`, c.grade);
+  const name = c.extra ? plain(c.subjectKana) : gkPlain(`${c.grade}ねん ${c.subjectKana}`, c.grade);
   // 3つの力は 学年で 区切らない。文の 書き方は 単元の めやすの 学年に 合わせる
   const level = u.meyasu ?? c.grade;
   const michi = c.extra ? michiOf(c.slug, u.slug) : undefined;
@@ -306,7 +306,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             <span>{c.extra ? u.title : u.no}</span>
           </nav>
           {michi ? (
-            <span className="mx-chip glass mx-in">{michi.m.title} ・ めやす {michi.x.meyasu}ねん〜{u.toi && <> ・ {bun(u.title)}</>}</span>
+            <span className="mx-chip glass mx-in">{bun(michi.m.title)} ・ めやす {michi.x.meyasu}ねん〜{u.toi && <> ・ {bun(u.title)}</>}</span>
           ) : (
             <span className="mx-chip glass mx-in">{bun(gk("たんげん", c.grade))} {u.no}{u.toi && <> ・ {bun(u.title)}</>}</span>
           )}

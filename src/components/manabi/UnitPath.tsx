@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { idOfPath, useProgress } from "@/lib/manabi/progress";
 import { MICHI_TITLE } from "@/lib/manabi/koma";
-import { bun } from "./bun";
+import { bun, plain } from "./bun";
 import { Fragment } from "react";
 import { Dekita } from "./Marks";
 
@@ -24,7 +24,7 @@ export type PathKoma = { kind: "hajime" | "steps" | "matome" | "renshu"; label: 
 export type PathUnit = { slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[]; /** こまに 分けた 単元。丸は こまごとに 1つ */ koma?: PathKoma[] };
 /** みちの 丸 1つ(単元 まるごと、または 単元の 中の 1こま) */
 type Node = { u: PathUnit; ki?: number; first: boolean; last: boolean };
-export type PathTerm = { name: string; units: PathUnit[] };
+export type PathTerm = { name: string; /** 区切りの ひとこと(柱の 道) */ lead?: string; units: PathUnit[] };
 
 /** 丸の よこの ずれ(px)。左右 かわりばんこ。名前の ふだは 丸の よこの ひろい がわに おく */
 const SWAY = [-52, 52];
@@ -103,11 +103,12 @@ export default function UnitPath({ course, terms, grade }: { course: string; ter
       {terms.map((t) => {
         const tGot = t.units.filter(done).length;
         return (
-          <section key={t.name} className="up-term" aria-label={t.name}>
+          <section key={t.name} className="up-term" aria-label={plain(t.name)}>
             <header className="up-band">
-              <h2>{t.name}</h2>
+              <h2>{bun(t.name)}</h2>
               <span><Dekita got={tGot} all={t.units.length} grade={grade} /></span>
             </header>
+            {t.lead && <p className="up-lead">{bun(t.lead)}</p>}
             <ol className="up-path">
               {t.units.flatMap(nodesOf).map((x, j, list) => {
                 const u = x.u;

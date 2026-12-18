@@ -12,7 +12,6 @@
  * - ステップの ない 単元: 1こめ = かんがえよう + まとめ。そのあとは 上と 同じ
  */
 import type { Unit } from "./types";
-import { HASHIRA } from "./michi";
 
 export type KomaKind = "hajime" | "steps" | "matome" | "renshu";
 export type Koma = {
@@ -78,9 +77,9 @@ export function komaLabel(k: Koma, u: Unit): string {
 
 /**
  * こまに 分けて 見せる 単元。もくじが こみち(UnitPath)の 教科は ぜんぶ(2026-12-17 たか「他の 教科にも 適用して」)。
- * 3つの力の 柱の ちず(MichiMap、okane など)は 単元へ ?k= なしで 行くので 分けない。ステップの ない 単元は 1こまの まま
+ * 3つの力(柱)も 教科と 同じ こみちで こまに 分ける(12/18 たか「これも こみちに」)。ステップの ない 単元は 1こまの まま
  */
-export const usesKoma = (course: string, u: Unit) => !HASHIRA.some((h) => h.course === course) && komaOf(u).length > 1;
+export const usesKoma = (_course: string, u: Unit) => komaOf(u).length > 1;
 
 /** もくじの みちの 呼び名(2026-12-17 たか「道って 語呂 悪い」。ボタン・見出しは ここから) */
 export const MICHI_NAME = "こみち";

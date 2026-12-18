@@ -215,6 +215,8 @@ export type PlayW =
   | { k: "kimochi"; text: string; more?: string }
   /** 消しても のこる: 送る → 画面の 写真 → 広がる → 自分の 画面から 消す */
   | { k: "kopii"; text: string }
+  /** 課金: ボタンを おすたびに 1回の ねだんが たまって、合計が 見える */
+  | { k: "kakin"; price: number; max: number }
   /** おすすめの しくみ: 見た 動画の なかまが おすすめに ふえる */
   | { k: "osusume" };
 

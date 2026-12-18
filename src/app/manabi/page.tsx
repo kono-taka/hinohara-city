@@ -1,3 +1,4 @@
+import { IMA } from "@/lib/manabi/ima";
 import { bun } from "@/components/manabi/bun";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -31,12 +32,7 @@ export const metadata: Metadata = manabiMeta({
 });
 
 /** いまを 生きる 力(じょうほう・おかね・えいご・どうとく)。12/18 たか「『現代を生きる力』みたいなまとめ方」。どうとくも 学年で 分けない(/manabi/doutoku) */
-const IMA: { href: string; key: string; title: string; sub: string }[] = [
-  { href: "/manabi/joho", key: "joho", title: "じょうほう", sub: "けんさく・ネットの きまり・SNS" },
-  { href: "/manabi/okane", key: "okane", title: "おかね・しゃかい", sub: "おかねの つかいかたと しごと" },
-  { href: "/manabi/eigo", key: "gaikoku", title: "えいごで はなそう", sub: "こえで えいごの おしゃべり" },
-  { href: "/manabi/doutoku", key: "doutoku", title: "どうとく", sub: "こころと くらしの 問{と}い" },
-];
+
 
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
   { name: "hinopon", left: "26%", top: "26%", size: "44%" },
@@ -95,7 +91,7 @@ export default function ManabiHome() {
 
       <div className="mx-wrap">
         <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
-        <p className="mx-sec-lead mx-reveal">「日」「野」「原」から うまれた 3にんと、じょうほうの せんせい。</p>
+        <p className="mx-sec-lead mx-reveal">{bun("「日」「野」「原」から うまれた 3にんと、情報{じょうほう}の 先生{せんせい}。")}</p>
         <div className="mx-grid mx-chars-grid">
           {characters.map((c, i) => (
             <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
@@ -111,7 +107,7 @@ export default function ManabiHome() {
         </div>
 
         <h2 className="mx-sec-title mx-reveal">{bun("いまを 生{い}きる 力{ちから}")}</h2>
-        <p className="mx-sec-lead mx-reveal">{bun("じょうほう・おかね・ことば・こころ。くらしの 中{なか}で すぐ つかえる まなびだよ。")}</p>
+        <p className="mx-sec-lead mx-reveal">{bun("情報{じょうほう}・お金{かね}・言葉{ことば}・心{こころ}。学年{がくねん}で 分{わ}けずに、くらしの 中{なか}で すぐ 使{つか}える 学{まな}びだよ。")}</p>
         <div className="mx-grid subjects">
           {IMA.map((x, i) => (
             <Link key={x.key} href={x.href} className={`mx-card mx-subject std mx-s-${x.key} mx-reveal`} style={{ ["--i" as string]: i }}>
