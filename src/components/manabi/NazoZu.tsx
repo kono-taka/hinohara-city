@@ -1,4 +1,5 @@
 import type { NazoZu as Zu } from "@/lib/manabi/types";
+import Figure from "./Figure";
 
 /** なぞの 絵。文で 説明しない ぶん、絵だけで「何が どう なったか」が わかるように かく(設計案 4.11) */
 export default function NazoZu({ zu, imi }: { zu: Zu; imi: string }) {
@@ -27,5 +28,6 @@ export default function NazoZu({ zu, imi }: { zu: Zu; imi: string }) {
       </svg>
     );
   }
+  if (zu.k === "fig") return <div className="nz-fig" role="img" aria-label={imi}><Figure fig={zu.fig} /></div>;
   return null;
 }

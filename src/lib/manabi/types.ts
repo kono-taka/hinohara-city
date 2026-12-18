@@ -296,7 +296,9 @@ export type Game =
   | { kind: "coach"; motion: Motion; title: string; tips: { text: string; why?: string; focus?: "eyes" | "arms" | "knee" | "foot" | "goal"; hi?: ("arms" | "legs" | "head" | "body" | "eyes")[] }[]; sec: number; safety?: string };
 
 /** なぞの 絵(NazoZu.tsx)。sara = 同じ数ずつ のった おさら n まいと、ふえた 1まい */
-export type NazoZu = { k: "sara"; per: number; n: number; /** n まいの ときの ぜんぶ(絵の 下に 出す) */ total: number };
+export type NazoZu = { k: "sara"; per: number; n: number; /** n まいの ときの ぜんぶ(絵の 下に 出す) */ total: number }
+  /** れんしゅうと 同じ 図(Figure)を そのまま なぞの 絵に つかう */
+  | { k: "fig"; fig: Figure };
 export type Nazo = {
   zu: NazoZu;
   /** 裏の 定義: この 絵が 何を 説明して いるか(画面には 出さない) */
