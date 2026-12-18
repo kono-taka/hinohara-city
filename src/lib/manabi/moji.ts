@@ -34,6 +34,11 @@ export const MOJI: MojiLesson[] = [
   { id: "moji-sa", title: "さしすせそ", chars: "さしすせそ", cs: ["K1c", "K3c"], words: [{ w: "すいか", img: "/manabi/photo/moji-suika.webp" }, { w: "しか", img: "/manabi/photo/moji-shika.webp" }, { w: "かさ", img: "/manabi/photo/moji-kasa.webp" }, { w: "すし", img: "/manabi/photo/moji-sushi.webp" }, { w: "うし", img: "/manabi/photo/moji-ushi.webp" }, { w: "あし", img: "/manabi/photo/moji-ashi.webp" }, { w: "いす", img: "/manabi/photo/moji-isu.webp" }] },
   { id: "moji-ta", title: "たちつてと", chars: "たちつてと", cs: ["K1c", "K3c"], words: [{ w: "たこ", img: "/manabi/photo/moji-tako.webp" }, { w: "つき", img: "/manabi/photo/moji-tsuki.webp" }, { w: "くつ", img: "/manabi/photo/moji-kutsu.webp" }, { w: "て", img: "/manabi/photo/moji-te.webp" }, { w: "たいこ", img: "/manabi/photo/moji-taiko.webp" }, { w: "とけい", img: "/manabi/photo/moji-tokei.webp" }, { w: "くち", img: "/manabi/photo/moji-kuchi.webp" }, { w: "いと", img: "/manabi/photo/moji-ito.webp" }] },
   { id: "moji-na", title: "なにぬねの", chars: "なにぬねの", cs: ["K1c", "K3c"], words: [{ w: "いぬ", img: "/manabi/photo/moji-inu.webp" }, { w: "ねこ", img: "/manabi/photo/moji-neko.webp" }, { w: "なす", img: "/manabi/photo/moji-nasu.webp" }, { w: "きのこ", img: "/manabi/photo/moji-kinoko.webp" }, { w: "さかな", img: "/manabi/photo/moji-sakana.webp" }, { w: "かに", img: "/manabi/photo/moji-kani.webp" }, { w: "きつね", img: "/manabi/photo/moji-kitsune.webp" }] },
+  { id: "moji-ha", title: "はひふへほ", chars: "はひふへほ", cs: ["K1c", "K3c"], words: [{ w: "はな", img: "/manabi/photo/moji-hana.webp" }, { w: "ひこうき", img: "/manabi/photo/moji-hikouki.webp" }, { w: "ふね", img: "/manabi/photo/moji-fune.webp" }, { w: "ほし", img: "/manabi/photo/moji-hoshi.webp" }, { w: "はと", img: "/manabi/photo/moji-hato.webp" }] },
+  { id: "moji-ma", title: "まみむめも", chars: "まみむめも", cs: ["K1c", "K3c"], words: [{ w: "みみ", img: "/manabi/photo/moji-mimi.webp" }, { w: "むし", img: "/manabi/photo/moji-mushi.webp" }, { w: "め", img: "/manabi/photo/moji-me.webp" }, { w: "もも", img: "/manabi/photo/moji-momo.webp" }, { w: "くま", img: "/manabi/photo/moji-kuma.webp" }, { w: "かめ", img: "/manabi/photo/moji-kame.webp" }, { w: "うま", img: "/manabi/photo/moji-uma.webp" }] },
+  { id: "moji-ya", title: "やゆよ", chars: "やゆよ", cs: ["K1c", "K3c"], words: [{ w: "やま", img: "/manabi/photo/moji-yama.webp" }, { w: "ゆき", img: "/manabi/photo/moji-yuki.webp" }, { w: "ひよこ", img: "/manabi/photo/moji-hiyoko.webp" }, { w: "やきいも", img: "/manabi/photo/moji-yakiimo.webp" }] },
+  { id: "moji-ra", title: "らりるれろ", chars: "らりるれろ", cs: ["K1c", "K3c"], words: [{ w: "りす", img: "/manabi/photo/moji-risu.webp" }, { w: "からす", img: "/manabi/photo/moji-karasu.webp" }, { w: "とら", img: "/manabi/photo/moji-tora.webp" }, { w: "くるま", img: "/manabi/photo/moji-kuruma.webp" }, { w: "さる", img: "/manabi/photo/moji-saru.webp" }, { w: "ろうそく", img: "/manabi/photo/moji-rousoku.webp" }] },
+  { id: "moji-wa", title: "わをん", chars: "わをん", cs: ["K1c", "K3c"], words: [{ w: "わに", img: "/manabi/photo/moji-wani.webp" }, { w: "にわとり", img: "/manabi/photo/moji-niwatori.webp" }, { w: "みかん", img: "/manabi/photo/moji-mikan.webp" }, { w: "ほん", img: "/manabi/photo/moji-hon.webp" }, { w: "きりん", img: "/manabi/photo/moji-kirin.webp" }, { w: "らいおん", img: "/manabi/photo/moji-raion.webp" }] },
 ];
 
 export const mojiLesson = (id: string) => MOJI.find((l) => l.id === id);
@@ -66,9 +71,18 @@ export type MojiQ =
 /** 字の 問題の えらびに まぜる、にた 字(形が にて いて まちがえやすい もの) */
 const NITA: Record<string, string> = {
   あ: "おめ", い: "こり", う: "つ", え: "ん", お: "あ", き: "さ", く: "へ", け: "は", こ: "い", さ: "きち", す: "む", ち: "さら", つ: "う", ぬ: "め", ね: "れわ", の: "め",
+  は: "ほけ", ほ: "は", ふ: "ぶ", ま: "も", み: "の", め: "ぬあ", も: "ま", や: "か", ゆ: "よ", よ: "ゆ", ら: "ち", り: "い", る: "ろ", れ: "わね", ろ: "る", わ: "ねれ", ん: "そ",
 };
 
-function kikuQ(r: Rng, ch: string, known: string[]): MojiQ {
+/** 声に すると おなじ 音に なる 字(を と お)は、おなじ えらびに 入れない */
+const ONAJI_OTO: Record<string, string> = { を: "お", お: "を" };
+
+/** 声だけで 当てられない 字(を は お と おなじ 音)。きく 問題には 出さず、なぞる 問題で おぼえる */
+const KIKANAI = "を";
+
+function kikuQ(r: Rng, ch: string, all: string[]): MojiQ | null {
+  if (KIKANAI.includes(ch)) return null;
+  const known = all.filter((c) => c !== ONAJI_OTO[ch] && !KIKANAI.includes(c));
   const near = [...(NITA[ch] ?? "")].filter((c) => known.includes(c));
   const rest = shuffle(r, known.filter((c) => c !== ch && !near.includes(c)));
   const wrong = [...near, ...rest].slice(0, 2);
@@ -122,7 +136,8 @@ export function mojiRound(id: string, r: Rng, miss: string[]): MojiQ[] {
   const before = shuffle(r, words.filter((x) => !mine.includes(x)));
   for (const w of [...mine, ...before].slice(0, 2)) push(narabeQ(r, w, known));
   for (const w of mine.slice(0, 2)) push(eQ(r, w, words));
-  for (const c of shuffle(r, fresh).slice(0, 2)) push({ kind: "nazoru", key: `nazoru:${c}`, ch: c });
+  const naz = [...fresh.filter((c) => KIKANAI.includes(c)), ...shuffle(r, fresh.filter((c) => !KIKANAI.includes(c)))];
+  for (const c of naz.slice(0, 2)) push({ kind: "nazoru", key: `nazoru:${c}`, ch: c });
   for (const c of shuffle(r, old)) push(kikuQ(r, c, known));
   for (const c of shuffle(r, fresh)) push(kikuQ(r, c, known)); // たりない ときは おなじ 字を もう一度(key が おなじなので 入らない)
   // はじめの 3もんは かならず「きく」(いちばん やさしい)にして、のこりを まぜる
