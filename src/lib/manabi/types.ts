@@ -298,7 +298,7 @@ export type Game =
 /** なぞの 絵(NazoZu.tsx)。sara = 同じ数ずつ のった おさら n まいと、ふえた 1まい */
 export type NazoZu = { k: "sara"; per: number; n: number; /** n まいの ときの ぜんぶ(絵の 下に 出す) */ total: number }
   /** れんしゅうと 同じ 図(Figure)を そのまま なぞの 絵に つかう */
-  | { k: "fig"; fig: Figure };
+  | { k: "fig"; fig: Figure; /** 絵だけでは 決まらない 手がかり(「ぜんぶで 5」など)を 絵の 下に 出す */ note?: string };
 export type Nazo = {
   zu: NazoZu;
   /** 裏の 定義: この 絵が 何を 説明して いるか(画面には 出さない) */

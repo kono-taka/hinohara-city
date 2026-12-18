@@ -39,6 +39,9 @@ export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "t
     }
   };
   const solved = mode === "kotae" && pick === nazo.seikai;
+  // ながい えらびが 1つでも あれば、ぜんぶ 1行ずつ(大きさを そろえる)
+  const plain = (c: string) => c.replace(/\{[^{}]*\}/g, "");
+  const long = nazo.choices.some((c) => c !== "わからない" && plain(c).length > 4);
   return (
     <section className="mx-sec mx-kids nz">
       <p className="nz-k">{mode === "toi" ? "なぞ" : "さいしょの なぞ"}</p>
@@ -49,7 +52,7 @@ export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "t
       {mode === "toi" && <p className="nz-k sub">よそう</p>}
       <div className="nz-choices" role="group" aria-label={mode === "toi" ? "よそう" : "こたえ"}>
         {nazo.choices.filter((c) => mode === "toi" || c !== "わからない").map((c) => (
-          <button key={c} type="button" className={`nz-ch${c.length > 4 ? " wide" : ""}${pick === c ? (mode === "kotae" ? (c === nazo.seikai ? " ok" : " ng") : " on") : ""}`} aria-pressed={pick === c} onClick={() => choose(c)} disabled={solved}>
+          <button key={c} type="button" className={`nz-ch${long || c === "わからない" ? " wide" : ""}${pick === c ? (mode === "kotae" ? (c === nazo.seikai ? " ok" : " ng") : " on") : ""}`} aria-pressed={pick === c} onClick={() => choose(c)} disabled={solved}>
             {bun(c)}
           </button>
         ))}
