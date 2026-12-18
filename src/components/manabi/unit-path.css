@@ -101,3 +101,6 @@
 :root .mx .up-line.in { width: 10px; margin-left: 1px; background: #dedad2; }
 :root .mx .up-line.in.lit { background: var(--mx-tint, var(--mx-subj)); }
 :root .mx .up-name { margin: 0 0 var(--mx-sp-3, 12px); font-size: 22px; font-weight: 700; color: var(--mx-ink); }
+/* 学年の ない みち: 「もう わかる」(なぞを たしかめて とびこえる)。主ボタンの 下に 控えめに */
+:root .mx .up-tobi { margin-top: 8px; min-height: 48px; display: grid; place-items: center; border-radius: 24px; background: #f3f4f6; color: var(--ac-deep); font-size: 16px; font-weight: 700; text-decoration: none; }
+:root .mx .up-tobi:active { transform: translateY(1px); }

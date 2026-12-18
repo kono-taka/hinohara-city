@@ -31,6 +31,8 @@ function up(path: string, courses: CourseInfo, bamen: Record<string, number>): {
   if (a === "bamen") return nen(b ? bamen[b] ?? 1 : 1);
   if (a === "eigo" && b) return { href: "/manabi/eigo", label: "えいご" };
   if (a === "kaimono") return { href: "/manabi/okane", label: "もくじ" };
+  // 学年の ない みち(michi-road.ts)。たしかめの ページの × は みちへ
+  if (a === "michi") return seg.length > 2 ? { href: `/manabi/michi/${b}`, label: "みち" } : home;
   const c = courses[a];
   if (!c) return home;
   if (b) return { href: `/manabi/${a}`, label: "もくじ" };
@@ -41,6 +43,7 @@ function up(path: string, courses: CourseInfo, bamen: Record<string, number>): {
 function isLesson(path: string, courses: CourseInfo): boolean {
   const [a, b] = path.replace(/\/+$/, "").split("/").slice(2);
   if (a === "kaimono") return true; // おかいもの シミュレーション(1本道)
+  if (a === "michi") return path.split("/").length > 4; // みちの たしかめ(/manabi/michi/sansu/tashikame/...)
   if (!a || !b) return false;
   return a === "bamen" || a === "eigo" || !!courses[a];
 }

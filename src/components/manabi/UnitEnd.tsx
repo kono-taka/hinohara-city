@@ -2,6 +2,7 @@
 
 import { MICHI_NAME } from "@/lib/manabi/koma";
 import Link from "next/link";
+import useRoadToc from "./useRoadToc";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CharacterIcon } from "@/components/hinopon/Character";
 import type { CharacterId } from "@/lib/hinopon/art";
@@ -24,7 +25,9 @@ import { bun } from "./bun";
  */
 type To = { href: string; title: ReactNode };
 
-export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc, prev, next, up, drill, zukan, card, cards, michi = false, trouble }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** みぢかな 草花・虫の ずかん(ZUKAN_UNITS) */ zukan?: { href: string; label: ReactNode }; /** ゴールで もらう 単元カード */ card?: UnitCardData; /** もくじが みち(UnitPath)の 教科。ゴールの あとは みちに もどって つぎを えらぶ */ michi?: boolean; /** カードを ぜんぶ 見る ページ */ cards?: string; /** はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する) */ trouble?: { who: CharacterId; text: string } }) {
+export default function UnitEnd({ word = "たんげん", tocLabel = "もくじ", id, path, label, hasPractice, toc: tocIn, prev, next, up, drill, zukan, card, cards, michi = false, trouble }: { /** 「つぎの ○○へ」の ことば(ばめんでは「ばめん」) */ word?: string; tocLabel?: string; id: string; path: string; label: string; hasPractice: boolean; toc: string; prev?: To; next?: To; /** さいごの 単元の つぎ(学年の ページなど) */ up?: To; /** ドリルが ある 教科 */ drill?: string; /** みぢかな 草花・虫の ずかん(ZUKAN_UNITS) */ zukan?: { href: string; label: ReactNode }; /** ゴールで もらう 単元カード */ card?: UnitCardData; /** もくじが みち(UnitPath)の 教科。ゴールの あとは みちに もどって つぎを えらぶ */ michi?: boolean; /** カードを ぜんぶ 見る ページ */ cards?: string; /** はじめに なかまが こまって いた こと(おしまいで「かいけつ」に する) */ trouble?: { who: CharacterId; text: string } }) {
+  // みちから 来た ときは「みちに もどる」を 学年の ない みちへ(michi-road.ts)
+  const toc = useRoadToc(tocIn);
   const units = useProgress().units;
   const done = !!units[id]?.done;
   const all = useShowAll();

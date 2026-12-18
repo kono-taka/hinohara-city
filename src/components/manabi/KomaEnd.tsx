@@ -2,6 +2,7 @@
 
 import { MICHI_NAME } from "@/lib/manabi/koma";
 import Link from "next/link";
+import useRoadToc from "./useRoadToc";
 import { useEffect, useRef, type ReactNode } from "react";
 import { markKoma, setLast, useShowAll } from "@/lib/manabi/progress";
 import Burst from "./Burst";
@@ -17,7 +18,9 @@ import { CheerAnim } from "./Cheer";
  * - 行き先は「みちに もどる」1つ(ほかの 入口は 出さない。1本道)
  * ゴールの こま(さいご)は UnitEnd。
  */
-export default function KomaEnd({ id, k, n, path, label, toc, title, next, grade = 0 }: { /** つぎの こまの 名前(ふりがなの 書き方) */ next?: string; /** 学年(ことばを 学年の 漢字に) */ grade?: number; /** 単元の 題(ふりがな つき) */ title: ReactNode; id: string; /** この こま(0はじまり) */ k: number; /** こまの かず */ n: number; /** この こまの パス(?k= つき。つづきからに つかう) */ path: string; label: string; toc: string }) {
+export default function KomaEnd({ id, k, n, path, label, toc: tocIn, title, next, grade = 0 }: { /** つぎの こまの 名前(ふりがなの 書き方) */ next?: string; /** 学年(ことばを 学年の 漢字に) */ grade?: number; /** 単元の 題(ふりがな つき) */ title: ReactNode; id: string; /** この こま(0はじまり) */ k: number; /** こまの かず */ n: number; /** この こまの パス(?k= つき。つづきからに つかう) */ path: string; label: string; toc: string }) {
+  // みちから 来た ときは「みちに もどる」を 学年の ない みちへ(michi-road.ts)
+  const toc = useRoadToc(tocIn);
   const all = useShowAll();
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
