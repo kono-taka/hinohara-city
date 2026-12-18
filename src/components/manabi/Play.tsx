@@ -14,7 +14,7 @@ import { useStepPartDone } from "./stepPart";
 import Taishou from "./Taishou";
 import Nenshou from "./Nenshou";
 import Karada from "./Karada";
-import { AyashiiPlay, KensakuPlay, KimochiPlay, KopiiPlay, OsusumePlay } from "./JohoPlay";
+import { AyashiiPlay, KakinPlay, KensakuPlay, KimochiPlay, KopiiPlay, OsusumePlay } from "./JohoPlay";
 import { ChokinPlay, GinkoPlay, HiyouPlay, KaimonoPlay, KoukanPlay, MawaruPlay, NedanPlay, OtokuPlay, YosanPlay } from "./OkanePlay";
 
 /*
@@ -1035,5 +1035,6 @@ export default function Play({ w }: { w: PlayW }) {
     case "kimochi": return <KimochiPlay text={w.text} more={w.more} />;
     case "kopii": return <KopiiPlay text={w.text} />;
     case "osusume": return <OsusumePlay />;
+    case "kakin": return <KakinPlay price={w.price} max={w.max} />;
   }
 }

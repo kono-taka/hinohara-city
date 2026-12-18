@@ -14,10 +14,10 @@ import { bun } from "./bun";
  * キーボードは 出さない(画面を かくさない・3年生は まだ 打つのが たいへん)。本物の インターネットには つながない。
  */
 
-function Line({ children }: { children: string }) {
+function Line({ children, who = "harasensei" }: { children: string; who?: "harasensei" | "pokosensei" }) {
   return (
     <p className="pl-say" aria-live="polite">
-      <TalkIcon key={children.length} id="harasensei" face="normal" size={40} />
+      <TalkIcon key={children.length} id={who} face="normal" size={40} />
       <span>{bun(children)}</span>
     </p>
   );
@@ -206,6 +206,33 @@ export function OsusumePlay() {
       </div>
       {seen.length > 0 && <button type="button" className="pl-btn ghost" onClick={() => setSeen([])}>はじめから</button>}
       <Line>{!seen.length ? "上{うえ}のボタンで動画{どうが}を見{み}てみよう。下{した}の「おすすめ」がどうかわるかな。" : seen.length < 3 ? `「${top}」を見{み}たら、おすすめに「${top}」がふえたね。` : `おすすめが「${top}」ばかりになってきた。ほかのものが見{み}えにくくなったね。`}</Line>
+    </div>
+  );
+}
+
+/* ---------- 課金: 1回は 少しでも、おすたびに 合計が ふえていく(12/18 たか「ボタンを何回もおして、合計いくらになるかがわかる体験」) ---------- */
+export function KakinPlay({ price, max }: { price: number; max: number }) {
+  const [n, setN] = useState(0);
+  const total = n * price;
+  const say =
+    n === 0 ? `下{した}のボタンを、何回{なんかい}かおしてみよう。1回{かい}${price}円{えん}だよ。`
+    : n === 1 ? `${price}円{えん}。1回{かい}だけなら、少{すこ}しに見{み}えるね。`
+    : total < 1000 ? `${n}回{かい}で${total}円{えん}。もう1回{かい}、おしたくなる?`
+    : n < max ? `${n}回{かい}で${total}円{えん}。1000円{えん}を こえた! お金{かね}は手{て}から出{で}て いかないのに、ふえて いくね。`
+    : `${n}回{かい}で${total}円{えん}。ボタンは同{おな}じでも、合計{ごうけい}は こんなに 大{おお}きくなった。`;
+  return (
+    <div className="pl jh">
+      <div className="jh-kakin" aria-live="polite">
+        <small>{bun("つかった お金{かね}の 合計{ごうけい}")}</small>
+        <b>{total.toLocaleString("ja-JP")}<span>{bun("円{えん}")}</span></b>
+        <small>{bun(`${n}回{かい} おした`)}</small>
+      </div>
+      <div className="jh-coins" aria-hidden="true">
+        {Array.from({ length: n }, (_, i) => <i key={i} className="pl-pop" />)}
+      </div>
+      <button type="button" className="pl-btn wide" disabled={n >= max} onClick={() => setN(n + 1)}>{bun(n < max ? `ガチャを ひく(${price}円{えん})` : "おしまい")}</button>
+      {n > 0 && <button type="button" className="pl-btn ghost" onClick={() => setN(0)}>はじめから</button>}
+      <Line who="pokosensei">{say}</Line>
     </div>
   );
 }

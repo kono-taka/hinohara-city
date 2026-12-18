@@ -9,6 +9,7 @@ import { gk } from "@/lib/manabi/gakunen-ji";
 import { Illust, type IllustName } from "./Illust";
 import KagiPic from "./KagiPic";
 import { bun } from "./bun";
+import { IMA } from "@/lib/manabi/ima";
 import { otoOn, setOto } from "@/lib/manabi/oto";
 
 /*
@@ -147,10 +148,10 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
           {/* 12/18 たか「お金・社会、情報、英語で話そう、道徳は『現代を生きる力』みたいなまとめ方でも」 */}
           <h2 className="mx-menu-h">{bun("いまを 生{い}きる 力{ちから}")}</h2>
           <ul className="mx-menu-list">
-            <Item href="/manabi/joho" here={path.startsWith("/manabi/joho")} icon={<Illust name={"s-joho" as IllustName} size={36} />} title="じょうほう" sub={k("けんさく・ネットの きまり・SNS")} />
-            <Item href="/manabi/okane" here={path.startsWith("/manabi/okane")} icon={<Illust name={"s-okane" as IllustName} size={36} />} title="おかね・しゃかい" sub={k("おかねの つかいかたと しごと")} />
-            <Item href="/manabi/eigo" here={path === "/manabi/eigo"} icon={<Illust name={"s-gaikoku" as IllustName} size={36} />} title={k("えいごで はなそう")} sub={k("こえで えいごの おしゃべり")} />
-            <Item href="/manabi/doutoku" here={path.startsWith("/manabi/doutoku")} icon={<Illust name={"s-doutoku" as IllustName} size={36} />} title="どうとく" sub={bun("こころと くらしの 問{と}い")} />
+            {/* 学年で 分けない まなびなので、漢字に よみがなを つけて 出す(12/18 たか「全学年対応なので、漢字つかってこう」) */}
+            {IMA.map((x) => (
+              <Item key={x.href} href={x.href} here={path.startsWith(x.href)} icon={<Illust name={`s-${x.key}` as IllustName} size={36} />} title={bun(x.title)} sub={bun(x.sub)} />
+            ))}
           </ul>
 
           <h2 className="mx-menu-h">ほかの がくねんを みる</h2>

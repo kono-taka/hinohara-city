@@ -2,7 +2,7 @@ import { Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import SubjFace from "@/components/manabi/SubjFace";
-import { bun } from "@/components/manabi/bun";
+import { bun, plain } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
@@ -117,15 +117,15 @@ export default async function GradePage({ params }: { params: Params }) {
         </div>
 
         <>
-            <h2 className="mx-sec-title mx-reveal">{bun(g <= 2 ? "いまを いきる ちから" : "いまを 生{い}きる 力{ちから}")}</h2>
-            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun(g <= 2 ? "日野原市{ひのはらし}が つくった まなび。学年{がくねん}で わけて いないので、どこからでも はじめられるよ。" : "日野原市{ひのはらし}が作{つく}ったまなび。学年{がくねん}で分{わ}けていないので、どこからでも始{はじ}められるよ。")}</p>
+            <h2 className="mx-sec-title mx-reveal">{bun("いまを 生{い}きる 力{ちから}")}</h2>
+            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun("学年{がくねん}で 分{わ}けて いないので、どこからでも 始{はじ}められるよ。")}</p>
             <div className="mx-grid subjects">
               {extra.map(({ h, c, here }, i) => (
                 <Link key={h.key} href={`/manabi/${c!.slug}`} className={`mx-card mx-subject std mx-s-${c!.key} mx-in`} style={{ ["--i" as string]: i }}>
                   <SubjFace k={c!.key} />
                   <span>
-                    <h3>{bun(gk(c!.subjectKana, g))}</h3>
-                    <span className="mx-chip subj" style={{ marginTop: 8 }}>{here.length > 0 ? `${g}ねんから: ${here.map((x) => x.title).join("・")}` : "どこからでも はじめられる"}</span>
+                    <h3>{bun(c!.subjectKana)}</h3>
+                    <span className="mx-chip subj" style={{ marginTop: 8 }}>{here.length > 0 ? `${g}ねんから: ${here.map((x) => plain(x.title)).join("・")}` : "どこからでも はじめられる"}</span>
                   </span>
                   <span className="arrow" aria-hidden="true">→</span>
                 </Link>
@@ -133,7 +133,7 @@ export default async function GradePage({ params }: { params: Params }) {
               <Link href="/manabi/eigo" className="mx-card mx-subject std mx-s-gaikoku mx-in" style={{ ["--i" as string]: extra.length }}>
                 <SubjFace k="gaikoku" />
                 <span>
-                  <h3>えいごで はなそう</h3>
+                  <h3>{bun("英語{えいご}で 話{はな}そう")}</h3>
                   <span className="mx-chip subj" style={{ marginTop: 8 }}>{`${g}ねんから: ${EIGO.filter((x) => x.meyasu <= g).length}この ばめん`}</span>
                 </span>
                 <span className="arrow" aria-hidden="true">→</span>

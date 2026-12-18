@@ -17,7 +17,6 @@ import { bamenOnPath } from "@/lib/manabi/bamen";
 import "@/components/manabi/unit-path.css";
 import { plain } from "@/components/manabi/bun";
 import { HASHIRA } from "@/lib/manabi/michi";
-import MichiMap from "@/components/manabi/MichiMap";
 import { TAIKEN_NOTE } from "@/lib/manabi/taiken";
 import { breadcrumbLd, courseDescription, courseLabel, courseLd, ldJson, manabiMeta } from "@/lib/manabi/seo";
 
@@ -85,9 +84,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             {fs.existsSync(path.join(process.cwd(), "public", `/manabi/photo/kyouka-${c.key}.webp`)) ? <SubjFace k={c.key} big /> : <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>}
             <h1 className="mx-in">{bun(name)}</h1>
           </div>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で分{わ}けずに、道{みち}すじで並{なら}べているよ。どこからでも始{はじ}められる。` : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
-          {/* 3つの力は 道すじの 地図(MichiMap)なので、入口の ボタンを のこす。教科は 下の みちの「はじめる」1つに まとめた */}
-          {hashira && c.units.length > 0 && <Link href={`/manabi/${c.slug}/${c.units[0].slug}`} className="mx-btn sun mx-in" style={{ marginTop: 12, ["--i" as string]: 2 }}>はじめから まなぶ</Link>}
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で 分{わ}けずに 並{なら}べて いるよ。どこからでも 始{はじ}められる。` : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
           {c.key === "gaikoku" && (
             <Link href="/manabi/eigo" className="mx-btn ghost mx-in" style={{ marginTop: 12, marginLeft: 10, ["--i" as string]: 3 }}>えいごで はなそう</Link>
           )}
@@ -134,17 +131,25 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             </ul>
           </section>
         )}
-        {hashira && <MichiMap h={hashira} course={c.slug} toi={Object.fromEntries(c.units.map((u) => [u.slug, toiOf(u)]))} />}
-        {!hashira && c.units.length > 0 && (() => {
+        {c.units.length > 0 && (() => {
           const bamenAt = bamenOnPath(c.slug, c.units);
+          // 3つの力(柱)も 教科と 同じ「こみち」で 見せる。区切りは 学期の かわりに 道(しらべる・まもる …)。12/18 たか「これも こみちに」
+          const groups: { name: string; lead?: string; units: typeof c.units }[] = hashira
+            ? hashira.michi.map((m) => ({
+                name: m.title,
+                lead: m.lead,
+                units: m.units.flatMap((x) => c.units.filter((u) => u.slug === x.slug)),
+              }))
+            : ([1, 2, 3] as const).map((t) => ({ name: termName[t], units: c.units.filter((u) => u.term === t) }));
           return (
           <UnitPath
             course={c.slug}
-            grade={c.extra ? 0 : c.grade}
-            terms={([1, 2, 3] as const)
+            grade={c.grade}
+            terms={groups
               .map((t) => ({
-                name: termName[t],
-                units: c.units.filter((u) => u.term === t).map((u) => ({
+                name: t.name,
+                lead: t.lead,
+                units: t.units.map((u) => ({
                   slug: u.slug,
                   no: u.no,
                   title: toiOf(u),

@@ -8,7 +8,8 @@
 .mx .up-term + .up-term { margin-top: var(--mx-sp-6, 40px); }
 .mx .up-band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: var(--mx-r-m); background: var(--mx-subj); color: #fff; box-shadow: 0 4px 0 var(--mx-subj-deep); }
 .mx .up-band h2 { font-size: 22px; color: #fff; margin: 0; }
-.mx .up-band span { font-size: 14px; font-weight: 700; white-space: nowrap; opacity: 0.95; }
+.mx .up-lead { margin: 10px 4px 0; font-size: 15px; color: var(--mx-ink-2); }
+.mx .up-band > span { font-size: 14px; font-weight: 700; white-space: nowrap; opacity: 0.95; }
 
 .mx .up-path { list-style: none; margin: 0; padding: 8px 0 0; }
 .mx .up-u { position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 0 6px; min-height: 124px; box-sizing: border-box; }

@@ -41,7 +41,7 @@ export const PALETTE = {
   noppy: { body: "#9be6bb", leaf: "#4ade80", stem: "#16a34a", overall: "#6b9bd8", button: "#ffd23f", shoe: "#c76b4a", belly: "#effbe6" },
   harasensei: { body: "#b98559", ear: "#9a6a44", face: "#ffe9c7", feather: "#c99a6a", beak: "#ff9f1c" },
   kurumisensei: { body: "#8e9bb0", tail: "#7a879d", tailTip: "#c5cedb", belly: "#f3ebdd", innerEar: "#f2b8b0", bow: "#167060" },
-  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f" },
+  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f", tie: "#2f6f9f", frame: "#3a2a1c" },
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
 } as const;
 
@@ -356,6 +356,10 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     // からだ(まるい おなか)
     `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8C33.4 40.2 29.6 42.4 24 42.4S14.6 40.2 14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
     `<ellipse cx="24" cy="36.4" rx="5.4" ry="4.4" fill="${c.belly}"/>`,
+    // 白い えりと ネクタイ(先生らしく。12/18 たか「先生っぽくない」)
+    `<path d="M18.6 29.4L24 32.2L29.4 29.4L28.6 33.4L24 32.2L19.4 33.4Z" fill="#fff" ${stroke(ink, 1.4)}/>`,
+    `<path d="M22.7 31.6h2.6l-.5 1.9h-1.6Z" fill="${c.tie}" ${stroke(ink, 1.2)}/>`,
+    `<path d="M23.3 33.5L22.3 38.6L24 40.4L25.7 38.6L24.7 33.5Z" fill="${c.tie}" ${stroke(ink, 1.2)}/>`,
     // 左うで
     `<g class="hp-arm-l"><ellipse cx="14.6" cy="33.2" rx="2.1" ry="3.4" transform="rotate(28 14.6 33.2)" fill="${c.dark}" ${s}/></g>`,
     // 右うでと 虫めがね(見やぶる 先生の 目じるし)
@@ -376,6 +380,9 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     `<ellipse cx="24" cy="22.9" rx="1.5" ry="1.05" fill="${eye}"/>`,
     shine("M13.6 15.6C14.6 12.6 17 10.4 20 9.8"),
     face(f, eye, { lx: 18.4, rx: 29.6, y: 20.4, r: 1.9, mx: 24, my: 25.4, browGap: 5.2 }, [13.4, 34.6, 26]),
+    // まるい めがね(本を よく 読む 先生)
+    `<circle cx="18.4" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/><circle cx="29.6" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/>`,
+    `<path d="M22.7 20.2Q24 19.2 25.3 20.2M14.1 19.6L12.4 18.6M33.9 19.6L35.6 18.6" fill="none" stroke="${c.frame}" stroke-width="1.3" stroke-linecap="round"/>`,
   ].join("");
 }
 
