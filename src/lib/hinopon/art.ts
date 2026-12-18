@@ -355,7 +355,8 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     `<ellipse cx="29.2" cy="43.1" rx="3.1" ry="2" fill="${c.dark}" ${s}/>`,
     // からだ(まるい おなか)
     `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8C33.4 40.2 29.6 42.4 24 42.4S14.6 40.2 14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
-    `<ellipse cx="24" cy="36.4" rx="5.4" ry="4.4" fill="${c.belly}"/>`,
+    // 白い シャツ(12/18 たか「白シャツ着せて」)
+    `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8L33.1 37.2C30 38.2 18 38.2 14.9 37.2L14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="#fff" ${s}/>`,
     // スカート(こしから 下)
     `<path d="M15.4 36.4C17.6 37.6 30.4 37.6 32.6 36.4L34 41.2C30.8 42.8 17.2 42.8 14 41.2Z" fill="${c.skirt}" ${stroke(ink, 1.5)}/>`,
     `<path d="M19.6 37.6L19 42M24 37.9V42.6M28.4 37.6L29 42" fill="none" stroke="${c.skirtDark}" stroke-width="1.1" stroke-linecap="round"/>`,
@@ -365,11 +366,11 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     `<path d="M23.4 33L22.2 37.2M24.6 33L25.8 37.2" fill="none" stroke="${c.ribbon}" stroke-width="1.6" stroke-linecap="round"/>`,
     `<circle cx="24" cy="32.4" r="1.4" fill="${c.ribbonDark}" ${stroke(ink, 1.2)}/>`,
     // 左うで
-    `<g class="hp-arm-l"><ellipse cx="14.6" cy="33.2" rx="2.1" ry="3.4" transform="rotate(28 14.6 33.2)" fill="${c.dark}" ${s}/></g>`,
+    `<g class="hp-arm-l"><ellipse cx="14.6" cy="33.2" rx="2.1" ry="3.4" transform="rotate(28 14.6 33.2)" fill="#fff" ${s}/><circle cx="13.1" cy="36.3" r="1.6" fill="${c.dark}" ${stroke(ink, 1.2)}/></g>`,
     // 右うでと 虫めがね(見やぶる 先生の 目じるし)
     `<g class="hp-arm-r"><path d="M35.6 33.6L39.6 37.4" fill="none" ${stroke(ink, 3.6)}/><path d="M35.6 33.6L39.6 37.4" fill="none" stroke="${c.rim}" stroke-width="1.6" stroke-linecap="round"/>` +
       `<circle cx="38.6" cy="28.8" r="4.2" fill="${c.lens}" stroke="${c.rim}" stroke-width="2.2"/><path d="M36.4 27.4C36.8 26.4 37.6 25.8 38.6 25.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>` +
-      `<ellipse cx="33.6" cy="32.6" rx="2.1" ry="3.2" transform="rotate(-40 33.6 32.6)" fill="${c.dark}" ${s}/></g>`,
+      `<ellipse cx="33.6" cy="32.6" rx="2.1" ry="3.2" transform="rotate(-40 33.6 32.6)" fill="#fff" ${s}/><circle cx="35.5" cy="34.2" r="1.6" fill="${c.dark}" ${stroke(ink, 1.2)}/></g>`,
     // みみ(まるく 小さい)
     `<path d="M12.6 14.2C11.2 10.6 12 7.2 14.4 6.6C17 6.2 19.2 8.6 19.8 10.8Z" fill="${c.body}" ${s}/><path d="M14 11.6C13.6 9.8 14.2 8.6 15.2 8.4C16.4 8.4 17.2 9.4 17.6 10.4Z" fill="${c.dark}"/>`,
     `<path d="M35.4 14.2C36.8 10.6 36 7.2 33.6 6.6C31 6.2 28.8 8.6 28.2 10.8Z" fill="${c.body}" ${s}/><path d="M34 11.6C34.4 9.8 33.8 8.6 32.8 8.4C31.6 8.4 30.8 9.4 30.4 10.4Z" fill="${c.dark}"/>`,
