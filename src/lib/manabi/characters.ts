@@ -10,5 +10,5 @@ export const characters: { icon: IllustName; name: string; kanji: string; role: 
   { icon: "hinopon", name: "ひのぽん", kanji: "日", role: "1ねんせい", text: "日野原の ぽんなわびわから うまれた ようせい。みんなと いっしょに まなぶ。「なんでぽん?」が くちぐせ。" },
   { icon: "noppy", name: "のっぴー", kanji: "野", role: "ひのぽんの クラスメイト", text: "のはらで めを だした ふたばの こ。じっくり かんがえるのが とくい。にんげんの おとこのこや おんなのこにも へんしん できるよ。" },
   { icon: "harasensei", name: "はら先生", kanji: "原", role: "ふたりの せんせい", text: "ものしりな ふくろうの せんせい。こたえの かわりに、ヒントを くれる。「ほうほう」が くちぐせ。" },
-  { icon: "pokosensei", name: "ぽこ先生", kanji: "山", role: "じょうほうの せんせい", text: "日野原の 山の たぬきの せんせい。むしめがねで よく 見て、うっかり しそうな ときに「ちょっと まった!」と とめて くれる。" },
+  { icon: "pokosensei", name: "ぽこ先生", kanji: "山", role: "じょうほうの せんせい", text: "日野原の 山の たぬきの 女の せんせい。むしめがねで よく 見て、うっかり しそうな ときに「ちょっと まった!」と とめて くれる。" },
 ];
