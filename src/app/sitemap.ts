@@ -172,7 +172,7 @@ const pages: PageDef[] = [
   { path: "/furusato/H008",                 freq: "monthly", priority: 0.6 },
 
   // ── お知らせ ──
-  { path: "/news",                           freq: "daily",   priority: 0.9, lastmod: "2026-12-15" },
+  { path: "/news",                           freq: "daily",   priority: 0.9, lastmod: "2026-12-18" },
   { path: "/news/r8-haienkyukin-yobo",     freq: "monthly", priority: 0.5, lastmod: "2026-12-15" },
   { path: "/news/r8-suishin-komon",        freq: "monthly", priority: 0.5, lastmod: "2026-12-13" },
   { path: "/news/r8-nenmatsu-iryo",        freq: "monthly", priority: 0.5, lastmod: "2026-12-11" },
@@ -212,6 +212,7 @@ const pages: PageDef[] = [
   { path: "/news/kosodate-ichiji",         freq: "monthly", priority: 0.5 },
   { path: "/news/r8-018",                  freq: "monthly", priority: 0.5 },
   { path: "/news/r8-biwa-chokubai",        freq: "monthly", priority: 0.5 },
+  { path: "/news/r8-nenmatsu-shisetsu", freq: "monthly", priority: 0.5, lastmod: "2026-12-18" },
   { path: "/news/r8-nozei",                freq: "monthly", priority: 0.5 },
   { path: "/news/renewal2026",             freq: "monthly", priority: 0.4 },
   { path: "/news/r8-yamabiko-koutsuu",     freq: "monthly", priority: 0.5, lastmod: "2026-06-12" },
