@@ -1,13 +1,14 @@
 /*
  * どこまで やったかの きろく。端末の 中(localStorage)だけに のこし、どこにも 送らない。
  * 名前などは 入れない。入るのは「どの 単元の どの ステップが できたか」と「さいごに ひらいた 単元」だけ。
+ * 2026-12-17: 端末どうしで そろえる・おうちの人が 見守る ために、同じ 中みを サーバーにも おく(kiroku.ts。名前なしの かぎ だけで つなぐ)。
  * きろくが 使えない 端末(プライベートブラウズなど)では、なにも のこさずに そのまま 動く。
  */
 import { useMemo, useSyncExternalStore } from "react";
 import { matomeId } from "./matome";
 
 const KEY = "manabi:shinchoku:v1";
-const EVENT = "manabi:shinchoku";
+export const EVENT = "manabi:shinchoku";
 
 export type UnitRecord = { /** できた ステップ(0はじまり) */ steps?: number[]; /** おえた こま(0はじまり。単元を 数分ずつに 分けた まとまり、koma.ts) */ koma?: number[]; /** さいごまで できた とき(ミリ秒) */ done?: number };
 export type Last = { path: string; label: string; at: number };
@@ -58,6 +59,16 @@ function update(fn: (s: Store) => Store) {
   } catch {
     /* きろく できなくても 学習は つづけられる */
   }
+}
+
+/** いまの きろく(そのまま。サーバーと あわせる ときに 使う) */
+export function readStore(): Store {
+  return parse(raw());
+}
+
+/** きろくを まるごと おきかえる(サーバーと あわせた あと) */
+export function writeStore(s: Store) {
+  update(() => s);
 }
 
 /** 単元の id は「sansu1/kazu-10」の 形 */

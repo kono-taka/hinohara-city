@@ -72,13 +72,14 @@ export default function AboutPage() {
             <p>教材そのものは、どなたでも実際に使えるものとして作っています。運営は <a href={SITE_ABOUT.operatorUrl} target="_blank" rel="noopener noreferrer">{SITE_ABOUT.operator}</a> です。くわしくは<Link href="/about">このサイトについて</Link>をご覧ください。</p>
           </div>
         </section>
-        <section className="mx-sec">
+        <section className="mx-sec" id="anshin">
           <div className="mx-sec-h"><span className="ic"><Illust name="parent" size={34} /></span><h2>安心して使えるように</h2></div>
           <div className="mx-adult">
             <ul>
               <li>無料・登録不要です。広告はありません。</li>
               <li>名前などの個人情報は集めません。問題やゲームの答えは、お使いの端末の中だけで確かめます。</li>
-              <li>「できた」「つづきから」のしるしは、お使いの端末の中だけに保存しています。市には送られません。別の端末やブラウザには引き継がれず、ブラウザの履歴やサイトデータを消すと消えます。</li>
+              <li>「できた」「つづきから」のしるしは、お使いの端末の中と、まなびのはらっぱのサーバーに保存します。サーバーに置くのは、でたらめに作った番号と、どの単元をどこまで進めたかだけで、名前や連絡先、端末の情報は預かりません。</li>
+              <li>別の端末で続きから始めるときは、メニューの「<Link href="/manabi/kiroku">きろくの かぎ</Link>」(絵4まいと数字)でつなぎます。おうちのかたは、同じページの「見守りURL」から、離れた場所でも進みぐあいを見られます。サーバーに置きたくない場合は、同じページで消せます。</li>
               <li>市内の子どもでなくても、大人でも、どなたでも使えます。</li>
               <li>学校では国の検定教科書が主な教材です。まなびは家庭学習や復習、授業の補助としてお使いください。</li>
               <li>試作版です。内容の誤りやご意見は、運営者の <a href={SITE_ABOUT.operatorUrl} target="_blank" rel="noopener noreferrer">{SITE_ABOUT.operator}</a> のサイトからお寄せください。</li>
