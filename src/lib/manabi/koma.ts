@@ -39,7 +39,19 @@ function chunks(from: number, to: number, size = 3): [number, number][] {
 
 const gameFirstOf = (u: Unit) => !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
 
+/** 1年さんすうの「かずで あそぼう」ゲーム。単元の なかみが ゲームで、説明の はなしと ステップは 出さない */
+export const KAZU_GAMES = new Set<string>(["sugoroku", "tsumiki"]);
+export const gameMainOf = (u: Unit) => !!u.game && KAZU_GAMES.has(u.game.game.kind);
+
 export function komaOf(u: Unit, opts: { wake?: boolean } = {}): Koma[] {
+  if (gameMainOf(u)) {
+    // 1こめ = なぞ + あそぶ。2こめ = まとめ(1行)+ たしかめ + なぞの こたえ
+    const tail = [...(u.practice.length > 0 ? ["practice"] : []), ...(u.think ? ["think"] : []), ...(u.nazo ? ["kotae"] : []), "owari"];
+    return [
+      { kind: "hajime", stages: [...(u.nazo ? ["nazo"] : []), "game"] },
+      { kind: "renshu", stages: ["learn", ...(opts.wake || u.kurashi ? [opts.wake ? "wake" : "kurashi"] : []), ...tail] },
+    ];
+  }
   const nSteps = u.steps?.length ?? 0;
   const gameFirst = gameFirstOf(u);
   const head = [...(u.nazo ? ["nazo"] : []), ...(gameFirst ? ["game"] : []), "intro"];

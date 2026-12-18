@@ -922,3 +922,52 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 /* せいかいの あとに 図で 見せる(Exercise.after / then) */
 .mn-after { margin-top: var(--mx-sp-2); animation: mx-rise var(--mx-dur-3) var(--mx-ease-out); }
 .mn-after-t { margin: 6px 0 0; font-size: 18px; font-weight: 700; line-height: 1.9; }
+
+/* かずで あそぼう(KazuGames.tsx) */
+.kz-head { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: var(--mx-sp-3); }
+.kz-who { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; opacity: 0.45; transition: opacity var(--mx-dur-2); }
+.kz-who.on { opacity: 1; }
+
+.kz-dice { display: block; }
+.kz-dice.roll { animation: kz-roll 0.7s var(--mx-ease-inout); }
+@keyframes kz-roll { 0% { transform: rotate(0) scale(1); } 40% { transform: rotate(200deg) scale(0.8); } 100% { transform: rotate(360deg) scale(1); } }
+.kz-cell { transition: transform var(--mx-dur-2) var(--mx-ease-spring); transform-box: fill-box; transform-origin: center; }
+.kz-cell[role="button"]:hover rect { fill: #fff8d6; }
+.kz-cell.miss { animation: kz-shake 0.4s; }
+.kz-cell.hop rect { fill: #ffe9a8; }
+@keyframes kz-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.kz-now { animation: mx-hint 1.4s var(--mx-ease-inout) infinite; }
+.kz-pop { animation: mx-pop var(--mx-dur-3) var(--mx-ease-spring); transform-box: fill-box; transform-origin: center; }
+.kz-piece { transition: cx 0.3s var(--mx-ease-spring), cy 0.3s var(--mx-ease-spring); }
+.kz-act { margin-top: var(--mx-sp-3); text-align: center; min-height: 56px; }
+.kz-say { font-size: 20px; font-weight: 800; margin: 0; }
+.kz-say.quiet { opacity: 0.6; }
+.kz-say.ng { color: #d63c30; }
+.kz-hint { margin: 6px 0 0; font-weight: 700; color: #b45309; }
+.kz-level { font-weight: 800; display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.kz-up { color: #16a34a; animation: mx-pop var(--mx-dur-3) var(--mx-ease-spring); }
+.kz-tray { display: flex; justify-content: center; align-items: flex-end; gap: 16px; margin-top: var(--mx-sp-3); }
+.kz-piece-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; padding: 10px 8px; border-radius: 16px; border: 3px solid #1e2246; background: #fff; box-shadow: 0 4px 0 #1e2246; font: inherit; cursor: pointer; }
+.kz-piece-btn b { font-size: 28px; font-weight: 900; line-height: 1; }
+.kz-piece-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e2246; }
+.kz-piece-btn.used { opacity: 0.35; }
+.kz-piece-btn:disabled { cursor: default; }
+.kz-drop { animation: mx-drop var(--mx-dur-3) var(--mx-ease-spring) both; transform-box: fill-box; transform-origin: bottom center; }
+.kz-drop.high { animation: kz-fall 1.2s ease-in 0.3s both; }
+.kz-drop.low { animation: kz-sink 1.2s ease-in 0.3s both; }
+@keyframes kz-fall { 0% { transform: none; } 30% { transform: rotate(8deg); } 100% { transform: translate(60px, 40px) rotate(70deg); opacity: 0; } }
+@keyframes kz-sink { 0% { transform: none; } 60% { transform: none; } 100% { transform: translateY(20px); opacity: 0; } }
+.kz-flag.wave path { animation: kz-wave 0.5s ease-in-out 3; transform-box: fill-box; transform-origin: left center; }
+@keyframes kz-wave { 50% { transform: scaleX(0.8) skewY(6deg); } }
+@media (prefers-reduced-motion: reduce) { .kz-dice.roll, .kz-drop, .kz-drop.high, .kz-drop.low, .kz-flag.wave path, .kz-cell.miss { animation: none; } }
+.kz-dot { width: 18px; height: 18px; border-radius: 50%; background: #ff5a4e; border: 2px solid #1e2246; }
+.kz-dot.np { background: #14b8a6; }
+.kz-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.kz-gap { animation: mx-hint 1.2s var(--mx-ease-inout) infinite; }
+.kz-score { display: flex; justify-content: center; gap: 6px; margin: 10px 0 0; }
+.kz-score i { width: 18px; height: 18px; border-radius: 4px; border: 2px solid #c4c6d8; background: #fff; }
+.kz-score i.on { background: #ffd23f; border-color: #1e2246; }
+.kz-cell.miss rect { fill: #ffd9d6; }
+@media (hover: none) { .kz-cell[role="button"]:hover rect { fill: #fff; } }
+/* ゲームの 中の ボタンは だいだい色(道の「つぎへ」の 青と まぎれない) */
+.mn-game .mn-btn.kz-gbtn { --b: #ff9f1c; --b-deep: #c96f00; --b-ink: #1e2246; }

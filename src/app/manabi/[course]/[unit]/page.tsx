@@ -15,7 +15,7 @@ import Steps from "@/components/manabi/Steps";
 import { unitCard } from "@/lib/manabi/unit-card";
 import UnitEnd from "@/components/manabi/UnitEnd";
 import KomaEnd from "@/components/manabi/KomaEnd";
-import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
+import { gameMainOf, komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
@@ -114,6 +114,8 @@ export default async function UnitPage({ params }: { params: Params }) {
 
   // うごき・おとの 教科は 読むより さきに やって みる(アニメで しめす コーチ・リズムゲーム)
   const gameFirst = !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
+  // 1年さんすうの「かずで あそぼう」: 単元の なかみが ゲーム。なぞ → あそぶ → まとめ(説明の はなしと ステップは 出さない)
+  const gameMain = gameMainOf(u);
 
   const wake = u.wake ?? WAKES[`${c.slug}/${u.slug}`];
   const zukan = ZUKAN_UNITS[`${c.slug}/${u.slug}`];
@@ -137,7 +139,13 @@ export default async function UnitPage({ params }: { params: Params }) {
   ) });
   // 入口の なぞ(設計案 4.6)。さいごに もう一度 こたえる(kotae)
   if (u.nazo) stages.push({ id: "nazo", label: "なぞ", node: <Nazo nazo={u.nazo} id={`${c.slug}/${u.slug}`} mode="toi" /> });
-  stages.push({ id: "intro", label: L.intro, node: (
+  if (u.game && gameMain) stages.push({ id: "game", label: "あそぼう", node: (
+          <section className="mx-sec mx-kids">
+            <SecHead icon="play" title={bun(u.game.title)} />
+            <GameBox game={u.game.game} />
+          </section>
+  ) });
+  if (!gameMain) stages.push({ id: "intro", label: L.intro, node: (
         <section className="mx-sec mx-kids">
           <SecHead icon="idea" title={L.intro} />
           {/* さいしょに「どこで つかう?」を 1まいだけ 見せる(たか 12/14「最初にも あった方が いい」)。ぜんぶは さいごの ばめんで */}
@@ -180,7 +188,7 @@ export default async function UnitPage({ params }: { params: Params }) {
             />
           </section>
   ) });
-  if (u.steps && u.steps.length > 0) stages.push(stepsStage(0, u.steps.length, "steps"));
+  if (u.steps && u.steps.length > 0 && !gameMain) stages.push(stepsStage(0, u.steps.length, "steps"));
   stages.push({ id: "learn", label: u.steps?.length ? "まとめ" : L.learn, node: (
         <section className="mx-sec mx-kids">
           <SecHead icon="book" title={u.steps?.length ? "まとめ" : L.learn} />
@@ -224,7 +232,7 @@ export default async function UnitPage({ params }: { params: Params }) {
       )}
     </>
   ) });
-  if (u.game && !gameFirst) stages.push({ id: "game", label: "あそぶ", node: (
+  if (u.game && !gameFirst && !gameMain) stages.push({ id: "game", label: "あそぶ", node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="play" title={bun(`あそんで まなぶ「${u.game.title}」`)} />
             <GameBox game={u.game.game} />
