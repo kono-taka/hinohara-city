@@ -41,7 +41,7 @@ export const PALETTE = {
   noppy: { body: "#9be6bb", leaf: "#4ade80", stem: "#16a34a", overall: "#6b9bd8", button: "#ffd23f", shoe: "#c76b4a", belly: "#effbe6" },
   harasensei: { body: "#b98559", ear: "#9a6a44", face: "#ffe9c7", feather: "#c99a6a", beak: "#ff9f1c" },
   kurumisensei: { body: "#8e9bb0", tail: "#7a879d", tailTip: "#c5cedb", belly: "#f3ebdd", innerEar: "#f2b8b0", bow: "#167060" },
-  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f", ribbon: "#e0798a", ribbonDark: "#b9566a", frame: "#a8475b", skirt: "#d98c9c", skirtDark: "#b96d7e" },
+  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f", ribbon: "#e0798a", ribbonDark: "#b9566a", frame: "#a8475b", pants: "#46557a", pantsDark: "#2f3b58" },
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
 } as const;
 
@@ -357,9 +357,9 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8C33.4 40.2 29.6 42.4 24 42.4S14.6 40.2 14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
     // 白い シャツ(12/18 たか「白シャツ着せて」)
     `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8L33.1 37.2C30 38.2 18 38.2 14.9 37.2L14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="#fff" ${s}/>`,
-    // スカート(こしから 下)
-    `<path d="M15.4 36.4C17.6 37.6 30.4 37.6 32.6 36.4L34 41.2C30.8 42.8 17.2 42.8 14 41.2Z" fill="${c.skirt}" ${stroke(ink, 1.5)}/>`,
-    `<path d="M19.6 37.6L19 42M24 37.9V42.6M28.4 37.6L29 42" fill="none" stroke="${c.skirtDark}" stroke-width="1.1" stroke-linecap="round"/>`,
+    // パンツ(12/18 たか「少女に見えるから、パンツルックに」)
+    `<path d="M14.9 37.2C18 38.2 30 38.2 33.1 37.2L33.3 41.8C31.4 42.8 26.6 42.8 24.8 42.2L24 39.4L23.2 42.2C21.4 42.8 16.6 42.8 14.7 41.8Z" fill="${c.pants}" ${stroke(ink, 1.5)}/>`,
+    `<path d="M16 38.4H32" fill="none" stroke="${c.pantsDark}" stroke-width="1" stroke-linecap="round"/>`,
     // 白い えりと リボン(女性の 先生。12/18 たか「女性にしたい」)
     `<path d="M18.6 29.4L24 32.2L29.4 29.4L28.6 33.4L24 32.2L19.4 33.4Z" fill="#fff" ${stroke(ink, 1.4)}/>`,
     `<path d="M24 32.4L19.6 30.2V34.8ZM24 32.4L28.4 30.2V34.8Z" fill="${c.ribbon}" ${stroke(ink, 1.3)}/>`,
