@@ -1,5 +1,6 @@
 "use client";
 
+import { useRunTop } from "./useRunTop";
 import { oto } from "@/lib/manabi/oto";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -54,8 +55,11 @@ const LEAD: Record<MojiQ["kind"], string> = {
   nazoru: "なぞって みよう",
 };
 /** 問題が 出た ときに 読む 声(字が 読めない 子にも、何を するかが つたわる ように) */
+/** 1字を 声に するときは カタカナで 読ませる(は・へ・を が くっつきの 読み「わ・え・お」に ならない ように) */
+const kana = (ch: string) => String.fromCharCode(ch.charCodeAt(0) + 0x60);
+
 const voiceOf = (q: MojiQ) =>
-  q.kind === "kiku" ? `${q.ans}。${q.ans} は どれかな?` : q.kind === "e" ? "この ことばの えは どれかな?" : q.kind === "narabe" ? `${q.word.w}。なまえを ならべよう` : `${q.ch} を なぞって みよう`;
+  q.kind === "kiku" ? `${kana(q.ans)}。${kana(q.ans)} は どれかな?` : q.kind === "e" ? "この ことばの えは どれかな?" : q.kind === "narabe" ? `${q.word.w}。なまえを ならべよう` : `${kana(q.ch)} を なぞって みよう`;
 
 type End = "again" | "next" | "back";
 
@@ -65,6 +69,8 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
   const [qs, setQs] = useState<MojiQ[]>(initial);
   const keys = initial.map((q) => q.key);
   const [i, setI] = useState(0);
+  /** 問題が かわったら、問題の いちばん 上を 見せる(下に スクロールした まま だと 問題文が 画面の 外に なる) */
+  const top = useRunTop<HTMLDivElement>(i);
   const [phase, setPhase] = useState<Phase>("ask");
   const [got, setGot] = useState<string | null>(null);
   const [placed, setPlaced] = useState<number[]>([]);
@@ -123,7 +129,7 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
     setDots((d) => ({ ...d, [q.key]: "ng" }));
     setPhase("show");
     // こたえを 声で もう一度(まちがえた ときに 正しい 読みを きく)
-    say(q.kind === "kiku" ? q.ans : q.kind === "nazoru" ? q.ch : q.word.w, 0.8);
+    say(q.kind === "kiku" ? kana(q.ans) : q.kind === "nazoru" ? kana(q.ch) : q.word.w, 0.8);
     const n = requeued.current[q.key] ?? 0;
     if (n < 1) {
       requeued.current[q.key] = n + 1;
@@ -186,7 +192,7 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
             </button>
           ) : (
             <button type="button" className="mx-btn" onClick={() => onEnd("back")}>
-              {bun("もどる")}
+              {bun("もじを えらぶ")}
             </button>
           )}
           <button type="button" className="mx-btn ghost" onClick={() => onEnd("again")}>
@@ -200,7 +206,7 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
   const extra = qs.length - initial.length;
 
   return (
-    <div className="dr-run mj-run mx-run mx-s-kokugo">
+    <div className="dr-run mj-run mx-run mx-s-kokugo" ref={top}>
       <div className="dr-top">
         <div className="dr-dots" aria-label={`${i + 1}もんめ`}>
           {keys.map((k) => (
@@ -215,13 +221,13 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
 
       <div className="mj-lead">
         <p>{bun(LEAD[q.kind])}</p>
-        <Speak text={voiceOf(q)} mini />
+        {q.kind !== "kiku" && <Speak text={voiceOf(q)} mini />}
       </div>
 
       <div className={`mj-q ${phase}`} key={`${i}-${q.key}`}>
-        {q.kind === "kiku" && <Ear text={q.ans} />}
+        {q.kind === "kiku" && <Ear text={kana(q.ans)} />}
         {q.kind === "e" && (
-          <div className="mj-word" lang="ja">
+          <div className={`mj-word${q.word.w.length >= 4 ? " long" : ""}`} lang="ja">
             {q.word.w}
           </div>
         )}
@@ -323,7 +329,7 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
         )}
         {phase === "show" && (
           <div className="show">
-            <p>{bun("こたえは これ。あとで もういちど でるよ。")}</p>
+            <p>{q.kind === "kiku" ? <>{bun("こたえは")} <b className="mj-ans" lang="ja">{q.ans}</b>{bun("。あとで もういちど でるよ。")}</> : bun("こたえは みどりの わく。あとで もういちど でるよ。")}</p>
             <button type="button" className="mx-btn" onClick={next} autoFocus>
               つぎへ
             </button>

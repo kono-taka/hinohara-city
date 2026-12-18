@@ -31,6 +31,7 @@
 }
 .mx .mj-ear:active { transform: translateY(3px) scale(0.96); }
 .mx .mj-word { font-size: clamp(56px, 18vw, 80px); font-weight: 900; letter-spacing: 0.12em; line-height: 1.2; }
+.mx .mj-word.long { font-size: clamp(44px, 14vw, 64px); letter-spacing: 0.06em; white-space: nowrap; }
 .mx .mj-pic { display: grid; place-items: center; }
 .mx .mj-img { width: 150px; height: 150px; object-fit: contain; border-radius: 20px; }
 .mx .mj-slots { display: flex; gap: 8px; }
@@ -65,8 +66,15 @@
 .mx button.mj-pic { font: inherit; background: none; border: 0; padding: 0; cursor: var(--mx-cur-pointer, pointer); -webkit-tap-highlight-color: transparent; }
 .mx .mj-path .todo .mj-dot { opacity: 0.55; }
 .mx .mj-nazoru .kj-strokes { padding-bottom: 34px; }
-.mx .mj-nazoru .kj-again { bottom: 6px; right: 50%; transform: translateX(50%); }
+.mx .mj-nazoru .kj-again { position: static; transform: none; display: block; margin: 6px auto 0; }
 .mx .mj-nazoru .kj-trace-bar button[aria-pressed] { display: none; }
 .mx .mj-run .dr-msg { margin-top: 10px; }
 .mx .mj-end-dots { flex: none; justify-content: center; }
 .mx .mj-next-ch { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-left: 6px; border-radius: 50%; background: #fff; color: var(--mx-subj-deep); font-weight: 900; }
+
+/* まちがえた あとの「こたえは ん」の 字 */
+.mj-ans {
+  font-size: 1.6em;
+  color: var(--mx-ok, #2f8a5b);
+  margin: 0 0.1em;
+}
