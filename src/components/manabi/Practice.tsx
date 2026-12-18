@@ -326,7 +326,7 @@ export function ExItem({
         </form>
       )}
       {s.result === "ok" && <div className="mn-res ok"><Burst /><Cheer /></div>}
-      {s.result === "ng" && <div className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" /><span>{bun(retryLine(ex, s.value, s.miss))}</span></div>}
+      {s.result === "ng" && <div key={s.miss} className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" /><span>{bun(retryLine(ex, s.value, s.miss))}</span></div>}
       {s.result === "open" && (
         <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
       )}

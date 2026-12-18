@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import { useState } from "react";
 import type { Kanji } from "@/lib/manabi/kanji1";
 import type { Part } from "@/lib/manabi/kanji-parts";
@@ -95,6 +96,7 @@ export default function KanjiQuiz({
     if (got) return;
     setGot(c);
     const ok = c === q.c;
+    oto(ok ? "ok" : "ng");
     if (ok) setScore((s) => s + 1);
     record(q.c, ok);
   };

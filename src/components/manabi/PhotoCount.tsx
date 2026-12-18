@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import { useEffect, useState } from "react";
 import { useStepPartDone } from "./stepPart";
 import Image from "next/image";
@@ -88,7 +89,7 @@ export default function PhotoCount({ src, w, h, alt, groups, compare }: { src: s
             </p>
             <div className={`mn-choices pc-choices${groups.some((x) => x.name.length > 6) ? " list" : ""}`}>
               {groups.map((x, k) => (
-                <button key={k} type="button" className={`mn-choice${pick === k ? " picked" : ""}`} onClick={() => setPick(k)}>{x.name}</button>
+                <button key={k} type="button" className={`mn-choice${pick === k ? " picked" : ""}`} onClick={() => { setPick(k); if (!tie && k !== big) oto("ng"); }}>{x.name}</button>
               ))}
             </div>
             {pick !== null && (pick === big && !tie ? (

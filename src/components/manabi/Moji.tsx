@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CharacterAnim } from "@/components/hinopon/Character";
@@ -110,6 +111,7 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
     if (!q) return;
     const firstTry = clean && !missed.current.has(q.key);
     if (firstTry) first.current.add(q.key);
+    oto("ok");
     setDots((d) => ({ ...d, [q.key]: firstTry ? "ok1" : "ok2" }));
     setPhase("ok");
   };
@@ -117,6 +119,7 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
     if (!q) return;
     missed.current.add(q.key);
     first.current.delete(q.key);
+    oto("ng");
     setDots((d) => ({ ...d, [q.key]: "ng" }));
     setPhase("show");
     // こたえを 声で もう一度(まちがえた ときに 正しい 読みを きく)
@@ -152,7 +155,10 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
     setShake(j);
     window.setTimeout(() => setShake(null), 400);
     if (miss1) ng();
-    else setMiss1(true);
+    else {
+      oto("ng");
+      setMiss1(true);
+    }
   };
 
   // 問題が 出たら、何を するかを 声で 読む

@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import { useState, useSyncExternalStore } from "react";
 import { NOTE, ROWS, ROWS_DAKU, WORDS, toKata, type Word } from "@/lib/manabi/gojuon";
 import { WordArt } from "./WordArt";
@@ -309,6 +310,7 @@ function Practice({ kata, can }: { kata: boolean; can: boolean }) {
                 onClick={() => {
                   if (got) return;
                   setGot(c);
+                  oto(c === q.c ? "ok" : "ng");
                   if (c === q.c) setScore((s) => s + 1);
                   if (can) say(q.w.w);
                 }}

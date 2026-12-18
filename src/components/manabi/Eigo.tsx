@@ -1,5 +1,6 @@
 "use client";
 
+import { useOtoWhen } from "./Oto";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { EigoLine, EigoScene } from "@/lib/manabi/eigo";
 import Burst from "./Burst";
@@ -350,6 +351,8 @@ export function Mane({ s }: { s: EigoScene }) {
   const { l, i } = mine[k];
   const prev = i > 0 ? s.model[i - 1] : undefined;
   const score = hear.state === "done" ? match(l.en, hear.heard) : 0;
+  useOtoWhen(hear.state === "done" && score >= 0.6);
+  useOtoWhen(hear.state === "done" && score < 0.6, "ng");
 
   const tried = hear.state === "done" || hear.state === "error";
 

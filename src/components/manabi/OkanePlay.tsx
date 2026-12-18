@@ -1,5 +1,6 @@
 "use client";
 
+import { oto } from "@/lib/manabi/oto";
 import { useState } from "react";
 import TalkIcon from "./TalkIcon";
 import { Illust, type IllustName } from "./Illust";
@@ -30,7 +31,7 @@ export function KaimonoPlay({ money, items }: { money: number; items: { name: st
   const left = money - used;
   const tap = (i: number) => {
     if (cart.includes(i)) { setCart(cart.filter((x) => x !== i)); setMiss(null); return; }
-    if (items[i].price > left) { setMiss(i); return; }
+    if (items[i].price > left) { oto("ng"); setMiss(i); return; }
     setCart([...cart, i]);
     setMiss(null);
   };
