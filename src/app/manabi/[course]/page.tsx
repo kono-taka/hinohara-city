@@ -121,6 +121,19 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             </ul>
           </section>
         )}
+        {c.slug === "okane" && (
+          <section className="mx-overview">
+            <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>{bun("ためしてみよう")}</h2>
+            <ul className="mx-units">
+              <li className="mx-in">
+                <Link href="/manabi/kaimono" className="mx-card mx-unit-card">
+                  <span className="mx-unit-no">円</span>
+                  <span><span className="t">{bun("1000円{えん}で、何{なに}が買{か}える?")}</span><span className="s"><span className="mx-chip subj">{bun("おかいものシミュレーション")}</span><span className="mx-chip">{bun("ためる・ふやす・むだづかい")}</span></span></span>
+                </Link>
+              </li>
+            </ul>
+          </section>
+        )}
         {hashira && <MichiMap h={hashira} course={c.slug} toi={Object.fromEntries(c.units.map((u) => [u.slug, toiOf(u)]))} />}
         {!hashira && c.units.length > 0 && (() => {
           const bamenAt = bamenOnPath(c.slug, c.units);
