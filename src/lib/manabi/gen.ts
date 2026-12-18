@@ -94,6 +94,9 @@ const GRAPH_ICONS: { k: IllustName; name: string }[] = [
 
 /** むすんで くらべる 絵の くみあわせ(どうぶつと たべもの など、1つずつ くばる 場面) */
 const PAIRS: [IllustName, IllustName][] = [["dog", "apple"], ["cat", "fish"], ["rabbit", "flower"], ["bear", "onigiri"], ["panda", "banana"], ["pig", "candy"]];
+/** 1対1の 図で タッチする なまえ(Figure.tsx の ICON_NAME と 同じ) */
+const ANIMAL_NAME: Partial<Record<IllustName, string>> = { dog: "いぬ", cat: "ねこ", rabbit: "うさぎ", bear: "くま", panda: "パンダ", pig: "ぶた" };
+const THING_NAME: Partial<Record<IllustName, string>> = { apple: "りんご", fish: "さかな", flower: "はな", onigiri: "おにぎり", banana: "バナナ", candy: "あめ" };
 
 /* ---------- とけいの ことば ---------- */
 const fun = (m: number) => ([1, 3, 4, 6, 8, 0].includes(m % 10) ? `${m}ぷん` : `${m}ふん`);
@@ -234,11 +237,12 @@ const whichExpr = (r: Rng): Exercise => {
 
 /* ---------- 単元ごとの つくりかた ---------- */
 
-/** なかまづくりと かず(10まで) */
+/** なかまづくりと かず(10まで)。10の わくは ぱっと見(1つずつ 数える ひまを あたえない) */
 const kazu10: Maker[] = [
   (r) => {
     const n = int(r, 1, 10);
-    return eq("●は いくつ?", n, chance(r, 0.5) ? { k: "dots", n } : { k: "tenframe", n });
+    if (chance(r, 0.5)) return eq("●は いくつ?", n, { k: "dots", n });
+    return { ...eq("ぱっと 見{み}て、ぜんぶで いくつ?", n, { k: "tenframe", n }), flash: true, hint: "上{うえ}の だんは 5こ。下{した}の だんは いくつかな。" };
   },
   (r) => {
     let top: number, bottom: number;
@@ -247,16 +251,14 @@ const kazu10: Maker[] = [
       bottom = int(r, 2, 8);
     } while (top === bottom);
     const [ta, tb] = pick(r, PAIRS);
-    return choose("おおい ほうを タッチしよう", top > bottom ? "うえ" : "した", ["うえ", "した"], { k: "match", top, bottom, topIcons: [ta], bottomIcons: [tb] });
+    const names = [ANIMAL_NAME[ta] ?? "うえ", THING_NAME[tb] ?? "した"];
+    return choose("多{おお}い ほうを タッチしよう", top > bottom ? names[0] : names[1], names, { k: "match", top, bottom, topIcons: [ta], bottomIcons: [tb] });
   },
   (r) => {
     const n = int(r, 1, 9);
     return chance(r, 0.5) ? eq(`${n}より 1 大{おお}きい かずは?`, n + 1) : eq(`${n + 1}より 1 小{ちい}さい かずは?`, n);
   },
-  (r) => {
-    const n = int(r, 0, 3);
-    return eq(n === 0 ? "おさらに なにも ない。いくつ?" : `おさらに ${n}こ。みんな たべたら いくつ?`, 0);
-  },
+  () => ({ ...eq("●は いくつ?", 0, { k: "tenframe", n: 0 }), hint: "1こも ない ことを あらわす 数{かず}が あるよ。" }),
 ];
 
 /** なんばんめ */
@@ -311,73 +313,72 @@ const nanbanme: Maker[] = [
   },
 ];
 
-/** いくつと いくつ(ひきざんの ことばを つかわず、かくれた ○を かぞえて とく) */
+/** いくつと いくつ(かくれた ●を あてる。たしざん・ひきざんの ことばは つかわない) */
+const hidden = (n: number, a: number): Exercise => ({
+  ...eq(`ぜんぶで ${n}こ。はこの 中{なか}は いくつ?`, n - a, { k: "parts", n, show: a, cover: true }),
+  hint: `${a}の つぎから、${n}まで ゆびを おって かぞえよう。`,
+  after: { k: "groups", parts: [a, n - a] },
+  then: `${n}は ${a}と ${n - a}。`,
+});
 const ikutsu: Maker[] = [
   (r, lv) => {
-    // あわせると いくつ(合成)から はじめる
-    const n = lv === 1 ? int(r, 3, 6) : int(r, 4, 10);
-    const a = int(r, 1, n - 1);
-    return eq(`${a}と ${n - a}で いくつ?`, n);
+    const n = lv === 1 ? int(r, 3, 6) : int(r, 5, 9);
+    return hidden(n, int(r, 1, n - 1));
   },
   (r, lv) => {
-    if (lv === 3) {
-      // 10は「あと いくつで 10こ」(10の わくの あいた ます)で きく
-      const a = int(r, 1, 9);
-      return eq(`●が ${a}こ。あと いくつで 10こ?`, 10 - a);
-    }
-    const n = lv === 1 ? int(r, 3, 6) : int(r, 5, 9);
-    const a = int(r, 1, n - 1);
-    return eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。かくれて いるのは なんこ?`, n - a);
+    const a = int(r, 1, 9);
+    // 10は「あと いくつで 10こ」。はじめは わくを ぱっと見、なれたら 数だけ
+    if (lv === 3) return { ...eq(`●が ${a}こ。あと いくつで 10こ?`, 10 - a), help: { k: "tenframe", n: a, focus: "empty" } };
+    return { ...eq("ぱっと 見{み}て。あと いくつで 10?", 10 - a, { k: "tenframe", n: a }), flash: true, hint: "あいて いる ますを 数{かぞ}えよう。", then: `${a}と ${10 - a}で 10。` };
   },
   (r) => {
-    const n = int(r, 4, 9);
-    const a = int(r, 1, n - 1);
-    return eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。かくれて いるのは なんこ?`, n - a);
-  },
-  (r) => {
-    // かくれて いる かず: ふくろに いくつ はいって いるか
     const n = int(r, 4, 10);
-    const a = int(r, 1, n - 1);
-    return { ...eq(`ぜんぶで ${n}こ。みえて いるのは ${a}こ。ふくろの 中{なか}は なんこ?`, n - a, { k: "dots", n: a }), help: { k: "parts", n, show: a } };
+    return hidden(n, int(r, 1, n - 1));
   },
 ];
 
 const tashizan1: Maker[] = [(r) => addCalc(r, 10, false), (r) => addCalc(r, 10, false), (r) => wordAdd(r, 10, false), (r) => blankAdd(r, 10), whichExpr];
 const hikizan1: Maker[] = [(r) => subCalc(r, false), (r) => subCalc(r, false), (r) => wordSub(r, false), (r) => blankSub(r, 10), whichExpr];
 
-/** ながさ */
+/** ながさ(テープは 色の なまえで さす。「あ」「い」の 記号で こたえさせない) */
 const LABELS = ["あ", "い", "う"];
+const COLORS = ["あか", "あお", "きいろ"];
 const nagasa: Maker[] = [
   (r) => {
     const n = int(r, 2, 3);
     const lens = shuffle(r, [2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, n);
-    const items = lens.map((len, i) => ({ label: LABELS[i], len }));
+    const items = lens.map((len, i) => ({ label: COLORS[i], len }));
     const best = items.reduce((a, b) => (b.len > a.len ? b : a));
-    return choose(n === 2 ? "ながい ほうを タッチしよう" : "いちばん ながい テープを タッチしよう", best.label, LABELS.slice(0, n), { k: "bars", items });
+    return choose(n === 2 ? "ながい ほうを タッチしよう" : "いちばん ながいのを タッチしよう", best.label, COLORS.slice(0, n), { k: "bars", items });
   },
   (r) => {
     const len = int(r, 2, 10);
-    return eq("ますの いくつぶん?", len, { k: "bars", items: [{ label: "あ", len }], unit: true });
+    return eq("ますは いくつ?", len, { k: "bars", items: [{ label: "あお", len }], unit: true });
   },
   (r) => {
     const [a, b] = shuffle(r, [2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    return eq("「あ」と「い」は、ますの いくつぶん ちがう?", Math.abs(a - b), {
+    return eq("ますが いくつ ちがう?", Math.abs(a - b), {
       k: "bars",
       items: [
-        { label: "あ", len: a },
-        { label: "い", len: b },
+        { label: "あか", len: a },
+        { label: "あお", len: b },
       ],
       unit: true,
     });
   },
   (r) => {
-    const a = int(r, 4, 9);
-    const b = int(r, 2, a - 1);
-    return choose(
-      `つくえの よこは けしゴム ${a}こぶん、いすの よこは けしゴム ${b}こぶん。ながいのは?`,
-      "つくえ",
-      ["つくえ", "いす"],
-    );
+    // はしが ずれた 2本。みじかい ほうを 右に ずらして、見た目では ながく 見える ように する
+    const a = int(r, 5, 9);
+    const b = int(r, 3, a - 1);
+    const longIsRed = chance(r, 0.5);
+    const [ra, rb] = longIsRed ? [a, b] : [b, a];
+    const shift = a - b + int(r, 1, 2);
+    const items = longIsRed ? [{ label: "あか", len: ra }, { label: "あお", len: rb, x: shift }] : [{ label: "あか", len: ra, x: shift }, { label: "あお", len: rb }];
+    return {
+      ...choose("ながい ほうを タッチしよう", longIsRed ? "あか" : "あお", ["あか", "あお"], { k: "bars", items, unit: true }),
+      hint: "あかと あお、ますを それぞれ かぞえよう。",
+      after: { k: "bars", items: [{ label: "あか", len: ra }, { label: "あお", len: rb }], unit: true },
+    };
   },
 ];
 
@@ -414,7 +415,7 @@ const kazu20: Maker[] = [
   },
   (r) => {
     const k = int(r, 1, 9);
-    return chance(r, 0.5) ? eq(`10と ${k}で いくつ?`, 10 + k) : eq(`●が ${10 + k}こ。いっぱいの わくの ほかに なんこ?`, k, { k: "tenframe", n: 10 + k, focus: "rest" });
+    return chance(r, 0.5) ? eq(`10と ${k}で いくつ?`, 10 + k) : { ...eq("ぱっと 見{み}て、ぜんぶで いくつ?", 10 + k, { k: "tenframe", n: 10 + k }), flash: true, then: `10と ${k}で ${10 + k}。` };
   },
   (r) => {
     const from = int(r, 6, 10);
@@ -491,7 +492,7 @@ const mittsu: Maker[] = [
     const a = int(r, 4, 9);
     const b = int(r, 1, a - 1);
     const c = int(r, 1, 5);
-    return eq(`バスに ${a}にん のって います。${b}にん おりて、${c}にん のりました。いま なんにん?`, a - b + c);
+    return eq(`バスに ${a}にん。${b}にん おりて、${c}にん のった。なんにん?`, a - b + c);
   },
 ];
 
@@ -507,28 +508,12 @@ const kasa: Maker[] = [
   (r) => {
     const a = int(r, 3, 9);
     const b = int(r, 1, a - 1);
-    return eq(`やかんは コップ ${a}はいぶん、すいとうは コップ ${b}はいぶん。ちがいは コップ なんばいぶん?`, a - b);
+    return eq("ちがいは コップ なんばい?", a - b, { k: "match", top: a, bottom: b, topIcons: ["water"], bottomIcons: ["water"] });
   },
   (r) => {
     const a = int(r, 2, 6);
     const b = int(r, 2, 6);
-    return eq(`ぎゅうにゅうを コップ ${a}はいと、むぎちゃを コップ ${b}はい。あわせて コップ なんばいぶん?`, a + b);
-  },
-  (r) => {
-    const cups = int(r, 3, 9);
-    return choose(
-      `すいとうの みずを コップに いれると ${cups}はいぶん。おおきい コップで はかると、なんばいぶんに なる?`,
-      `${cups}はいより すくない`,
-      [`${cups}はいより すくない`, `${cups}はい`, `${cups}はいより おおい`],
-    );
-  },
-  () => {
-    // おなじ いれものを つかわないと くらべられない、を考える
-    return choose(
-      "おおきさの ちがう コップで かぞえました。どちらも 5はいぶん。おなじ かさと いえる?",
-      "いえない",
-      ["いえる", "いえない"],
-    );
+    return eq("あわせて コップ なんばい?", a + b, { k: "groups", parts: [a, b], icons: ["water"] });
   },
 ];
 
@@ -537,16 +522,15 @@ const hikizan2: Maker[] = [(r) => subCalc(r, true), (r) => subCalc(r, true), (r)
 
 /** かたちあそび(考える問題を ならべて えらぶ) */
 const SHAPE_Q: Exercise[] = [
-  { q: "よく ころがる かたちを タッチしよう", a: "ボールの かたち", choices: ["はこの かたち", "ボールの かたち"] },
-  { q: "たかく つみやすい かたちを タッチしよう", a: "はこの かたち", choices: ["はこの かたち", "ボールの かたち"] },
-  { q: "つつの かたちは、よこに すると ころがる?", a: "ころがる", choices: ["ころがる", "ころがらない"] },
-  { q: "トイレットペーパーの しんと おなじ かたちを タッチしよう", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "ティッシュの はこと おなじ かたちを タッチしよう", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "かんづめの かんと おなじ かたちを タッチしよう", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "かみに うつすと まるが かける かたちを タッチしよう", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち"] },
+  { q: "よく ころがるのは?", a: "ボールの かたち", choices: ["はこの かたち", "ボールの かたち"] },
+  { q: "たかく つめるのは?", a: "はこの かたち", choices: ["はこの かたち", "ボールの かたち"] },
+  { q: "トイレットペーパーの しんは どれ?", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "ティッシュの はこは どれ?", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "かんづめの かんは どれ?", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "なぞると ◯に なるのは?", a: "つつの かたち", choices: ["はこの かたち", "つつの かたち"] },
   { q: "さいころの めんは どんな かたち?", a: "しかく", choices: ["まる", "しかく", "さんかく"] },
-  { q: "どう おいても ころがらない かたちを タッチしよう", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
-  { q: "どの むきでも ころがる かたちを タッチしよう", a: "ボールの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "ころがらないのは?", a: "はこの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
+  { q: "どの むきでも ころがるのは?", a: "ボールの かたち", choices: ["はこの かたち", "つつの かたち", "ボールの かたち"] },
 ];
 
 /** ひろさ */
@@ -568,13 +552,13 @@ const hirosa: Maker[] = [
   (r) => {
     const w = int(r, 2, 5);
     const h = int(r, 1, 4);
-    return eq("「あ」は ますの いくつぶん?", w * h, { k: "grid", items: [{ label: "あ", w, h }] });
+    return eq("ますは いくつ?", w * h, { k: "grid", items: [{ label: "あ", w, h }] });
   },
   (r) => {
     const h = int(r, 2, 3);
     const w1 = int(r, 3, 5);
     const w2 = int(r, 2, w1 - 1);
-    return eq("「あ」と「い」は なんますぶん ちがう?", (w1 - w2) * h, {
+    return eq("ますが いくつ ちがう?", (w1 - w2) * h, {
       k: "grid",
       items: [
         { label: "あ", w: w1, h },
@@ -589,7 +573,7 @@ const kazu100: Maker[] = [
   (r) => {
     const t = int(r, 2, 9);
     const o = int(r, 0, 9);
-    return eq("いくつ?", t * 10 + o, { k: "tens", tens: t, ones: o });
+    return { ...eq("ぱっと 見{み}て、なんぼん?", t * 10 + o, { k: "tens", tens: t, ones: o }), flash: true, hint: "たばを 10、20、30…と かぞえて、ばらを たそう。" };
   },
   (r) => {
     const t = int(r, 2, 9);
@@ -644,14 +628,14 @@ const tokei2: Maker[] = [
   },
   (r) => {
     const k = int(r, 1, 11);
-    return eq(`ながい はりが ${k}を さして いる。なんぷん?`, 5 * k);
+    return eq("なんぷん?", 5 * k, { k: "clock", h: int(r, 1, 11), m: 5 * k });
   },
   (r) => {
     // みじかい はりは 2つの すうじの あいだ: ちいさい ほうを よむ
     const h = int(r, 1, 11);
     const k = int(r, 1, 11);
     return choose(
-      `みじかい はりが ${h}と ${h + 1}の あいだ、ながい はりが ${k}を さして います。なんじ なんぷん?`,
+      "なんじ なんぷん?",
       clockLabel(h, 5 * k),
       clockChoices(h, 5 * k),
       { k: "clock", h, m: 5 * k },
@@ -660,7 +644,7 @@ const tokei2: Maker[] = [
   (r) => {
     const [what, h] = pick(r, [["おきる", int(r, 6, 7)], ["きゅうしょく", 12], ["おやつ", 3], ["ねる", int(r, 8, 9)]] as const);
     const m = 5 * int(r, 1, 11);
-    return choose(`${what} じかんです。とけいは なんじ なんぷん?`, clockLabel(h, m), clockChoices(h, m), { k: "clock", h, m });
+    return choose(`${what} じかん。なんじ なんぷん?`, clockLabel(h, m), clockChoices(h, m), { k: "clock", h, m });
   },
 ];
 
@@ -672,29 +656,31 @@ const zu: Maker[] = [
     const after = int(r, 1, 5);
     const fig = kidsRow(k + after, [k - 1]);
     // 図に して かんがえる れんしゅう: だんかい1は 図つき。のこりは まちがえた ときに 図が 出る
-    return { ...eq(`まえから ${k}ばんめの ひとの うしろに ${after}にん います。ぜんぶで なんにん?`, k + after, lv <= 2 ? fig : undefined), help: fig };
+    return { ...eq(`${k}ばんめの ひとの うしろに ${after}にん。ぜんぶで なんにん?`, k + after, lv <= 2 ? fig : undefined), help: fig };
   },
   (r, lv) => {
     const n = int(r, 6, 10);
     const k = int(r, 2, n - 1);
     const fig = kidsRow(n, Array.from({ length: k }, (_, i) => i));
-    return { ...eq(`ぜんぶで ${n}にん ならんで います。まえから ${k}ばんめの ひとの うしろには なんにん?`, n - k, lv <= 2 ? fig : undefined), help: fig };
+    return { ...eq(`${n}にんの れつ。${k}ばんめの うしろは なんにん?`, n - k, lv <= 2 ? fig : undefined), help: fig };
   },
   (r) => {
     const chairs = int(r, 5, 12);
     const kids = int(r, 2, chairs - 1);
-    return eq(`いすが ${chairs}こ、こどもが ${kids}にん。ひとり 1こずつ すわると、いすは いくつ あまる?`, chairs - kids, {
+    return eq("いすは いくつ あまる?", chairs - kids, {
       k: "match",
       top: chairs,
       bottom: kids,
+      topIcons: ["isu"],
+      bottomIcons: ["boy", "girl"],
     });
   },
   (r) => {
     const a = int(r, 3, 9);
     const d = int(r, 1, 5);
     return chance(r, 0.5)
-      ? eq(`あかい いろがみは ${a}まい。あおい いろがみは あかより ${d}まい おおい。あおい いろがみは なんまい?`, a + d)
-      : eq(`りんごは ${a + d}こ。みかんは りんごより ${d}こ すくない。みかんは なんこ?`, a);
+      ? eq(`あかは ${a}まい。あおは あかより ${d}まい おおい。あおは なんまい?`, a + d)
+      : eq(`りんご ${a + d}こ。みかんは ${d}こ すくない。みかんは なんこ?`, a);
   },
   (r) => {
     const n = int(r, 5, 9);
@@ -715,19 +701,10 @@ const tileShape = (r: Rng): Exercise => {
       cells.push([x, y, o]);
       if (chance(r, 0.5)) cells.push([x, y, (o + 2) % 4]);
     }
-  return eq("この かたちは いろいたが なんまい?", cells.length, { k: "tiles", cells });
+  return { ...eq("さんかくは なんまい?", cells.length, { k: "tiles", cells }), hint: "いろいたの さかいめの せんを たどって かぞえよう。" };
 };
-const katachiZukuri: Maker[] = [
-  tileShape,
-  tileShape,
-  (r) =>
-    pick(r, [
-      choose("さんかく 2まいで しかくが つくれる?", "つくれる", ["つくれる", "つくれない"]),
-      choose("さんかく 4まいで おおきな さんかくが つくれる?", "つくれる", ["つくれる", "つくれない"]),
-      eq("しかくを 1つ つくるのに さんかくは なんまい いる?", 2),
-      eq("しかくを 3つ つくるのに さんかくは なんまい いる?", 6),
-    ]),
-];
+// 「つくれる?」の ことばで こたえる 問いは やめた(1年算数の作り直し 12/18)。いろいたの 図を 見て 数で こたえる
+const katachiZukuri: Maker[] = [tileShape, tileShape];
 
 /** 1ねんの まとめ(いろいろな 単元から) */
 const matome: Maker[] = [

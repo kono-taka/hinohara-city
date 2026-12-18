@@ -21,7 +21,6 @@ export default function Flash({ on, hidden, done, children }: { on: boolean; hid
   const covered = shut && !done;
   return (
     <div className={`mn-flash ${covered ? "shut" : ""}`}>
-      {!covered && !done && <p className="mn-flash-cap" aria-hidden="true">ぱっと 見て!</p>}
       <div className="mn-flash-body" aria-hidden={covered}>{children}</div>
       {covered && (
         <button type="button" className="mn-flash-again" onClick={() => { setShut(false); setRound((r) => r + 1); }}>
