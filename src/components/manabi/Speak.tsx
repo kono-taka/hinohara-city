@@ -8,7 +8,7 @@ import { useState, useSyncExternalStore } from "react";
  */
 
 const noop = () => () => {};
-function useCanSpeak() {
+export function useCanSpeak() {
   return useSyncExternalStore(
     noop,
     () => typeof window !== "undefined" && "speechSynthesis" in window,
@@ -16,7 +16,7 @@ function useCanSpeak() {
   );
 }
 
-function say(text: string, rate = 0.9, onEnd?: () => void) {
+export function say(text: string, rate = 0.9, onEnd?: () => void) {
   const s = window.speechSynthesis;
   s.cancel();
   const u = new SpeechSynthesisUtterance(text);
