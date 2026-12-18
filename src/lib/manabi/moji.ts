@@ -29,11 +29,11 @@ export type MojiLesson = {
 };
 
 export const MOJI: MojiLesson[] = [
-  { id: "moji-a", title: "あいうえお", chars: "あいうえお", cs: ["K1c", "K3c"], words: [{ w: "いえ", icon: "home" }] },
-  { id: "moji-ka", title: "かきくけこ", chars: "かきくけこ", cs: ["K1c", "K3c"], words: [{ w: "き", icon: "tree" }] },
-  { id: "moji-sa", title: "さしすせそ", chars: "さしすせそ", cs: ["K1c", "K3c"], words: [{ w: "かさ", icon: "umbrella" }] },
-  { id: "moji-ta", title: "たちつてと", chars: "たちつてと", cs: ["K1c", "K3c"], words: [{ w: "たいこ", icon: "drum" }] },
-  { id: "moji-na", title: "なにぬねの", chars: "なにぬねの", cs: ["K1c", "K3c"], words: [{ w: "いぬ", icon: "dog" }, { w: "ねこ", icon: "cat" }, { w: "さかな", icon: "fish" }] },
+  { id: "moji-a", title: "あいうえお", chars: "あいうえお", cs: ["K1c", "K3c"], words: [{ w: "いえ", img: "/manabi/photo/moji-ie.webp" }] },
+  { id: "moji-ka", title: "かきくけこ", chars: "かきくけこ", cs: ["K1c", "K3c"], words: [{ w: "かお", img: "/manabi/photo/moji-kao.webp" }, { w: "いか", img: "/manabi/photo/moji-ika.webp" }, { w: "こい", img: "/manabi/photo/moji-koi.webp" }, { w: "かき", img: "/manabi/photo/moji-kaki.webp" }, { w: "えき", img: "/manabi/photo/moji-eki.webp" }, { w: "き", img: "/manabi/photo/moji-ki.webp" }] },
+  { id: "moji-sa", title: "さしすせそ", chars: "さしすせそ", cs: ["K1c", "K3c"], words: [{ w: "すいか", img: "/manabi/photo/moji-suika.webp" }, { w: "しか", img: "/manabi/photo/moji-shika.webp" }, { w: "かさ", img: "/manabi/photo/moji-kasa.webp" }, { w: "すし", img: "/manabi/photo/moji-sushi.webp" }, { w: "うし", img: "/manabi/photo/moji-ushi.webp" }, { w: "あし", img: "/manabi/photo/moji-ashi.webp" }, { w: "いす", img: "/manabi/photo/moji-isu.webp" }] },
+  { id: "moji-ta", title: "たちつてと", chars: "たちつてと", cs: ["K1c", "K3c"], words: [{ w: "たこ", img: "/manabi/photo/moji-tako.webp" }, { w: "つき", img: "/manabi/photo/moji-tsuki.webp" }, { w: "くつ", img: "/manabi/photo/moji-kutsu.webp" }, { w: "て", img: "/manabi/photo/moji-te.webp" }, { w: "たいこ", img: "/manabi/photo/moji-taiko.webp" }, { w: "とけい", img: "/manabi/photo/moji-tokei.webp" }, { w: "くち", img: "/manabi/photo/moji-kuchi.webp" }, { w: "いと", img: "/manabi/photo/moji-ito.webp" }] },
+  { id: "moji-na", title: "なにぬねの", chars: "なにぬねの", cs: ["K1c", "K3c"], words: [{ w: "いぬ", img: "/manabi/photo/moji-inu.webp" }, { w: "ねこ", img: "/manabi/photo/moji-neko.webp" }, { w: "なす", img: "/manabi/photo/moji-nasu.webp" }, { w: "きのこ", img: "/manabi/photo/moji-kinoko.webp" }, { w: "さかな", img: "/manabi/photo/moji-sakana.webp" }, { w: "かに", img: "/manabi/photo/moji-kani.webp" }, { w: "きつね", img: "/manabi/photo/moji-kitsune.webp" }] },
 ];
 
 export const mojiLesson = (id: string) => MOJI.find((l) => l.id === id);
