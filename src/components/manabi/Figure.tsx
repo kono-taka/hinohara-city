@@ -32,13 +32,24 @@ export type Pick = { value: string | null; on: (v: string) => void; result?: "ok
 export const ICON_NAME: Partial<Record<IllustName, string>> = {
   dog: "いぬ", cat: "ねこ", rabbit: "うさぎ", bear: "くま", panda: "パンダ", pig: "ぶた",
   fish: "さかな", onigiri: "おにぎり", flower: "はな", apple: "りんご", banana: "バナナ", candy: "あめ", orange: "みかん",
+  donguri: "どんぐり", isu: "いす", ball: "ボール", leaf: "はっぱ", boy: "おとこのこ", girl: "おんなのこ", kingyo: "きんぎょ",
 };
 export const SOLID_NAME = { hako: "はこの かたち", saikoro: "はこの かたち", tsutsu: "つつの かたち", ball: "ボールの かたち" } as const;
+
+/**
+ * 1対1の 図で タッチする ときの なまえ。上と 下が ちがう 絵なら 絵の なまえ(「いぬ」を タッチ)、
+ * そうで なければ「うえ」「した」(12/13 たか「うえと したの どっちが おおい? は わからない」ので、1年では 絵の なまえを つかう)
+ */
+function matchNames(fig: Extract<Fig, { k: "match" }>): [string, string] {
+  const a = fig.topIcons?.length === 1 ? ICON_NAME[fig.topIcons[0]] : undefined;
+  const b = fig.bottomIcons?.length === 1 ? ICON_NAME[fig.bottomIcons[0]] : undefined;
+  return a && b && a !== b ? [a, b] : ["うえ", "した"];
+}
 
 /** この 図で タッチして えらべる こたえ */
 export function pickValues(fig: Fig): string[] {
   switch (fig.k) {
-    case "match": return ["うえ", "した"];
+    case "match": return matchNames(fig);
     case "bars": case "cups": case "grid": return fig.items.map((i) => i.label);
     case "graph": return fig.cols.map((c) => ICON_NAME[c.icon] ?? "");
     case "row": return fig.items.map((i) => ICON_NAME[i] ?? "");
@@ -175,6 +186,7 @@ function Match({ top, bottom, topIcons, bottomIcons, pick }: { top: number; bott
   const cx = (i: number) => 4 + s / 2 + i * s;
   const yT = s / 2 + 2, yB = s * 1.5 + gap + 2;
   const pair = Math.min(top, bottom);
+  const names = matchNames({ k: "match", top, bottom, topIcons, bottomIcons });
   const item = (icons: IllustName[] | undefined, i: number, cy: number, fill: string, key: string) =>
     icons?.length ? (
       <IllustAt key={key} name={icons[i % icons.length]} x={cx(i) - r} y={cy - r} size={r * 2} />
@@ -190,10 +202,10 @@ function Match({ top, bottom, topIcons, bottomIcons, pick }: { top: number; bott
         const i = pair + j;
         return <circle key={`x${i}`} cx={cx(i)} cy={top > bottom ? yT : yB} r={r + 3} fill="none" stroke="#ff4d4d" strokeWidth={2} strokeDasharray="5 4" />;
       })}
-      <T v="うえ" pick={pick} box={[0, 0, top * s + 8, s + 2]}>
+      <T v={names[0]} pick={pick} box={[0, 0, top * s + 8, s + 2]}>
         {Array.from({ length: top }, (_, i) => item(topIcons, i, yT, C1, `t${i}`))}
       </T>
-      <T v="した" pick={pick} box={[0, s + gap, bottom * s + 8, s + 2]}>
+      <T v={names[1]} pick={pick} box={[0, s + gap, bottom * s + 8, s + 2]}>
         {Array.from({ length: bottom }, (_, i) => item(bottomIcons, i, yB, C2, `b${i}`))}
       </T>
     </svg>
@@ -293,29 +305,41 @@ function Clock({ h, m }: { h: number; m: number }) {
   );
 }
 
-function Bars({ items, unit, pick }: { items: { label: string; len: number }[]; unit?: boolean; pick?: Pick }) {
+/** テープの 色。ラベルが 色の なまえなら その 色で ぬる(「あ」「い」の 記号より、色で 指せる ほうが 1年生に わかりやすい) */
+const BAR_COLOR: Record<string, string> = { "あか": "#ff7a6b", "あお": "#5aa9ff", "きいろ": "#ffd23f", "みどり": "#6fd08c" };
+
+function Bars({ items, unit, pick }: { items: { label: string; len: number; x?: number }[]; unit?: boolean; pick?: Pick }) {
   const u = 26;
   // ラベルが 左で 切れない はば(1もじ 18px)
   const lw = Math.max(40, Math.max(...items.map((i) => [...i.label].length)) * 18 + 14);
-  const max = Math.max(...items.map((i) => i.len));
+  const max = Math.max(...items.map((i) => (i.x ?? 0) + i.len));
   const w = lw + max * u + 8;
+  // はしが ずれて いる ときは、そろえる 線を ひかない。ます(方眼)を しいて、数えれば くらべられる ように する
+  const shifted = items.some((i) => (i.x ?? 0) > 0);
+  const h = items.length * 40 + 4;
   return (
-    <svg {...svgProps(w, items.length * 40 + 4, "テープの長さくらべ")}>
-      <line x1={lw} y1={0} x2={lw} y2={items.length * 40} stroke={INK} strokeWidth={2} />
-      {items.map((it, i) => (
+    <svg {...svgProps(w, h, shifted ? "はしが ずれた テープ" : "テープの長さくらべ")}>
+      {shifted && unit && Array.from({ length: max + 1 }, (_, k) => (
+        <line key={`g${k}`} x1={lw + k * u} x2={lw + k * u} y1={2} y2={h - 2} stroke="#d9dee8" strokeWidth={1.5} />
+      ))}
+      {!shifted && <line x1={lw} y1={0} x2={lw} y2={items.length * 40} stroke={INK} strokeWidth={2} />}
+      {items.map((it, i) => {
+        const x0 = lw + (it.x ?? 0) * u;
+        return (
         <g key={i} transform={`translate(0,${4 + i * 40})`}>
-          <T v={it.label} pick={pick} box={[0, 2, lw + it.len * u + 6, 30]}>
+          <T v={it.label} pick={pick} box={[0, 2, x0 + it.len * u + 6, 30]}>
           <text x={lw - 10} y={22} textAnchor="end" fontSize={18} fill={INK}>
             {it.label}
           </text>
-          <rect x={lw} y={6} width={it.len * u} height={22} fill={i % 2 ? C2 : C1} rx={4} stroke={INK} strokeWidth={2} />
+          <rect x={x0} y={6} width={it.len * u} height={22} fill={BAR_COLOR[it.label] ?? (i % 2 ? C2 : C1)} rx={4} stroke={INK} strokeWidth={2} />
           {unit &&
             Array.from({ length: it.len - 1 }, (_, k) => (
-              <line key={k} x1={lw + (k + 1) * u} x2={lw + (k + 1) * u} y1={6} y2={28} stroke="#fff" strokeWidth={2} />
+              <line key={k} x1={x0 + (k + 1) * u} x2={x0 + (k + 1) * u} y1={6} y2={28} stroke="#fff" strokeWidth={2} />
             ))}
           </T>
         </g>
-      ))}
+        );
+      })}
     </svg>
   );
 }
