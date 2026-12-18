@@ -258,6 +258,7 @@ const manabiPages: PageDef[] = [
   m("/manabi/kanji", 0.7),
   ...GRADES.filter((g) => g > 1).map((g) => m(`/manabi/kanji/${g}`, 0.7)),
   m("/manabi/kotoba", 0.6),
+  m("/manabi/moji", 0.6),
   ...GRADES.map((g) => m(`/manabi/drill/${g}`, 0.6)),
   ...BAMEN.map((b) => m(`/manabi/bamen/${b.slug}`, 0.6)),
   m("/manabi/zukan", 0.6),
