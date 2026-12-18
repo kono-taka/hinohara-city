@@ -121,6 +121,27 @@ for (const f of files) {
     found.push({ level: "error", name: `ヒント: ${p.rule}`, path: p.at, line: "", hit: p.text ?? "" });
 }
 
+/* ---------- 4a. まなび: 単元の なぞ(Unit.nazo)。目指す 状態から 作る(2026-12-18 たか「どういう状態を目指すべきかが全然考慮されてない」) ---------- */
+// なぞは、その単元で 身に つく 力が ある 子だけが 速く 正しく 答えられる 1問(VUGMMJAQWjRvo5rx861HGR の 0章・なぞの条件)。
+// 機械で 見られる ものだけ 止める: 1つずつ 数えれば 当たる 図(ぱっと見なし)/記号(あ・い)で 答える/こたえが えらびに ない
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const COUNTABLE = new Set(["tenframe", "tens", "dots"]);
+  for (const c of courses) for (const u of c.units ?? []) {
+    const z = u.nazo;
+    if (!z) continue;
+    const at = `${c.slug}/${u.slug}`;
+    if (z.zu.k === "fig" && COUNTABLE.has(z.zu.fig.k) && !z.zu.flash)
+      found.push({ level: "error", name: "なぞ: 1つずつ 数えれば 当たる 図は ぱっと見(flash)にする", path: at, line: "", hit: z.zu.fig.k });
+    const sym = z.choices.filter((x) => /^[あいうえ]$/.test(x));
+    if (sym.length) found.push({ level: "error", name: "なぞ: 記号(あ・い)で 答えさせない(数か 図で)", path: at, line: "", hit: sym.join("・") });
+    if (!z.choices.includes(z.seikai)) found.push({ level: "error", name: "なぞ: こたえが えらびに ない", path: at, line: "", hit: z.seikai });
+    if (!z.choices.includes("わからない")) found.push({ level: "error", name: "なぞ: 「わからない」を えらべる ように する", path: at, line: "", hit: "" });
+  }
+}
+
 /* ---------- 4b. まなび:「どこで つかう?」の 場面は、わかった ことを つかう 場面にする(DS #wake) ---------- */
 // 「〜を 知る/分かる/気づく/感じる/学ぶ/味わう/理解する」は 学ぶ めあてで、つかう 場面に ならない(2026-12-15 たか「どこで つかう? と中身が一致してない」)
 {
