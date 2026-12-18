@@ -30,11 +30,12 @@ export const metadata: Metadata = manabiMeta({
   path: "/manabi",
 });
 
-/** 教科の ほかの まなび(3つの力・えいご)。12/18 たか「トップから導線ある?」 */
-const EXTRA: { href: string; key: string; title: string; sub: string }[] = [
-  { href: "/manabi/joho", key: "joho", title: "じょうほうの力{ちから}", sub: "けんさく・ネットの きまり・SNS" },
+/** いまを 生きる 力(じょうほう・おかね・えいご・どうとく)。12/18 たか「『現代を生きる力』みたいなまとめ方」。どうとくも 学年で 分けない(/manabi/doutoku) */
+const IMA: { href: string; key: string; title: string; sub: string }[] = [
+  { href: "/manabi/joho", key: "joho", title: "じょうほう", sub: "けんさく・ネットの きまり・SNS" },
   { href: "/manabi/okane", key: "okane", title: "おかね・しゃかい", sub: "おかねの つかいかたと しごと" },
   { href: "/manabi/eigo", key: "gaikoku", title: "えいごで はなそう", sub: "こえで えいごの おしゃべり" },
+  { href: "/manabi/doutoku", key: "doutoku", title: "どうとく", sub: "こころと くらしの 問{と}い" },
 ];
 
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
@@ -109,11 +110,11 @@ export default function ManabiHome() {
           ))}
         </div>
 
-        <h2 className="mx-sec-title mx-reveal">きょうかの ほかに</h2>
-        <p className="mx-sec-lead mx-reveal">{bun("学年{がくねん}で わけて いないので、どこからでも はじめられるよ。")}</p>
+        <h2 className="mx-sec-title mx-reveal">{bun("いまを 生{い}きる 力{ちから}")}</h2>
+        <p className="mx-sec-lead mx-reveal">{bun("じょうほう・おかね・ことば・こころ。くらしの 中{なか}で すぐ つかえる まなびだよ。")}</p>
         <div className="mx-grid subjects">
-          {EXTRA.map((x, i) => (
-            <Link key={x.href} href={x.href} className={`mx-card mx-subject std mx-s-${x.key} mx-reveal`} style={{ ["--i" as string]: i }}>
+          {IMA.map((x, i) => (
+            <Link key={x.key} href={x.href} className={`mx-card mx-subject std mx-s-${x.key} mx-reveal`} style={{ ["--i" as string]: i }}>
               <Illust name={`s-${x.key}` as IllustName} size={56} />
               <span>
                 <h3>{bun(x.title)}</h3>
