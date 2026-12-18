@@ -94,7 +94,11 @@ function inspect() {
     const phrased = block.dataset.phrased === "1" || !!block.querySelector(".mx-bun") || !!block.closest(".mx-bun");
     // 行の中に部品（inline-block など）があるかたまりは、部品の幅を数えないので早すぎの判定をしない
     const keepAll = cs.wordBreak === "keep-all";
-    if (!phrased && block.textContent.trim().length > 4) {
+    // ふりがな(rt)は 字数に 数えない(「名所{めいしょ}」1語だけの 見出しは 折れないので 印は いらない)
+    const noRt = block.cloneNode(true);
+    noRt.querySelectorAll("rt").forEach((r) => r.remove());
+    const bodyLen = noRt.textContent.trim().length;
+    if (!phrased && bodyLen > 4) {
       issues.push({ kind: "文節の印なし", text: block.textContent.replaceAll(ZWSP, "").trim().slice(0, 20), tag: block.tagName.toLowerCase() });
     }
     const align = cs.textAlign;
