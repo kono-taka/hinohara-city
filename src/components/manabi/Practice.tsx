@@ -12,7 +12,7 @@ import Burst from "./Burst";
 import Cheer from "./Cheer";
 import Figure, { pickValues } from "./Figure";
 import { Speak } from "./Speak";
-import { markDone, useShowAll } from "@/lib/manabi/progress";
+import { markDone, markTobi, useShowAll } from "@/lib/manabi/progress";
 import { useFlow } from "./UnitFlow";
 import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { CheerDone } from "./Cheer";
@@ -359,7 +359,7 @@ function TapIcon() {
   );
 }
 
-function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; figs: React.ReactNode[]; onAllDone?: () => void; /** ぜんぶ できた あとに 出す もの(べつの もんだい) */ more?: React.ReactNode }) {
+function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; figs: React.ReactNode[]; /** clean: どれも 1かいめで できた(まちがい・こたえを 見る なし) */ onAllDone?: (clean: boolean) => void; /** ぜんぶ できた あとに 出す もの(べつの もんだい) */ more?: React.ReactNode }) {
   const [state, setState] = useState<State[]>(() => items.map(blank));
   const [cur, setCur] = useState(0);
   const all = useShowAll();
@@ -375,7 +375,7 @@ function PracticeList({ items, figs, onAllDone, more }: { items: Exercise[]; fig
   const finished = okCount === items.length;
   const set = (i: number, patch: Partial<State>) => {
     const next = state.map((s, k) => (k === i ? { ...s, ...patch } : s));
-    if (!state.every(solved) && next.every(solved)) onAllDone?.();
+    if (!state.every(solved) && next.every(solved)) onAllDone?.(next.every((x) => x.miss === 0 && !x.shown));
     setState(next);
   };
   // つぎ = この あとの まだの 問題。なければ はじめから さがす
@@ -581,5 +581,21 @@ export default function Practice({
         }
       />
     </div>
+  );
+}
+
+/**
+ * なぞの たしかめ(学年の ない みち)。「もう わかる」と 思った 子が、単元の さいごの ほうの 問題を すこし とく。
+ * どれも 1かいめで できたら とびこえ(markTobi)。まちがえたら とびこえない(けっかは つぎの ばめんの TashikameEnd が 見せる)。
+ */
+export function Tashikame({ items, id }: { items: Exercise[]; id: string }) {
+  return (
+    <PracticeList
+      items={items}
+      figs={items.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))}
+      onAllDone={(clean) => {
+        if (clean) markTobi(id);
+      }}
+    />
   );
 }

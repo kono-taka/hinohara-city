@@ -10,7 +10,7 @@ import { matomeId } from "./matome";
 const KEY = "manabi:shinchoku:v1";
 export const EVENT = "manabi:shinchoku";
 
-export type UnitRecord = { /** できた ステップ(0はじまり) */ steps?: number[]; /** おえた こま(0はじまり。単元を 数分ずつに 分けた まとまり、koma.ts) */ koma?: number[]; /** さいごまで できた とき(ミリ秒) */ done?: number };
+export type UnitRecord = { /** できた ステップ(0はじまり) */ steps?: number[]; /** おえた こま(0はじまり。単元を 数分ずつに 分けた まとまり、koma.ts) */ koma?: number[]; /** さいごまで できた とき(ミリ秒) */ done?: number; /** なぞの たしかめで とびこえた(学年の ない みち。おうちの 一覧で 区別する) */ tobi?: true };
 export type Last = { path: string; label: string; at: number };
 export type Store = { units: Record<string, UnitRecord>; last?: Last; /** さいごに ひらいた 単元を おえて いる とき(つづきからには しない。「つぎ」を えらぶ 手がかり) */ lastDone?: Last };
 
@@ -90,6 +90,11 @@ export function markKoma(id: string, k: number) {
 
 export function markDone(id: string) {
   update((s) => (s.units[id]?.done ? s : { ...s, units: { ...s.units, [id]: { ...s.units[id], done: Date.now() } } }));
+}
+
+/** なぞの たしかめで とびこえた(できた ことに して、とびこえた しるしも のこす) */
+export function markTobi(id: string) {
+  update((s) => (s.units[id]?.done ? s : { ...s, units: { ...s.units, [id]: { ...s.units[id], done: Date.now(), tobi: true } } }));
 }
 
 export function setLast(path: string, label: string) {

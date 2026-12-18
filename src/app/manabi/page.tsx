@@ -90,6 +90,20 @@ export default function ManabiHome() {
       </section>
 
       <div className="mx-wrap">
+        {/* 学年の ない みち(michi-road.ts、ためし。12/18 たか「やってみよう」) */}
+        <h2 className="mx-sec-title mx-reveal">{bun("学年{がくねん}を こえて すすむ")}</h2>
+        <p className="mx-sec-lead mx-reveal">{bun("1ねんせいから 6ねんせいまでが 1本{ぽん}の みち。なぞを といて すすもう。")}</p>
+        <div className="mx-grid subjects">
+          <Link href="/manabi/michi/sansu" className="mx-card mx-subject std mx-s-sansu mx-reveal">
+            <Illust name="s-sansu" size={56} />
+            <span>
+              <h3>さんすうの みち</h3>
+              <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--mx-ink-2)" }}>{bun("もう わかる なぞは とびこえて いい")}</p>
+            </span>
+            <span className="arrow" aria-hidden="true">→</span>
+          </Link>
+        </div>
+
         <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
         <p className="mx-sec-lead mx-reveal">{bun("「日」「野」「原」から うまれた 3にんと、情報{じょうほう}の 先生{せんせい}。")}</p>
         <div className="mx-grid mx-chars-grid">

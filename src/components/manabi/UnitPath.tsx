@@ -21,7 +21,7 @@ import { Dekita } from "./Marks";
 export type PathBamen = { /** 単元の まえに 置く(学期の はじめ) */ before?: boolean; slug: string; title: string; kisetsu: string; photo?: string };
 /** 単元を こま(数分の まとまり)に 分けた ときの 1つ(koma.ts) */
 export type PathKoma = { kind: "hajime" | "steps" | "matome" | "renshu"; label: string };
-export type PathUnit = { slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[]; /** こまに 分けた 単元。丸は こまごとに 1つ */ koma?: PathKoma[] };
+export type PathUnit = { /** 学年の ない みちで、単元の 教科(なければ course) */ course?: string; slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[]; /** こまに 分けた 単元。丸は こまごとに 1つ */ koma?: PathKoma[] };
 /** みちの 丸 1つ(単元 まるごと、または 単元の 中の 1こま) */
 type Node = { u: PathUnit; ki?: number; first: boolean; last: boolean };
 export type PathTerm = { name: string; /** 区切りの ひとこと(柱の 道) */ lead?: string; units: PathUnit[] };
@@ -48,12 +48,12 @@ const KomaGlyph = ({ kind }: { kind: PathKoma["kind"] }) => (
   </svg>
 );
 
-export default function UnitPath({ course, terms, grade }: { course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number }) {
+export default function UnitPath({ course, terms, grade, startAt, tobi, name = MICHI_TITLE }: { /** 上の 呼び名(null で 出さない) */ name?: string | null; course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number; /** 学年の ない みち: はじめに こたえた 学年の 1つめの 単元(id)。そこから 先の まだの 丸を「つぎ」に する */ startAt?: string; /** 学年の ない みち: 「もう わかる」の たしかめの ページ */ tobi?: (u: PathUnit) => string | undefined }) {
   const { units, last, lastDone } = useProgress();
   const all = terms.flatMap((t) => t.units);
-  const uid = (u: PathUnit) => `${course}/${u.slug}`;
+  const uid = (u: PathUnit) => `${u.course ?? course}/${u.slug}`;
   const done = (u: PathUnit) => !!units[uid(u)]?.done;
-  const href = (u: PathUnit) => `/manabi/${course}/${u.slug}`;
+  const href = (u: PathUnit) => `/manabi/${u.course ?? course}/${u.slug}`;
   // 丸の ならび。こまに 分けた 単元は こまごとに 丸を 1つ
   const nodesOf = (u: PathUnit): Node[] => (u.koma ? u.koma.map((_, ki) => ({ u, ki, first: ki === 0, last: ki === u.koma!.length - 1 })) : [{ u, first: true, last: true }]);
   const nodes = all.flatMap(nodesOf);
@@ -62,18 +62,21 @@ export default function UnitPath({ course, terms, grade }: { course: string; ter
   // とちゅうで さいごに ひらいた 単元が あれば その つぎの 丸、なければ まだの 1つめ
   const nowUnit = all.find((u) => !done(u) && units[uid(u)] && last && idOfPath(last.path) === uid(u));
   const now = nowUnit && nodes.find((x) => x.u === nowUnit && !nDone(x));
-  const goal = now ?? nodes.find((x) => !nDone(x));
   const started = all.some((u) => units[uid(u)]);
+  // 学年の ない みち: はじめは こたえた 学年の 頭から、そのあとは いちばん 先の できた 丸の つぎから(とびこえた 先へ 進む)
+  const lastDoneAt = nodes.reduce((m, x, k) => (nDone(x) ? k : m), -1);
+  const from = !tobi ? 0 : started ? lastDoneAt + 1 : startAt ? Math.max(0, nodes.findIndex((x) => uid(x.u) === startAt)) : 0;
+  const goal = now ?? nodes.slice(from).find((x) => !nDone(x)) ?? nodes.find((x) => !nDone(x));
   const got = all.filter(done).length;
   // とちゅうから ひらいた ときは、つぎの 丸まで みちを すすめて 見せる(さわって 下へ うごかさなくても「つづける」が 見える)
   const goalRef = useRef<HTMLLIElement>(null);
   const goalSlug = goal ? nHref(goal) : undefined;
   useEffect(() => {
-    if (!started || !goalSlug || !goalRef.current) return;
+    if ((!started && !startAt) || !goalSlug || !goalRef.current) return;
     const r = goalRef.current.getBoundingClientRect();
     if (r.top > 120 && r.bottom < window.innerHeight) return;
     goalRef.current.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [started, goalSlug]);
+  }, [started, startAt, goalSlug]);
   const bamenLi = (b: PathBamen, lineLit: boolean, off: number) => {
                     const bDone = !!units[`bamen/${b.slug}`]?.done;
                     return (
@@ -94,7 +97,7 @@ export default function UnitPath({ course, terms, grade }: { course: string; ter
   return (
     <div className="up">
       {/* 道の 呼び名を もくじにも 出す(子ども役レビュー「みちに もどるの みちが どこか わからない」) */}
-      <p className="up-name">{MICHI_TITLE}</p>
+      {name && <p className="up-name">{name}</p>}
       {/* きろくが ない ときは 出さない(はじめての 子には「0こ できた」を 見せない) */}
       {started && <p className="up-sum" aria-live="polite">
         <span className="up-bar" aria-hidden="true"><i style={{ width: `${all.length ? (got / all.length) * 100 : 0}%` }} /></span>
@@ -106,7 +109,8 @@ export default function UnitPath({ course, terms, grade }: { course: string; ter
           <section key={t.name} className="up-term" aria-label={plain(t.name)}>
             <header className="up-band">
               <h2>{bun(t.name)}</h2>
-              <span><Dekita got={tGot} all={t.units.length} grade={grade} /></span>
+              {/* 学年の ない みちの 看板は 学年だけ(数は 出さない。390px で 1行) */}
+              {!tobi && <span><Dekita got={tGot} all={t.units.length} grade={grade} /></span>}
             </header>
             {t.lead && <p className="up-lead">{bun(t.lead)}</p>}
             <ol className="up-path">
@@ -159,6 +163,8 @@ export default function UnitPath({ course, terms, grade }: { course: string; ter
                           </span>
                         ) : u.tags.length > 0 && <span className="tags">{u.tags.join("・")}</span>}
                         <Link href={nHref(x)} className="up-go">{now ? "つづける" : "はじめる"}</Link>
+                        {/* 学年の ない みち: なぞが もう わかるなら、たしかめて とびこえる(単元を はじめる 前だけ) */}
+                        {x.first && !units[uid(u)] && tobi?.(u) && <Link href={tobi(u)!} className="up-tobi">わかるなら ためす</Link>}
                       </div>
                     ) : x.first ? (
                       <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">

@@ -1,0 +1,17 @@
+/* 学年の ない みち(MichiRoad.tsx): はじめに 1回だけ 学年を 聞く */
+.mx .mr-ask { margin: 24px auto 40px; max-width: 520px; background: #fff; border-radius: 24px; padding: 24px 20px; box-shadow: 0 6px 20px -10px rgba(31, 36, 48, 0.25); text-align: center; }
+.mx .mr-ask h2 { margin: 0 0 6px; font-size: 22px; }
+.mx .mr-ask p { margin: 0 0 18px; font-size: 16px; color: var(--mx-ink-2); }
+.mx .mr-ask-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mx .mr-ask-btn { min-height: 60px; border: 0; border-radius: 18px; background: #f3f4f6; font: inherit; font-size: 26px; font-weight: 700; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer); }
+.mx .mr-ask-btn:active { transform: translateY(2px); }
+/* なぞの たしかめ: なぞは 絵が 主役、文は 1行(設計案 4.11) */
+.mx .mr-nazo { text-align: center; }
+.mx .mr-nazo-k { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--ac-deep); }
+.mx .mr-nazo-ph { width: 100%; height: auto; border-radius: 20px; }
+.mx .mr-nazo-t { margin: 16px 0 6px; font-size: 24px; line-height: 1.6; }
+.mx .mr-nazo-s { margin: 0; font-size: 15px; color: var(--mx-ink-2); }
+.mx .mr-end { display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: center; }
+.mx .mr-end-t { margin: 24px 0 8px; font-size: 24px; font-weight: 700; }
+:root .mx .mr-end .mx-btn { display: flex; justify-content: center; text-align: center; }
+.mx .mr-end-s { margin: -4px 0 12px; font-size: 16px; line-height: 1.7; color: var(--mx-ink-2); }
