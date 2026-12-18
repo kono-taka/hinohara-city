@@ -41,7 +41,7 @@ export const PALETTE = {
   noppy: { body: "#9be6bb", leaf: "#4ade80", stem: "#16a34a", overall: "#6b9bd8", button: "#ffd23f", shoe: "#c76b4a", belly: "#effbe6" },
   harasensei: { body: "#b98559", ear: "#9a6a44", face: "#ffe9c7", feather: "#c99a6a", beak: "#ff9f1c" },
   kurumisensei: { body: "#8e9bb0", tail: "#7a879d", tailTip: "#c5cedb", belly: "#f3ebdd", innerEar: "#f2b8b0", bow: "#167060" },
-  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f", ribbon: "#e0798a", ribbonDark: "#b9566a", frame: "#3a2a1c" },
+  pokosensei: { body: "#c99d70", dark: "#6a4b35", mask: "#7d5a40", muzzle: "#fbf0df", belly: "#f3e2c8", lens: "#dff1fb", rim: "#2f6f9f", ribbon: "#e0798a", ribbonDark: "#b9566a", frame: "#a8475b", skirt: "#d98c9c", skirtDark: "#b96d7e" },
   common: { cheek: "#ff8a6a", mouth: "#e8574a", highlight: "#ffffff" },
 } as const;
 
@@ -356,6 +356,9 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     // からだ(まるい おなか)
     `<path d="M24 27.4C30.4 27.4 33.4 31.4 33.4 35.8C33.4 40.2 29.6 42.4 24 42.4S14.6 40.2 14.6 35.8C14.6 31.4 17.6 27.4 24 27.4Z" fill="${c.body}" ${s}/>`,
     `<ellipse cx="24" cy="36.4" rx="5.4" ry="4.4" fill="${c.belly}"/>`,
+    // スカート(こしから 下)
+    `<path d="M15.4 36.4C17.6 37.6 30.4 37.6 32.6 36.4L34 41.2C30.8 42.8 17.2 42.8 14 41.2Z" fill="${c.skirt}" ${stroke(ink, 1.5)}/>`,
+    `<path d="M19.6 37.6L19 42M24 37.9V42.6M28.4 37.6L29 42" fill="none" stroke="${c.skirtDark}" stroke-width="1.1" stroke-linecap="round"/>`,
     // 白い えりと リボン(女性の 先生。12/18 たか「女性にしたい」)
     `<path d="M18.6 29.4L24 32.2L29.4 29.4L28.6 33.4L24 32.2L19.4 33.4Z" fill="#fff" ${stroke(ink, 1.4)}/>`,
     `<path d="M24 32.4L19.6 30.2V34.8ZM24 32.4L28.4 30.2V34.8Z" fill="${c.ribbon}" ${stroke(ink, 1.3)}/>`,
@@ -382,8 +385,8 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     shine("M13.6 15.6C14.6 12.6 17 10.4 20 9.8"),
     face(f, eye, { lx: 18.4, rx: 29.6, y: 20.4, r: 1.9, mx: 24, my: 25.4, browGap: 5.2 }, [13.4, 34.6, 26]),
     // まつげ(めがねの 外がわ)と、みみの 花かざり
-    `<path d="M13.6 18.4L12 17.2M14.4 16.6L13.2 15.2M34.4 18.4L36 17.2M33.6 16.6L34.8 15.2" fill="none" stroke="${ink}" stroke-width="1.1" stroke-linecap="round"/>`,
-    `<g transform="translate(14.6 9.6)"><circle cx="0" cy="-2" r="1.7" fill="${c.ribbon}"/><circle cx="1.9" cy="-0.6" r="1.7" fill="${c.ribbon}"/><circle cx="1.2" cy="1.6" r="1.7" fill="${c.ribbon}"/><circle cx="-1.2" cy="1.6" r="1.7" fill="${c.ribbon}"/><circle cx="-1.9" cy="-0.6" r="1.7" fill="${c.ribbon}"/><circle cx="0" cy="0" r="1.2" fill="#ffe08a" ${stroke(ink, 0.8)}/></g>`,
+    `<path d="M13.8 18.6L11.6 17.4M14.4 16.8L12.6 15M15.6 15.6L14.6 13.8M34.2 18.6L36.4 17.4M33.6 16.8L35.4 15M32.4 15.6L33.4 13.8" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linecap="round"/>`,
+    `<g transform="translate(15.6 9.2) rotate(-18)"><path d="M0 0L-5 -3.2Q-6.2 0 -5 3.2ZM0 0L5 -3.2Q6.2 0 5 3.2Z" fill="${c.ribbon}" ${stroke(ink, 1.2)}/><circle r="1.5" fill="${c.ribbonDark}" ${stroke(ink, 1)}/></g>`,
     // まるい めがね(本を よく 読む 先生)
     `<circle cx="18.4" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/><circle cx="29.6" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/>`,
     `<path d="M22.7 20.2Q24 19.2 25.3 20.2M14.1 19.6L12.4 18.6M33.9 19.6L35.6 18.6" fill="none" stroke="${c.frame}" stroke-width="1.3" stroke-linecap="round"/>`,
