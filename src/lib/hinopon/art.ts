@@ -385,9 +385,9 @@ function pokosensei(f: Face, { ink, eye }: Opt) {
     `<ellipse cx="24" cy="22.9" rx="1.5" ry="1.05" fill="${eye}"/>`,
     shine("M13.6 15.6C14.6 12.6 17 10.4 20 9.8"),
     face(f, eye, { lx: 18.4, rx: 29.6, y: 20.4, r: 1.9, mx: 24, my: 25.4, browGap: 5.2 }, [13.4, 34.6, 26]),
-    // まつげ(めがねの 外がわ)と、みみの 花かざり
+    // まつげ(めがねの 外がわ)と、頭の 花かざり
     `<path d="M13.8 18.6L11.6 17.4M14.4 16.8L12.6 15M15.6 15.6L14.6 13.8M34.2 18.6L36.4 17.4M33.6 16.8L35.4 15M32.4 15.6L33.4 13.8" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linecap="round"/>`,
-    `<g transform="translate(15.6 9.2) rotate(-18)"><path d="M0 0L-5 -3.2Q-6.2 0 -5 3.2ZM0 0L5 -3.2Q6.2 0 5 3.2Z" fill="${c.ribbon}" ${stroke(ink, 1.2)}/><circle r="1.5" fill="${c.ribbonDark}" ${stroke(ink, 1)}/></g>`,
+    `<g transform="translate(15 9.4)"><circle cx="0" cy="-2.2" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="2.1" cy="-0.7" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="1.3" cy="1.8" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="-1.3" cy="1.8" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle cx="-2.1" cy="-0.7" r="1.9" fill="${c.ribbon}" ${stroke(ink, 0.9)}/><circle r="1.3" fill="#ffe08a" ${stroke(ink, 0.8)}/></g>`,
     // まるい めがね(本を よく 読む 先生)
     `<circle cx="18.4" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/><circle cx="29.6" cy="20.4" r="4.3" fill="none" stroke="${c.frame}" stroke-width="1.3"/>`,
     `<path d="M22.7 20.2Q24 19.2 25.3 20.2M14.1 19.6L12.4 18.6M33.9 19.6L35.6 18.6" fill="none" stroke="${c.frame}" stroke-width="1.3" stroke-linecap="round"/>`,
