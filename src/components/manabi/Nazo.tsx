@@ -1,0 +1,69 @@
+"use client";
+
+import { useSyncExternalStore, useState } from "react";
+import type { Nazo as N } from "@/lib/manabi/types";
+import NazoZu from "./NazoZu";
+import { bun } from "./bun";
+
+/*
+ * 単元の 入口の なぞ と、さいごの こたえ(設計案 4.6・4.11)。
+ * - はじめ(mode="toi"): 絵+1行+よそう。あたり・はずれは 言わない(よそうは 当てる ためでなく、知りたく なる ため)
+ * - さいご(mode="kotae"): 同じ 絵で もう一度 えらぶ。あたったら しきと 1行
+ * よそうは タブを とじるまで のこし、さいごに 「きみの よそう」として 見せる。
+ */
+const key = (id: string) => `manabi:yosou:${id}`;
+const noop = () => () => {};
+
+export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "toi" | "kotae" }) {
+  const saved = useSyncExternalStore(
+    noop,
+    () => {
+      try {
+        return window.sessionStorage.getItem(key(id)) ?? "";
+      } catch {
+        return "";
+      }
+    },
+    () => "",
+  );
+  const [pick, setPick] = useState("");
+  const yosou = pick || saved;
+  const choose = (c: string) => {
+    setPick(c);
+    if (mode === "toi") {
+      try {
+        window.sessionStorage.setItem(key(id), c);
+      } catch {
+        /* のこせなくても すすめる */
+      }
+    }
+  };
+  const solved = mode === "kotae" && pick === nazo.seikai;
+  return (
+    <section className="mx-sec mx-kids nz">
+      <p className="nz-k">{mode === "toi" ? "なぞ" : "さいしょの なぞ"}</p>
+      <div className="nz-card">
+        <NazoZu zu={nazo.zu} imi={nazo.imi} />
+        <p className="nz-q">{bun(nazo.line)}</p>
+      </div>
+      {mode === "toi" && <p className="nz-k sub">よそう</p>}
+      <div className="nz-choices" role="group" aria-label={mode === "toi" ? "よそう" : "こたえ"}>
+        {nazo.choices.filter((c) => mode === "toi" || c !== "わからない").map((c) => (
+          <button key={c} type="button" className={`nz-ch${c.length > 4 ? " wide" : ""}${pick === c ? (mode === "kotae" ? (c === nazo.seikai ? " ok" : " ng") : " on") : ""}`} aria-pressed={pick === c} onClick={() => choose(c)} disabled={solved}>
+            {bun(c)}
+          </button>
+        ))}
+      </div>
+      {mode === "kotae" && saved && !solved && <p className="nz-yosou">{bun(`きみの よそう: ${saved}`)}</p>}
+      {mode === "kotae" && pick && !solved && <p className="nz-yosou">{bun("もう いちど")}</p>}
+      {solved && (
+        <div className="nz-ans" aria-live="polite">
+          <p className="nz-ans-t">{bun("なぞが とけた!")}</p>
+          {nazo.shiki && <p className="nz-shiki">{nazo.shiki}</p>}
+          <p>{bun(nazo.kotae)}</p>
+        </div>
+      )}
+      {mode === "toi" && yosou && <p className="nz-yosou">{bun("この なぞを ときに いこう")}</p>}
+    </section>
+  );
+}
