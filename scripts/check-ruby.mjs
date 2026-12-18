@@ -1,6 +1,6 @@
 // まなび(/manabi)の ふりがなの 置き場を 点検する(npm run check:ruby)。
 //
-// ふりがな(<rt>)は 漢字の 上に うかせて 出し、行の 高さを ふやさない(src/app/manabi/note.css、DS #furigana)。
+// ふりがな(ruby.mx-rb の ::before)は 漢字の 上に うかせて 出し、行の 高さを ふやさない(src/app/manabi/note.css、DS #furigana)。
 // そのかわり、上に 読みの 入る すきまが ない 所では 読みが ほかの 物に かぶる。それを 見つける。
 //   文字に かぶる: 前の 行の 字・となりの 読みと 重なる
 //   絵に かぶる:   写真・アイコン(img / svg)と 重なる
@@ -42,7 +42,8 @@ function inspect() {
   const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > T && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > T;
   const shown = (el) => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === "none" || s.opacity === "0") return false; } return true; };
   const srOnly = (el) => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.clip !== "auto" || s.clipPath !== "none") return true; const r = e.getBoundingClientRect(); if (s.overflow === "hidden" && r.width <= 1 && r.height <= 1) return true; } return false; };
-  const rts = [...document.querySelectorAll(".mx ruby > rt")].filter((rt) => getComputedStyle(rt).display !== "none" && shown(rt.parentElement) && !srOnly(rt));
+  // 読みは ruby.mx-rb の ::before(note.css DS #furigana)。見せない 読みも、出た ときの 位置で 見る
+  const rts = [...document.querySelectorAll(".mx ruby.mx-rb")].filter((rb) => getComputedStyle(rb, "::before").display !== "none" && shown(rb) && !srOnly(rb));
   if (!rts.length) return [];
   // ページの 字の 箱(1行ずつ)。読み そのものと、まだ 閉じた details の 中は のぞく
   const glyphs = [];
@@ -76,8 +77,8 @@ function inspect() {
     const bg = s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent";
     return parseFloat(s.borderTopWidth) > 0 || bg || s.backgroundImage !== "none" || s.boxShadow !== "none";
   };
-  const label = (rt) => { const rb = rt.parentElement; return [...rb.childNodes].filter((c) => c.nodeType === 3).map((c) => c.nodeValue).join("") + "{" + rt.textContent + "}"; };
-  const ctx = (rt) => (rt.parentElement.closest("p,li,h1,h2,h3,h4,button,a,label,dd,dt,figcaption,td,th,div")?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 24);
+  const label = (rb) => [...rb.childNodes].filter((c) => c.nodeType === 3).map((c) => c.nodeValue).join("") + "{" + rb.dataset.r + "}";
+  const ctx = (rb) => (rb.closest("p,li,h1,h2,h3,h4,button,a,label,dd,dt,figcaption,td,th,div")?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 24);
   const where = (el) => { const c = el.closest("[class]"); return c ? `${c.tagName.toLowerCase()}.${String(c.className).split(" ")[0]}` : el.tagName.toLowerCase(); };
   // 固定の バー(position: fixed / sticky)と その下を 流れる 物は かさなって あたりまえなので、同じ 層どうしだけ くらべる
   const layerOf = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === "fixed" || p === "sticky") return e; } return null; };
@@ -85,10 +86,16 @@ function inspect() {
   for (const x of pics) x.layer = layerOf(x.e);
   const issues = [];
   // 読みも 字の 形の ぶん(かなの 上下の よゆう 0.1em を のぞく)
-  const inked = (rt) => { const b = rt.getBoundingClientRect(); const f = parseFloat(getComputedStyle(rt).fontSize) || 8; return { left: b.left, right: b.right, top: b.top + f * 0.1, bottom: b.bottom - f * 0.1 }; };
+  // ::before の 箱は ruby の 箱と、left / bottom / 幅 / 高さ(px に なった 値)から 出す
+  const inked = (rb) => {
+    const b = rb.getBoundingClientRect(); const c = getComputedStyle(rb, "::before");
+    const w = parseFloat(c.width), h = parseFloat(c.height), f = parseFloat(c.fontSize) || 8;
+    const cx = b.left + parseFloat(c.left), bottom = b.bottom - parseFloat(c.bottom);
+    return { left: cx - w / 2, right: cx + w / 2, top: bottom - h + f * 0.1, bottom: bottom - f * 0.1 };
+  };
   const rtRects = rts.map((rt) => ({ rt, r: inked(rt), layer: layerOf(rt) }));
   for (const { rt, r, layer } of rtRects) {
-    const ruby = rt.parentElement;
+    const ruby = rt;
     const out = (kind, extra = "") => issues.push({ kind, word: label(rt), ctx: ctx(rt), at: where(ruby), extra });
     // 文字に かぶる
     const g = glyphs.find((x) => x.ruby !== ruby && x.layer === layer && hit(x.r, r));

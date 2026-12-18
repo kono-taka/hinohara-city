@@ -58,7 +58,7 @@
 }
 @keyframes czc-q1 { from { transform: translateY(-6px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
 .mx .czc-q1-th { margin: 0 0 2px; font-size: 12px; font-weight: 700; color: #c96a22; }
-.mx .czc-q1-th rt { color: #c96a22; }
+.mx .czc-q1-th rt, :root .mx .czc-q1-th ruby.mx-rb::before { color: #c96a22; }
 .mx .czc-q1-q { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--mx-ink); }
 .mx .czc-q1-do { display: flex; gap: 8px; }
 .mx .czc-q1-do button {
@@ -67,7 +67,7 @@
 }
 .mx .czc-q1-do button:active { transform: scale(0.96); }
 .mx .czc-q1-do .see { background: #f08a3c; color: #fff; }
-.mx .czc-q1-do .see rt { color: #fff; }
+.mx .czc-q1-do .see rt, :root .mx .czc-q1-do .see ruby.mx-rb::before { color: #fff; }
 .mx .czc-q1-do .next { background: #f3f4f6; color: var(--mx-ink); }
 .mx .czc-next {
   all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; width: 100%;
@@ -75,7 +75,7 @@
   transition: transform 0.2s var(--mx-ease-spring, ease);
 }
 .mx .czc-next:active { transform: scale(0.97); }
-.mx .czc-next rt { color: #fff; }
+.mx .czc-next rt, :root .mx .czc-next ruby.mx-rb::before { color: #fff; }
 
 /* ---------- 右: 大きく・小さく ---------- */
 .mx .czc-zoom {

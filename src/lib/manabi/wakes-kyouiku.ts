@@ -820,7 +820,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     "hinopon",
   ),
   /* ---------- おんがく 1ねん ---------- */
-  "ongaku1/haku": w(
+  "seikatsu1/haku": w(
     [
       { photo: "/manabi/photo/wake-ongaku1-haku-1.webp", icon: "school", text: "うんどうかいの こうしんで、足{あし}を はくに あわせる。" },
       { photo: "/manabi/photo/wake-ongaku1-haku-2.webp", icon: "heart", text: "走{はし}った あとの しんぞうの ドキドキ。" },
@@ -828,7 +828,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、はくが あるから、たくさんの 人{ひと}が いっしょに うたったり おどったり できるんだ。むかしから、しごとの うたや おまつりで はくを あわせて きたよ。",
   ),
-  "ongaku1/rizumu": w(
+  "seikatsu1/rizumu": w(
     [
       { photo: "/manabi/photo/wake-ongaku1-rizumu-1.webp", icon: "rope", text: "大{だい}なわとびの「たん・たん」に あわせて とぶ。" },
       { photo: "/manabi/photo/wake-ongaku1-rizumu-2.webp", icon: "hands", text: "てあそびうたで、手{て}を たたく。" },
@@ -836,7 +836,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、リズムを 口{くち}で 言{い}えると、まねしたり つくったり できるんだ。ことばの 中{なか}にも リズムが かくれて いるよ。",
   ),
-  "ongaku1/koe": w(
+  "seikatsu1/koe": w(
     [
       { icon: "school", text: "朝{あさ}の 会{かい}で、みんなで うたう とき。" },
       { icon: "home", text: "おうちの 人{ひと}に、はっきりした 声{こえ}で つたえる とき。" },
@@ -844,7 +844,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、どならずに ひびく 声{こえ}は、のどを いためずに 遠{とお}くまで とどくんだ。うたう 人{ひと}も、こうやって 声{こえ}を そだてて いるよ。",
   ),
-  "ongaku1/kenban": w(
+  "seikatsu1/kenban": w(
     [
       { icon: "school", text: "音楽{おんがく}の 時間{じかん}に、けんばんハーモニカで ドレミを ふく。" },
       { icon: "home", text: "おうちで、しって いる うたを さがして ひく。" },
@@ -852,7 +852,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、音{おと}に 名前{なまえ}が あるから、ほかの 人{ひと}に「この 音{おと}だよ」と つたえられるんだ。ドレミで 書{か}いて おけば、ほかの 人{ひと}も 同{おな}じ うたを ひけるよ。",
   ),
-  "ongaku1/gakki-no-oto": w(
+  "seikatsu1/gakki-no-oto": w(
     [
       { photo: "/manabi/photo/wake-ongaku1-gakki-no-oto-1.webp", icon: "drum", text: "おまつりの たいこの ドーンと ひびく 音{おと}。" },
       { photo: "/manabi/photo/wake-ongaku1-gakki-no-oto-2.webp", icon: "school", text: "うんどうかいで ならす 大{だい}だいこ。" },
@@ -860,7 +860,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、がっきごとに ちがう ねいろが あるから、音楽{おんがく}は ゆたかに なるんだ。みじかな ものでも、たたき方{かた}で いろいろな 音{おと}が 出{だ}せるよ。",
   ),
-  "ongaku1/oto-de-ohanashi": w(
+  "seikatsu1/oto-de-ohanashi": w(
     [
       { icon: "umbrella", text: "雨{あめ}の 日{ひ}の ポツポツ・ザーザーを 音{おと}で あらわす。" },
       { icon: "book", text: "えほんの ばめんに、音{おと}を つけて よむ。" },
@@ -868,7 +868,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、音{おと}の 数{かず}や つよさを かえると、ことばを つかわなくても ようすが つたわるんだ。えいがや テレビの 音{おと}も、こうやって つくられて いるよ。",
   ),
-  "ongaku1/kansho": w(
+  "seikatsu1/kiite-tanoshimou": w(
     [
       { photo: "/manabi/photo/wake-ongaku1-kansho-1.webp", icon: "home", text: "テレビや ラジオから ながれる 音楽{おんがく}を きく。" },
       { photo: "/manabi/photo/wake-ongaku1-kansho-2.webp", icon: "school", text: "うんどうかいの 音楽{おんがく}は、はやいかな おそいかな。" },
@@ -876,7 +876,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、はやさ・強{つよ}さ・高{たか}さに 耳{みみ}を すますと、同{おな}じ 音楽{おんがく}でも きこえかたが かわるんだ。音楽{おんがく}を つくる 人{ひと}は、この 3つを くふうして いるよ。",
   ),
-  "ongaku1/awaseyou": w(
+  "seikatsu1/awaseyou": w(
     [
       { icon: "school", text: "がっそうで、みんなの 音{おと}を あわせる。" },
       { icon: "hands", text: "手{て}びょうしを そろえる とき。" },
@@ -886,7 +886,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     "hinopon",
   ),
   /* ---------- たいいく 1ねん ---------- */
-  "taiiku1/karada-hogushi": w(
+  "seikatsu1/karada-hogushi": w(
     [
       { icon: "school", text: "じゅぎょうの はじめに、からだを ほぐす。" },
       { icon: "home", text: "朝{あさ} おきた とき、のびを する。" },
@@ -894,7 +894,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、からだを うごかすと、気{き}もちも すっきり するんだ。おとなも、しごとの あいまに からだを ほぐして いるよ。",
   ),
-  "taiiku1/iroiro-na-ugoki": w(
+  "seikatsu1/iroiro-na-ugoki": w(
     [
       { icon: "play", text: "こうえんの へいの 上{うえ}を、バランスを とって あるく。" },
       { icon: "run", text: "けんけんぱで あそぶ。" },
@@ -902,7 +902,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、バランスが とれると、ころびにくく なるんだ。どんな スポーツも、この うごきが もとに なって いるよ。",
   ),
-  "taiiku1/oniasobi": w(
+  "seikatsu1/oniasobi": w(
     [
       { icon: "play", text: "こうえんで、友{とも}だちと おにごっこ。" },
       { icon: "school", text: "やすみじかんの こおりおに。" },
@@ -910,7 +910,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、まわりを 見{み}て うごく ちからは、みちを あるく ときにも 大切{たいせつ}なんだ。きまりを まもると、みんなが たのしく あそべるよ。",
   ),
-  "taiiku1/kakekko": w(
+  "seikatsu1/kakekko": w(
     [
       { icon: "school", text: "うんどうかいの かけっこや リレー。" },
       { icon: "run", text: "バトンを つないで、チームで 走{はし}る。" },
@@ -918,7 +918,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、ゴールの さきを 見{み}ると、まっすぐ 走{はし}れるんだ。リレーは、みんなで ちからを あわせる たのしさが あるよ。",
   ),
-  "taiiku1/mizuasobi": w(
+  "seikatsu1/mizuasobi": w(
     [
       { icon: "water", text: "プールの じゅぎょう。" },
       { icon: "home", text: "おふろで、かおを 水{みず}に つける れんしゅう。" },
@@ -927,7 +927,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     "ほうほう、水{みず}の きまりを まもると、じぶんの いのちを まもれるんだ。おとなと いっしょに 入{はい}るのも、大事{だいじ}な きまりだよ。",
     "harasensei",
   ),
-  "taiiku1/mat-tetsubou": w(
+  "seikatsu1/mat-tetsubou": w(
     [
       { icon: "play", text: "こうえんの てつぼうや すべりだい。" },
       { icon: "school", text: "体育館{たいいくかん}の マットで まえころがり。" },
@@ -935,7 +935,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、あごを ひいて まるく なると、ころんだ ときに あたまを まもれるんだ。あそびの 中{なか}で、じぶんの からだの つかい方{かた}を おぼえて いくよ。",
   ),
-  "taiiku1/ball": w(
+  "seikatsu1/ball": w(
     [
       { icon: "ball", text: "こうえんで、キャッチボール。" },
       { icon: "school", text: "やすみじかんの ドッジボール。" },
@@ -943,7 +943,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、なげる 手{て}と はんたいの 足{あし}を 出{だ}すと、ボールが とおくまで とぶんだ。野球{やきゅう}の せんしゅも、同{おな}じ うごきを して いるよ。",
   ),
-  "taiiku1/hyougen": w(
+  "seikatsu1/hyougen": w(
     [
       { icon: "rabbit", text: "うんどうかいの ダンスで、どうぶつに なって おどる。" },
       { icon: "school", text: "がくしゅうはっぴょうかいの げき。" },
@@ -951,7 +951,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、とくちょうを さがして からだで あらわすと、ことばが なくても つたわるんだ。ダンスや げきは、こうやって つくられて いるよ。",
   ),
-  "taiiku1/rhythm-asobi": w(
+  "seikatsu1/rhythm-asobi": w(
     [
       { icon: "note", text: "すきな 音楽{おんがく}に あわせて、からだを うごかす。" },
       { icon: "school", text: "うんどうかいの ダンス。" },
@@ -959,7 +959,7 @@ export const WAKES_KYOUIKU: Record<string, W> = {
     ],
     "ほうほう、はくに あわせて うごくと、みんなと うごきが そろうんだ。むかしから、おまつりの おどりで 人{ひと}は いっしょに うごいて きたよ。",
   ),
-  "taiiku1/tobu": w(
+  "seikatsu1/tobu": w(
     [
       { icon: "rope", text: "やすみじかんの なわとび。" },
       { icon: "play", text: "こうえんで、ケンパーあそび。" },

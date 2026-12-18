@@ -44,7 +44,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const name = c.extra ? c.subjectKana : gk(`${c.grade}ねん ${c.subjectKana}`, c.grade);
   const hashira = c.extra ? HASHIRA.find((h) => h.course === c.slug) : undefined;
   // 体験で 学ぶ 単元を 閉じた 教科は、入口に「これは 学校や おうちで」の ひとことを そえる(taiken.ts)
-  const taiken = c.closedUnits?.length ? TAIKEN_NOTE[c.key] : undefined;
+  const taiken = c.closedUnits?.length ? (TAIKEN_NOTE[c.slug.replace(/\d+$/, "")] ?? TAIKEN_NOTE[c.key]) : undefined;
   // 運動の お手本の 動画(大人向け)。単元が のこる 学年では、単元の 一覧の あとに 出す
   const links = taiken?.links && (
     <section className="mx-adult mx-taiken-links" aria-labelledby="taiken-links">
@@ -116,6 +116,19 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                 <Link href="/manabi/kanji" className="mx-card mx-unit-card">
                   <span className="mx-unit-no">山</span>
                   <span><span className="t">1ねんせいの かんじ 80じ</span><span className="s"><span className="mx-chip subj">よみかた・かきじゅん</span><span className="mx-chip">6ねんぶん 1026じ</span></span></span>
+                </Link>
+              </li>
+            </ul>
+          </section>
+        )}
+        {c.slug === "okane" && (
+          <section className="mx-overview">
+            <h2 className="mx-sec-title mx-reveal" style={{ marginTop: 48, marginBottom: 16 }}>{bun("ためしてみよう")}</h2>
+            <ul className="mx-units">
+              <li className="mx-in">
+                <Link href="/manabi/kaimono" className="mx-card mx-unit-card">
+                  <span className="mx-unit-no">円</span>
+                  <span><span className="t">{bun("1000円{えん}で、何{なに}が買{か}える?")}</span><span className="s"><span className="mx-chip subj">{bun("おかいものシミュレーション")}</span><span className="mx-chip">{bun("ためる・ふやす・むだづかい")}</span></span></span>
                 </Link>
               </li>
             </ul>
