@@ -375,6 +375,9 @@
 }
 :root .mx ruby.mx-rb.mx-yomi::before { animation: mx-yomi-in-abs 0.28s var(--mx-ease-spring, ease-out); color: var(--mx-subj-deep, #b8432a); }
 @keyframes mx-yomi-in-abs { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translateX(-50%); } }
+/* ボタン・リンクの 中は 読みを いつも 出す(タップで 出す しかけで ない)ので、点線の 下線(タップの しるし)も 出さない。
+   manabi.css の 学年ごとの 下線(.mx [data-g] ruby[data-k])より 強く する(たか 12/18「2年生以降、年に 点線」) */
+:root .mx :is(button, a, label) ruby[data-k] { text-decoration: none; cursor: inherit; }
 :root .mx .uc.lock .uc-foot { color: #a9a69c; }
 /* 学年ページの 上の 学年の えらびは 小さく 1行(「3年」)。題との 間は ひろく(たか 12/17「えらんだ後は そんなに 重要でない」「距離が近い」) */
 :root .mx .gr-pick.compact .gr-tile { display: flex; align-items: baseline; justify-content: center; gap: 1px; padding: 9px 4px 10px; border-radius: 14px; }
