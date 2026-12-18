@@ -58,7 +58,7 @@ export default async function GradePage({ params }: { params: Params }) {
             <Link href="/manabi/moji" className="mx-card gr-word mx-reveal">
               <span className="big" aria-hidden="true">い</span>
               <span>
-                <h3>もじの みち</h3>
+                <h3>ひらがな ドリル</h3>
                 <p>きいて、ならべて、なぞって ひらがな</p>
               </span>
             </Link>

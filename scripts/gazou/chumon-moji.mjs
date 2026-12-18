@@ -1,11 +1,11 @@
 /*
- * MJ: もじの みち(/manabi/moji、src/lib/manabi/moji.ts)の ことばの 絵(2026-12-18 たか カード「Batchで 作る」)。
+ * MJ: ひらがな ドリル(/manabi/moji、src/lib/manabi/moji.ts)の ことばの 絵(2026-12-18 たか カード「Batchで 作る」)。
  * 絵を 見て 字を ならべる・字を 読んで 絵を えらぶ ための 絵。1まいに 1つの 物だけ、何の 絵か まよわない ように。
  * 絵本の 水彩で そろえる(ならべて 出すので 絵柄を まぜない)。字・数字は 入れない。
  */
 const SHUU = "白に近いうすいクリーム色の無地の背景に、その物が1つだけ、画面の中央に大きく描かれている。ほかの物・人・文字・数字は入れない。小学1年生が見て、すぐに何の絵かわかる、いちばんふつうの形と色で。";
 const m = (id, w, prompt) => ({
-  id: `moji-${id}`, yuusen: "MJ", page: "/manabi/moji", basho: `もじの みち「${w}」`, kata: "photo", style: "ehon", size: "1:1", nen: 1,
+  id: `moji-${id}`, yuusen: "MJ", page: "/manabi/moji", basho: `ひらがな ドリル「${w}」`, kata: "photo", style: "ehon", size: "1:1", nen: 1,
   prompt: `${SHUU}${prompt}`, alt: "", kazu: [`「${w}」に 見えるか`, "物が 1つだけか", "字が ないか"],
 });
 

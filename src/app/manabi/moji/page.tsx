@@ -5,10 +5,10 @@ import { AdultBlock, AdultZone } from "@/components/manabi/AdultZone";
 import MojiBoard from "@/components/manabi/Moji";
 import { bun } from "@/components/manabi/bun";
 
-/* もじの みち(/manabi/moji)。読めなくても すすめる ひらがなの ドリル(こくご1年)。しくみは src/lib/manabi/moji.ts */
+/* ひらがな ドリル(/manabi/moji)。読めなくても すすめる ひらがなの ドリル(こくご1年)。しくみは src/lib/manabi/moji.ts */
 
 export const metadata: Metadata = manabiMeta({
-  title: "ひらがなの練習(小学1年 国語)もじの みち",
+  title: "ひらがな ドリル(小学1年 国語)",
   description: "まだ字が読めない子も、声と絵とタッチで進めるひらがなの練習。聞いて字を選ぶ、絵を見て字を並べる、なぞって書く。1回10問ほど、無料・登録不要で、記録はこの端末の中だけに残ります。",
   path: "/manabi/moji",
 });
@@ -25,9 +25,9 @@ export default function MojiPage() {
             <span>›</span>
             <Link href="/manabi/nen/1">{bun("1ねんせい")}</Link>
             <span>›</span>
-            <span>もじの みち</span>
+            <span>ひらがな ドリル</span>
           </nav>
-          <h1 className="mx-in">もじの みち</h1>
+          <h1 className="mx-in">ひらがな ドリル</h1>
         </div>
       </section>
       <div className="mx-wrap mx-kids" style={{ paddingBottom: 64 }}>

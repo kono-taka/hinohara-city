@@ -16,7 +16,7 @@ import "./gojuon.css";
 import "./moji.css";
 
 /*
- * もじの みち(/manabi/moji)。読めなくても すすめる ひらがなの ドリル。
+ * ひらがな ドリル(/manabi/moji)。読めなくても すすめる ひらがなの ドリル。
  * 問題の しくみは src/lib/manabi/moji.ts。きろくは れんしゅうドリル(drill.ts)と おなじ ところに のこす。
  * 問題文は みじかく、出た ときに 声でも 読む。字の 説明は 書かない(絵と 声と タッチで つたえる)。
  */
@@ -180,7 +180,7 @@ function Run({ lesson, round, onEnd }: { lesson: MojiLesson; round: number; onEn
             </button>
           ) : (
             <button type="button" className="mx-btn" onClick={() => onEnd("back")}>
-              {bun("みちに もどる")}
+              {bun("もどる")}
             </button>
           )}
           <button type="button" className="mx-btn ghost" onClick={() => onEnd("again")}>
