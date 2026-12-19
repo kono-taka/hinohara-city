@@ -63,3 +63,9 @@
 :root .mx .mw.on .up-u.head .up-curve { top: 0; height: 40px; }
 /* 先の ふりかえりの 丸は 色を おさえる(「つぎは これ」より 目立たせない。子ども役レビュー 12/19) */
 .mx .mw.on .up-u.goal ~ .up-furi:not(.done) .up-node { filter: saturate(0.35); opacity: 0.85; }
+
+/* 風船(にげた 風船が どの エリアにも いる。ふわふわ ゆれる だけ) */
+.mw-fusen { position: absolute; pointer-events: none; overflow: visible; }
+.mw-fusen.fuwa { animation: mw-fuwa 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes mw-fuwa { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .mw-fusen.fuwa { animation: none; } }

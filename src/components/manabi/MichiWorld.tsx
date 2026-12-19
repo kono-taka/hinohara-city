@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type Rea
 import "./michi-world.css";
 import { CHIKEI, type Zone } from "./michi-world-chikei";
 import { AREAS, routeOf, type Area, type Item, type Sozai } from "./michi-world-sozai";
+import { FUSEN, GATES, STORIES, type Shirushi } from "./michi-world-shikake";
 
 /*
  * みちの ワールドマップ(2026-12-19 たか「スーファミの ワールドマップを 現代風に」。設計メモ: https://claude.ai/artifact/KtEQBUTRaLmjva5PvQ84gK)
@@ -57,7 +58,11 @@ type Sign = { x: number; y: number; name: string };
 type Edge = { k: "blend" | "river" | "cliff" | "wave" | "wall"; x: number; seed: number };
 /** 地形(たか「地形が ワンパターン」): 川(道に 橋)・池・丘(一段 高い)・ちがう 地面 */
 type Feat = { k: "river"; y: number; x: number; seed: number } | { k: "patch"; x: number; y: number; w: number; h: number; seed: number; tex?: string } | { k: Zone["kind"]; x: number; y: number; w: number; h: number; seed: number; side: -1 | 1 };
-type Sec = { y0: number; y1: number; fog: 0 | 1 | 2; tex: string; deco: Deco[]; sign?: Sign; edge?: Edge; feats: Feat[] };
+/** 入口の 地面の しるし(x は 道、gx は 入口の 物) */
+type Fx = { k: Shirushi; x: number; gx: number; gy: number; seed: number };
+/** 風船(はじめは くいに むすんで ある。あとの エリアでは ふわふわ) */
+type Fusen = { x: number; y: number; tied: boolean };
+type Sec = { y0: number; y1: number; fog: 0 | 1 | 2; tex: string; deco: Deco[]; sign?: Sign; edge?: Edge; feats: Feat[]; fx?: Fx; fusen?: Fusen; area?: string };
 type Pt = { x: number; y: number };
 type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number };
 
@@ -147,8 +152,33 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
     if (gi > 0 && areaOf[gi] !== areaOf[gi - 1]) {
       const pl = groups[gi - 1][groups[gi - 1].length - 1];
       edge = { k: EDGES[(areaOf[gi] + Math.floor(rnd2(1) * 2)) % EDGES.length], x: pl.cx, seed: gi * 1.9 };
-      if (edge.k !== "blend") obs.push({ l: 0, r: W, t: bnd[gi] - 30, b: bnd[gi] + 30 });
     }
+    let gateAt: { z: Sozai | Item; x: number; y: number; w: number } | undefined;
+    // エリアの 入口: そこへ 入る ための 物を、境目を こえて すぐの 道の よこに(洞くつの 口・城門・発射台…)
+    const area = route[areaOf[gi]];
+    const ia = gi - areaOf.indexOf(areaOf[gi]);
+    const sozai = (id: string) => [...area.items, ...area.rare, ...area.chara].find((z) => z[0] === id);
+    let fx: Fx | undefined;
+    const gate = edge && GATES[area.key];
+    const gz = gate && sozai(gate.id);
+    if (edge && gate && gz) {
+      const w = gate.w * BIG * 0.75;
+      const px = edge.x;
+      let best: [number, number, number] | null = null;
+      for (let y = bnd[gi] + 40; y < bnd[gi] + 240; y += 8)
+        for (let x = 14 + w / 2; x < W - 14 - w / 2; x += 8) {
+          const bx = boxOf(gz[1], x, y, w);
+          if (bx.t < bnd[gi] - 20 || obs.some((o) => hit(o, bx))) continue;
+          const dd = Math.abs(Math.abs(x - px) - w / 2 - 56) + (y - bnd[gi]) * 0.6;
+          if (!best || dd < best[0]) best = [dd, x, y];
+        }
+      if (best) {
+        gateAt = { z: gz, x: best[1], y: best[2], w };
+        obs.push(boxOf(gz[1], best[1], best[2], w));
+        if (gate.fx) fx = { k: gate.fx, x: px, gx: best[1], gy: best[2], seed: gi * 2.3 };
+      }
+    }
+    if (edge && edge.k !== "blend") obs.push({ l: 0, r: W, t: bnd[gi] - 30, b: bnd[gi] + 30 });
     const feats: Feat[] = [];
     // 地形(先に 決めて ある。道は これを よけて いる): 川は 道が まっすぐ わたる 所、湖・丘・森・岩は 道の よこ
     const g0 = rows.indexOf(first);
@@ -181,21 +211,21 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
     }
     const inside = (bx: Box) => bx.l > 14 && bx.r < W - 14 && bx.t > top + 12 && bx.b < bottom - 8;
     const free = (bx: Box, room = 0) => inside(bx) && !obs.some((o) => hit(o, { l: bx.l - room, r: bx.r + room, t: bx.t - room, b: bx.b + room }));
-    const area = route[areaOf[gi]];
-    const ia = gi - areaOf.indexOf(areaOf[gi]);
     const deco: Deco[] = [];
     const put = (z: Sozai | Item, src: string, x: number, y: number, w: number, pet?: Deco["pet"]) => {
       deco.push({ x, y, w, src, asp: z[1], foot: z[2], pet });
       obs.push(boxOf(z[1], x, y, w));
     };
+    if (gateAt) deco.push({ x: gateAt.x, y: gateAt.y, w: gateAt.w, src: srcOf(area.key, gateAt.z[0]), asp: gateAt.z[1], foot: gateAt.z[2] });
     // エリアの はじめの 島に、エリアの 名前の 木の かんばん(島の 上の はし。丸・ふだから はなして、単元の 題に 見えない ように)
     let sign: Sign | undefined;
     if (ia === 0) {
       const sw = area.name.length * 15 + 30;
-      search: for (let y = top + 14; y < top + 260; y += 8)
+      search: for (let y = top + 14; y < top + 560; y += 8)
         for (const x of [36 + sw / 2, W - 36 - sw / 2, W / 2]) {
           const bx = { l: x - sw / 2, r: x + sw / 2, t: y, b: y + 46 };
-          if (!free(bx, 28)) continue;
+          // 森(こい 緑)の 上だと「さばく」なのに 草の 上、に 見える(子ども役レビュー)
+          if (!free(bx, 28) || feats.some((f) => f.k === "mori" && hit(bx, { l: f.x - 10, r: f.x + f.w + 10, t: f.y - 30, b: f.y + f.h + 30 }))) continue;
           sign = { x, y, name: area.name };
           obs.push(bx);
           break search;
@@ -250,6 +280,28 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
       const at = cand.find(([, x, y]) => free(boxOf(z[1], x, y, w), 12));
       if (at) put(z, srcOf(area.key, z[0]), at[1], at[2], w, pet);
     }
+    // 小さな 物語(エリアの はじめの 島に 1つ): なかまが そろって 入る 所に まとめて 置く
+    const story = ia === 0 ? STORIES[area.key] : undefined;
+    if (story) {
+      const parts = story.map(([id, dx, dy, w]) => [sozai(id), dx * BIG, dy * BIG, w * BIG] as const);
+      if (parts.every(([z]) => z))
+        for (const [, x0, y0] of cand) {
+          const flip = x0 < W / 2 ? 1 : -1;
+          const bxs = parts.map(([z, dx, dy, w]) => boxOf(z![1], x0 + dx * flip, y0 + dy, w * 0.8));
+          if (!bxs.every((bx) => free(bx, 10))) continue;
+          parts.forEach(([z, dx, dy, w]) => put(z!, srcOf(area.key, z![0]), x0 + dx * flip, y0 + dy, w));
+          break;
+        }
+    }
+    // 風船(はじめの はらっぱで にげて、どの エリアにも どこかに いる)
+    let fusen: Fusen | undefined;
+    if (ia === 0) {
+      const at = cand.find(([, x, y]) => Math.abs(x - W / 2) > W * 0.22 && free({ l: x - 18, r: x + 18, t: y - 70, b: y + 4 }, 8));
+      if (at) {
+        fusen = { x: at[1], y: at[2], tied: gi === 0 };
+        obs.push({ l: at[1] - 18, r: at[1] + 18, t: at[2] - 70, b: at[2] + 4 });
+      }
+    }
     // まとまりを 置く。あき地を 残す(つめこむと 落ち着かない)。島の はしに 寄せて、道の まわりは あける
     const want = Math.round(((bottom - top) * W) / 26000);
     const near = (it: Item, y: number) => deco.some((d) => d.src === srcOf(area.key, it[0]) && Math.abs(d.y - y) < 700);
@@ -293,7 +345,7 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
     // 丘・ちがう 地面は 奥に、川・池は その 上に
     const ord = (f: Feat) => (f.k === "patch" ? 0 : f.k === "river" ? 2 : 1);
     feats.sort((p, q) => ord(p) - ord(q));
-    secs.push({ y0: bnd[gi], y1: bnd[gi + 1] ?? root.scrollHeight, fog: goalIsl < 0 || gi <= goalIsl ? 0 : gi === goalIsl + 1 ? 1 : 2, tex: area.tex, deco, sign, edge, feats });
+    secs.push({ y0: bnd[gi], y1: bnd[gi + 1] ?? root.scrollHeight, fog: goalIsl < 0 || gi <= goalIsl ? 0 : gi === goalIsl + 1 ? 1 : 2, tex: area.tex, deco, sign, edge, feats, fx, fusen, area: ia === 0 ? area.key : undefined });
   });
   const g = rows.find((r) => r.goal);
   const goalAt = g ? rows.indexOf(g) : -1;
@@ -335,6 +387,153 @@ function Raised({ d, fill }: { d: string; fill: string }) {
   );
 }
 
+/** 3本ゆびの 足あと(きょうりゅう) */
+const ASHI = (
+  <>
+    <ellipse cx={0} cy={3} rx={6.5} ry={5.5} />
+    <ellipse cx={-6} cy={-5} rx={2.4} ry={3.4} transform="rotate(-25 -6 -5)" />
+    <ellipse cx={0} cy={-7.5} rx={2.4} ry={3.6} />
+    <ellipse cx={6} cy={-5} rx={2.4} ry={3.4} transform="rotate(25 6 -5)" />
+  </>
+);
+/** 4つ かどの 星 */
+const HOSHI = "M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4Z";
+
+/**
+ * エリアの 入口の 地面の しるし。境目を こえて まえの エリアへ 少し はみ出す(雪が ちらつき はじめる・足あとが 先へ つづく…)。
+ * up は 境目の 高さ、u は 0〜1 の ばらつき
+ */
+function Shirushi({ f, w, up, tex }: { f: Fx; w: number; up: number; tex: string }) {
+  // となりの 番号どうしが 線に ならばない ように、よく まぜた ばらつきを 使う
+  const u = (n: number) => {
+    const v = Math.sin(n * 12.9898 + f.seed * 78.233) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  const N = (n: number) => [...Array(n)].map((_, j) => j);
+  // 下(新しい エリア)ほど こく、上(まえの エリア)ほど まばら
+  const ys = (j: number, span: number) => up + 120 - span * Math.pow(u(j), 1.7);
+  switch (f.k) {
+    case "yuki":
+      return (
+        <g>
+          {N(70).map((j) => (
+            <circle key={j} cx={u(j + 300) * w} cy={ys(j, 300)} r={1.5 + u(j + 600) * 3} fill="#fff" opacity={0.9} />
+          ))}
+          {N(4).map((j) => (
+            <path key={`p${j}`} d={blob(u(j + 900) * (w - 60), up - 40 - u(j + 950) * 60, 40 + u(j + 990) * 30, 14, j)} fill="#fff" opacity={0.75} />
+          ))}
+        </g>
+      );
+    case "hoshi":
+      return (
+        <g>
+          {N(40).map((j) => (
+            <path key={j} d={HOSHI} transform={`translate(${(u(j + 300) * w).toFixed(1)} ${ys(j, 280).toFixed(1)}) scale(${(0.5 + u(j + 600) * 0.8).toFixed(2)})`} fill="#fff3c4" opacity={0.85} />
+          ))}
+        </g>
+      );
+    case "awa":
+      // あわが 入口から まえの エリアへ のぼって いく
+      return (
+        <g>
+          {N(16).map((j) => {
+            const t = j / 16;
+            const r = 4 + (1 - t) * 9 * (0.6 + u(j) * 0.4);
+            return <circle key={j} cx={f.gx + Math.sin(j * 1.3 + f.seed) * 22 + (u(j + 50) - 0.5) * 30} cy={f.gy - 60 - t * (f.gy - (up - 130))} r={r} fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.85)" strokeWidth={1.5} />;
+          })}
+        </g>
+      );
+    case "ashiato": {
+      // 大きな 足あとが まえの エリアから 境目を こえて、すの ところまで つづく
+      // 道を ふまない ように、入口の 物と 同じ がわの 外から 来る
+      const sx = f.gx > f.x ? Math.min(w - 30, f.gx + 120) : Math.max(30, f.gx - 120);
+      const sy = up - 120;
+      const n = 9;
+      return (
+        <g fill="#8f6f48" opacity={0.6}>
+          {N(n).map((j) => {
+            const t = j / (n - 1);
+            const x = sx + (f.gx - sx) * t;
+            const y = sy + (f.gy - 30 - sy) * t;
+            const a = (Math.atan2(f.gy - 30 - sy, f.gx - sx) * 180) / Math.PI + 90;
+            const side = j % 2 ? 9 : -9;
+            return (
+              <g key={j} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) translate(${side} 0) scale(1.5)`}>
+                {ASHI}
+              </g>
+            );
+          })}
+        </g>
+      );
+    }
+    case "suna":
+      // 砂が まえの エリアへ しのびこむ
+      return (
+        <g>
+          {N(4).map((j) => {
+            const cx = ((j + 0.3 + u(j) * 0.4) / 4) * w;
+            const hw = 50 + u(j + 20) * 40;
+            const hh = 50 + u(j + 40) * 50;
+            return (
+              <g key={j}>
+                <path d={blob(cx - hw, up - hh, hw * 2, hh * 2, j + f.seed)} fill="rgba(80,60,30,0.12)" transform="translate(0 4)" />
+                <path d={blob(cx - hw, up - hh, hw * 2, hh * 2, j + f.seed)} fill={`url(#mw-tex-${tex})`} />
+              </g>
+            );
+          })}
+        </g>
+      );
+    case "pixel": {
+      // 境目が 四角い 点に くずれる(でんしの せかい)
+      const cs = ["#8fdde6", "#a7c4f2", "#c9b6f0", "#b9ecd9"];
+      return (
+        <g>
+          {N(90).map((j) => {
+            const x = Math.floor((u(j + 300) * w) / 12) * 12;
+            const y = Math.floor((up + 40 - 170 * Math.pow(u(j), 1.6)) / 12) * 12;
+            return <rect key={j} x={x} y={y} width={12} height={12} fill={cs[j % 4]} opacity={0.75} />;
+          })}
+        </g>
+      );
+    }
+    case "yami":
+      // 洞くつの 口から 先は うす暗く、光る 石が ぽつぽつ
+      return (
+        <g>
+          <rect x={0} y={up} width={w} height={220} fill="url(#mw-yami)" />
+          {N(14).map((j) => (
+            <circle key={j} cx={u(j + 300) * w} cy={up + 30 + u(j + 500) * 180} r={2 + u(j + 700) * 2} fill="#d9c4ff" opacity={0.8} />
+          ))}
+        </g>
+      );
+    case "happa": {
+      // 木の葉が 境目の まわりに ちる
+      const cs = ["#7fae5a", "#9cbf62", "#c9a64a", "#6f9c4c"];
+      return (
+        <g>
+          {N(40).map((j) => (
+            <ellipse key={j} cx={0} cy={0} rx={5} ry={2.6} fill={cs[j % 4]} opacity={0.9} transform={`translate(${(u(j + 300) * w).toFixed(1)} ${ys(j, 260).toFixed(1)}) rotate(${(u(j + 800) * 180).toFixed(0)})`} />
+          ))}
+        </g>
+      );
+    }
+  }
+}
+
+/** 風船: ひもの 先が 足もと(x,y)。はじめの はらっぱでは くいに むすんで ある */
+function Balloon({ b, top }: { b: Fusen; top: number }) {
+  return (
+    <svg className={`mw-fusen${b.tied ? "" : " fuwa"}`} width={40} height={80} viewBox="-20 -76 40 80" style={{ left: b.x - 20, top: top - 76 }}>
+      {b.tied && <rect x={-3} y={-10} width={6} height={14} rx={2} fill="#9c7650" />}
+      <path d="M0 -8 C-6 -20 6 -30 0 -44" fill="none" stroke="#8c7a66" strokeWidth={1.2} />
+      <ellipse cx={1} cy={-58} rx={13} ry={16} fill="rgba(60,40,30,0.12)" transform="translate(3 4)" />
+      <ellipse cx={0} cy={-60} rx={13} ry={16} fill={FUSEN} />
+      <path d="M-3 -43 L3 -43 L0 -46Z" fill={FUSEN} />
+      <ellipse cx={-5} cy={-66} rx={3.5} ry={5.5} fill="rgba(255,255,255,0.55)" transform="rotate(20 -5 -66)" />
+    </svg>
+  );
+}
+
 /** 区切り 1つ ぶんの 地面: 地面 → 境目 → 地形(湖・丘・森・岩・川) → 小物 → きり */
 function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
   const e = s.edge;
@@ -344,7 +543,7 @@ function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
   const fill = `url(#mw-tex-${s.tex})`;
   const wa = water(s.tex);
   return (
-    <div className={`mw-sec fog${s.fog}`} style={{ top: s.y0 - up, height: h }}>
+    <div className={`mw-sec fog${s.fog}`} data-area={s.area} style={{ top: s.y0 - up, height: h }}>
       <svg className="mw-land" width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
         {e?.k === "blend" && (
           <>
@@ -426,6 +625,7 @@ function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
             </g>
           );
         })}
+        {s.fx && <Shirushi f={{ ...s.fx, gy: Y(s.fx.gy) }} w={w} up={up} tex={s.tex} />}
       </svg>
       {s.deco.map(
         (d, j) =>
@@ -434,6 +634,7 @@ function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
             <img key={j} className="mw-deco" src={d.src} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
           ),
       )}
+      {s.fusen && <Balloon b={s.fusen} top={Y(s.fusen.y)} />}
       {s.fog > 0 && <span className="mw-fog" style={{ top: up }} />}
       {s.sign && (
         <span className="mw-sign" style={{ left: s.sign.x, top: Y(s.sign.y) }}>
@@ -521,6 +722,10 @@ export default function MichiWorld({ road, children }: { road: string; children:
               <pattern id="mw-gake" patternUnits="userSpaceOnUse" width="249" height="64">
                 <image href="/manabi/map/diorama/gake.webp" width="249" height="64" preserveAspectRatio="none" />
               </pattern>
+              <linearGradient id="mw-yami" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#2a2238" stopOpacity="0.28" />
+                <stop offset="1" stopColor="#2a2238" stopOpacity="0" />
+              </linearGradient>
               <linearGradient id="mw-fade" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#fff" stopOpacity="0" />
                 <stop offset="1" stopColor="#fff" stopOpacity="1" />
