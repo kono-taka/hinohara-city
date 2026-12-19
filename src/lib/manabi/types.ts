@@ -307,7 +307,12 @@ export type Game =
 /** なぞの 絵(NazoZu.tsx)。sara = 同じ数ずつ のった おさら n まいと、ふえた 1まい */
 export type NazoZu = { k: "sara"; per: number; n: number; /** n まいの ときの ぜんぶ(絵の 下に 出す) */ total: number }
   /** れんしゅうと 同じ 図(Figure)を そのまま なぞの 絵に つかう */
-  | { k: "fig"; fig: Figure; /** 絵だけでは 決まらない 手がかり(「ぜんぶで 5」など)を 絵の 下に 出す */ note?: string };
+  | { k: "fig"; fig: Figure; /** 絵だけでは 決まらない 手がかり(「ぜんぶで 5」など)を 絵の 下に 出す */ note?: string;
+      /** ぱっと見(Flash.tsx)。まとまりで 見る 力を はかる なぞは、数える ひまを 与えない */ flash?: boolean }
+  /** 図を ならべる(時こく 2つ など) */
+  | { k: "figs"; figs: Figure[]; note?: string }
+  /** しきだけ(計算の くふう など、図より しきが 主役の なぞ) */
+  | { k: "shiki"; text: string };
 export type Nazo = {
   zu: NazoZu;
   /** 裏の 定義: この 絵が 何を 説明して いるか(画面には 出さない) */
@@ -318,6 +323,8 @@ export type Nazo = {
   choices: string[];
   /** こたえ(choices の 1つ) */
   seikai: string;
+  /** こたえの あとに 出す 図(単元で 身に つけた 見方で 答えが 見える 図。1対1に ならべる など) */
+  after?: Figure;
   /** こたえの しき(大きく 出す) */
   shiki?: string;
   /** こたえの 1行 */
