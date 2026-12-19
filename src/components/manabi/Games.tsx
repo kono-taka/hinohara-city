@@ -8,6 +8,7 @@ import type { Game } from "@/lib/manabi/types";
 import { Order, Sort, Rhythm, Keys, Mix, Pattern, Moves } from "./Games2";
 import BeatGame from "./BeatGame";
 import Coach from "./Coach";
+import { Sugoroku, Tsumiki } from "./KazuGames";
 
 /*
  * あそんで まなぶ(ミニゲーム)。
@@ -213,6 +214,8 @@ function Shop({ max }: { max: number }) {
 export default function GameBox({ game }: { game: Game }) {
   switch (game.kind) {
     case "make10": return <Make10 />;
+    case "sugoroku": return <Sugoroku max={game.max} />;
+    case "tsumiki": return <Tsumiki />;
     case "clock": return <ClockGame minutes={game.minutes} />;
     case "shop": return <Shop max={game.max} />;
     case "order": return <Order rounds={game.rounds} />;

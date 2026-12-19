@@ -709,6 +709,7 @@ const units: Unit[] = [
  */
 const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   "kazu-10": {
+    game: { title: "かずの すごろく", game: { kind: "sugoroku", max: 10 } },
     think: ["数{かず}が ない 昔{むかし}の 人{ひと}は、ひつじの 数{かず}を どうやって 調{しら}べたと 思{おも}う?", "「同{おな}じ 数{かず}」って、どういう こと だろう。"],
   },
   nanbanme: {
@@ -717,7 +718,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   },
   "ikutsu-to-ikutsu": {
     think: ["10は いくつと いくつに 分{わ}けられる? ぜんぶで なんとおり あるかな。", "どうして 10の くみあわせを 覚{おぼ}えて おくと べんりなのかな。"],
-    game: { title: "10を つくろう", game: { kind: "make10" } },
+    game: { title: "つみき ぴったん", game: { kind: "tsumiki" } },
     kurashi: "おやつが 10こ。きょうだいと どう 分{わ}けたら いいかな。同{おな}じで なくても いい わけかたは ある?",
   },
   "tashizan-1": {

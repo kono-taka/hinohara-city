@@ -283,6 +283,10 @@ export type Ref = {
 /** あそんで まなぶ(ミニゲーム) */
 export type Game =
   | { kind: "make10" }
+  /** かずの すごろく(1年。数が まっすぐ ならぶ ばんを、いまの ますから かぞえて すすむ) */
+  | { kind: "sugoroku"; max: 10 | 20 }
+  /** つみき ぴったん(1年。はたに とどく つみきを えらぶ = いくつと いくつ) */
+  | { kind: "tsumiki" }
   | { kind: "clock"; minutes: boolean }
   | { kind: "shop"; max: number }
   /** じゅんばんに ならべる(もじで ことばを つくる・そだつ じゅんばん など) */
