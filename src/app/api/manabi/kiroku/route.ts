@@ -2,8 +2,10 @@
  * まなび: 進みぐあいの きろくを 端末どうしで そろえる・おうちの人が 見守る(src/lib/manabi/kiroku-server.ts)。
  * POST { a: "new" | "sync" | "mimamori" | "modosu" | "kaeru" | "kesu", ... }
  * GET  ?kazu=1 … つかって いる 数(名前は ない)
+ * GET  ?nazo=YYYY-MM … なぞ・ふりかえりの 単元ごとの 数(だれの こたえかは もたない)
+ * POST { a: "nazo", e: ["日付|単元|しゅるい|けっか", ...] } … 端末に たまった 数(kazu-nazo.ts)
  */
-import { create, kaeru, kazu, kesu, kirokuOn, mimamori, modosu, sync, type Fail } from "@/lib/manabi/kiroku-server";
+import { create, kaeru, kazu, kesu, kirokuOn, mimamori, modosu, nazoAdd, nazoKazu, sync, type Fail } from "@/lib/manabi/kiroku-server";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,8 @@ const reply = (x: unknown) => (isFail(x) ? json(x, x.ng === "limit" ? 429 : x.ng
 
 export async function GET(req: Request) {
   if (!kirokuOn()) return json({ ng: "off" }, 503);
+  const nz = new URL(req.url).searchParams.get("nazo");
+  if (nz) return reply(await nazoKazu(nz));
   if (!new URL(req.url).searchParams.has("kazu")) return json({ on: true });
   return json(await kazu());
 }
@@ -45,6 +49,8 @@ export async function POST(req: Request) {
         return reply(await modosu(w, b.k, b.id));
       case "kaeru":
         return reply(await kaeru(w, b.k));
+      case "nazo":
+        return reply(await nazoAdd(w, b.e));
       case "kesu":
         return reply(await kesu(w, b.k));
       default:

@@ -5,6 +5,7 @@ import type { Nazo as N } from "@/lib/manabi/types";
 import NazoZu from "./NazoZu";
 import Figure from "./Figure";
 import { bun } from "./bun";
+import { kazuNazo } from "@/lib/manabi/kazu-nazo";
 
 /*
  * 単元の 入口の なぞ と、さいごの こたえ(設計案 4.6・4.11)。
@@ -31,6 +32,8 @@ export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "t
   const yosou = pick || saved;
   const choose = (c: string) => {
     setPick(c);
+    // 匿名の 数: よそう と、さいごの こたえの 1回め(同じ タブで 1回だけ)
+    kazuNazo(id, mode === "toi" ? "y" : "k", c === "わからない" ? 2 : c === nazo.seikai ? 1 : 0);
     if (mode === "toi") {
       try {
         window.sessionStorage.setItem(key(id), c);
