@@ -11,7 +11,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { courses, findCourse } from "@/lib/manabi/courses";
-import UnitPath from "@/components/manabi/UnitPath";
+import HashiraWorld from "@/components/manabi/HashiraWorld";
+import { TERM_ROUTES } from "@/components/manabi/michi-world-sozai";
 import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import { unitPhoto } from "@/lib/manabi/unit-card";
 import { bamenOnPath } from "@/lib/manabi/bamen";
@@ -150,8 +151,10 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
                 units: m.units.flatMap((x) => c.units.filter((u) => u.slug === x.slug)),
               }))
             : ([1, 2, 3] as const).map((t) => ({ name: termName[t], units: c.units.filter((u) => u.term === t) }));
+          // おかね・じょうほうは こみちごとに エリアの ちがう ワールドマップ(12/19 たか「情報と お金も 道を リッチに」)
           return (
-          <UnitPath
+          <HashiraWorld
+            road={hashira && TERM_ROUTES[c.slug] ? c.slug : undefined}
             course={c.slug}
             grade={c.grade}
             terms={groups

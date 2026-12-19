@@ -38,6 +38,11 @@
 :root .mx .mw.on .up-line.lit { width: 10px; margin-left: 1px; background: var(--mx-subj); }
 .mx .mw.on .up-sum, .mx .mw.on .up-note, .mx .mw.on .up-all { position: relative; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: 0 4px 12px -6px rgba(30, 50, 70, 0.3); }
 .mx .mw.on .up-sum { margin-top: 12px; }
+/* こみちの ある 道(おかね・じょうほう): こみちの 見出しと 説明は 白い ふだ 1まいに(地面の 上でも 読める ように) */
+.mx .mw.on .up-term > .up-band, .mx .mw.on .up-term > .up-lead { position: relative; background: #fff; margin-left: 0; margin-right: 0; box-shadow: 0 4px 12px -6px rgba(30, 50, 70, 0.3); }
+.mx .mw.on .up-term > .up-band { border-radius: 16px 16px 0 0; }
+.mx .mw.on .up-term > .up-lead { margin-top: 0; padding: 10px 18px 14px; border-radius: 0 0 16px 16px; }
+.mx .mw.on .up-term > .up-band:last-child, .mx .mw.on .up-term > .up-band:has(+ .up-path) { border-radius: 16px; }
 
 /* エリアの 名前: 木の かんばん(くいに 打った 板)。白い まるい ふだは ボタンや ふきだしに 見えるので つかわない(子ども役レビュー 12/19) */
 .mx .mw-sign { position: absolute; translate: -50% 0; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; white-space: nowrap; border-radius: 4px; background: repeating-linear-gradient(#b48a5c 0 9px, #a97f52 9px 10px); color: #fff8e8; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-shadow: 0 1px 0 rgba(80, 50, 20, 0.6); box-shadow: inset 0 -3px 0 rgba(90, 60, 30, 0.35), 2px 5px 6px -3px rgba(40, 50, 30, 0.45); }
@@ -87,3 +92,44 @@
 @keyframes mw-yure { 0%, 100% { transform: none; } 25% { transform: rotate(-5deg); } 55% { transform: rotate(4deg); } 80% { transform: rotate(-2deg); } }
 @keyframes mw-puff { 0% { transform: translateY(10px) scale(0.4); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-50px) scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mx .mw-pet.peek, .mx .mw-pet.peek.hop, .mx .mw-pet.ugoki.hop, .mx .mw-pet.ugoki.puff.hop::after { animation: none; } .mx .mw-pet.peek.hop.r { transform: translateX(45%); } .mx .mw-pet.peek.hop.l { transform: translateX(-45%); } }
+
+/* まだ クリアして いない 先の エリアは グレー(たか 12/19、Duolingo が 手本)。どこまで 来たかが はっきり する */
+.mx .mw-sec.fog2 .mw-land, .mx .mw-sec.fog2 .mw-deco, .mx .mw-pet.fog2 { filter: grayscale(1) brightness(1.06) contrast(0.85); opacity: 1; }
+.mx .mw-sec.fog2 .mw-fog { background: rgba(244, 244, 242, 0.32); }
+
+/* エリアの 区切りの 帯: 道を またぐ 木の かんばん(白い カードは 押す ふだに 見える。子ども役レビュー 12/19) */
+.mx .mw-obis { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mx .mw-obi { position: absolute; left: 50%; translate: -50% 0; width: min(300px, calc(100% - 48px)); height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 6px; background: repeating-linear-gradient(#b48a5c 0 12px, #a97f52 12px 13px); color: #fff8e8; text-shadow: 0 1px 0 rgba(80, 50, 20, 0.6); box-shadow: inset 0 -4px 0 rgba(90, 60, 30, 0.35); text-align: center; }
+.mx .mw-obi::before, .mx .mw-obi::after { content: ""; position: absolute; top: 100%; width: 8px; height: 22px; background: #8c6440; border-radius: 0 0 2px 2px; z-index: -1; }
+.mx .mw-obi::before { left: 22px; }
+.mx .mw-obi::after { right: 22px; }
+.mx .mw-obi .n { font-size: 13px; font-weight: 700; opacity: 0.9; }
+.mx .mw-obi b { font-size: 22px; letter-spacing: 0.06em; }
+.mx .mw-obi .s { font-size: 13px; font-weight: 700; opacity: 0.95; }
+.mx .mw-obi.mada { background: repeating-linear-gradient(#a8a49e 0 12px, #9d9993 12px 13px); text-shadow: 0 1px 0 rgba(60, 60, 60, 0.5); }
+.mx .mw-obi.mada::before, .mx .mw-obi.mada::after { background: #86827c; }
+
+/* 左上の「コース」(Speak が 手本): いま 見て いる エリア。押すと 一覧 */
+.mx .mw-course { position: fixed; left: 12px; top: 76px; z-index: 31; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 8px; border: 0; border-radius: 999px; background: #fff; color: var(--mx-ink, #1e2246); box-shadow: 0 6px 16px -6px rgba(30, 50, 70, 0.4); font: inherit; cursor: pointer; opacity: 0; translate: 0 -8px; pointer-events: none; transition: opacity 200ms ease, translate 200ms ease; }
+.mx .mw-course.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+.mx .mw-course .n { font-size: 12px; font-weight: 700; color: var(--mx-ink-2); background: #eef0f3; border-radius: 999px; padding: 3px 9px; }
+.mx .mw-course b { font-size: 15px; }
+.mx .mw-sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(20, 24, 40, 0.35); display: flex; align-items: flex-end; justify-content: center; }
+.mx .mw-sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow: auto; background: #f6f7f9; border-radius: 24px 24px 0 0; padding: 8px 16px 24px; }
+.mx .mw-sheet-top { position: sticky; top: -8px; display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; background: #f6f7f9; z-index: 1; }
+.mx .mw-sheet-top b { font-size: 18px; }
+.mx .mw-sheet-top .x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 6px -2px rgba(30, 50, 70, 0.3); color: inherit; }
+.mx .mw-sheet ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mx .mw-ar { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border: 2px solid transparent; border-radius: 18px; background: #fff; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.mx .mw-ar img { width: 52px; height: 52px; object-fit: contain; flex: none; }
+.mx .mw-ar .t { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.mx .mw-ar .n { font-size: 12px; font-weight: 700; color: var(--mx-ink-2); display: flex; gap: 8px; align-items: center; }
+.mx .mw-ar .n em { font-style: normal; color: #fff; background: var(--mx-subj); border-radius: 999px; padding: 1px 8px; }
+.mx .mw-ar b { font-size: 17px; }
+.mx .mw-ar .s { font-size: 12px; color: var(--mx-ink-2); }
+.mx .mw-ar .d { font-size: 13px; font-weight: 700; color: var(--mx-ink-2); text-align: right; display: flex; flex-direction: column; }
+.mx .mw-ar .d small { font-size: 11px; font-weight: 400; }
+.mx .mw-ar.mada img { filter: grayscale(1); }
+.mx .mw-ar.mada b { color: #8a8a8a; }
+.mx .mw-ar.here { border-color: var(--mx-subj); }
+@media (prefers-reduced-motion: reduce) { .mx .mw-course { transition: none; } }

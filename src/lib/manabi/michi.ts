@@ -35,7 +35,7 @@ export const OKANE: Hashira = {
   michi: [
     {
       key: "okane",
-      title: "お金ってなに?",
+      title: "お金{かね}ってなに?",
       lead: "とりかえっこから、お金・値段{ねだん}・ためるまで。",
       units: [
         u("お1-1", "とりかえっこ", "交換", 1, [], { slug: "torikaekko" }),
@@ -47,7 +47,7 @@ export const OKANE: Hashira = {
     },
     {
       key: "shigoto",
-      title: "仕事とお店",
+      title: "仕事{しごと}とお店{みせ}",
       lead: "仕事{しごと}・給料{きゅうりょう}から、仕入{しい}れて売{う}る、作{つく}って売{う}るまで。",
       units: [
         u("お2-2", "しごとって なに?", "仕事(だれかの困りごとや願いを代わりにすること)", 2, [], { slug: "shigoto-tte-nani" }),
@@ -64,7 +64,7 @@ export const OKANE: Hashira = {
     },
     {
       key: "minna",
-      title: "みんなのお金",
+      title: "みんなのお金{かね}",
       lead: "ひとりでは作{つく}れない物{もの}を、みんなのお金{かね}で。",
       units: [
         u("お4-1", "みんなで 出しあう", "出しあう(1人では作れない物を、みんなのお金で作る)", 4, ["お2-5"], { slug: "minna-de-dashiau" }),
@@ -73,7 +73,7 @@ export const OKANE: Hashira = {
     },
     {
       key: "ginko",
-      title: "銀行と会社",
+      title: "銀行{ぎんこう}と会社{かいしゃ}",
       lead: "預{あず}ける・借{か}りるから、会社{かいしゃ}と株{かぶ}まで。",
       units: [
         u("お4-2", "あずける", "利息(預けると、少し増えて返ってくる)", 4, ["お1-5"], { chikara: "大きな数" , slug: "azukeru" }),
@@ -86,7 +86,7 @@ export const OKANE: Hashira = {
     },
     {
       key: "kaukoto",
-      title: "買う人の力",
+      title: "買{か}う人{ひと}の力{ちから}",
       lead: "選{えら}ぶ・約束{やくそく}する・くらべる。",
       units: [
         u("お2-1", "ほしいと ひつよう", "選ぶときのものさし(必要な物と、ほしい物)", 2, ["お1-4"], { slug: "hoshii-to-hitsuyou" }),
