@@ -4,17 +4,34 @@
  * - 子どもが 歩くのは いつも 1本道。どこからでも 進めて、もどれる(鍵は ない)
  * - 単元の 入口は なぞ(Unit.toi)。「もう わかる」なら たしかめの 問題で とびこえる(progress.ts markTobi)
  * - 単元の URL・きろくは 学年の 教科の まま(sansu2/... )。みちは それを ならべかえて 見せる だけ
- * 1本目は さんすう。ほかの 教科は 同じ 形で ROADS に 足す。
+ * 1本目は さんすう。12/19 たか「全部の みちを 学年またぎに」で ほかの 教科も 足した(学年の ページの 教科は みちへ つなぐ)。
+ * せいかつは 1・2年だけの みち(3年からは りか・しゃかいの みちが ある)。
  */
 export type Road = {
-  key: "sansu";
+  key: "sansu" | "kokugo" | "seikatsu" | "rika" | "shakai" | "eigo" | "doutoku" | "katei" | "jitsugi";
   /** 子どもに 見せる 名前(学校の 教科名。12/18 たかカード決定「さんすうの みち」) */
   name: string;
   /** つなぐ 学年の 教科(学年の じゅん) */
   courses: string[];
 };
 
-export const ROADS: Road[] = [{ key: "sansu", name: "さんすうの みち", courses: ["sansu1", "sansu2", "sansu3", "sansu4", "sansu5", "sansu6"] }];
+const nen = (s: string, from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => `${s}${from + i}`);
+export const ROADS: Road[] = [
+  { key: "sansu", name: "さんすうの みち", courses: nen("sansu", 1, 6) },
+  { key: "kokugo", name: "こくごの みち", courses: nen("kokugo", 1, 6) },
+  { key: "seikatsu", name: "せいかつの みち", courses: nen("seikatsu", 1, 2) },
+  { key: "rika", name: "りかの みち", courses: nen("rika", 3, 6) },
+  { key: "shakai", name: "しゃかいの みち", courses: nen("shakai", 3, 6) },
+  { key: "eigo", name: "えいごの みち", courses: nen("gaikoku", 3, 6) },
+  { key: "doutoku", name: "どうとくの みち", courses: nen("doutoku", 1, 6) },
+  { key: "katei", name: "かていの みち", courses: nen("katei", 5, 6) },
+  { key: "jitsugi", name: "おんがく・ずこう・たいいくの みち", courses: nen("jitsugi", 3, 6) },
+];
+
+/** この 学年の 教科が 入って いる みち */
+export const roadOfCourse = (course: string) => ROADS.find((r) => r.courses.includes(course));
+/** 学年の ページから みちへ(その 学年の ところから はじめる。まだ はじめて いない 子だけ) */
+export const roadFrom = (r: Road, course: string) => `${roadPath(r)}?kara=${course}`;
 
 export const findRoad = (key: string) => ROADS.find((r) => r.key === key);
 export const roadPath = (r: Road) => `/manabi/michi/${r.key}`;

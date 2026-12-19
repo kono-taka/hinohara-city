@@ -112,3 +112,7 @@
 /* 学年の ない みち: こまの 丸の 小さな ふだ */
 .mx .up-tag.mini { top: 66px; padding: 4px 10px; font-size: 13px; border-width: 1.5px; color: var(--mx-ink-3, #7b8190); }
 .mx .up-u.done .up-tag.mini { color: var(--mx-subj-deep); }
+
+/* 学年の 教科の ページから 学年またぎの みちへ(12/19。子どもの 入口は みち 1つ) */
+.mx .mr-to-road { margin: 32px auto 40px; max-width: 520px; text-align: center; }
+.mx .mr-to-road p { margin: 0 0 16px; font-size: 17px; color: var(--mx-ink-2); }

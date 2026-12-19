@@ -1,6 +1,7 @@
 import { Resume, SubjBar } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
+import { roadFrom, roadOfCourse } from "@/lib/manabi/michi-road";
 import SubjFace from "@/components/manabi/SubjFace";
 import { bun, plain } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
@@ -112,11 +113,12 @@ export default async function GradePage({ params }: { params: Params }) {
                 </div>
               );
             return (
-              <Link key={c.slug} href={`/manabi/${c.slug}`} className={`mx-card mx-subject std mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
+              // 教科は 学年またぎの みちへ(その 学年の ところから。12/19 たか「全部の みちを 学年またぎに」)
+              <Link key={c.slug} href={roadOfCourse(c.slug) ? roadFrom(roadOfCourse(c.slug)!, c.slug) : `/manabi/${c.slug}`} className={`mx-card mx-subject std mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
                 <SubjFace k={c.key} />
                 <span>
                   <h3>{bun(gk(c.subjectKana, g))}</h3>
-                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
+                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{roadOfCourse(c.slug) ? bun(gk(`${g}ねんの ところから`, g)) : c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
                   {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} grade={g} />}
                 </span>
                 <span className="arrow" aria-hidden="true">→</span>

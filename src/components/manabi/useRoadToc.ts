@@ -1,11 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { FROM, findRoad, roadPath } from "@/lib/manabi/michi-road";
+import { FROM, findRoad, roadOfCourse, roadPath } from "@/lib/manabi/michi-road";
 
 const noop = () => () => {};
 /**
  * 単元の おわりの「みちに もどる」の 行き先。みちから 来て いて、この 単元の 教科が その みちに あれば みちへ。
+ * みちから 来て いなくても、教科が どこかの みちに 入って いれば その みちへ(入口は みち 1つ。12/19)。
  * サーバーと さいしょの 描画では 学年の もくじ(あとから かわる)。
  */
 export default function useRoadToc(toc: string): string {
@@ -15,7 +16,8 @@ export default function useRoadToc(toc: string): string {
       try {
         const r = findRoad(window.sessionStorage.getItem(FROM) ?? "");
         const course = toc.replace(/^\/manabi\//, "").split(/[/?#]/)[0];
-        return r && r.courses.includes(course) ? roadPath(r) : toc;
+        const to = r && r.courses.includes(course) ? r : roadOfCourse(course);
+        return to ? roadPath(to) : toc;
       } catch {
         return toc;
       }
