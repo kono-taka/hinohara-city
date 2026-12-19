@@ -210,7 +210,7 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, name = M
                         ) : u.tags.length > 0 && <span className="tags">{u.tags.join("・")}</span>}
                         <Link href={nHref(x)} className="up-go">{now ? "つづける" : "はじめる"}</Link>
                         {/* 学年の ない みち: なぞが もう わかるなら、たしかめて とびこえる(単元を はじめる 前だけ) */}
-                        {x.first && !units[uid(u)] && tobi?.(u) && <Link href={tobi(u)!} className="up-tobi">わかるなら ためす</Link>}
+                        {x.first && !units[uid(u)] && tobi?.(u) && <Link href={tobi(u)!} className="up-tobi">もう わかる? 3もんで とばす</Link>}
                       </div>
                     ) : x.first ? (
                       <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
