@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import Burst from "./Burst";
+import { Goal, Score } from "./KazuParts";
 
 /*
  * かずで あそぼう(1年さんすうの ミニゲーム) その3: はかる・かたち・とけい。
@@ -10,14 +11,6 @@ import Burst from "./Burst";
 
 const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
 const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
-
-function Score({ n, of = 5 }: { n: number; of?: number }) {
-  return (
-    <p className="kz-score" aria-label={`できた ${n}かい`}>
-      {Array.from({ length: Math.max(of, n) }, (_, i) => <i key={i} className={i < n ? "on" : ""} />)}
-    </p>
-  );
-}
 
 function useTimers() {
   const t = useRef<number[]>([]);
@@ -32,9 +25,19 @@ function useTimers() {
  */
 type Tape = { len: number; x: number; c: string };
 const TAPE_C = ["#ff5a4e", "#3a5bff", "#14b8a6"];
-const N_FIRST: Tape[] = [{ len: 7, x: 3, c: TAPE_C[0] }, { len: 9, x: 0, c: TAPE_C[1] }, { len: 8, x: 0.5, c: TAPE_C[2] }];
+const N_FIRST: Tape[] = [{ len: 9, x: 0, c: TAPE_C[0] }, { len: 7, x: 3, c: TAPE_C[1] }, { len: 8, x: 0.5, c: TAPE_C[2] }];
+
+// いちばん ながい 色が かたよらない ように、3色を じゅんばんに(まぜて)まわす(たか 12/19「あおが おおい」)
+let bag: number[] = [];
+let lastLong = 0;
+function nextLong(): number {
+  if (bag.length === 0) { bag = shuffle([0, 1, 2]); if (bag[0] === lastLong) bag.push(bag.shift()!); }
+  lastLong = bag.shift()!;
+  return lastLong;
+}
 
 function makeTapes(): Tape[] {
+  const want = nextLong();
   for (;;) {
     const lens = shuffle([5, 6, 7, 8, 9, 10, 11]).slice(0, 3);
     const xs = lens.map(() => rnd(0, 8) / 2);
@@ -42,7 +45,7 @@ function makeTapes(): Tape[] {
     const ends = lens.map((l, i) => l + xs[i]);
     const farthest = ends.indexOf(Math.max(...ends));
     // 右の はしで 見ると まちがう(わな)
-    if (farthest !== longest && new Set(ends).size === 3) return lens.map((len, i) => ({ len, x: xs[i], c: TAPE_C[i] }));
+    if (longest === want && farthest !== longest && new Set(ends).size === 3) return lens.map((len, i) => ({ len, x: xs[i], c: TAPE_C[i] }));
   }
 }
 
@@ -52,6 +55,7 @@ export function Nagasa() {
   const [aligned, setAligned] = useState(false);
   const [state, setState] = useState<"pick" | "ok" | "ng">("pick");
   const [done, setDone] = useState(0);
+  const [more, setMore] = useState(false);
   const u = 22;
   const x0 = 26;
   const longest = tapes.findIndex((t) => t.len === Math.max(...tapes.map((v) => v.len)));
@@ -82,7 +86,7 @@ export function Nagasa() {
         {state === "ok" ? (
           <div>
             <div className="mn-res ok"><Burst />いちばん ながい!</div>
-            <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎ</button></div>
+            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎ</button></div>}
           </div>
         ) : state === "ng" ? (
           <div>
@@ -102,7 +106,7 @@ export function Nagasa() {
 }
 
 /* ---------- かたち パズル ----------
- * かげを、さんかくの いろいたで うめる。むきを えらんでから、かげの ばしょを おす。
+ * かげを、さんかくの いろいたで うめる。ひかって いる かげに はまる むきの さんかくを おす(動作は 1つ。たか 12/19「えらんでから 場所を えらぶ のが わからない」)。
  * 4つの むきの さんかく(ます 1つの 半分)。むきが あうと ぴたっと はまる。
  */
 type Dir = 0 | 1 | 2 | 3; // 直角の ある かど: 0 左下 1 左上 2 右上 3 右下
@@ -124,9 +128,8 @@ const PIECE_C = ["#ff5a4e", "#3a5bff", "#ffd23f", "#14b8a6", "#ff9f1c", "#8b5cf6
 export function Katachi() {
   const later = useTimers();
   const [pz, setPz] = useState(0);
-  const [dir, setDir] = useState<Dir | null>(null);
   const [filled, setFilled] = useState<number[]>([]);
-  const [miss, setMiss] = useState<number | null>(null);
+  const [miss, setMiss] = useState<Dir | null>(null);
   const [done, setDone] = useState(0);
   const puzzle = PUZZLES[pz % PUZZLES.length];
   const s = 70;
@@ -135,33 +138,35 @@ export function Katachi() {
   const W = cols * s + 20;
   const H = rows * s + 20;
   const complete = filled.length === puzzle.slots.length;
+  // つぎに うめる かげは 1つだけ(ひかる)。こどもは さんかくの むきを えらぶ だけ(動作は 1つ)
+  const now = complete ? -1 : puzzle.slots.findIndex((_, i) => !filled.includes(i));
 
-  // おした ばしょに ある かげ(まだ うまって いない もの)。むきが あえば はまる
-  const tapSlot = (i: number) => {
-    if (complete || filled.includes(i)) return;
-    if (dir === null) { setMiss(i); later(() => setMiss(null), 500); return; }
-    if (puzzle.slots[i].d === dir) {
-      const nf = [...filled, i];
+  const pick = (d: Dir) => {
+    if (complete) return;
+    if (puzzle.slots[now].d === d) {
+      const nf = [...filled, now];
       setFilled(nf);
-      if (nf.length === puzzle.slots.length) setDone((d) => d + 1);
+      setMiss(null);
+      if (nf.length === puzzle.slots.length) setDone((x) => x + 1);
     } else {
-      setMiss(i);
-      later(() => setMiss(null), 500);
+      setMiss(d);
+      later(() => setMiss((m) => (m === d ? null : m)), 900);
     }
   };
-  const next = () => { setPz((p) => p + 1); setFilled([]); setDir(null); };
+  const next = () => { setPz((p) => p + 1); setFilled([]); setMiss(null); };
+  const last = done === PUZZLES.length && pz === PUZZLES.length - 1;
 
   return (
     <div className="mn-game kz-katachi">
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: Math.min(300, W * 2.4) }} role="group" aria-label={`かげ ${puzzle.name}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: Math.min(300, W * 2.4) }} role="img" aria-label={`かげ ${puzzle.name}`}>
         {puzzle.slots.map((v, i) => {
           const pts = TRI(10 + v.c * s, 10 + v.r * s, s, v.d);
           const on = filled.includes(i);
           return (
-            <polygon key={i} points={pts} onClick={() => tapSlot(i)} role={on ? undefined : "button"} aria-label={on ? undefined : "かげ"}
-              className={`kz-slot${on ? " on" : ""}${miss === i ? " miss" : ""}`}
-              fill={on ? PIECE_C[filled.indexOf(i) % PIECE_C.length] : "#c9cce0"} stroke={on ? "#1e2246" : "#9aa0bf"} strokeWidth={on ? 2.5 : 1.5}
-              strokeDasharray={on ? undefined : "5 4"} style={{ cursor: on ? "default" : "pointer" }} />
+            <polygon key={i} points={pts}
+              className={`kz-slot${on ? " on" : ""}${i === now ? " now" : ""}`}
+              fill={on ? PIECE_C[filled.indexOf(i) % PIECE_C.length] : i === now ? "#ffd23f" : "#fff"} stroke={on || i === now ? "#1e2246" : "#9aa0bf"} strokeWidth={on ? 2.5 : i === now ? 2.5 : 1.5}
+              strokeDasharray={on ? undefined : "5 4"} />
           );
         })}
       </svg>
@@ -169,19 +174,19 @@ export function Katachi() {
         {complete ? (
           <div>
             <div className="mn-res ok"><Burst />できた! {puzzle.name}</div>
-            <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎの かたち</button></div>
+            {last ? <Goal onMore={next} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎの かたち</button></div>}
           </div>
         ) : (
           <>
-            <p className="kz-say">{dir === null ? "かげに はまる むきの さんかくを えらんでね" : "つぎに、はいる かげを おしてね"}</p>
+            <p className="kz-say">{filled.length > 0 && <b className="kz-ok-word">ぴったり! </b>}きいろい かげに はまる さんかくを おしてね</p>
             <div className="kz-tray">
               {([0, 1, 2, 3] as Dir[]).map((d) => (
-                <button key={d} type="button" className={`kz-piece-btn${dir === d ? " sel" : ""}`} onClick={() => setDir(d)} aria-label={`さんかく ${d + 1}`} aria-pressed={dir === d}>
+                <button key={d} type="button" className={`kz-piece-btn${miss === d ? " miss" : ""}`} onClick={() => pick(d)} aria-label={`さんかく ${d + 1}`}>
                   <svg viewBox="0 0 44 44" width={44} height={44} aria-hidden="true"><polygon points={TRI(2, 2, 40, d)} fill={PIECE_C[filled.length % PIECE_C.length]} stroke="#1e2246" strokeWidth={2} /></svg>
                 </button>
               ))}
             </div>
-            {miss !== null && <p className="kz-hint">{dir === null ? "さきに さんかくを えらぼう" : "むきが ちがうよ。ほかの さんかくに してみよう"}</p>}
+            {miss !== null && <p className="kz-hint">むきが ちがうよ。かげの かどを よく 見てね</p>}
           </>
         )}
         <Score n={done} of={PUZZLES.length} />
@@ -207,6 +212,7 @@ export function Tokei({ minutes }: { minutes: boolean }) {
   const [t, setT] = useState(() => startOf(0)); // 12じ0ふん から の 分(0〜719)
   const [done, setDone] = useState(0);
   const [ok, setOk] = useState(false);
+  const [more, setMore] = useState(false);
   const drag = useRef<{ last: number } | null>(null);
   const svg = useRef<SVGSVGElement>(null);
   const [th, tm] = list[round % list.length];
@@ -271,7 +277,7 @@ export function Tokei({ minutes }: { minutes: boolean }) {
         {ok ? (
           <div>
             <div className="mn-res ok"><Burst />{label(th, tm)}!</div>
-            <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎの じかん</button></div>
+            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎの じかん</button></div>}
           </div>
         ) : (
           <p className="kz-say">{label(th, tm)}に しよう。あかい ながい はりを まわすと、みじかい はりも うごくよ</p>

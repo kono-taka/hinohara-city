@@ -998,3 +998,17 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .kz-tokei svg { display: block; margin: 0 auto; cursor: grab; }
 .kz-grip { animation: mx-hint 1.4s var(--mx-ease-inout) infinite; }
 @media (prefers-reduced-motion: reduce) { .kz-tape { transition: none; } }
+/* ゴールが 見える(あと Nかい・ゴール) */
+.kz-score-box { margin-top: 10px; }
+.kz-score-box .kz-score { margin: 0; }
+.kz-left { text-align: center; font-size: 15px; font-weight: 800; color: #5a5f80; margin: 4px 0 0; }
+.kz-goal-box { text-align: center; }
+.mn-game .kz-goal-big { font-size: 34px; font-weight: 900; margin: 0 0 4px; color: #c96f00; }
+.kz-goal-box .kz-more { margin-top: 4px; min-height: 44px; padding: 0 14px; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 700; color: #5a5f80; text-decoration: underline; cursor: pointer; }
+/* かたち パズル: つぎに うめる かげが ひかる */
+.kz-slot.now { animation: kz-glow 1.2s ease-in-out infinite; }
+@keyframes kz-glow { 0%, 100% { fill: #ffd23f; } 50% { fill: #fff2b3; } }
+@media (prefers-reduced-motion: reduce) { .kz-slot.now { animation: none; fill: #ffd23f; } }
+.kz-piece-btn.miss { animation: kz-shake 0.4s; background: #ffd9d6; }
+.kz-ok-word { color: #15803d; }
+.mn-game .kz-down { text-align: center; font-size: 26px; font-weight: 900; color: #3a5bff; margin: 0; line-height: 1; }
