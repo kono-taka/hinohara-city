@@ -16,13 +16,28 @@ export function useCanSpeak() {
   );
 }
 
+/**
+ * 日本語の 声を えらぶ。iPhone には ロボットのような 声(Eddy・Grandma など Eloquence の 声)も 日本語として ならび、
+ * 先頭を とると 1字が 別の 音に 聞こえる(2026-12-18 たか「あ が ぱ に きこえた」)。ふつうの 声を 先に えらぶ。
+ */
+const ROBOT = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|bad news|albert|fred|junior|ralph|kathy/i;
+const YOI = [/kyoko/i, /o-ren/i, /otoya/i, /hattori/i, /nanami/i, /google/i, /haruka|ayumi|ichiro|sayaka/i];
+export function jaVoice(vs: SpeechSynthesisVoice[]) {
+  const ja = vs.filter((x) => x.lang.replace("_", "-").startsWith("ja") && !ROBOT.test(x.name));
+  const rank = (x: SpeechSynthesisVoice) => {
+    const i = YOI.findIndex((re) => re.test(x.name));
+    return (i < 0 ? YOI.length : i) - (/premium|enhanced|拡張|プレミアム/i.test(x.name) ? 0.5 : 0);
+  };
+  return ja.sort((a, b) => rank(a) - rank(b))[0];
+}
+
 export function say(text: string, rate = 0.9, onEnd?: () => void) {
   const s = window.speechSynthesis;
   s.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ja-JP";
   u.rate = rate;
-  const v = s.getVoices().find((x) => x.lang.startsWith("ja"));
+  const v = jaVoice(s.getVoices());
   if (v) u.voice = v;
   if (onEnd) u.onend = onEnd;
   s.speak(u);
