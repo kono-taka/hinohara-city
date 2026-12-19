@@ -1,29 +1,27 @@
-/* みちの ワールドマップ(MichiWorld.tsx)。ジオラマ(フェルトと ねんど)の 島を 海に うかべる。
+/* みちの ワールドマップ(MichiWorld.tsx)。ジオラマ(フェルトと ねんど)の 1まいの はらっぱ。地形が 先に あって、その 上を 道が 通る。
  * 地面・崖・海も 小物と 同じ フェルトの 生地(Gemini)に して、小物が 浮かないように する(2026-12-19 たか「地面との馴染み」) */
 .mx .mw { position: relative; }
-.mx .mw.on { margin: 0 calc(-1 * var(--mx-sp-5)); padding: 4px var(--mx-sp-5) 28px; background: #cfe6ef url(/manabi/map/diorama/umi.webp) 0 0 / 320px; overflow: hidden; }
+.mx .mw.on { margin: 0 calc(-1 * var(--mx-sp-5)); padding: 4px var(--mx-sp-5) 28px; background: #c3d9a0; overflow: hidden; }
 @media (min-width: 720px) { .mx .mw.on { max-width: 560px; margin: 0 auto; border-radius: 28px; } }
 .mx .mw-bg { position: absolute; inset: 0; pointer-events: none; }
 .mx .mw-body { position: relative; }
 
-/* 島: 影 → 崖(厚み、下に ずらす) → 草の 地面 の 順に 重ねる(SVG。へりは ゆらす) */
-.mx .mw-isl { position: absolute; left: 6px; right: 6px; }
+/* 区切り(ふりかえり 1つ ぶん)ごとの 地面と 地形(SVG) */
+.mx .mw-sec { position: absolute; left: 0; right: 0; }
 .mx .mw-defs { position: absolute; }
 .mx .mw-land { position: absolute; left: 0; top: 0; overflow: visible; }
 
 /* 小物: 影は 写真の 影(右下)を そのまま 使い、光の 向きを そろえる。CSS の 影は 足さない(二重に なる) */
 .mx .mw-deco { position: absolute; }
 
-/* 橋: 島と 島の あいだの 道に かける(板と ロープ) */
-.mx .mw-bridge { position: absolute; width: 34px; border-radius: 6px; background: repeating-linear-gradient(#b48a5c 0 7px, #8c6440 7px 9px); box-shadow: -4px 0 0 -1px #7a5534, 4px 0 0 -1px #7a5534, 0 6px 10px -4px rgba(40, 60, 80, 0.4); }
-
 /* きり: つぎの 島は うっすら、その 先は もっと(丸は 上に あって 押せる) */
-.mx .mw-isl.fog1 .mw-deco { opacity: 0.6; filter: grayscale(0.4) saturate(0.8); }
-.mx .mw-isl.fog2 .mw-deco { opacity: 0.35; filter: grayscale(0.7); }
-.mx .mw-fog { position: absolute; inset: -14px -6px; border-radius: 60px; }
+.mx .mw-sec.fog1 .mw-deco { opacity: 0.6; filter: grayscale(0.4) saturate(0.8); }
+.mx .mw-sec.fog2 .mw-deco { opacity: 0.35; filter: grayscale(0.7); }
+.mx .mw-fog { position: absolute; left: 0; right: 0; bottom: 0; }
 /* 地面の 色は のこして、エリアの ちがいは 先でも わかる ように(子ども役レビュー 12/19) */
-.mx .mw-isl.fog1 .mw-fog { background: linear-gradient(rgba(240, 246, 249, 0.05), rgba(240, 246, 249, 0.3) 40%); }
-.mx .mw-isl.fog2 .mw-fog { background: rgba(240, 246, 249, 0.4); }
+.mx .mw-sec.fog1 .mw-fog { background: linear-gradient(rgba(240, 246, 249, 0), rgba(240, 246, 249, 0.3) 600px); }
+/* 上の はしは まえの きりに なだらかに つなぐ(まっすぐな 色の かわりめは 絵の くずれに 見える) */
+.mx .mw-sec.fog2 .mw-fog { background: linear-gradient(rgba(240, 246, 249, 0.3), rgba(240, 246, 249, 0.4) 300px); }
 
 /* のっぴー: いまの 丸の よこに 立つ。歩く ときは 前の 丸から */
 .mx .mw-noppy { position: absolute; z-index: 2; width: 48px; height: auto; pointer-events: none; transform: translateY(-100%); filter: drop-shadow(0 4px 3px rgba(40, 60, 30, 0.35)); transition: left 900ms var(--mx-ease-out, ease-out), top 900ms var(--mx-ease-out, ease-out); animation: mw-bob 1.4s ease-in-out infinite; }
@@ -45,7 +43,7 @@
 /* エリアの 名前: 木の かんばん(くいに 打った 板)。白い まるい ふだは ボタンや ふきだしに 見えるので つかわない(子ども役レビュー 12/19) */
 .mx .mw-sign { position: absolute; translate: -50% 0; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; white-space: nowrap; border-radius: 4px; background: repeating-linear-gradient(#b48a5c 0 9px, #a97f52 9px 10px); color: #fff8e8; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-shadow: 0 1px 0 rgba(80, 50, 20, 0.6); box-shadow: inset 0 -3px 0 rgba(90, 60, 30, 0.35), 2px 5px 6px -3px rgba(40, 50, 30, 0.45); }
 .mx .mw-sign::after { content: ""; position: absolute; left: 50%; top: 100%; width: 6px; height: 16px; margin-left: -3px; background: #8c6440; border-radius: 0 0 2px 2px; box-shadow: 2px 4px 4px -2px rgba(40, 50, 30, 0.4); z-index: -1; }
-.mx .mw-isl.fog2 .mw-sign { opacity: 0.75; }
+.mx .mw-sec.fog2 .mw-sign { opacity: 0.75; }
 
 /* どうぶつ と めずらしい もの: 押すと ぴょん(ごほうびでは なく、さわると 動く だけ) */
 .mx .mw-pets { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
@@ -59,3 +57,9 @@
 .mx .mw-pet.rare::after { content: ""; position: absolute; right: 2px; top: 4px; width: 14px; height: 14px; background: conic-gradient(from 45deg, transparent 0 20%, #fff 25%, transparent 30% 45%, #fff 50%, transparent 55% 70%, #fff 75%, transparent 80% 95%, #fff 100%); mask: radial-gradient(circle, #000 0 30%, transparent 70%); opacity: 0; animation: mw-kira 3.2s ease-in-out infinite; }
 @keyframes mw-kira { 0%, 70%, 100% { opacity: 0; scale: 0.4; } 80% { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .mx .mw-pet.hop { animation: none; } .mx .mw-pet.rare::after { animation: none; opacity: 0.8; } }
+
+/* 単元の はじめの 丸の 上の すき間(18px)は、地図では つくらない。まがりの 絵が のびて ずれ、道が 切れて 見える(子ども役レビュー 12/19) */
+:root .mx .mw.on .up-u.head { margin-top: 0; }
+:root .mx .mw.on .up-u.head .up-curve { top: 0; height: 40px; }
+/* 先の ふりかえりの 丸は 色を おさえる(「つぎは これ」より 目立たせない。子ども役レビュー 12/19) */
+.mx .mw.on .up-u.goal ~ .up-furi:not(.done) .up-node { filter: saturate(0.35); opacity: 0.85; }
