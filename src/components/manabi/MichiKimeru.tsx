@@ -1,0 +1,122 @@
+"use client";
+
+import { useState, type ComponentProps } from "react";
+import type { Exercise, Nazo } from "@/lib/manabi/types";
+import { ExItem } from "./Practice";
+import NazoZu from "./NazoZu";
+import Figure from "./Figure";
+import { bun } from "./bun";
+
+/*
+ * はじめの 位置を なぞで 決める(設計案「はじめの位置を なぞで決める」12/19)。学年は 聞かない。
+ * - 問いは みちの じゅん(もと→つぎ)。なぞの ある 単元は なぞ、ない 単元は さいごの ほうの 問題(とびこえと 同じ)
+ * - やさしい 所から: 0 → 3 → 7 → 15 → 31 → 63ばん と とび、まちがえたら その間を 半分ずつ つめる(ALEKS・Duolingo と 同じ 考え)
+ * - 1回めの こたえだけ 数える。「わからない」は まちがいと 同じ。あたり・はずれは 見せない(10もんで おわる)
+ * - 決まった 所より 前は「できた」に しない(高すぎたら もどれる ように)
+ */
+export type Toi = { id: string; /** 単元の 問いの 題(おわりに「ここから」と 言う) */ title: string; nazo?: Nazo; ex?: Exercise };
+
+const MAX = 10;
+const JUMP = [0, 3, 7, 15, 31, 63];
+
+type St = ComponentProps<typeof ExItem>["s"];
+
+/** つぎに 出す 番号。null なら おわり */
+function nextAt(lo: number, hi: number, n: number, asked: number): number | null {
+  if (asked >= MAX) return null;
+  if (hi === n) {
+    const j = JUMP.find((x) => x > lo && x < n);
+    if (j !== undefined) return j;
+    return lo < n - 1 ? n - 1 : null;
+  }
+  if (hi - lo <= 1) return null;
+  return Math.floor((lo + hi) / 2);
+}
+
+export default function MichiKimeru({ toi, onDone }: { toi: Toi[]; /** はじめる 単元の id */ onDone: (id: string) => void }) {
+  const n = toi.length;
+  const [mode, setMode] = useState<"ask" | "run" | "end">("ask");
+  const [lo, setLo] = useState(-1);
+  const [hi, setHi] = useState(n);
+  const [at, setAt] = useState(0);
+  const [asked, setAsked] = useState(0);
+  const [s, setS] = useState<St>({ value: "", result: null, miss: 0, shown: false });
+  const answer = (ok: boolean) => {
+    const nl = ok ? at : lo;
+    const nh = ok ? hi : at;
+    setLo(nl);
+    setHi(nh);
+    setAsked(asked + 1);
+    const nx = nextAt(nl, nh, n, asked + 1);
+    if (nx === null) setMode("end");
+    else {
+      setAt(nx);
+      setS({ value: "", result: null, miss: 0, shown: false });
+    }
+  };
+  if (mode === "ask") {
+    return (
+      <section className="mx-sec mx-kids mr-ask" aria-labelledby="mr-ask-h">
+        <h2 id="mr-ask-h">{bun("どこから はじめる?")}</h2>
+        <p>{bun("もんだいに こたえると、きみに あう ところが わかるよ。まちがえても だいじょうぶ")}</p>
+        <div className="mr-kime">
+          <button type="button" className="mx-btn" onClick={() => setMode("run")}>{bun("なぞで さがす")}</button>
+          <button type="button" className="mx-btn ghost" onClick={() => onDone(toi[0].id)}>{bun("いちばん さいしょから")}</button>
+        </div>
+      </section>
+    );
+  }
+  if (mode === "end") {
+    const start = toi[Math.min(hi, n - 1)];
+    return (
+      <section className="mx-sec mx-kids mr-ask" aria-live="polite">
+        <h2>{bun(hi === 0 ? "いちばん さいしょから すすもう" : `「${start.title}」から はじめよう`)}</h2>
+        <p>{bun("むずかしかったら、みちを まえに もどって いいよ")}</p>
+        <div className="mr-kime">
+          <button type="button" className="mx-btn" onClick={() => onDone(start.id)}>{bun("みちへ")}</button>
+        </div>
+      </section>
+    );
+  }
+  const t = toi[at];
+  const plain = (c: string) => c.replace(/\{[^{}]*\}/g, "");
+  return (
+    <section className="mx-sec mx-kids mr-kimeru" key={at}>
+      <p className="nz-k">{`なぞ ${asked + 1}`}<span className="mr-kime-dots" aria-hidden="true">{Array.from({ length: MAX }, (_, i) => <i key={i} className={i < asked ? "on" : i === asked ? "cur" : ""} />)}</span></p>
+      {t.nazo ? (
+        <>
+          <div className="nz-card">
+            <NazoZu zu={t.nazo.zu} imi={t.nazo.imi} />
+            <p className="nz-q">{bun(t.nazo.line)}</p>
+          </div>
+          <div className="nz-choices" role="group" aria-label="こたえ">
+            {t.nazo.choices.map((c) => (
+              <button key={c} type="button" className={`nz-ch${c === "わからない" || t.nazo!.choices.some((x) => x !== "わからない" && plain(x).length > 4) ? " wide" : ""}`} onClick={() => answer(c === t.nazo!.seikai)}>
+                {bun(c)}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <ol className="mn-practice paged">
+          <ExItem
+            ex={t.ex!}
+            fig={t.ex!.fig ? <Figure fig={t.ex!.fig} /> : null}
+            s={s}
+            label={`なぞ ${asked + 1}`}
+            onChange={(p) => {
+              const r = p.result;
+              if (r === "ok" || r === "ng" || r === "open") return answer(r !== "ng");
+              setS({ ...s, ...p });
+            }}
+          />
+          </ol>
+          <div className="nz-choices">
+            <button type="button" className="nz-ch wide" onClick={() => answer(false)}>わからない</button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}

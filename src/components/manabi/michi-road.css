@@ -21,3 +21,12 @@
 .mx .mr-miss .go { flex: none; font-size: 15px; font-weight: 700; color: var(--ac-deep, #1d5fd0); }
 .mx .mr-miss.first { box-shadow: 0 0 0 3px var(--ac, #2f7cf6), 0 4px 0 #d9dce3; }
 .mx .mr-miss:active { transform: translateY(3px); box-shadow: 0 1px 0 #d9dce3; }
+/* はじめの 位置を なぞで 決める(MichiKimeru.tsx) */
+.mx .mr-kime { display: grid; gap: 12px; }
+:root .mx .mr-kime .mx-btn { display: flex; justify-content: center; }
+.mx .mr-kimeru { max-width: 520px; margin: 16px auto 40px; }
+.mx .mr-kimeru .nz-choices { margin-top: 16px; }
+.mx .mr-kime-dots { display: inline-flex; gap: 4px; margin-left: 10px; vertical-align: middle; }
+.mx .mr-kime-dots i { width: 8px; height: 8px; border-radius: 50%; background: #dfe2e8; }
+.mx .mr-kime-dots i.on { background: var(--ac, #2f7cf6); }
+.mx .mr-kime-dots i.cur { background: var(--ac, #2f7cf6); opacity: 0.45; }
