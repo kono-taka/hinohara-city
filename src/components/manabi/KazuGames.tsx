@@ -71,6 +71,16 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
+  // 画面に 見えてから はじめる(単元の 1本道では まえの ばめんの うちに 描かれて いるので、のっぴーが さきに うごいて しまう)
+  const box = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || seen) return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setSeen(true); });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [seen]);
 
   const xy = (n: number) => {
     if (n === 0) return { x: 12 + cell / 2, y: top + rowH / 2 };
@@ -116,13 +126,13 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
 
   // のっぴーの ばんは じぶんで うごく(さいしょの 1回が あそびかたの みほん)
   useEffect(() => {
-    if (turn === "noppy" && phase === "roll" && !winner) {
+    if (seen && turn === "noppy" && phase === "roll" && !winner) {
       const t = window.setTimeout(() => roll("noppy"), demo ? 900 : 500);
       return () => clearTimeout(t);
     }
     // roll は 毎回 新しく なるので 入れない(のっぴーの ばんに 1回だけ うごく)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [turn, phase, winner]);
+  }, [seen, turn, phase, winner]);
 
   const pick = (n: number) => {
     if (phase !== "pick" || turn !== "me") return;
@@ -153,7 +163,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
   const showHint = phase === "pick" && turn === "me" && wrongs > 0;
 
   return (
-    <div className="mn-game kz-sugo">
+    <div className="mn-game kz-sugo" ref={box}>
       <div className="kz-head">
         <span className={`kz-who${turn === "noppy" ? " on" : ""}`}><Who name="noppy" size={40} /><span className="kz-dot np" aria-hidden="true" />のっぴー</span>
         <Dice n={die} rolling={rolling} />
