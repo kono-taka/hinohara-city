@@ -330,7 +330,7 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       for (let y = f.y + 50; y < f.y + f.h - 6; y += 34)
         for (let x = f.x + 30 + ((y / 34) % 2) * 22; x < f.x + f.w - 20; x += 44) {
           const it = Ls[(s0 + n) % Ls.length];
-          const ww = (46 + rnd(n * 5 + gi) * 14) * BIG * 0.8;
+          const ww = (30 + rnd(n * 5 + gi) * 50) * BIG * 0.8;
           if (it && x > 18 && x < W - 18 && free(boxOf(it[1], x, y, ww * 0.8))) {
             put(it, srcOf(area.key, it[0]), x, y, ww);
             n++;
@@ -403,7 +403,9 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       const kit = KITS[k % KITS.length];
       // なかまは 島の 内がわへ ひろげる(外へ はみ出て 落ちない ように)
       const flip = x0 < W / 2 ? 1 : -1;
-      const sc = (0.8 + rnd(k * 3 + 1) * 0.35) * BIG;
+      // 大きさは 3つの 段で ばらす(たか 12/20「サイズを いろいろに」): 小さい 物 35%・ふつう 45%・大きい 物 20%。決まった 値(くじに しない)
+      const t = rnd(k * 3 + 1);
+      const sc = (t < 0.35 ? 0.5 + t * 0.4 : t < 0.8 ? 0.8 + (t - 0.35) * 0.6 : 1.3 + (t - 0.8) * 1.5) * BIG;
       const c0 = pick(kit[0][0], k * 13 + gi, y0);
       const w0 = kit[0][1] * sc;
       if (!c0 || !free(boxOf(c0[1], x0, y0, w0), 20)) continue;
@@ -723,7 +725,7 @@ function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
           !d.pet &&
           !d.ugoki && (
             // eslint-disable-next-line @next/next/no-img-element -- 小さな 飾りを たくさん 置く。next/image の 包みは 位置計算の じゃま
-            <img key={j} className="mw-deco" src={d.src} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
+            <img key={j} className={`mw-deco ${d.w < 52 ? "far" : d.w > 96 ? "near" : ""}`} src={d.src} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
           ),
       )}
       {s.fusen && <Balloon b={s.fusen} top={Y(s.fusen.y)} />}
