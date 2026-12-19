@@ -3,6 +3,7 @@
 import { useSyncExternalStore, useState } from "react";
 import type { Nazo as N } from "@/lib/manabi/types";
 import NazoZu from "./NazoZu";
+import Figure from "./Figure";
 import { bun } from "./bun";
 
 /*
@@ -46,7 +47,7 @@ export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "t
     <section className="mx-sec mx-kids nz">
       <p className="nz-k">{mode === "toi" ? "なぞ" : "さいしょの なぞ"}</p>
       <div className="nz-card">
-        <NazoZu zu={nazo.zu} imi={nazo.imi} />
+        <NazoZu zu={nazo.zu} imi={nazo.imi} done={solved} />
         <p className="nz-q">{bun(nazo.line)}</p>
       </div>
       {mode === "toi" && <p className="nz-k sub">よそう</p>}
@@ -62,6 +63,7 @@ export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "t
       {solved && (
         <div className="nz-ans" aria-live="polite">
           <p className="nz-ans-t">{bun("なぞが とけた!")}</p>
+          {nazo.after && <div className="nz-after"><Figure fig={nazo.after} /></div>}
           {nazo.shiki && <p className="nz-shiki">{nazo.shiki}</p>}
           <p>{bun(nazo.kotae)}</p>
         </div>

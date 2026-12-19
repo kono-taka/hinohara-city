@@ -1,9 +1,10 @@
 import { bun } from "./bun";
 import type { NazoZu as Zu } from "@/lib/manabi/types";
 import Figure from "./Figure";
+import Flash from "./Flash";
 
 /** なぞの 絵。文で 説明しない ぶん、絵だけで「何が どう なったか」が わかるように かく(設計案 4.11) */
-export default function NazoZu({ zu, imi }: { zu: Zu; imi: string }) {
+export default function NazoZu({ zu, imi, done }: { zu: Zu; imi: string; /** こたえが 出たら ぱっと見の ふたを とる */ done?: boolean }) {
   if (zu.k === "sara") {
     const n = zu.n + 1;
     const gap = 64;
@@ -31,9 +32,16 @@ export default function NazoZu({ zu, imi }: { zu: Zu; imi: string }) {
   }
   if (zu.k === "fig") return (
     <div className="nz-fig" role="img" aria-label={imi}>
-      <Figure fig={zu.fig} />
+      <Flash on={!!zu.flash} done={done}><Figure fig={zu.fig} /></Flash>
       {zu.note && <p className="nz-note">{bun(zu.note)}</p>}
     </div>
   );
+  if (zu.k === "figs") return (
+    <div className="nz-fig" role="img" aria-label={imi}>
+      <div className="nz-figs">{zu.figs.map((f, i) => <Figure key={i} fig={f} />)}</div>
+      {zu.note && <p className="nz-note">{bun(zu.note)}</p>}
+    </div>
+  );
+  if (zu.k === "shiki") return <p className="nz-shiki-zu" role="img" aria-label={imi}>{zu.text}</p>;
   return null;
 }
