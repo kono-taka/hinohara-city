@@ -7,6 +7,8 @@ import { GRADE_COUNT } from "./kanji-grades";
  * 教科の ならびは 小学校学習指導要領(平成29年告示)第1章 第2の3(2)の 教科の 順。
  * まだ ない 教科は「じゅんびちゅう」として 出す(courses に 足すと 自動で ひらく)。
  */
+import { MICHI_GROUPS } from "./sitemap";
+
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6;
 export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6];
 
@@ -54,10 +56,10 @@ export function kanjiCount(g: Grade) {
 }
 
 /** 学年の カードに 出す 一言(ひらける もの) */
+/** 学年の ボタンの 1行。押した 先(学年の ページ)に ならぶ 教科の みちの 数と そろえる(12/19 子ども役レビュー「4きょうか なのに 5こ ある」) */
 export function gradeSummary(g: Grade): string {
-  const cs = gradeCourses(g);
-  if (cs.length >= 3) return `${cs.length}きょうか`;
-  return [...cs.map((c) => c.subjectKana), "かんじ"].join("・");
+  const n = MICHI_GROUPS.find((x) => x.key === "kyouka")!.items.filter((x) => x.grades.includes(g)).length;
+  return `${n}きょうか`;
 }
 
 export function isGrade(n: number): n is Grade {

@@ -81,3 +81,10 @@
 .mx .ob-next-n .bar { width: 64px; height: 8px; border-radius: 4px; background: var(--mx-edge, #d9d4c8); overflow: hidden; }
 .mx .ob-next-n .bar i { display: block; height: 100%; background: var(--mx-subj, #14b8a6); border-radius: 4px; }
 .mx .ob-next-h b { display: inline-flex; align-items: center; gap: 8px; color: var(--mx-ink); font-size: 18px; }
+
+/* みちカード・ものカード(MichiCards.tsx、設計書 6.1)。題の 下の 1行は 学年の はんい・数 */
+.mx .ob-mono small { font-size: 14px; line-height: 1.5; color: var(--mx-ink-2); font-weight: 700; }
+.mx .ob-group + .ob-group { margin-top: 24px; }
+.mx .ob-group-h { margin: 20px 0 0; font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
+/* 2れつで 1まいだけ あまった カードは まん中に(かけた ように 見せない) */
+@media (max-width: 719px) { .mx .ob-mono > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); } }

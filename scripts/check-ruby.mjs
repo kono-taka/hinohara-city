@@ -9,7 +9,7 @@
 // かくした 読み(習った 漢字。タップで 出る)も 出た ときの 位置で 見る。
 //
 // 使い方: npm run build && npx next start -p 3100 を別に立ててから
-//   node scripts/check-ruby.mjs [--base http://localhost:3100] [--width 390] [--only /manabi/nen] [--json out.json]
+//   node scripts/check-ruby.mjs [--base http://localhost:3100] [--width 390] [--only /manabi/nen] (末尾 $ で その ページだけ: --only "/manabi$") [--json out.json]
 import { chromium } from "playwright";
 import { writeFileSync } from "node:fs";
 
@@ -133,7 +133,7 @@ function inspect() {
 }
 
 const browser = await chromium.launch();
-const list = (await crawl("/manabi")).filter((p) => !ONLY || ONLY.some((o) => p.startsWith(o)));
+const list = (await crawl("/manabi")).filter((p) => !ONLY || ONLY.some((o) => (o.endsWith("$") ? p === o.slice(0, -1) : p.startsWith(o))));
 const results = [];
 let next = 0;
 async function worker() {

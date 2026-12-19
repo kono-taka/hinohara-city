@@ -8,6 +8,7 @@
 
 .mx .czc {
   position: relative;
+  isolation: isolate; /* 地図の 中の 重なり(1〜6)は この 中だけ(設計書 6.2) */
   height: calc(100svh - 64px);
   min-height: 520px;
   overflow: hidden;

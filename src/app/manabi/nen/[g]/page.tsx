@@ -1,19 +1,16 @@
-import { Resume, SubjBar } from "@/components/manabi/Marks";
+import { Resume } from "@/components/manabi/Marks";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
-import { roadFrom, roadOfCourse } from "@/lib/manabi/michi-road";
-import SubjFace from "@/components/manabi/SubjFace";
-import { bun, plain } from "@/components/manabi/bun";
+import { ROADS } from "@/lib/manabi/michi-road";
+import { MichiList } from "@/components/manabi/MichiCards";
+import { bun } from "@/components/manabi/bun";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
-import { courses } from "@/lib/manabi/courses";
-import { EIGO } from "@/lib/manabi/eigo";
-import { HASHIRA, startHere } from "@/lib/manabi/michi";
 import GradePicker from "@/components/manabi/GradePicker";
 import CardEntry, { CardNews } from "@/components/manabi/CardEntry";
 import { gradeAreas } from "@/lib/manabi/machi-areas";
-import { GRADES, SUBJECTS, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
+import { GRADES, gradeCourses, isGrade, kanjiCount, kanjiHref, type Grade } from "@/lib/manabi/grades";
 
 export const dynamicParams = false;
 
@@ -42,8 +39,6 @@ export default async function GradePage({ params }: { params: Params }) {
   const g: Grade = n;
   const open = gradeCourses(g);
   const cardIds = gradeAreas(g).flatMap((a) => a.ids);
-  // 3つの力は 学年で 区切らない。どの 学年からも 入れて、この 学年から 始めやすい 単元だけ 案内する
-  const extra = HASHIRA.map((h) => ({ h, c: courses.find((x) => x.slug === h.course), here: startHere(h, g) })).filter((x) => x.c);
   const wordsBlock = (
     <>
         <h2 className="mx-sec-title mx-reveal">もじと ことば</h2>
@@ -98,59 +93,9 @@ export default async function GradePage({ params }: { params: Params }) {
         <Resume under={[...open.map((c) => `/manabi/${c.slug}`), "/manabi/bamen"]} />
         {/* 「きょうの 1つ」は やめた(たか 12/17「あまり使われない」)。学んだ きろくが ある ときだけ「つづきから」 */}
         {open.length < 3 && wordsBlock}
-        <h2 className="mx-sec-title mx-reveal">{bun(gk("きょうか", g))}</h2>
-        <div className="mx-grid subjects">
-          {SUBJECTS[g].map((s, i) => {
-            const c = open.find((x) => x.key === s.key);
-            if (!c)
-              return (
-                <div key={s.key} className="mx-card mx-subject std soon mx-in" style={{ ["--i" as string]: i }}>
-                  <span className="icon"><span className="gr-mark" aria-hidden="true">{s.mark}</span></span>
-                  <span>
-                    <h3>{bun(gk(s.kana, g))}</h3>
-                    <span className="mx-chip" style={{ marginTop: 8 }}>じゅんびちゅう</span>
-                  </span>
-                </div>
-              );
-            return (
-              // 教科は 学年またぎの みちへ(その 学年の ところから。12/19 たか「全部の みちを 学年またぎに」)
-              <Link key={c.slug} href={roadOfCourse(c.slug) ? roadFrom(roadOfCourse(c.slug)!, c.slug) : `/manabi/${c.slug}`} className={`mx-card mx-subject std mx-s-${c.key} mx-in`} style={{ ["--i" as string]: i }}>
-                <SubjFace k={c.key} />
-                <span>
-                  <h3>{bun(gk(c.subjectKana, g))}</h3>
-                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{roadOfCourse(c.slug) ? bun(gk(`${g}ねんの ところから`, g)) : c.units.length ? bun(gk(`${c.units.length}たんげん`, g)) : "どうが"}</span>
-                  {c.units.length > 0 && <SubjBar ids={c.units.map((u) => `${c.slug}/${u.slug}`)} grade={g} />}
-                </span>
-                <span className="arrow" aria-hidden="true">→</span>
-              </Link>
-            );
-          })}
-        </div>
-
-        <>
-            <h2 className="mx-sec-title mx-reveal">{bun("いまを 生{い}きる 力{ちから}")}</h2>
-            <p className="mx-reveal" style={{ margin: "-4px 0 14px", color: "var(--mx-ink-2)" }}>{bun("学年{がくねん}で 分{わ}けて いないので、どこからでも 始{はじ}められるよ。")}</p>
-            <div className="mx-grid subjects">
-              {extra.map(({ h, c, here }, i) => (
-                <Link key={h.key} href={`/manabi/${c!.slug}`} className={`mx-card mx-subject std mx-s-${c!.key} mx-in`} style={{ ["--i" as string]: i }}>
-                  <SubjFace k={c!.key} />
-                  <span>
-                    <h3>{bun(c!.subjectKana)}</h3>
-                    <span className="mx-chip subj" style={{ marginTop: 8 }}>{here.length > 0 ? `${g}ねんから: ${here.map((x) => plain(x.title)).join("・")}` : "どこからでも はじめられる"}</span>
-                  </span>
-                  <span className="arrow" aria-hidden="true">→</span>
-                </Link>
-              ))}
-              <Link href="/manabi/eigo" className="mx-card mx-subject std mx-s-gaikoku mx-in" style={{ ["--i" as string]: extra.length }}>
-                <SubjFace k="gaikoku" />
-                <span>
-                  <h3>{bun("英語{えいご}で 話{はな}そう")}</h3>
-                  <span className="mx-chip subj" style={{ marginTop: 8 }}>{`${g}ねんから: ${EIGO.filter((x) => x.meyasu <= g).length}この ばめん`}</span>
-                </span>
-                <span className="arrow" aria-hidden="true">→</span>
-              </Link>
-            </div>
-        </>
+        {/* 学年は しぼりこみ。みちカードは トップと 同じ 部品で、その 学年の ところから はじまる(12/19 サイトマップ) */}
+        <h2 className="mx-sec-title mx-reveal">{bun(gk("まなびの みち", g))}</h2>
+        <MichiList grade={g} kara={Object.fromEntries(ROADS.flatMap((r) => { const c = r.courses.find((x) => x.endsWith(String(g))); return c ? [[r.key, c]] : []; }))} />
 
         <h2 className="mx-sec-title mx-reveal">れんしゅう ドリルと カード</h2>
         <div className="gr-words">

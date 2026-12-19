@@ -24,7 +24,7 @@
 .mx .up-line.lit { background: var(--mx-subj); }
 
 /* 丸 */
-.mx .up-node { position: relative; z-index: 1; transform: translateX(var(--off)); width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; background: #ece9e2; color: #8b867c; box-shadow: 0 6px 0 #d3cec4; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
+.mx .up-node { position: relative; z-index: var(--mx-z-content); transform: translateX(var(--off)); width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; background: #ece9e2; color: #8b867c; box-shadow: 0 6px 0 #d3cec4; transition: transform var(--mx-dur-2) var(--mx-ease-spring); }
 .mx .up-node:active { transform: translateX(var(--off)) translateY(4px); box-shadow: 0 2px 0 #d3cec4; }
 .mx .up-u.done .up-node { background: var(--mx-subj); color: #fff; box-shadow: 0 6px 0 var(--mx-subj-deep); }
 .mx .up-u.goal .up-node { width: 84px; height: 84px; font-size: 30px; background: var(--mx-subj); color: #fff; box-shadow: 0 6px 0 var(--mx-subj-deep), 0 0 0 8px var(--mx-subj-soft); animation: up-pulse 1.8s ease-in-out infinite; }
@@ -34,7 +34,7 @@
 @media (prefers-reduced-motion: reduce) { .mx .up-u.goal .up-node { animation: none; } }
 
 /* 名前の ふだ: 丸の よこに ならべ、しっぽで その 丸を さす(丸の 下に 置くと、つぎの 丸との あいだの 文に 見える) */
-.mx .up-tag { position: absolute; z-index: 1; top: 76px; transform: translateY(-50%); width: max-content; padding: 8px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--mx-line); color: var(--mx-ink-2); font-size: 16px; font-weight: 700; line-height: 1.45; text-decoration: none; display: grid; gap: 2px; }
+.mx .up-tag { position: absolute; z-index: var(--mx-z-content); top: 76px; transform: translateY(-50%); width: max-content; padding: 8px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--mx-line); color: var(--mx-ink-2); font-size: 16px; font-weight: 700; line-height: 1.45; text-decoration: none; display: grid; gap: 2px; }
 .mx .up-tag.r { left: calc(50% + var(--off) + 50px); max-width: calc(50% - var(--off) - 54px); justify-items: start; text-align: left; }
 .mx .up-tag.l { right: calc(50% - var(--off) + 50px); max-width: calc(50% + var(--off) - 54px); justify-items: start; text-align: left; }
 .mx .up-tag::before { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; background: inherit; border: inherit; border-width: 0 0 2px 2px; transform: translateY(-50%) rotate(45deg); }
@@ -45,7 +45,7 @@
 .mx .up-tag em { font-style: normal; font-size: 13px; line-height: 1; padding: 3px 8px; border-radius: 8px; background: var(--mx-subj); color: #fff; }
 
 /* つぎに やる 単元の カード(Speak の スタート) */
-.mx .up-card { position: relative; z-index: 1; margin-top: 16px; width: min(100%, 340px); box-sizing: border-box; padding: 16px 18px 18px; border-radius: var(--mx-r-l); background: var(--mx-subj); color: #fff; box-shadow: 0 6px 0 var(--mx-subj-deep); display: grid; gap: 6px; text-align: center; }
+.mx .up-card { position: relative; z-index: var(--mx-z-content); margin-top: 16px; width: min(100%, 340px); box-sizing: border-box; padding: 16px 18px 18px; border-radius: var(--mx-r-l); background: var(--mx-subj); color: #fff; box-shadow: 0 6px 0 var(--mx-subj-deep); display: grid; gap: 6px; text-align: center; }
 .mx .up-card::before { content: ""; position: absolute; top: -9px; left: calc(50% + var(--off) - 10px); width: 20px; height: 20px; background: var(--mx-subj); transform: rotate(45deg); border-radius: 4px; }
 .mx .up-card small { font-size: 14px; font-weight: 700; opacity: 0.95; }
 .mx .up-card .t { font-size: 20px; font-weight: 700; line-height: 1.45; }
@@ -71,7 +71,7 @@
 @media (prefers-reduced-motion: reduce) { .mx .up-u.goal .up-node.ph { animation: none; } }
 .mx .up-u.done .up-photo, .mx .up-u.goal .up-photo { filter: none; opacity: 1; }
 .mx .up-node.ph:active { transform: translateX(var(--off)) scale(0.96); box-shadow: 0 0 0 2px #e2ddd2, 0 3px 8px rgba(60, 50, 30, 0.16); }
-.mx .up-badge { position: absolute; z-index: 1; top: -6px; right: -8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mx-subj); color: #fff; box-shadow: 0 0 0 3px #fff; font-size: 15px; font-weight: 700; }
+.mx .up-badge { position: absolute; z-index: var(--mx-z-content); top: -6px; right: -8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mx-subj); color: #fff; box-shadow: 0 0 0 3px #fff; font-size: 15px; font-weight: 700; }
 .mx .up-badge.no { background: #fff; color: #8b867c; box-shadow: 0 0 0 2px #d3cec4; }
 .mx .up-node.ph:active { box-shadow: 0 0 0 4px #fff, 0 2px 0 4px #d3cec4; }
 
