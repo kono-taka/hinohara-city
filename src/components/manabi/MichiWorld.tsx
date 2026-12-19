@@ -872,14 +872,14 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
             o.h > 0 ? (
               <div key={o.n} className={`mw-obi${o.mada ? " mada" : ""}`} style={{ top: o.y, height: o.h }}>
                 <ul>
-                  {o.mada && <li className="mada-t">ここから まだ さき</li>}
+                  {o.mada && <li className="mada-t">ここからは まだ さきの ところ</li>}
                   <li>
                     <span>{nameOf(o, 16)}</span>
                   </li>
                 </ul>
                 {/* 飛び級(Duolingo の「ここに 飛び級する?」、たか 12/19): いちばん 手前の グレーの エリアだけ。たしかめの 問題は tobikyu ページ */}
                 {o.tobi && o.head && (
-                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>ここから はじめる</a>
+                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>もう わかる 人は、ためして ここへ</a>
                 )}
               </div>
             ) : null,
@@ -945,10 +945,13 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
   const o = obis[see];
   return (
     <>
-      <div className={`mw-bar${o.mada ? " mada" : ""}`}>
-        <span className="t">{nameOf(o, 12)}</span>
+      <div className="mw-bar">
+        <span className="t">
+          {o.mada && <em>まだ さき</em>}
+          {nameOf(o, o.mada ? 8 : 12)}
+        </span>
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /><circle cx="3.2" cy="4.5" r="1.5" fill="currentColor" /><circle cx="3.2" cy="9" r="1.5" fill="currentColor" /><circle cx="3.2" cy="13.5" r="1.5" fill="currentColor" /></svg>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4.5C7.5 3.3 5 3 2.5 3.4v10.4C5 13.4 7.5 13.7 9 15c1.5-1.3 4-1.6 6.5-1.2V3.4C13 3 10.5 3.3 9 4.5zM9 4.5V15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
           もくじ
         </button>
       </div>
@@ -966,9 +969,12 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
                 <li key={q.n}>
                   <button type="button" className={`mw-ar${q.here ? " here" : ""}${q.mada ? " mada" : ""}`} onClick={() => go(q)}>
                     <span className="t">
-                      {q.here ? <em>いま すすんで いる</em> : q.mada ? <em className="m">まだ さき</em> : null}
+                      <span className="tags">
+                        {q.here ? <em>つぎに やる ところ</em> : q.mada ? <em className="m">まだ さき</em> : null}
+                        {q.n === o.n && <em className="see">いま 見て いる</em>}
+                      </span>
                       {nameOf(q, 16)}
-                      <span className="s">{q.all}つの うち {q.done}つ できた</span>
+                      <span className="s">{q.done ? `${q.all}つの うち ${q.done}つ できた` : `ぜんぶで ${q.all}つ`}</span>
                     </span>
                   </button>
                 </li>
