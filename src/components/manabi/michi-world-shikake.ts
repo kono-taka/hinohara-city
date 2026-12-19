@@ -88,3 +88,53 @@ export const STORIES: Record<string, Story> = {
 
 /** 風船の 色(原色に しない) */
 export const FUSEN = "#e98a7a";
+
+/**
+ * 驚きと 発見(2026-12-19 たか「『驚き』や『発見』も 欲しい」。設計メモ 9)
+ * 予想と ちがう 物を 見ると、子どもは それを よく しらべ、よく おぼえる(Stahl & Feigenson 2015, Science)。
+ * よく 見た 子だけが 気づく かくしは「声の ない 会話」。押しても 先へ 進まず、何も もらえない(集める 物に しない)。
+ */
+/** まぎれこみ: その エリアに いる はずの ない 物 [どの エリアの 小物か, 番号, はば] */
+export const MAGIRE: Record<string, readonly [area: string, id: string, w: number]> = {
+  mori: ["sekai", "3-06", 44], // 森に パンダ
+  tanbo: ["uchu", "3-11", 56], // たんぼの 上に UFO(ミステリーサークル つき)
+  yama: ["mizuumi", "1-03", 62], // 山の 上に ボート
+  mizuumi: ["kyouryuu", "3-06", 50], // 湖に 首の 長い 何か
+  machi: ["kyouryuu", "3-09", 46], // まちに 恐竜の 子
+  yukiyama: ["sabaku", "3-05", 56], // 雪山に らくだ
+  hoshi: ["harappa", "3-07", 42], // 星の 丘で 羊を かぞえる
+  oshiro: ["mirai", "3-05", 44], // お城に ロボット
+  doukutsu: ["mizuumi", "1-06", 70], // 洞くつに 灯台
+  mukashi: ["denshi", "1-09", 50], // 縄文の むらに パソコン
+  edo: ["sekai", "1-12", 70], // 江戸の 町に 2階建て バス
+  kyouryuu: ["machi", "1-06", 66], // 恐竜の 島に バス停
+  sabaku: ["yukiyama", "3-07", 44], // さばくに ペンギン
+  umisoko: ["machi", "1-04", 40], // 海の 底に ポスト(本当に ある 町も ある)
+  uchu: ["edo", "3-04", 44], // 宇宙に だるま
+  sekai: ["edo", "3-03", 40], // 世界の 町に まねきねこ
+  iseki: ["mirai", "3-06", 44], // 遺跡に ロボット犬
+  jungle: ["yukiyama", "1-03", 66], // ジャングルに かまくら
+  minato: ["hoshi", "3-11", 66], // 港の 空に くじら
+  ichiba: ["uchu", "3-05", 44], // 市場で 買い物を する 宇宙人
+  mirai: ["mukashi", "3-02", 42], // 未来の 町に 土偶
+  denshi: ["harappa", "3-10", 40], // 電子の 世界に かたつむり
+};
+
+/** 押すと 意外な 動きを する 物(エリア/番号 → 動き)。どうぶつ・めずらしい 物の ほかに、ふつうの 物も 少し だけ */
+export type Ugoki = "lift" | "puff" | "yure";
+export const UGOKU: Record<string, Ugoki> = {
+  "uchu/1-01": "lift", // ロケットが 少し 飛ぶ
+  "kyouryuu/1-03": "puff", // 火山が けむりを ふく
+  "kyouryuu/1-12": "puff", // 間欠泉
+  "yama/2-09": "puff", // 温泉の ゆげ
+  "yukiyama/1-07": "puff", // 山小屋の えんとつ
+  "harappa/1-01": "yure", // 木が ゆれる
+  "harappa/2-08": "yure",
+  "mori/1-01": "yure",
+  "mori/1-12": "yure",
+  "machi/2-01": "lift", // 汽車が ぽっと はねる
+  "minato/1-03": "yure", // 船が ゆれる
+  "mizuumi/1-03": "yure",
+  "jungle/1-01": "yure",
+  "sabaku/1-11": "yure",
+};

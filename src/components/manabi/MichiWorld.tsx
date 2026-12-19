@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type Rea
 import "./michi-world.css";
 import { CHIKEI, type Zone } from "./michi-world-chikei";
 import { AREAS, routeOf, type Area, type Item, type Sozai } from "./michi-world-sozai";
-import { FUSEN, GATES, STORIES, type Shirushi } from "./michi-world-shikake";
+import { FUSEN, GATES, MAGIRE, STORIES, UGOKU, type Shirushi, type Ugoki } from "./michi-world-shikake";
 
 /*
  * みちの ワールドマップ(2026-12-19 たか「スーファミの ワールドマップを 現代風に」。設計メモ: https://claude.ai/artifact/KtEQBUTRaLmjva5PvQ84gK)
@@ -52,7 +52,8 @@ const hit = (a: Box, b: Box) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b
 /** 小物の 場所(足もとの 中心 x,y と はば)→ ぶつかりを 見る 箱(影と 上の はしは 少し 重なって よい) */
 const boxOf = (asp: number, x: number, y: number, w: number): Box => ({ l: x - w * 0.42, r: x + w * 0.42, t: y - w * asp * 0.8, b: y + 4 });
 
-type Deco = { x: number; y: number; w: number; src: string; asp: number; foot: number; pet?: "rare" | "chara" };
+/** pet: 押すと はねる どうぶつ・めずらしい 物。peek: 物の かげから 半分だけ 顔を 出す(-1 左 / 1 右)。ugoki: 押すと 意外な 動き */
+type Deco = { x: number; y: number; w: number; src: string; asp: number; foot: number; pet?: "rare" | "chara"; peek?: -1 | 1; ugoki?: Ugoki };
 type Sign = { x: number; y: number; name: string };
 /** エリアの 境目の 見せ方(2026-12-19 たか「切り替わりは いろんな パターン」): なだらかに かわる・川・段(崖と 階段)・波うつ へり・石がき(門) */
 type Edge = { k: "blend" | "river" | "cliff" | "wave" | "wall"; x: number; seed: number };
@@ -62,9 +63,10 @@ type Feat = { k: "river"; y: number; x: number; seed: number } | { k: "patch"; x
 type Fx = { k: Shirushi; x: number; gx: number; gy: number; seed: number };
 /** 風船(はじめは くいに むすんで ある。あとの エリアでは ふわふわ) */
 type Fusen = { x: number; y: number; tied: boolean };
-type Sec = { y0: number; y1: number; fog: 0 | 1 | 2; tex: string; deco: Deco[]; sign?: Sign; edge?: Edge; feats: Feat[]; fx?: Fx; fusen?: Fusen; area?: string };
+type Sec = { y0: number; y1: number; fog: 0 | 1 | 2; tex: string; deco: Deco[]; sign?: Sign; edge?: Edge; feats: Feat[]; fx?: Fx; fusen?: Fusen; area?: string; nazo?: Pt & { r: number } };
 type Pt = { x: number; y: number };
-type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number };
+/** toki: 時間。夕方から 夜に ひらくと 地図が 暗い(2回目に ひらいた ときの 驚きに)。冬の 雪は 水たまり・よごれに 見えたので やめた(子ども役レビュー) */
+type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number; toki: { yoru: boolean } };
 
 const KEY = "mw-noppy";
 const EDGES: Edge["k"][] = ["river", "blend", "cliff", "wave", "wall"];
@@ -293,6 +295,25 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
           break;
         }
     }
+    // まぎれこみ(エリアに 1つ、いる はずの ない 物)。たんぼの UFO は 下に ミステリーサークル
+    let nazo: (Pt & { r: number }) | undefined;
+    const mg = ia === 0 ? MAGIRE[area.key] : undefined;
+    const mz = mg && AREAS.find((a) => a.key === mg[0]);
+    const mzz = mg && mz && [...mz.items, ...mz.rare, ...mz.chara].find((z) => z[0] === mg[1]);
+    if (mg && mzz) {
+      const w = mg[2] * BIG;
+      const ufo = mg[0] === "uchu" && mg[1] === "3-11";
+      // 道の 近く(目に 入る 所)から さがす
+      const near = [...cand].sort((p, q) => Math.abs(Math.abs(p[1] - W / 2) - 120) - Math.abs(Math.abs(q[1] - W / 2) - 120) + (p[2] - q[2]) * 0.002);
+      const at = near.find(([, x, y]) => free(ufo ? { l: x - 60, r: x + 60, t: y - w * mzz[1] - 40, b: y + 30 } : boxOf(mzz[1], x, y, w), 14));
+      if (at) {
+        if (ufo) {
+          nazo = { x: at[1], y: at[2] + 6, r: 54 };
+          obs.push({ l: at[1] - 60, r: at[1] + 60, t: at[2] - 30, b: at[2] + 36 });
+          put(mzz, srcOf(mg[0], mzz[0]), at[1], at[2] - 40, w);
+        } else put(mzz, srcOf(mg[0], mzz[0]), at[1], at[2], w);
+      }
+    }
     // 風船(はじめの はらっぱで にげて、どの エリアにも どこかに いる)
     let fusen: Fusen | undefined;
     if (ia === 0) {
@@ -340,18 +361,41 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
       k++;
       placed++;
     }
+    // かくれんぼ: 島に 1ぴき、大きな 物の かげから 半分だけ 顔を 出す(押すと とび出す)
+    const hide = area.chara[(ia * 2 + 2) % area.chara.length];
+    if (hide) {
+      const aw = 34 * BIG;
+      search: for (const L of deco.filter((d) => !d.pet && d.w >= 60 && d.src !== markSrc))
+        for (const sd of [1, -1] as const) {
+          const cx = L.x + sd * (L.w * 0.3 + aw * 0.05);
+          const y = L.y - L.w * L.asp * 0.15;
+          const vis = { l: sd > 0 ? cx : cx - aw / 2, r: sd > 0 ? cx + aw / 2 : cx, t: y - aw * hide[1], b: y };
+          const lb = boxOf(L.asp, L.x, L.y, L.w);
+          if (!inside(vis) || obs.some((o) => !(o.l === lb.l && o.t === lb.t) && hit(o, vis))) continue;
+          deco.push({ x: cx, y, w: aw, src: srcOf(area.key, hide[0]), asp: hide[1], foot: hide[2], pet: "chara", peek: sd });
+          obs.push(vis);
+          break search;
+        }
+    }
+    // 押すと 意外な 動きを する 物
+    for (const d of deco) {
+      const m = /\/area\/(\w+)\/([\d-]+)\.webp$/.exec(d.src);
+      if (!d.pet && m) d.ugoki = UGOKU[`${m[1]}/${m[2]}`];
+    }
     // 奥(上)から 手前(下)へ 重ねる
     deco.sort((p, q) => p.y - q.y);
     // 丘・ちがう 地面は 奥に、川・池は その 上に
     const ord = (f: Feat) => (f.k === "patch" ? 0 : f.k === "river" ? 2 : 1);
     feats.sort((p, q) => ord(p) - ord(q));
-    secs.push({ y0: bnd[gi], y1: bnd[gi + 1] ?? root.scrollHeight, fog: goalIsl < 0 || gi <= goalIsl ? 0 : gi === goalIsl + 1 ? 1 : 2, tex: area.tex, deco, sign, edge, feats, fx, fusen, area: ia === 0 ? area.key : undefined });
+    secs.push({ y0: bnd[gi], y1: bnd[gi + 1] ?? root.scrollHeight, fog: goalIsl < 0 || gi <= goalIsl ? 0 : gi === goalIsl + 1 ? 1 : 2, tex: area.tex, deco, sign, edge, feats, fx, fusen, area: ia === 0 ? area.key : undefined, nazo });
   });
   const g = rows.find((r) => r.goal);
   const goalAt = g ? rows.indexOf(g) : -1;
   // のっぴーは いまの 丸の 外がわ(ふだの 反対)に 立つ
   const noppy = g ? { x: g.cx < W / 2 ? Math.max(30, g.nl - 22) : Math.min(W - 30, g.nr + 22), y: g.cy + 6 } : undefined;
-  return { w: W, h: root.scrollHeight, secs, noppy, goalAt };
+  const d = new Date();
+  const toki = { yoru: d.getHours() >= 18 || d.getHours() < 5 };
+  return { w: W, h: root.scrollHeight, secs, noppy, goalAt, toki };
 }
 
 const TEX = [...new Set(["iwa", "koke", ...AREAS.flatMap((a) => [a.tex, ACCENT[a.tex] ?? "tsuchi"])])];
@@ -625,11 +669,20 @@ function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
             </g>
           );
         })}
+        {s.nazo && (
+          // ミステリーサークル(稲を たおした あと)
+          <g fill="none" stroke="rgba(120, 100, 40, 0.35)">
+            {[1, 0.66, 0.33].map((k) => (
+              <ellipse key={k} cx={s.nazo!.x} cy={Y(s.nazo!.y)} rx={s.nazo!.r * k} ry={s.nazo!.r * k * 0.5} strokeWidth={5 * k + 2} />
+            ))}
+          </g>
+        )}
         {s.fx && <Shirushi f={{ ...s.fx, gy: Y(s.fx.gy) }} w={w} up={up} tex={s.tex} />}
       </svg>
       {s.deco.map(
         (d, j) =>
-          !d.pet && (
+          !d.pet &&
+          !d.ugoki && (
             // eslint-disable-next-line @next/next/no-img-element -- 小さな 飾りを たくさん 置く。next/image の 包みは 位置計算の じゃま
             <img key={j} className="mw-deco" src={d.src} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
           ),
@@ -732,6 +785,7 @@ export default function MichiWorld({ road, children }: { road: string; children:
               </linearGradient>
             </defs>
           </svg>
+          {map.toki.yoru && <span className="mw-yoru" />}
           {map.secs.map((s, i) => (
             <Section key={i} s={s} w={map.w} i={i} />
           ))}
@@ -746,8 +800,15 @@ export default function MichiWorld({ road, children }: { road: string; children:
           {map.secs.flatMap((s, i) =>
             s.deco.map(
               (d, j) =>
-                d.pet && (
-                  <button key={`${i}-${j}`} type="button" tabIndex={-1} className={`mw-pet ${d.pet} fog${s.fog}`} onClick={hop} style={{ left: d.x - d.w / 2, top: d.y - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }}>
+                (d.pet || d.ugoki) && (
+                  <button
+                    key={`${i}-${j}`}
+                    type="button"
+                    tabIndex={-1}
+                    className={`mw-pet ${d.pet ?? `ugoki ${d.ugoki}`}${d.peek ? ` peek ${d.peek > 0 ? "r" : "l"}` : ""} fog${s.fog}`}
+                    onClick={hop}
+                    style={{ left: d.x - d.w / 2, top: d.y - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp, animationDelay: d.peek ? `${(i % 5) * 1.3}s` : undefined }}
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element -- 小さな 飾り */}
                     <img src={d.src} alt="" loading="lazy" decoding="async" />
                   </button>
