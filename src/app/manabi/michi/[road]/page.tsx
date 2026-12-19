@@ -68,7 +68,6 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       <section className="mx-hero">
         <div className="mx-wrap">
           <h1 className="mx-in">{bun(r.name)}</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun("なぞを といて すすむ、1本{ぽん}の みち。")}</p>
         </div>
       </section>
       <div className="mx-wrap">
