@@ -10,6 +10,7 @@ import BeatGame from "./BeatGame";
 import Coach from "./Coach";
 import { Sugoroku, Tsumiki } from "./KazuGames";
 import { Bus, Juu, Patto } from "./KazuGames2";
+import { Nagasa, Katachi, Tokei } from "./KazuGames3";
 
 /*
  * あそんで まなぶ(ミニゲーム)。
@@ -220,6 +221,9 @@ export default function GameBox({ game }: { game: Game }) {
     case "bus": return <Bus mode={game.mode} />;
     case "juu": return <Juu />;
     case "patto": return <Patto max={game.max} />;
+    case "nagasa": return <Nagasa />;
+    case "katachi": return <Katachi />;
+    case "tokei": return <Tokei minutes={game.minutes} />;
     case "clock": return <ClockGame minutes={game.minutes} />;
     case "shop": return <Shop max={game.max} />;
     case "order": return <Order rounds={game.rounds} />;

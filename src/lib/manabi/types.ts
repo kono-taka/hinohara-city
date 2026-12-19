@@ -293,6 +293,12 @@ export type Game =
   | { kind: "juu" }
   /** ぱっと カード(1年。10の たばと ばらを ぱっと 見て いくつ) */
   | { kind: "patto"; max: 20 | 100 }
+  /** ながさ くらべ(1年。はしを そろえて いちばん ながい テープ) */
+  | { kind: "nagasa" }
+  /** かたち パズル(1年。さんかくの いろいたで かげを うめる) */
+  | { kind: "katachi" }
+  /** とけい あわせ(1年。ながい はりを まわすと みじかい はりも すすむ) */
+  | { kind: "tokei"; minutes: boolean }
   | { kind: "clock"; minutes: boolean }
   | { kind: "shop"; max: number }
   /** じゅんばんに ならべる(もじで ことばを つくる・そだつ じゅんばん など) */

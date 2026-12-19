@@ -989,3 +989,12 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 .kz-patto-card.shut svg { visibility: hidden; }
 .kz-again { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 10px 18px; border-radius: 22px; border: 2px solid #1e2246; background: #eef0ff; font: inherit; font-weight: 800; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .kz-in, .kz-out { animation: none; } }
+.kz-tape { transition: transform 0.7s var(--mx-ease-spring); }
+.kz-slot { transition: fill var(--mx-dur-2); }
+.kz-slot.on { animation: mx-pop var(--mx-dur-3) var(--mx-ease-spring); transform-box: fill-box; transform-origin: center; }
+.kz-slot.miss { animation: kz-shake 0.4s; fill: #ffd9d6; transform-box: fill-box; }
+.kz-piece-btn.sel { background: #fff2b3; transform: translateY(-3px); }
+.kz-goal { text-align: center; font-size: 30px; font-weight: 900; margin: 0 0 8px; }
+.kz-tokei svg { display: block; margin: 0 auto; cursor: grab; }
+.kz-grip { animation: mx-hint 1.4s var(--mx-ease-inout) infinite; }
+@media (prefers-reduced-motion: reduce) { .kz-tape { transition: none; } }

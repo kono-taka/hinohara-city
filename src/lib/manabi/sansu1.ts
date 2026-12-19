@@ -731,6 +731,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     kurashi: "おさらの おかしを 食{た}べたら のこりは いくつ? 家{いえ}で さがして みよう。",
   },
   nagasa: {
+    game: { title: "ながさ くらべ", game: { kind: "nagasa" } },
     think: ["手{て}で はかると、人{ひと}に よって 数{かず}が ちがうのは どうしてかな?", "みんなが おなじ もの(ますや えんぴつ)で はかると、どんな いい ことが ある?"],
     kurashi: "おうちの 人{ひと}と、てのひらで つくえを はかって くらべて みよう。数{かず}は おなじ かな?",
   },
@@ -744,7 +745,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   },
   "tokei-1": {
     think: ["とけいが なかったら、みんなは どうやって 集{あつ}まれば いいかな?"],
-    game: { title: "とけいを あわせよう", game: { kind: "clock", minutes: false } },
+    game: { title: "とけい あわせ", game: { kind: "tokei", minutes: false } },
   },
   "mittsu-no-kazu": {
     game: { title: "のっぴー バス", game: { kind: "bus", mode: "mix" } },
@@ -776,7 +777,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   },
   "tokei-2": {
     think: ["バスが 7じ10ぷんに くるよ。7じに バスていに いったら どう なるかな。なんぷんまで よめると、どんな とき べんりかな。"],
-    game: { title: "とけいを あわせよう(なんぷん)", game: { kind: "clock", minutes: true } },
+    game: { title: "とけい あわせ(なんぷん)", game: { kind: "tokei", minutes: true } },
     kurashi: "学校{がっこう}の じかんわりを 見{み}て、何{なん}じ なんぷんに 何{なに}が あるか 調{しら}べよう。",
   },
   "zu-de-kangaeru": {
@@ -784,6 +785,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     kurashi: "給食{きゅうしょく}を とりに ならぶ とき、自分{じぶん}が なんばんめか、後{うし}ろに なん人{にん} いるか 数{かぞ}えて みよう。",
   },
   "katachi-zukuri": {
+    game: { title: "かたち パズル", game: { kind: "katachi" } },
     think: ["同{おな}じ 4まいで、ほかに どんな 形{かたち}が 作{つく}れるかな?", "町{まち}の もようや タイルの 中{なか}に、さんかくや しかくを さがして みよう。"],
   },
   matome: {
