@@ -642,8 +642,8 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
       {
         title: "へって、ふえる",
         body: [
-          { t: "say", who: "harasensei", text: "バスに 6にん。2にん おりて、3にん のったよ。お話{はなし}の じゅんに、前{まえ}から けいさんしよう。" },
-          { t: "fig", fig: { k: "take", n: 6, minus: 2 }, caption: "2にん おりた: 6 - 2 = 4" },
+          { t: "say", who: "harasensei", text: "バスに 6にん。ふたり おりて、3にん のったよ。お話{はなし}の じゅんに、前{まえ}から けいさんしよう。" },
+          { t: "fig", fig: { k: "take", n: 6, minus: 2 }, caption: "ふたり おりた: 6 - 2 = 4" },
           { t: "fig", fig: { k: "groups", parts: [4, 3] }, caption: "3にん のった: 4 + 3 = 7" },
         ],
         check: q("5 - 1 + 3 =", 7, { fig: { k: "groups", parts: [5] }, hint: "5 - 1 の こたえに、ふえた 3を たそう。" }),

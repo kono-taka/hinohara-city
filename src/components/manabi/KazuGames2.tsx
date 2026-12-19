@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Burst from "./Burst";
-import { Goal, Score } from "./KazuParts";
+import { Goal, nin, Score } from "./KazuParts";
 
 /*
  * かずで あそぼう(1年さんすうの ミニゲーム) その2。きまりは KazuGames.tsx と おなじ:
@@ -151,11 +151,11 @@ export function Bus({ mode }: { mode: "tasu" | "hiku" | "mix" }) {
 
       <div className="kz-act">
         {step === "show" ? (
-          <p className="kz-say">バスに {q.start}にん</p>
+          <p className="kz-say">バスに {nin(q.start)}</p>
         ) : step === "shut" ? (
           <p className="kz-say">ドアが しまって、なかが 見えなく なったよ</p>
         ) : typeof step === "number" ? (
-          <p className="kz-say">{move > 0 ? `${move}にん のるよ` : `${-move}にん おりるよ`}</p>
+          <p className="kz-say">{move > 0 ? `${nin(move)} のるよ` : `${nin(-move)} おりるよ`}</p>
         ) : step === "ask" ? (
           <>
             <p className="kz-say">いま なんにん?</p>
@@ -165,11 +165,11 @@ export function Bus({ mode }: { mode: "tasu" | "hiku" | "mix" }) {
               ))}
             </div>
             <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={() => run(q, true)}>もういっかい 見る</button></div>
-            {miss !== null && <p className="kz-hint">ちがうよ。はじめは {q.start}にん。{q.moves.map((m) => (m > 0 ? `${m}にん のった` : `${-m}にん おりた`)).join("、")}ね</p>}
+            {miss !== null && <p className="kz-hint">ちがうよ。はじめは {nin(q.start)}。{q.moves.map((m) => (m > 0 ? `${nin(m)} のった` : `${-m}にん おりた`)).join("、")}ね</p>}
           </>
         ) : (
           <div>
-            <div className="mn-res ok"><Burst />{total}にん! {q.start}{q.moves.map((m) => (m > 0 ? ` + ${m}` : ` - ${-m}`)).join("")} = {total}</div>
+            <div className="mn-res ok"><Burst />{nin(total)}! {q.start}{q.moves.map((m) => (m > 0 ? ` + ${m}` : ` - ${-m}`)).join("")} = {total}</div>
             {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎの バス</button></div>}
           </div>
         )}
@@ -354,7 +354,7 @@ export function Patto({ max }: { max: 20 | 100 }) {
         ) : (
           <div>
             <div className="mn-res ok"><Burst />{n}! 10が {Math.floor(n / 10)}つと {n % 10}</div>
-            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎ</button></div>}
+            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>もう 1かい</button></div>}
           </div>
         )}
         <Score n={done} />

@@ -216,7 +216,7 @@ const units: Unit[] = [
     no: 5,
     title: "のこりは いくつ ちがいは いくつ",
     toi: "のこりは、どう やって もとめる?",
-    nazo: { zu: { k: "fig", fig: { k: "groups", parts: [5, 3], icons: ["boy", "isu"] } }, imi: "こども 5人と いす 3こ。ならんで いない。1つずつ くみに すると 2人 あまる", line: "すわれない 子{こ}は なんにん?", choices: ["2", "3", "8", "わからない"], seikai: "2", shiki: "5 − 3 = 2", after: { k: "match", top: 5, bottom: 3, topIcons: ["boy"], bottomIcons: ["isu"] }, kotae: "1つずつ くみに すると、すわれない 子{こ}が 2にん。これが ちがい" },
+    nazo: { zu: { k: "fig", fig: { k: "groups", parts: [5, 3], icons: ["boy", "isu"] } }, imi: "こども 5人と いす 3こ。ならんで いない。1つずつ くみに すると 2人 あまる", line: "すわれない 子{こ}は なんにん?", choices: ["2", "3", "8", "わからない"], seikai: "2", shiki: "5 − 3 = 2", after: { k: "match", top: 5, bottom: 3, topIcons: ["boy"], bottomIcons: ["isu"] }, kotae: "1つずつ くみに すると、すわれない 子{こ}が ふたり。これが ちがい" },
     term: 1,
     hours: 10,
     cs: ["A2a", "A2b", "A2c", "A1a", "A2t"],
@@ -380,14 +380,14 @@ const units: Unit[] = [
     aim: "ふえる・へるが続く場面を、3つの数の1つの式に表し、左から順に計算する。",
     intro: [
       { t: "say", who: "harasensei", text: "こうえんに 5人{にん} います。3人{にん} きて、2人{ふたり} かえりました。いま、こうえんには 何人{なんにん} いるかな。" },
-      { t: "say", who: "harasensei", text: "バスの ときも 同{おな}じ。バスに 3にん のって います。つぎの バスていで 4にん のりました。その つぎの バスていで 2にん のりました。ぜんぶで なんにんに なったかな。" },
+      { t: "say", who: "harasensei", text: "バスの ときも 同{おな}じ。バスに 3にん のって います。つぎの バスていで 4にん のりました。その つぎの バスていで ふたり のりました。ぜんぶで なんにんに なったかな。" },
       { t: "fig", fig: { k: "groups", parts: [3, 4, 2], icons: ["boy", "girl", "boy"] } },
     ],
     learn: [
       { t: "p", text: "はじめの こうえんの もんだい。5人{にん}に 3人{にん} きて、2人{ふたり} かえったよ。" },
       { t: "eq", text: "5 + 3 - 2 = 6" },
       { t: "p", text: "5 + 3 = 8、8 - 2 = 6。こうえんには 6人{にん}。" },
-      { t: "p", text: "バスの もんだい。3にん、4にん、2にんと のったよ。" },
+      { t: "p", text: "バスの もんだい。3にん、4にん、ふたりと のったよ。" },
       { t: "eq", text: "3 + 4 + 2 = 9" },
       { t: "key", text: "前{まえ}から じゅんに けいさんする。3 + 4 = 7、7 + 2 = 9。バスには 9にん。" },
       { t: "eq", text: "8 - 3 - 2 = 3" },
@@ -713,6 +713,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     think: ["数{かず}が ない 昔{むかし}の 人{ひと}は、ひつじの 数{かず}を どうやって 調{しら}べたと 思{おも}う?", "「同{おな}じ 数{かず}」って、どういう こと だろう。"],
   },
   nanbanme: {
+    game: { title: "ならぶ ともだち", game: { kind: "narabu" } },
     think: ["れつの「まえ」は、どっちを むいて いるかで かわるね。どうしてかな?", "順番{じゅんばん}を 決{き}めると、どんな ときに べんり?"],
     kurashi: "おみせや バスていで、なんばんめに ならんで いるか 数{かぞ}えて みよう。",
   },
@@ -736,6 +737,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     kurashi: "おうちの 人{ひと}と、てのひらで つくえを はかって くらべて みよう。数{かず}は おなじ かな?",
   },
   seiri: {
+    game: { title: "なかま わけ", game: { kind: "wake" } },
     think: ["ならべかたを かえると、わかりやすさは どう かわる?", "調{しら}べた ことを 伝{つた}える とき、えの ぐらふの いい ところは どこ?"],
   },
   "kazu-20": {
@@ -753,6 +755,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     kurashi: "バスや 電車{でんしゃ}で、のる 人{ひと}と おりる 人{ひと}を 数{かぞ}えて みよう。",
   },
   kasa: {
+    game: { title: "みず くらべ", game: { kind: "mizu" } },
     think: ["形{かたち}が ちがう いれものは、どうしたら 比{くら}べられる? ほかの やりかたも 考{かんが}えて みよう。"],
     kurashi: "おふろや りょうりで、コップ なんばいぶんか はかって みよう。",
   },
@@ -761,6 +764,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     game: { title: "10 そろえ", game: { kind: "juu" } },
   },
   "katachi-asobi": {
+    game: { title: "つんで タワー", game: { kind: "tower" } },
     think: ["ボールの 形{かたち}の 家{いえ}が ない のは どうしてかな。ころがる、つめない を 思{おも}い出{だ}して みよう。", "町{まち}の 中{なか}で、はこの 形{かたち}や つつの 形{かたち}を さがして みよう。"],
   },
   "hikizan-2": {
@@ -768,6 +772,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     game: { title: "10 そろえ", game: { kind: "juu" } },
   },
   hirosa: {
+    game: { title: "ひろさ くらべ", game: { kind: "hirosa" } },
     think: ["形{かたち}が ちがっても、ひろさが 同{おな}じ ことは ある?"],
     kurashi: "へやの たたみや ゆかの タイルの 数{かず}で、ひろさを 比{くら}べて みよう。",
   },
@@ -781,6 +786,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     kurashi: "学校{がっこう}の じかんわりを 見{み}て、何{なん}じ なんぷんに 何{なに}が あるか 調{しら}べよう。",
   },
   "zu-de-kangaeru": {
+    game: { title: "ならんで なんにん", game: { kind: "narande" } },
     think: ["ずに 書{か}くと わかりやすく なるのは どうしてかな?", "同{おな}じ もんだいを、ちがう ずで 書{か}いた 友{とも}だちは いるかな?"],
     kurashi: "給食{きゅうしょく}を とりに ならぶ とき、自分{じぶん}が なんばんめか、後{うし}ろに なん人{にん} いるか 数{かぞ}えて みよう。",
   },

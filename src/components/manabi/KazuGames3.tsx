@@ -86,7 +86,7 @@ export function Nagasa() {
         {state === "ok" ? (
           <div>
             <div className="mn-res ok"><Burst />いちばん ながい!</div>
-            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎ</button></div>}
+            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>もう 1かい</button></div>}
           </div>
         ) : state === "ng" ? (
           <div>
