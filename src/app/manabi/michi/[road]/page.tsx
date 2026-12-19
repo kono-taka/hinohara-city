@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { roadCourses } from "@/lib/manabi/michi-units";
 import { ROADS, findRoad } from "@/lib/manabi/michi-road";
 import { toiOf } from "@/lib/manabi/toi";
+import { titleYomi } from "@/lib/manabi/title-yomi";
 import type { Toi } from "@/components/manabi/MichiKimeru";
 import { unitPhoto } from "@/lib/manabi/unit-card";
 import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
@@ -21,10 +22,22 @@ import "@/components/manabi/ooui.css";
 
 export const dynamicParams = false;
 
-/** さんすうの なかみの 種類(学習指導要領の 領域 A 数と計算・B 図形・C 測定/変化と関係・D データの活用)。エリアの 帯に 書く */
-function sansuKind(codes: readonly string[], grade: number) {
-  const k = codes.find((x) => /^[ABCD]/.test(x))?.[0];
-  return k === "A" ? "かずと けいさん" : k === "B" ? "かたち" : k === "C" ? (grade <= 3 ? "はかる" : "くらべかた・かわりかた") : k === "D" ? "グラフと ひょう" : "";
+/** エリアの 区切り: 学年の 学期ごとの まとまり(教科書の 学期の 並び)。かんばんには その 単元の 名前を 書く(たか 12/19「ここで 何を 学ぶかを 書いて」) */
+/** かんばんは 1行に おさめる: 英語の 文・おしまいの 「作品名」・(そえ書き)を はずし、学ぶ ことの 名前だけに する */
+const shortName = (t: string) => t.replace(/^[A-Za-z][^\u3040-\u30ff\u4e00-\u9fff]*?[.?!]\s+/, "").replace(/\s*(「[^」]*」|\([^)]*\))$/, "").trim() || t;
+
+function kukiriOf(cs: ReturnType<typeof roadCourses>) {
+  const out: { k: string; n: number; names: string[] }[] = [];
+  for (const c of cs)
+    for (const u of c.units) {
+      const k = `${c.slug}-${u.term ?? 0}`;
+      const last = out[out.length - 1];
+      if (last?.k === k) {
+        last.n++;
+        last.names.push(shortName(titleYomi(u.title)));
+      } else out.push({ k, n: 1, names: [shortName(titleYomi(u.title))] });
+    }
+  return out.map(({ n, names }) => ({ n, names }));
 }
 
 export function generateStaticParams() {
@@ -87,7 +100,7 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       </section>
       <div className="mx-wrap">
         {/* みちの うしろに ワールドマップ(島・小物・のっぴー)を しく。丸を おすと なぞの 面が 出る(とく・もう わかる・れんしゅう・もとの なぞ) */}
-        <MichiWorld road={r.key} kinds={r.key === "sansu" ? cs.flatMap((c) => c.units.map((u) => sansuKind(u.cs, c.grade))) : undefined}>
+        <MichiWorld road={r.key} kukiri={kukiriOf(cs)} tobi>
           <NazoPick road={r.key} list={roadNazoList(r)}>
             <MichiRoad road={r.key} terms={terms} toi={toi} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
           </NazoPick>

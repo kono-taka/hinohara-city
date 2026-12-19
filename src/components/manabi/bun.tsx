@@ -48,7 +48,8 @@ function dots(text: string, red: boolean, key: string | number): ReactNode {
   return text.split("●").flatMap((t, i) => (i === 0 ? [t] : [<span key={`${key}-${i}`} className={red ? "mn-dot r" : "mn-dot b"}>●</span>, t]));
 }
 
-function ruby(text: string, red = false): ReactNode {
+/** 漢字{よみ} を ふりがなに する だけ(折り目を 入れない。1行に おさめる 札など) */
+export function ruby(text: string, red = false): ReactNode {
   if (!text.includes("{")) return dots(text, red, "d");
   const out: ReactNode[] = [];
   let last = 0;

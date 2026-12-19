@@ -18,6 +18,7 @@
     "check:wrap": "node scripts/check-wrap.mjs",
     "check:flow": "node scripts/check-flow.mjs",
     "check:ruby": "node scripts/check-ruby.mjs",
+    "check:chizu": "node scripts/check-chizu.mjs",
     "kodomo": "node scripts/kodomo.mjs",
     "gazou": "jiti scripts/gazou.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs"

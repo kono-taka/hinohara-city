@@ -1,5 +1,6 @@
 "use client";
 
+import { plain, ruby } from "./bun";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import "./michi-world.css";
 import { CHIKEI, type Zone } from "./michi-world-chikei";
@@ -65,13 +66,22 @@ type Fx = { k: Shirushi; x: number; gx: number; gy: number; seed: number };
 type Fusen = { x: number; y: number; tied: boolean };
 type Sec = { y0: number; y1: number; fog: 0 | 1 | 2; tex: string; deco: Deco[]; sign?: Sign; edge?: Edge; feats: Feat[]; fx?: Fx; fusen?: Fusen; area?: string; nazo?: Pt & { r: number } };
 type Pt = { x: number; y: number };
-/** エリアの 区切りの 帯(たか 12/19「分かれ目が どういう 分かれ目か 明記」、Duolingo の セクション・Speak の 第N部 が 手本) */
-type Obi = { n: number; key: string; name: string; sub: string; /** こみちの 題(ふりがな つき。じぶんの ページの 見出しから) */ html?: string; y: number; done: number; all: number; here: boolean; term: boolean };
+/**
+ * エリアの かんばん(docs/manabi-chizu.md): その エリアで 学ぶ 単元の 名前だけを 書く(たか 12/19「何を 学習するかを 書いて、デザインの 説明は いらない」)。
+ * 高さは 行の 数で きまる(1行 30px、上下 16px)。何にも 重ならない よう、前後の 丸・ふだから SIGN_GAP あける。
+ */
+type Obi = { n: number; names: readonly string[]; /** こみちの 題(ふりがな つき) */ html?: string; /** エリアの 頭の 単元(course/unit)。飛び級の 先 */ head?: string; tobi: boolean; y: number; h: number; done: number; all: number; here: boolean; mada: boolean; term: boolean };
 /** 帯の ぶん あける すき間(前の 丸の 線を のばす ので 道は つながった まま) */
 type Pad = { el: HTMLElement; k: "paddingBottom" | "marginTop"; px: number };
 type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number; obis: Obi[]; pads: Pad[] };
-const OBI_H = 104;
-const OBI_TERM = 44;
+/** エリアの 区切り: 単元の 数と 名前(みちの 順) */
+export type Kukiri = { n: number; names: string[] };
+const SIGN_PAD = 16;
+const SIGN_LINE = 30;
+const SIGN_TOBI = 56;
+const SIGN_GAP = 24;
+/** はりつく 帯の 高さ */
+const BAR_H = 52;
 
 const KEY = "mw-noppy";
 const EDGES: Edge["k"][] = ["river", "blend", "cliff", "wave", "wall"];
@@ -101,7 +111,7 @@ function waveLine(W: number, y: number, amp: number, seed: number, rev = false) 
 /** 川の 帯(y を 中心に はば 2*hw) */
 const riverPath = (W: number, y: number, hw: number, seed: number) => `M${waveLine(W, y - hw, 4, seed)} L${waveLine(W, y + hw, 4, seed + 1.3, true)}Z`;
 
-function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonly Area[], kinds?: readonly string[]): Map | null {
+function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonly Area[], kukiri?: readonly Kukiri[], tobiOk = false): Map | null {
   const lis = [...root.querySelectorAll<HTMLLIElement>(".up-path > li")];
   // こみちの ある 道(おかね・じょうほう): こみち 1つ = 島 1つ = エリア 1つ。こみちの 見出しが エリアの 名前の かわり
   const terms = [...root.querySelectorAll<HTMLElement>(".up-term")];
@@ -125,23 +135,72 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
   // ふりかえりの 丸は 進んだ 所の 近くにしか ないので、さいごの ふりかえりより 先は 丸 ISL_ROWS こ ごとに 区切る
   const lastFuri = rows.map((r) => r.furi).lastIndexOf(true);
   const termOf = (li: HTMLElement) => terms.indexOf(li.closest<HTMLElement>(".up-term")!);
+  const isUnit = (r: Row) => !r.furi && r.li.classList.contains("up-u") && !r.li.classList.contains("sub");
+  // 学期の まとまり(kukiri)が ある みちは、そこで 区切る(区切りの 意味 = 学ぶ 中身の まとまり)
+  const starts = new Set<number>();
+  if (kukiri && !byTerm) kukiri.reduce((a, q) => (starts.add(a), a + q.n), 0);
+  let ui = -1;
   rows.forEach((r, i) => {
+    if (isUnit(r)) ui++;
     if (byTerm && i > 0 && termOf(r.li) !== termOf(rows[i - 1].li)) groups.push([]);
+    else if (starts.size && isUnit(r) && ui > 0 && starts.has(ui) && groups[groups.length - 1].length) groups.push([]);
     groups[groups.length - 1].push(r);
-    if (!byTerm && ((r.furi && ++nf % FURI_PER_ISL === 0) || (i > lastFuri && groups[groups.length - 1].length >= ISL_ROWS))) groups.push([]);
+    if (!byTerm && !starts.size && ((r.furi && ++nf % FURI_PER_ISL === 0) || (i > lastFuri && groups[groups.length - 1].length >= ISL_ROWS))) groups.push([]);
   });
   if (groups[groups.length - 1].length === 0) groups.pop();
   // さいごの 島が 小さすぎたら 前の 島に まぜる
-  if (!byTerm && groups.length > 1 && groups[groups.length - 1].length < 8) groups[groups.length - 2].push(...(groups.pop() ?? []));
+  if (!byTerm && !starts.size && groups.length > 1 && groups[groups.length - 1].length < 8) groups[groups.length - 2].push(...(groups.pop() ?? []));
   // 島を エリアに 分ける: みちの 長さに あわせて、はらっぱ から ほしの おか まで ぜんぶ 通る ように
   const areaOf = groups.map((_, gi) => (byTerm ? gi % route.length : Math.min(route.length - 1, Math.floor((gi * route.length) / groups.length))));
   // こみちの 見出しの 上の はし(島の はじまり)
   const headTop = groups.map((g) => (byTerm ? rel(g[0].li.closest<HTMLElement>(".up-term")!.getBoundingClientRect()).t : 0));
+  // エリアの かんばんと、その ぶんの すき間(丸・ふだの 実際の はこで はかる)
+  const obis: Obi[] = [];
+  const pads: Pad[] = [];
+  const boxes = (r: Row) => [...r.li.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card")].map((e) => rel(e.getBoundingClientRect()));
+  const units = rows.filter(isUnit);
+  const hereG = groups.findIndex((g) => g.some((r) => r.goal));
+  groups.forEach((g, gi) => {
+    const us = g.filter(isUnit);
+    const kIdx = kukiri && !byTerm ? (() => { let a = 0; const at = units.indexOf(us[0]); for (let q = 0; q < kukiri.length; q++) { if (a === at) return q; a += kukiri[q].n; } return -1; })() : -1;
+    const names = kIdx >= 0 ? kukiri![kIdx].names : [];
+    const h2 = byTerm ? g[0].li.closest(".up-term")?.querySelector<HTMLElement>(".up-band h2") : undefined;
+    const hm = /^\/manabi\/([^/?#]+)\/([^/?#]+)/.exec(us[0]?.li.querySelector<HTMLAnchorElement>("a.up-node")?.getAttribute("href") ?? "");
+    const mada = hereG >= 0 && gi > hereG;
+    const tobi = tobiOk && !byTerm && gi === hereG + 1 && hereG >= 0 && !!hm;
+    const h = byTerm || !names.length ? 0 : SIGN_PAD * 2 + (mada ? 2 : 1) * SIGN_LINE + (tobi ? SIGN_TOBI : 0);
+    let y = 0;
+    if (byTerm) y = rel(g[0].li.closest<HTMLElement>(".up-term")!.getBoundingClientRect()).t;
+    else if (h) {
+      const need = h + SIGN_GAP * 2;
+      const nextTop = Math.min(...boxes(g[0]).map((b) => b.t), g[0].top);
+      if (gi === 0) {
+        const ol = g[0].li.parentElement!;
+        const prevBottom = rel(ol.getBoundingClientRect()).t;
+        const cur = parseFloat(g[0].li.style.marginTop) || 0;
+        const raw = nextTop - prevBottom - cur;
+        pads.push({ el: g[0].li, k: "marginTop", px: Math.max(0, Math.ceil(need - raw)) });
+        y = prevBottom + (nextTop - prevBottom - h) / 2;
+      } else {
+        const pl = groups[gi - 1][groups[gi - 1].length - 1];
+        const prevBottom = Math.max(...boxes(pl).map((b) => b.b), pl.cy);
+        const cur = parseFloat(pl.li.style.paddingBottom) || 0;
+        const raw = nextTop - prevBottom - cur;
+        pads.push({ el: pl.li, k: "paddingBottom", px: Math.max(0, Math.ceil(need - raw)) });
+        y = prevBottom + (nextTop - prevBottom - h) / 2;
+      }
+    }
+    obis.push({ n: gi + 1, names, html: h2?.innerHTML, head: hm ? `${hm[1]}/${hm[2]}` : undefined, tobi, y, h, done: us.filter((r) => r.li.classList.contains("done")).length, all: us.length, here: gi === hereG, mada, term: byTerm });
+  });
+  const allBoxes: Box[] = [...root.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card, .up-sum, .up-note, .up-all, .up-tabs, .up-term > .up-band, .up-term > .up-lead")].map((e) => {
+    const q = rel(e.getBoundingClientRect());
+    return { l: q.l - 10, r: q.r + 10, t: q.t - 10, b: q.b + 10 };
+  });
   const goalIsl = groups.findIndex((g) => g.some((r) => r.goal));
   const secs: Sec[] = [];
   let k = 0;
   // 区切りの 線: まえの 区切りの さいごの 丸と、この 区切りの はじめの 丸の あいだ(道は まえの 丸から まっすぐ 下りて いる 所)
-  const bnd = groups.map((g, gi) => (gi === 0 ? 0 : byTerm ? headTop[gi] - 6 : (() => { const pl = groups[gi - 1][groups[gi - 1].length - 1]; return pl.cy + (g[0].cy - pl.cy) * 0.45; })()));
+  const bnd = groups.map((g, gi) => (gi === 0 ? 0 : byTerm ? headTop[gi] - 6 : obis[gi].h ? obis[gi].y + obis[gi].h / 2 : (() => { const pl = groups[gi - 1][groups[gi - 1].length - 1]; return pl.cy + (g[0].cy - pl.cy) * 0.45; })()));
   // 置いた 小物(島を またいで 見る。1画面に 同じ 物を 2つ 出さない。たか 12/19「1画面に 同じ ものが 何度も 出ると 変」)
   const placedAll: { src: string; y: number }[] = [];
   groups.forEach((g, gi) => {
@@ -153,10 +212,11 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     // よけるもの: 丸・ふだ・カード・道(丸と 丸を つなぐ 線)・のっぴー・島の そと
     const obs: Box[] = [];
     const pad = (r: DOMRect, p: number): Box => { const q = rel(r); return { l: q.l - p, r: q.r + p, t: q.t - p, b: q.b + p }; };
-    // こみちの 見出し・説明の 上には 飾らない
-    if (byTerm) first.li.closest(".up-term")?.querySelectorAll(":scope > .up-band, :scope > .up-lead").forEach((e) => obs.push(pad(e.getBoundingClientRect(), 12)));
+    // かんばんの まわりには 何も 置かない
+    obis.forEach((o) => { if (o.h) obs.push({ l: 0, r: W, t: o.y - SIGN_GAP, b: o.y + o.h + SIGN_GAP }); });
+    // こみちの 見出し・説明、丸・ふだ・カードの 上には 飾らない(となりの 島の ぶんも。絵が 島を はみ出す ことが ある)
+    obs.push(...allBoxes);
     g.forEach((r, ri) => {
-      r.li.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card").forEach((e) => obs.push(pad(e.getBoundingClientRect(), 10)));
       const nx = g[ri + 1] ?? groups[gi + 1]?.[0];
       // 道: 丸から まっすぐ 下 → つぎの 丸の 上で よこへ まがる
       obs.push({ l: r.cx - 22, r: r.cx + 22, t: r.cy, b: nx ? nx.top + 20 : r.bottom });
@@ -271,7 +331,7 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
         for (let x = f.x + 30 + ((y / 34) % 2) * 22; x < f.x + f.w - 20; x += 44) {
           const it = Ls[(s0 + n) % Ls.length];
           const ww = (46 + rnd(n * 5 + gi) * 14) * BIG * 0.8;
-          if (it && x > 18 && x < W - 18 && free(boxOf(it[1], x, y, ww * 0.6))) {
+          if (it && x > 18 && x < W - 18 && free(boxOf(it[1], x, y, ww * 0.8))) {
             put(it, srcOf(area.key, it[0]), x, y, ww);
             n++;
             if (n >= Ls.length) break;
@@ -369,46 +429,6 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     const ord = (f: Feat) => (f.k === "patch" ? 0 : f.k === "river" ? 2 : 1);
     feats.sort((p, q) => ord(p) - ord(q));
     secs.push({ y0: bnd[gi], y1: bnd[gi + 1] ?? root.scrollHeight, fog: goalIsl < 0 || areaOf[gi] <= areaOf[goalIsl] ? 0 : 2, tex: area.tex, deco, sign, edge, feats, fx, fusen, area: ia === 0 ? area.key : undefined, nazo });
-  });
-  // 区切りの 帯と、その ぶんの すき間
-  const isUnit = (r: Row) => !r.furi && r.li.classList.contains("up-u") && !r.li.classList.contains("sub");
-  const obis: Obi[] = [];
-  const pads: Pad[] = [];
-  const units = rows.filter(isUnit);
-  groups.forEach((g, gi) => {
-    if (gi > 0 && areaOf[gi] === areaOf[gi - 1]) {
-      // おなじ エリアの つづきの 島: 数だけ 前の 帯に 足す
-      const o = obis[obis.length - 1];
-      g.forEach((r) => { if (isUnit(r)) { o.all++; if (r.li.classList.contains("done")) o.done++; } });
-      if (g.some((r) => r.goal)) o.here = true;
-      return;
-    }
-    const us = g.filter(isUnit);
-    const area = route[areaOf[gi]];
-    // なかみの 種類(さんすう: かずと けいさん・かたち…)。多い 順に 2つ まで
-    const cnt = new globalThis.Map<string, number>();
-    us.forEach((r) => { const k = kinds?.[units.indexOf(r)]; if (k) cnt.set(k, (cnt.get(k) ?? 0) + 1); });
-    const kk = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map((e) => e[0]);
-    // こみちの ある 道は こみちの 題を 一覧に 出す
-    const h2 = byTerm ? g[0].li.closest(".up-term")?.querySelector<HTMLElement>(".up-band h2") : undefined;
-    // 子ども役レビュー: 「なぞ 1〜15」の 〜 は 1年に 読めない → まるの 数と なかみ
-    const sub = kk.join("・");
-    let y: number;
-    if (byTerm) {
-      const t = g[0].li.closest<HTMLElement>(".up-term")!;
-      const cur = parseFloat(t.style.marginTop) || 0;
-      y = rel(t.getBoundingClientRect()).t - cur + (cur - OBI_TERM) / 2;
-    } else if (gi === 0) {
-      const cur = parseFloat(g[0].li.style.marginTop) || 0;
-      y = g[0].top - cur + (cur - OBI_H) / 2;
-      pads.push({ el: g[0].li, k: "marginTop", px: OBI_H + 16 });
-    } else {
-      const pl = groups[gi - 1][groups[gi - 1].length - 1];
-      const cur = parseFloat(pl.li.style.paddingBottom) || 0;
-      y = pl.bottom - cur + (cur - OBI_H) / 2;
-      pads.push({ el: pl.li, k: "paddingBottom", px: OBI_H + 40 });
-    }
-    obis.push({ n: obis.length + 1, key: area.key, name: area.name, sub, html: h2?.innerHTML, y, done: us.filter((r) => r.li.classList.contains("done")).length, all: us.length, here: g.some((r) => r.goal), term: byTerm });
   });
   const g = rows.find((r) => r.goal);
   const goalAt = g ? rows.indexOf(g) : -1;
@@ -726,7 +746,7 @@ function hop(e: MouseEvent<HTMLButtonElement>) {
   el.classList.add("hop");
 }
 
-export default function MichiWorld({ road, kinds, children }: { road: string; /** 単元ごとの なかみの 種類(さんすう: かずと けいさん など)。みちの 順 */ kinds?: readonly string[]; children: ReactNode }) {
+export default function MichiWorld({ road, kukiri, tobi = false, children }: { road: string; /** エリアの 区切り(学期の まとまり、みちの 順) */ kukiri?: readonly Kukiri[]; /** 先の エリアに「ここへ とびこす?」を 出す */ tobi?: boolean; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<Map | null>(null);
@@ -739,7 +759,7 @@ export default function MichiWorld({ road, kinds, children }: { road: string; /*
     let raf = 0;
     const run = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setMap(measure(el, routeOf(road), termRouteOf(road), kinds)));
+      raf = requestAnimationFrame(() => setMap(measure(el, routeOf(road), termRouteOf(road), kukiri, tobi)));
     };
     run();
     const ro = new ResizeObserver(run);
@@ -752,7 +772,7 @@ export default function MichiWorld({ road, kinds, children }: { road: string; /*
       ro.disconnect();
       mo.disconnect();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- kinds は 道ごとに きまって いる
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- kukiri は 道ごとに きまって いる
   }, [road]);
 
   // 帯の ぶんの すき間を あける(丸の 並びの 部品は かえずに、外から 1つだけ)
@@ -791,6 +811,7 @@ export default function MichiWorld({ road, kinds, children }: { road: string; /*
   const np = walk ?? map?.noppy;
   return (
     <div ref={root} className={`mw${map ? " on" : ""}`}>
+      {map && map.obis.length > 1 && <Course obis={map.obis} root={root} />}
       {map && (
         <div className="mw-bg" aria-hidden="true">
           <svg className="mw-defs" width="0" height="0">
@@ -844,23 +865,27 @@ export default function MichiWorld({ road, kinds, children }: { road: string; /*
           )}
         </div>
       )}
-      {map && map.obis.length > 1 && !map.obis[0].term && (
-        // エリアの 区切りの 帯: 木の かんばん(白い カードは 押す ふだに 見える。子ども役レビュー)。まだ 先の エリアは「まだ さき」と ことばで
+      {map && map.obis.some((o) => o.h > 0) && (
+        // エリアの かんばん: その エリアで 学ぶ 単元の 名前だけ(docs/manabi-chizu.md)。先の エリアは グレー
         <div className="mw-obis">
-          {map.obis.map((o) => {
-            const here = map.obis.findIndex((q) => q.here);
-            const mada = here >= 0 && o.n > here + 1;
-            return (
-              <div key={o.n} className={`mw-obi${mada ? " mada" : ""}`} style={{ top: o.y }}>
-                <span className="n">ばしょ {o.n}</span>
-                <b>{o.name}</b>
-                <span className="s">{mada ? "ここから やっても いいよ" : `${o.sub ? `${o.sub} ・ ` : ""}もんだい ${o.all}こ`}</span>
+          {map.obis.map((o) =>
+            o.h > 0 ? (
+              <div key={o.n} className={`mw-obi${o.mada ? " mada" : ""}`} style={{ top: o.y, height: o.h }}>
+                <ul>
+                  {o.mada && <li className="mada-t">ここから まだ さき</li>}
+                  <li>
+                    <span>{nameOf(o, 16)}</span>
+                  </li>
+                </ul>
+                {/* 飛び級(Duolingo の「ここに 飛び級する?」、たか 12/19): いちばん 手前の グレーの エリアだけ。たしかめの 問題は tobikyu ページ */}
+                {o.tobi && o.head && (
+                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>ここから はじめる</a>
+                )}
               </div>
-            );
-          })}
+            ) : null,
+          )}
         </div>
       )}
-      {map && map.obis.length > 1 && <Course obis={map.obis} root={root} />}
       {np && (
         // eslint-disable-next-line @next/next/no-img-element -- 位置を 動かす ので ふつうの img
         <img className={`mw-noppy${walk ? " from" : ""}`} src="/manabi/nakama/noppy-e.webp" alt="" aria-hidden="true" style={{ left: np.x - 24, top: np.y + 30 }} />
@@ -869,18 +894,25 @@ export default function MichiWorld({ road, kinds, children }: { road: string; /*
   );
 }
 
-/** エリアの 絵(一覧の 小さな 絵): 入口の 物か、はじめの 小物 */
-const pic = (key: string) => {
-  const a = AREAS.find((x) => x.key === key);
-  const id = GATES[key]?.id ?? a?.items.find((z) => z[3] === "L")?.[0] ?? a?.items[0]?.[0];
-  return id ? `/manabi/map/area/${key}/${id}.webp` : "/manabi/map/diorama/kusa.webp";
+/** エリアの 名前: こみちの 題か、単元の 名前を「・」で つないだ もの(まとまり だと わかる ように) */
+const nameOf = (o: Obi, max: number) => {
+  if (o.html) return <b dangerouslySetInnerHTML={{ __html: o.html }} />;
+  // 1行に 入る 分だけ つなぐ(CSS で 切ると 読みが 半分 かくれる)
+  let t = o.names[0] ?? "";
+  for (const n of o.names.slice(1)) {
+    if (plain(`${t}・${n}`).length > max) return <b>{ruby(`${t} など`)}</b>;
+    t = `${t}・${n}`;
+  }
+  return <b>{ruby(t)}</b>;
 };
 
-/** 左上の「コース」: いま 見て いる エリアの 名前。押すと エリアの 一覧(いま ここ・できた 数)が 出て、そこへ とべる(Speak の コースが 手本、たか 12/19) */
+/**
+ * 地図の 上だけに はりつく 帯(ヘッダーの すぐ下、はば いっぱい、1本だけ)。いま 見て いる エリアの 単元と「もくじ」。
+ * もくじを 押すと エリアの 一覧(いま すすんで いる・できた 数)が 出て、そこへ とべる(Speak の コースが 手本、たか 12/19)
+ */
 function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElement | null> }) {
   const [open, setOpen] = useState(false);
   const [see, setSee] = useState(0);
-  const [show, setShow] = useState(false);
   useEffect(() => {
     let raf = 0;
     const on = () => {
@@ -888,9 +920,7 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
       raf = requestAnimationFrame(() => {
         const el = root.current;
         if (!el) return;
-        const r = el.getBoundingClientRect();
-        setShow(r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
-        const at = window.innerHeight * 0.4 - r.top;
+        const at = window.innerHeight * 0.4 - el.getBoundingClientRect().top;
         let k = 0;
         obis.forEach((o, i) => { if (o.y <= at) k = i; });
         setSee(k);
@@ -909,22 +939,24 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
     setOpen(false);
     const el = root.current;
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY + o.y - 132;
+    const y = el.getBoundingClientRect().top + window.scrollY + o.y - 64 - BAR_H - 16;
     window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   const o = obis[see];
   return (
     <>
-      <button type="button" className={`mw-course${show && !open ? " on" : ""}`} onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <span className="n">ばしょ {o.n}</span>
-        {o.html ? <b dangerouslySetInnerHTML={{ __html: o.html }} /> : <b>{o.name}</b>}
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
+      <div className={`mw-bar${o.mada ? " mada" : ""}`}>
+        <span className="t">{nameOf(o, 12)}</span>
+        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /><circle cx="3.2" cy="4.5" r="1.5" fill="currentColor" /><circle cx="3.2" cy="9" r="1.5" fill="currentColor" /><circle cx="3.2" cy="13.5" r="1.5" fill="currentColor" /></svg>
+          もくじ
+        </button>
+      </div>
       {open && (
         <div className="mw-sheet-bg" onClick={() => setOpen(false)}>
-          <div className="mw-sheet" role="dialog" aria-modal="true" aria-label="どこへ いく?" onClick={(e) => e.stopPropagation()}>
+          <div className="mw-sheet" role="dialog" aria-modal="true" aria-label="もくじ" onClick={(e) => e.stopPropagation()}>
             <div className="mw-sheet-top">
-              <b>どこへ いく?</b>
+              <b>もくじ</b>
               <button type="button" className="x" onClick={() => setOpen(false)} aria-label="とじる">
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
               </button>
@@ -932,15 +964,12 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
             <ol>
               {obis.map((q) => (
                 <li key={q.n}>
-                  <button type="button" className={`mw-ar${q.here ? " here" : ""}${obis.findIndex((x) => x.here) >= 0 && q.n > obis.findIndex((x) => x.here) + 1 ? " mada" : ""}`} onClick={() => go(q)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- 小さな 絵 */}
-                    <img src={pic(q.key)} alt="" aria-hidden="true" />
+                  <button type="button" className={`mw-ar${q.here ? " here" : ""}${q.mada ? " mada" : ""}`} onClick={() => go(q)}>
                     <span className="t">
-                      <span className="n">ばしょ {q.n}{q.here && <em>いま すすんで いる</em>}</span>
-                      {q.html ? <b dangerouslySetInnerHTML={{ __html: q.html }} /> : <b>{q.name}</b>}
-                      {!q.html && q.sub && <span className="s">{q.sub}</span>}
+                      {q.here ? <em>いま すすんで いる</em> : q.mada ? <em className="m">まだ さき</em> : null}
+                      {nameOf(q, 16)}
+                      <span className="s">{q.all}つの うち {q.done}つ できた</span>
                     </span>
-                    <span className="d">{q.done}こ できた<small>(ぜんぶで {q.all}こ)</small></span>
                   </button>
                 </li>
               ))}
