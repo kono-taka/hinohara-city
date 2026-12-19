@@ -82,7 +82,11 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
   // 学年の ない みち: はじめは こたえた 学年の 頭から、そのあとは いちばん 先の できた 丸の つぎから(とびこえた 先へ 進む)
   const lastDoneAt = nodes.reduce((m, x, k) => (nDone(x) ? k : m), -1);
   const from = !tobi ? 0 : started ? lastDoneAt + 1 : startAt ? Math.max(0, nodes.findIndex((x) => uid(x.u) === startAt)) : 0;
-  const goal = now ?? nodes.slice(from).find((x) => !nDone(x)) ?? nodes.find((x) => !nDone(x));
+  // いま おえた 単元が あれば その つぎから(先の 単元を 先に おえて いても、もどって といた 所の つぎへ。たか 12/19「1→6→2 と やると 7に 飛ばされる」)
+  const justId = lastDone ? idOfPath(lastDone.path) : undefined;
+  const justAt = justId ? nodes.reduce((m, x, k) => (uid(x.u) === justId ? k : m), -1) : -1;
+  const afterJust = justAt >= 0 ? nodes.slice(justAt + 1).find((x) => !nDone(x)) : undefined;
+  const goal = now ?? afterJust ?? nodes.slice(from).find((x) => !nDone(x)) ?? nodes.find((x) => !nDone(x));
   const got = all.filter(done).length;
   const nazoZu = (x: Node) => !!x.u.nazo && x.first && !(x.u.nazo.zu.k === "fig" && x.u.nazo.zu.flash);
   // とちゅうから ひらいた ときは、つぎの 丸まで みちを すすめて 見せる(さわって 下へ うごかさなくても「つづける」が 見える)
