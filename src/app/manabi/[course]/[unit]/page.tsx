@@ -20,6 +20,7 @@ import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone";
 import { HOOKS } from "@/lib/manabi/hooks";
+import { hookShown as hookShownOf } from "@/lib/manabi/kaiwa";
 import { WAKES } from "@/lib/manabi/wakes";
 import { ZUKAN_UNITS } from "@/lib/manabi/zukan";
 import { CHIZUCHO_UNITS } from "@/lib/manabi/chizucho";
@@ -142,6 +143,18 @@ export default async function UnitPage({ params }: { params: Params }) {
   if (u.game && gameMain) stages.push({ id: "game", label: "あそぼう", node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="play" title={bun(u.game.title)} />
+            {/* 1年こくごの はじめ: のっぴーの こまりごと → はら先生が それに こたえて あそびへ(2つの ふきだしだけ) */}
+            {(u.game.main || u.game.game.kind === "yomu") && (
+              <>
+                {hook && hookShownOf(u, hook) && (
+                  <div className="mn-say mn-guide">
+                    <span className="who"><Who name={hook.who} face={hook.face} /><small>{hook.who === "hinopon" ? "ひのぽん" : "のっぴー"}</small></span>
+                    <p>{bun(hook.text)}</p>
+                  </div>
+                )}
+                <Blocks blocks={u.intro} />
+              </>
+            )}
             <GameBox game={u.game.game} />
           </section>
   ) });

@@ -308,10 +308,12 @@ export type Game =
   | { kind: "narande" }
   /** 1年の まとめ(いままでの ゲームを まぜて 1かいずつ) */
   | { kind: "kazumix" }
+  /** ことばで あそぼう の 1つ(1年こくご。src/components/manabi/Yomu.tsx) */
+  | { kind: "yomu"; id: "pun" | "kakure" | "shiri" | "oto" | "mimi" | "kugiru" }
   | { kind: "clock"; minutes: boolean }
   | { kind: "shop"; max: number }
   /** じゅんばんに ならべる(もじで ことばを つくる・そだつ じゅんばん など) */
-  | { kind: "order"; rounds: { prompt: string; items: string[]; icon?: IllustName }[] }
+  | { kind: "order"; rounds: { prompt: string; items: string[]; icon?: IllustName; /** まぎらわしい カード(わ・お など)。えらぶと まちがい */ extra?: string[] }[] }
   /** なかまわけ */
   | { kind: "sort"; prompt: string; groups: string[]; items: { label: string; icon?: IllustName; g: number }[] }
   /** リズムを きいて たたく */
@@ -399,7 +401,8 @@ export type Unit = {
    */
   nazo?: Nazo;
   /** あそんで まなぶ */
-  game?: { title: string; game: Game };
+  /** main: ゲームが 単元の なかみ(なぞ → あそぶ → まとめ・たしかめ。koma.ts gameMainOf) */
+  game?: { title: string; game: Game; main?: true };
   /** すこしずつ やってみよう(ステップ) */
   steps?: Step[];
   /** ステップの はじめに 出す 絵・ひとこと(なかまが 案内する) */

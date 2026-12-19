@@ -4,6 +4,7 @@ import { bun } from "./bun";
 import { useRef, useState } from "react";
 import { Illust, type IllustName } from "./Illust";
 import Burst from "./Burst";
+import { Goal, Score } from "./KazuParts";
 
 /*
  * こくご・せいかつ・おんがく・ずこう・たいいく の ミニゲーム。
@@ -47,49 +48,66 @@ function scramble<T>(xs: T[], seed: number): T[] {
 }
 
 /* ---------- じゅんばんに ならべる ---------- */
-export function Order({ rounds }: { rounds: { prompt: string; items: string[]; icon?: IllustName }[] }) {
+export function Order({ rounds }: { rounds: { prompt: string; items: string[]; icon?: IllustName; extra?: string[] }[] }) {
+  // 1まわり(rounds の 数)で ゴール。「あと Nかいで ゴール」→「ゴール! つぎへで すすもう」(算数1年の ゲームと そろえる。たか 12/19「いつ おわりか わからない」)
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);
   const [miss, setMiss] = useState(0);
+  const [cleared, setCleared] = useState(0);
   const r = rounds[round % rounds.length];
-  const tiles = scramble(r.items.map((t, i) => ({ t, i })), round);
+  // extra は i を items の うしろに つづける(ならべる こたえには 入らない)
+  const tiles = scramble([...r.items, ...(r.extra ?? [])].map((t, i) => ({ t, i })), round);
   const done = picked.length === r.items.length;
+  const goal = cleared >= rounds.length;
   const pick = (idx: number) => {
     if (done || picked.includes(idx)) return;
     // おなじ もじが 2つ あっても よいように、もじで くらべる
-    if (r.items[idx] === r.items[picked.length]) setPicked([...picked, idx]);
-    else setMiss((m) => m + 1);
+    if (idx < r.items.length && r.items[idx] === r.items[picked.length]) {
+      const next = [...picked, idx];
+      setPicked(next);
+      if (next.length === r.items.length) setCleared((c) => c + 1);
+    } else setMiss((m) => m + 1);
   };
+  const nextRound = () => { setRound(round + 1); setPicked([]); setMiss(0); };
   return (
     <div className="mn-game">
-      <div className="mn-order-head">
-        {r.icon && <span className="mx-pop-in" key={round}><Illust name={r.icon} size={72} /></span>}
-        <p>{bun(r.prompt)}</p>
-      </div>
-      <div className="mn-slots" aria-label="ならべた もの">
-        {r.items.map((_, i) => (
-          <span key={i} className={`mn-slot ${picked[i] !== undefined ? "on" : ""}`}>{picked[i] !== undefined ? r.items[picked[i]] : ""}</span>
-        ))}
-      </div>
-      <div className="mn-tiles" key={`${round}-${miss}`} data-miss={miss > 0 ? "1" : undefined}>
-        {tiles.map(({ t, i }) => (
-          <button key={i} type="button" className={`mn-tile ${picked.includes(i) ? "used" : ""}`} onClick={() => pick(i)} disabled={picked.includes(i)}>
-            {t}
-          </button>
-        ))}
-      </div>
-      {done ? (
-        <div>
-          <div className="mn-res ok"><Burst />できた!「{r.items.join(r.items.every((x) => x.length === 1) ? "" : " → ")}」</div>
-          <button type="button" className="mn-btn" onClick={() => { setRound(round + 1); setPicked([]); setMiss(0); }}>つぎの もんだい</button>
-        </div>
+      <Score n={Math.min(cleared, rounds.length)} of={rounds.length} />
+      {goal && done ? (
+        <>
+          <div className="mn-res ok"><Burst />できた!「{r.items.join(r.items.every((x) => x.length === 1) ? "" : " ")}」</div>
+          <Goal onMore={() => { setCleared(0); nextRound(); }} />
+        </>
       ) : (
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-          {miss > 0 && <span className="mn-hint" style={{ margin: 0 }}>じゅんばんを もういちど かんがえて みよう</span>}
-          {picked.length > 0 && <button type="button" className="mn-choice" onClick={() => setPicked([])}>やりなおす</button>}
-        </div>
+        <>
+          <div className="mn-order-head">
+            {r.icon && <span className="mx-pop-in" key={round}><Illust name={r.icon} size={72} /></span>}
+            <p>{bun(r.prompt)}</p>
+          </div>
+          <div className="mn-slots" aria-label="ならべた もの">
+            {r.items.map((_, i) => (
+              <span key={i} className={`mn-slot ${picked[i] !== undefined ? "on" : ""}`}>{picked[i] !== undefined ? r.items[picked[i]] : ""}</span>
+            ))}
+          </div>
+          <div className="mn-tiles" key={`${round}-${miss}`} data-miss={miss > 0 ? "1" : undefined}>
+            {tiles.map(({ t, i }) => (
+              <button key={i} type="button" className={`mn-tile ${picked.includes(i) ? "used" : ""}`} onClick={() => pick(i)} disabled={picked.includes(i)}>
+                {t}
+              </button>
+            ))}
+          </div>
+          {done ? (
+            <div>
+              <div className="mn-res ok"><Burst />できた!</div>
+              <button type="button" className="mn-btn" onClick={nextRound}>つぎの もんだい</button>
+            </div>
+          ) : (
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              {miss > 0 && <span className="mn-hint" style={{ margin: 0 }}>じゅんばんを もういちど かんがえて みよう</span>}
+              {picked.length > 0 && <button type="button" className="mn-choice" onClick={() => setPicked([])}>やりなおす</button>}
+            </div>
+          )}
+        </>
       )}
-      <p className="mn-game-score">{(round % rounds.length) + 1} / {rounds.length}もんめ</p>
     </div>
   );
 }
@@ -107,6 +125,7 @@ export function Sort({ prompt, groups, items }: { prompt: string; groups: string
   };
   return (
     <div className="mn-game">
+      <Score n={at} of={items.length} />
       <p>{bun(prompt)}</p>
       {cur ? (
         <div className="mn-sort-card" key={`${at}-${miss}`} data-miss={miss > 0 ? "1" : undefined}>
@@ -114,7 +133,7 @@ export function Sort({ prompt, groups, items }: { prompt: string; groups: string
           <b>{cur.label}</b>
         </div>
       ) : (
-        <div className="mn-res ok"><Burst />ぜんぶ わけられたね!</div>
+        <Goal onMore={() => { setAt(0); setMiss(0); }} />
       )}
       <div className="mn-bins" style={{ ["--n" as string]: groups.length }}>
         {groups.map((g, gi) => (
@@ -129,7 +148,6 @@ export function Sort({ prompt, groups, items }: { prompt: string; groups: string
         ))}
       </div>
       {miss > 0 && cur && <p className="mn-hint">ほかの なかまかも? もういちど かんがえて みよう。</p>}
-      {!cur && <button type="button" className="mn-btn" onClick={() => { setAt(0); setMiss(0); }}>もういちど</button>}
     </div>
   );
 }
