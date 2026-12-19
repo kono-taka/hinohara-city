@@ -8,28 +8,35 @@
  * せいかつは 1・2年だけの みち(3年からは りか・しゃかいの みちが ある)。
  */
 export type Road = {
-  key: "sansu" | "kokugo" | "seikatsu" | "rika" | "shakai" | "eigo" | "doutoku" | "katei" | "jitsugi";
+  key: "sansu" | "kokugo" | "seikatsu" | "rika" | "shakai" | "eigo" | "doutoku" | "katei" | "ongaku" | "zuko" | "taiiku";
   /** 子どもに 見せる 名前(学校の 教科名。12/18 たかカード決定「さんすうの みち」) */
   name: string;
   /** つなぐ 学年の 教科(学年の じゅん) */
   courses: string[];
+  /** まとめた 教科(matome.ts)から、この 教科の 単元だけ とる(元の 教科の key)。ない ときは ぜんぶ */
+  subj?: string[];
 };
 
 const nen = (s: string, from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => `${s}${from + i}`);
 export const ROADS: Road[] = [
   { key: "sansu", name: "さんすうの みち", courses: nen("sansu", 1, 6) },
   { key: "kokugo", name: "こくごの みち", courses: nen("kokugo", 1, 6) },
-  { key: "seikatsu", name: "せいかつの みち", courses: nen("seikatsu", 1, 2) },
+  // 1・2年の「せいかつ」には 音楽・図工を まとめて 季節の 順に まぜて いる(matome.ts)。みちでは 教科ごとに 分ける(たか 12/19「生活の道が めちゃくちゃ」)
+  { key: "seikatsu", name: "せいかつの みち", courses: nen("seikatsu", 1, 2), subj: ["seikatsu"] },
   { key: "rika", name: "りかの みち", courses: nen("rika", 3, 6) },
   { key: "shakai", name: "しゃかいの みち", courses: nen("shakai", 3, 6) },
   { key: "eigo", name: "えいごの みち", courses: nen("gaikoku", 3, 6) },
   { key: "doutoku", name: "どうとくの みち", courses: nen("doutoku", 1, 6) },
   { key: "katei", name: "かていの みち", courses: nen("katei", 5, 6) },
-  { key: "jitsugi", name: "おんがく・ずこう・たいいくの みち", courses: nen("jitsugi", 3, 6) },
+  { key: "ongaku", name: "おんがくの みち", courses: [...nen("seikatsu", 1, 2), ...nen("jitsugi", 3, 6)], subj: ["ongaku"] },
+  { key: "zuko", name: "ずこうの みち", courses: [...nen("seikatsu", 1, 2), ...nen("jitsugi", 3, 6)], subj: ["zuko"] },
+  { key: "taiiku", name: "たいいくの みち", courses: nen("jitsugi", 3, 6), subj: ["taiiku"] },
 ];
 
-/** この 学年の 教科が 入って いる みち */
-export const roadOfCourse = (course: string) => ROADS.find((r) => r.courses.includes(course));
+/** この 学年の 教科が 入って いる みち(ぜんぶ) */
+export const roadsOfCourse = (course: string) => ROADS.filter((r) => r.courses.includes(course));
+/** この 学年の 教科の おもな みち。まとめた 教科(おんがく・ずこう・たいいく)は 1つに 決まらないので なし */
+export const roadOfCourse = (course: string) => (course.startsWith("jitsugi") ? undefined : roadsOfCourse(course)[0]);
 /** 学年の ページから みちへ(その 学年の ところから はじめる。まだ はじめて いない 子だけ) */
 export const roadFrom = (r: Road, course: string) => `${roadPath(r)}?kara=${course}`;
 

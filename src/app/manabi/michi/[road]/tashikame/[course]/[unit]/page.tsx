@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { findCourse, findCourseUnit } from "@/lib/manabi/courses";
+import { findCourseUnit } from "@/lib/manabi/courses";
+import { roadCourse, roadCourses } from "@/lib/manabi/michi-units";
 import { ROADS, findRoad, roadPath } from "@/lib/manabi/michi-road";
 import { toiOf } from "@/lib/manabi/toi";
 import { scaffoldList } from "@/lib/manabi/gen";
@@ -23,7 +24,7 @@ export const dynamicParams = false;
 const N = 3;
 
 export function generateStaticParams() {
-  return ROADS.flatMap((r) => r.courses.flatMap((s) => (findCourse(s)?.units ?? []).filter((u) => u.practice.some((x) => !x.open)).map((u) => ({ road: r.key, course: s, unit: u.slug }))));
+  return ROADS.flatMap((r) => roadCourses(r).flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => ({ road: r.key, course: c.slug, unit: u.slug }))));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ road: string; course: string; unit: string }> }): Promise<Metadata> {
@@ -37,7 +38,7 @@ export default async function TashikamePage({ params }: { params: Promise<{ road
   const { road, course, unit } = await params;
   const r = findRoad(road);
   const hit = findCourseUnit(course, unit);
-  if (!r || !hit || !r.courses.includes(course)) notFound();
+  if (!r || !hit || !roadCourse(r, course)?.units.some((x) => x.slug === unit)) notFound();
   const { c, u } = hit;
   const pool = (c.key === "sansu" ? scaffoldList(u.practice) : u.practice).filter((x) => !x.open);
   const items = pool.slice(-N);

@@ -8,7 +8,7 @@
  * - とびこえた 単元の なぞも 入る(とびこえが ほんとうに わかって いたかを たしかめる)
  * サーバーで 決める(静的な ページ)。子どもの きろくは 見ない ので、だれが 来ても 同じ 3つ。
  */
-import { findCourse } from "./courses";
+import { roadCourses } from "./michi-units";
 import { roadPath, type Road } from "./michi-road";
 import { NAZO_MATA } from "./nazo-mata";
 import type { Nazo } from "./types";
@@ -21,15 +21,14 @@ export type FuriNazo = { id: string; href: string; nazo: Nazo; /** なぞの べ
 
 /** みちの じゅんに、なぞの ある 単元を 4つずつ */
 export function furiBlocks(r: Road): FuriNazo[][] {
-  const list: FuriNazo[] = r.courses.flatMap((s) => {
-    const c = findCourse(s);
-    return (c?.units ?? []).filter((u) => u.nazo).map((u) => ({
-      id: `${c!.slug}/${u.slug}`,
-      href: `/manabi/${c!.slug}/${u.slug}`,
+  const list: FuriNazo[] = roadCourses(r).flatMap((c) =>
+    c.units.filter((u) => u.nazo).map((u) => ({
+      id: `${c.slug}/${u.slug}`,
+      href: `/manabi/${c.slug}/${u.slug}`,
       nazo: u.nazo!,
-      mata: NAZO_MATA[`${c!.slug}/${u.slug}`] ?? [],
-    }));
-  });
+      mata: NAZO_MATA[`${c.slug}/${u.slug}`] ?? [],
+    })),
+  );
   const out: FuriNazo[][] = [];
   for (let i = 0; i + FURI_KANKAKU <= list.length; i += FURI_KANKAKU) out.push(list.slice(i, i + FURI_KANKAKU));
   return out;

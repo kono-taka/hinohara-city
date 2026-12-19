@@ -2,7 +2,7 @@ import { toiOf } from "@/lib/manabi/toi";
 import { bun } from "@/components/manabi/bun";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
-import { roadFrom, roadOfCourse } from "@/lib/manabi/michi-road";
+import { roadFrom, roadsOfCourse } from "@/lib/manabi/michi-road";
 import fs from "node:fs";
 import path from "node:path";
 import SubjFace from "@/components/manabi/SubjFace";
@@ -43,7 +43,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const total = c.units.reduce((a, u) => a + u.hours, 0);
   const name = c.extra ? c.subjectKana : gk(`${c.grade}ねん ${c.subjectKana}`, c.grade);
   const hashira = c.extra ? HASHIRA.find((h) => h.course === c.slug) : undefined;
-  const road = roadOfCourse(c.slug);
+  const roads = roadsOfCourse(c.slug);
   // 体験で 学ぶ 単元を 閉じた 教科は、入口に「これは 学校や おうちで」の ひとことを そえる(taiken.ts)
   const taiken = c.closedUnits?.length ? (TAIKEN_NOTE[c.slug.replace(/\d+$/, "")] ?? TAIKEN_NOTE[c.key]) : undefined;
   // 運動の お手本の 動画(大人向け)。単元が のこる 学年では、単元の 一覧の あとに 出す
@@ -133,14 +133,17 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             </ul>
           </section>
         )}
-        {road && c.units.length > 0 && (
-          // 子どもの 入口は 学年またぎの みち 1つ(12/19 たか)。この ページは おうちの方 むけの 対応表として のこす
+        {roads.length > 0 && c.units.length > 0 && (
+          // 子どもの 入口は 学年またぎの みち(12/19 たか)。この ページは おうちの方 むけの 対応表として のこす。
+          // まとめた 教科(せいかつ+音楽・図工、おんがく・ずこう・たいいく)は 教科ごとの みちが いくつか ある
           <section className="mx-overview mr-to-road">
-            <p className="mx-reveal">{bun(gk(`${c.subjectKana}は、がくねんを またいで つながった 1ぽんの みちに なったよ。`, c.grade))}</p>
-            <Link href={roadFrom(road, c.slug)} className="mx-btn mx-reveal">{bun(gk(`${c.grade}ねんの ところから はじめる`, c.grade))}</Link>
+            <p className="mx-reveal">{bun(gk(roads.length > 1 ? "がくねんを またいで つながった みちに なったよ。どれから やる?" : `${c.subjectKana}は、がくねんを またいで つながった 1ぽんの みちに なったよ。`, c.grade))}</p>
+            {roads.map((r) => (
+              <Link key={r.key} href={roadFrom(r, c.slug)} className="mx-btn mx-reveal">{bun(roads.length > 1 ? r.name : gk(`${c.grade}ねんの ところから はじめる`, c.grade))}</Link>
+            ))}
           </section>
         )}
-        {!road && c.units.length > 0 && (() => {
+        {!roads.length && c.units.length > 0 && (() => {
           const bamenAt = bamenOnPath(c.slug, c.units);
           // 3つの力(柱)も 教科と 同じ「こみち」で 見せる。区切りは 学期の かわりに 道(しらべる・まもる …)。12/18 たか「これも こみちに」
           const groups: { name: string; lead?: string; units: typeof c.units }[] = hashira
