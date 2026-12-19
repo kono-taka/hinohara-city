@@ -9,8 +9,8 @@ export type Chikei = { zones: Zone[]; rivers: number[]; sway: number[] };
 
 const r = (i: number) => (((i + 1) * 2654435761) >>> 0) / 4294967296;
 const KINDS: ZoneKind[] = ["lake", "hill", "mori", "iwa", "hill", "lake", "mori"];
-/** 道の よこの ずれの はば(390px でも 丸と ふだが はみ出ない) */
-const FAR = 78;
+/** 道の よこの ずれの はば(390px でも 丸と ふだが はみ出ない。れんしゅうの ふだを 出さない ので 広げた、たか 12/20「もう すこし 蛇行して いい」) */
+const FAR = 100;
 
 export function chikei(n: number): Chikei {
   const zones: Zone[] = [];
@@ -32,8 +32,8 @@ export function chikei(n: number): Chikei {
     z++;
   }
   // 道の ずれ: 長い 波と 短い 波を かさねた、川の ような ゆるい 蛇行(たか 12/20「自然に もっと 蛇行」)。
-  // 地形の 絵は 出さない(白地)ので、地形には 合わせない。1つの 曲がりは 丸 5〜6こ ぶん
-  const sway = Array.from({ length: n }, (_, i) => FAR * (0.78 * Math.sin(i * 0.56) + 0.22 * Math.sin(i * 0.23 + 1.3)));
+  // 地形の 絵は 出さない(白地)ので、地形には 合わせない。1つの 曲がりは 丸 4〜5こ ぶん
+  const sway = Array.from({ length: n }, (_, i) => FAR * (0.78 * Math.sin(i * 0.72) + 0.22 * Math.sin(i * 0.27 + 1.3)));
   return { zones, rivers, sway: sway.map((v) => Math.round(v)) };
 }
 

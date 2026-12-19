@@ -224,7 +224,7 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
                       </Link>
                     ) : tobi && u.koma ? (
                       // 学年の ない みち: こまの 丸にも 小さな ふだ(★・本・えんぴつだけでは「同じのを 3回?」と 迷う。子ども役レビュー 12/19)
-                      <Link href={nHref(x)} className={`up-tag mini ${side}`} tabIndex={-1} aria-hidden="true">
+                      <Link href={nHref(x)} className={`up-tag mini k-${u.koma[x.ki!].kind} ${side}`} tabIndex={-1} aria-hidden="true">
                         <span>{bun(u.koma[x.ki!].label)}</span>
                       </Link>
                     ) : null}

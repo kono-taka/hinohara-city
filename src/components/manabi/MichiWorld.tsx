@@ -216,11 +216,8 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     obis.forEach((o) => { if (o.h) obs.push({ l: 0, r: W, t: o.y - SIGN_GAP, b: o.y + o.h + SIGN_GAP }); });
     // こみちの 見出し・説明、丸・ふだ・カードの 上には 飾らない(となりの 島の ぶんも。絵が 島を はみ出す ことが ある)
     obs.push(...allBoxes);
-    g.forEach((r, ri) => {
-      const nx = g[ri + 1] ?? groups[gi + 1]?.[0];
-      // 道: 丸から まっすぐ 下 → つぎの 丸の 上で よこへ まがる
-      obs.push({ l: r.cx - 22, r: r.cx + 22, t: r.cy, b: nx ? nx.top + 20 : r.bottom });
-      if (nx) obs.push({ l: Math.min(r.cx, nx.cx) - 22, r: Math.max(r.cx, nx.cx) + 22, t: nx.top, b: nx.top + 44 });
+    g.forEach((r) => {
+      // 道の 線の 上には 小物が かかっても よい(奥の 層。たか 12/20「道と アイテムが 多少 かぶっても いい」)。丸・ふだ・カードは よける
       // いまの カードの まわりは 飾らない(カードより 先に 飾りを 押して 遊ばない ように)
       if (r.goal) r.li.querySelectorAll(".up-card").forEach((e) => obs.push(pad(e.getBoundingClientRect(), 44)));
       if (r.goal) obs.push({ l: r.cx < W / 2 ? r.nl - 70 : r.nr, r: r.cx < W / 2 ? r.nl : r.nr + 70, t: r.cy - 60, b: r.cy + 40 });

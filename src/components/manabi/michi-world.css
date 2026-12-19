@@ -192,3 +192,6 @@
 @keyframes mw-par-far { from { translate: 0 -150px; } to { translate: 0 150px; } }
 @keyframes mw-par-near { from { translate: 0 -70px; } to { translate: 0 70px; } }
 @keyframes mw-par-s { from { translate: 0 -100px; } to { translate: 0 100px; } }
+
+/* れんしゅうの 丸の ふだは 出さない(えんぴつで わかる。たか 12/20「『れんしゅう』の 吹き出しは 不要」) */
+.mx .mw.on .up-tag.mini.k-renshu { display: none; }
