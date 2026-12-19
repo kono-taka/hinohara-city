@@ -104,3 +104,8 @@
 /* 学年の ない みち: 「もう わかる」(なぞを たしかめて とびこえる)。主ボタンの 下に 控えめに */
 :root .mx .up-tobi { margin-top: 8px; min-height: 48px; display: grid; place-items: center; border-radius: 24px; background: #f3f4f6; color: var(--ac-deep); font-size: 16px; font-weight: 700; text-decoration: none; }
 :root .mx .up-tobi:active { transform: translateY(1px); }
+/* 学年の ない みち: つぎの カードの なぞの 絵、ふりかえりの 丸 */
+.mx .up-nazo { background: #fff; border-radius: 16px; padding: 10px; margin: 4px 0 2px; color: var(--mx-ink); }
+.mx .up-nazo svg { max-width: 100%; height: auto; }
+.mx .up-furi .up-node { background: #fff6e0; color: #b7791f; box-shadow: 0 6px 0 #ecd9a8; }
+.mx .up-furi.done .up-node { background: #e8a93a; color: #fff; box-shadow: 0 6px 0 #c58a22; }

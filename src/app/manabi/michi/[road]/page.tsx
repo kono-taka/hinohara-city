@@ -9,6 +9,7 @@ import { bun, plain } from "@/components/manabi/bun";
 import MichiRoad from "@/components/manabi/MichiRoad";
 import type { PathTerm } from "@/components/manabi/UnitPath";
 import { manabiMeta } from "@/lib/manabi/seo";
+import { FURI_KANKAKU, furiBlocks, furiId, furiPath } from "@/lib/manabi/furikaeri";
 import "@/components/manabi/unit-path.css";
 import "@/components/manabi/michi-road.css";
 
@@ -25,33 +26,45 @@ export async function generateMetadata({ params }: { params: Promise<{ road: str
   return manabiMeta({ title: `${r.name}(1〜6年を1本の道で)`, description: "小学1〜6年の単元を、学年で区切らず1本の道に並べました。どこからでも進めて、つまずいたら前にもどれます。", path: `/manabi/michi/${r.key}` });
 }
 
-const KANA = ["", "1ねんせい", "2ねんせい", "3年生{ねんせい}", "4年生{ねんせい}", "5年生{ねんせい}", "6年生{ねんせい}"];
 
 export default async function MichiPage({ params }: { params: Promise<{ road: string }> }) {
   const { road } = await params;
   const r = findRoad(road);
   if (!r) notFound();
   const cs = r.courses.map((s) => findCourse(s)!);
-  // 学年は みちの 上の 看板だけ(「ここから 2ねんせい」。390px で 1行に おさめる)
-  const terms: PathTerm[] = cs.map((c) => ({
-    name: `ここから ${KANA[c.grade]}`,
-    units: c.units.map((u) => ({
-      course: c.slug,
-      slug: u.slug,
-      no: u.no,
-      title: toiOf(u),
-      label: plain(toiOf(u)),
-      photo: unitPhoto(c.slug, u),
-      koma: usesKoma(c.slug, u) ? komaOf(u).map((k) => ({ kind: k.kind, label: komaLabel(k, u) })) : undefined,
-      tags: [],
-    })),
-  }));
+  // 学年の 看板は 出さない(学年は 大人の 区切り。おうちの方の 一覧で 見る)。みちは 1本
+  // なぞを 4つ とく ごとに、前の なぞを まぜる ふりかえりの 丸(furikaeri.ts)
+  const nFuri = furiBlocks(r).length;
+  let nz = 0;
+  const terms: PathTerm[] = [
+    {
+      name: "",
+      units: cs.flatMap((c) =>
+        c.units.map((u) => {
+          const k = u.nazo ? ++nz / FURI_KANKAKU : 0;
+          const furi = u.nazo && Number.isInteger(k) && k <= nFuri ? { id: furiId(r, k), href: furiPath(r, k) } : undefined;
+          return {
+            course: c.slug,
+            slug: u.slug,
+            no: u.no,
+            title: toiOf(u),
+            label: plain(toiOf(u)),
+            photo: unitPhoto(c.slug, u),
+            koma: usesKoma(c.slug, u) ? komaOf(u).map((k) => ({ kind: k.kind, label: komaLabel(k, u) })) : undefined,
+            nazo: u.nazo ? { zu: u.nazo.zu, imi: u.nazo.imi, line: u.nazo.line } : undefined,
+            furi,
+            tags: [],
+          };
+        }),
+      ),
+    },
+  ];
   return (
     <main className={`mx-s-${cs[0].key} mr`}>
       <section className="mx-hero">
         <div className="mx-wrap">
           <h1 className="mx-in">{bun(r.name)}</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun("1ねんせいから 6ねんせいまで、1本{ぽん}の みち。なぞを といて すすもう。")}</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun("なぞを といて すすむ、1本{ぽん}の みち。")}</p>
         </div>
       </section>
       <div className="mx-wrap">

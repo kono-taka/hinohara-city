@@ -9,12 +9,14 @@ import { Tashikame } from "@/components/manabi/Practice";
 import TashikameEnd from "@/components/manabi/TashikameEnd";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
 import { manabiMeta } from "@/lib/manabi/seo";
+import NazoZu from "@/components/manabi/NazoZu";
+import "@/components/manabi/nazo.css";
 import "@/components/manabi/michi-road.css";
 
 /*
  * なぞの たしかめ(学年の ない みち)。「もう わかる」と 思った 子が、単元の さいごの ほうの 問題を 3つ とく。
  * どれも 1かいめで できたら とびこえ。まちがえたら「この なぞを ときに いこう」(とびこえは 鍵では ない)。
- * 文は すくなく(設計案 4.11)。単元の 写真は 問題と 中みが ずれる ことが あるので 出さない(子ども役レビュー 12/18)。なぞの 絵は nazo データが できてから。
+ * 文は すくなく(設計案 4.11)。単元の 写真は 問題と 中みが ずれる ことが あるので 出さない(子ども役レビュー 12/18)。なぞの ある 単元は 入口と 同じ なぞの 絵と 1行(12/19)。
  */
 export const dynamicParams = false;
 
@@ -39,6 +41,7 @@ export default async function TashikamePage({ params }: { params: Promise<{ road
   const { c, u } = hit;
   const pool = (c.key === "sansu" ? scaffoldList(u.practice) : u.practice).filter((x) => !x.open);
   const items = pool.slice(-N);
+  const zu = !!u.nazo && !(u.nazo.zu.k === "fig" && u.nazo.zu.flash);
   const stages: Stage[] = [
     {
       id: "nazo",
@@ -46,7 +49,9 @@ export default async function TashikamePage({ params }: { params: Promise<{ road
       node: (
         <section className="mx-sec mx-kids mr-nazo">
           <p className="mr-nazo-k">なぞ</p>
-          <h1 className="mr-nazo-t">{bun(toiOf(u))}</h1>
+          {/* 単元の 入口と 同じ なぞ(ぱっと見の 絵は えらぶ ところが ないので 出さない) */}
+          {zu && <div className="nz-card"><NazoZu zu={u.nazo!.zu} imi={u.nazo!.imi} /></div>}
+          <h1 className="mr-nazo-t">{bun(zu ? u.nazo!.line : toiOf(u))}</h1>
           <p className="mr-nazo-s">{bun(`${items.length}もん ぜんぶ できたら、ここは とばして いいよ`)}</p>
         </section>
       ),
