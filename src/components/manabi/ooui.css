@@ -47,7 +47,6 @@
 
 /* トップ: つぎの なぞ */
 .mx .ob-next { margin-top: 20px; max-width: 520px; }
-.mx .ob-next-k { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .ob-next-card { display: grid; padding: 12px 12px 16px; border-radius: 22px; border: 2px solid var(--mx-edge, #d9d4c8); box-shadow: 0 4px 0 var(--mx-edge, #d9d4c8); background: #fff; }
 :root .mx .mx-home-hero .ob-q { margin: 10px 4px 0; font-size: 21px; color: var(--mx-ink); max-width: none; }
 .mx .ob-next .ob-ph { max-height: 190px; }
@@ -76,3 +75,9 @@
 }
 /* おうちの 方・先生 向けは いちばん 下 */
 .mx .ob-oya { margin: 48px 0 8px; padding-top: 20px; border-top: 1px solid var(--mx-edge, #d9d4c8); }
+/* トップの みちの カードの 頭(みちの 名前+どこまで 来たか) */
+.mx .ob-next-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 4px 10px; font-size: 17px; color: var(--mx-ink); }
+.mx .ob-next-n { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); white-space: nowrap; }
+.mx .ob-next-n .bar { width: 64px; height: 8px; border-radius: 4px; background: var(--mx-edge, #d9d4c8); overflow: hidden; }
+.mx .ob-next-n .bar i { display: block; height: 100%; background: var(--mx-subj, #14b8a6); border-radius: 4px; }
+.mx .ob-next-h b { display: inline-flex; align-items: center; gap: 8px; color: var(--mx-ink); font-size: 18px; }

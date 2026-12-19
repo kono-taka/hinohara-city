@@ -41,14 +41,25 @@ export default function NextNazo({ road, name, list, starts }: { road: string; /
   const x = nextNazo(list, store, start, starts);
   // はじめての 子に 見せる 写真(みちの はじめ・まん中・おわりの ほうから 1まいずつ)
   const peek = [0, 0.45, 0.85].map((p) => list[Math.floor(list.length * p)]).filter((n) => n?.photo);
+  // とけた 数(とびこえた も ふくむ。みちの 上の どこまで 来たか)
+  const toketa = list.filter((n) => store.units[n.id]?.done).length;
   return (
     <div className="ob-next">
-      <p className="ob-next-k">{x ? (x.word === "ふりかえり" ? "つぎは ふりかえり" : x.word) : bun(name)}</p>
       <div className="ob-next-card">
+        {/* カードの 頭は いつも みちの 名前(12/19 たか「『つぎのなぞ』ってなんだよ」。何の カードかを 先に) */}
+        <p className="ob-next-h">
+          <b>{bun(name)}</b>
+          {x && (
+            <span className="ob-next-n" aria-label={`${list.length}この うち ${toketa}こ とけた`}>
+              <span className="bar" aria-hidden="true"><i style={{ width: `${Math.round((toketa / list.length) * 100)}%` }} /></span>
+              {toketa} / {list.length}
+            </span>
+          )}
+        </p>
         {x?.word === "ふりかえり" ? (
           <>
-            <p className="ob-q">{bun("まえに といた なぞを 3つ、もう いちど とくよ")}</p>
-            <Link href={x.href} className="mx-btn ob-go" onClick={() => setFrom(r)}>はじめる</Link>
+            <p className="ob-q">{bun("まえに といた 問{と}いを 3つ、もう いちど とくよ")}</p>
+            <Link href={x.href} className="mx-btn ob-go" onClick={() => setFrom(r)}>ふりかえる</Link>
           </>
         ) : x ? (
           <>
@@ -60,7 +71,7 @@ export default function NextNazo({ road, name, list, starts }: { road: string; /
             <div className="ob-peek">
               {peek.map((n) => <Image key={n.id} src={n.photo!} alt="" width={300} height={224} sizes="(max-width: 560px) 30vw, 160px" quality={75} priority />)}
             </div>
-            <p className="ob-q">{bun(`なぞが ${list.length}こ。1年生{ねんせい}から 6年生{ねんせい}まで。`)}</p>
+            <p className="ob-q">{bun("1年生{ねんせい}から 6年生{ねんせい}まで、問{と}いを といて すすもう。")}</p>
             <Link href={roadPath(r)} className="mx-btn ob-go">はじめる</Link>
           </>
         )}
