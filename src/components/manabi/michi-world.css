@@ -150,3 +150,12 @@
 .mx .mw.on .mw-pet { opacity: 0.85; }
 .mx .mw.on .up-node { filter: drop-shadow(0 10px 10px rgba(30, 50, 40, 0.28)); }
 .mx .mw.on .up-tag { box-shadow: 0 8px 16px -8px rgba(30, 50, 70, 0.35); }
+
+/*
+ * 地形の 描きこみを なくす(たか 12/20「いっかい、デュオリンゴのように 地形の 描き込みを なくしてみて」):
+ * 白地に、道と 丸と フェルトの 小物だけ。地面・川・崖・湖・はたけの 絵(.mw-land)と もやは 出さない
+ */
+.mx .mw.on { background: #fff; }
+.mx .mw.on .mw-land, .mx .mw.on .mw-fog { display: none; }
+.mx .mw.on .mw-bg::after { display: none; }
+.mx .mw.on .mw-obi, .mx .mw.on .mw-obi.mada { background: #fff; }
