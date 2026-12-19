@@ -127,7 +127,7 @@ async function walkFlow(page, path, out) {
 }
 
 /** ページの中で 始める 練習(ドリル・漢字・50音)。はじめるボタンの 見つけ方 */
-const STARTERS = [".dr-pick", ".kj-go"];
+const STARTERS = [".dr-pick", ".kj-go", ".ym-card"];
 
 async function walkRuns(page, path, out) {
   let runs = 0;
