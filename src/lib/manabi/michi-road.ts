@@ -40,6 +40,14 @@ export const roadOfCourse = (course: string) => (course.startsWith("jitsugi") ? 
 /** 学年の ページから みちへ(その 学年の ところから はじめる。まだ はじめて いない 子だけ) */
 export const roadFrom = (r: Road, course: string) => `${roadPath(r)}?kara=${course}`;
 
+/**
+ * 学年の 教科の もくじ(/manabi/sansu1 など)から みちへの 転送(next.config.ts)。12/19 サイトマップ: もくじは 中継だけの ページに なって いたので なくす。
+ * みちが 1つに 決まる 教科だけ(まとめた 教科は 単元ごとに みちが ちがうので、もくじを のこす)
+ */
+export const COURSE_TO_ROAD: { course: string; road: Road["key"] }[] = ROADS.filter((r) => !r.subj).flatMap((r) =>
+  r.courses.filter((c) => ROADS.filter((x) => x.courses.includes(c)).length === 1).map((course) => ({ course, road: r.key })),
+);
+
 export const findRoad = (key: string) => ROADS.find((r) => r.key === key);
 export const roadPath = (r: Road) => `/manabi/michi/${r.key}`;
 /** 単元の たしかめ(とびこえ)の ページ */

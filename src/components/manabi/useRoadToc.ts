@@ -13,6 +13,8 @@ export default function useRoadToc(toc: string): string {
   return useSyncExternalStore(
     noop,
     () => {
+      // サーバーで サイトマップの 1つ上(みち)を もう 決めて いる ときは それ(ヘッダーの × と そろえる。12/19)
+      if (toc.startsWith("/manabi/michi/")) return toc;
       try {
         const r = findRoad(window.sessionStorage.getItem(FROM) ?? "");
         const course = toc.replace(/^\/manabi\//, "").split(/[/?#]/)[0];

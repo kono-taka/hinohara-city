@@ -118,7 +118,7 @@
 .mx .mn-pager > span:empty { display: none; }
 @media (max-width: 760px) {
   .mx .mn-flow .mn-pager {
-    position: sticky; bottom: 0; z-index: 20;
+    position: sticky; bottom: 0; z-index: var(--mx-z-sticky);
     margin: var(--mx-sp-5) calc(-1 * var(--mx-sp-5)) 0; padding: 12px var(--mx-sp-5) calc(12px + env(safe-area-inset-bottom));
     background: linear-gradient(to bottom, color-mix(in srgb, var(--mx-bg) 0%, transparent), var(--mx-bg) 28%);
   }
@@ -206,7 +206,7 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 }
 .mx main:has(.mn-flow) .mx-unit-hero .mx-wrap { padding: 0; }
 .mx:has(.mx-hnav-lesson) .mn-flow > .mn-trail {
-  position: sticky; top: 0; z-index: 31;
+  position: sticky; top: 0; z-index: var(--mx-z-header);
   height: 52px; margin: -52px 0 var(--mx-sp-4) 44px;
   display: flex; align-items: center;
   pointer-events: none;
@@ -261,7 +261,7 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
  *   まだ = 灰色(押すと 1回だけ 声を かける)、できた = 教科の 色。さいしょの 画面の「もどる」も 灰色で 出して おく。
  */
 .mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--mx-z-sticky);
   margin: 0; padding: 12px max(var(--mx-sp-5), calc((100% - 760px) / 2 + var(--mx-sp-5))) calc(12px + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--mx-bg) 94%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
@@ -269,7 +269,7 @@ a.mx-unit-card:hover::after { background: none; transform: translateX(3px) rotat
 }
 .mx:has(.mx-hnav-lesson) .mn-flow:not(.all) { padding-bottom: 104px; }
 .mx:has(.mx-hnav-lesson) .mn-flow:not(.all) .mn-pager-nudge {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 26;
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); z-index: var(--mx-z-sticky);
   width: min(calc(100% - 32px), 720px); margin: 0;
 }
 .mx .mn-pager-next.wait { --b: var(--mx-sunken); --b-deep: var(--mx-line); --b-ink: var(--mx-ink-3); }

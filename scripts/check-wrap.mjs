@@ -43,7 +43,7 @@ async function urls() {
   const list = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   for (const prefix of CRAWL) list.push(...(await crawl(prefix)));
   const uniq = [...new Set(list)];
-  return ONLY ? uniq.filter((p) => ONLY.some((o) => p.startsWith(o))) : uniq;
+  return ONLY ? uniq.filter((p) => ONLY.some((o) => (o.endsWith("$") ? p === o.slice(0, -1) : p.startsWith(o)))) : uniq;
 }
 
 // ページの中で動かす点検（PhraseWrap と同じ「かたまり」の分け方で見る）

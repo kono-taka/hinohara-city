@@ -19,7 +19,8 @@
     "check:flow": "node scripts/check-flow.mjs",
     "check:ruby": "node scripts/check-ruby.mjs",
     "kodomo": "node scripts/kodomo.mjs",
-    "gazou": "jiti scripts/gazou.mjs"
+    "gazou": "jiti scripts/gazou.mjs",
+    "check:sitemap": "node scripts/check-sitemap.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
