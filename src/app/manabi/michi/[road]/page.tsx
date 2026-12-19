@@ -9,6 +9,7 @@ import { unitPhoto } from "@/lib/manabi/unit-card";
 import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import { bun, plain } from "@/components/manabi/bun";
 import MichiRoad from "@/components/manabi/MichiRoad";
+import MichiWorld from "@/components/manabi/MichiWorld";
 import NazoPick from "@/components/manabi/NazoPick";
 import { roadNazoList } from "@/lib/manabi/michi-nazo-list";
 import type { PathTerm } from "@/components/manabi/UnitPath";
@@ -86,10 +87,12 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
         </div>
       </section>
       <div className="mx-wrap">
-        {/* 丸を おすと なぞの 面が 出る(とく・もう わかる・れんしゅう・もとの なぞ)。みちの 中は さわらない */}
-        <NazoPick road={r.key} list={roadNazoList(r)}>
-          <MichiRoad road={r.key} terms={terms} toi={toi} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
-        </NazoPick>
+        {/* みちの うしろに ワールドマップ(島・小物・のっぴー)を しく。丸を おすと なぞの 面が 出る(とく・もう わかる・れんしゅう・もとの なぞ) */}
+        <MichiWorld road={r.key}>
+          <NazoPick road={r.key} list={roadNazoList(r)}>
+            <MichiRoad road={r.key} terms={terms} toi={toi} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
+          </NazoPick>
+        </MichiWorld>
       </div>
     </main>
   );
