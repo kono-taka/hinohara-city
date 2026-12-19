@@ -86,7 +86,7 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       </section>
       <div className="mx-wrap">
         {/* みちの うしろに ワールドマップ(島・小物・のっぴー)を しく。丸を おすと なぞの 面が 出る(とく・もう わかる・れんしゅう・もとの なぞ) */}
-        <MichiWorld>
+        <MichiWorld road={r.key}>
           <NazoPick road={r.key} list={roadNazoList(r)}>
             <MichiRoad road={r.key} terms={terms} toi={toi} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
           </NazoPick>

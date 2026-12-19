@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import "./michi-world.css";
-import { AREAS, type Item, type Sozai } from "./michi-world-sozai";
+import { AREAS, routeOf, type Area, type Item, type Sozai } from "./michi-world-sozai";
 
 /*
  * みちの ワールドマップ(2026-12-19 たか「スーファミの ワールドマップを 現代風に」。設計メモ: https://claude.ai/artifact/KtEQBUTRaLmjva5PvQ84gK)
@@ -85,7 +85,7 @@ function shape(w: number, h: number, seed: number) {
   return `M${pts.join(" L")}Z`;
 }
 
-function measure(root: HTMLElement): Map | null {
+function measure(root: HTMLElement, route: readonly Area[]): Map | null {
   const lis = [...root.querySelectorAll<HTMLLIElement>(".up-path > li")];
   // 「とけた」「まだ」の 一覧に 切りかえて みちが かくれて いる ときは 地図も 出さない
   if (lis.length === 0 || !lis[0].offsetParent) return null;
@@ -112,7 +112,7 @@ function measure(root: HTMLElement): Map | null {
   // さいごの 島が 小さすぎたら 前の 島に まぜる
   if (groups.length > 1 && groups[groups.length - 1].length < 8) groups[groups.length - 2].push(...(groups.pop() ?? []));
   // 島を エリアに 分ける: みちの 長さに あわせて、はらっぱ から ほしの おか まで ぜんぶ 通る ように
-  const areaOf = groups.map((_, gi) => Math.min(AREAS.length - 1, Math.floor((gi * AREAS.length) / groups.length)));
+  const areaOf = groups.map((_, gi) => Math.min(route.length - 1, Math.floor((gi * route.length) / groups.length)));
   const goalIsl = groups.findIndex((g) => g.some((r) => r.goal));
   const isl: Isl[] = [];
   const bridges: Bridge[] = [];
@@ -138,7 +138,7 @@ function measure(root: HTMLElement): Map | null {
     });
     const inside = (bx: Box) => bx.l > 14 && bx.r < W - 14 && bx.t > top + 12 && bx.b < bottom - 8;
     const free = (bx: Box, room = 0) => inside(bx) && !obs.some((o) => hit(o, { l: bx.l - room, r: bx.r + room, t: bx.t - room, b: bx.b + room }));
-    const area = AREAS[areaOf[gi]];
+    const area = route[areaOf[gi]];
     const ia = gi - areaOf.indexOf(areaOf[gi]);
     const deco: Deco[] = [];
     const put = (z: Sozai | Item, src: string, x: number, y: number, w: number, pet?: Deco["pet"]) => {
@@ -185,15 +185,21 @@ function measure(root: HTMLElement): Map | null {
     }
     // まとまりを 置く。あき地を 残す(つめこむと 落ち着かない)。島の はしに 寄せて、道の まわりは あける
     const want = Math.round(((bottom - top) * W) / 26000);
+    const near = (it: Item, y: number) => deco.some((d) => d.src === srcOf(area.key, it[0]) && Math.abs(d.y - y) < 700);
     const pick = (size: "L" | "S", seed: number, y: number) => {
-      const list = area.items.filter((it) => it[3] === size);
-      const s0 = Math.floor(rnd(seed) * list.length);
-      // 同じ 小物が 1画面に 2つ 出ると 型押しに 見えるので、上下 700px に あれば つぎの 小物へ
-      for (let t = 0; t < list.length; t++) {
-        const it = list[(s0 + t) % list.length];
-        if (!deco.some((d) => d.src === srcOf(area.key, it[0]) && Math.abs(d.y - y) < 700)) return it;
+      // 同じ 小物が 1画面に 2つ 出ると 型押しに 見えるので、上下 700px に ない ものを えらぶ。
+      // その 大きさが 出つくしたら もう 一方の 大きさから、それでも なければ 島で いちばん 少ない ものを
+      const same = area.items.filter((it) => it[3] === size);
+      const other = area.items.filter((it) => it[3] !== size);
+      for (const list of [same, other]) {
+        const s0 = Math.floor(rnd(seed) * list.length);
+        for (let t = 0; t < list.length; t++) {
+          const it = list[(s0 + t) % list.length];
+          if (!near(it, y)) return it;
+        }
       }
-      return list[s0];
+      const used = (it: Item) => deco.filter((d) => d.src === srcOf(area.key, it[0])).length;
+      return [...area.items].sort((p, q) => used(p) - used(q))[0];
     };
     let placed = 0;
     for (const [, x0, y0] of cand) {
@@ -241,7 +247,7 @@ function hop(e: MouseEvent<HTMLButtonElement>) {
   el.classList.add("hop");
 }
 
-export default function MichiWorld({ children }: { children: ReactNode }) {
+export default function MichiWorld({ road, children }: { road: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<Map | null>(null);
@@ -254,7 +260,7 @@ export default function MichiWorld({ children }: { children: ReactNode }) {
     let raf = 0;
     const run = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setMap(measure(el)));
+      raf = requestAnimationFrame(() => setMap(measure(el, routeOf(road))));
     };
     run();
     const ro = new ResizeObserver(run);
@@ -267,7 +273,7 @@ export default function MichiWorld({ children }: { children: ReactNode }) {
       ro.disconnect();
       mo.disconnect();
     };
-  }, []);
+  }, [road]);
 
   // のっぴーが 歩く: まえに 見た ときの 丸より 先に 進んで いたら、そこから 歩いて くる
   const goalAt = map?.goalAt ?? -1;
