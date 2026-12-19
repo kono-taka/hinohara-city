@@ -40,7 +40,20 @@ const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1)
  * いまの ますから つづけて かぞえる(Laski・Siegler 2014): すすむ ますを じぶんで タッチする。
  */
 export function Sugoroku({ max }: { max: 10 | 20 }) {
-  const dmax = max === 10 ? 3 : 6;
+  // ふつうの さいころ(1〜6)。ゴールは ぴったり。おおい ぶんは もどる(すごろくの「あがりは ぴったり」)
+  const dmax = 6;
+  /** from から d すすんだ みち(ゴールを こえたら もどる) */
+  const pathOf = (from: number, d: number) => {
+    const out: number[] = [];
+    let at = from;
+    let dir = 1;
+    for (let i = 0; i < d; i++) {
+      if (at === max) dir = -1;
+      at += dir;
+      out.push(at);
+    }
+    return out;
+  };
   // 5ますで 1だん(10の わくと おなじ 5の まとまり)。左から 右、上から 下へ よむ
   const per = 5;
   const rows = max / per;
@@ -54,7 +67,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
   const [pos, setPos] = useState<[number, number]>([0, 0]); // [きみ, のっぴー]
   const [turn, setTurn] = useState<"noppy" | "me">("noppy");
   const [phase, setPhase] = useState<"roll" | "pick" | "move" | "end">("roll");
-  const [die, setDie] = useState(max === 10 ? 2 : 3);
+  const [die, setDie] = useState(3);
   const [rolling, setRolling] = useState(false);
   const [hops, setHops] = useState<number[]>([]);
   const [miss, setMiss] = useState<number | null>(null);
@@ -73,10 +86,8 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
   };
 
   // 1ますずつ ぴょんと すすみ、とまった ますの かずを 出す
-  const hop = (who: 0 | 1, from: number, to: number, after: () => void) => {
+  const hop = (who: 0 | 1, seq: number[], after: () => void) => {
     setPhase("move");
-    const seq: number[] = [];
-    for (let k = from + 1; k <= to; k++) seq.push(k);
     seq.forEach((k, i) => later(() => {
       setPos((p) => (who === 0 ? [k, p[1]] : [p[0], k]));
       setHops((h) => [...h, k]);
@@ -94,8 +105,9 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
       if (who === "noppy") {
         later(() => {
           const from = pos[1];
-          const to = Math.min(max, from + d);
-          hop(1, from, to, () => {
+          const seq = pathOf(from, d);
+          const to = seq[seq.length - 1];
+          hop(1, seq, () => {
             if (to === max) { setWinner("noppy"); setPhase("end"); return; }
             setDemo(false);
             setTurn("me");
@@ -121,7 +133,8 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
   const pick = (n: number) => {
     if (phase !== "pick" || turn !== "me") return;
     const from = pos[0];
-    const to = Math.min(max, from + die);
+    const seq = pathOf(from, die);
+    const to = seq[seq.length - 1];
     if (n !== to) {
       // ちがう ますは ぷるっと ゆれる。もういちど えらべる
       setMiss(n);
@@ -130,7 +143,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
       return;
     }
     setWrongs(0);
-    hop(0, from, to, () => {
+    hop(0, seq, () => {
       if (to === max) { setWinner("me"); setPhase("end"); return; }
       setTurn("noppy");
       setPhase("roll");
@@ -159,7 +172,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
         {Array.from({ length: max }, (_, i) => {
           const n = i + 1;
           const { x, y } = xy(n);
-          const canPick = phase === "pick" && turn === "me" && n > pos[0];
+          const canPick = phase === "pick" && turn === "me" && n !== pos[0];
           const passed = hops.includes(n);
           return (
             <g key={n} onClick={() => pick(n)} role={canPick ? "button" : undefined} aria-label={canPick ? `${n}の ます` : undefined}
@@ -199,7 +212,8 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
         {showHint && (
           <p className="kz-hint">
             ちがうよ。さいころは {die}。{pos[0] === 0 ? "ここから" : `${pos[0]}から`} {die}つ すすもう
-            {wrongs >= 2 && <><br />{Array.from({ length: Math.min(die, max - pos[0]) }, (_, i) => pos[0] + i + 1).join("、")}</>}
+            {pos[0] + die > max && <><br />{max}で ぴったり とまらない ときは、{max}から もどるよ</>}
+            {wrongs >= 2 && <><br />{pathOf(pos[0], die).join("、")}</>}
           </p>
         )}
       </div>
