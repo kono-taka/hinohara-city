@@ -5,9 +5,8 @@ import type { Metadata } from "next";
 import { ldJson, manabiMeta, siteLd } from "@/lib/manabi/seo";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import GradePicker from "@/components/manabi/GradePicker";
-import Diagram from "@/components/manabi/Diagram";
 import NextNazo from "@/components/manabi/NextNazo";
-import { findRoad, roadPath } from "@/lib/manabi/michi-road";
+import { ROADS, findRoad, roadPath } from "@/lib/manabi/michi-road";
 import { roadNazoList, roadStarts } from "@/lib/manabi/michi-nazo-list";
 import "@/components/manabi/nazo.css";
 import "@/components/manabi/ooui.css";
@@ -58,13 +57,44 @@ const an = { h: ["いつでも ひらけた、", "まなびの はらっぱ。"]
 // 読点で 2行に 分ける(スマホで「自分の|ペースで」と 切れないように)
 const lead = ["小学校{しょうがっこう}で 習{なら}う ことを、", "自分{じぶん}の ペースで 学{まな}ぼう。"];
 
+
+/** トップに 出す みちの 名前(全学年の 入口なので 漢字+ふりがな) */
+const ROAD_NAME: Record<string, string> = {
+  sansu: "算数{さんすう}の みち",
+  kokugo: "国語{こくご}の みち",
+  seikatsu: "生活{せいかつ}の みち",
+  rika: "理科{りか}の みち",
+  shakai: "社会{しゃかい}の みち",
+  eigo: "英語{えいご}の みち",
+  katei: "家庭{かてい}の みち",
+  jitsugi: "音楽{おんがく}・図工{ずこう}・体育{たいいく}の みち",
+};
+
+/** なかまの 絵(PC は いちばん 上の 右、スマホは「なかまを しょうかい」の 上) */
+function Stage({ className }: { className: string }) {
+  return (
+    <div className={`mx-stage ${className}`} aria-hidden="true">
+      <div className="mx-stage-bg" />
+      {stage.map((it, i) => (
+        <div key={it.name} className="mx-stage-item mx-pop-in" style={{ left: it.left, top: it.top, width: it.size, ["--i" as string]: i + 2 }}>
+          {NAKAMA_E.includes(it.name) ? (
+            <Image className="mx-stage-e" src={`/manabi/nakama/${it.name}-e.webp`} alt="" width={320} height={320} quality={90} priority />
+          ) : CAST[it.name] ? <Cast id={it.name as "hinopon"} anims={CAST[it.name]} every={9} /> : <Illust name={it.name} size={160} />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ManabiHome() {
   const road = findRoad("sansu")!;
   const nazoList = roadNazoList(road);
-  const pick = [0.12, 0.45, 0.85].map((p) => nazoList[Math.floor(nazoList.length * p)].photo).filter((x): x is string => !!x);
+  /** みちの 写真(はじめ・まん中・おわりの ほうから 1まいずつ) */
+  const peek = (list: { photo?: string }[]) => [0.12, 0.45, 0.85].map((p) => list[Math.floor(list.length * p)]?.photo).filter((x): x is string => !!x);
+  /** 教科の みち(どうとくは「いまを 生きる 力」から 入る。同じ ものへの 入口は 1つ) */
+  const MICHI = ROADS.filter((r) => r.key !== "doutoku").map((r) => ({ href: roadPath(r), name: ROAD_NAME[r.key] ?? r.name, th: r.key === "sansu" ? peek(nazoList) : peek(roadNazoList(r)) }));
   /** はらっぱに ある もの(名前は ものの 名前。全学年の 入口なので 漢字+ふりがな) */
   const MONO: { href: string; name: string; th: string[] }[] = [
-    { href: roadPath(road), name: "算数{さんすう}の みち", th: pick },
     { href: "/manabi/kanji", name: "漢字{かんじ}", th: ["山", "川", "日"] },
     { href: "/manabi/zukan", name: "草花{くさばな}と 虫{むし}", th: ["hotokenoza", "minminzemi", "nazuna"].map((x) => `/manabi/zukan/zukan-${x}.webp`) },
     { href: "/manabi/chizucho", name: "日本{にほん}の 地図{ちず}", th: [1, 13, 47].map((x) => `/manabi/photo/chizucho-${x}.webp`) },
@@ -87,24 +117,28 @@ export default function ManabiHome() {
             </p>
             {/* 何年生かを 聞く 前に、さわれる もの(なぞ)を 1つ 見せる(12/19 たか「オブジェクト指向UIで」) */}
             <NextNazo road={road.key} name="算数{さんすう}の みち" list={nazoList} starts={roadStarts(road)} />
-            <p className="gr-home-facts mx-in" style={{ ["--i" as string]: 4 }}>学習指導要領にそった小学1〜6年の教科を、無料・広告なし・登録なしで。</p>
-            <p className="gr-home-more mx-in" style={{ ["--i" as string]: 4 }}><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
           </div>
-          <div className="mx-stage" aria-hidden="true">
-            <div className="mx-stage-bg" />
-            {stage.map((it, i) => (
-              <div key={it.name} className="mx-stage-item mx-pop-in" style={{ left: it.left, top: it.top, width: it.size, ["--i" as string]: i + 2 }}>
-                {NAKAMA_E.includes(it.name) ? (
-                  <Image className="mx-stage-e" src={`/manabi/nakama/${it.name}-e.webp`} alt="" width={320} height={320} quality={90} priority />
-                ) : CAST[it.name] ? <Cast id={it.name as "hinopon"} anims={CAST[it.name]} every={9} /> : <Illust name={it.name} size={160} />}
-              </div>
-            ))}
-          </div>
+          <Stage className="mx-stage-hero" />
         </div>
       </section>
 
       <div className="mx-wrap">
-        {/* はらっぱに ある もの。やる こと(べんきょう・ドリル)で なく、もの(なぞ・字・生きもの・地図)を ならべる */}
+        {/* 教科の みち。学年を えらばなくても、どの 教科からでも 入れる(12/19 全部の 教科が 学年またぎの みちに なった) */}
+        <h2 className="mx-sec-title mx-reveal">{bun("教科{きょうか}の みち")}</h2>
+        <ul className="ob-mono">
+          {MICHI.map((m) => (
+            <li key={m.href} className="mx-reveal">
+              <Link href={m.href}>
+                <span className="th" aria-hidden="true">
+                  {m.th.map((t) => (t.startsWith("/") ? <Image key={t} src={t} alt="" width={160} height={160} sizes="(max-width: 720px) 14vw, 80px" quality={75} /> : <span key={t}>{t}</span>))}
+                </span>
+                <b>{bun(m.name)}</b>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* はらっぱに ある もの。やる こと(べんきょう・ドリル)で なく、もの(字・生きもの・地図)を ならべる */}
         <h2 className="mx-sec-title mx-reveal">{bun("はらっぱに ある もの")}</h2>
         <ul className="ob-mono">
           {MONO.map((m) => (
@@ -118,26 +152,6 @@ export default function ManabiHome() {
             </li>
           ))}
         </ul>
-
-        {/* 学年は 入口の 手続きで なく、さがす ときの しぼりこみ */}
-        <h2 className="mx-sec-title mx-reveal">{bun("学年{がくねん}で さがす")}</h2>
-        <GradePicker />
-
-        <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
-        <p className="mx-sec-lead mx-reveal">{bun("「日」「野」「原」から うまれた 3にんと、情報{じょうほう}の 先生{せんせい}。")}</p>
-        <div className="mx-grid mx-chars-grid">
-          {characters.map((c, i) => (
-            <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
-              <span className="pic">
-                {CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}
-              </span>
-              <span className="kanji" aria-hidden="true">{c.kanji}</span>
-              <h3>{bun(c.name.replace("先生", "先生{せんせい}"))}</h3>
-              <span className="mx-chip">{c.role}</span>
-              <p>{c.text}</p>
-            </div>
-          ))}
-        </div>
 
         <h2 className="mx-sec-title mx-reveal">{bun("いまを 生{い}きる 力{ちから}")}</h2>
         <p className="mx-sec-lead mx-reveal">{bun("情報{じょうほう}・お金{かね}・言葉{ことば}・心{こころ}。学年{がくねん}で 分{わ}けずに、くらしの 中{なか}で すぐ 使{つか}える 学{まな}びだよ。")}</p>
@@ -154,18 +168,34 @@ export default function ManabiHome() {
           ))}
         </div>
 
-        <h2 className="mx-sec-title mx-reveal">まなびの すすめかた</h2>
-        <Diagram
-          d={{
-            k: "steps",
-            items: [
-              { icon: "idea", text: "かんがえよう" },
-              { icon: "play", text: "すこしずつ やって みよう" },
-              { icon: "practice", text: "れんしゅう" },
-              { icon: "think", text: "なぜ? を かんがえよう" },
-            ],
-          }}
-        />
+        {/* 学年は 入口の 手続きで なく、さがす ときの しぼりこみ */}
+        <h2 className="mx-sec-title mx-reveal">{bun("学年{がくねん}で さがす")}</h2>
+        <GradePicker />
+
+
+        <h2 className="mx-sec-title mx-reveal">なかまを しょうかい</h2>
+        {/* スマホでは 上の 絵を ここに(はじめの 画面を なぞと みちに つかう) */}
+        <Stage className="mx-stage-sp" />
+        <p className="mx-sec-lead mx-reveal">{bun("「日」「野」「原」から うまれた 3にんと、情報{じょうほう}の 先生{せんせい}。")}</p>
+        <div className="mx-grid mx-chars-grid">
+          {characters.map((c, i) => (
+            <div key={c.name} className={`mx-card mx-char-card mx-reveal`} style={{ ["--i" as string]: i }}>
+              <span className="pic">
+                {CAST[c.icon] ? <Cast id={c.icon as "hinopon"} anims={CAST[c.icon]} size={112} /> : <Illust name={c.icon} size={112} />}
+              </span>
+              <span className="kanji" aria-hidden="true">{c.kanji}</span>
+              <h3>{bun(c.name.replace("先生", "先生{せんせい}"))}</h3>
+              <span className="mx-chip">{c.role}</span>
+              <p>{c.text}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* おうちの 方・先生 向けは いちばん 下に(子どもの じゃまに ならない ように) */}
+        <div className="ob-oya mx-reveal">
+          <p className="gr-home-facts">学習指導要領にそった小学1〜6年の教科を、無料・広告なし・登録なしで。</p>
+          <p className="gr-home-more"><Link href="/manabi/about">おうちのかた・先生へ</Link></p>
+        </div>
       </div>
     </main>
   );
