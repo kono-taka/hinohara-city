@@ -93,17 +93,21 @@ export function Bus({ mode }: { mode: "tasu" | "hiku" | "mix" }) {
   const [done, setDone] = useState(0);
 
   const total = q.moves.reduce((s, m) => s + m, q.start);
-  const run = (qq: BusQ) => {
+  // ゆっくり 見せる(たか 12/19「?ってなった」): のっている 人 3びょう → ドアが しまる → バスてい 1つ 3びょう
+  const SHOW = 3000;
+  const SHUT = 1400;
+  const STOP = 3200;
+  const run = (qq: BusQ, keep = false) => {
     setStep("show");
-    later(() => setStep("shut"), 1800);
-    qq.moves.forEach((_, i) => later(() => setStep(i), 2600 + i * 2400));
+    later(() => setStep("shut"), SHOW);
+    qq.moves.forEach((_, i) => later(() => setStep(i), SHOW + SHUT + i * STOP));
     later(() => {
       const t = qq.moves.reduce((s, m) => s + m, qq.start);
       // よくある まちがい: さいごの 人数だけ・おりたのに たした かず
       const wrong = [Math.abs(qq.moves[qq.moves.length - 1]), qq.start + qq.moves.reduce((s, m) => s + Math.abs(m), 0)];
-      setOpts(choices(t, wrong, 0, 10));
+      if (!keep) setOpts(choices(t, wrong, 0, 10));
       setStep("ask");
-    }, 2600 + qq.moves.length * 2400);
+    }, SHOW + SHUT + qq.moves.length * STOP);
   };
   const started = useRef(false);
   useEffect(() => {
@@ -155,7 +159,7 @@ export function Bus({ mode }: { mode: "tasu" | "hiku" | "mix" }) {
         {step === "show" ? (
           <p className="kz-say">バスに {q.start}にん</p>
         ) : step === "shut" ? (
-          <p className="kz-say">しゅっぱつ!</p>
+          <p className="kz-say">ドアが しまって、なかが 見えなく なったよ</p>
         ) : typeof step === "number" ? (
           <p className="kz-say">{move > 0 ? `${move}にん のるよ` : `${-move}にん おりるよ`}</p>
         ) : step === "ask" ? (
@@ -166,6 +170,7 @@ export function Bus({ mode }: { mode: "tasu" | "hiku" | "mix" }) {
                 <button key={n} type="button" className={`kz-num${miss === n ? " miss" : ""}`} onClick={() => pick(n)}>{n}</button>
               ))}
             </div>
+            <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={() => run(q, true)}>もういっかい 見る</button></div>
             {miss !== null && <p className="kz-hint">ちがうよ。はじめは {q.start}にん。{q.moves.map((m) => (m > 0 ? `${m}にん のった` : `${-m}にん おりた`)).join("、")}ね</p>}
           </>
         ) : (
