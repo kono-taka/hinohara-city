@@ -6,5 +6,5 @@ export const IMA: { href: string; key: string; title: string; sub: string }[] = 
   { href: "/manabi/joho", key: "joho", title: "情報{じょうほう}", sub: "わからない ことを 調{しら}べる・ネットの きまり" },
   { href: "/manabi/okane", key: "okane", title: "お金{かね}・社会{しゃかい}", sub: "お金{かね}の 使{つか}い方{かた}と 仕事{しごと}" },
   { href: "/manabi/eigo", key: "gaikoku", title: "英語{えいご}で 話{はな}そう", sub: "声{こえ}で 英語{えいご}の おしゃべり" },
-  { href: "/manabi/doutoku", key: "doutoku", title: "道徳{どうとく}", sub: "心{こころ}と くらしの 問{と}い" },
+  { href: "/manabi/michi/doutoku", key: "doutoku", title: "道徳{どうとく}", sub: "心{こころ}と くらしの 問{と}い" },
 ];

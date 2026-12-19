@@ -66,3 +66,13 @@
 .mx .ob-peek img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
 .mx .ob-list-h { margin: 28px 0 12px; font-size: 17px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .ob-back { justify-self: start; min-height: 44px; margin: -52px 0 8px; padding: 0 14px; max-width: calc(100% - 110px); border-radius: 22px; border: 2px solid var(--mx-edge, #d9d4c8); background: #fff; color: var(--mx-ink); font: inherit; font-size: 15px; font-weight: 700; line-height: 1.3; text-align: left; cursor: var(--mx-cur-pointer, pointer); }
+
+/* トップの ならび(12/19): なかまの 絵は PC では いちばん 上の 右、スマホでは「なかまを しょうかい」の 上。
+   スマホの はじめの 画面を 絵だけで つかわない */
+.mx .mx-stage-sp { display: none; }
+@media (max-width: 760px) {
+  .mx .mx-stage-hero { display: none; }
+  .mx .mx-stage-sp { display: block; max-width: 260px; margin: 8px auto 0; }
+}
+/* おうちの 方・先生 向けは いちばん 下 */
+.mx .ob-oya { margin: 48px 0 8px; padding-top: 20px; border-top: 1px solid var(--mx-edge, #d9d4c8); }
