@@ -46,7 +46,7 @@ export default function MichiRoad({ road, terms, starts, canTobi, toi }: { road:
     }
   };
   // はじめての 子は、学年を 聞かずに なぞで はじめの 位置を 決める(MichiKimeru)
-  if (!start && !started) return <MichiKimeru toi={toi} onDone={choose} />;
+  if (!start && !started) return <MichiKimeru toi={toi} first={starts[0]} onDone={choose} />;
   // 前の 版で こたえた 学年(数字)も そのまま 読む
   const at = start.includes("/") ? start : starts[(Number(start) || 1) - 1];
   return (

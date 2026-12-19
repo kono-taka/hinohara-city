@@ -10,7 +10,7 @@ export default function NazoZu({ zu, imi, done }: { zu: Zu; imi: string; /** こ
     const gap = 64;
     const w = n * gap;
     const apples = (cx: number, faint: boolean) =>
-      [[-10, 46], [4, 46], [-3, 34]].slice(0, Math.min(zu.per, 3)).map(([dx, y], i) => <circle key={i} cx={cx + dx} cy={y} r={7} fill="#f2574a" opacity={faint ? 1 : 1} />);
+      (zu.per >= 4 ? [[-11, 46], [3, 46], [-7, 34], [7, 34]] : [[-10, 46], [4, 46], [-3, 34]]).slice(0, Math.min(zu.per, 4)).map(([dx, y], i) => <circle key={i} cx={cx + dx} cy={y} r={7} fill="#f2574a" opacity={faint ? 1 : 1} />);
     return (
       <svg className="nz-zu" viewBox={`0 0 ${w} 112`} role="img" aria-label={imi}>
         {Array.from({ length: n }, (_, i) => {

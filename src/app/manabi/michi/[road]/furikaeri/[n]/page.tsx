@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ROADS, findRoad, roadPath } from "@/lib/manabi/michi-road";
-import { furiBlocks, furiId, furiPick, furiToi } from "@/lib/manabi/furikaeri";
+import { furiBlocks, furiId, furiToi } from "@/lib/manabi/furikaeri";
 import { bun } from "@/components/manabi/bun";
 import { FuriEnd, FuriRun } from "@/components/manabi/Furikaeri";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
@@ -28,7 +28,7 @@ export default async function FurikaeriPage({ params }: { params: Promise<{ road
   const blocks = r ? furiBlocks(r) : [];
   const k = Number(n);
   if (!r || !(k >= 1 && k <= blocks.length)) notFound();
-  const items = furiToi(furiPick(blocks, k), k);
+  const items = furiToi(blocks, k);
   const id = furiId(r, k);
   const stages: Stage[] = [
     {

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { findCourse } from "@/lib/manabi/courses";
 import { ROADS, findRoad } from "@/lib/manabi/michi-road";
 import { toiOf } from "@/lib/manabi/toi";
-import { scaffoldList } from "@/lib/manabi/gen";
 import type { Toi } from "@/components/manabi/MichiKimeru";
 import { unitPhoto } from "@/lib/manabi/unit-card";
 import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
@@ -68,17 +67,9 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       ),
     },
   ];
-  // はじめの 位置を 決める 問い: なぞが あれば なぞ、なければ たしかめと 同じ さいごの 問題
-  const toi: Toi[] = cs.flatMap((c) =>
-    c.units.flatMap((u): Toi[] => {
-      const id = `${c.slug}/${u.slug}`;
-      const title = toiOf(u);
-      if (u.nazo) return [{ id, title, nazo: u.nazo }];
-      // なぞの ない 単元は、こたえが 数の 問題だけ(ことばの えらびは 問いの ことばあわせで 当たる。子ども役レビュー 12/19)
-      const ex = (c.key === "sansu" ? scaffoldList(u.practice) : u.practice).filter((x) => !x.open && /^[0-9.\/]+$/.test(x.a)).at(-1);
-      return ex ? [{ id, title, ex }] : [];
-    }),
-  );
+  // はじめの 位置を 決める 問い: なぞの ある 単元だけ(れんしゅうの 問題は 単元の 外で 1つだけ 出すと 何を なぜ 聞くのか わからない。たか 12/19「意味不明」)
+  const all = cs.flatMap((c) => c.units.map((u) => ({ id: `${c.slug}/${u.slug}`, title: toiOf(u), nazo: u.nazo })));
+  const toi: Toi[] = all.flatMap((u, i) => (u.nazo ? [{ id: u.id, title: u.title, nazo: u.nazo, next: all[i + 1] && { id: all[i + 1].id, title: all[i + 1].title } }] : []));
   return (
     <main className={`mx-s-${cs[0].key} mr`}>
       <section className="mx-hero">
