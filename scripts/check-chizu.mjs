@@ -65,6 +65,8 @@ for (const width of WIDTHS) {
     await page.evaluate((k) => localStorage.setItem(`manabi:michi-start:${k}`, "1"), key);
     await page.goto(BASE + path, { waitUntil: "load", timeout: 120000 });
     await page.waitForTimeout(2500);
+    // 置き場所を はかる(パララックスの ずれは 見る 位置で かわるので 止める。小物は 丸の 下の 層、動物は ±18px で 置く ときの あきの 中)
+    await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important}" });
     // 下まで 見て 遅れて 出る 物も 置かせる
     const H = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < H; y += 800) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(30); }

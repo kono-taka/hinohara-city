@@ -159,3 +159,20 @@
 .mx .mw.on .mw-land, .mx .mw.on .mw-fog { display: none; }
 .mx .mw.on .mw-bg::after { display: none; }
 .mx .mw.on .mw-obi, .mx .mw.on .mw-obi.mada { background: #fff; }
+
+/*
+ * パララックス(たか 12/20「フェルトの アイテムを 一個 後ろの レイヤーで パララックスに」):
+ * 小物と 動物は、画面を 動かすと 道と 丸より ゆっくり 動く(見えて いる 間に 上下 28px、動物は 18px)。奥に ある ように 見える。
+ * 小物は 丸・ふきだしの 下の 層なので、ずれて かさなっても 下を くぐる 形に なる
+ * スクロールに むすびつけた CSS アニメーション(view())で、JS の 計算なし。使えない ブラウザと「動きを へらす」設定では 動かない。
+ * 大きく 動かすと 酔いやすい(NN/g「Parallax Scrolling」)ので 小さく
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mx .mw.on .mw-deco { animation: mw-par linear both; animation-timeline: view(); }
+    /* 動物は 丸・ふきだしより 上の 層に あって 押せる。置く ときの あき(22px)の 中で 動かす */
+    .mx .mw.on .mw-pet img { animation: mw-par-s linear both; animation-timeline: view(); }
+  }
+}
+@keyframes mw-par { from { translate: 0 -28px; } to { translate: 0 28px; } }
+@keyframes mw-par-s { from { translate: 0 -18px; } to { translate: 0 18px; } }
