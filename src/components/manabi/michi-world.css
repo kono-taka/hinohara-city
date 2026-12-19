@@ -21,8 +21,9 @@
 .mx .mw-isl.fog1 .mw-deco { opacity: 0.6; filter: grayscale(0.4) saturate(0.8); }
 .mx .mw-isl.fog2 .mw-deco { opacity: 0.35; filter: grayscale(0.7); }
 .mx .mw-fog { position: absolute; inset: -14px -6px; border-radius: 60px; }
-.mx .mw-isl.fog1 .mw-fog { background: linear-gradient(rgba(240, 246, 249, 0.15), rgba(240, 246, 249, 0.55) 40%); }
-.mx .mw-isl.fog2 .mw-fog { background: rgba(240, 246, 249, 0.7); }
+/* 地面の 色は のこして、エリアの ちがいは 先でも わかる ように(子ども役レビュー 12/19) */
+.mx .mw-isl.fog1 .mw-fog { background: linear-gradient(rgba(240, 246, 249, 0.05), rgba(240, 246, 249, 0.3) 40%); }
+.mx .mw-isl.fog2 .mw-fog { background: rgba(240, 246, 249, 0.4); }
 
 /* のっぴー: いまの 丸の よこに 立つ。歩く ときは 前の 丸から */
 .mx .mw-noppy { position: absolute; z-index: 2; width: 48px; height: auto; pointer-events: none; transform: translateY(-100%); filter: drop-shadow(0 4px 3px rgba(40, 60, 30, 0.35)); transition: left 900ms var(--mx-ease-out, ease-out), top 900ms var(--mx-ease-out, ease-out); animation: mw-bob 1.4s ease-in-out infinite; }
@@ -40,3 +41,21 @@
 :root .mx .mw.on .up-line.lit { width: 10px; margin-left: 1px; background: var(--mx-subj); }
 .mx .mw.on .up-sum, .mx .mw.on .up-note, .mx .mw.on .up-all { position: relative; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: 0 4px 12px -6px rgba(30, 50, 70, 0.3); }
 .mx .mw.on .up-sum { margin-top: 12px; }
+
+/* エリアの 名前: 木の かんばん(くいに 打った 板)。白い まるい ふだは ボタンや ふきだしに 見えるので つかわない(子ども役レビュー 12/19) */
+.mx .mw-sign { position: absolute; translate: -50% 0; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; white-space: nowrap; border-radius: 4px; background: repeating-linear-gradient(#b48a5c 0 9px, #a97f52 9px 10px); color: #fff8e8; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-shadow: 0 1px 0 rgba(80, 50, 20, 0.6); box-shadow: inset 0 -3px 0 rgba(90, 60, 30, 0.35), 2px 5px 6px -3px rgba(40, 50, 30, 0.45); }
+.mx .mw-sign::after { content: ""; position: absolute; left: 50%; top: 100%; width: 6px; height: 16px; margin-left: -3px; background: #8c6440; border-radius: 0 0 2px 2px; box-shadow: 2px 4px 4px -2px rgba(40, 50, 30, 0.4); z-index: -1; }
+.mx .mw-isl.fog2 .mw-sign { opacity: 0.75; }
+
+/* どうぶつ と めずらしい もの: 押すと ぴょん(ごほうびでは なく、さわると 動く だけ) */
+.mx .mw-pets { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.mx .mw-pet { position: absolute; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; transform-origin: 50% 92%; -webkit-tap-highlight-color: transparent; }
+.mx .mw-pet img { display: block; width: 100%; height: 100%; }
+.mx .mw-pet.fog1 { opacity: 0.6; filter: grayscale(0.4) saturate(0.8); }
+.mx .mw-pet.fog2 { opacity: 0.35; filter: grayscale(0.7); }
+.mx .mw-pet.hop { animation: mw-hop 620ms cubic-bezier(0.3, 0.7, 0.4, 1); }
+@keyframes mw-hop { 0% { transform: none; } 20% { transform: scale(1.08, 0.9); } 45% { transform: translateY(-14px) scale(0.96, 1.06) rotate(-6deg); } 70% { transform: translateY(0) scale(1.06, 0.94) rotate(3deg); } 100% { transform: none; } }
+/* めずらしい もの: ときどき ちいさく きらっと する */
+.mx .mw-pet.rare::after { content: ""; position: absolute; right: 2px; top: 4px; width: 14px; height: 14px; background: conic-gradient(from 45deg, transparent 0 20%, #fff 25%, transparent 30% 45%, #fff 50%, transparent 55% 70%, #fff 75%, transparent 80% 95%, #fff 100%); mask: radial-gradient(circle, #000 0 30%, transparent 70%); opacity: 0; animation: mw-kira 3.2s ease-in-out infinite; }
+@keyframes mw-kira { 0%, 70%, 100% { opacity: 0; scale: 0.4; } 80% { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .mx .mw-pet.hop { animation: none; } .mx .mw-pet.rare::after { animation: none; opacity: 0.8; } }
