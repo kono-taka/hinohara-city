@@ -3,6 +3,9 @@ import { helpFigure } from "./scaffold";
 import type { Exercise, Figure } from "./types";
 import { UPPER } from "./sansu-upper";
 
+/** 人数の 言いかた(1にん・2にん でなく ひとり・ふたり) */
+const nin = (n: number) => (n === 1 ? "ひとり" : n === 2 ? "ふたり" : `${n}にん`);
+
 /*
  * れんしゅう問題を その場で つくる(1ねん さんすう)
  *
@@ -184,7 +187,7 @@ const wordAddQ = (r: Rng, t: (typeof THINGS)[number], p1: string, p2: string, a:
     case 0:
       return eq(`${p1}さんは ${t.name}を ${a}${t.c}、${p2}さんは ${b}${t.c} もって います。あわせて なん${t.c}?`, a + b);
     case 1:
-      return eq(`こうえんで ${a}にん あそんで います。${b}にん きました。みんなで なんにん?`, a + b);
+      return eq(`こうえんで ${nin(a)} あそんで います。${nin(b)} きました。みんなで なんにん?`, a + b);
     case 2:
       return eq(`${t.name}を ${a}${t.c} もって います。おばあちゃんから ${b}${t.c} もらいました。ぜんぶで なん${t.c}?`, a + b);
     default:
@@ -215,9 +218,9 @@ const wordSubQ = (r: Rng, t: (typeof THINGS)[number], p1: string, p2: string, a:
       return eq(`${p1}さんは ${t.name}を ${a}${t.c}、${p2}さんは ${b}${t.c} もって います。ちがいは なん${t.c}?`, a - b, !borrow ? { k: "match", top: a, bottom: b } : undefined);
     case 2:
       // もとめる のは「のこりの ぶぶん」(求補)
-      return eq(`こどもが ぜんぶで ${a}にん います。そのうち ${b}にんが ぼうしを かぶって います。かぶって いない こどもは なんにん?`, a - b);
+      return eq(`こどもが ぜんぶで ${nin(a)} います。そのうち ${nin(b)}が ぼうしを かぶって います。かぶって いない こどもは なんにん?`, a - b);
     default:
-      return eq(`バスに ${a}にん のって います。つぎの バスていで ${b}にん おりました。いま なんにん?`, a - b);
+      return eq(`バスに ${nin(a)} のって います。つぎの バスていで ${nin(b)} おりました。いま なんにん?`, a - b);
   }
 };
 
@@ -447,7 +450,7 @@ const kazu20: Maker[] = [
     const people = pick(r, [2, 2, 3]);
     const each = int(r, 2, people === 2 ? 6 : 4);
     const t = pick(r, THINGS);
-    return eq(`${t.name}が ${people * each}${t.c}。${people}にんで おなじ かずずつ わけると、ひとり なん${t.c}?`, each, {
+    return eq(`${t.name}が ${people * each}${t.c}。${nin(people)}で おなじ かずずつ わけると、ひとり なん${t.c}?`, each, {
       k: "dots",
       n: people * each,
       cols: each,
@@ -492,7 +495,7 @@ const mittsu: Maker[] = [
     const a = int(r, 4, 9);
     const b = int(r, 1, a - 1);
     const c = int(r, 1, 5);
-    return eq(`バスに ${a}にん。${b}にん おりて、${c}にん のった。なんにん?`, a - b + c);
+    return eq(`バスに ${nin(a)}。${nin(b)} おりて、${nin(c)} のった。なんにん?`, a - b + c);
   },
 ];
 
@@ -656,13 +659,13 @@ const zu: Maker[] = [
     const after = int(r, 1, 5);
     const fig = kidsRow(k + after, [k - 1]);
     // 図に して かんがえる れんしゅう: だんかい1は 図つき。のこりは まちがえた ときに 図が 出る
-    return { ...eq(`${k}ばんめの ひとの うしろに ${after}にん。ぜんぶで なんにん?`, k + after, lv <= 2 ? fig : undefined), help: fig };
+    return { ...eq(`${k}ばんめの ひとの うしろに ${nin(after)}。ぜんぶで なんにん?`, k + after, lv <= 2 ? fig : undefined), help: fig };
   },
   (r, lv) => {
     const n = int(r, 6, 10);
     const k = int(r, 2, n - 1);
     const fig = kidsRow(n, Array.from({ length: k }, (_, i) => i));
-    return { ...eq(`${n}にんの れつ。${k}ばんめの うしろは なんにん?`, n - k, lv <= 2 ? fig : undefined), help: fig };
+    return { ...eq(`${nin(n)}の れつ。${k}ばんめの うしろは なんにん?`, n - k, lv <= 2 ? fig : undefined), help: fig };
   },
   (r) => {
     const chairs = int(r, 5, 12);
@@ -685,7 +688,7 @@ const zu: Maker[] = [
   (r) => {
     const n = int(r, 5, 9);
     const k = int(r, 2, n - 2);
-    return eq(`${n}にん ならんで います。まえから ${k}ばんめは うしろから なんばんめ?`, n - k + 1);
+    return eq(`${nin(n)} ならんで います。まえから ${k}ばんめは うしろから なんばんめ?`, n - k + 1);
   },
 ];
 

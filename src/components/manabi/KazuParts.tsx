@@ -28,3 +28,6 @@ export function Goal({ onMore }: { onMore: () => void }) {
     </div>
   );
 }
+
+/** 人数の 言いかた(1にん・2にん でなく ひとり・ふたり。たか 12/19) */
+export const nin = (n: number) => (n === 1 ? "ひとり" : n === 2 ? "ふたり" : `${n}にん`);

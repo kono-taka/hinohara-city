@@ -299,6 +299,13 @@ export type Game =
   | { kind: "katachi" }
   /** とけい あわせ(1年。ながい はりを まわすと みじかい はりも すすむ) */
   | { kind: "tokei"; minutes: boolean }
+  /** 1年の ミニゲーム その4(なんばんめ・せいり・かさ・ひろさ・かたちあそび・ずを つかって) */
+  | { kind: "narabu" }
+  | { kind: "wake" }
+  | { kind: "mizu" }
+  | { kind: "hirosa" }
+  | { kind: "tower" }
+  | { kind: "narande" }
   | { kind: "clock"; minutes: boolean }
   | { kind: "shop"; max: number }
   /** じゅんばんに ならべる(もじで ことばを つくる・そだつ じゅんばん など) */
