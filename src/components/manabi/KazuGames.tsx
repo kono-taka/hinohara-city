@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Burst from "./Burst";
+import { Goal, Score } from "./KazuParts";
 import Who from "./Who";
 
 
@@ -256,6 +257,7 @@ export function Tsumiki() {
   const [streak, setStreak] = useState(0);
   const [miss, setMiss] = useState(0);
   const [done, setDone] = useState(0);
+  const [more, setMore] = useState(false);
   const [up, setUp] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
@@ -352,7 +354,7 @@ export function Tsumiki() {
         {state === "ok" ? (
           <div>
             <div className="mn-res ok"><Burst />ぴったん! {q.base}と {q.goal - q.base}で {q.goal}</div>
-            <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>もう 1つ</button></div>
+            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>もう 1つ</button></div>}
           </div>
         ) : state === "high" ? (
           <p className="kz-say ng">たかすぎた!</p>
@@ -361,7 +363,7 @@ export function Tsumiki() {
         ) : (
           <p className="kz-say">はたに ぴったり とどく つみきは?</p>
         )}
-        <p className="kz-score" aria-label={`ぴったん ${done}かい`}>{Array.from({ length: Math.max(5, done) }, (_, i) => <i key={i} className={i < done ? "on" : ""} />)}</p>
+        <Score n={done} label="ぴったん" />
       </div>
     </div>
   );

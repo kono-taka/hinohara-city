@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Burst from "./Burst";
+import { Goal, Score } from "./KazuParts";
 
 /*
  * かずで あそぼう(1年さんすうの ミニゲーム) その2。きまりは KazuGames.tsx と おなじ:
@@ -19,14 +20,6 @@ function choices(ans: number, wrong: number[], lo = 0, hi = 100): number[] {
     if (w >= lo && w <= hi && w !== ans) set.add(w);
   }
   return shuffle([...set]);
-}
-
-function Score({ n, of = 5 }: { n: number; of?: number }) {
-  return (
-    <p className="kz-score" aria-label={`できた ${n}かい`}>
-      {Array.from({ length: Math.max(of, n) }, (_, i) => <i key={i} className={i < n ? "on" : ""} />)}
-    </p>
-  );
 }
 
 /** 画面に 見えたら true(単元の 1本道では まえの ばめんの うちに 描かれて いる) */
@@ -91,6 +84,7 @@ export function Bus({ mode }: { mode: "tasu" | "hiku" | "mix" }) {
   const [opts, setOpts] = useState<number[]>([]);
   const [miss, setMiss] = useState<number | null>(null);
   const [done, setDone] = useState(0);
+  const [more, setMore] = useState(false);
 
   const total = q.moves.reduce((s, m) => s + m, q.start);
   // ゆっくり 見せる(たか 12/19「?ってなった」): のっている 人 3びょう → ドアが しまる → バスてい 1つ 3びょう
@@ -176,7 +170,7 @@ export function Bus({ mode }: { mode: "tasu" | "hiku" | "mix" }) {
         ) : (
           <div>
             <div className="mn-res ok"><Burst />{total}にん! {q.start}{q.moves.map((m) => (m > 0 ? ` + ${m}` : ` - ${-m}`)).join("")} = {total}</div>
-            <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎの バス</button></div>
+            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎの バス</button></div>}
           </div>
         )}
         <Score n={done} />
@@ -221,6 +215,7 @@ export function Juu() {
   const [level, setLevel] = useState<1 | 2>(1);
   const [streak, setStreak] = useState(0);
   const [done, setDone] = useState(0);
+  const [more, setMore] = useState(false);
 
   const tap = (i: number) => {
     if (gone.includes(i) || made) return;
@@ -251,16 +246,19 @@ export function Juu() {
     }
   };
 
+  const goal = done === 6 && !more && !made;
   return (
     <div className="mn-game kz-juu" ref={box}>
       <div className="kz-juu-made" aria-live="polite">
         {made ? (
           <div className="mn-res ok"><Burst /><Frame n={10} /> {made[0]}と {made[1]}で 10!</div>
+        ) : goal ? (
+          <Goal onMore={() => setMore(true)} />
         ) : (
           <p className="kz-say">{seen ? "あわせて 10に なる 2まいを おしてね" : ""}</p>
         )}
       </div>
-      <div className="kz-cards">
+      {!goal && <div className="kz-cards">
         {deck.map((n, i) => (
           <button key={`${deck.join("")}-${i}`} type="button" aria-label={`${n}`}
             className={`kz-card${sel === i ? " sel" : ""}${miss.includes(i) ? " miss" : ""}${gone.includes(i) ? " gone" : ""}`}
@@ -269,7 +267,7 @@ export function Juu() {
             {level === 1 && <Frame n={n} small />}
           </button>
         ))}
-      </div>
+      </div>}
       {miss.length > 0 && <p className="kz-hint">あわせると {deck[miss[0]] + deck[miss[1]]}。10じゃ ないね</p>}
       <Score n={done} of={6} />
     </div>
@@ -309,6 +307,7 @@ export function Patto({ max }: { max: 20 | 100 }) {
   const [state, setState] = useState<"look" | "ask" | "ok">("look");
   const [miss, setMiss] = useState<number | null>(null);
   const [done, setDone] = useState(0);
+  const [more, setMore] = useState(false);
 
   const optsOf = (x: number) => {
     const t = Math.floor(x / 10);
@@ -355,7 +354,7 @@ export function Patto({ max }: { max: 20 | 100 }) {
         ) : (
           <div>
             <div className="mn-res ok"><Burst />{n}! 10が {Math.floor(n / 10)}つと {n % 10}</div>
-            <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎ</button></div>
+            {done === 5 && !more ? <Goal onMore={() => { setMore(true); next(); }} /> : <div className="kz-btns"><button type="button" className="mn-btn kz-gbtn" onClick={next}>つぎ</button></div>}
           </div>
         )}
         <Score n={done} />
