@@ -13,8 +13,9 @@ import Image from "next/image";
 import type { AnimId } from "@/lib/hinopon/anim";
 
 /** なかまを しょうかいの 絵(Gemini で 描きこんだ 版。12/17 たか「3人はトップの紹介のところだけ、このリアルなやつに」)。
+ *  ぽこ先生も 同じ 絵柄で(12/19 たか「Gemini版もほしい」)。
  *  ほかの 場所(ふきだし・正解)は これまでの 線の 絵と うごきの まま */
-const NAKAMA_E: string[] = ["hinopon", "noppy", "harasensei"];
+const NAKAMA_E: string[] = ["hinopon", "noppy", "harasensei", "pokosensei"];
 
 /** なかまごとの うごき(1つめは 見えた ときに 1回。あとは じゅんばんに) */
 const CAST: Record<string, AnimId[]> = {
@@ -38,7 +39,7 @@ const stage: { name: IllustName; left: string; top: string; size?: string }[] = 
   { name: "hinopon", left: "26%", top: "26%", size: "44%" },
   { name: "noppy", left: "64%", top: "50%", size: "30%" },
   { name: "harasensei", left: "4%", top: "54%", size: "32%" },
-  { name: "star", left: "66%", top: "10%", size: "18%" },
+  { name: "pokosensei", left: "66%", top: "6%", size: "28%" },
   { name: "pencil", left: "8%", top: "12%", size: "18%" },
   { name: "note", left: "44%", top: "76%", size: "16%" },
 ];
