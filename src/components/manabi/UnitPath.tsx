@@ -217,6 +217,11 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, name = M
                         {done(u) && <em>できた</em>}
                         <span>{bun(u.title)}</span>
                       </Link>
+                    ) : tobi && u.koma ? (
+                      // 学年の ない みち: こまの 丸にも 小さな ふだ(★・本・えんぴつだけでは「同じのを 3回?」と 迷う。子ども役レビュー 12/19)
+                      <Link href={nHref(x)} className={`up-tag mini ${side}`} tabIndex={-1} aria-hidden="true">
+                        <span>{bun(u.koma[x.ki!].label)}</span>
+                      </Link>
                     ) : null}
                   </li>
                   {x.last && u.bamen?.filter((b) => !b.before).map((b) => bamenLi(b, nextLit, off))}

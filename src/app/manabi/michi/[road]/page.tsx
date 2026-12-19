@@ -42,6 +42,7 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
   // なぞを 4つ とく ごとに、前の なぞを まぜる ふりかえりの 丸(furikaeri.ts)
   const nFuri = furiBlocks(r).length;
   let nz = 0;
+  let no = 0;
   const terms: PathTerm[] = [
     {
       name: "",
@@ -52,7 +53,8 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
           return {
             course: c.slug,
             slug: u.slug,
-            no: u.no,
+            // 番号は みちの 通し番号(学年ごとの 番号だと 16→1 と もどって「道を まちがえた?」と 迷う。子ども役レビュー 12/19)
+            no: ++no,
             title: toiOf(u),
             label: plain(toiOf(u)),
             photo: unitPhoto(c.slug, u),

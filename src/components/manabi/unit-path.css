@@ -109,3 +109,6 @@
 .mx .up-nazo svg { max-width: 100%; height: auto; }
 .mx .up-furi .up-node { background: #fff6e0; color: #b7791f; box-shadow: 0 6px 0 #ecd9a8; }
 .mx .up-furi.done .up-node { background: #e8a93a; color: #fff; box-shadow: 0 6px 0 #c58a22; }
+/* 学年の ない みち: こまの 丸の 小さな ふだ */
+.mx .up-tag.mini { top: 66px; padding: 4px 10px; font-size: 13px; border-width: 1.5px; color: var(--mx-ink-3, #7b8190); }
+.mx .up-u.done .up-tag.mini { color: var(--mx-subj-deep); }
