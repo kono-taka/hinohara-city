@@ -65,8 +65,7 @@ type Fx = { k: Shirushi; x: number; gx: number; gy: number; seed: number };
 type Fusen = { x: number; y: number; tied: boolean };
 type Sec = { y0: number; y1: number; fog: 0 | 1 | 2; tex: string; deco: Deco[]; sign?: Sign; edge?: Edge; feats: Feat[]; fx?: Fx; fusen?: Fusen; area?: string; nazo?: Pt & { r: number } };
 type Pt = { x: number; y: number };
-/** toki: 時間。夕方から 夜に ひらくと 地図が 暗い(2回目に ひらいた ときの 驚きに)。冬の 雪は 水たまり・よごれに 見えたので やめた(子ども役レビュー) */
-type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number; toki: { yoru: boolean } };
+type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number };
 
 const KEY = "mw-noppy";
 const EDGES: Edge["k"][] = ["river", "blend", "cliff", "wave", "wall"];
@@ -393,9 +392,7 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
   const goalAt = g ? rows.indexOf(g) : -1;
   // のっぴーは いまの 丸の 外がわ(ふだの 反対)に 立つ
   const noppy = g ? { x: g.cx < W / 2 ? Math.max(30, g.nl - 22) : Math.min(W - 30, g.nr + 22), y: g.cy + 6 } : undefined;
-  const d = new Date();
-  const toki = { yoru: d.getHours() >= 18 || d.getHours() < 5 };
-  return { w: W, h: root.scrollHeight, secs, noppy, goalAt, toki };
+  return { w: W, h: root.scrollHeight, secs, noppy, goalAt };
 }
 
 const TEX = [...new Set(["iwa", "koke", ...AREAS.flatMap((a) => [a.tex, ACCENT[a.tex] ?? "tsuchi"])])];
@@ -785,7 +782,6 @@ export default function MichiWorld({ road, children }: { road: string; children:
               </linearGradient>
             </defs>
           </svg>
-          {map.toki.yoru && <span className="mw-yoru" />}
           {map.secs.map((s, i) => (
             <Section key={i} s={s} w={map.w} i={i} />
           ))}
