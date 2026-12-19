@@ -723,9 +723,10 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   },
   "tashizan-1": {
     think: ["3 + 2 と 2 + 3 は 同{おな}じ 答{こた}え。どうしてかな?", "たしざんに なる お話{はなし}を 自分{じぶん}で 作{つく}って みよう。"],
-    game: { title: "おみせやさん(10えんまで)", game: { kind: "shop", max: 10 } },
+    game: { title: "のっぴー バス", game: { kind: "bus", mode: "tasu" } },
   },
   "hikizan-1": {
+    game: { title: "のっぴー バス", game: { kind: "bus", mode: "hiku" } },
     think: ["「のこりは」と「ちがいは」、どこが にて いて、どこが ちがう?", "ひきざんに なる お話{はなし}を 自分{じぶん}で 作{つく}って みよう。"],
     kurashi: "おさらの おかしを 食{た}べたら のこりは いくつ? 家{いえ}で さがして みよう。",
   },
@@ -738,7 +739,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   },
   "kazu-20": {
     think: ["どうして 10ずつ まとめると かぞえやすいのかな?", "10の まとまりが ない かぞえかたが あったら、どう なると 思{おも}う?"],
-    game: { title: "おみせやさん(20えんまで)", game: { kind: "shop", max: 20 } },
+    game: { title: "かずの すごろく(20まで)", game: { kind: "sugoroku", max: 20 } },
     kurashi: "10えんだまと 1えんだまで、12えん、17えんを 作{つく}って みよう。",
   },
   "tokei-1": {
@@ -746,6 +747,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
     game: { title: "とけいを あわせよう", game: { kind: "clock", minutes: false } },
   },
   "mittsu-no-kazu": {
+    game: { title: "のっぴー バス", game: { kind: "bus", mode: "mix" } },
     think: ["2 + 3 + 1 と 1 + 3 + 2 を けいさんして くらべて みよう。答{こた}えは 同{おな}じ かな?"],
     kurashi: "バスや 電車{でんしゃ}で、のる 人{ひと}と おりる 人{ひと}を 数{かぞ}えて みよう。",
   },
@@ -755,14 +757,14 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   },
   "tashizan-2": {
     think: ["9 + 4 を、ほかの やり方{かた}でも けいさん できるかな?", "友{とも}だちの やり方{かた}と 自分{じぶん}の やり方{かた}、どっちが わかりやすい? それは どうして?"],
-    game: { title: "10を つくろう(くりあがりの もとに なるよ)", game: { kind: "make10" } },
+    game: { title: "10 そろえ", game: { kind: "juu" } },
   },
   "katachi-asobi": {
     think: ["ボールの 形{かたち}の 家{いえ}が ない のは どうしてかな。ころがる、つめない を 思{おも}い出{だ}して みよう。", "町{まち}の 中{なか}で、はこの 形{かたち}や つつの 形{かたち}を さがして みよう。"],
   },
   "hikizan-2": {
     think: ["13 - 9 を、ほかの やり方{かた}でも けいさん できるかな?", "9 + 4 = 13 と 13 - 9 = 4。なにか にて いない?"],
-    game: { title: "10を つくろう(10の まとまりを つかう れんしゅう)", game: { kind: "make10" } },
+    game: { title: "10 そろえ", game: { kind: "juu" } },
   },
   hirosa: {
     think: ["形{かたち}が ちがっても、ひろさが 同{おな}じ ことは ある?"],
@@ -770,7 +772,7 @@ const extras: Record<string, Pick<Unit, "think" | "game" | "kurashi">> = {
   },
   "kazu-100": {
     think: ["100より 大{おお}きい 数{かず}は、どこまで 続{つづ}くと 思{おも}う?", "1えんだま 10こで 10えん、10えんだま 10こで 100えん。どうして 10こで かわるように したのかな。"],
-    game: { title: "おみせやさん(100えんまで)", game: { kind: "shop", max: 100 } },
+    game: { title: "ぱっと カード", game: { kind: "patto", max: 100 } },
   },
   "tokei-2": {
     think: ["バスが 7じ10ぷんに くるよ。7じに バスていに いったら どう なるかな。なんぷんまで よめると、どんな とき べんりかな。"],

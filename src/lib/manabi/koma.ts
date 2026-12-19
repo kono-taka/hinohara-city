@@ -40,7 +40,7 @@ function chunks(from: number, to: number, size = 3): [number, number][] {
 const gameFirstOf = (u: Unit) => !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
 
 /** 1年さんすうの「かずで あそぼう」ゲーム。単元の なかみが ゲームで、説明の はなしと ステップは 出さない */
-export const KAZU_GAMES = new Set<string>(["sugoroku", "tsumiki"]);
+export const KAZU_GAMES = new Set<string>(["sugoroku", "tsumiki", "bus", "juu", "patto"]);
 export const gameMainOf = (u: Unit) => !!u.game && KAZU_GAMES.has(u.game.game.kind);
 
 export function komaOf(u: Unit, opts: { wake?: boolean } = {}): Koma[] {

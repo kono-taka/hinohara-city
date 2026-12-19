@@ -26,7 +26,8 @@ function Dice({ n, rolling }: { n: number; rolling?: boolean }) {
   return (
     <svg viewBox="0 0 60 60" width={64} height={64} className={`kz-dice${rolling ? " roll" : ""}`} aria-label={`さいころ ${n}`}>
       <rect x={3} y={3} width={54} height={54} rx={12} fill="#fff" stroke="#1e2246" strokeWidth={3} />
-      {PIPS[n].map(([c, r], i) => (
+      {n === 0 && <text x={30} y={41} textAnchor="middle" fontSize={30} fontWeight={900} fill="#9aa0bf">?</text>}
+      {(PIPS[n] ?? []).map(([c, r], i) => (
         <circle key={i} cx={15 + c * 15} cy={15 + r * 15} r={5.5} fill={n === 1 ? "#ff5a4e" : "#1e2246"} />
       ))}
     </svg>
@@ -61,7 +62,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
   const [pos, setPos] = useState<[number, number]>([0, 0]); // [きみ, のっぴー]
   const [turn, setTurn] = useState<"noppy" | "me">("noppy");
   const [phase, setPhase] = useState<"roll" | "pick" | "move" | "end">("roll");
-  const [die, setDie] = useState(3);
+  const [die, setDie] = useState(0); // はじめは まだ ふって いない(?)
   const [rolling, setRolling] = useState(false);
   const [hops, setHops] = useState<number[]>([]);
   const [miss, setMiss] = useState<number | null>(null);
@@ -211,7 +212,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
         ) : turn === "me" && phase === "pick" ? (
           <p className="kz-say">きみの ばん。どこまで すすむ? ますを おしてね</p>
         ) : (
-          <p className="kz-say quiet">{turn === "noppy" ? "のっぴーの ばん" : "きみの ばん"}</p>
+          <p className="kz-say quiet">{turn === "noppy" ? "のっぴーの ばん。まってね" : "きみの ばん"}</p>
         )}
         {showHint && (
           <p className="kz-hint">

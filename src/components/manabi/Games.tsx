@@ -9,6 +9,7 @@ import { Order, Sort, Rhythm, Keys, Mix, Pattern, Moves } from "./Games2";
 import BeatGame from "./BeatGame";
 import Coach from "./Coach";
 import { Sugoroku, Tsumiki } from "./KazuGames";
+import { Bus, Juu, Patto } from "./KazuGames2";
 
 /*
  * あそんで まなぶ(ミニゲーム)。
@@ -216,6 +217,9 @@ export default function GameBox({ game }: { game: Game }) {
     case "make10": return <Make10 />;
     case "sugoroku": return <Sugoroku max={game.max} />;
     case "tsumiki": return <Tsumiki />;
+    case "bus": return <Bus mode={game.mode} />;
+    case "juu": return <Juu />;
+    case "patto": return <Patto max={game.max} />;
     case "clock": return <ClockGame minutes={game.minutes} />;
     case "shop": return <Shop max={game.max} />;
     case "order": return <Order rounds={game.rounds} />;
