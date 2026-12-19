@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import type { Nazo } from "@/lib/manabi/types";
+import { useEffect, useState, useSyncExternalStore, type ComponentProps } from "react";
+import type { Exercise, Nazo } from "@/lib/manabi/types";
+import { ExItem } from "./Practice";
 import { markDone } from "@/lib/manabi/progress";
 import NazoZu from "./NazoZu";
 import Figure from "./Figure";
@@ -10,76 +11,104 @@ import { useFlow } from "./UnitFlow";
 import { bun } from "./bun";
 
 /*
- * みちの ふりかえり(furikaeri.ts)。前に といた なぞを 3つ、もう一度 とく。
- * - えらべるのは 1回(思い出す 練習。あたるまで 押させない)。えらんだら すぐ こたえと 図を 見せる
+ * みちの ふりかえり(furikaeri.ts)。前の 単元を 3つ まぜて、なぞと 同じ 見方の 数の ちがう 問題を とく。
+ * - 数えるのは 1回めの こたえだけ。なぞは えらんだら すぐ こたえと 図、れんしゅうの 問題は まちがえると いつもの ヒントと 図
  * - えらばずに すすむと「わからない」と 同じ(ほかの 練習と 同じく「つぎへ」は いつでも 押せる)
  * - まちがえた なぞは、おしまいで その なぞの 単元へ もどれる(学年・単元名は 言わない)
  */
-export type FuriItem = { id: string; href: string; nazo: Nazo };
-
 const EV = "manabi:furikaeri";
 const key = (id: string) => `manabi:furikaeri:${id}`;
 const plain = (c: string) => c.replace(/\{[^{}]*\}/g, "");
 
+export type FuriItem = { id: string; href: string; /** おしまいに 出す なぞの 1行 */ line: string; nazo?: Nazo; ex?: Exercise };
+
+type St = ComponentProps<typeof ExItem>["s"];
+const blank = (): St => ({ value: "", result: null, miss: 0, shown: false });
+
 export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえりの きろくの id */ id: string }) {
   const flow = useFlow();
   const [cur, setCur] = useState(0);
+  // 1回めの こたえ(あたり・はずれ)。れんしゅうの 問題は そのあと ヒントを 見て やりなおせるが、数えるのは 1回めだけ
+  const [first, setFirst] = useState<(boolean | undefined)[]>([]);
   const [picks, setPicks] = useState<string[]>([]);
+  const [sts, setSts] = useState<St[]>(() => items.map(blank));
   const { setSub } = flow;
   useEffect(() => setSub(cur / items.length), [cur, items.length, setSub]);
   const it = items[cur];
-  const pick = picks[cur];
-  const ok = pick === it.nazo.seikai;
-  const long = it.nazo.choices.some((c) => c !== "わからない" && plain(c).length > 4);
+  const answered = first[cur] !== undefined;
+  const mark = (ok: boolean) => setFirst((f) => (f[cur] !== undefined ? f : Object.assign([...f], { [cur]: ok })));
   const finish = () => {
-    const missed = items.filter((x, i) => picks[i] !== x.nazo.seikai).map((x) => ({ href: x.href, line: x.nazo.line }));
+    const missed = items.filter((_, i) => first[i] !== true).map((x) => ({ href: x.href, line: x.line }));
     try {
       window.sessionStorage.setItem(key(id), JSON.stringify(missed));
       window.dispatchEvent(new Event(EV));
     } catch {
       /* のこせなくても おしまいは 出る */
     }
-    // ぜんぶ おぼえて いた ときだけ みちの 丸を「できた」に(まちがえたのに ✓ に しない。子ども役レビュー 12/19)
+    // ぜんぶ 1回めで できた ときだけ みちの 丸を「できた」に(まちがえたのに ✓ に しない。子ども役レビュー 12/19)
     if (!missed.length) markDone(id);
     flow.next();
   };
+  const nz = it.nazo;
+  const pick = picks[cur];
+  const long = nz ? nz.choices.some((c) => c !== "わからない" && plain(c).length > 4) : false;
   return (
     <div className="nz-run">
-      {/* いまの 1もんだけ 出す(ぱっと見の 時計が その もんだいを ひらいた ときから 動く ように) */}
-      <section key={it.id} className="mx-sec mx-kids nz">
-        <p className="nz-k">{`ふりかえり ${cur + 1}/${items.length}`}</p>
-        <div className="nz-card">
-          <NazoZu zu={it.nazo.zu} imi={it.nazo.imi} done={!!pick} />
-          <p className="nz-q">{bun(it.nazo.line)}</p>
-        </div>
-      </section>
-      <div className="nz-choices" role="group" aria-label="こたえ">
-        {it.nazo.choices.map((c) => (
-          <button
-            key={c}
-            type="button"
-            className={`nz-ch${long || c === "わからない" ? " wide" : ""}${pick ? (c === it.nazo.seikai ? " ok" : c === pick ? " ng" : "") : ""}`}
-            aria-pressed={pick === c}
-            disabled={!!pick}
-            onClick={() => setPicks((p) => Object.assign([...p], { [cur]: c }))}
-          >
-            {bun(c)}
-          </button>
-        ))}
-      </div>
-      {pick && (
-        <div className={`nz-ans${ok ? "" : " miss"}`} aria-live="polite">
-          <p className="nz-ans-t">{bun(ok ? "おぼえてた!" : `こたえは ${it.nazo.seikai}`)}</p>
-          {it.nazo.after && <div className="nz-after"><Figure fig={it.nazo.after} /></div>}
-          {it.nazo.shiki && <p className="nz-shiki">{it.nazo.shiki}</p>}
-          <p>{bun(it.nazo.kotae)}</p>
-        </div>
+      <p className="nz-k">{`ふりかえり ${cur + 1}/${items.length}`}</p>
+      {nz ? (
+        <>
+          {/* いまの 1もんだけ 出す(ぱっと見の 時計が その もんだいを ひらいた ときから 動く ように) */}
+          <section key={it.id} className="mx-sec mx-kids nz">
+            <div className="nz-card">
+              <NazoZu zu={nz.zu} imi={nz.imi} done={!!pick} />
+              <p className="nz-q">{bun(nz.line)}</p>
+            </div>
+          </section>
+          <div className="nz-choices" role="group" aria-label="こたえ">
+            {nz.choices.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className={`nz-ch${long || c === "わからない" ? " wide" : ""}${pick ? (c === nz.seikai ? " ok" : c === pick ? " ng" : "") : ""}`}
+                aria-pressed={pick === c}
+                disabled={!!pick}
+                onClick={() => {
+                  setPicks((p) => Object.assign([...p], { [cur]: c }));
+                  mark(c === nz.seikai);
+                }}
+              >
+                {bun(c)}
+              </button>
+            ))}
+          </div>
+          {pick && (
+            <div className={`nz-ans${pick === nz.seikai ? "" : " miss"}`} aria-live="polite">
+              <p className="nz-ans-t">{bun(pick === nz.seikai ? "おぼえてた!" : `こたえは ${nz.seikai}`)}</p>
+              {nz.after && <div className="nz-after"><Figure fig={nz.after} /></div>}
+              {nz.shiki && <p className="nz-shiki">{nz.shiki}</p>}
+              <p>{bun(nz.kotae)}</p>
+            </div>
+          )}
+        </>
+      ) : (
+        <ol className="mn-practice paged" key={it.id}>
+          <ExItem
+            ex={it.ex!}
+            fig={it.ex!.fig ? <Figure fig={it.ex!.fig} /> : null}
+            s={sts[cur]}
+            label={`ふりかえり ${cur + 1}`}
+            onChange={(p) => {
+              if (p.result === "ok" || p.result === "ng") mark(p.result === "ok");
+              setSts((all) => all.map((x, i) => (i === cur ? { ...x, ...p } : x)));
+            }}
+          />
+        </ol>
       )}
       <div className="mn-pager">
         <button type="button" className="mx-btn ghost mn-pager-back" onClick={() => (cur > 0 ? setCur(cur - 1) : flow.back())}>
           もどる
         </button>
-        <button type="button" className={`mx-btn mn-pager-next ${pick ? "ready" : "wait"}`} onClick={() => (cur < items.length - 1 ? setCur(cur + 1) : finish())}>
+        <button type="button" className={`mx-btn mn-pager-next ${answered ? "ready" : "wait"}`} onClick={() => (cur < items.length - 1 ? setCur(cur + 1) : finish())}>
           {bun(cur < items.length - 1 ? "つぎの もんだい" : "つぎへ")}
           <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>

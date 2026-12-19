@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ROADS, findRoad, roadPath } from "@/lib/manabi/michi-road";
-import { furiBlocks, furiId, furiPick } from "@/lib/manabi/furikaeri";
+import { furiBlocks, furiId, furiPick, furiToi } from "@/lib/manabi/furikaeri";
 import { bun } from "@/components/manabi/bun";
 import { FuriEnd, FuriRun } from "@/components/manabi/Furikaeri";
 import UnitFlow, { type Stage } from "@/components/manabi/UnitFlow";
@@ -28,7 +28,7 @@ export default async function FurikaeriPage({ params }: { params: Promise<{ road
   const blocks = r ? furiBlocks(r) : [];
   const k = Number(n);
   if (!r || !(k >= 1 && k <= blocks.length)) notFound();
-  const items = furiPick(blocks, k);
+  const items = furiToi(furiPick(blocks, k), k);
   const id = furiId(r, k);
   const stages: Stage[] = [
     {
@@ -38,7 +38,7 @@ export default async function FurikaeriPage({ params }: { params: Promise<{ road
         <section className="mx-sec mx-kids mr-nazo">
           <p className="mr-nazo-k">ふりかえり</p>
           <h1 className="mr-nazo-t">{bun("まえの なぞ、おぼえてる?")}</h1>
-          <p className="mr-nazo-s">{bun(`まえに といた なぞが ${items.length}つ でるよ`)}</p>
+          <p className="mr-nazo-s">{bun(`まえに まなんだ ことの もんだいが ${items.length}つ でるよ`)}</p>
         </section>
       ),
     },
