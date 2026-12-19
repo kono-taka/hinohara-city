@@ -254,3 +254,39 @@ export async function kazu(): Promise<{ all: number; days: { day: string; n: num
     months: months.map((m, i) => ({ month: m, n: Number(res[1 + days.length + i]) })),
   };
 }
+
+/* ---------- なぞ・ふりかえりの 匿名の 数(kazu-nazo.ts) ---------- */
+
+const NAZO_E = /^(\d{4})-(\d{2})-\d{2}\|[a-z0-9-]+\/[a-z0-9-]+\|[ykft]\|[012]$/;
+const nKey = (ym: string) => `mk:nz:${ym}`;
+
+/** 端末に たまった 数を 月ごとの リストに 足す。かぎ・番号・IP は のこさない(IP は 回数わくの ハッシュだけ) */
+export async function nazoAdd(who: string, e: unknown): Promise<{ ok: true; n: number } | Fail> {
+  if (!Array.isArray(e) || e.length === 0 || e.length > 50) return { ng: "nai" };
+  const list = e.filter((x): x is string => typeof x === "string" && NAZO_E.test(x));
+  if (!list.length) return { ng: "nai" };
+  if (!(await limit("nz", who, 30, 3600))) return { ng: "limit" };
+  const by = new Map<string, string[]>();
+  for (const x of list) {
+    const ym = x.slice(0, 7);
+    by.set(ym, [...(by.get(ym) ?? []), x.slice(8)]);
+  }
+  const cmds: Cmd[] = [];
+  for (const [ym, xs] of by) cmds.push(["RPUSH", nKey(ym), ...xs], ["EXPIRE", nKey(ym), 400 * 86400]);
+  await redis(cmds);
+  return { ok: true, n: list.length };
+}
+
+/** 月の 数を 単元ごとに 足す。{ "sansu1/kazu-10": { y: [はずれ, あたり, わからない], k: [...] } } */
+export async function nazoKazu(ym: string): Promise<Record<string, Partial<Record<"y" | "k" | "f" | "t", [number, number, number]>>> | Fail> {
+  if (!/^\d{4}-\d{2}$/.test(ym)) return { ng: "nai" };
+  const [xs] = (await redis([["LRANGE", nKey(ym), 0, -1]])) as string[][];
+  const out: Record<string, Partial<Record<"y" | "k" | "f" | "t", [number, number, number]>>> = {};
+  for (const x of xs ?? []) {
+    const [, unit, kind, r] = x.split("|");
+    const u = (out[unit] ??= {});
+    const c = (u[kind as "y"] ??= [0, 0, 0]);
+    c[Number(r)] += 1;
+  }
+  return out;
+}

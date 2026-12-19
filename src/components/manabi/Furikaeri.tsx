@@ -9,6 +9,7 @@ import NazoZu from "./NazoZu";
 import Figure from "./Figure";
 import { useFlow } from "./UnitFlow";
 import { bun } from "./bun";
+import { kazuNazo } from "@/lib/manabi/kazu-nazo";
 
 /*
  * みちの ふりかえり(furikaeri.ts)。前の 単元を 3つ まぜて、なぞと 同じ 見方の 数の ちがう 問題を とく。
@@ -36,7 +37,11 @@ export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえり�
   useEffect(() => setSub(cur / items.length), [cur, items.length, setSub]);
   const it = items[cur];
   const answered = first[cur] !== undefined;
-  const mark = (ok: boolean) => setFirst((f) => (f[cur] !== undefined ? f : Object.assign([...f], { [cur]: ok })));
+  const mark = (ok: boolean, wakaranai = false) => {
+    if (first[cur] !== undefined) return;
+    kazuNazo(it.id, "f", wakaranai ? 2 : ok ? 1 : 0);
+    setFirst((f) => (f[cur] !== undefined ? f : Object.assign([...f], { [cur]: ok })));
+  };
   const finish = () => {
     const missed = items.filter((_, i) => first[i] !== true).map((x) => ({ href: x.href, line: x.line }));
     try {
@@ -74,7 +79,7 @@ export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえり�
                 disabled={!!pick}
                 onClick={() => {
                   setPicks((p) => Object.assign([...p], { [cur]: c }));
-                  mark(c === nz.seikai);
+                  mark(c === nz.seikai, c === "わからない");
                 }}
               >
                 {bun(c)}
