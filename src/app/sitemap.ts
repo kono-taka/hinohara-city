@@ -6,7 +6,7 @@ import { courses } from "@/lib/manabi/courses";
 import { BAMEN } from "@/lib/manabi/bamen";
 import { EIGO } from "@/lib/manabi/eigo";
 import { GRADES } from "@/lib/manabi/grades";
-import { COURSE_TO_ROAD, ROADS } from "@/lib/manabi/michi-road";
+import { COURSE_REDIRECTS, ROADS } from "@/lib/manabi/michi-road";
 
 const BASE = "https://hinohara.city";
 
@@ -254,7 +254,7 @@ const manabiPages: PageDef[] = [
   m("/manabi/about", 0.6),
   ...GRADES.map((g) => m(`/manabi/nen/${g}`, 0.8, "weekly")),
   // 学年の 教科の もくじの うち、みちへ 転送する ものは のせない(みちの ページを のせる)
-  ...courses.filter((c) => !COURSE_TO_ROAD.some((x) => x.course === c.slug)).map((c) => m(`/manabi/${c.slug}`, c.units.length ? 0.8 : 0.4)),
+  ...courses.filter((c) => !COURSE_REDIRECTS.some((x) => x.course === c.slug)).map((c) => m(`/manabi/${c.slug}`, c.units.length ? 0.8 : 0.4)),
   ...ROADS.map((r) => m(`/manabi/michi/${r.key}`, 0.8, "weekly")),
   ...courses.flatMap((c) => c.units.map((u) => m(`/manabi/${c.slug}/${u.slug}`, 0.7))),
   m("/manabi/kanji", 0.7),

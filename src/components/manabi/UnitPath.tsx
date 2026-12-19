@@ -61,7 +61,7 @@ const KomaGlyph = ({ kind }: { kind: PathKoma["kind"] }) => (
   </svg>
 );
 
-export default function UnitPath({ course, terms, grade, startAt, tobi, sway, name = MICHI_TITLE }: { /** 丸の よこの ずれ(k 番目の 丸)。ない ときは 左右 かわりばんこ(ワールドマップの みちは 大きく まがる 形、MichiWorld.tsx) */ sway?: (k: number) => number; /** 上の 呼び名(null で 出さない) */ name?: string | null; course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number; /** 学年の ない みち: はじめに こたえた 学年の 1つめの 単元(id)。そこから 先の まだの 丸を「つぎ」に する */ startAt?: string; /** 学年の ない みち: 「もう わかる」の たしかめの ページ */ tobi?: (u: PathUnit) => string | undefined }) {
+export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sway, name = MICHI_TITLE }: { /** 学年を えらんで 来た とき: その 学年の 1つめの 単元(id)。進みぐあいより 先に、そこから 先の まだの 丸を「つぎ」に する */ jump?: string; /** 丸の よこの ずれ(k 番目の 丸)。ない ときは 左右 かわりばんこ(ワールドマップの みちは 大きく まがる 形、MichiWorld.tsx) */ sway?: (k: number) => number; /** 上の 呼び名(null で 出さない) */ name?: string | null; course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number; /** 学年の ない みち: はじめに こたえた 学年の 1つめの 単元(id)。そこから 先の まだの 丸を「つぎ」に する */ startAt?: string; /** 学年の ない みち: 「もう わかる」の たしかめの ページ */ tobi?: (u: PathUnit) => string | undefined }) {
   const { units, last, lastDone } = useProgress();
   const all = terms.flatMap((t) => t.units);
   const uid = (u: PathUnit) => `${u.course ?? course}/${u.slug}`;
@@ -86,18 +86,20 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
   const justId = lastDone ? idOfPath(lastDone.path) : undefined;
   const justAt = justId ? nodes.reduce((m, x, k) => (uid(x.u) === justId ? k : m), -1) : -1;
   const afterJust = justAt >= 0 ? nodes.slice(justAt + 1).find((x) => !nDone(x)) : undefined;
-  const goal = now ?? afterJust ?? nodes.slice(from).find((x) => !nDone(x)) ?? nodes.find((x) => !nDone(x));
+  const jumpAt = jump ? nodes.findIndex((x) => uid(x.u) === jump) : -1;
+  const jumpGoal = jumpAt >= 0 ? nodes.slice(jumpAt).find((x) => !nDone(x)) : undefined;
+  const goal = jumpGoal ?? now ?? afterJust ?? nodes.slice(from).find((x) => !nDone(x)) ?? nodes.find((x) => !nDone(x));
   const got = all.filter(done).length;
   const nazoZu = (x: Node) => !!x.u.nazo && x.first && !(x.u.nazo.zu.k === "fig" && x.u.nazo.zu.flash);
   // とちゅうから ひらいた ときは、つぎの 丸まで みちを すすめて 見せる(さわって 下へ うごかさなくても「つづける」が 見える)
   const goalRef = useRef<HTMLLIElement>(null);
   const goalSlug = goal ? nHref(goal) : undefined;
   useEffect(() => {
-    if ((!started && !startAt) || !goalSlug || !goalRef.current) return;
+    if ((!started && !startAt && !jump) || !goalSlug || !goalRef.current) return;
     const r = goalRef.current.getBoundingClientRect();
     if (r.top > 120 && r.bottom < window.innerHeight) return;
     goalRef.current.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [started, startAt, goalSlug]);
+  }, [started, startAt, jump, goalSlug]);
   const bamenLi = (b: PathBamen, lineLit: boolean, off: number) => {
                     const bDone = !!units[`bamen/${b.slug}`]?.done;
                     return (

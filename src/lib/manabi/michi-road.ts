@@ -48,6 +48,17 @@ export const COURSE_TO_ROAD: { course: string; road: Road["key"] }[] = ROADS.fil
   r.courses.filter((c) => ROADS.filter((x) => x.courses.includes(c)).length === 1).map((course) => ({ course, road: r.key })),
 );
 
+/**
+ * 学年×教科の もくじは つくらない(12/20 たか「学年を選んだら、つながった道のその学年相当の場所に飛べばいい」)。
+ * 教科の ページ /manabi/<course> は すべて 転送する。まとめた教科(生活1・2=せいかつ、実技3〜6=音楽・図工・体育の3本)は
+ * 生活は せいかつの みちへ、実技は みちが3本あるので その学年の ページ(3本の みちが ならぶ)へ。
+ */
+export const COURSE_REDIRECTS: { course: string; to: string }[] = [
+  ...COURSE_TO_ROAD.map(({ course, road }) => ({ course, to: `/manabi/michi/${road}?kara=${course}` })),
+  ...nen("seikatsu", 1, 2).map((course) => ({ course, to: `/manabi/michi/seikatsu?kara=${course}` })),
+  ...nen("jitsugi", 3, 6).map((course) => ({ course, to: `/manabi/nen/${course.slice(-1)}` })),
+];
+
 export const findRoad = (key: string) => ROADS.find((r) => r.key === key);
 export const roadPath = (r: Road) => `/manabi/michi/${r.key}`;
 /** 単元の たしかめ(とびこえ)の ページ */
