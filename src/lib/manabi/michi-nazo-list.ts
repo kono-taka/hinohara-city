@@ -11,7 +11,7 @@ import type { RoadNazo } from "./michi-next";
 import { toiOf } from "./toi";
 import { unitPhoto } from "./unit-card";
 
-const MAE: Record<Road["key"], Record<string, string>> = { sansu: SANSU_MAE };
+const MAE: Partial<Record<Road["key"], Record<string, string>>> = { sansu: SANSU_MAE };
 
 export function roadNazoList(r: Road): RoadNazo[] {
   // なぞを 4つ とく ごとの ふりかえりの 丸(みちの ページと 同じ 数え方)
@@ -34,7 +34,7 @@ export function roadNazoList(r: Road): RoadNazo[] {
         renshu: renshu >= 0 ? renshu : undefined,
         // たしかめの 問題が ある 単元だけ「もう わかる」が 出せる(みちの ページと 同じ きまり)
         tobi: u.practice.some((x) => !x.open) ? tashikamePath(r, c.slug, u.slug) : undefined,
-        mae: MAE[r.key][id],
+        mae: MAE[r.key]?.[id],
         furi: u.nazo && Number.isInteger(fk) && fk <= nFuri ? { id: furiId(r, fk), href: furiPath(r, fk) } : undefined,
       };
     });

@@ -10,6 +10,8 @@ import { meander } from "./MichiWorld";
 /*
  * 学年の ない みち(michi-road.ts)。学年の 教科の 単元を 1本の UnitPath に つなぎ、
  * はじめて ひらいた ときだけ なぞを 10もんまで といて、はじめの 位置を 決める(MichiKimeru。学年は 聞かない。鍵では ない)。
+ * - 学年の ページの 教科から 来た とき(?kara=kokugo3)は、その 学年の ところから(12/19 たか カード「学年ページから来た所から」)
+ * - なぞの ない みちは、いちばん はじめから(わかる 所は「もう わかる?」で とばせる)
  */
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
@@ -27,7 +29,10 @@ export default function MichiRoad({ road, terms, starts, canTobi, toi }: { road:
     subscribe,
     () => {
       try {
-        return window.localStorage.getItem(startKey(r)) ?? "";
+        const saved = window.localStorage.getItem(startKey(r));
+        if (saved) return saved;
+        const kara = new URLSearchParams(window.location.search).get("kara");
+        return (kara && starts.find((x) => x.startsWith(`${kara}/`))) || (toi.length ? "" : starts[0]);
       } catch {
         return "";
       }

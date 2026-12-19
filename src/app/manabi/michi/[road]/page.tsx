@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ road: str
   const { road } = await params;
   const r = findRoad(road);
   if (!r) return {};
-  return manabiMeta({ title: `${r.name}(1〜6年を1本の道で)`, description: "小学1〜6年の単元を、学年で区切らず1本の道に並べました。どこからでも進めて、つまずいたら前にもどれます。", path: `/manabi/michi/${r.key}` });
+  const gs = r.courses.map((s) => findCourse(s)!.grade);
+  const nen = `${gs[0]}〜${gs[gs.length - 1]}年`;
+  return manabiMeta({ title: `${r.name}(${nen}を1本の道で)`, description: `小学${nen}の単元を、学年で区切らず1本の道に並べました。どこからでも進めて、つまずいたら前にもどれます。`, path: `/manabi/michi/${r.key}` });
 }
 
 
