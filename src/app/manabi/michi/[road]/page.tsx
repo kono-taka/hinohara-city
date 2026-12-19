@@ -3,16 +3,22 @@ import type { Metadata } from "next";
 import { findCourse } from "@/lib/manabi/courses";
 import { ROADS, findRoad } from "@/lib/manabi/michi-road";
 import { toiOf } from "@/lib/manabi/toi";
+import { scaffoldList } from "@/lib/manabi/gen";
+import type { Toi } from "@/components/manabi/MichiKimeru";
 import { unitPhoto } from "@/lib/manabi/unit-card";
 import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import { bun, plain } from "@/components/manabi/bun";
 import MichiRoad from "@/components/manabi/MichiRoad";
 import MichiWorld from "@/components/manabi/MichiWorld";
+import NazoPick from "@/components/manabi/NazoPick";
+import { roadNazoList } from "@/lib/manabi/michi-nazo-list";
 import type { PathTerm } from "@/components/manabi/UnitPath";
 import { manabiMeta } from "@/lib/manabi/seo";
 import { FURI_KANKAKU, furiBlocks, furiId, furiPath } from "@/lib/manabi/furikaeri";
 import "@/components/manabi/unit-path.css";
 import "@/components/manabi/michi-road.css";
+import "@/components/manabi/nazo.css";
+import "@/components/manabi/ooui.css";
 
 export const dynamicParams = false;
 
@@ -60,18 +66,30 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       ),
     },
   ];
+  // はじめの 位置を 決める 問い: なぞが あれば なぞ、なければ たしかめと 同じ さいごの 問題
+  const toi: Toi[] = cs.flatMap((c) =>
+    c.units.flatMap((u): Toi[] => {
+      const id = `${c.slug}/${u.slug}`;
+      const title = toiOf(u);
+      if (u.nazo) return [{ id, title, nazo: u.nazo }];
+      // なぞの ない 単元は、こたえが 数の 問題だけ(ことばの えらびは 問いの ことばあわせで 当たる。子ども役レビュー 12/19)
+      const ex = (c.key === "sansu" ? scaffoldList(u.practice) : u.practice).filter((x) => !x.open && /^[0-9.\/]+$/.test(x.a)).at(-1);
+      return ex ? [{ id, title, ex }] : [];
+    }),
+  );
   return (
     <main className={`mx-s-${cs[0].key} mr`}>
       <section className="mx-hero">
         <div className="mx-wrap">
           <h1 className="mx-in">{bun(r.name)}</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun("なぞを といて すすむ、1本{ぽん}の みち。")}</p>
         </div>
       </section>
       <div className="mx-wrap">
-        {/* みちの うしろに ワールドマップ(島・小物・のっぴー)を しく */}
+        {/* みちの うしろに ワールドマップ(島・小物・のっぴー)を しく。丸を おすと なぞの 面が 出る(とく・もう わかる・れんしゅう・もとの なぞ) */}
         <MichiWorld>
-          <MichiRoad road={r.key} terms={terms} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
+          <NazoPick road={r.key} list={roadNazoList(r)}>
+            <MichiRoad road={r.key} terms={terms} toi={toi} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
+          </NazoPick>
         </MichiWorld>
       </div>
     </main>

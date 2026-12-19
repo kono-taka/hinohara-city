@@ -81,7 +81,8 @@ function shape(w: number, h: number, seed: number) {
 
 function measure(root: HTMLElement): Map | null {
   const lis = [...root.querySelectorAll<HTMLLIElement>(".up-path > li")];
-  if (lis.length === 0) return null;
+  // 「とけた」「まだ」の 一覧に 切りかえて みちが かくれて いる ときは 地図も 出さない
+  if (lis.length === 0 || !lis[0].offsetParent) return null;
   const base = root.getBoundingClientRect();
   const W = root.clientWidth;
   const rel = (r: DOMRect) => ({ l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top });
@@ -204,7 +205,7 @@ export default function MichiWorld({ children }: { children: ReactNode }) {
     ro.observe(b);
     // 進みぐあい(丸の class)が かわったら はかり直す。地図の 層は 見ない(じぶんの 変化で ループしない)
     const mo = new MutationObserver(run);
-    mo.observe(b, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    mo.observe(b, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();

@@ -84,6 +84,16 @@ function inspect() {
   const layerOf = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === "fixed" || p === "sticky") return e; } return null; };
   for (const g of glyphs) g.layer = layerOf(g.node.parentElement);
   for (const x of pics) x.layer = layerOf(x.e);
+  // 読みが まるごと 入って いる、背景を ぬった いちばん 近い 親(なければ null)
+  const ownFace = (rb, r) => {
+    for (let e = rb.parentElement; e && e !== document.body; e = e.parentElement) {
+      const bg = getComputedStyle(e).backgroundColor;
+      if (bg === "rgba(0, 0, 0, 0)" || bg === "transparent") continue;
+      const b = e.getBoundingClientRect();
+      return r.left >= b.left && r.right <= b.right && r.top >= b.top && r.bottom <= b.bottom ? e : null;
+    }
+    return null;
+  };
   const issues = [];
   // 読みも 字の 形の ぶん(かなの 上下の よゆう 0.1em を のぞく)
   // ::before の 箱は ruby の 箱と、left / bottom / 幅 / 高さ(px に なった 値)から 出す
@@ -102,7 +112,9 @@ function inspect() {
     if (g) { out("文字に かぶる", g.node.nodeValue.trim().slice(0, 8)); continue; }
     const o = rtRects.find((x) => x.rt !== rt && x.layer === layer && hit(x.r, r));
     if (o) { out("読みが かさなる", label(o.rt)); continue; }
-    const pic = pics.find((x) => !x.e.contains(ruby) && x.layer === layer && hit(x.r, r));
+    // 絵の 上に かさねた 部品(地図の 上の ボタンなど)は、自分の 面(ぬった 背景)の 中に 読みが おさまって いれば 絵に かぶらない
+    const face = ownFace(ruby, r);
+    const pic = pics.find((x) => !x.e.contains(ruby) && x.layer === layer && hit(x.r, r) && !(face && !face.contains(x.e)));
     if (pic) { out("絵に かぶる", pic.e.tagName.toLowerCase()); continue; }
     // わくから 出る・切れる
     let done = false;

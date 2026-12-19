@@ -19,6 +19,7 @@ import { useFlow } from "./UnitFlow";
 import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { CheerDone } from "./Cheer";
 import Flash from "./Flash";
+import { kazuNazo } from "@/lib/manabi/kazu-nazo";
 
 /*
  * れんしゅう問題。こたえは端末の中だけで確かめ、どこにも送らない。
@@ -621,6 +622,7 @@ export function Tashikame({ items, id }: { items: Exercise[]; id: string }) {
       items={items}
       figs={items.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null))}
       onAllDone={(clean) => {
+        kazuNazo(id, "t", clean ? 1 : 0);
         if (clean) markTobi(id);
       }}
     />
