@@ -40,18 +40,12 @@ const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1)
  * いまの ますから つづけて かぞえる(Laski・Siegler 2014): すすむ ますを じぶんで タッチする。
  */
 export function Sugoroku({ max }: { max: 10 | 20 }) {
-  // ふつうの さいころ(1〜6)。ゴールは ぴったり。おおい ぶんは もどる(すごろくの「あがりは ぴったり」)
+  // ふつうの さいころ(1〜6)。ゴールを こえる ときは ゴールで とまる(たか 12/19「戻るのは いい」)
   const dmax = 6;
-  /** from から d すすんだ みち(ゴールを こえたら もどる) */
+  /** from から d すすんだ みち(ゴールで とまる) */
   const pathOf = (from: number, d: number) => {
     const out: number[] = [];
-    let at = from;
-    let dir = 1;
-    for (let i = 0; i < d; i++) {
-      if (at === max) dir = -1;
-      at += dir;
-      out.push(at);
-    }
+    for (let k = from + 1; k <= Math.min(max, from + d); k++) out.push(k);
     return out;
   };
   // 5ますで 1だん(10の わくと おなじ 5の まとまり)。左から 右、上から 下へ よむ
@@ -172,7 +166,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
         {Array.from({ length: max }, (_, i) => {
           const n = i + 1;
           const { x, y } = xy(n);
-          const canPick = phase === "pick" && turn === "me" && n !== pos[0];
+          const canPick = phase === "pick" && turn === "me" && n > pos[0];
           const passed = hops.includes(n);
           return (
             <g key={n} onClick={() => pick(n)} role={canPick ? "button" : undefined} aria-label={canPick ? `${n}の ます` : undefined}
@@ -212,7 +206,7 @@ export function Sugoroku({ max }: { max: 10 | 20 }) {
         {showHint && (
           <p className="kz-hint">
             ちがうよ。さいころは {die}。{pos[0] === 0 ? "ここから" : `${pos[0]}から`} {die}つ すすもう
-            {pos[0] + die > max && <><br />{max}で ぴったり とまらない ときは、{max}から もどるよ</>}
+            {pos[0] + die > max && <><br />{max}を こえる ときは {max}で ゴール</>}
             {wrongs >= 2 && <><br />{pathOf(pos[0], die).join("、")}</>}
           </p>
         )}
