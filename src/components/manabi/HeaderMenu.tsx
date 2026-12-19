@@ -136,12 +136,13 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
 
           <h2 className="mx-menu-h">{k(`${g}ねんせい`)}</h2>
           <ul className="mx-menu-list">
-            <Item href={nenHref} here={path === nenHref} icon={<Illust name="book" size={36} />} title={k(`${g}ねんせいの べんきょう`)} sub={k("こくご・さんすう など")} />
+            <Item href={nenHref} here={path === nenHref} icon={<Illust name="book" size={36} />} title={k(`${g}ねんせいの ページ`)} sub={k("こくご・さんすう など")} />
+            <Item href="/manabi/michi/sansu" here={path === "/manabi/michi/sansu"} icon={<Illust name="s-sansu" size={36} />} title={k("さんすうの みち")} sub={k("なぞを といて すすむ")} />
             <Item href={`/manabi/card/${g}`} here={path === `/manabi/card/${g}`} icon={<Illust name="hinopon" size={36} />} title="カード" sub={cardSub && bun(cardSub)} />
             {g >= 3 && <Item href="/manabi/chizucho" here={path === "/manabi/chizucho"} icon={<Illust name="map" size={36} />} title={bun("地図帳{ちずちょう}")} sub={bun("日本{にほん}の 都道府県{とどうふけん}を しらべよう")} />}
             <Item href="/manabi/zukan" here={path === "/manabi/zukan"} icon={<Illust name="flower" size={36} />} title="くさばなと むしの ずかん" sub="みつけた くさばなや むしを あつめよう" />
-            {g === 1 && <Item href="/manabi/moji" here={path === "/manabi/moji"} icon={<Illust name="book" size={36} />} title="ことばで あそぼう" sub="ひらがなの ことばを よむ ゲーム" />}
-            <Item href={`/manabi/drill/${g}`} here={path === `/manabi/drill/${g}`} icon={<Illust name="pencil" size={36} />} title="れんしゅう ドリル" sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
+            {g === 1 && <Item href="/manabi/moji" here={path === "/manabi/moji"} icon={<Illust name="book" size={36} />} title="ひらがなの ことば" sub="ことばを よむ ゲーム" />}
+            <Item href={`/manabi/drill/${g}`} here={path === `/manabi/drill/${g}`} icon={<Illust name="pencil" size={36} />} title="ドリル" sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
             <Item href={kanjiHref} here={path === kanjiHref} icon={<Illust name="notebook" size={36} />} title={k(`${g}ねんせいの かんじ`)} sub={k("かきじゅんと よみかた")} />
             <Item href="/manabi/kiroku" here={path === "/manabi/kiroku"} icon={<KagiPic i={52} size={36} />} title="きろくの かぎ" sub="タブレットや スマホを かえても つづきから" />
           </ul>
