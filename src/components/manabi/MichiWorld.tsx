@@ -33,6 +33,8 @@ const ISL_ROWS = 18;
  * [大きさ, はば, 足もとの ずれ x, y]。1つめが 中心。入らない なかまは 落とす(中心が 入らなければ まとまりごと 置かない)。
  * どの 小物を 使うかは エリアの 箱から きまった ばらつきで えらぶ
  */
+/** 小物の 大きさの 倍率(2026-12-19 たか「建物とか もっと 大きくても いい」) */
+const BIG = 1.4;
 const KITS: ["L" | "S", number, number, number][][] = [
   [["L", 62, 0, 0], ["S", 38, -32, -12], ["S", 30, 28, 6]],
   [["L", 58, 0, 0], ["S", 34, 34, -20]],
@@ -177,8 +179,8 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
     for (let y = top + 40; y < bottom - 10; y += 14) for (let x = 20; x < W - 20; x += 14) cand.push([rnd(gi * 7919 + x * 31 + y) * 0.7 + (1 - Math.abs(x - W / 2) / (W / 2)) * 0.3, x, y]);
     cand.sort((p, q) => p[0] - q[0]);
     // どうぶつ 2ひき と めずらしい もの(エリアの 2つめ・3つめの 島に 1つ)。いつも 同じ 島の 同じ 場所(くじに しない。2026-12-14 の きまり)
-    const pets: [Sozai, number, "rare" | "chara"][] = [0, 1].map((j) => [area.chara[(ia * 2 + j) % area.chara.length], 40, "chara"]);
-    if (ia > 0) pets.unshift([area.rare[(ia - 1) % area.rare.length], 42, "rare"]);
+    const pets: [Sozai, number, "rare" | "chara"][] = [0, 1].map((j) => [area.chara[(ia * 2 + j) % area.chara.length], 40 * BIG, "chara"]);
+    if (ia > 0) pets.unshift([area.rare[(ia - 1) % area.rare.length], 42 * BIG, "rare"]);
     for (const [z, w, pet] of pets) {
       const at = cand.find(([, x, y]) => free(boxOf(z[1], x, y, w), 12));
       if (at) put(z, srcOf(area.key, z[0]), at[1], at[2], w, pet);
@@ -207,7 +209,7 @@ function measure(root: HTMLElement, route: readonly Area[]): Map | null {
       const kit = KITS[k % KITS.length];
       // なかまは 島の 内がわへ ひろげる(外へ はみ出て 落ちない ように)
       const flip = x0 < W / 2 ? 1 : -1;
-      const sc = 0.8 + rnd(k * 3 + 1) * 0.35;
+      const sc = (0.8 + rnd(k * 3 + 1) * 0.35) * BIG;
       const c0 = pick(kit[0][0], k * 13 + gi, y0);
       const w0 = kit[0][1] * sc;
       if (!free(boxOf(c0[1], x0, y0, w0), 20)) continue;
