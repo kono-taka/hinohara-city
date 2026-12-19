@@ -68,7 +68,7 @@ function round(all: Kanji[], parts: Record<string, [Part[], string]>, mem: Mem):
 function Mark({ ok }: { ok: boolean }) {
   return (
     <svg viewBox="0 0 48 48" className={`kj-q-mark ${ok ? "ok" : "ng"}`} aria-hidden="true">
-      {ok ? <circle cx="24" cy="24" r="15" /> : <path d="M14 14l20 20M34 14L14 34" />}
+      {ok ? <circle cx="24" cy="24" r="21" /> : <path d="M11 11l26 26M37 11L11 37" />}
     </svg>
   );
 }

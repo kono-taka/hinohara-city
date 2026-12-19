@@ -131,16 +131,16 @@
 .mx .kj-q-lead { text-align: center; font-weight: 900; font-size: 17px; margin: 8px 0; }
 .mx .kj-q-word { text-align: center; margin: 6px 0 16px; }
 .mx .kj-q-word small { display: block; font-size: 16px; font-weight: 800; color: var(--mx-ink-2); letter-spacing: 0.1em; }
-.mx .kj-q-word div { display: inline-flex; gap: 4px; font-family: serif; font-size: 52px; font-weight: 700; line-height: 1.15; }
-.mx .kj-q-blank { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; border: 3px dashed var(--mx-subj); border-radius: 12px; color: var(--mx-subj-deep); }
+.mx .kj-q-word div { display: inline-flex; align-items: center; gap: 4px; font-family: serif; font-size: 52px; font-weight: 700; line-height: 1.15; }
+.mx .kj-q-blank { display: inline-grid; place-items: center; box-sizing: border-box; width: calc(1em + 18px); height: calc(1em + 18px); line-height: 1; border: 3px dashed var(--mx-subj); border-radius: 12px; color: var(--mx-subj-deep); }
 .mx .kj-q-blank.fill { border-style: solid; background: var(--mx-subj-soft); animation: mx-pop-in var(--mx-dur-4) var(--mx-ease-spring); }
 .mx .kj-q-choices { display: flex; gap: 12px; justify-content: center; }
-.mx .kj-q-choices button { position: relative; width: 84px; height: 84px; font: inherit; font-family: serif; font-size: 46px; font-weight: 700; border-radius: 20px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer); box-shadow: inset 0 -4px 0 var(--mx-line); transition: transform var(--mx-dur-2) var(--mx-ease-spring), opacity var(--mx-dur-2); }
-.mx .kj-q-choices button:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--mx-subj); }
+.mx .kj-q-choices button { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 84px; height: 84px; padding: 0 0 4px; font: inherit; font-family: serif; font-size: 46px; font-weight: 700; line-height: 1; border-radius: 20px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer); box-shadow: inset 0 -4px 0 var(--mx-line); transition: transform var(--mx-dur-2) var(--mx-ease-spring), opacity var(--mx-dur-2); }
+@media (hover: hover) { .mx .kj-q-choices button:hover:not(:disabled):not(.right):not(.wrong) { transform: translateY(-3px); border-color: var(--mx-subj); } }
 .mx .kj-q-choices button.right { border-color: #12907a; background: #e6f6f2; }
 .mx .kj-q-choices button.wrong { border-color: #e4572e; background: #fdeee9; }
 .mx .kj-q-choices button.dim { opacity: 0.4; }
-.mx .kj-q-mark { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); fill: none; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.mx .kj-q-mark { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 4px); fill: none; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
 .mx .kj-q-mark.ok { stroke: #12907a; }
 .mx .kj-q-mark.ng { stroke: #e4572e; }
 .mx .kj-q-after { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; align-items: center; margin-top: 16px; }
