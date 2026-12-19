@@ -66,7 +66,7 @@ for (const c of courses) {
       let text = "";
       const figs: Figure[] = [];
       for (const b of bs) {
-        if (b.t === "p" || b.t === "say" || b.t === "key") text = b.text;
+        if (b.t === "p" || b.t === "say" || b.t === "key" || b.t === "toi") text = b.text;
         if (b.t === "fig") {
           check(where, `${text} ${b.caption ?? ""}`, b.fig);
           figs.push(b.fig);

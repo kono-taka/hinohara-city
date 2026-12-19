@@ -65,7 +65,7 @@ const blockReps = (b: Block): { reps: string[]; bridge: boolean; text: string } 
   if (b.t === "fig") return { reps: [figRep(b.fig)], bridge: false, text: b.caption ?? "" };
   if (b.t === "play") return { reps: playReps(b.w), bridge: playReps(b.w).length > 1, text: b.caption ?? "" };
   if (b.t === "eq") return { reps: ["式"], bridge: false, text: "" };
-  if (b.t === "p" || b.t === "key" || b.t === "say") return { reps: [], bridge: false, text: b.text };
+  if (b.t === "p" || b.t === "key" || b.t === "toi" || b.t === "say") return { reps: [], bridge: false, text: b.text };
   return { reps: [], bridge: false, text: "" };
 };
 const exReps = (e: Exercise): string[] => (e.fig ? [figRep(e.fig)] : []);

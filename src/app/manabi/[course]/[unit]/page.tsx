@@ -218,10 +218,13 @@ export default async function UnitPage({ params }: { params: Params }) {
                 <Image src={wake.photo.src} alt={plain(wake.photo.alt)} width={wake.photo.w} height={wake.photo.h} sizes="(max-width: 760px) 100vw, 720px" quality={90} />
               </figure>
             )}
-            <div className="mn-say mn-wow">
-              <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
-              <p>{bun(wake.wow)}</p>
-            </div>
+            {/* 道徳は、れんしゅうの 前に 先生の 結論を 出さない(docs/manabi-hensan.md 4.12) */}
+            {c.key !== "doutoku" && (
+              <div className="mn-say mn-wow">
+                <span className="who"><Who name={wake.who ?? "harasensei"} face="happy" /><small>{bun(charName(wake.who ?? "harasensei"))}</small></span>
+                <p>{bun(wake.wow)}</p>
+              </div>
+            )}
           </section>
       )}
       {u.kurashi && (

@@ -173,6 +173,34 @@ for (const f of files) {
   }
 }
 
+/* ---------- 4d. まなび: 答えを 先に わたさない・冗談の 外れを 置かない(docs/manabi-hensan.md 4.12) ---------- */
+// 2026-12-19 たか「なぜ?」(2年生活の「ここが たいせつ。ささえて くれた 人に 気づく」と、理由の ない「聞いても いい?と きいてから」)
+// 同日「せいかいないのでは」(「ふりかえる ときに つかえるのは? しゃしん/テレビ/ゲーム」で ゲームが ×)
+{
+  const { createJiti } = await import("jiti");
+  const jiti = createJiti(import.meta.url, { alias: { "@": join(ROOT, "src") } });
+  const { courses } = await jiti.import("../src/lib/manabi/courses.ts");
+  const { BAMEN } = await jiti.import("../src/lib/manabi/bamen.ts");
+  const plain = (s) => String(s).replace(/\{[^}]*\}/g, "");
+  // 子どもが 本当に しがちな まちがいで なく、えらぶ 子の いない 外れ(Haladyna ほか 2002「外れは もっともらしく」)
+  const JOKE = /^(なにも しない|みないふり|みない ふり|すぐ すてる|ねころぶ|ねむい から|らくを する|だれも しない|テレビ|ゲーム|ふざける|こわす|ほんに らくがき|どなる)$/;
+  // ほしい と ひつようを 分ける 単元では、ゲームは 子どもが 本当に まよう えらび
+  const OK = new Set(["okane/hoshii-to-hitsuyou|ゲーム"]);
+  const walk = (o, at, moral) => {
+    if (Array.isArray(o)) return o.forEach((x) => walk(x, at, moral));
+    if (!o || typeof o !== "object") return;
+    if (o.t === "key" && moral) found.push({ level: "error", name: "道徳では「ここが たいせつ」で 結論を わたさない(t: \"toi\" で 問いかける)", path: at, line: "", hit: plain(o.text) });
+    if (typeof o.q === "string" && Array.isArray(o.choices) && !o.open) {
+      for (const ch of o.choices) if (ch !== o.a && JOKE.test(plain(ch)) && !OK.has(`${at}|${plain(ch)}`)) found.push({ level: "error", name: "えらぶ 子の いない 外れ(本当に しがちな まちがいで 作る。答えが 1つで ないなら open)", path: at, line: "", hit: `${plain(o.q)} → ${plain(ch)}` });
+      if (moral && /((^|[^こ])とは|言えることは|いえることは)[?？]$/.test(plain(o.q))) found.push({ level: "error", name: "道徳で 価値の 答えを 1つに 決める 問い(open に して、えらんだ あとに ほかの 見方を then で 見せる)", path: at, line: "", hit: plain(o.q) });
+      return;
+    }
+    for (const v of Object.values(o)) walk(v, at, moral);
+  };
+  for (const c of courses) for (const u of c.units ?? []) walk(u, `${c.slug}/${u.slug}`, /^doutoku/.test(c.slug));
+  for (const b of BAMEN ?? []) walk(b, `bamen/${b.slug}`, false);
+}
+
 /* ---------- 5. 部署名・電話番号・内線は部署マスタ(src/lib/busho.ts)に合わせる ---------- */
 {
   const { createJiti } = await import("jiti");

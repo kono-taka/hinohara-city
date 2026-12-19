@@ -115,6 +115,8 @@ export type Block =
   | { t: "fig"; fig: Figure; caption?: string }
   /** たいせつなこと(まとめ) */
   | { t: "key"; text: string }
+  /** 問いかけ(答えは 言わない)。道徳・生活など、子どもが 自分で 考える ことに 「ここが たいせつ」で 結論を わたさない(docs/manabi-hensan.md 4.12) */
+  | { t: "toi"; text: string }
   /** しき(大きく見せる) */
   | { t: "eq"; text: string }
   /** ふきだし(だれかが はなす) */
@@ -248,7 +250,7 @@ export type Exercise = {
   flash?: boolean;
   /** せいかいの あとに 出す 図(こたえを 図で 見せる。くばった あと・そろえた あと・かくれた ●が 出た あと など) */
   after?: Figure;
-  /** せいかいの あとの 1行(やって みた あとに ことばに する) */
+  /** せいかいの あとの 1行(やって みた あとに ことばに する)。open の 問いでは、えらんだ あとに 見せる「ほかの 見方」 */
   then?: string;
 };
 
