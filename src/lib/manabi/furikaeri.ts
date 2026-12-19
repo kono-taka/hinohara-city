@@ -1,6 +1,8 @@
 /*
  * みちの「ふりかえり」(2026-12-19、設計案「さんすうの みちを作り直す」)。
- * 新しい なぞを 4つ とく ごとに、前の 単元を まぜて 3もん 出す 丸を みちに おく。問いは なぞと 同じ 見方の 数の ちがう 問題(12/19)。
+ * 新しい なぞを 4つ とく ごとに、前の 単元を まぜて 3もん 出す 丸を みちに おく。
+ * 問いは なぞ そのものか、なぞの べつの 版(nazo-mata.ts。同じ 絵の 形・同じ 見方で 数だけ ちがう)。
+ * 単元の れんしゅうから 取るのは やめた(12/19 たか「意味不明」: 単元の 中の 前の 画面が ないと 何を なぜ 聞くのか わからない)。
  * 根拠: まぜて 練習すると 1か月後の 正答が 61%対38%(Rohrer ほか、中1 54学級)。間を あけて 思い出すと のこる(Duolingo の ふりかえりも 同じ 考え)。
  * - 3つの 内わけ: いちばん 新しい 4つから 1つ、その 前の 4つから 1つ、もっと 前から 1つ(なければ 新しい 方から)
  * - とびこえた 単元の なぞも 入る(とびこえが ほんとうに わかって いたかを たしかめる)
@@ -8,23 +10,14 @@
  */
 import { findCourse } from "./courses";
 import { roadPath, type Road } from "./michi-road";
-import { scaffoldList } from "./gen";
-import type { Exercise, Nazo } from "./types";
+import { NAZO_MATA } from "./nazo-mata";
+import type { Nazo } from "./types";
 
 /** 新しい なぞ いくつ ごとに ふりかえりを おくか */
 export const FURI_KANKAKU = 4;
 export const FURI_N = 3;
 
-export type FuriNazo = { id: string; href: string; nazo: Nazo; /** 同じ 見方で 数の ちがう 問題(単元の れんしゅうから。答えが 数の もの) */ pool: Exercise[] };
-
-/** 図を 見て 数えれば わかる 段(lv1・2)は 思い出す 練習に ならないので、数だけの 段(lv3)を 先に つかう */
-function furiPool(xs: Exercise[]): Exercise[] {
-  for (const lv of [3, 2] as const) {
-    const hit = xs.filter((x) => x.lv === lv);
-    if (hit.length) return hit;
-  }
-  return xs.filter((x) => !x.lv);
-}
+export type FuriNazo = { id: string; href: string; nazo: Nazo; /** なぞの べつの 版(同じ 見方で 数の ちがう なぞ) */ mata: Nazo[] };
 
 /** みちの じゅんに、なぞの ある 単元を 4つずつ */
 export function furiBlocks(r: Road): FuriNazo[][] {
@@ -34,7 +27,7 @@ export function furiBlocks(r: Road): FuriNazo[][] {
       id: `${c!.slug}/${u.slug}`,
       href: `/manabi/${c!.slug}/${u.slug}`,
       nazo: u.nazo!,
-      pool: furiPool((c!.key === "sansu" ? scaffoldList(u.practice) : u.practice).filter((x) => !x.open && /^[0-9.\/]+$/.test(x.a))),
+      mata: NAZO_MATA[`${c!.slug}/${u.slug}`] ?? [],
     }));
   });
   const out: FuriNazo[][] = [];
@@ -57,13 +50,17 @@ export function furiPick(blocks: FuriNazo[][], n: number): FuriNazo[] {
   return picks;
 }
 
-/** 出す 問い。れんしゅうの 問題が あれば ふりかえりごとに ちがう 1もん(なぞの 答えを おぼえて いても 当たらない。Pan・Rickard 2018)、なければ なぞ */
-export type FuriToi = { id: string; href: string; line: string; nazo?: Nazo; ex?: Exercise };
-export function furiToi(picks: FuriNazo[], n: number): FuriToi[] {
-  return picks.map((p, k) => {
-    const base = { id: p.id, href: p.href, line: p.nazo.line };
-    if (!p.pool.length) return { ...base, nazo: p.nazo };
-    return { ...base, ex: p.pool[(n * 5 + k * 3) % p.pool.length] };
+/**
+ * 出す 問い。同じ 単元が なんどめに 出たかで かえる: 1回め べつの 版 → 2回め もとの なぞ → 3回め べつの 版 …
+ * (前と 同じ 数の 問題が つづけて 出ない ように。なぞの 答えを おぼえて いても 当たらない ように。Pan・Rickard 2018)
+ */
+export type FuriToi = { id: string; href: string; line: string; nazo: Nazo };
+export function furiToi(blocks: FuriNazo[][], n: number): FuriToi[] {
+  const seen = new Map<string, number>();
+  for (let m = 1; m < n; m++) for (const p of furiPick(blocks, m)) seen.set(p.id, (seen.get(p.id) ?? 0) + 1);
+  return furiPick(blocks, n).map((p) => {
+    const vs = [...p.mata, p.nazo];
+    return { id: p.id, href: p.href, line: p.nazo.line, nazo: vs[(seen.get(p.id) ?? 0) % vs.length] };
   });
 }
 

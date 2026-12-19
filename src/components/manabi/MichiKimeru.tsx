@@ -9,12 +9,14 @@ import { bun } from "./bun";
 
 /*
  * はじめの 位置を なぞで 決める(設計案「はじめの位置を なぞで決める」12/19)。学年は 聞かない。
- * - 問いは みちの じゅん(もと→つぎ)。なぞの ある 単元は なぞ、ない 単元は さいごの ほうの 問題(とびこえと 同じ)
+ * - 問いは みちの じゅん(もと→つぎ)の なぞだけ。なぞの ない 単元は 聞かない(れんしゅうの 問題は 単元の 中の 前の 画面が ないと
+ *   何を なぜ 聞くのか わからない。たか 12/19「意味不明」)。できた なぞの つぎの 単元から はじめる
  * - やさしい 所から: 0 → 3 → 7 → 15 → 31 → 63ばん と とび、まちがえたら その間を 半分ずつ つめる(ALEKS・Duolingo と 同じ 考え)
  * - 1回めの こたえだけ 数える。「わからない」は まちがいと 同じ。あたり・はずれは 見せない(10もんで おわる)
  * - 決まった 所より 前は「できた」に しない(高すぎたら もどれる ように)
  */
-export type Toi = { id: string; /** 単元の 問いの 題(おわりに「ここから」と 言う) */ title: string; nazo?: Nazo; ex?: Exercise };
+export type Toi = { id: string; /** 単元の 問いの 題(おわりに「ここから」と 言う) */ title: string; nazo?: Nazo; ex?: Exercise;
+  /** みちで この 単元の すぐ つぎの 単元(なぞが できたら ここから) */ next?: { id: string; title: string } };
 
 const MAX = 10;
 const JUMP = [0, 3, 7, 15, 31, 63];
@@ -33,7 +35,7 @@ function nextAt(lo: number, hi: number, n: number, asked: number): number | null
   return Math.floor((lo + hi) / 2);
 }
 
-export default function MichiKimeru({ toi, onDone }: { toi: Toi[]; /** はじめる 単元の id */ onDone: (id: string) => void }) {
+export default function MichiKimeru({ toi, first = toi[0]?.id, onDone }: { toi: Toi[]; /** みちの いちばん はじめの 単元 */ first?: string; /** はじめる 単元の id */ onDone: (id: string) => void }) {
   const n = toi.length;
   const [mode, setMode] = useState<"ask" | "run" | "end">("ask");
   const [lo, setLo] = useState(-1);
@@ -61,16 +63,17 @@ export default function MichiKimeru({ toi, onDone }: { toi: Toi[]; /** はじめ
         <p>{bun("もんだいに こたえると、きみに あう ところが わかるよ。まちがえても だいじょうぶ")}</p>
         <div className="mr-kime">
           <button type="button" className="mx-btn" onClick={() => setMode("run")}>{bun("なぞで さがす")}</button>
-          <button type="button" className="mx-btn ghost" onClick={() => onDone(toi[0].id)}>{bun("いちばん さいしょから")}</button>
+          <button type="button" className="mx-btn ghost" onClick={() => onDone(first)}>{bun("いちばん さいしょから")}</button>
         </div>
       </section>
     );
   }
   if (mode === "end") {
-    const start = toi[Math.min(hi, n - 1)];
+    // できた いちばん 先の なぞの、つぎの 単元から(なぞの ない 単元も とばさない)
+    const start = lo < 0 ? { id: first, title: "" } : (toi[lo].next ?? toi[lo]);
     return (
       <section className="mx-sec mx-kids mr-ask" aria-live="polite">
-        <h2>{bun(hi === 0 ? "いちばん さいしょから すすもう" : `「${start.title}」から はじめよう`)}</h2>
+        <h2>{bun(lo < 0 ? "いちばん さいしょから すすもう" : `「${start.title}」から はじめよう`)}</h2>
         <p>{bun("むずかしかったら、みちを まえに もどって いいよ")}</p>
         <div className="mr-kime">
           <button type="button" className="mx-btn" onClick={() => onDone(start.id)}>{bun("みちへ")}</button>
