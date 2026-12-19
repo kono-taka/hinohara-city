@@ -1,12 +1,24 @@
 "use client";
 
+import { createContext, useContext, useEffect, useRef } from "react";
+
 /*
  * かずで あそぼう(1年さんすうの ミニゲーム)の 共通の 部品。
  * ゴールが 見える こと(たか 12/19「終わりが わからない」)。
  * 回数の しかくに「あと Nかい」を そえ、そろったら ゴール。ゴールの あとも あそべるが、すすむのは 道の「つぎへ」。
  */
 
+/** まとめ(Mix)の 中では、1かい できたら 知らせて、つぎの ゲームへ */
+export const MixCtx = createContext<null | (() => void)>(null);
+
 export function Score({ n, of = 5, label = "できた" }: { n: number; of?: number; label?: string }) {
+  const onWin = useContext(MixCtx);
+  const last = useRef(n);
+  useEffect(() => {
+    if (onWin && n > last.current) onWin();
+    last.current = n;
+  }, [n, onWin]);
+  if (onWin) return null;
   const left = of - n;
   return (
     <div className="kz-score-box">

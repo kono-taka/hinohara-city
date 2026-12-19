@@ -10,6 +10,7 @@ import BeatGame from "./BeatGame";
 import Coach from "./Coach";
 import { Sugoroku, Tsumiki } from "./KazuGames";
 import { Bus, Juu, Patto } from "./KazuGames2";
+import { KazuMix } from "./KazuMix";
 import { Hirosa, Mizu, Narabu, Narande, Tower, Wake } from "./KazuGames4";
 import { Nagasa, Katachi, Tokei } from "./KazuGames3";
 
@@ -230,6 +231,7 @@ export default function GameBox({ game }: { game: Game }) {
     case "hirosa": return <Hirosa />;
     case "tower": return <Tower />;
     case "narande": return <Narande />;
+    case "kazumix": return <KazuMix />;
     case "tokei": return <Tokei minutes={game.minutes} />;
     case "clock": return <ClockGame minutes={game.minutes} />;
     case "shop": return <Shop max={game.max} />;
