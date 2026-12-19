@@ -1,0 +1,42 @@
+/* みちの ワールドマップ(MichiWorld.tsx)。ジオラマ(フェルトと ねんど)の 島を 海に うかべる。
+ * 地面・崖・海も 小物と 同じ フェルトの 生地(Gemini)に して、小物が 浮かないように する(2026-12-19 たか「地面との馴染み」) */
+.mx .mw { position: relative; }
+.mx .mw.on { margin: 0 calc(-1 * var(--mx-sp-5)); padding: 4px var(--mx-sp-5) 28px; background: #cfe6ef url(/manabi/map/diorama/umi.webp) 0 0 / 320px; overflow: hidden; }
+@media (min-width: 720px) { .mx .mw.on { max-width: 560px; margin: 0 auto; border-radius: 28px; } }
+.mx .mw-bg { position: absolute; inset: 0; pointer-events: none; }
+.mx .mw-body { position: relative; }
+
+/* 島: 影 → 崖(厚み、下に ずらす) → 草の 地面 の 順に 重ねる(SVG。へりは ゆらす) */
+.mx .mw-isl { position: absolute; left: 6px; right: 6px; }
+.mx .mw-defs { position: absolute; }
+.mx .mw-land { position: absolute; left: 0; top: 0; overflow: visible; }
+
+/* 小物: 影は 写真の 影(右下)を そのまま 使い、光の 向きを そろえる。CSS の 影は 足さない(二重に なる) */
+.mx .mw-deco { position: absolute; }
+
+/* 橋: 島と 島の あいだの 道に かける(板と ロープ) */
+.mx .mw-bridge { position: absolute; width: 34px; border-radius: 6px; background: repeating-linear-gradient(#b48a5c 0 7px, #8c6440 7px 9px); box-shadow: -4px 0 0 -1px #7a5534, 4px 0 0 -1px #7a5534, 0 6px 10px -4px rgba(40, 60, 80, 0.4); }
+
+/* きり: つぎの 島は うっすら、その 先は もっと(丸は 上に あって 押せる) */
+.mx .mw-isl.fog1 .mw-deco { opacity: 0.6; filter: grayscale(0.4) saturate(0.8); }
+.mx .mw-isl.fog2 .mw-deco { opacity: 0.35; filter: grayscale(0.7); }
+.mx .mw-fog { position: absolute; inset: -14px -6px; border-radius: 60px; }
+.mx .mw-isl.fog1 .mw-fog { background: linear-gradient(rgba(240, 246, 249, 0.15), rgba(240, 246, 249, 0.55) 40%); }
+.mx .mw-isl.fog2 .mw-fog { background: rgba(240, 246, 249, 0.7); }
+
+/* のっぴー: いまの 丸の よこに 立つ。歩く ときは 前の 丸から */
+.mx .mw-noppy { position: absolute; z-index: 2; width: 48px; height: auto; pointer-events: none; transform: translateY(-100%); filter: drop-shadow(0 4px 3px rgba(40, 60, 30, 0.35)); transition: left 900ms var(--mx-ease-out, ease-out), top 900ms var(--mx-ease-out, ease-out); animation: mw-bob 1.4s ease-in-out infinite; }
+.mx .mw-noppy.from { transition: none; }
+@keyframes mw-bob { 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .mx .mw-noppy { transition: none; animation: none; } }
+
+/* 海の 上の 道・文字: 島の 道は つちの 色、海の 上の 文字は 白い ふだに のせる */
+:root .mx .mw.on .up-path { background: transparent; }
+:root .mx .mw.on .up-curve path { stroke: #efe0bd; stroke-width: 14; stroke-dasharray: none; }
+:root .mx .mw.on .up-line { width: 14px; margin-left: -1px; background: #efe0bd; }
+:root .mx .mw.on .up-curve.lit path { stroke: var(--mx-subj); stroke-width: 10; }
+:root .mx .mw.on .up-u.sub .up-curve:not(.lit) path { stroke: #efe0bd; stroke-width: 14; }
+:root .mx .mw.on .up-line.in:not(.lit) { width: 14px; margin-left: -1px; background: #efe0bd; }
+:root .mx .mw.on .up-line.lit { width: 10px; margin-left: 1px; background: var(--mx-subj); }
+.mx .mw.on .up-sum, .mx .mw.on .up-note, .mx .mw.on .up-all { position: relative; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: 0 4px 12px -6px rgba(30, 50, 70, 0.3); }
+.mx .mw.on .up-sum { margin-top: 12px; }

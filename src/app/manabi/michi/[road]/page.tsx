@@ -7,6 +7,7 @@ import { unitPhoto } from "@/lib/manabi/unit-card";
 import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import { bun, plain } from "@/components/manabi/bun";
 import MichiRoad from "@/components/manabi/MichiRoad";
+import MichiWorld from "@/components/manabi/MichiWorld";
 import type { PathTerm } from "@/components/manabi/UnitPath";
 import { manabiMeta } from "@/lib/manabi/seo";
 import { FURI_KANKAKU, furiBlocks, furiId, furiPath } from "@/lib/manabi/furikaeri";
@@ -68,7 +69,10 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
         </div>
       </section>
       <div className="mx-wrap">
-        <MichiRoad road={r.key} terms={terms} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
+        {/* みちの うしろに ワールドマップ(島・小物・のっぴー)を しく */}
+        <MichiWorld>
+          <MichiRoad road={r.key} terms={terms} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
+        </MichiWorld>
       </div>
     </main>
   );

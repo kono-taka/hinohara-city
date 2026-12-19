@@ -61,7 +61,7 @@ const KomaGlyph = ({ kind }: { kind: PathKoma["kind"] }) => (
   </svg>
 );
 
-export default function UnitPath({ course, terms, grade, startAt, tobi, name = MICHI_TITLE }: { /** 上の 呼び名(null で 出さない) */ name?: string | null; course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number; /** 学年の ない みち: はじめに こたえた 学年の 1つめの 単元(id)。そこから 先の まだの 丸を「つぎ」に する */ startAt?: string; /** 学年の ない みち: 「もう わかる」の たしかめの ページ */ tobi?: (u: PathUnit) => string | undefined }) {
+export default function UnitPath({ course, terms, grade, startAt, tobi, sway, name = MICHI_TITLE }: { /** 丸の よこの ずれ(k 番目の 丸)。ない ときは 左右 かわりばんこ(ワールドマップの みちは 大きく まがる 形、MichiWorld.tsx) */ sway?: (k: number) => number; /** 上の 呼び名(null で 出さない) */ name?: string | null; course: string; terms: PathTerm[]; /** 3年から 分数で 数える(0 は 学年なし) */ grade?: number; /** 学年の ない みち: はじめに こたえた 学年の 1つめの 単元(id)。そこから 先の まだの 丸を「つぎ」に する */ startAt?: string; /** 学年の ない みち: 「もう わかる」の たしかめの ページ */ tobi?: (u: PathUnit) => string | undefined }) {
   const { units, last, lastDone } = useProgress();
   const all = terms.flatMap((t) => t.units);
   const uid = (u: PathUnit) => `${u.course ?? course}/${u.slug}`;
@@ -136,8 +136,9 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, name = M
               {t.units.flatMap(nodesOf).map((x, j, list) => {
                 const u = x.u;
                 const k = i++;
-                const off = SWAY[k % SWAY.length];
-                const prevOff = j === 0 ? null : SWAY[(k - 1) % SWAY.length];
+                const swayOf = (q: number) => (sway ? sway(q) : SWAY[q % SWAY.length]);
+                const off = swayOf(k);
+                const prevOff = j === 0 ? null : swayOf(k - 1);
                 const st = nDone(x) ? "done" : goal && nHref(x) === nHref(goal) ? "goal" : "";
                 // ここまでの 線: まえの 丸が できて いれば 色を つける
                 const lit = j > 0 && nDone(list[j - 1]);
