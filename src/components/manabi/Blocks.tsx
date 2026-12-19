@@ -74,6 +74,16 @@ export default function Blocks({ blocks, seen }: { blocks: Block[]; /** この �
     else if (b.t === "picquiz") out.push(<PicQuiz key={i} img={b.img} w={b.w} h={b.h} alt={plain(b.alt)} spots={b.spots} noun={b.noun} />);
     else if (b.t === "diagram") out.push(<Diagram key={i} d={b.d} caption={b.caption} />);
     else if (b.t === "key") out.push(<KeyTalk key={i} text={b.text} />);
+    else if (b.t === "toi")
+      out.push(
+        <div key={i} className="mn-key mn-toi with-char mx-reveal">
+          <div className="mn-key-who">
+            <Who name="harasensei" face="think" size={48} />
+            <span><small>{bun(charName("harasensei") ?? "")}</small>きみは どう おもう?</span>
+          </div>
+          <Dot text={b.text} />
+        </div>,
+      );
     else if (b.t === "eq") out.push(<div key={i}><span className={b.text.length > 12 ? "mn-eq long" : "mn-eq"}>{b.text}</span></div>); // 長い しきは スマホで 折り返さない 大きさに
     else if (b.t === "say") {
       const nm = b.name ?? charName(b.who);

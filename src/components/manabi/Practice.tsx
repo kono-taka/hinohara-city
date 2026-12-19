@@ -342,6 +342,7 @@ export function ExItem({
       {s.result === "open" && (
         <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
       )}
+      {s.result === "open" && ex.then && <div className="mn-after"><p className="mn-after-t">{bun(ex.then)}</p></div>}
       {s.miss > 0 && s.result !== "ok" && (
         <div className="mn-help" aria-live="polite">
           {hint && <p className="mn-help-h"><TalkIcon id="harasensei" face="think" size={40} /><span>ヒント: {bun(hint)}</span></p>}
