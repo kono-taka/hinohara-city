@@ -21,6 +21,12 @@ import "@/components/manabi/ooui.css";
 
 export const dynamicParams = false;
 
+/** さんすうの なかみの 種類(学習指導要領の 領域 A 数と計算・B 図形・C 測定/変化と関係・D データの活用)。エリアの 帯に 書く */
+function sansuKind(codes: readonly string[], grade: number) {
+  const k = codes.find((x) => /^[ABCD]/.test(x))?.[0];
+  return k === "A" ? "かずと けいさん" : k === "B" ? "かたち" : k === "C" ? (grade <= 3 ? "はかる" : "くらべかた・かわりかた") : k === "D" ? "グラフと ひょう" : "";
+}
+
 export function generateStaticParams() {
   return ROADS.map((r) => ({ road: r.key }));
 }
@@ -81,7 +87,7 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       </section>
       <div className="mx-wrap">
         {/* みちの うしろに ワールドマップ(島・小物・のっぴー)を しく。丸を おすと なぞの 面が 出る(とく・もう わかる・れんしゅう・もとの なぞ) */}
-        <MichiWorld road={r.key}>
+        <MichiWorld road={r.key} kinds={r.key === "sansu" ? cs.flatMap((c) => c.units.map((u) => sansuKind(u.cs, c.grade))) : undefined}>
           <NazoPick road={r.key} list={roadNazoList(r)}>
             <MichiRoad road={r.key} terms={terms} toi={toi} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
           </NazoPick>

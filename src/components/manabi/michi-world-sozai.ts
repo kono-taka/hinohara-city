@@ -1150,7 +1150,25 @@ export const ROUTES: Record<string, readonly string[]> = {
     "mirai",
   ],
   joho: ["harappa", "machi", "mirai", "denshi", "hoshi", "uchu"],
+  // せいかつ=みのまわり、どうとく=くらしと せかい、えいご=みなとから せかいへ、かてい=くらしの むかしと いま
+  seikatsu: ["harappa", "mori", "tanbo", "mizuumi", "machi", "yama"],
+  doutoku: ["harappa", "machi", "mukashi", "mori", "sekai", "hoshi"],
+  eigo: ["machi", "minato", "sekai", "oshiro", "jungle", "uchu"],
+  katei: ["machi", "ichiba", "edo", "mukashi", "mirai"],
+  // おんがく・ずこう・たいいく(みちの 分け方は 謎解きの スレッド PR 230)
+  ongaku: ["harappa", "mori", "oshiro", "sekai", "hoshi"],
+  zuko: ["harappa", "iseki", "doukutsu", "mirai", "denshi", "uchu"],
+  taiiku: ["harappa", "yama", "yukiyama", "mizuumi", "umisoko", "jungle"],
 };
+// こみちの ある 道(おかね・じょうほう)は、こみち 1つ = エリア 1つ。こみちの 中身に 合う 場所を えらぶ(12/19 たか「情報と お金も 道を リッチに」)
+export const TERM_ROUTES: Record<string, readonly string[]> = {
+  // お金って なに?→市場 / 仕事と お店→まち / みんなの お金→おしろの まち / 銀行と 会社→みなと / 買う 人の 力→せかい
+  okane: ["ichiba", "machi", "oshiro", "minato", "sekai"],
+  // 調べる→いせき(さがして 見つける)/ 守る→おしろ / つながる→でんしの せかい / お金の しくみ→みらいの まち
+  joho: ["iseki", "oshiro", "denshi", "mirai"],
+};
+export const termRouteOf = (road: string) =>
+  TERM_ROUTES[road]?.flatMap((k) => AREAS.find((a) => a.key === k) ?? []);
 export const routeOf = (road: string) =>
   (ROUTES[road] ?? ROUTES.sansu).flatMap(
     (k) => AREAS.find((a) => a.key === k) ?? [],
