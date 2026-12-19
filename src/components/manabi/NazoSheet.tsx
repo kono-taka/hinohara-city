@@ -68,8 +68,8 @@ export default function NazoSheet({ road, n, mae, back, onBack, onClose, onPick 
           <NazoFace n={n} />
           <p className={`ob-st ${st}`}>{STATE_WORD[st]}</p>
           <Link href={st === "tochuu" ? nazoHref(n, store) : n.koma ? `${n.href}?k=1` : n.href} className="mx-btn ob-go" autoFocus>{go}</Link>
-          {/* する ことは 少なく: はじめる 前は「わかるなら ためす」、といた あとは「れんしゅう」(12/19 子ども役レビュー「とく と れんしゅうの ちがいが わからない」) */}
-          {st === "mada" && n.tobi && <Link href={n.tobi} className="ob-act">わかるなら ためす</Link>}
+          {/* する ことは 少なく: はじめる 前は「もう わかる? 3もんで とばす」、といた あとは「れんしゅう」(12/19 子ども役レビュー「とく と れんしゅうの ちがいが わからない」) */}
+          {st === "mada" && n.tobi && <Link href={n.tobi} className="ob-act">もう わかる? 3もんで とばす</Link>}
           {(st === "toketa" || st === "tobikoeta") && n.renshu !== undefined && <Link href={`${n.href}?k=${n.renshu + 1}`} className="ob-act">れんしゅう</Link>}
           {mae && st !== "toketa" && (
             <button type="button" className="ob-mae" onClick={() => onPick(mae.id)}>
