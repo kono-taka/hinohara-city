@@ -8,6 +8,8 @@ import { MICHI_TITLE } from "@/lib/manabi/koma";
 import { bun, plain } from "./bun";
 import { Fragment } from "react";
 import { Dekita } from "./Marks";
+import NazoZu from "./NazoZu";
+import type { NazoZu as Zu } from "@/lib/manabi/types";
 
 /*
  * 教科の もくじの「みち」。単元を くねくねの 1本道に ならべる(Speak・Duolingo を 参考に)。
@@ -21,9 +23,13 @@ import { Dekita } from "./Marks";
 export type PathBamen = { /** 単元の まえに 置く(学期の はじめ) */ before?: boolean; slug: string; title: string; kisetsu: string; photo?: string };
 /** 単元を こま(数分の まとまり)に 分けた ときの 1つ(koma.ts) */
 export type PathKoma = { kind: "hajime" | "steps" | "matome" | "renshu"; label: string };
-export type PathUnit = { /** 学年の ない みちで、単元の 教科(なければ course) */ course?: string; slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[]; /** こまに 分けた 単元。丸は こまごとに 1つ */ koma?: PathKoma[] };
+export type PathUnit = { /** 学年の ない みちで、単元の 教科(なければ course) */ course?: string; slug: string; no: number; title: string; label: string; photo?: string; tags: string[]; bamen?: PathBamen[]; /** こまに 分けた 単元。丸は こまごとに 1つ */ koma?: PathKoma[];
+  /** 学年の ない みち: 単元の 入口の なぞ(つぎの カードに 絵と 1行で 出す) */ nazo?: { zu: Zu; imi: string; line: string };
+  /** 学年の ない みち: この 単元の あとに おく ふりかえりの 丸(furikaeri.ts) */ furi?: PathFuri };
+/** ふりかえりの 丸(前の なぞを まぜて とく) */
+export type PathFuri = { id: string; href: string };
 /** みちの 丸 1つ(単元 まるごと、または 単元の 中の 1こま) */
-type Node = { u: PathUnit; ki?: number; first: boolean; last: boolean };
+type Node = { u: PathUnit; ki?: number; first: boolean; last: boolean; /** ふりかえりの 丸 */ f?: PathFuri };
 export type PathTerm = { name: string; /** 区切りの ひとこと(柱の 道) */ lead?: string; units: PathUnit[] };
 
 /** 丸の よこの ずれ(px)。左右 かわりばんこ。名前の ふだは 丸の よこの ひろい がわに おく */
@@ -32,6 +38,13 @@ const SWAY = [-52, 52];
 const Check = ({ size = 30 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
     <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** ふりかえりの 丸の しるし(まわる 矢じるし) */
+const FuriGlyph = () => (
+  <svg viewBox="0 0 24 24" width={30} height={30} aria-hidden="true">
+    <path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V8h-3.5" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -55,19 +68,23 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, name = M
   const done = (u: PathUnit) => !!units[uid(u)]?.done;
   const href = (u: PathUnit) => `/manabi/${u.course ?? course}/${u.slug}`;
   // 丸の ならび。こまに 分けた 単元は こまごとに 丸を 1つ
-  const nodesOf = (u: PathUnit): Node[] => (u.koma ? u.koma.map((_, ki) => ({ u, ki, first: ki === 0, last: ki === u.koma!.length - 1 })) : [{ u, first: true, last: true }]);
+  const nodesOf = (u: PathUnit): Node[] => [
+    ...(u.koma ? u.koma.map((_, ki) => ({ u, ki, first: ki === 0, last: ki === u.koma!.length - 1 })) : [{ u, first: true, last: true }]),
+    ...(u.furi ? [{ u, f: u.furi, first: false, last: true }] : []),
+  ];
   const nodes = all.flatMap(nodesOf);
-  const nDone = (x: Node) => done(x.u) || (x.ki !== undefined && !!units[uid(x.u)]?.koma?.includes(x.ki));
-  const nHref = (x: Node) => (x.ki === undefined ? href(x.u) : `${href(x.u)}?k=${x.ki + 1}`);
+  const nDone = (x: Node) => (x.f ? !!units[x.f.id]?.done : done(x.u)) || (x.ki !== undefined && !!units[uid(x.u)]?.koma?.includes(x.ki));
+  const nHref = (x: Node) => (x.f ? x.f.href : x.ki === undefined ? href(x.u) : `${href(x.u)}?k=${x.ki + 1}`);
   // とちゅうで さいごに ひらいた 単元が あれば その つぎの 丸、なければ まだの 1つめ
   const nowUnit = all.find((u) => !done(u) && units[uid(u)] && last && idOfPath(last.path) === uid(u));
-  const now = nowUnit && nodes.find((x) => x.u === nowUnit && !nDone(x));
+  const now = nowUnit && nodes.find((x) => x.u === nowUnit && !x.f && !nDone(x));
   const started = all.some((u) => units[uid(u)]);
   // 学年の ない みち: はじめは こたえた 学年の 頭から、そのあとは いちばん 先の できた 丸の つぎから(とびこえた 先へ 進む)
   const lastDoneAt = nodes.reduce((m, x, k) => (nDone(x) ? k : m), -1);
   const from = !tobi ? 0 : started ? lastDoneAt + 1 : startAt ? Math.max(0, nodes.findIndex((x) => uid(x.u) === startAt)) : 0;
   const goal = now ?? nodes.slice(from).find((x) => !nDone(x)) ?? nodes.find((x) => !nDone(x));
   const got = all.filter(done).length;
+  const nazoZu = (x: Node) => !!x.u.nazo && x.first && !(x.u.nazo.zu.k === "fig" && x.u.nazo.zu.flash);
   // とちゅうから ひらいた ときは、つぎの 丸まで みちを すすめて 見せる(さわって 下へ うごかさなくても「つづける」が 見える)
   const goalRef = useRef<HTMLLIElement>(null);
   const goalSlug = goal ? nHref(goal) : undefined;
@@ -106,12 +123,14 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, name = M
       {terms.map((t) => {
         const tGot = t.units.filter(done).length;
         return (
-          <section key={t.name} className="up-term" aria-label={plain(t.name)}>
-            <header className="up-band">
-              <h2>{bun(t.name)}</h2>
-              {/* 学年の ない みちの 看板は 学年だけ(数は 出さない。390px で 1行) */}
-              {!tobi && <span><Dekita got={tGot} all={t.units.length} grade={grade} /></span>}
-            </header>
+          <section key={t.name || "michi"} className="up-term" aria-label={t.name ? plain(t.name) : undefined}>
+            {/* 学年の ない みちは 看板を 出さない(学年は 大人の 区切り。2026-12-19 設計案「さんすうの みちを作り直す」) */}
+            {t.name && (
+              <header className="up-band">
+                <h2>{bun(t.name)}</h2>
+                {!tobi && <span><Dekita got={tGot} all={t.units.length} grade={grade} /></span>}
+              </header>
+            )}
             {t.lead && <p className="up-lead">{bun(t.lead)}</p>}
             <ol className="up-path">
               {t.units.flatMap(nodesOf).map((x, j, list) => {
@@ -131,6 +150,30 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, name = M
                 // こまの 2つめから あとは 小さな 丸(写真は 単元の はじめの 丸だけ。名前の ふだも はじめの 丸だけ)
                 const sub = !x.first;
                 const kn = u.koma?.length ?? 1;
+                if (x.f) {
+                  return (
+                    <li key={nHref(x)} ref={st === "goal" ? goalRef : undefined} className={`up-u up-furi ${st}${just ? " just" : ""}`} style={{ ["--off" as string]: `${off}px` }}>
+                      <svg className={`up-curve${lit ? " lit" : ""}`} viewBox="-100 0 200 40" width={200} height={40} aria-hidden="true">
+                        <path d={`M${prevOff ?? off} 0 C${prevOff ?? off} 22 ${off} 18 ${off} 40`} />
+                      </svg>
+                      {j < list.length - 1 && <span className={`up-line${nextLit ? " lit" : ""}`} aria-hidden="true" />}
+                      <Link href={nHref(x)} className="up-node" aria-label={`ふりかえり${word ? `(${word})` : ""}`}>
+                        {st === "done" ? <Check size={28} /> : <FuriGlyph />}
+                      </Link>
+                      {st === "goal" ? (
+                        <div className="up-card">
+                          <small>ふりかえり</small>
+                          <span className="t">{bun("まえに といた なぞを 3つ、もう いちど とくよ")}</span>
+                          <Link href={nHref(x)} className="up-go">はじめる</Link>
+                        </div>
+                      ) : (
+                        <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
+                          <span>ふりかえり</span>
+                        </Link>
+                      )}
+                    </li>
+                  );
+                }
                 return (
                   <Fragment key={nHref(x)}>
                   {x.first && u.bamen?.filter((b) => b.before).map((b) => bamenLi(b, lit, prevOff ?? off))}
@@ -154,7 +197,10 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, name = M
                     {st === "goal" ? (
                       <div className="up-card">
                         <small>{now ? "つづきから" : started ? "つぎは これ" : "ここから はじめよう"}</small>
-                        <span className="t">{bun(u.title)}</span>
+                        {/* なぞの ある 単元は、なぞの 絵と 1行(ぱっと見の 絵は ここでは 出さない。数える ひまが できて しまう) */}
+                        {/* 1行は 絵と セットの ときだけ(絵なしの「いくつ?」は なにの ことか わからない) */}
+                        {nazoZu(x) && <div className="up-nazo"><NazoZu zu={u.nazo!.zu} imi={u.nazo!.imi} /></div>}
+                        <span className="t">{bun(nazoZu(x) ? u.nazo!.line : u.title)}</span>
                         {u.koma ? (
                           // こまの どこか: 点の ならびと、その こまの 名前
                           <span className="up-koma">

@@ -22,3 +22,8 @@
 .mx .nz-figs svg { width: 100%; height: auto; }
 .mx .nz-shiki-zu { margin: 8px 0; font-size: 34px; font-weight: 700; text-align: center; letter-spacing: 0.04em; }
 .mx .nz-after { display: flex; justify-content: center; margin: 10px 0; background: #fff; border-radius: 14px; padding: 10px; }
+/* みちの ふりかえり(Furikaeri.tsx) */
+.mx .nz-run .nz-choices { margin-top: 16px; }
+.mx .nz-run .nz-ans.miss { background: #fdf3ee; }
+.mx .nz-run .nz-ans.miss .nz-ans-t { color: #b4512f; }
+.mx .nz-run .mn-pager { margin-top: 20px; }
