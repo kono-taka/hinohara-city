@@ -133,6 +133,7 @@ function Item({ q, done }: { q: Q; done: (ok: boolean) => void }) {
   const [taps, setTaps] = useState<number[]>([]);
   const [cuts, setCuts] = useState<number[]>([]);
   const [shake, setShake] = useState<string | null>(null);
+  const [clap, setClap] = useState(0);
 
   // 出た ときの 声(ことばを 聞く 問題だけ)
   useEffect(() => {
@@ -200,10 +201,32 @@ function Item({ q, done }: { q: Q; done: (ok: boolean) => void }) {
           ]),
         ),
       );
-      finish(ok, q.word.w, ok ? 1100 : 2000);
+      // こたえた あと: ことばを 1おとずつ、てを たたく 音と いっしょに ●を ともす(文で せつめいしない)
+      const hs = hakuOf(q.word.w);
+      setBusy(true);
+      oto(ok ? "ok" : "ng");
+      hs.forEach((_, j) =>
+        window.setTimeout(() => {
+          setClap(j + 1);
+          oto("tap");
+        }, 700 + j * 480),
+      );
+      window.setTimeout(() => kotoba(q.word.w), 900 + hs.length * 480);
+      window.setTimeout(() => done(ok), 1900 + hs.length * 480);
     };
+    const hs = hakuOf(q.word.w);
     return (
       <div className="ym-q">
+        {clap > 0 && (
+          <div className="ym-clap" aria-hidden="true">
+            {hs.map((h, j) => (
+              <span key={j} className={j < clap ? "on" : ""}>
+                <i />
+                <b lang="ja">{h.t}</b>
+              </span>
+            ))}
+          </div>
+        )}
         <div className="ym-picwrap">
           <Pic w={q.word} size={200} className="big" />
           <button
@@ -453,7 +476,8 @@ function Play({
 }: {
   game: GameId;
   onEnd: (r: Res) => void;
-  onQuit: () => void;
+  /** ない とき(単元の 中)は × を 出さない。すすむのは 道の「つぎへ」 */
+  onQuit?: () => void;
 }) {
   const k = useKiroku();
   const [qs, setQs] = useState<Q[]>(() =>
@@ -546,8 +570,9 @@ function Play({
   const total = pun ? 60 : qs.length;
   const pos = pun ? 60 - left : i;
   return (
-    <div className="ym-play mx-run" ref={top}>
+    <div className={`ym-play ${onQuit ? "mx-run" : ""}`} ref={top}>
       <div className="ym-top">
+        {onQuit && (
         <button
           type="button"
           className="ym-x"
@@ -563,6 +588,7 @@ function Play({
             />
           </svg>
         </button>
+        )}
         <div className="ym-bar">
           <i
             style={{
@@ -586,7 +612,8 @@ function End({
   game: GameId;
   res: Res;
   again: () => void;
-  back: () => void;
+  /** ない とき(単元の 中)は「ほかの あそび」を 出さず、道の「つぎへ」を 指す */
+  back?: () => void;
 }) {
   const k = useKiroku();
   const recent = k.pun.slice(-5);
@@ -619,14 +646,57 @@ function End({
       {game === "pun" &&
         res.prev !== undefined &&
         (res.pun ?? 0) > res.prev && <p className="ym-best">じこベスト!</p>}
-      <div className="ym-end-btns">
-        <button type="button" className="ym-main" onClick={again}>
-          もういちど
-        </button>
-        <button type="button" className="ym-sub" onClick={back}>
-          ほかの あそび
-        </button>
-      </div>
+      {back ? (
+        <div className="ym-end-btns">
+          <button type="button" className="ym-main" onClick={again}>
+            もういちど
+          </button>
+          <button type="button" className="ym-sub" onClick={back}>
+            ほかの あそび
+          </button>
+        </div>
+      ) : (
+        <div className="ym-end-btns">
+          <p className="ym-next">「つぎへ」で すすもう</p>
+          <button type="button" className="ym-sub" onClick={again}>
+            もういちど
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 単元の 中の 1つの あそび(1年こくごの はじめの 単元) ---------- */
+
+export function YomuGame({ id }: { id: GameId }) {
+  const [phase, setPhase] = useState<"start" | "play" | "end">("start");
+  const [res, setRes] = useState<Res | null>(null);
+  const [run, setRun] = useState(0);
+  const g = GAMES.find((x) => x.id === id)!;
+  const start = () => {
+    // はじめの タッチで 声を 鳴らせる ように する(iPhone)
+    koe(koeId(`n-${id}` as KoeId), KOE[`n-${id}` as KoeId]);
+    setRes(null);
+    setRun((n) => n + 1);
+    setPhase("play");
+  };
+  if (phase === "end" && res) return <End game={id} res={res} again={start} />;
+  if (phase === "play")
+    return (
+      <Play
+        key={run}
+        game={id}
+        onEnd={(r) => (setRes(r), setPhase("end"))}
+      />
+    );
+  return (
+    <div className="ym-board">
+      <button type="button" className="ym-card rec ym-start" onClick={start}>
+        <Image src={g.img} alt="" width={160} height={160} className="ym-card-img" />
+        <span className="ym-card-name">{g.name}</span>
+        <span className="ym-go">あそぶ</span>
+      </button>
     </div>
   );
 }

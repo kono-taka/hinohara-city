@@ -40,8 +40,8 @@ function chunks(from: number, to: number, size = 3): [number, number][] {
 const gameFirstOf = (u: Unit) => !!u.game && (u.game.game.kind === "beatgame" || u.game.game.kind === "coach");
 
 /** 1年さんすうの「かずで あそぼう」ゲーム。単元の なかみが ゲームで、説明の はなしと ステップは 出さない */
-export const KAZU_GAMES = new Set<string>(["sugoroku", "tsumiki", "bus", "juu", "patto", "nagasa", "katachi", "tokei", "narabu", "wake", "mizu", "hirosa", "tower", "narande", "kazumix"]);
-export const gameMainOf = (u: Unit) => !!u.game && KAZU_GAMES.has(u.game.game.kind);
+export const KAZU_GAMES = new Set<string>(["sugoroku", "tsumiki", "bus", "juu", "patto", "nagasa", "katachi", "tokei", "narabu", "wake", "mizu", "hirosa", "tower", "narande", "kazumix", "yomu"]);
+export const gameMainOf = (u: Unit) => !!u.game && (!!u.game.main || KAZU_GAMES.has(u.game.game.kind));
 
 export function komaOf(u: Unit, opts: { wake?: boolean } = {}): Koma[] {
   if (gameMainOf(u)) {

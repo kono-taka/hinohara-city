@@ -1,5 +1,6 @@
 "use client";
 
+import { YomuGame } from "./Yomu";
 import { useState } from "react";
 import Figure from "./Figure";
 import { Illust, type IllustName } from "./Illust";
@@ -232,6 +233,7 @@ export default function GameBox({ game }: { game: Game }) {
     case "tower": return <Tower />;
     case "narande": return <Narande />;
     case "kazumix": return <KazuMix />;
+    case "yomu": return <YomuGame id={game.id} />;
     case "tokei": return <Tokei minutes={game.minutes} />;
     case "clock": return <ClockGame minutes={game.minutes} />;
     case "shop": return <Shop max={game.max} />;
