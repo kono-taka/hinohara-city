@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { findCourse } from "@/lib/manabi/courses";
 import { ROADS, findRoad } from "@/lib/manabi/michi-road";
 import { toiOf } from "@/lib/manabi/toi";
+import { scaffoldList } from "@/lib/manabi/gen";
+import type { Toi } from "@/components/manabi/MichiKimeru";
 import { unitPhoto } from "@/lib/manabi/unit-card";
 import { komaLabel, komaOf, usesKoma } from "@/lib/manabi/koma";
 import { bun, plain } from "@/components/manabi/bun";
@@ -63,6 +65,17 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       ),
     },
   ];
+  // はじめの 位置を 決める 問い: なぞが あれば なぞ、なければ たしかめと 同じ さいごの 問題
+  const toi: Toi[] = cs.flatMap((c) =>
+    c.units.flatMap((u): Toi[] => {
+      const id = `${c.slug}/${u.slug}`;
+      const title = toiOf(u);
+      if (u.nazo) return [{ id, title, nazo: u.nazo }];
+      // なぞの ない 単元は、こたえが 数の 問題だけ(ことばの えらびは 問いの ことばあわせで 当たる。子ども役レビュー 12/19)
+      const ex = (c.key === "sansu" ? scaffoldList(u.practice) : u.practice).filter((x) => !x.open && /^[0-9.\/]+$/.test(x.a)).at(-1);
+      return ex ? [{ id, title, ex }] : [];
+    }),
+  );
   return (
     <main className={`mx-s-${cs[0].key} mr`}>
       <section className="mx-hero">
@@ -73,7 +86,7 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
       <div className="mx-wrap">
         {/* 丸を おすと なぞの 面が 出る(とく・もう わかる・れんしゅう・もとの なぞ)。みちの 中は さわらない */}
         <NazoPick road={r.key} list={roadNazoList(r)}>
-          <MichiRoad road={r.key} terms={terms} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
+          <MichiRoad road={r.key} terms={terms} toi={toi} starts={cs.map((c) => `${c.slug}/${c.units[0].slug}`)} canTobi={cs.flatMap((c) => c.units.filter((u) => u.practice.some((x) => !x.open)).map((u) => `${c.slug}/${u.slug}`))} />
         </NazoPick>
       </div>
     </main>
