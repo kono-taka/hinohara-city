@@ -306,6 +306,8 @@ export type Game =
   | { kind: "hirosa" }
   | { kind: "tower" }
   | { kind: "narande" }
+  /** 1年の まとめ(いままでの ゲームを まぜて 1かいずつ) */
+  | { kind: "kazumix" }
   | { kind: "clock"; minutes: boolean }
   | { kind: "shop"; max: number }
   /** じゅんばんに ならべる(もじで ことばを つくる・そだつ じゅんばん など) */
