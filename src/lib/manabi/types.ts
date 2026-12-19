@@ -362,6 +362,8 @@ export type Nazo = {
 
 export type Unit = {
   slug: string;
+  /** まとめた 教科(matome.ts)の 単元の、元の 教科の key(ongaku など)。みちを 教科ごとに 分ける ときに 使う */
+  kara?: string;
   /** 3つの力: 何年生ごろから(目安。文の書き方=分かち書きや ふりがなの 出し方も これに 合わせる) */
   meyasu?: number;
   no: number;

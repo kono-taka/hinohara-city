@@ -2,7 +2,7 @@
  * みちの なぞの ならび(サーバーで 組み立てる)。みちの ページと トップの「つぎの なぞ」が 同じ ならびを 使う。
  * 形は michi-next.ts の RoadNazo(子どもに 見せる ぶんだけ)。
  */
-import { findCourse } from "./courses";
+import { roadCourses } from "./michi-units";
 import { FURI_KANKAKU, furiBlocks, furiId, furiPath } from "./furikaeri";
 import { komaOf, usesKoma } from "./koma";
 import { SANSU_MAE } from "./michi-mae";
@@ -17,8 +17,7 @@ export function roadNazoList(r: Road): RoadNazo[] {
   // なぞを 4つ とく ごとの ふりかえりの 丸(みちの ページと 同じ 数え方)
   const nFuri = furiBlocks(r).length;
   let nz = 0;
-  return r.courses.flatMap((s) => {
-    const c = findCourse(s)!;
+  return roadCourses(r).flatMap((c) => {
     return c.units.map((u) => {
       const id = `${c.slug}/${u.slug}`;
       const koma = usesKoma(c.slug, u) ? komaOf(u) : undefined;
@@ -42,4 +41,4 @@ export function roadNazoList(r: Road): RoadNazo[] {
 }
 
 /** 学年ごとの 1つめの 単元(前の 版で 学年を こたえた 子の ため) */
-export const roadStarts = (r: Road) => r.courses.map((s) => `${s}/${findCourse(s)!.units[0].slug}`);
+export const roadStarts = (r: Road) => roadCourses(r).map((c) => `${c.slug}/${c.units[0].slug}`);

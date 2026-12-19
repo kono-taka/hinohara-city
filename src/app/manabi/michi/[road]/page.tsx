@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { findCourse } from "@/lib/manabi/courses";
+import { roadCourses } from "@/lib/manabi/michi-units";
 import { ROADS, findRoad } from "@/lib/manabi/michi-road";
 import { toiOf } from "@/lib/manabi/toi";
 import type { Toi } from "@/components/manabi/MichiKimeru";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ road: str
   const { road } = await params;
   const r = findRoad(road);
   if (!r) return {};
-  const gs = r.courses.map((s) => findCourse(s)!.grade);
+  const gs = roadCourses(r).map((c) => c.grade);
   const nen = `${gs[0]}〜${gs[gs.length - 1]}年`;
   return manabiMeta({ title: `${r.name}(${nen}を1本の道で)`, description: `小学${nen}の単元を、学年で区切らず1本の道に並べました。どこからでも進めて、つまずいたら前にもどれます。`, path: `/manabi/michi/${r.key}` });
 }
@@ -45,7 +45,7 @@ export default async function MichiPage({ params }: { params: Promise<{ road: st
   const { road } = await params;
   const r = findRoad(road);
   if (!r) notFound();
-  const cs = r.courses.map((s) => findCourse(s)!);
+  const cs = roadCourses(r);
   // 学年の 看板は 出さない(学年は 大人の 区切り。おうちの方の 一覧で 見る)。みちは 1本
   // なぞを 4つ とく ごとに、前の なぞを まぜる ふりかえりの 丸(furikaeri.ts)
   const nFuri = furiBlocks(r).length;

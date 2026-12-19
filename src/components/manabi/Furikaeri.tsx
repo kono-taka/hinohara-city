@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ComponentProps } from "react";
 import type { Exercise, Nazo } from "@/lib/manabi/types";
 import { ExItem } from "./Practice";
-import { markDone } from "@/lib/manabi/progress";
+import { markDone, markTobi, useProgress } from "@/lib/manabi/progress";
 import NazoZu from "./NazoZu";
 import Figure from "./Figure";
 import { useFlow } from "./UnitFlow";
@@ -26,7 +26,10 @@ export type FuriItem = { id: string; href: string; /** おしまいに 出す �
 type St = ComponentProps<typeof ExItem>["s"];
 const blank = (): St => ({ value: "", result: null, miss: 0, shown: false });
 
-export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえりの きろくの id */ id: string }) {
+/** とびこす(tobikyu.ts)ときの せってい */
+export type TobiSet = { /** とびこす 単元(ぜんぶ) */ skip: string[]; /** はじめの 位置の かぎ(michi-road.ts startKey) */ startKey: string; /** とびこした 先の 単元 */ target: string; miss: number };
+
+export function FuriRun({ items, id, tobi }: { items: FuriItem[]; /** ふりかえりの きろくの id */ id: string; /** とびこす たしかめの とき */ tobi?: TobiSet }) {
   const flow = useFlow();
   const [cur, setCur] = useState(0);
   // 1回めの こたえ(あたり・はずれ)。れんしゅうの 問題は そのあと ヒントを 見て やりなおせるが、数えるのは 1回めだけ
@@ -39,7 +42,7 @@ export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえり�
   const answered = first[cur] !== undefined;
   const mark = (ok: boolean, wakaranai = false) => {
     if (first[cur] !== undefined) return;
-    kazuNazo(it.id, "f", wakaranai ? 2 : ok ? 1 : 0);
+    kazuNazo(it.id, tobi ? "t" : "f", wakaranai ? 2 : ok ? 1 : 0);
     setFirst((f) => (f[cur] !== undefined ? f : Object.assign([...f], { [cur]: ok })));
   };
   const finish = () => {
@@ -50,8 +53,17 @@ export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえり�
     } catch {
       /* のこせなくても おしまいは 出る */
     }
-    // ぜんぶ 1回めで できた ときだけ みちの 丸を「できた」に(まちがえたのに ✓ に しない。子ども役レビュー 12/19)
-    if (!missed.length) markDone(id);
+    if (tobi) {
+      // とびこす: まちがいが きまりの 数までなら、前を ぜんぶ「とびこえた」に して、はじめの 位置を 先へ
+      if (missed.length <= tobi.miss) {
+        tobi.skip.forEach(markTobi);
+        try {
+          window.localStorage.setItem(tobi.startKey, tobi.target);
+        } catch {
+          /* のこせなくても とびこえた しるしは のこる */
+        }
+      }
+    } else if (!missed.length) markDone(id); // ぜんぶ 1回めで できた ときだけ みちの 丸を「できた」に(まちがえたのに ✓ に しない。子ども役レビュー 12/19)
     flow.next();
   };
   const nz = it.nazo;
@@ -59,7 +71,7 @@ export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえり�
   const long = nz ? nz.choices.some((c) => c !== "わからない" && plain(c).length > 4) : false;
   return (
     <div className="nz-run">
-      <p className="nz-k">{`ふりかえり ${cur + 1}/${items.length}`}</p>
+      <p className="nz-k">{`${tobi ? "たしかめ" : "ふりかえり"} ${cur + 1}/${items.length}`}</p>
       {nz ? (
         <>
           {/* いまの 1もんだけ 出す(ぱっと見の 時計が その もんだいを ひらいた ときから 動く ように) */}
@@ -88,7 +100,7 @@ export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえり�
           </div>
           {pick && (
             <div className={`nz-ans${pick === nz.seikai ? "" : " miss"}`} aria-live="polite">
-              <p className="nz-ans-t">{bun(pick === nz.seikai ? "おぼえてた!" : `こたえは ${nz.seikai}`)}</p>
+              <p className="nz-ans-t">{bun(pick === nz.seikai ? (tobi ? "せいかい!" : "おぼえてた!") : `こたえは ${nz.seikai}`)}</p>
               {nz.after && <div className="nz-after"><Figure fig={nz.after} /></div>}
               {nz.shiki && <p className="nz-shiki">{nz.shiki}</p>}
               <p>{bun(nz.kotae)}</p>
@@ -101,7 +113,7 @@ export function FuriRun({ items, id }: { items: FuriItem[]; /** ふりかえり�
             ex={it.ex!}
             fig={it.ex!.fig ? <Figure fig={it.ex!.fig} /> : null}
             s={sts[cur]}
-            label={`ふりかえり ${cur + 1}`}
+            label={`${tobi ? "たしかめ" : "ふりかえり"} ${cur + 1}`}
             onChange={(p) => {
               if (p.result === "ok" || p.result === "ng") mark(p.result === "ok");
               setSts((all) => all.map((x, i) => (i === cur ? { ...x, ...p } : x)));
@@ -164,6 +176,57 @@ export function FuriEnd({ id, road }: { id: string; road: string }) {
         <Link key={m.href} className={`mr-miss${i === 0 ? " first" : ""}`} href={m.href}>
           <span className="q">{bun(m.line)}</span>
           <span className="go">もう 1かい とく</span>
+        </Link>
+      ))}
+      <Link className="mx-btn ghost sm" href={road}>みちに もどる</Link>
+    </section>
+  );
+}
+
+/** とびこす たしかめ: できて いない 単元から、とびこす 先に 近い 順に N もん(できて いる 単元は もう 聞かない) */
+export function TobiRun({ pool, n, ...rest }: { pool: FuriItem[]; n: number; id: string; tobi: TobiSet }) {
+  const { units } = useProgress();
+  const left = pool.filter((x) => !units[x.id]?.done);
+  const items = (left.length ? left : pool).slice(-n);
+  return <FuriRun key={items.map((x) => x.id).join()} items={items} {...rest} />;
+}
+
+/** とびこす たしかめの おしまい */
+export function TobiEnd({ id, miss, road, title }: { id: string; miss: number; road: string; /** とびこした 先の 単元の 問い */ title: string }) {
+  const raw = useSyncExternalStore(
+    sub,
+    () => {
+      try {
+        return window.sessionStorage.getItem(key(id)) ?? "[]";
+      } catch {
+        return "[]";
+      }
+    },
+    () => "[]",
+  );
+  let missed: { href: string; line: string }[] = [];
+  try {
+    missed = JSON.parse(raw) as typeof missed;
+  } catch {
+    /* よめなければ とびこえた あつかい */
+  }
+  if (missed.length <= miss) {
+    return (
+      <section className="mx-sec mx-kids mr-end">
+        <p className="mr-end-t">{bun("とびこせた!")}</p>
+        <p className="mr-end-s">{bun(`つぎは「${title}」から`)}</p>
+        <Link className="mx-btn mn-end-next" href={road}>みちへ</Link>
+      </section>
+    );
+  }
+  return (
+    <section className="mx-sec mx-kids mr-end">
+      <p className="mr-end-t">{bun("いまの ところから すすもう")}</p>
+      <p className="mr-end-s">{bun("この なぞを とくと、先へ すすめるよ")}</p>
+      {missed.map((m, i) => (
+        <Link key={m.href} className={`mr-miss${i === 0 ? " first" : ""}`} href={m.href}>
+          <span className="q">{bun(m.line)}</span>
+          <span className="go">とく</span>
         </Link>
       ))}
       <Link className="mx-btn ghost sm" href={road}>みちに もどる</Link>

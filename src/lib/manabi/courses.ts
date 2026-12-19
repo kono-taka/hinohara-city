@@ -88,7 +88,7 @@ const MATOME_META: Record<string, Partial<Course>> = {
  */
 function matome(into: string, from: Course[], order?: string[]): Course {
   const srcs = from.map(close);
-  const move = (c: Course) => (u: Unit): Unit => ({ ...u, slug: matomeId(`${c.slug}/${u.slug}`).split("/")[1] });
+  const move = (c: Course) => (u: Unit): Unit => ({ ...u, kara: c.key, slug: matomeId(`${c.slug}/${u.slug}`).split("/")[1] });
   const pool = new Map<string, Unit>(srcs.flatMap((c) => c.units.map((u) => [`${c.slug}/${u.slug}`, move(c)(u)] as [string, Unit])));
   const ids = order ?? [...pool.entries()].sort(([, a], [, b]) => a.term - b.term).map(([id]) => id);
   const left = [...pool.keys()].filter((id) => !ids.includes(id));

@@ -116,3 +116,5 @@
 /* 学年の 教科の ページから 学年またぎの みちへ(12/19。子どもの 入口は みち 1つ) */
 .mx .mr-to-road { margin: 32px auto 40px; max-width: 520px; text-align: center; }
 .mx .mr-to-road p { margin: 0 0 16px; font-size: 17px; color: var(--mx-ink-2); }
+.mx .mr-to-road { display: grid; justify-items: center; gap: 12px; }
+.mx .mr-to-road p { margin-bottom: 4px; }

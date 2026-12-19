@@ -105,7 +105,7 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
                         <Link href={`/manabi/bamen/${b.slug}`} className="up-bamen-card">
                           {b.photo && <Image src={b.photo} alt="" width={320} height={240} quality={75} sizes="120px" className="up-bamen-ph" />}
                           <span className="tx">
-                            <small>{bDone ? "できた" : `ばめん・${b.kisetsu}`}</small>
+                            <small>{`ばめん・${b.kisetsu}`}</small>
                             <span className="t">{bun(b.title)}</span>
                             <span className="s">ならった ことを つかう ばめん</span>
                           </span>
@@ -201,16 +201,17 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
                     </Link>
                     {st === "goal" ? (
                       <div className="up-card">
-                        <small>{now ? "つづきから" : started ? "つぎは これ" : "ここから はじめよう"}</small>
+                        {/* 「つぎは これ」などの 字は 出さない。いまの 丸は 大きさ・光・のっぴー・カードで わかる(たか 12/19「UIで わかるように」) */}
                         {/* なぞの ある 単元は、なぞの 絵と 1行(ぱっと見の 絵は ここでは 出さない。数える ひまが できて しまう) */}
                         {/* 1行は 絵と セットの ときだけ(絵なしの「いくつ?」は なにの ことか わからない) */}
                         {nazoZu(x) && <div className="up-nazo"><NazoZu zu={u.nazo!.zu} imi={u.nazo!.imi} /></div>}
-                        <span className="t">{bun(nazoZu(x) ? u.nazo!.line : u.title)}</span>
+                        {/* こまの 2つめ から(れんしゅう・まとめ など)は、こまの 名前だけ 大きく。単元の 問いは 上の 丸の ふだに 出て いるので くり返さない(たか 12/19「上と下で 同じ 文字が 出て 不思議。練習なら 練習だけで いい」) */}
+                        <span className="t">{bun(nazoZu(x) ? u.nazo!.line : u.koma && !x.first ? u.koma[x.ki!].label : u.title)}</span>
                         {u.koma ? (
-                          // こまの どこか: 点の ならびと、その こまの 名前
+                          // こまの どこか: 点の ならびと、その こまの 名前(2つめ からは 上に 大きく 出して いる)
                           <span className="up-koma">
                             <span className="dots" aria-hidden="true">{u.koma.map((_, q) => <i key={q} className={done(u) || units[uid(u)]?.koma?.includes(q) ? "on" : q === x.ki ? "cur" : ""} />)}</span>
-                            <span className="tags">{bun(u.koma[x.ki!].label)}</span>
+                            {x.first && <span className="tags">{bun(u.koma[x.ki!].label)}</span>}
                           </span>
                         ) : u.tags.length > 0 && <span className="tags">{u.tags.join("・")}</span>}
                         <Link href={nHref(x)} className="up-go">{now ? "つづける" : "はじめる"}</Link>
@@ -219,7 +220,6 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
                       </div>
                     ) : x.first ? (
                       <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
-                        {done(u) && <em>できた</em>}
                         <span>{bun(u.title)}</span>
                       </Link>
                     ) : tobi && u.koma ? (
