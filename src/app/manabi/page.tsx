@@ -62,11 +62,11 @@ export default function ManabiHome() {
   const nazoList = roadNazoList(road);
   const pick = [0.12, 0.45, 0.85].map((p) => nazoList[Math.floor(nazoList.length * p)].photo).filter((x): x is string => !!x);
   /** はらっぱに ある もの(名前は ものの 名前。全学年の 入口なので 漢字+ふりがな) */
-  const MONO: { href: string; name: string; sub: string; th: string[] }[] = [
-    { href: roadPath(road), name: "算数{さんすう}の みち", sub: `なぞが ${nazoList.length}こ`, th: pick },
-    { href: "/manabi/kanji", name: "漢字{かんじ}", sub: "書{か}き順{じゅん}と 読{よ}み方{かた}", th: ["山", "川", "日"] },
-    { href: "/manabi/zukan", name: "草花{くさばな}と 虫{むし}", sub: "生{い}きものの 写真{しゃしん}", th: ["hotokenoza", "minminzemi", "nazuna"].map((x) => `/manabi/zukan/zukan-${x}.webp`) },
-    { href: "/manabi/chizucho", name: "日本{にほん}の 地図{ちず}", sub: "47の 都道府県{とどうふけん}", th: [1, 13, 47].map((x) => `/manabi/photo/chizucho-${x}.webp`) },
+  const MONO: { href: string; name: string; th: string[] }[] = [
+    { href: roadPath(road), name: "算数{さんすう}の みち", th: pick },
+    { href: "/manabi/kanji", name: "漢字{かんじ}", th: ["山", "川", "日"] },
+    { href: "/manabi/zukan", name: "草花{くさばな}と 虫{むし}", th: ["hotokenoza", "minminzemi", "nazuna"].map((x) => `/manabi/zukan/zukan-${x}.webp`) },
+    { href: "/manabi/chizucho", name: "日本{にほん}の 地図{ちず}", th: [1, 13, 47].map((x) => `/manabi/photo/chizucho-${x}.webp`) },
   ];
   return (
     <main>
@@ -113,7 +113,6 @@ export default function ManabiHome() {
                   {m.th.map((t) => (t.startsWith("/") ? <Image key={t} src={t} alt="" width={160} height={160} sizes="(max-width: 720px) 14vw, 80px" quality={75} /> : <span key={t}>{t}</span>))}
                 </span>
                 <b>{bun(m.name)}</b>
-                <small>{bun(m.sub)}</small>
               </Link>
             </li>
           ))}
@@ -155,7 +154,6 @@ export default function ManabiHome() {
         </div>
 
         <h2 className="mx-sec-title mx-reveal">まなびの すすめかた</h2>
-        <p className="mx-sec-lead mx-reveal">たんげんは、この じゅんに すすむよ。</p>
         <Diagram
           d={{
             k: "steps",

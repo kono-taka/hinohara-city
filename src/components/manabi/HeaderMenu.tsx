@@ -137,7 +137,7 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
           <h2 className="mx-menu-h">{k(`${g}ねんせい`)}</h2>
           <ul className="mx-menu-list">
             <Item href={nenHref} here={path === nenHref} icon={<Illust name="book" size={36} />} title={k(`${g}ねんせいの ページ`)} sub={k("こくご・さんすう など")} />
-            <Item href="/manabi/michi/sansu" here={path === "/manabi/michi/sansu"} icon={<Illust name="s-sansu" size={36} />} title={k("さんすうの みち")} sub={k("なぞを といて すすむ")} />
+            <Item href="/manabi/michi/sansu" here={path === "/manabi/michi/sansu"} icon={<Illust name="s-sansu" size={36} />} title={k("さんすうの みち")} />
             <Item href={`/manabi/card/${g}`} here={path === `/manabi/card/${g}`} icon={<Illust name="hinopon" size={36} />} title="カード" sub={cardSub && bun(cardSub)} />
             {g >= 3 && <Item href="/manabi/chizucho" here={path === "/manabi/chizucho"} icon={<Illust name="map" size={36} />} title={bun("地図帳{ちずちょう}")} sub={bun("日本{にほん}の 都道府県{とどうふけん}を しらべよう")} />}
             <Item href="/manabi/zukan" here={path === "/manabi/zukan"} icon={<Illust name="flower" size={36} />} title="くさばなと むしの ずかん" sub="みつけた くさばなや むしを あつめよう" />
