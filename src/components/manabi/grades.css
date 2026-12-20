@@ -67,3 +67,5 @@
   .mx .gr-tile { transition: none; }
 }
 .mx .gr-lead { word-break: auto-phrase; }
+/* PC: 学年の えらびは 1段に 6つ(右半分が あかない ように) */
+@media (min-width: 960px) { .mx .gr-pick:not(.compact) { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: none; } }

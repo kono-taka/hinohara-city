@@ -626,6 +626,8 @@ body:has(.mx) > button[aria-label="ページの先頭へ戻る"] { display: none
 
 /* ---------- なかま(マスコット) ---------- */
 .mx-chars-grid { grid-template-columns: repeat(3, 1fr); }
+/* PC: なかまは 4にん なので 4れつ(1にんだけ 下の 段に あまらない) */
+@media (min-width: 960px) { .mx-chars-grid { grid-template-columns: repeat(4, 1fr); } }
 .mx-char-card { position: relative; overflow: hidden; text-align: center; padding-top: 44px; }
 .mx-char-card .pic { display: inline-block; filter: drop-shadow(0 10px 12px rgba(30,34,70,0.12)); }
 .mx-char-card .kanji { position: absolute; right: 14px; top: 6px; font-size: 64px; font-weight: 900; color: var(--mx-sunken); line-height: 1; z-index: var(--mx-z-ground); }

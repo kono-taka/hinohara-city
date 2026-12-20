@@ -102,7 +102,7 @@ export default function ManabiHome() {
       <div className="mx-wrap">
         {/* みち(教科・いまを 生きる 力)。入口は ここと メニューの 2か所だけ。ならびは サイトマップの 正本(sitemap.ts) */}
         <h2 className="mx-sec-title mx-reveal">{bun("学{まな}びの みち")}</h2>
-        <MichiList avoid={[0, 0.45, 0.85].map((p) => nazoList[Math.floor(nazoList.length * p)]?.photo).filter((x): x is string => !!x)} />
+        <MichiList />
 
         {/* はらっぱに ある もの。やる こと(べんきょう・ドリル)で なく、もの(字・生きもの・地図)を ならべる */}
         <h2 className="mx-sec-title mx-reveal">{bun("はらっぱに ある もの")}</h2>
