@@ -311,15 +311,15 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     const inside = (bx: Box) => bx.l > 14 && bx.r < W - 14 && bx.t > top + 12 && bx.b < bottom - 8;
     const free = (bx: Box, room = 0) => inside(bx) && !obs.some((o) => hit(o, { l: bx.l - room, r: bx.r + room, t: bx.t - room, b: bx.b + room }));
     const deco: Deco[] = [];
-    // 同じ 物が 1画面(上下 1000px)に もう ある ときは 置かない(島の おわりの 木は 600px)
+    // 同じ 物は 1つの みちに 1回だけ(たか 12/20「ごちゃごちゃ。原則 1アイテム 1回まで、量を 減らして」)
     const put = (z: Sozai | Item, src: string, x: number, y: number, w: number, pet?: Deco["pet"]) => {
-      if (placedAll.some((d) => d.src === src && Math.abs(d.y - y) < (src === markSrc ? 600 : 1000))) return false;
+      if (placedAll.some((d) => d.src === src)) return false;
       deco.push({ x, y, w, src, asp: z[1], foot: z[2], pet });
       placedAll.push({ src, y });
       obs.push(boxOf(z[1], x, y, w));
       return true;
     };
-    if (gateAt) {
+    if (gateAt && !placedAll.some((d) => d.src === srcOf(area.key, gateAt!.z[0]))) {
       deco.push({ x: gateAt.x, y: gateAt.y, w: gateAt.w, src: srcOf(area.key, gateAt.z[0]), asp: gateAt.z[1], foot: gateAt.z[2] });
       placedAll.push({ src: srcOf(area.key, gateAt.z[0]), y: gateAt.y });
     }
@@ -340,24 +340,7 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       }
       if (best) put(MARK, markSrc, best[1], best[2], best[3]);
     }
-    // 森: 地形の 中に 大きい 小物を つめて 置く(木立・家なみ)
-    for (const f of feats) {
-      if (f.k !== "mori") continue;
-      const Ls = area.items.filter((it) => it[3] === "L");
-      // 同じ 物が ならばない ように 順に 回す
-      const s0 = Math.floor(rnd(gi * 31) * Ls.length);
-      let n = 0;
-      for (let y = f.y + 50; y < f.y + f.h - 6; y += 34)
-        for (let x = f.x + 30 + ((y / 34) % 2) * 22; x < f.x + f.w - 20; x += 44) {
-          const it = Ls[(s0 + n) % Ls.length];
-          const ww = (30 + rnd(n * 5 + gi) * 50) * BIG * 0.8;
-          if (it && x > 18 && x < W - 18 && free(boxOf(it[1], x, y, ww * 0.8))) {
-            put(it, srcOf(area.key, it[0]), x, y, ww);
-            n++;
-            if (n >= Ls.length) break;
-          }
-        }
-    }
+    // 森に 木を つめる のは やめた(白地で 地形を 描かないので、かたまりが ごちゃごちゃ して 見える。たか 12/20)
     for (let j = 0; j < 2; j++) {
       const w = 120 + rnd2(10 + j) * 110;
       const h = 60 + rnd2(12 + j) * 60;
@@ -373,7 +356,7 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     const pets: [Sozai, number, "rare" | "chara"][] = [0, 1].map((j) => [area.chara[(ia * 2 + j) % area.chara.length], 40 * BIG, "chara"]);
     if (ia > 0) pets.unshift([area.rare[(ia - 1) % area.rare.length], 42 * BIG, "rare"]);
     for (const [z, w, pet] of pets) {
-      const at = cand.find(([, x, y]) => free(boxOf(z[1], x, y, w), 12) && !placedAll.some((d) => d.src === srcOf(area.key, z[0]) && Math.abs(d.y - y) < 1000));
+      const at = cand.find(([, x, y]) => free(boxOf(z[1], x, y, w), 12) && !placedAll.some((d) => d.src === srcOf(area.key, z[0])));
       if (at) put(z, srcOf(area.key, z[0]), at[1], at[2], w, pet);
     }
     // 小さな 物語(エリアの はじめの 島に 1つ): なかまが そろって 入る 所に まとめて 置く
@@ -401,18 +384,18 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       }
     }
     // まとまりを 置く。あき地を 残す(つめこむと 落ち着かない)。島の はしに 寄せて、道の まわりは あける
-    const want = Math.round(((bottom - top) * W) / 26000);
-    // スマホ たて 1画面(約 850px)より 広く はなす
-    const near = (it: Item, y: number) => placedAll.some((d) => d.src === srcOf(area.key, it[0]) && Math.abs(d.y - y) < 1000);
-    const pick = (size: "L" | "S", seed: number, y: number): Item | undefined => {
-      // 同じ 小物は 1画面に 2つ 出さない。その 大きさが 出つくしたら もう 一方の 大きさから、それでも なければ 置かない(数を へらす)
+    // 量は 前の 半分ほど(1画面に まとまり 2つ ほど)。飾りが 多いと 子どもの 目が 学ぶ 物から それる(Fisher ほか 2014)
+    const want = Math.round(((bottom - top) * W) / 60000);
+    const near = (it: Item) => placedAll.some((d) => d.src === srcOf(area.key, it[0]));
+    const pick = (size: "L" | "S", seed: number): Item | undefined => {
+      // 同じ 小物は みちに 1回だけ。その 大きさが 出つくしたら もう 一方の 大きさから、それでも なければ 置かない(数を へらす)
       const same = area.items.filter((it) => it[3] === size);
       const other = area.items.filter((it) => it[3] !== size);
       for (const list of [same, other]) {
         const s0 = Math.floor(rnd(seed) * list.length);
         for (let t = 0; t < list.length; t++) {
           const it = list[(s0 + t) % list.length];
-          if (!near(it, y)) return it;
+          if (!near(it)) return it;
         }
       }
       return undefined;
@@ -426,14 +409,14 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       // 大きさは 3つの 段で ばらす(たか 12/20「サイズを いろいろに」): 小さい 物 35%・ふつう 45%・大きい 物 20%。決まった 値(くじに しない)
       const t = rnd(k * 3 + 1);
       const sc = (t < 0.35 ? 0.5 + t * 0.4 : t < 0.8 ? 0.8 + (t - 0.35) * 0.6 : 1.3 + (t - 0.8) * 1.5) * BIG;
-      const c0 = pick(kit[0][0], k * 13 + gi, y0);
+      const c0 = pick(kit[0][0], k * 13 + gi);
       const w0 = kit[0][1] * sc;
       if (!c0 || !free(boxOf(c0[1], x0, y0, w0), 20)) continue;
       put(c0, srcOf(area.key, c0[0]), x0, y0, w0);
       kit.slice(1).forEach(([size, w, dx, dy], j) => {
         const x = x0 + dx * flip * sc;
         const y = y0 + dy * sc;
-        const c = pick(size, k * 13 + gi + j * 101 + 7, y);
+        const c = pick(size, k * 13 + gi + j * 101 + 7);
         if (c && free(boxOf(c[1], x, y, w * sc))) put(c, srcOf(area.key, c[0]), x, y, w * sc);
       });
       k++;
