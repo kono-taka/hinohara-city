@@ -183,7 +183,7 @@ function measure(root: HTMLElement, roadKey: string, route0: readonly Area[], te
     const mada = hereG >= 0 && gi > hereG;
     const tobi = tobiOk && !byTerm && gi === hereG + 1 && hereG >= 0 && !!hm;
     // はじめの 区切りの 帯は 出さない: 上に はりつく 題と 同じ 字に なる(たか 12/20「整理して」。Duolingo も ユニットの 題は はりつく 帯 1つ)
-    const h = byTerm || !names.length || (gi === 0 && !mada && !tobi) ? 0 : SIGN_PAD * 2 + ((mada ? 2 : 1) + (nenHead ? 1 : 0)) * SIGN_LINE + (tobi ? SIGN_TOBI : 0);
+    const h = byTerm || !names.length || (gi === 0 && !mada && !tobi) ? 0 : SIGN_PAD * 2 + (1 + (nenHead ? 1 : 0)) * SIGN_LINE + (tobi ? SIGN_TOBI : 0);
     let y = 0;
     if (byTerm) y = rel(g[0].li.closest<HTMLElement>(".up-term")!.getBoundingClientRect()).t;
     else if (h) {
@@ -935,7 +935,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
         </div>
       )}
       {map && map.obis.some((o) => o.h > 0) && (
-        // エリアの かんばん: その エリアで 学ぶ 単元の 名前だけ(docs/manabi-chizu.md)。先の エリアは グレー
+        // エリアの かんばん: その エリアで 学ぶ 単元の 名前だけ(docs/manabi-chizu.md)。先の エリアは グレーで 見せ、「まだ さき」の 字は 出さない(たか 12/20「テキスト最適化して」)
         <div className="mw-obis">
           {map.obis.map((o) =>
             o.h > 0 ? (
@@ -946,14 +946,13 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
                       <span>{nenOf(o.nen)}</span>
                     </li>
                   )}
-                  {o.mada && <li className="mada-t">ここからは まだ さきの ところ</li>}
                   <li>
                     <span>{nameOf(o, 16)}</span>
                   </li>
                 </ul>
                 {/* 飛び級(Duolingo の「ここに 飛び級する?」、たか 12/19): いちばん 手前の グレーの エリアだけ。たしかめの 問題は tobikyu ページ */}
                 {o.tobi && o.head && (
-                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>{ruby("もう わかる 人{ひと}は、ためして ここへ")}</a>
+                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>もう わかる? 5もんで とばす</a>
                 )}
               </div>
             ) : null,
