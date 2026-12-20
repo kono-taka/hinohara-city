@@ -1,5 +1,7 @@
 import { toiOf } from "@/lib/manabi/toi";
 import Link from "next/link";
+import { parentOf } from "@/lib/manabi/sitemap";
+import { siteCtx } from "@/lib/manabi/sitemap-data";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
@@ -141,12 +143,12 @@ export default async function BamenPage({ params }: { params: Params }) {
 
         <UnitEnd
           word="ばめん"
-          tocLabel="ばめんの いちらん"
+          tocLabel="みちに もどる"
           id={`bamen/${b.slug}`}
           path={`/manabi/bamen/${b.slug}`}
           label={`${b.grade}ねん ばめん ${plain(b.title)}`}
           hasPractice={false}
-          toc={`${nen}#monogatari`}
+          toc={parentOf(`/manabi/bamen/${b.slug}`, siteCtx())?.href ?? nen}
           prev={prev ? { href: `/manabi/bamen/${prev.slug}`, title: prev.title } : undefined}
           next={next ? { href: `/manabi/bamen/${next.slug}`, title: next.title } : undefined}
           up={{ href: nen, title: bun(gk(`${b.grade}ねんせいの ページへ`, b.grade)) }}

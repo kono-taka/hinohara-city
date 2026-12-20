@@ -6,7 +6,7 @@
 .mn-lead { color: var(--mx-ink-2); margin: 0 0 var(--mx-sp-4); }
 
 /* ---------- ステップ ---------- */
-.mn-steps-bar { position: sticky; top: calc(var(--mx-header-h) + 8px); z-index: 5; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 25px; padding: 8px 18px 8px 8px; margin-bottom: var(--mx-sp-5); box-shadow: var(--mx-sh-1); width: fit-content; max-width: 100%; }
+.mn-steps-bar { position: sticky; top: calc(var(--mx-header-h) + 8px); z-index: var(--mx-z-sticky); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 25px; padding: 8px 18px 8px 8px; margin-bottom: var(--mx-sp-5); box-shadow: var(--mx-sh-1); width: fit-content; max-width: 100%; }
 .mn-steps-bar ol { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
 .mn-steps-bar a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 900; font-size: 15px; color: var(--mx-subj-deep); background: var(--mx-subj-soft); text-decoration: none; transition: background var(--mx-dur-2), color var(--mx-dur-2), transform var(--mx-dur-2) var(--mx-ease-spring); }
 .mn-steps-bar a:hover { transform: translateY(-2px); }

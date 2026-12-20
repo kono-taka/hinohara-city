@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/manabi/progress";
-import { gk } from "@/lib/manabi/gakunen-ji";
 import HeaderMenu, { type MenuArea } from "./HeaderMenu";
 import { bun } from "./bun";
+import { parentOf, type SiteCtx } from "@/lib/manabi/sitemap";
 
 /*
  * ヘッダーの「ひとつ 上へ もどる」。どの ページでも、同じ 場所から 1つ 上の ページへ もどれる。
- *   単元 → もくじ、ばめん → その 学年、もくじ → その 学年、漢字・50音・ドリル・カード → その 学年、学年 → ホーム
+ * 行き先は サイトマップの 正本(sitemap.ts の parentOf)だけで 決める(12/19 たか「どうせんが ばらばら」)。
+ *   単元・ばめん・たしかめ → その みち、みち・もの・学年 → ホーム。単元の おわりの「もどる」と 同じ みちへ
  * ホームへは 左の ロゴ。
  * その となりの「メニュー」から、いまの 学年の カード・ドリル などへ いける(HeaderMenu)。
  * 2026-12 たか: なかまカードの 入り口が わかりづらい → まちと いっしょに メニューの 中へ。ヘッダーは「もどる」と「メニュー」の 2つだけ。
@@ -17,27 +18,6 @@ import { bun } from "./bun";
  * 学習アプリの 型で 左上の「×」(とじて 1つ 上へ)だけに する。ロゴと メニューは 出さない(ima.css)。
  */
 export type CourseInfo = Record<string, { grade: number; extra: boolean }>;
-
-function up(path: string, courses: CourseInfo, bamen: Record<string, number>): { href: string; label: string } | null {
-  const seg = path.replace(/\/+$/, "").split("/").slice(2); // ["sansu1", "kazu-10"]
-  if (seg.length === 0) return null;
-  const home = { href: "/manabi", label: "ホーム" };
-  const nen = (g: number | string) => ({ href: `/manabi/nen/${g}`, label: gk(`${g}ねんせい`, Number(g)) });
-  const [a, b] = seg;
-  if (a === "nen") return home;
-  if (a === "chizu" || a === "card") return nen(b && /^[1-6]$/.test(b) ? b : 1);
-  if (a === "kanji" || a === "drill") return nen(b && /^[1-6]$/.test(b) ? b : 1);
-  if (a === "kotoba") return nen(1);
-  if (a === "bamen") return nen(b ? bamen[b] ?? 1 : 1);
-  if (a === "eigo" && b) return { href: "/manabi/eigo", label: "えいご" };
-  if (a === "kaimono") return { href: "/manabi/okane", label: "もくじ" };
-  // 学年の ない みち(michi-road.ts)。たしかめの ページの × は みちへ
-  if (a === "michi") return seg.length > 2 ? { href: `/manabi/michi/${b}`, label: "みち" } : home;
-  const c = courses[a];
-  if (!c) return home;
-  if (b) return { href: `/manabi/${a}`, label: "もくじ" };
-  return c.extra ? home : nen(c.grade);
-}
 
 /** 1本道で 学ぶ ページか(単元・ばめん・えいごの 場面) */
 function isLesson(path: string, courses: CourseInfo): boolean {
@@ -59,9 +39,9 @@ function gradeOf(path: string, courses: CourseInfo, bamen: Record<string, number
   return c && !c.extra ? c.grade : undefined;
 }
 
-export default function HeaderNav({ courses, bamen = {}, areas }: { courses: CourseInfo; /** ばめんの slug → 学年 */ bamen?: Record<string, number>; /** 学年ごとの まちの かく(カードを 数える) */ areas: Record<number, MenuArea[]> }) {
+export default function HeaderNav({ courses, bamen = {}, areas, site }: { courses: CourseInfo; /** ばめんの slug → 学年 */ bamen?: Record<string, number>; /** 学年ごとの まちの かく(カードを 数える) */ areas: Record<number, MenuArea[]>; /** サイトマップの 単元 → みち の 表 */ site: SiteCtx }) {
   const path = usePathname() ?? "/manabi";
-  const to = up(path, courses, bamen);
+  const to = parentOf(path, site);
   const { last } = useProgress();
   // 学年が わからない ページ(ホームなど)では、さいごに ひらいた 単元の 学年。それも なければ 1ねん
   const g = gradeOf(path, courses, bamen) ?? (last ? gradeOf(last.path, courses, bamen) : undefined) ?? 1;

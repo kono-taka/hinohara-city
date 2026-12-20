@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { CLOSED } from "./src/lib/manabi/taiken";
 import { MATOME, MATOME_RENAME, matomeCourse } from "./src/lib/manabi/matome";
+import { COURSE_REDIRECTS } from "./src/lib/manabi/michi-road";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options",      value: "nosniff" },
@@ -39,6 +40,9 @@ const nextConfig: NextConfig = {
       ...Object.entries(CLOSED).flatMap(([course, units]) =>
         units.map((u) => ({ source: `/manabi/${course}/${u}`, destination: `/manabi/${matomeCourse(course)}`, permanent: false })),
       ),
+      // まなび: 学年の 教科の もくじは 学年またぎの みちに なった(2026-12-19 サイトマップ)。もくじの URL は みちの その学年の ところへ
+      ...COURSE_REDIRECTS.map(({ course, to }) => ({ source: `/manabi/${course}`, destination: to, permanent: false })),
+      { source: "/manabi/doutoku", destination: "/manabi/michi/doutoku", permanent: false },
       // まなび: 単元の 少ない 教科を まとめた(2026-12-18、matome.ts)。元の 教科の URL は まとめた 先へ(名前を かえた 単元は 先に)
       ...Object.entries(MATOME_RENAME).map(([id, to]) => ({ source: `/manabi/${id}`, destination: `/manabi/${matomeCourse(id.split("/")[0])}/${to}`, permanent: true })),
       ...MATOME.flatMap((m) =>
