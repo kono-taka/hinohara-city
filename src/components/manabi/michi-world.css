@@ -192,10 +192,11 @@
 .mx .mw.on .mw-noppy { z-index: 4; }
 .mx .mw.on .mw-body, .mx .mw.on .mw-body * { pointer-events: none; }
 .mx .mw.on .mw-body :is(a, button, summary, input, label, [tabindex], [role="button"]), .mx .mw.on .mw-body :is(a, button, summary, label, [role="button"]) * { pointer-events: auto; }
-@keyframes mw-par { from { translate: 0 -110px; } to { translate: 0 110px; } }
-@keyframes mw-par-far { from { translate: 0 -150px; } to { translate: 0 150px; } }
-@keyframes mw-par-near { from { translate: 0 -70px; } to { translate: 0 70px; } }
-@keyframes mw-par-s { from { translate: 0 -100px; } to { translate: 0 100px; } }
+/* transform で 動かす(translate より 確かに 合成の 層で 動く。iOS の スクロール連動 アニメは 重いと 道に おくれて ガタつく: WebKit bug 288402・250970) */
+@keyframes mw-par { from { transform: translate3d(0, -110px, 0); } to { transform: translate3d(0, 110px, 0); } }
+@keyframes mw-par-far { from { transform: translate3d(0, -150px, 0); } to { transform: translate3d(0, 150px, 0); } }
+@keyframes mw-par-near { from { transform: translate3d(0, -70px, 0); } to { transform: translate3d(0, 70px, 0); } }
+@keyframes mw-par-s { from { transform: translate3d(0, -100px, 0); } to { transform: translate3d(0, 100px, 0); } }
 
 /* 2つの 層(12/20 設計メモ): 手前 = 丸より 大きい 主役(120〜160px、±70px)、奥 = 中くらいの わき役(64〜90px、±150px、白い もやで すこし うすく) */
 .mx .mw.on .mw-deco.far { opacity: 0.78; }
@@ -229,10 +230,16 @@
  * 画面に はりつく 高さ 0 の 箱から、白い グラデーションと 少しの ぼかしを 上下に のばす。押す じゃまは しない。
  * 上は 帯(.mw-bar)の すぐ下。地図の いちばん 上(タブ・数)に かからない ように、少し スクロール してから 出る */
 .mx .mw-smog { position: sticky; height: 0; z-index: 6; pointer-events: none; }
-.mx .mw-smog::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); }
+.mx .mw-smog::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+/* ぼかし(backdrop-filter)は 使わない: 動く 中身の 上に 画面いっぱいで のせると スクロールの たびに かき直しになり、iOS では はりつく 箱の 中で こわれる(WebKit bug 298709)。白の グラデーションだけで もやに 見える */
 .mx .mw-smog.top { top: 128px; opacity: 0; }
 .mx .mw-smog.top::before { top: 0; height: 110px; background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55) 40%, rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
 .mx .mw-smog.bottom { bottom: 0; }
+/* スマホ: 下の もやは 画面に 固定(iOS 26 の sticky bottom は ツールバーが かくれる とき ついて こない。Apple Developer Forums 801028)。地図が 画面に ある 間だけ(.in) */
+@media (max-width: 719px) {
+  .mx .mw-smog.bottom { position: fixed; left: 0; right: 0; opacity: 0; transition: opacity 200ms; }
+  .mx .mw-smog.bottom.in { opacity: 1; }
+}
 .mx .mw-smog.bottom::before { bottom: 0; height: 150px; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0.9)); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
 @supports (animation-timeline: scroll()) {
   .mx .mw-smog.top { animation: mw-smog-in linear both; animation-timeline: scroll(root); animation-range: 0 320px; }
@@ -271,3 +278,17 @@
  * (たか 12/20「アクションする前から 吹き出しが 出てるのは 邪魔。押した ときの カードとの 住み分けも わからない」。Duolingo も 押してから 出る)。
  * いまの 丸は 大きさ・まわりの 輪・光・のっぴーで わかる */
 :root .mx .mw.on .up-u.goal > .up-card { display: none; }
+
+/*
+ * いまの 丸の 「どくん」(たか 12/20「道の 視覚効果が 微妙に カクッカクッと する」):
+ * 丸には 影の filter(drop-shadow)が かかって いて、box-shadow を 毎コマ かえる up-pulse だと 影も 毎コマ かき直しに なる。
+ * 地図の 上では いまの 丸だけ filter を やめて 影は box-shadow に し、ふくらむ 輪は ::before の scale(合成の 層で 動く)に する
+ */
+.mx .mw.on .up-u.goal .up-node, .mx .mw.on .up-u.goal .up-node.ph { filter: none; animation: none; }
+.mx .mw.on .up-u.goal .up-node { box-shadow: 0 6px 0 var(--mx-subj-deep), 0 14px 16px -4px rgba(30, 50, 40, 0.3); }
+.mx .mw.on .up-u.goal .up-node.ph { box-shadow: 0 0 0 3px var(--mx-subj), 0 14px 18px -4px rgba(30, 50, 40, 0.3); }
+.mx .mw.on .up-u.goal .up-node::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 8px var(--mx-subj-soft); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mx .mw.on .up-u.goal .up-node::before { animation: mw-dokun 1.8s ease-in-out infinite; }
+}
+@keyframes mw-dokun { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }

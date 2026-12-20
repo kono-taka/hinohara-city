@@ -789,6 +789,7 @@ function hop(e: MouseEvent<HTMLButtonElement>) {
 
 export default function MichiWorld({ road, kukiri, tobi = false, children }: { road: string; /** エリアの 区切り(学期の まとまり、みちの 順) */ kukiri?: readonly Kukiri[]; /** 先の エリアに「ここへ とびこす?」を 出す */ tobi?: boolean; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  const smogB = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<Map | null>(null);
   const [walk, setWalk] = useState<Pt | null>(null);
@@ -866,6 +867,31 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 丸が かわった ときだけ 歩く
   }, [goalAt]);
 
+  // 下の もやは スマホでは 画面に 固定(sticky の bottom は iOS Safari で ツールバーが かくれる とき ついて こず、カクッと ずれる)。地図の 下の はしが 画面より 下に ある 間だけ 出す
+  const hasMap = !!map;
+  useEffect(() => {
+    const el = root.current;
+    const sm = smogB.current;
+    if (!el || !sm) return;
+    // 地図の 下の はしが 画面より 下に ある 間だけ(地図の 下の ページの 字には かけない)
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const h = window.innerHeight;
+        sm.classList.toggle("in", r.top < h && r.bottom > h + 40);
+      });
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
+  }, [hasMap]);
   const np = walk ?? map?.noppy;
   return (
     <div className="mw-pc">
@@ -959,7 +985,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
           )}
         </div>
       )}
-      {map && <div className="mw-smog bottom" aria-hidden="true" />}
+      {map && <div ref={smogB} className="mw-smog bottom" aria-hidden="true" />}
       {np && (
         // eslint-disable-next-line @next/next/no-img-element -- 位置を 動かす ので ふつうの img
         <img className={`mw-noppy${walk ? " from" : ""}`} src="/manabi/nakama/noppy-e.webp" alt="" aria-hidden="true" style={{ left: np.x - 24, top: np.y + 30 }} />
