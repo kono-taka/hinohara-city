@@ -2,6 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { bun } from "./bun";
 import { MICHI_GROUPS, MONO, type MichiItem } from "@/lib/manabi/sitemap";
+import { findRoad } from "@/lib/manabi/michi-road";
+import { roadCourses } from "@/lib/manabi/michi-units";
+import MichiProg from "./MichiProg";
 import "./ooui.css";
 
 /*
@@ -14,19 +17,32 @@ import "./ooui.css";
 /** 教科の 顔(public/manabi/photo/kyouka-<face>.webp)。英語の みちと 英語で 話そうは 別の 顔 */
 const faceOf = (m: MichiItem) => `/manabi/photo/kyouka-${m.key === "hanasou" ? "hanasou" : m.subj}.webp`;
 
-/** 学年の 丸 ①〜⑥。その みちで 学べる 学年は 教科の 色、ない 学年は うすく */
+/**
+ * 学年の しるし。その みちで 学べる 学年の 数字を「年生」の 札に ならべる(ない 学年は うすく)。
+ * 12/20 たか「①〜⑥が 進捗に みえる。進捗に 見えない ように」→ ぬった 丸を ならべると 段の 進み(ステッパー)に 見える ので、
+ * ぬりの ない 数字の 札に した。進みぐあいは 別の バー(MichiProg)
+ */
 export function NenDots({ grades, now }: { grades: number[]; /** 学年の ページ: いま 見て いる 学年 */ now?: number }) {
   const lo = Math.min(...grades), hi = Math.max(...grades);
   return (
     <span className="ob-nen" role="img" aria-label={lo === hi ? `${lo}年生` : `${lo}年生から ${hi}年生`}>
-      {[1, 2, 3, 4, 5, 6].map((g) => (
-        <i key={g} className={`${grades.includes(g) ? "on" : ""}${g === now ? " now" : ""}`} aria-hidden="true">
-          {g}
-        </i>
-      ))}
+      <span aria-hidden="true">
+        {[1, 2, 3, 4, 5, 6].map((g) => (
+          <i key={g} className={`${grades.includes(g) ? "on" : ""}${g === now ? " now" : ""}`}>
+            {g}
+          </i>
+        ))}
+      </span>
+      <small aria-hidden="true">{bun("年生{ねんせい}")}</small>
     </span>
   );
 }
+
+/** みちの 単元(きろくの 鍵)。進みぐあいの バーに つかう。おかね・じょうほう・えいごで はなそう は みちの 形が ちがう ので なし */
+const unitIds = (m: MichiItem) => {
+  const r = m.road && findRoad(m.road);
+  return r ? roadCourses(r).flatMap((c) => c.units.map((u) => `${c.slug}/${u.slug}`)) : [];
+};
 
 /** みちの 一覧(まとまりごと)。grade を わたすと、その 学年が ある みちだけ、その 学年の ところから */
 export function MichiList({ grade, kara }: { grade?: number; /** みちの key → ?kara= の 教科(学年の ページ) */ kara?: Record<string, string> }) {
@@ -46,6 +62,7 @@ export function MichiList({ grade, kara }: { grade?: number; /** みちの key �
                   </span>
                   <b>{bun(m.name)}</b>
                   <NenDots grades={m.grades} now={grade} />
+                  <MichiProg ids={unitIds(m)} />
                 </Link>
               </li>
             ))}

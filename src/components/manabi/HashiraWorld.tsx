@@ -16,5 +16,6 @@ export default function HashiraWorld({ road, ...p }: { road?: string } & Omit<Co
 
 /** 地図の 道の 線に そって 丸を 置く */
 function OnRoad(p: Omit<ComponentProps<typeof UnitPath>, "sway">) {
-  return <UnitPath {...p} sway={useMeander()} />;
+  // 上の「はらっぱの こみち」は 出さない(たか 12/20「情報の 道なの? はらっぱの こみちなの?」。題の 題を つけない)。進みぐあいは 出す
+  return <UnitPath {...p} name="" sway={useMeander()} />;
 }

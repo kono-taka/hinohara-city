@@ -85,11 +85,17 @@
 .mx .ob-next-h b { display: inline-flex; align-items: center; gap: 8px; color: var(--mx-ink); font-size: 18px; }
 
 /* みちカード・ものカード(MichiCards.tsx、設計書 6.1)。題の 下は 学年の 丸(みち)か 数(もの) */
-/* 学年の 丸 ①〜⑥(12/20 たか)。その みちで 学べる 学年は 教科の 色、ない 学年は うすい 灰。押せない ので 影なし */
-.mx .ob-nen { display: grid; grid-template-columns: repeat(6, minmax(0, 22px)); gap: 4px; margin-top: 2px; }
-.mx .ob-nen i { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #eef0f3; color: #a3a9b4; font-size: 12px; font-style: normal; font-weight: 700; line-height: 1; font-feature-settings: "tnum"; }
-.mx .ob-nen i.on { background: var(--mx-subj, #14b8a6); color: #fff; }
-.mx .ob-nen i.now { outline: 2px solid var(--mx-ink, #1e2246); outline-offset: 1px; }
+/* 学年の 札(12/20 たか「①〜⑥が 進捗に みえる」): ぬった 丸を ならべると 段の 進み(ステッパー)に 見える ので、うすい わくの 中に 数字だけ。ない 学年は うすく。おわりに「年生」 */
+.mx .ob-nen { display: inline-flex; align-items: baseline; gap: 4px; justify-self: start; margin-top: 2px; padding: 2px 10px; border: 1.5px solid var(--mx-edge, #d9d4c8); border-radius: 8px; color: var(--mx-ink-2); }
+.mx .ob-nen > span { display: inline-flex; gap: 5px; }
+.mx .ob-nen i { font-size: 14px; font-style: normal; font-weight: 700; line-height: 1.6; font-feature-settings: "tnum"; color: #c9cdd4; }
+.mx .ob-nen i.on { color: var(--mx-ink-2); }
+.mx .ob-nen i.now { color: var(--mx-subj-deep, var(--mx-subj)); text-decoration: underline 2px; text-underline-offset: 3px; }
+.mx .ob-mono .ob-nen small { font-size: 12px; font-weight: 700; }
+/* 進みぐあい(MichiProg): 学年の 札とは 別の 形。教科の 色の 細い バー+数 */
+.mx .ob-prog { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--mx-ink-2); font-feature-settings: "tnum"; }
+.mx .ob-prog .bar { flex: 1; height: 8px; border-radius: 4px; background: #eceae4; overflow: hidden; }
+.mx .ob-prog .bar i { display: block; height: 100%; border-radius: 4px; background: var(--mx-subj, #14b8a6); }
 .mx .ob-mono small { font-size: 14px; line-height: 1.5; color: var(--mx-ink-2); font-weight: 700; }
 .mx .ob-group + .ob-group { margin-top: 24px; }
 .mx .ob-group-h { margin: 20px 0 0; font-size: 16px; font-weight: 700; color: var(--mx-ink-2); }
