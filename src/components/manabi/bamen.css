@@ -34,6 +34,8 @@
 .mx .bm-units a { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 48px; padding: 8px 14px; border-radius: 14px; background: #fff; border: 1.5px solid var(--mx-line-soft); text-decoration: none; color: var(--mx-ink); font-weight: 900; font-size: 17px; }
 
 .mx .mn-photo { margin: var(--mx-sp-4) 0; }
+/* PC・タブレット: 写真は 640px まで(上の「こんな ときに つかうよ」の わくと 同じ はば・同じ 左はし)(列 いっぱいだと 縦に 大きく なりすぎ、文と 問いが 画面の 下に おちる) */
+@media (min-width: 720px) { .mx .mn-photo { max-width: 640px; } }
 .mx .mn-photo img { display: block; width: 100%; height: auto; border-radius: var(--mx-r-m); }
 .mx .mn-photo-pic { position: relative; }
 .mx .mn-photo-lb {
