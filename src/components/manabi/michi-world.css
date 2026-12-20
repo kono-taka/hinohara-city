@@ -210,3 +210,8 @@
 :root .mx .mw.on .up-u .up-tag.l { right: calc(50% - var(--off) + 54px); max-width: calc(50% + var(--off) - 58px); }
 :root .mx .mw.on .up-u.sub { min-height: 112px; }
 :root .mx .mw.on .up-u.sub .up-tag { top: 74px; }
+/* 小物・道の 線が ふきだしの 下に くるので、小さな ふだの 読み(ふりがな)は ふだの 白い 面の 中に おさめる(check:ruby「絵に かぶる」) */
+:root .mx .mw.on .up-tag.mini:has(ruby) { padding-top: 9px; }
+/* 小さな ふだの「…」の まとまりは、ふだの はばに 入らない ときは 中で 折る(折らないと 字が ふだの 外へ はみ出す) */
+:root .mx .mw.on .up-tag.mini .mx-q { display: inline; }
+:root .mx .mw.on .up-tag.mini .mx-bun { white-space: normal; }
