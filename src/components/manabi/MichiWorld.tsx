@@ -209,7 +209,9 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     }
     obis.push({ n: gi + 1, names, html: h2?.innerHTML, head: hm ? `${hm[1]}/${hm[2]}` : undefined, tobi, y, h, done: us.filter((r) => r.li.classList.contains("done")).length, all: us.length, here: gi === hereG, mada, term: byTerm });
   });
-  const allBoxes: Box[] = [...root.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card, .up-sum, .up-note, .up-all, .up-tabs, .up-term > .up-band, .up-term > .up-lead")].map((e) => {
+  // 小物は 丸にも ふきだしにも かかって よい(奥の 層で パララックス。たか 12/20「◯と 小物が 多少 かぶっても いい」「吹き出しは 避けなくて いい、レイヤー 違う わけだし」)。
+  // よけるのは 地図の 上の 見出し・数・タブ(地図の 外の 物)と、いまの カードの まわり だけ
+  const allBoxes: Box[] = [...root.querySelectorAll(".up-sum, .up-note, .up-all, .up-tabs, .up-term > .up-band, .up-term > .up-lead")].map((e) => {
     const q = rel(e.getBoundingClientRect());
     // ふきだしの 下は すこし 多めに あける(絵の 上の はしは 透明な ことが 多く、はかる 箱より 上まで 見える)
     const pb = e.classList.contains("up-tag") ? 16 : 10;
@@ -933,7 +935,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
                 </ul>
                 {/* 飛び級(Duolingo の「ここに 飛び級する?」、たか 12/19): いちばん 手前の グレーの エリアだけ。たしかめの 問題は tobikyu ページ */}
                 {o.tobi && o.head && (
-                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>もう わかる 人は、ためして ここへ</a>
+                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>{ruby("もう わかる 人{ひと}は、ためして ここへ")}</a>
                 )}
               </div>
             ) : null,

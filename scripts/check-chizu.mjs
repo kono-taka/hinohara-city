@@ -1,7 +1,7 @@
 // まなびの みちの 地図(MichiWorld)で、物が 重なって いないかを 数える(npm run check:chizu)。
 //
 // 決まり(docs/manabi-chizu.md): 地図の 上に 置く 物(かんばん・小物・動物・はりつく 帯)は、
-// 押せる 丸・ふだ・ふきだし・カード・見出し・ほかの かんばんに 重ならない。帯は ページの 題に 重ならない。
+// 見出し・帯・ほかの かんばんに 重ならない(小物・動物は 奥の 層なので 丸・ふきだし・カードには かかって よい。かんばんは どれにも 重ならない)。帯は ページの 題に 重ならない。
 //   かさなり: 地図の 物 と 道の 物 の 箱が 重なる(小物の 絵は 透明な ふちが あるので 10% 内がわで はかる)
 //   帯:       地図の 上で ヘッダーの すぐ下(64px)に はりつく / いちばん 上では 題(h1)の 下に ある
 //
@@ -49,6 +49,8 @@ function inspect() {
     for (const z of [...road, ...top]) {
       if (a.e === z.e || a.e.contains(z.e) || z.e.contains(a.e)) continue;
       if (top.includes(a) && top.includes(z) && top.indexOf(z) < top.indexOf(a)) continue;
+      // 小物・動物は 丸・ふきだし・カードに かかって よい(奥の 層。たか 12/20「レイヤー 違う わけだし」)
+      if (art.includes(a) && z.e.matches(".up-node, .up-tag, .up-card")) continue;
       if (hit(a.b, z.b)) bad.push(`${name(a.e)} × ${name(z.e)} (y=${Math.round(Math.max(a.b.t, z.b.t))})`);
     }
   return { map: true, bad };
