@@ -5,7 +5,7 @@ import UnitPath, { type PathTerm, type PathUnit } from "./UnitPath";
 import { useProgress, EVENT } from "@/lib/manabi/progress";
 import { findRoad, setFrom, startKey, tashikamePath } from "@/lib/manabi/michi-road";
 import MichiKimeru, { type Toi } from "./MichiKimeru";
-import { meander } from "./MichiWorld";
+import { useMeander } from "./MichiWorld";
 
 /*
  * 学年の ない みち(michi-road.ts)。学年の 教科の 単元を 1本の UnitPath に つなぎ、
@@ -25,6 +25,8 @@ function subscribe(cb: () => void) {
 export default function MichiRoad({ road, terms, starts, canTobi, toi }: { road: string; terms: PathTerm[]; /** 学年ごとの 1つめの 単元(id)。前に「なんねんせい?」で こたえた 子の ため */ starts: string[]; /** たしかめの 問題が ある 単元(id) */ canTobi: string[]; /** はじめの 位置を 決める 問い(みちの じゅん) */ toi: Toi[] }) {
   const r = findRoad(road)!;
   const { units } = useProgress();
+  // 道の 線に そって 丸を 置く(地図の 中なら 線の 高さの 所、外なら 丸の 番号で ゆれる)
+  const sway = useMeander();
   const start = useSyncExternalStore(
     subscribe,
     () => {
@@ -57,7 +59,7 @@ export default function MichiRoad({ road, terms, starts, canTobi, toi }: { road:
   return (
     // みちから ひらいた 単元は、おわりの「みちに もどる」で ここに もどる
     <div onClickCapture={(e) => (e.target as HTMLElement).closest("a") && setFrom(r)}>
-      <UnitPath name={null} sway={meander} course={r.courses[0]} terms={terms} grade={0} startAt={started ? undefined : at} tobi={(u: PathUnit) => (canTobi.includes(`${u.course}/${u.slug}`) ? tashikamePath(r, u.course!, u.slug) : undefined)} />
+      <UnitPath name={null} sway={sway} course={r.courses[0]} terms={terms} grade={0} startAt={started ? undefined : at} tobi={(u: PathUnit) => (canTobi.includes(`${u.course}/${u.slug}`) ? tashikamePath(r, u.course!, u.slug) : undefined)} />
     </div>
   );
 }

@@ -195,3 +195,18 @@
 
 /* れんしゅうの 丸の ふだは 出さない(えんぴつで わかる。たか 12/20「『れんしゅう』の 吹き出しは 不要」) */
 .mx .mw.on .up-tag.mini.k-renshu { display: none; }
+/* 道: 1本の なめらかな 線を 先に 引き、丸は その 上に のる(たか 12/20)。丸どうしを つなぐ 線(UnitPath の up-curve・up-line)は 地図の 上では 出さない */
+.mx .mw-road { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.mx .mw-road path { fill: none; stroke: #efe0bd; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.mx .mw-road path.lit { stroke: var(--mx-subj); stroke-width: 10; }
+:root .mx .mw.on .up-curve, :root .mx .mw.on .up-line { display: none; }
+/* 丸の 大きさ: 地図の 上では みな 同じ 80px、いまの 丸だけ 88px(Duolingo・Speak の 道は 丸の 大きさが そろって いて、画面の はばの 2割ほど。たか 12/20「◯のアイテムサイズも参考に」)。
+ * 名前の ふだは 丸の まん中の 高さ・丸の はしから 14px */
+:root .mx .mw.on .up-u .up-node { width: 80px; height: 80px; }
+:root .mx .mw.on .up-u.goal .up-node { width: 88px; height: 88px; }
+:root .mx .mw.on .up-u .up-tag { top: 80px; }
+:root .mx .mw.on .up-u:first-child .up-tag { top: 56px; }
+:root .mx .mw.on .up-u .up-tag.r { left: calc(50% + var(--off) + 54px); max-width: calc(50% - var(--off) - 58px); }
+:root .mx .mw.on .up-u .up-tag.l { right: calc(50% - var(--off) + 54px); max-width: calc(50% + var(--off) - 58px); }
+:root .mx .mw.on .up-u.sub { min-height: 112px; }
+:root .mx .mw.on .up-u.sub .up-tag { top: 74px; }

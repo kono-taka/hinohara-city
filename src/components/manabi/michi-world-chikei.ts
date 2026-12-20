@@ -40,3 +40,10 @@ export function chikei(n: number): Chikei {
 /** みち(丸 600こ まで)の 地形。道の ずれ と 地図の 地形は これを 共有する */
 export const CHIKEI = chikei(600);
 export const meander = (k: number) => CHIKEI.sway[k] ?? 0;
+
+/**
+ * 道の 線(たか 12/20「丸と 丸を つなぐ 描き方でなく、なめらかな 道が まず あって そこに 丸が 置かれて いる」、Speak の 道)。
+ * 地図の 上からの 高さ y(px)で きまる よこの ずれ。丸は この 線の 上の、じぶんの 高さの 所に のる。
+ * 長い 波(1000px で 1往復)と 短い 波を かさねて、同じ 曲がりが くり返さない ように
+ */
+export const roadX = (y: number) => FAR * (0.78 * Math.sin((y / 1000) * 2 * Math.PI) + 0.22 * Math.sin((y / 2700) * 2 * Math.PI + 1.3));
