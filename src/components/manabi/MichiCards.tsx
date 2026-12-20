@@ -2,19 +2,35 @@ import Link from "next/link";
 import Image from "next/image";
 import { bun } from "./bun";
 import { MICHI_GROUPS, MONO, type MichiItem } from "@/lib/manabi/sitemap";
-import { michiPhotos } from "@/lib/manabi/sitemap-data";
 import "./ooui.css";
 
 /*
  * みちカード・ものカード(デザインシステムの「もの」の 一覧での 見え方。設計書 6.1)。
  * トップと 学年の ページで 同じ 部品を つかう(同じ ものは どこでも 同じ 見え方)。
- * 形: 写真3まい + 題(学ぶ もの の 名前) + 題の 下の 1行(学年の はんい・数)。
+ * 形: 絵 1まい(教科の 顔、注文 K の 静物) + 題(学ぶ もの の 名前) + 学年の 丸 ①〜⑥(その みちに ある 学年だけ こく)。
+ * 12/20 たか「各道に3画像あってごちゃごちゃ、以前作ったシンプルな画像に」「『1年生から』ではなく ①②③④⑤⑥ みたいなデザインに」
  */
 
+/** 教科の 顔(public/manabi/photo/kyouka-<face>.webp)。英語の みちと 英語で 話そうは 別の 顔 */
+const faceOf = (m: MichiItem) => `/manabi/photo/kyouka-${m.key === "hanasou" ? "hanasou" : m.subj}.webp`;
+
+/** 学年の 丸 ①〜⑥。その みちで 学べる 学年は 教科の 色、ない 学年は うすく */
+export function NenDots({ grades, now }: { grades: number[]; /** 学年の ページ: いま 見て いる 学年 */ now?: number }) {
+  const lo = Math.min(...grades), hi = Math.max(...grades);
+  return (
+    <span className="ob-nen" role="img" aria-label={lo === hi ? `${lo}年生` : `${lo}年生から ${hi}年生`}>
+      {[1, 2, 3, 4, 5, 6].map((g) => (
+        <i key={g} className={`${grades.includes(g) ? "on" : ""}${g === now ? " now" : ""}`} aria-hidden="true">
+          {g}
+        </i>
+      ))}
+    </span>
+  );
+}
+
 /** みちの 一覧(まとまりごと)。grade を わたすと、その 学年が ある みちだけ、その 学年の ところから */
-export function MichiList({ grade, kara, avoid }: { grade?: number; /** みちの key → ?kara= の 教科(学年の ページ) */ kara?: Record<string, string>; /** 同じ 画面に もう 出て いる 写真 */ avoid?: string[] }) {
+export function MichiList({ grade, kara }: { grade?: number; /** みちの key → ?kara= の 教科(学年の ページ) */ kara?: Record<string, string> }) {
   const groups = MICHI_GROUPS.map((g) => ({ ...g, items: g.items.filter((x) => !grade || x.grades.includes(grade)) })).filter((g) => g.items.length);
-  const th = michiPhotos(groups.flatMap((g) => g.items), avoid);
   const href = (x: MichiItem) => (kara?.[x.key] ? `${x.href}?kara=${kara[x.key]}` : x.href);
   return (
     <>
@@ -25,13 +41,11 @@ export function MichiList({ grade, kara, avoid }: { grade?: number; /** みち�
             {g.items.map((m) => (
               <li key={m.key} className={`mx-reveal mx-s-${m.subj}`}>
                 <Link href={href(m)}>
-                  <span className="th" aria-hidden="true">
-                    {(th[m.key] ?? []).map((t) => (
-                      <Image key={t} src={t} alt="" width={160} height={160} sizes="(max-width: 720px) 14vw, 80px" quality={75} />
-                    ))}
+                  <span className="face" aria-hidden="true">
+                    <Image src={faceOf(m)} alt="" width={320} height={320} sizes="(max-width: 720px) 45vw, 240px" quality={85} />
                   </span>
                   <b>{bun(m.name)}</b>
-                  <small>{bun(m.span)}</small>
+                  <NenDots grades={m.grades} now={grade} />
                 </Link>
               </li>
             ))}
@@ -42,11 +56,12 @@ export function MichiList({ grade, kara, avoid }: { grade?: number; /** みち�
   );
 }
 
-const MONO_TH: Record<string, string[]> = {
-  kanji: ["山", "川", "日"],
-  kotoba: ["あ", "い", "う"],
-  zukan: ["hotokenoza", "minminzemi", "nazuna"].map((x) => `/manabi/zukan/zukan-${x}.webp`),
-  chizucho: [1, 13, 47].map((x) => `/manabi/photo/chizucho-${x}.webp`),
+/** ものの 顔: 絵 1まい か、字 1つ(漢字・ひらがなは 字そのものが もの) */
+const MONO_FACE: Record<string, string> = {
+  kanji: "山",
+  kotoba: "あ",
+  zukan: "/manabi/zukan/zukan-hotokenoza.webp",
+  chizucho: "/manabi/photo/chizucho-13.webp",
 };
 
 /** はらっぱに ある もの(漢字・ひらがな・草花と虫・地図) */
@@ -56,8 +71,8 @@ export function MonoList() {
       {MONO.map((m) => (
         <li key={m.key} className="mx-reveal">
           <Link href={m.href}>
-            <span className="th" aria-hidden="true">
-              {(MONO_TH[m.key] ?? []).map((t) => (t.startsWith("/") ? <Image key={t} src={t} alt="" width={160} height={160} sizes="(max-width: 720px) 14vw, 80px" quality={75} /> : <span key={t}>{t}</span>))}
+            <span className="face" aria-hidden="true">
+              {MONO_FACE[m.key]?.startsWith("/") ? <Image src={MONO_FACE[m.key]} alt="" width={320} height={320} sizes="(max-width: 720px) 45vw, 240px" quality={85} /> : <span className="ji">{MONO_FACE[m.key]}</span>}
             </span>
             <b>{bun(m.name)}</b>
             <small>{bun(m.sub)}</small>

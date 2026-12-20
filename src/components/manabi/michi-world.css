@@ -156,3 +156,20 @@
 .mx .mw.on .up-tag { box-shadow: 0 8px 16px -8px rgba(30, 50, 70, 0.35); }
 .mx .mw-ar-nen { margin: 16px 4px 6px; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .mw-sheet li:first-child .mw-ar-nen { margin-top: 4px; }
+
+/* PC(1100px〜): 地図(560)+ よこの もくじ(300)の 2れつ。もくじは 押さなくても いつも 見え、ほかの エリアと 学年が わかる。
+   上の 題の「もくじ」ボタンは スマホ・タブレットだけ(12/20 たか「PC表示の時のデザイン、もう少しなんとか」) */
+.mx .mw-side { display: none; }
+@media (min-width: 1100px) {
+  .mx .mw-pc { display: grid; grid-template-columns: 560px 300px; gap: 28px; justify-content: center; align-items: start; }
+  .mx .mw-pc > .mw.on { margin: 0; }
+  .mx .mw-side { display: block; position: sticky; isolation: isolate; top: 80px; max-height: calc(100vh - 96px); overflow: auto; padding: 4px 4px 16px; overscroll-behavior: contain; }
+  .mx .mw-side .h { display: block; padding: 12px 6px 10px; font-size: 18px; }
+  .mx .mw-side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .mx .mw-side .mw-ar { border-color: var(--mx-edge, #e3e5ea); }
+  .mx .mw-side .mw-ar.here { border-color: var(--mx-subj); }
+  .mx .mw-side .mw-ar { padding: 6px 12px 8px; border-radius: 14px; }
+  .mx .mw-side .mw-ar b { font-size: 15px; }
+  .mx .mw-side li:first-child .mw-ar-nen { margin-top: 0; }
+  .mx .mw-bar button { display: none; }
+}

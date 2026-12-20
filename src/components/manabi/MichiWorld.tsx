@@ -812,6 +812,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
 
   const np = walk ?? map?.noppy;
   return (
+    <div className="mw-pc">
     <div ref={root} className={`mw${map ? " on" : ""}`}>
       {map && map.obis.length > 1 && <Course obis={map.obis} root={root} />}
       {map && (
@@ -898,6 +899,8 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
         <img className={`mw-noppy${walk ? " from" : ""}`} src="/manabi/nakama/noppy-e.webp" alt="" aria-hidden="true" style={{ left: np.x - 24, top: np.y + 30 }} />
       )}
     </div>
+      {map && map.obis.length > 1 && <Side obis={map.obis} root={root} />}
+    </div>
   );
 }
 
@@ -920,8 +923,8 @@ const nameOf = (o: Obi, max: number) => {
  * 地図の 上だけに はりつく 帯(ヘッダーの すぐ下、はば いっぱい、1本だけ)。いま 見て いる エリアの 単元と「もくじ」。
  * もくじを 押すと エリアの 一覧(いま すすんで いる・できた 数)が 出て、そこへ とべる(Speak の コースが 手本、たか 12/19)
  */
-function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElement | null> }) {
-  const [open, setOpen] = useState(false);
+/** いま 見て いる エリア(画面の 4わりの 高さに ある 帯)。上の 題と、PC の よこの もくじで 同じ ものを 使う */
+function useSee(obis: Obi[], root: React.RefObject<HTMLDivElement | null>) {
   const [see, setSee] = useState(0);
   useEffect(() => {
     let raf = 0;
@@ -945,12 +948,66 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
       window.removeEventListener("resize", on);
     };
   }, [obis, root]);
+  return see;
+}
+
+/** エリアの 帯へ とぶ(上に はりつく 題の 下に 見える ように) */
+function goTo(root: React.RefObject<HTMLDivElement | null>, o: Obi) {
+  const el = root.current;
+  if (!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY + o.y - 64 - BAR_H - 16;
+  window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/** もくじの 中み(エリアの 一覧。学年が かわる 所に 見出し)。スマホは 下から 出る 面、PC は 地図の よこに いつも */
+function Mokuji({ obis, see, onGo }: { obis: Obi[]; see: number; onGo: (o: Obi) => void }) {
+  return (
+    <ol>
+      {obis.map((q) => (
+        <li key={q.n}>
+          {q.nenHead && q.nen && <h3 className="mw-ar-nen">{nenOf(q.nen)}</h3>}
+          <button type="button" className={`mw-ar${q.here ? " here" : ""}${q.mada ? " mada" : ""}`} onClick={() => onGo(q)} aria-current={q.n === obis[see]?.n ? "location" : undefined}>
+            <span className="t">
+              <span className="tags">
+                {q.here ? <em>つぎに やる ところ</em> : q.mada ? <em className="m">まだ さき</em> : null}
+                {q.n === obis[see]?.n && <em className="see">いま 見て いる</em>}
+              </span>
+              {nameOf(q, 16)}
+              <span className="s">{q.done ? `${q.all}つの うち ${q.done}つ できた` : `ぜんぶで ${q.all}つ`}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** PC(はば 1100px〜): 地図の よこに もくじを いつも 出す(押さなくても ほかの エリアと 学年が 見える) */
+function Side({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElement | null> }) {
+  const see = useSee(obis, root);
+  const box = useRef<HTMLElement>(null);
+  // いま 見て いる エリアが もくじの 見える 所に ある ように(もくじの 中だけ うごかす。ページは うごかさない)
+  useEffect(() => {
+    const el = box.current;
+    const it = el?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!el || !it || el.scrollHeight <= el.clientHeight) return;
+    const top = it.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - el.clientHeight / 3;
+    el.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [see]);
+  return (
+    <aside ref={box} className="mw-side" aria-label="もくじ">
+      <b className="h">もくじ</b>
+      <Mokuji obis={obis} see={see} onGo={(o) => goTo(root, o)} />
+    </aside>
+  );
+}
+
+function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElement | null> }) {
+  const [open, setOpen] = useState(false);
+  const see = useSee(obis, root);
   const go = (o: Obi) => {
     setOpen(false);
-    const el = root.current;
-    if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY + o.y - 64 - BAR_H - 16;
-    window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    goTo(root, o);
   };
   const o = obis[see];
   return (
@@ -975,23 +1032,7 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
               </button>
             </div>
-            <ol>
-              {obis.map((q) => (
-                <li key={q.n}>
-                  {q.nenHead && q.nen && <h3 className="mw-ar-nen">{nenOf(q.nen)}</h3>}
-                  <button type="button" className={`mw-ar${q.here ? " here" : ""}${q.mada ? " mada" : ""}`} onClick={() => go(q)}>
-                    <span className="t">
-                      <span className="tags">
-                        {q.here ? <em>つぎに やる ところ</em> : q.mada ? <em className="m">まだ さき</em> : null}
-                        {q.n === o.n && <em className="see">いま 見て いる</em>}
-                      </span>
-                      {nameOf(q, 16)}
-                      <span className="s">{q.done ? `${q.all}つの うち ${q.done}つ できた` : `ぜんぶで ${q.all}つ`}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ol>
+            <Mokuji obis={obis} see={see} onGo={go} />
           </div>
         </div>
       )}
