@@ -182,7 +182,8 @@ function measure(root: HTMLElement, roadKey: string, route0: readonly Area[], te
     const hm = /^\/manabi\/([^/?#]+)\/([^/?#]+)/.exec(us[0]?.li.querySelector<HTMLAnchorElement>("a.up-node")?.getAttribute("href") ?? "");
     const mada = hereG >= 0 && gi > hereG;
     const tobi = tobiOk && !byTerm && gi === hereG + 1 && hereG >= 0 && !!hm;
-    const h = byTerm || !names.length ? 0 : SIGN_PAD * 2 + ((mada ? 2 : 1) + (nenHead ? 1 : 0)) * SIGN_LINE + (tobi ? SIGN_TOBI : 0);
+    // はじめの 区切りの 帯は 出さない: 上に はりつく 題と 同じ 字に なる(たか 12/20「整理して」。Duolingo も ユニットの 題は はりつく 帯 1つ)
+    const h = byTerm || !names.length || (gi === 0 && !mada && !tobi) ? 0 : SIGN_PAD * 2 + ((mada ? 2 : 1) + (nenHead ? 1 : 0)) * SIGN_LINE + (tobi ? SIGN_TOBI : 0);
     let y = 0;
     if (byTerm) y = rel(g[0].li.closest<HTMLElement>(".up-term")!.getBoundingClientRect()).t;
     else if (h) {
@@ -388,12 +389,13 @@ function measure(root: HTMLElement, roadKey: string, route0: readonly Area[], te
       const kk = k++;
       if (cnt(y) >= WIN_MAX) continue;
       const mw = 120 + rnd2(44 + n) * 40;
+      // 道の はじめの 2つの まとまりは かならず 道の 道具(開いて すぐ 教科が わかる ように)。ふきだしに ほぼ かくれない 所、わき役なし
+      const hero = placedAll.filter((d) => d.src.includes("/map/michi/")).length < 2;
       // 主役: 背の 高い 物は 高さ 190px まで(はばを へらす)。細く なりすぎる 物は べつの 物に する
       let main: Pick | undefined;
       let w0 = 0;
       for (let t = 0; t < 4; t++) {
-        // 道の はじめの 2つの まとまりは かならず 道の 道具(開いて すぐ 教科が わかる ように)
-        const c = choose("main", kk * 13 + gi + t * 1009, y, main && [main.src], placedAll.filter((d) => d.src.includes("/map/michi/")).length < 2);
+        const c = choose("main", kk * 13 + gi + t * 1009, y, main && [main.src], hero);
         if (!c) break;
         main = c;
         // 短い 区切り(単元 1つ ぶん)は 入る 高さまで。丸より 小さく なる ときは 奥の 層(中くらい)に して 置く
@@ -420,11 +422,12 @@ function measure(root: HTMLElement, roadKey: string, route0: readonly Area[], te
           const ax = side < 0 ? Math.max(18 + w0 * 0.42, 14 + room * f) : Math.min(W - 18 - w0 * 0.42, rx + 60 + room * f);
           const bx = boxOf(mz.z[1], ax, y0, w0);
           // 主役は 押せる 丸には かからない(かざりと 押せる 物の さかいめが わかる ように。子ども役レビュー 12/20)
-          if (free(bx, 2) && hidden(bx) <= 0.4 && !nodes.some((o) => hit(o, bx))) at = [ax, y0, side, rx];
+          if (free(bx, 2) && hidden(bx) <= (hero ? 0.08 : 0.4) && !nodes.some((o) => hit(o, bx))) at = [ax, y0, side, rx];
         }
       if (!at) continue;
       const [ax, y0, side, rx] = at;
       putP(mz, ax, y0, w0);
+      if (hero) continue;
       // わき役 1こ(主役の となり、道から はなれる がわ)。窓の 上限を こえるなら 置かない
       if (cnt(y) >= WIN_MAX) continue;
       const c = choose("sub", kk * 17 + gi, y);
