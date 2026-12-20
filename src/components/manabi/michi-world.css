@@ -261,3 +261,6 @@
   .mx .mw-side li:first-child .mw-ar-nen { margin-top: 0; }
   .mx .mw-bar button { display: none; }
 }
+/* もくじで いま 見て いる まとまり: 字の しるしの かわりに うすい 色(たか 12/20「こんな 説明 いらない」) */
+.mx .mw-ar[aria-current="location"] { background: var(--mx-subj-soft, #eef3ff); }
+.mx .mw-ar.mada b { color: var(--mx-ink-3, #8b909c); }

@@ -1010,10 +1010,7 @@ function Mokuji({ obis, see, onGo }: { obis: Obi[]; see: number; onGo: (o: Obi) 
           {q.nenHead && q.nen && <h3 className="mw-ar-nen">{nenOf(q.nen)}</h3>}
           <button type="button" className={`mw-ar${q.here ? " here" : ""}${q.mada ? " mada" : ""}`} onClick={() => onGo(q)} aria-current={q.n === obis[see]?.n ? "location" : undefined}>
             <span className="t">
-              <span className="tags">
-                {q.here ? <em>つぎに やる ところ</em> : q.mada ? <em className="m">まだ さき</em> : null}
-                {q.n === obis[see]?.n && <em className="see">いま 見て いる</em>}
-              </span>
+              {/* 「つぎに やる ところ」「まだ さき」「いま 見て いる」の 字は 出さない(たか 12/20「こんな 説明 いらない」)。つぎは 教科の 色の わく、先は グレー、いま 見て いる 所は うすい 色で 見せる */}
               {nameOf(q, 16)}
               <span className="s">{q.done ? `${q.all}つの うち ${q.done}つ できた` : `ぜんぶで ${q.all}つ`}</span>
             </span>
@@ -1057,8 +1054,7 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
       <div className="mw-bar">
         <span className="t">
           {o.nen && <em className="nen">{nenOf(o.nen)}</em>}
-          {o.mada && <em>まだ さき</em>}
-          {nameOf(o, (o.mada ? 8 : 12) - (o.nen ? 4 : 0))}
+          {nameOf(o, 12 - (o.nen ? 4 : 0))}
         </span>
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4.5C7.5 3.3 5 3 2.5 3.4v10.4C5 13.4 7.5 13.7 9 15c1.5-1.3 4-1.6 6.5-1.2V3.4C13 3 10.5 3.3 9 4.5zM9 4.5V15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
