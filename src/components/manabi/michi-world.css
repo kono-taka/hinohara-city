@@ -154,5 +154,70 @@
 .mx .mw.on .mw-pet { opacity: 0.85; }
 .mx .mw.on .up-node { filter: drop-shadow(0 10px 10px rgba(30, 50, 40, 0.28)); }
 .mx .mw.on .up-tag { box-shadow: 0 8px 16px -8px rgba(30, 50, 70, 0.35); }
+
+/*
+ * 地形の 描きこみを なくす(たか 12/20「いっかい、デュオリンゴのように 地形の 描き込みを なくしてみて」):
+ * 白地に、道と 丸と フェルトの 小物だけ。地面・川・崖・湖・はたけの 絵(.mw-land)と もやは 出さない
+ */
+.mx .mw.on { background: #fff; }
+.mx .mw.on .mw-land, .mx .mw.on .mw-fog { display: none; }
+.mx .mw.on .mw-bg::after { display: none; }
+.mx .mw.on .mw-obi, .mx .mw.on .mw-obi.mada { background: #fff; }
+
+/*
+ * パララックス(たか 12/20「フェルトの アイテムを 一個 後ろの レイヤーで パララックスに」):
+ * 小物と 動物は、画面を 動かすと 道と 丸より ゆっくり 動く。奥に ある ように 見える(ずれの 大きさは 下)。
+ * 丸・ふきだしの 下の 層なので、ずれて かさなっても 下を くぐる 形に なる
+ * スクロールに むすびつけた CSS アニメーション(view())で、JS の 計算なし。使えない ブラウザと「動きを へらす」設定では 動かない。
+ * 大きく 動かすと 酔いやすい(NN/g「Parallax Scrolling」)ので 小さく
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mx .mw.on .mw-deco { animation: mw-par linear both; animation-timeline: view(); }
+    /* 小さい 物は 遠くに ある ように もっと おくれ、大きい 物は 近くに ある ように 少しだけ */
+    .mx .mw.on .mw-deco.far { animation-name: mw-par-far; }
+    .mx .mw.on .mw-deco.near { animation-name: mw-par-near; }
+    /* 動物も 奥の 層(下の 決まりで 丸・ふきだしの 下)。押すと 動く */
+    .mx .mw.on .mw-pet img { animation: mw-par-s linear both; animation-timeline: view(); }
+  }
+}
+
+/*
+ * パララックスを はっきり(たか 12/20「パララックス 全く 効いて ないように 見える」): ±28px では 道の 97% の 速さで 気づけない。
+ * 小物は 道の 約 75% の 速さ(見えて いる 間の ずれ ±110px)、小さい 物は もっと 遠く(±150px)、大きい 物は 近く(±70px)。
+ * 動物も 奥の 層へ(丸・ふきだしの 下)。押せる ように、道の 行の すき間は 下の 層に とおす
+ */
+.mx .mw.on .mw-body { z-index: 2; }
+.mx .mw.on .mw-obis { z-index: 3; }
+.mx .mw.on .mw-noppy { z-index: 4; }
+.mx .mw.on .mw-body, .mx .mw.on .mw-body * { pointer-events: none; }
+.mx .mw.on .mw-body :is(a, button, summary, input, label, [tabindex], [role="button"]), .mx .mw.on .mw-body :is(a, button, summary, label, [role="button"]) * { pointer-events: auto; }
+@keyframes mw-par { from { translate: 0 -110px; } to { translate: 0 110px; } }
+@keyframes mw-par-far { from { translate: 0 -150px; } to { translate: 0 150px; } }
+@keyframes mw-par-near { from { translate: 0 -70px; } to { translate: 0 70px; } }
+@keyframes mw-par-s { from { translate: 0 -100px; } to { translate: 0 100px; } }
+
+/* れんしゅうの 丸の ふだは 出さない(えんぴつで わかる。たか 12/20「『れんしゅう』の 吹き出しは 不要」) */
+.mx .mw.on .up-tag.mini.k-renshu { display: none; }
+/* 道: 1本の なめらかな 線を 先に 引き、丸は その 上に のる(たか 12/20)。丸どうしを つなぐ 線(UnitPath の up-curve・up-line)は 地図の 上では 出さない */
+.mx .mw-road { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.mx .mw-road path { fill: none; stroke: #efe0bd; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.mx .mw-road path.lit { stroke: var(--mx-subj); stroke-width: 10; }
+:root .mx .mw.on .up-curve, :root .mx .mw.on .up-line { display: none; }
+/* 丸の 大きさ: 地図の 上では みな 同じ 80px、いまの 丸だけ 88px(Duolingo・Speak の 道は 丸の 大きさが そろって いて、画面の はばの 2割ほど。たか 12/20「◯のアイテムサイズも参考に」)。
+ * 名前の ふだは 丸の まん中の 高さ・丸の はしから 14px */
+:root .mx .mw.on .up-u .up-node { width: 80px; height: 80px; }
+:root .mx .mw.on .up-u.goal .up-node { width: 88px; height: 88px; }
+:root .mx .mw.on .up-u .up-tag { top: 80px; }
+:root .mx .mw.on .up-u:first-child .up-tag { top: 56px; }
+:root .mx .mw.on .up-u .up-tag.r { left: calc(50% + var(--off) + 54px); max-width: calc(50% - var(--off) - 58px); }
+:root .mx .mw.on .up-u .up-tag.l { right: calc(50% - var(--off) + 54px); max-width: calc(50% + var(--off) - 58px); }
+:root .mx .mw.on .up-u.sub { min-height: 112px; }
+:root .mx .mw.on .up-u.sub .up-tag { top: 74px; }
+/* 小物・道の 線が ふきだしの 下に くるので、小さな ふだの 読み(ふりがな)は ふだの 白い 面の 中に おさめる(check:ruby「絵に かぶる」) */
+:root .mx .mw.on .up-tag.mini:has(ruby) { padding-top: 9px; }
+/* 小さな ふだの「…」の まとまりは、ふだの はばに 入らない ときは 中で 折る(折らないと 字が ふだの 外へ はみ出す) */
+:root .mx .mw.on .up-tag.mini .mx-q { display: inline; }
+:root .mx .mw.on .up-tag.mini .mx-bun { white-space: normal; }
 .mx .mw-ar-nen { margin: 16px 4px 6px; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .mw-sheet li:first-child .mw-ar-nen { margin-top: 4px; }

@@ -9,8 +9,8 @@ export type Chikei = { zones: Zone[]; rivers: number[]; sway: number[] };
 
 const r = (i: number) => (((i + 1) * 2654435761) >>> 0) / 4294967296;
 const KINDS: ZoneKind[] = ["lake", "hill", "mori", "iwa", "hill", "lake", "mori"];
-/** 道の よこの ずれの はば(390px でも 丸と ふだが はみ出ない) */
-const FAR = 78;
+/** 道の よこの ずれの はば(390px でも 丸と ふだが はみ出ない。れんしゅうの ふだを 出さない ので 広げた、たか 12/20「もう すこし 蛇行して いい」) */
+const FAR = 100;
 
 export function chikei(n: number): Chikei {
   const zones: Zone[] = [];
@@ -31,21 +31,19 @@ export function chikei(n: number): Chikei {
     side = r(z * 7 + 4) < 0.75 ? (side === -1 ? 1 : -1) : side;
     z++;
   }
-  // 道の ずれ: 地形の 反対がわへ。地形の はじめと おわりは ゆるく
-  const want: number[] = Array.from({ length: n }, (_, i) => FAR * 0.35 * Math.sin(i * 0.9));
-  for (const zn of zones)
-    for (let i = zn.k0; i <= zn.k1; i++) {
-      const edge = i === zn.k0 || i === zn.k1 ? 0.6 : 1;
-      want[i] = -zn.side * FAR * edge * (0.85 + 0.15 * r(i * 3));
-    }
-  // 川は まっすぐ わたる(前と 後の 丸を そろえる)
-  for (const rv of rivers) if (rv + 1 < n) want[rv + 1] = want[rv];
-  // となりとの 差を 46px までに して、なめらかに
-  const sway = want.slice();
-  for (let i = 1; i < n; i++) sway[i] = sway[i - 1] + Math.max(-46, Math.min(46, sway[i] - sway[i - 1]));
+  // 道の ずれ: 長い 波と 短い 波を かさねた、川の ような ゆるい 蛇行(たか 12/20「自然に もっと 蛇行」)。
+  // 地形の 絵は 出さない(白地)ので、地形には 合わせない。1つの 曲がりは 丸 4〜5こ ぶん
+  const sway = Array.from({ length: n }, (_, i) => FAR * (0.78 * Math.sin(i * 0.72) + 0.22 * Math.sin(i * 0.27 + 1.3)));
   return { zones, rivers, sway: sway.map((v) => Math.round(v)) };
 }
 
 /** みち(丸 600こ まで)の 地形。道の ずれ と 地図の 地形は これを 共有する */
 export const CHIKEI = chikei(600);
 export const meander = (k: number) => CHIKEI.sway[k] ?? 0;
+
+/**
+ * 道の 線(たか 12/20「丸と 丸を つなぐ 描き方でなく、なめらかな 道が まず あって そこに 丸が 置かれて いる」、Speak の 道)。
+ * 地図の 上からの 高さ y(px)で きまる よこの ずれ。丸は この 線の 上の、じぶんの 高さの 所に のる。
+ * 長い 波(1000px で 1往復)と 短い 波を かさねて、同じ 曲がりが くり返さない ように
+ */
+export const roadX = (y: number) => FAR * (0.78 * Math.sin((y / 1000) * 2 * Math.PI) + 0.22 * Math.sin((y / 2700) * 2 * Math.PI + 1.3));

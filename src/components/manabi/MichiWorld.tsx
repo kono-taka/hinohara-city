@@ -1,9 +1,9 @@
 "use client";
 
 import { plain, ruby } from "./bun";
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import "./michi-world.css";
-import { CHIKEI, type Zone } from "./michi-world-chikei";
+import { CHIKEI, meander, roadX, type Zone } from "./michi-world-chikei";
 import { AREAS, routeOf, termRouteOf, type Area, type Item, type Sozai } from "./michi-world-sozai";
 import { FUSEN, GATES, STORIES, UGOKU, type Shirushi, type Ugoki } from "./michi-world-shikake";
 
@@ -22,6 +22,10 @@ import { FUSEN, GATES, STORIES, UGOKU, type Shirushi, type Ugoki } from "./michi
 
 /** ふりかえりの 丸 1つ ごとに 島を 区切る(なぞ 4つ。こまの 丸を 入れて 15〜20こ) */
 export { meander } from "./michi-world-chikei";
+
+/** 丸の よこの ずれ(k 番目の 丸)。地図が 丸の 高さを はかった あとは、道の 線(roadX)の その 高さの 所 */
+const SwayCtx = createContext<(k: number) => number>(meander);
+export const useMeander = () => useContext(SwayCtx);
 
 const FURI_PER_ISL = 1;
 /** ふりかえりの 丸が まだ ない 先の ほうの 島の 大きさ(丸の 数) */
@@ -73,7 +77,20 @@ type Pt = { x: number; y: number };
 type Obi = { n: number; names: readonly string[]; /** 学年(学校の 何年生 相当か) */ nen?: number; /** ここから 学年が かわる(帯に「3年生」を 出す) */ nenHead?: boolean; /** こみちの 題(ふりがな つき) */ html?: string; /** エリアの 頭の 単元(course/unit)。飛び級の 先 */ head?: string; tobi: boolean; y: number; h: number; done: number; all: number; here: boolean; mada: boolean; term: boolean };
 /** 帯の ぶん あける すき間(前の 丸の 線を のばす ので 道は つながった まま) */
 type Pad = { el: HTMLElement; k: "paddingBottom" | "marginTop"; px: number };
-type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number; obis: Obi[]; pads: Pad[] };
+type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number; obis: Obi[]; pads: Pad[]; road: Road; /** k 番目の 丸の 中心の 高さ(道の 線に のせる ため) */ ky: number[] };
+/** 道: まず 1本の なめらかな 線が あり、丸は その 上に のる(たか 12/20「丸と丸を 道で つなぐのでなく、なめらかな 道に 丸を 置く」) */
+type Road = { all: string; lit: string[] };
+
+/** 道の 線を y0 から y1 まで(よこは 中心 c + roadX)。細かく 区切った 折れ線(8px ごと)で 曲線に 見える */
+function roadD(c: number, y0: number, y1: number) {
+  const f = (n: number) => n.toFixed(1);
+  const pts: string[] = [];
+  for (let y = y0; ; y = Math.min(y1, y + 8)) {
+    pts.push(`${f(c + roadX(y))} ${f(y)}`);
+    if (y >= y1) break;
+  }
+  return `M${pts.join(" L")}`;
+}
 /** エリアの 区切り: 単元の 数と 名前(みちの 順) */
 export type Kukiri = { n: number; names: string[]; /** 学年(学校の 何年生 相当か) */ nen?: number; /** この まとまりから 学年が かわる */ nenHead?: boolean };
 const SIGN_PAD = 16;
@@ -194,9 +211,13 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     }
     obis.push({ n: gi + 1, names, nen, nenHead, html: h2?.innerHTML, head: hm ? `${hm[1]}/${hm[2]}` : undefined, tobi, y, h, done: us.filter((r) => r.li.classList.contains("done")).length, all: us.length, here: gi === hereG, mada, term: byTerm });
   });
-  const allBoxes: Box[] = [...root.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card, .up-sum, .up-note, .up-all, .up-tabs, .up-term > .up-band, .up-term > .up-lead")].map((e) => {
+  // 小物は 丸にも ふきだしにも かかって よい(奥の 層で パララックス。たか 12/20「◯と 小物が 多少 かぶっても いい」「吹き出しは 避けなくて いい、レイヤー 違う わけだし」)。
+  // よけるのは 地図の 上の 見出し・数・タブ(地図の 外の 物)と、いまの カードの まわり だけ
+  const allBoxes: Box[] = [...root.querySelectorAll(".up-sum, .up-note, .up-all, .up-tabs, .up-term > .up-band, .up-term > .up-lead")].map((e) => {
     const q = rel(e.getBoundingClientRect());
-    return { l: q.l - 10, r: q.r + 10, t: q.t - 10, b: q.b + 10 };
+    // ふきだしの 下は すこし 多めに あける(絵の 上の はしは 透明な ことが 多く、はかる 箱より 上まで 見える)
+    const pb = e.classList.contains("up-tag") ? 16 : 10;
+    return { l: q.l - 10, r: q.r + 10, t: q.t - 10, b: q.b + pb };
   });
   const goalIsl = groups.findIndex((g) => g.some((r) => r.goal));
   const secs: Sec[] = [];
@@ -218,11 +239,8 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     obis.forEach((o) => { if (o.h) obs.push({ l: 0, r: W, t: o.y - SIGN_GAP, b: o.y + o.h + SIGN_GAP }); });
     // こみちの 見出し・説明、丸・ふだ・カードの 上には 飾らない(となりの 島の ぶんも。絵が 島を はみ出す ことが ある)
     obs.push(...allBoxes);
-    g.forEach((r, ri) => {
-      const nx = g[ri + 1] ?? groups[gi + 1]?.[0];
-      // 道: 丸から まっすぐ 下 → つぎの 丸の 上で よこへ まがる
-      obs.push({ l: r.cx - 22, r: r.cx + 22, t: r.cy, b: nx ? nx.top + 20 : r.bottom });
-      if (nx) obs.push({ l: Math.min(r.cx, nx.cx) - 22, r: Math.max(r.cx, nx.cx) + 22, t: nx.top, b: nx.top + 44 });
+    g.forEach((r) => {
+      // 道の 線の 上には 小物が かかっても よい(奥の 層。たか 12/20「道と アイテムが 多少 かぶっても いい」)。丸・ふだ・カードは よける
       // いまの カードの まわりは 飾らない(カードより 先に 飾りを 押して 遊ばない ように)
       if (r.goal) r.li.querySelectorAll(".up-card").forEach((e) => obs.push(pad(e.getBoundingClientRect(), 44)));
       if (r.goal) obs.push({ l: r.cx < W / 2 ? r.nl - 70 : r.nr, r: r.cx < W / 2 ? r.nl : r.nr + 70, t: r.cy - 60, b: r.cy + 40 });
@@ -332,7 +350,7 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       for (let y = f.y + 50; y < f.y + f.h - 6; y += 34)
         for (let x = f.x + 30 + ((y / 34) % 2) * 22; x < f.x + f.w - 20; x += 44) {
           const it = Ls[(s0 + n) % Ls.length];
-          const ww = (46 + rnd(n * 5 + gi) * 14) * BIG * 0.8;
+          const ww = (30 + rnd(n * 5 + gi) * 50) * BIG * 0.8;
           if (it && x > 18 && x < W - 18 && free(boxOf(it[1], x, y, ww * 0.8))) {
             put(it, srcOf(area.key, it[0]), x, y, ww);
             n++;
@@ -405,7 +423,9 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       const kit = KITS[k % KITS.length];
       // なかまは 島の 内がわへ ひろげる(外へ はみ出て 落ちない ように)
       const flip = x0 < W / 2 ? 1 : -1;
-      const sc = (0.8 + rnd(k * 3 + 1) * 0.35) * BIG;
+      // 大きさは 3つの 段で ばらす(たか 12/20「サイズを いろいろに」): 小さい 物 35%・ふつう 45%・大きい 物 20%。決まった 値(くじに しない)
+      const t = rnd(k * 3 + 1);
+      const sc = (t < 0.35 ? 0.5 + t * 0.4 : t < 0.8 ? 0.8 + (t - 0.35) * 0.6 : 1.3 + (t - 0.8) * 1.5) * BIG;
       const c0 = pick(kit[0][0], k * 13 + gi, y0);
       const w0 = kit[0][1] * sc;
       if (!c0 || !free(boxOf(c0[1], x0, y0, w0), 20)) continue;
@@ -436,7 +456,18 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
   const goalAt = g ? rows.indexOf(g) : -1;
   // のっぴーは いまの 丸の 外がわ(ふだの 反対)に 立つ
   const noppy = g ? { x: g.cx < W / 2 ? Math.max(30, g.nl - 22) : Math.min(W - 30, g.nr + 22), y: g.cy + 6 } : undefined;
-  return { w: W, h: root.scrollHeight, secs, noppy, goalAt, obis, pads };
+  // 道の 線: 丸を ぜんぶ 通る 1本。できた 丸から 次への 区間は 教科の 色
+  // 道の 線が 先に あり、丸は その 上に のる(丸の よこの ずれは この 線の その 高さの 所 = useMeander)
+  const ol = rows[0].li.parentElement!;
+  const c = rel(ol.getBoundingClientRect()).l + ol.clientWidth / 2;
+  const first = rows[0].cy;
+  const lastY = rows[rows.length - 1].cy;
+  const road: Road = {
+    all: roadD(c, first, lastY),
+    lit: rows.flatMap((r, i) => (i + 1 < rows.length && r.li.classList.contains("done") ? [roadD(c, r.cy, rows[i + 1].cy)] : [])),
+  };
+  const ky = rows.filter((r) => !r.li.classList.contains("up-bamen")).map((r) => Math.round(r.cy));
+  return { w: W, h: root.scrollHeight, secs, noppy, goalAt, obis, pads, road, ky };
 }
 
 const TEX = [...new Set(["iwa", "koke", ...AREAS.flatMap((a) => [a.tex, ACCENT[a.tex] ?? "tsuchi"])])];
@@ -725,7 +756,7 @@ function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
           !d.pet &&
           !d.ugoki && (
             // eslint-disable-next-line @next/next/no-img-element -- 小さな 飾りを たくさん 置く。next/image の 包みは 位置計算の じゃま
-            <img key={j} className="mw-deco" src={d.src} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
+            <img key={j} className={`mw-deco ${d.w < 52 ? "far" : d.w > 96 ? "near" : ""}`} src={d.src} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
           ),
       )}
       {s.fusen && <Balloon b={s.fusen} top={Y(s.fusen.y)} />}
@@ -753,6 +784,17 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
   const body = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<Map | null>(null);
   const [walk, setWalk] = useState<Pt | null>(null);
+  // 丸の 高さ。はかり直して 4px より 動いた ときだけ かえる(丸を よこに 動かすと 高さも 少し かわるので、ゆれ続けない ように)
+  const [ky, setKy] = useState<number[] | null>(null);
+  // 丸を 道の 線に のせたら(丸が よこに 動いたら)、小物の 置き場所を はかり直す
+  const rerun = useRef<() => void>(() => {});
+  // (丸の よこの 動きには 0.2秒の transition が ある ので、動き おわってから もう 一度)
+  useLayoutEffect(() => {
+    rerun.current();
+    const t = window.setTimeout(() => rerun.current(), 260);
+    return () => window.clearTimeout(t);
+  }, [ky]);
+  const sway = (k: number) => (ky && ky[k] !== undefined ? Math.round(roadX(ky[k])) : meander(k));
 
   useLayoutEffect(() => {
     const el = root.current;
@@ -761,9 +803,15 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
     let raf = 0;
     const run = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setMap(measure(el, routeOf(road), termRouteOf(road), kukiri, tobi)));
+      raf = requestAnimationFrame(() => {
+        const m = measure(el, routeOf(road), termRouteOf(road), kukiri, tobi);
+        setMap(m);
+        const y = m?.ky;
+        if (y) setKy((p) => (p && p.length === y.length && p.every((v, i) => Math.abs(v - y[i]) <= 4) ? p : y));
+      });
     };
     run();
+    rerun.current = run;
     const ro = new ResizeObserver(run);
     ro.observe(b);
     // 進みぐあい(丸の class)が かわったら はかり直す。地図の 層は 見ない(じぶんの 変化で ループしない)
@@ -841,8 +889,16 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
           ))}
         </div>
       )}
+      {map && (
+        <svg className="mw-road" width={map.w} height={map.h} aria-hidden="true">
+          <path d={map.road.all} />
+          {map.road.lit.map((d, i) => (
+            <path key={i} className="lit" d={d} />
+          ))}
+        </svg>
+      )}
       <div ref={body} className="mw-body">
-        {children}
+        <SwayCtx.Provider value={sway}>{children}</SwayCtx.Provider>
       </div>
       {map && (
         // どうぶつ と めずらしい もの は 丸・ふだを よけて 置いて あるので、押せる ように みちの 上に 重ねる(押すと ぴょんと 動く だけ)
@@ -886,7 +942,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
                 </ul>
                 {/* 飛び級(Duolingo の「ここに 飛び級する?」、たか 12/19): いちばん 手前の グレーの エリアだけ。たしかめの 問題は tobikyu ページ */}
                 {o.tobi && o.head && (
-                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>もう わかる 人は、ためして ここへ</a>
+                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>{ruby("もう わかる 人{ひと}は、ためして ここへ")}</a>
                 )}
               </div>
             ) : null,
