@@ -30,12 +30,13 @@ function Dot({ text }: { text: string }) {
 
 /*
  * まとめ(たいせつ)は なかまが 言う(たか 12/16「まとめにも ひのぽん達が 出ると 飽きがこないし 伝わりやすい」)。
+ * 前おきの きまり文句(「ここ、おぼえて おこうっと!」など)は 出さない(たか 12/20「無駄な言葉が多い」)。顔と 1行だけ。
  * だれが 言うかは 文で 決める(サーバーと 画面で 同じに なる)。
  */
 const KEY_TALK = [
-  { who: "hinopon", face: "proud", lead: "ここが たいせつだぽん!" },
-  { who: "noppy", face: "happy", lead: "ここ、おぼえて おこうっと!" },
-  { who: "harasensei", face: "happy", lead: "ほうほう、ここが たいせつ。" },
+  { who: "hinopon", face: "proud" },
+  { who: "noppy", face: "happy" },
+  { who: "harasensei", face: "happy" },
 ] as const;
 function KeyTalk({ text }: { text: string }) {
   let h = 0;
@@ -44,10 +45,9 @@ function KeyTalk({ text }: { text: string }) {
   return (
     <div className="mn-key with-char mx-reveal">
       <div className="mn-key-who">
-        <Who name={k.who} face={k.face} size={48} />
-        <span><small>{bun(charName(k.who) ?? "")}</small>{k.lead}</span>
+        <Who name={k.who} face={k.face} size={44} />
+        <span><Dot text={text} /></span>
       </div>
-      <Dot text={text} />
     </div>
   );
 }
