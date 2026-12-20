@@ -300,3 +300,10 @@
  * ほかの ページの 頭(題+説明)と 同じ 上下 32px・48px は あきすぎ。みちの ページだけ 上下 16px に
  */
 .mx .mr .mx-hero .mx-wrap { padding-top: var(--mx-sp-4); padding-bottom: var(--mx-sp-4); }
+
+/* 地図の 上の 進みぐあい(おかね・じょうほう): トップの みちカードの .ob-prog と 同じ 形(細い バー+「とけた 数/ぜんぶ」)。箱で かこまない */
+.mx .mw.on .up-sum.prog { gap: 8px; margin: 12px 0 16px; padding: 0; background: none; box-shadow: none; font-size: 14px; font-feature-settings: "tnum"; }
+.mx .mw.on .up-sum.prog .up-bar { max-width: none; height: 8px; border-radius: 4px; background: #eceae4; }
+.mx .mw.on .up-sum.prog .up-bar i { border-radius: 4px; }
+/* 最初の こみちの 見出しは 上に はりつく 帯と 同じ 字なので 出さない(さんすうの 最初の 区切りと 同じ 決まり)。問いの 1行は のこす */
+.mx .mw.on .up-term:first-of-type > .up-band { display: none; }

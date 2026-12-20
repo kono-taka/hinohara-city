@@ -122,9 +122,10 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
       {/* 道の 呼び名を もくじにも 出す(子ども役レビュー「みちに もどるの みちが どこか わからない」) */}
       {name && <p className="up-name">{name}</p>}
       {/* きろくが ない ときは 出さない(はじめての 子には「0こ できた」を 見せない)。学年の ない みち(name=null)は 上の「とけた」の 数と 同じ ことに なるので 出さない(子ども役レビュー 12/19) */}
-      {started && name !== null && <p className="up-sum" aria-live="polite">
+      {/* 地図の 上(sway あり)は トップの みちカードと 同じ 形: 細い バー+「とけた 数/ぜんぶ」(たか 12/20「進捗は 進捗で べつの インジケータ」) */}
+      {started && name !== null && <p className={`up-sum${sway ? " prog" : ""}`} aria-live="polite" aria-label={sway ? `${all.length}この うち ${got}こ できた` : undefined}>
         <span className="up-bar" aria-hidden="true"><i style={{ width: `${all.length ? (got / all.length) * 100 : 0}%` }} /></span>
-        <span>{(grade ?? 0) >= 3 ? <Dekita got={got} all={all.length} grade={grade} /> : <><b>{got}</b>こ できた(ぜんぶで {all.length}こ)</>}</span>
+        <span>{sway ? <>{got}/{all.length}</> : (grade ?? 0) >= 3 ? <Dekita got={got} all={all.length} grade={grade} /> : <><b>{got}</b>こ できた(ぜんぶで {all.length}こ)</>}</span>
       </p>}
       {terms.map((t) => {
         const tGot = t.units.filter(done).length;
