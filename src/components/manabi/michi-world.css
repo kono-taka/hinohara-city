@@ -197,6 +197,9 @@
 @keyframes mw-par-near { from { translate: 0 -70px; } to { translate: 0 70px; } }
 @keyframes mw-par-s { from { translate: 0 -100px; } to { translate: 0 100px; } }
 
+/* 2つの 層(12/20 設計メモ): 手前 = 丸より 大きい 主役(120〜160px、±70px)、奥 = 中くらいの わき役(64〜90px、±150px、白い もやで すこし うすく) */
+.mx .mw.on .mw-deco.far { opacity: 0.78; }
+
 /* れんしゅうの 丸の ふだは 出さない(えんぴつで わかる。たか 12/20「『れんしゅう』の 吹き出しは 不要」) */
 .mx .mw.on .up-tag.mini.k-renshu { display: none; }
 /* 道: 1本の なめらかな 線を 先に 引き、丸は その 上に のる(たか 12/20)。丸どうしを つなぐ 線(UnitPath の up-curve・up-line)は 地図の 上では 出さない */

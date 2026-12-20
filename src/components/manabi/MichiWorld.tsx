@@ -4,8 +4,8 @@ import { plain, ruby } from "./bun";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import "./michi-world.css";
 import { CHIKEI, meander, roadX, type Zone } from "./michi-world-chikei";
-import { AREAS, routeOf, termRouteOf, type Area, type Item, type Sozai } from "./michi-world-sozai";
-import { FUSEN, GATES, STORIES, UGOKU, type Shirushi, type Ugoki } from "./michi-world-shikake";
+import { AREAS, commonItems, DOUGU, douguSrc, routeOf, termRouteOf, type Area, type Item, type Sozai } from "./michi-world-sozai";
+import { FUSEN, GATES, UGOKU, type Shirushi, type Ugoki } from "./michi-world-shikake";
 
 /*
  * みちの ワールドマップ(2026-12-19 たか「スーファミの ワールドマップを 現代風に」。設計メモ: https://claude.ai/artifact/KtEQBUTRaLmjva5PvQ84gK)
@@ -37,18 +37,11 @@ const ISL_ROWS = 18;
  */
 /** 小物の 大きさの 倍率(2026-12-19 たか「建物とか もっと 大きくても いい」) */
 const BIG = 1.4;
-const KITS: ["L" | "S", number, number, number][][] = [
-  [["L", 62, 0, 0], ["S", 38, -32, -12], ["S", 30, 28, 6]],
-  [["L", 58, 0, 0], ["S", 34, 34, -20]],
-  [["S", 44, 0, 0], ["S", 32, -28, 8]],
-  [["L", 56, 0, 0]],
-  [["S", 40, 0, 0], ["S", 30, 26, -8], ["S", 28, -24, 10]],
-  [["L", 54, 0, 0], ["L", 42, 32, -20]],
-  [["S", 46, 0, 0]],
-];
-/** 島の おわりの 大きな 木(ゴールの 目印)。どの エリアでも 同じ 目印に して、「ここで ひとくぎり」が わかる ように */
-const MARK: Sozai = ["11", 0.992, 0.96];
-const markSrc = "/manabi/map/diorama/11.webp";
+/** 1画面の 量(設計メモ 12/20): たて WIN px の 窓に WIN_MAX こ まで、まとまりは たて STEP px ごと。
+ * 小物は 丸(80px)より 大きく して、丸と ちがう 層の 物と 見せる(たか 12/20「デュオリンゴは ◯より 大きい ことで 差別化。小さいと 不具合っぽい」) */
+const WIN = 700;
+const WIN_MAX = 3;
+const STEP = 260;
 const srcOf = (area: string, id: string) => `/manabi/map/area/${area}/${id}.webp`;
 /** 0〜1 の きまった ばらつき(同じ 島は いつも 同じ 置き方) */
 const rnd = (i: number) => (((i + 1) * 2654435761) >>> 0) / 4294967296;
@@ -128,7 +121,8 @@ function waveLine(W: number, y: number, amp: number, seed: number, rev = false) 
 /** 川の 帯(y を 中心に はば 2*hw) */
 const riverPath = (W: number, y: number, hw: number, seed: number) => `M${waveLine(W, y - hw, 4, seed)} L${waveLine(W, y + hw, 4, seed + 1.3, true)}Z`;
 
-function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonly Area[], kukiri?: readonly Kukiri[], tobiOk = false): Map | null {
+function measure(root: HTMLElement, roadKey: string, route0: readonly Area[], termRoute?: readonly Area[], kukiri?: readonly Kukiri[], tobiOk = false): Map | null {
+  const dougu = DOUGU[roadKey] ?? [];
   const lis = [...root.querySelectorAll<HTMLLIElement>(".up-path > li")];
   // こみちの ある 道(おかね・じょうほう): こみち 1つ = 島 1つ = エリア 1つ。こみちの 見出しが エリアの 名前の かわり
   const terms = [...root.querySelectorAll<HTMLElement>(".up-term")];
@@ -226,7 +220,12 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
   // 区切りの 線: まえの 区切りの さいごの 丸と、この 区切りの はじめの 丸の あいだ(道は まえの 丸から まっすぐ 下りて いる 所)
   const bnd = groups.map((g, gi) => (gi === 0 ? 0 : byTerm ? headTop[gi] - 6 : obis[gi].h ? obis[gi].y + obis[gi].h / 2 : (() => { const pl = groups[gi - 1][groups[gi - 1].length - 1]; return pl.cy + (g[0].cy - pl.cy) * 0.45; })()));
   // 置いた 小物(島を またいで 見る。1画面に 同じ 物を 2つ 出さない。たか 12/19「1画面に 同じ ものが 何度も 出ると 変」)
-  const placedAll: { src: string; y: number }[] = [];
+  const placedAll: { src: string; y: number; big?: boolean }[] = [];
+  // まとまりの たての 間は 区切りを またいで 続ける(区切りごとに 数え直すと 短い 区切りで 間が つまる)
+  let nextY = 0;
+  // 道の 線の まん中(丸の 列の まん中)
+  const ol0 = rows[0].li.parentElement!;
+  const cx0 = rel(ol0.getBoundingClientRect()).l + ol0.clientWidth / 2;
   groups.forEach((g, gi) => {
     const first = g[0];
     const last = g[g.length - 1];
@@ -309,17 +308,12 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
       // 湖には 小物を 置かない。森は あとで 木を つめる。丘・岩の 上には のって よい
       if (z.kind === "lake") obs.push({ l, r, t: t0, b: t1 });
     }
-    const inside = (bx: Box) => bx.l > 14 && bx.r < W - 14 && bx.t > top + 12 && bx.b < bottom - 8;
+    // 小物を 置いて よい 高さ: 区切りの 帯と 帯の あいだ いっぱい(単元 1つ ぶんの 短い 区切りでも 置ける ように)
+    const dTop = gi > 0 && obis[gi].h ? obis[gi].y + obis[gi].h + SIGN_GAP - 12 : top;
+    const dBot = gi < groups.length - 1 && obis[gi + 1].h ? obis[gi + 1].y - SIGN_GAP + 8 : bottom;
+    const inside = (bx: Box) => bx.l > 14 && bx.r < W - 14 && bx.t > dTop + 12 && bx.b < dBot - 8;
     const free = (bx: Box, room = 0) => inside(bx) && !obs.some((o) => hit(o, { l: bx.l - room, r: bx.r + room, t: bx.t - room, b: bx.b + room }));
     const deco: Deco[] = [];
-    // 同じ 物は 1つの みちに 1回だけ(たか 12/20「ごちゃごちゃ。原則 1アイテム 1回まで、量を 減らして」)
-    const put = (z: Sozai | Item, src: string, x: number, y: number, w: number, pet?: Deco["pet"]) => {
-      if (placedAll.some((d) => d.src === src)) return false;
-      deco.push({ x, y, w, src, asp: z[1], foot: z[2], pet });
-      placedAll.push({ src, y });
-      obs.push(boxOf(z[1], x, y, w));
-      return true;
-    };
     if (gateAt && !placedAll.some((d) => d.src === srcOf(area.key, gateAt!.z[0]))) {
       deco.push({ x: gateAt.x, y: gateAt.y, w: gateAt.w, src: srcOf(area.key, gateAt.z[0]), asp: gateAt.z[1], foot: gateAt.z[2] });
       placedAll.push({ src: srcOf(area.key, gateAt.z[0]), y: gateAt.y });
@@ -327,20 +321,7 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     // エリアの はじめの 島に、エリアの 名前の 木の かんばん(島の 上の はし。丸・ふだから はなして、単元の 題に 見えない ように)
     // エリアの 名前は 区切りの 帯(Obi)に 書く(木の かんばんは やめた)
     const sign: Sign | undefined = undefined;
-    // 島の おわりに ゴールの 大きな 木(島の 下の ほうの あき地で、さいごの 丸に いちばん 近い 所)
-    if (gi < groups.length - 1) {
-      let best: [number, number, number, number] | null = null;
-      for (const w of [100, 88, 76]) {
-        for (let y = bottom - 14; y > bottom - 300; y -= 8)
-          for (let x = 14 + w / 2; x < W - 14 - w / 2; x += 8) {
-            if (!free(boxOf(MARK[1], x, y, w), 6)) continue;
-            const dd = Math.hypot(x - last.cx, (y - last.cy) * 1.4) - w;
-            if (!best || dd < best[0]) best = [dd, x, y, w];
-          }
-        if (best) break;
-      }
-      if (best) put(MARK, markSrc, best[1], best[2], best[3]);
-    }
+    // 島の おわりの 大きな 木(どの 道も 同じ 絵)は やめた(たか 12/20「道ごとに 被りが ない 内容に」)
     // 森に 木を つめる のは やめた(白地で 地形を 描かないので、かたまりが ごちゃごちゃ して 見える。たか 12/20)
     for (let j = 0; j < 2; j++) {
       const w = 120 + rnd2(10 + j) * 110;
@@ -353,76 +334,116 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     const cand: [number, number, number][] = [];
     for (let y = top + 40; y < bottom - 10; y += 14) for (let x = 20; x < W - 20; x += 14) cand.push([rnd(gi * 7919 + x * 31 + y) * 0.7 + (1 - Math.abs(x - W / 2) / (W / 2)) * 0.3, x, y]);
     cand.sort((p, q) => p[0] - q[0]);
-    // どうぶつ 2ひき と めずらしい もの(エリアの 2つめ・3つめの 島に 1つ)。いつも 同じ 島の 同じ 場所(くじに しない。2026-12-14 の きまり)
-    const pets: [Sozai, number, "rare" | "chara"][] = [0, 1].map((j) => [area.chara[(ia * 2 + j) % area.chara.length], 40 * BIG, "chara"]);
-    if (ia > 0) pets.unshift([area.rare[(ia - 1) % area.rare.length], 42 * BIG, "rare"]);
-    for (const [z, w, pet] of pets) {
-      const at = cand.find(([, x, y]) => free(boxOf(z[1], x, y, w), 12) && !placedAll.some((d) => d.src === srcOf(area.key, z[0])));
-      if (at) put(z, srcOf(area.key, z[0]), at[1], at[2], w, pet);
-    }
-    // 小さな 物語(エリアの はじめの 島に 1つ): なかまが そろって 入る 所に まとめて 置く
-    const story = ia === 0 ? STORIES[area.key] : undefined;
-    if (story) {
-      const parts = story.map(([id, dx, dy, w]) => [sozai(id), dx * BIG, dy * BIG, w * BIG] as const);
-      if (parts.every(([z]) => z))
-        for (const [, x0, y0] of cand) {
-          const flip = x0 < W / 2 ? 1 : -1;
-          const bxs = parts.map(([z, dx, dy, w]) => boxOf(z![1], x0 + dx * flip, y0 + dy, w * 0.8));
-          if (!bxs.every((bx) => free(bx, 10))) continue;
-          parts.forEach(([z, dx, dy, w]) => put(z!, srcOf(area.key, z![0]), x0 + dx * flip, y0 + dy, w));
-          break;
-        }
-    }
-    // まぎれこみ(ほかの エリアの 物)は やめた: 不具合に 見える(たか 12/19)
-    const nazo: (Pt & { r: number }) | undefined = undefined;
-    // 風船(はじめの はらっぱで にげて、どの エリアにも どこかに いる)
-    let fusen: Fusen | undefined;
-    if (ia === 0) {
-      const at = cand.find(([, x, y]) => Math.abs(x - W / 2) > W * 0.22 && free({ l: x - 18, r: x + 18, t: y - 70, b: y + 4 }, 8));
-      if (at) {
-        fusen = { x: at[1], y: at[2], tied: gi === 0 };
-        obs.push({ l: at[1] - 18, r: at[1] + 18, t: at[2] - 70, b: at[2] + 4 });
-      }
-    }
-    // まとまりを 置く。あき地を 残す(つめこむと 落ち着かない)。島の はしに 寄せて、道の まわりは あける
-    // 量は 前の 半分ほど(1画面に まとまり 2つ ほど)。飾りが 多いと 子どもの 目が 学ぶ 物から それる(Fisher ほか 2014)
-    const want = Math.round(((bottom - top) * W) / 60000);
-    const near = (it: Item) => placedAll.some((d) => d.src === srcOf(area.key, it[0]));
-    const pick = (size: "L" | "S", seed: number): Item | undefined => {
-      // 同じ 小物は みちに 1回だけ。その 大きさが 出つくしたら もう 一方の 大きさから、それでも なければ 置かない(数を へらす)
-      const same = area.items.filter((it) => it[3] === size);
-      const other = area.items.filter((it) => it[3] !== size);
-      for (const list of [same, other]) {
-        const s0 = Math.floor(rnd(seed) * list.length);
+    // 風船は やめた(どの 道にも 同じ 物が 出て、それ だけの 画面は 絵が 出て いない ように 見える。子ども役レビュー 12/20)
+    const fusen: Fusen | undefined = undefined;
+    // 置き方(設計メモ「みちの小物: 道ごとのアイテムと置き方」12/20。たか「各道・各エリアの 配置ルール、画面占有度を 設計してから 配置」「固まってる 所と 閑散と して いる 所が バラバラ」):
+    // ・まとまり(大1+小1〜2)を、たて STEP ごとに 道の 左右 交互に 置き、あいだは 何も 置かない(やすみ)。Frozenbyte「描きこむ 所と ほとんど 何も ない 所」
+    // ・WIN px の 窓に WIN_MAX こ まで(Fisher ほか 2014 飾りが 多いと 子どもの 目が それる)。主役は 丸の 1.5〜2倍、わき役も 丸ぐらい
+    // ・まとまりの 中は 間を とって 散らす(ポアソンディスク: 主役から 110px 以上)
+    // ・中身は 道の 道具(その 道だけ)→ 場所の 物 → 共通(木・草・石)を まぜる
+    const roadAt = (y: number) => cx0 + roadX(y);
+    // 丸の まん中だけ よける(はしが 少し かかるのは よい)
+    const nodes = g.flatMap((q) => [...q.li.querySelectorAll(".up-node, .up-bamen-card")].map((e) => pad(e.getBoundingClientRect(), -16)));
+    // ふきだしとは かぶって よいが、絵の 大半が ふきだしの 下に かくれると ごちゃついて 見えるので 4割まで
+    const tags = g.flatMap((q) => [...q.li.querySelectorAll(".up-tag")].map((e) => rel(e.getBoundingClientRect())));
+    const hidden = (bx: Box) => tags.reduce((a, t) => a + Math.max(0, Math.min(bx.r, t.r) - Math.max(bx.l, t.l)) * Math.max(0, Math.min(bx.b, t.b) - Math.max(bx.t, t.t)), 0) / ((bx.r - bx.l) * (bx.b - bx.t));
+    // y を ふくむ たて WIN の 窓(上よせ・まん中・下よせ)の うち、いちばん 多い 数
+    const cnt = (y: number) => Math.max(...[0, 0.5, 1].map((f) => placedAll.filter((d) => d.y >= y - WIN * f && d.y < y - WIN * f + WIN).length));
+    const used = (src: string, y: number, common: boolean) => {
+      const same = placedAll.filter((d) => d.src === src);
+      return common ? same.length >= 2 || same.some((d) => Math.abs(d.y - y) < 2000) : same.length > 0;
+    };
+    type Pick = { z: Item | Sozai; src: string; big: boolean; common: boolean };
+    const fromArea = (size: "L" | "S"): Pick[] => [
+      ...area.items.filter((it) => it[3] === size).map((z) => ({ z, src: srcOf(area.key, z[0]), big: size === "L", common: false })),
+      ...(size === "S" ? area.chara.map((z) => ({ z, src: srcOf(area.key, z[0]), big: false, common: false })) : []),
+    ];
+    const fromDougu: Pick[] = dougu.map((z) => ({ z, src: douguSrc(roadKey, z[0]), big: z[3] === "L", common: false }));
+    const fromCommon: Pick[] = commonItems.map(([ak, z]) => ({ z, src: srcOf(ak, z[0]), big: false, common: true }));
+    const choose = (want: "main" | "sub", seed: number, y: number, skip?: string[], first = false): Pick | undefined => {
+      // まとまりの 主役は 道の 道具か 場所の 大きい 物、わき役は 場所の 小さい 物・どうぶつ・共通
+      const lists =
+        want === "main"
+          ? first || rnd(seed) < 0.6 ? [fromDougu, fromArea("L"), fromArea("S")] : [fromArea("L"), fromDougu, fromArea("S")]
+          : rnd(seed) < 0.3 ? [fromCommon, fromArea("S"), fromDougu] : [fromArea("S"), fromDougu, fromCommon];
+      for (const list of lists) {
+        // 道の はじめは、その 道の いちばん わかりやすい 道具(シート 1 の 順)から 出す
+        const s0 = first && list === fromDougu ? 0 : Math.floor(rnd(seed * 7 + 3) * list.length);
         for (let t = 0; t < list.length; t++) {
-          const it = list[(s0 + t) % list.length];
-          if (!near(it)) return it;
+          const c = list[(s0 + t) % list.length];
+          if (!used(c.src, y, c.common) && !skip?.includes(c.src)) return c;
         }
       }
       return undefined;
     };
-    let placed = 0;
-    for (const [, x0, y0] of cand) {
-      if (placed >= want) break;
-      const kit = KITS[k % KITS.length];
-      // なかまは 島の 内がわへ ひろげる(外へ はみ出て 落ちない ように)
-      const flip = x0 < W / 2 ? 1 : -1;
-      // 大きさは 3つの 段で ばらす(たか 12/20「サイズを いろいろに」): 小さい 物 35%・ふつう 45%・大きい 物 20%。決まった 値(くじに しない)
-      const t = rnd(k * 3 + 1);
-      const sc = (t < 0.35 ? 0.5 + t * 0.4 : t < 0.8 ? 0.8 + (t - 0.35) * 0.6 : 1.3 + (t - 0.8) * 1.5) * BIG;
-      const c0 = pick(kit[0][0], k * 13 + gi);
-      const w0 = kit[0][1] * sc;
-      if (!c0 || !free(boxOf(c0[1], x0, y0, w0), 20)) continue;
-      put(c0, srcOf(area.key, c0[0]), x0, y0, w0);
-      kit.slice(1).forEach(([size, w, dx, dy], j) => {
-        const x = x0 + dx * flip * sc;
-        const y = y0 + dy * sc;
-        const c = pick(size, k * 13 + gi + j * 101 + 7);
-        if (c && free(boxOf(c[1], x, y, w * sc))) put(c, srcOf(area.key, c[0]), x, y, w * sc);
-      });
-      k++;
-      placed++;
+    const putP = (c: Pick, x: number, y: number, w: number) => {
+      deco.push({ x, y, w, src: c.src, asp: c.z[1], foot: c.z[2] });
+      placedAll.push({ src: c.src, y, big: c.big });
+      obs.push(boxOf(c.z[1], x, y, w));
+    };
+    let y = Math.max(dTop + 40, nextY || dTop + 150);
+    // 区切りが 短く、まとまりの 間が 区切りを とびこえて しまう ときは、前に 置いた 物から 十分 はなれて いれば この 区切りにも 置く
+    if (y > dBot - 60 && !placedAll.some((d) => d.y > dTop - STEP * 0.6)) y = dTop + 40;
+    for (let n = 0; y < dBot - 40; y += STEP - 40 + rnd2(41 + n) * 80, n++) {
+      const kk = k++;
+      if (cnt(y) >= WIN_MAX) continue;
+      const mw = 120 + rnd2(44 + n) * 40;
+      // 主役: 背の 高い 物は 高さ 190px まで(はばを へらす)。細く なりすぎる 物は べつの 物に する
+      let main: Pick | undefined;
+      let w0 = 0;
+      for (let t = 0; t < 4; t++) {
+        // 道の はじめの 2つの まとまりは かならず 道の 道具(開いて すぐ 教科が わかる ように)
+        const c = choose("main", kk * 13 + gi + t * 1009, y, main && [main.src], placedAll.filter((d) => d.src.includes("/map/michi/")).length < 2);
+        if (!c) break;
+        main = c;
+        // 短い 区切り(単元 1つ ぶん)は 入る 高さまで。丸より 小さく なる ときは 奥の 層(中くらい)に して 置く
+        w0 = Math.min(mw, 190 / c.z[1], (dBot - dTop - 40) / (c.z[1] * c.z[2]));
+        if (w0 >= 96) break;
+      }
+      if (!main) break;
+      if (w0 < 64) continue;
+      const mz = main;
+      // 左右は 交互(区切りを またいで 続く)。その がわに 置けなければ 反対がわ、少し 上下に ずらして さがす
+      const pref = kk % 2 ? -1 : 1;
+      let at: [number, number, number, number] | undefined;
+      for (const side of [pref, -pref])
+        for (const dy of [0, 70, -50, 140]) {
+          if (at) break;
+          // 絵の 上の はしが 区切りの 帯に かくれない 所まで 下げる(切れて 見えると 不具合っぽい)
+          const y0 = Math.max(y + dy, dTop + 24 + w0 * mz.z[1] * mz.z[2]);
+          if (y0 > dBot - 10 || cnt(y0) >= WIN_MAX) continue;
+          const rx = roadAt(y0);
+          const room = side < 0 ? rx - 60 - 14 : W - 14 - (rx + 60);
+          if (room < 70) continue;
+          // 主役の 中心は あき地の まん中あたり。画面の はしから はみ出さない(道には かかって よい)
+          const f = 0.4 + rnd2(43 + n) * 0.2;
+          const ax = side < 0 ? Math.max(18 + w0 * 0.42, 14 + room * f) : Math.min(W - 18 - w0 * 0.42, rx + 60 + room * f);
+          const bx = boxOf(mz.z[1], ax, y0, w0);
+          // 主役は 押せる 丸には かからない(かざりと 押せる 物の さかいめが わかる ように。子ども役レビュー 12/20)
+          if (free(bx, 2) && hidden(bx) <= 0.4 && !nodes.some((o) => hit(o, bx))) at = [ax, y0, side, rx];
+        }
+      if (!at) continue;
+      const [ax, y0, side, rx] = at;
+      putP(mz, ax, y0, w0);
+      // わき役 1こ(主役の となり、道から はなれる がわ)。窓の 上限を こえるなら 置かない
+      if (cnt(y) >= WIN_MAX) continue;
+      const c = choose("sub", kk * 17 + gi, y);
+      if (!c) continue;
+      // わき役は 奥の 層(中くらい 64〜90px、ゆっくり 動く・すこし うすい)。たか 12/20「層に よっては 大きいの だけで なくて いい。小さすぎると 不具合っぽい」
+      const sw = 64 + rnd2(50 + n) * 26;
+      for (let t = 0; t < 14; t++) {
+        const ang = rnd2(60 + n * 7 + t) * Math.PI * 2;
+        const rr = 100 + rnd2(70 + n * 5 + t) * 60;
+        const x = ax + Math.cos(ang) * rr;
+        const yy = y0 + Math.sin(ang) * rr * 0.7;
+        if (side < 0 ? x > rx - 50 : x < rx + 50) continue;
+        if (cnt(yy) >= WIN_MAX || !free(boxOf(c.z[1], x, yy, sw), 2) || nodes.some((o) => hit(o, boxOf(c.z[1], x, yy, sw))) || hidden(boxOf(c.z[1], x, yy, sw)) > 0.4) continue;
+        putP(c, x, yy, sw);
+        break;
+      }
     }
+    nextY = y;
+    const nazo: (Pt & { r: number }) | undefined = undefined;
     // かくれんぼ(かげから 顔を 出す どうぶつ)は やめた(たか 12/19「いらない」)
     // 押すと 意外な 動きを する 物
     for (const d of deco) {
@@ -740,7 +761,7 @@ function Section({ s, w, i }: { s: Sec; w: number; i: number }) {
           !d.pet &&
           !d.ugoki && (
             // eslint-disable-next-line @next/next/no-img-element -- 小さな 飾りを たくさん 置く。next/image の 包みは 位置計算の じゃま
-            <img key={j} className={`mw-deco ${d.w < 52 ? "far" : d.w > 96 ? "near" : ""}`} src={d.src} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
+            <img key={j} className={`mw-deco ${d.w < 100 ? "far" : "near"}`} src={d.src} data-y={Math.round(d.y)} alt="" loading="lazy" decoding="async" style={{ left: d.x - d.w / 2, top: Y(d.y) - d.w * d.asp * d.foot, width: d.w, height: d.w * d.asp }} />
           ),
       )}
       {s.fusen && <Balloon b={s.fusen} top={Y(s.fusen.y)} />}
@@ -788,7 +809,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
     const run = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const m = measure(el, routeOf(road), termRouteOf(road), kukiri, tobi);
+        const m = measure(el, road, routeOf(road), termRouteOf(road), kukiri, tobi);
         setMap(m);
         const y = m?.ky;
         if (y) setKy((p) => (p && p.length === y.length && p.every((v, i) => Math.abs(v - y[i]) <= 4) ? p : y));
