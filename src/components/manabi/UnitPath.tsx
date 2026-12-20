@@ -119,8 +119,8 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
     <div className="up">
       {/* 道の 呼び名を もくじにも 出す(子ども役レビュー「みちに もどるの みちが どこか わからない」) */}
       {name && <p className="up-name">{name}</p>}
-      {/* きろくが ない ときは 出さない(はじめての 子には「0こ できた」を 見せない) */}
-      {started && <p className="up-sum" aria-live="polite">
+      {/* きろくが ない ときは 出さない(はじめての 子には「0こ できた」を 見せない)。学年の ない みち(name=null)は 上の「とけた」の 数と 同じ ことに なるので 出さない(子ども役レビュー 12/19) */}
+      {started && name !== null && <p className="up-sum" aria-live="polite">
         <span className="up-bar" aria-hidden="true"><i style={{ width: `${all.length ? (got / all.length) * 100 : 0}%` }} /></span>
         <span>{(grade ?? 0) >= 3 ? <Dekita got={got} all={all.length} grade={grade} /> : <><b>{got}</b>こ できた(ぜんぶで {all.length}こ)</>}</span>
       </p>}
@@ -222,9 +222,9 @@ export default function UnitPath({ course, terms, grade, startAt, tobi, sway, na
                       <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
                         <span>{bun(u.title)}</span>
                       </Link>
-                    ) : tobi && u.koma ? (
-                      // 学年の ない みち: こまの 丸にも 小さな ふだ(★・本・えんぴつだけでは「同じのを 3回?」と 迷う。子ども役レビュー 12/19)
-                      <Link href={nHref(x)} className={`up-tag mini ${side}`} tabIndex={-1} aria-hidden="true">
+                    ) : u.koma ? (
+                      // こまの 丸にも 小さな ふだ(★・本・えんぴつだけでは「同じのを 3回?」と 迷う。子ども役レビュー 12/19)
+                      <Link href={nHref(x)} className={`up-tag mini k-${u.koma[x.ki!].kind} ${side}`} tabIndex={-1} aria-hidden="true">
                         <span>{bun(u.koma[x.ki!].label)}</span>
                       </Link>
                     ) : null}
