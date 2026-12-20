@@ -20,7 +20,7 @@
 .mx .zk-stamp { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 14px; background: var(--mx-good); color: #fff; font-size: 14px; font-weight: 900; line-height: 1.4; }
 .mx .zk-stamp rt, :root .mx .zk-stamp ruby.mx-rb::before { color: #fff; }
 /* ひらいた カード */
-.mx .zk-back { position: fixed; inset: 0; z-index: 50; background: rgba(30, 34, 70, 0.55); display: grid; place-items: center; padding: 12px; overflow-y: auto; }
+.mx .zk-back { position: fixed; inset: 0; z-index: var(--mx-z-overlay); background: rgba(30, 34, 70, 0.55); display: grid; place-items: center; padding: 12px; overflow-y: auto; }
 .mx .zk-dlg { width: min(600px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto; background: var(--mx-surface); border-radius: var(--mx-r-m); box-shadow: var(--mx-sh-3); }
 .mx .zk-body { padding: var(--mx-sp-4) var(--mx-sp-5) var(--mx-sp-5); }
 .mx .zk-body h2 { margin: 0 0 var(--mx-sp-2); font-size: 26px; overflow-wrap: anywhere; }

@@ -5,7 +5,6 @@ import { AdultBlock, AdultMore, AdultZone } from "@/components/manabi/AdultZone"
 import { Illust } from "@/components/manabi/Illust";
 import { bun } from "@/components/manabi/bun";
 import { EIGO } from "@/lib/manabi/eigo";
-import { gk } from "@/lib/manabi/gakunen-ji";
 import { EigoAdult } from "./adult";
 import "./eigo.css";
 
@@ -51,9 +50,7 @@ export default function EigoTop() {
         </ol>
         <p className="mn-cap">{bun("3年生{ねんせい}からの えいごの きょうかも あるよ。")}</p>
         <nav className="eg-kyouka" aria-label="えいごの きょうか">
-          {[3, 4, 5, 6].map((g) => (
-            <Link key={g} href={`/manabi/gaikoku${g}`} className="mx-btn ghost sm"><span>{bun(gk(`${g}ねんせい`, g))}</span></Link>
-          ))}
+          <Link href="/manabi/michi/eigo" className="mx-btn ghost sm"><span>{bun("英語{えいご}の みち")}</span></Link>
         </nav>
 
         <AdultZone>

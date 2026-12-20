@@ -2,6 +2,8 @@ import { toiOf } from "@/lib/manabi/toi";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { parentOf } from "@/lib/manabi/sitemap";
+import { siteCtx } from "@/lib/manabi/sitemap-data";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -272,6 +274,9 @@ export default async function UnitPage({ params }: { params: Params }) {
   ) });
   const komas = usesKoma(c.slug, u) ? komaOf(u, { wake: !!wake }) : undefined;
   const unitPath = `/manabi/${c.slug}/${u.slug}`;
+  // 単元の おわりの「もどる」は、ヘッダーの × と 同じ 1つ上(サイトマップの 正本 sitemap.ts)
+  const upTo = parentOf(unitPath, siteCtx()) ?? { href: `/manabi/${c.slug}`, label: c.subjectKana };
+  const toc = upTo.href;
   const unitLabel = `${name} ${c.extra ? "" : `${u.no}. `}${plain(u.title)}`;
   if (u.nazo) stages.push({ id: "kotae", label: "こたえ", node: <Nazo nazo={u.nazo} id={`${c.slug}/${u.slug}`} mode="kotae" /> });
   stages.push({ id: "owari", label: "ゴール", end: true, node: (
@@ -281,7 +286,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           path={komas ? `${unitPath}?k=${komas.length}` : unitPath}
           label={unitLabel}
           hasPractice={u.practice.length > 0}
-          toc={`/manabi/${c.slug}`}
+          toc={toc}
           prev={prev ? { href: `/manabi/${c.slug}/${prev.slug}`, title: <>{!c.extra && `${prev.no}. `}{bun(toiOf(prev))}</> } : undefined}
           up={c.extra ? undefined : { href: `/manabi/nen/${c.grade}`, title: bun(gk(`${c.grade}ねんせいの きょうかへ`, c.grade)) }}
           trouble={trouble}
@@ -315,7 +320,7 @@ export default async function UnitPage({ params }: { params: Params }) {
   const byId = new Map(stages.map((x) => [x.id, x]));
   const komaStages = komas?.map((km, ki) => {
     const list = km.stages.flatMap((sid) => (sid === "steps" && km.steps ? [stepsStage(km.steps[0], km.steps[1], ki === 0 ? "steps" : `steps-${ki + 1}`)] : byId.has(sid) ? [byId.get(sid)!] : []));
-    if (ki < komas.length - 1) list.push({ id: `koma-${ki + 1}`, label: "できた", end: true, node: <KomaEnd id={`${c.slug}/${u.slug}`} k={ki} n={komas.length} path={`${unitPath}?k=${ki + 1}`} label={unitLabel} toc={`/manabi/${c.slug}`} title={bun(toiOf(u))} next={komaLabel(komas[ki + 1], u)} grade={level} /> });
+    if (ki < komas.length - 1) list.push({ id: `koma-${ki + 1}`, label: "できた", end: true, node: <KomaEnd id={`${c.slug}/${u.slug}`} k={ki} n={komas.length} path={`${unitPath}?k=${ki + 1}`} label={unitLabel} toc={toc} title={bun(toiOf(u))} next={komaLabel(komas[ki + 1], u)} grade={level} /> });
     return list;
   });
 
@@ -328,8 +333,8 @@ export default async function UnitPage({ params }: { params: Params }) {
             unitLd(c, u),
             breadcrumbLd([
               { name: "まなびのはらっぱ", path: "/manabi" },
-              ...(c.extra ? [] : [{ name: `小学${c.grade}年`, path: `/manabi/nen/${c.grade}` }]),
-              { name: courseLabel(c), path: `/manabi/${c.slug}` },
+              // サイトマップの 1つ上(みち)を そのまま
+              { name: c.extra ? courseLabel(c) : `${plain(upTo.label)}(小学1〜6年)`, path: upTo.href },
               { name: plainText(u.title) },
             ]),
           ),
@@ -341,8 +346,7 @@ export default async function UnitPage({ params }: { params: Params }) {
         <div className="mx-wrap">
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
-            {!c.extra && <><Link href={`/manabi/nen/${c.grade}`}>{bun(gk(`${c.grade}ねんせい`, c.grade))}</Link><span>›</span></>}
-            <Link href={`/manabi/${c.slug}`}>{bun(c.extra ? c.subjectKana : gk(c.subjectKana, c.grade))}</Link><span>›</span>
+            <Link href={upTo.href}>{bun(upTo.label)}</Link><span>›</span>
             <span>{c.extra ? u.title : u.no}</span>
           </nav>
           {michi ? (

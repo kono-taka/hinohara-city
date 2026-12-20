@@ -27,17 +27,19 @@ export const dynamicParams = false;
 const shortName = (t: string) => t.replace(/^[A-Za-z][^\u3040-\u30ff\u4e00-\u9fff]*?[.?!]\s+/, "").replace(/\s*(「[^」]*」|\([^)]*\))$/, "").trim() || t;
 
 function kukiriOf(cs: ReturnType<typeof roadCourses>) {
-  const out: { k: string; n: number; names: string[] }[] = [];
+  const out: { k: string; n: number; names: string[]; nen?: number; nenHead: boolean }[] = [];
   for (const c of cs)
     for (const u of c.units) {
       const k = `${c.slug}-${u.term ?? 0}`;
       const last = out[out.length - 1];
+      // 学年の 範囲(12/20 たかカード「学年の切れ目に小さな印」)。まとめた 教科(seikatsu1・jitsugi3)も 末の 数字が 学年
+      const nen = Number(/(\d)$/.exec(c.slug)?.[1]) || undefined;
       if (last?.k === k) {
         last.n++;
         last.names.push(shortName(titleYomi(u.title)));
-      } else out.push({ k, n: 1, names: [shortName(titleYomi(u.title))] });
+      } else out.push({ k, n: 1, names: [shortName(titleYomi(u.title))], nen, nenHead: !!nen && last?.nen !== nen });
     }
-  return out.map(({ n, names }) => ({ n, names }));
+  return out.map(({ n, names, nen, nenHead }) => ({ n, names, nen, nenHead }));
 }
 
 export function generateStaticParams() {

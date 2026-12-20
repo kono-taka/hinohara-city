@@ -5,6 +5,7 @@ import { Zen_Maru_Gothic } from "next/font/google";
 import { Illust } from "@/components/manabi/Illust";
 import RubyTap from "@/components/manabi/RubyTap";
 import HeaderNav from "@/components/manabi/HeaderNav";
+import { siteCtx } from "@/lib/manabi/sitemap-data";
 import OtoRoot from "@/components/manabi/Oto";
 import KirokuSync from "@/components/manabi/KirokuSync";
 import { courses } from "@/lib/manabi/courses";
@@ -59,7 +60,7 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
               <small>だれでも学べるWeb教科書</small>
             </span>
           </Link>
-          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} bamen={Object.fromEntries(BAMEN.map((b) => [b.slug, b.grade]))} areas={menuAreas} />
+          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} bamen={Object.fromEntries(BAMEN.map((b) => [b.slug, b.grade]))} areas={menuAreas} site={siteCtx()} />
         </div>
       </header>
       {children}

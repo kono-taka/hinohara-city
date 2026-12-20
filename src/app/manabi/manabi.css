@@ -61,6 +61,13 @@
   --mx-sh-2: 0 1px 2px rgba(30, 34, 70, 0.06), 0 10px 30px rgba(30, 34, 70, 0.09);
   --mx-sh-3: 0 2px 4px rgba(30, 34, 70, 0.06), 0 24px 48px rgba(30, 34, 70, 0.14);
   --mx-wrap: 1080px;
+  /* 重なりの 段(設計書 6.2)。ページの 上で 重なる ものは この 4つの 段だけ。check:sitemap で 点検 */
+  --mx-z-ground: 0;   /* 地面・飾り(押せない) */
+  --mx-z-content: 1;  /* 中身: 道・丸・ふきだし・かんばん・カード・題 */
+  --mx-z-sticky: 20;  /* はりつく 帯(ヘッダーの 下の 1本、下の 「つぎへ」) */
+  --mx-z-header: 21;  /* ヘッダー(はりつく 段の いちばん 上) */
+  --mx-z-scrim: 39;   /* かぶせる 面の 下の うす暗さ */
+  --mx-z-overlay: 40; /* かぶせる 面: メニュー・下から 出る 面 */
   --mx-header-h: 66px; /* 上に はりつく ヘッダーの 高さ(はりつく 部品は この 下に おく) */
 
   /* うごき */
@@ -216,7 +223,7 @@
 /* ============================================================
    3. 外枠
    ============================================================ */
-.mx-header { position: sticky; top: 0; z-index: 30; background: rgba(250, 248, 244, 0.78); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-bottom: 1px solid rgba(30, 34, 70, 0.06); }
+.mx-header { position: sticky; top: 0; z-index: var(--mx-z-header); background: rgba(250, 248, 244, 0.78); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-bottom: 1px solid rgba(30, 34, 70, 0.06); }
 .mx-header .mx-wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: var(--mx-sp-3); }
 .mx-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 1.15; letter-spacing: 0.02em; }
 .mx-logo small { display: block; font-size: 11px; font-weight: 700; color: var(--mx-ink-2); letter-spacing: 0.06em; }
@@ -272,7 +279,7 @@ a.mx-card:hover .mx-wiggle { animation: mx-wiggle var(--mx-dur-4) var(--mx-ease-
    5. ヒーロー
    ============================================================ */
 .mx-hero { position: relative; overflow: hidden; background: var(--mx-subj); color: #fff; border-radius: 0 0 var(--mx-r-xl) var(--mx-r-xl); }
-.mx-hero .mx-wrap { position: relative; z-index: 1; padding-top: var(--mx-sp-6); padding-bottom: var(--mx-sp-7); }
+.mx-hero .mx-wrap { position: relative; z-index: var(--mx-z-content); padding-top: var(--mx-sp-6); padding-bottom: var(--mx-sp-7); }
 .mx-hero h1 { font-size: var(--mx-fs-h1); line-height: var(--mx-lh-tight); }
 .mx-hero p { font-size: 17px; max-width: 600px; margin-top: var(--mx-sp-3); opacity: 0.94; }
 .mx-hero-shape { position: absolute; border-radius: 50%; animation: mx-blob-in var(--mx-dur-5) var(--mx-ease-spring) both; }
@@ -621,8 +628,8 @@ body:has(.mx) > button[aria-label="ページの先頭へ戻る"] { display: none
 .mx-chars-grid { grid-template-columns: repeat(3, 1fr); }
 .mx-char-card { position: relative; overflow: hidden; text-align: center; padding-top: 44px; }
 .mx-char-card .pic { display: inline-block; filter: drop-shadow(0 10px 12px rgba(30,34,70,0.12)); }
-.mx-char-card .kanji { position: absolute; right: 14px; top: 6px; font-size: 64px; font-weight: 900; color: var(--mx-sunken); line-height: 1; z-index: 0; }
-.mx-char-card .pic, .mx-char-card h3, .mx-char-card .mx-chip, .mx-char-card p { position: relative; z-index: 1; }
+.mx-char-card .kanji { position: absolute; right: 14px; top: 6px; font-size: 64px; font-weight: 900; color: var(--mx-sunken); line-height: 1; z-index: var(--mx-z-ground); }
+.mx-char-card .pic, .mx-char-card h3, .mx-char-card .mx-chip, .mx-char-card p { position: relative; z-index: var(--mx-z-content); }
 .mx-char-card h3 { font-size: 24px; margin: 10px 0 6px; }
 .mx-char-card p { font-size: 15px; color: var(--mx-ink-2); margin: 10px 0 0; text-align: left; }
 .mn-guide { margin-top: 0; }

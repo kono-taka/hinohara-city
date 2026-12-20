@@ -1,4 +1,3 @@
-import { IMA } from "@/lib/manabi/ima";
 import { bun } from "@/components/manabi/bun";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -6,7 +5,8 @@ import { ldJson, manabiMeta, siteLd } from "@/lib/manabi/seo";
 import { Illust, type IllustName } from "@/components/manabi/Illust";
 import GradePicker from "@/components/manabi/GradePicker";
 import NextNazo from "@/components/manabi/NextNazo";
-import { ROADS, findRoad, roadPath } from "@/lib/manabi/michi-road";
+import { findRoad } from "@/lib/manabi/michi-road";
+import { MichiList, MonoList } from "@/components/manabi/MichiCards";
 import { roadNazoList, roadStarts } from "@/lib/manabi/michi-nazo-list";
 import "@/components/manabi/nazo.css";
 import "@/components/manabi/ooui.css";
@@ -35,7 +35,6 @@ export const metadata: Metadata = manabiMeta({
   path: "/manabi",
 });
 
-/** いまを 生きる 力(じょうほう・おかね・えいご・どうとく)。12/18 たか「『現代を生きる力』みたいなまとめ方」。どうとくも 学年で 分けない(/manabi/doutoku) */
 
 
 const stage: { name: IllustName; left: string; top: string; size?: string }[] = [
@@ -58,18 +57,6 @@ const an = { h: ["いつでも ひらけた、", "まなびの はらっぱ。"]
 const lead = ["小学校{しょうがっこう}で 習{なら}う ことを、", "自分{じぶん}の ペースで 学{まな}ぼう。"];
 
 
-/** トップに 出す みちの 名前(全学年の 入口なので 漢字+ふりがな) */
-const ROAD_NAME: Record<string, string> = {
-  sansu: "算数{さんすう}の みち",
-  kokugo: "国語{こくご}の みち",
-  seikatsu: "生活{せいかつ}の みち",
-  rika: "理科{りか}の みち",
-  shakai: "社会{しゃかい}の みち",
-  eigo: "英語{えいご}の みち",
-  katei: "家庭{かてい}の みち",
-  jitsugi: "音楽{おんがく}・図工{ずこう}・体育{たいいく}の みち",
-};
-
 /** なかまの 絵(PC は いちばん 上の 右、スマホは「なかまを しょうかい」の 上) */
 function Stage({ className }: { className: string }) {
   return (
@@ -89,16 +76,6 @@ function Stage({ className }: { className: string }) {
 export default function ManabiHome() {
   const road = findRoad("sansu")!;
   const nazoList = roadNazoList(road);
-  /** みちの 写真(はじめ・まん中・おわりの ほうから 1まいずつ) */
-  const peek = (list: { photo?: string }[]) => [0.12, 0.45, 0.85].map((p) => list[Math.floor(list.length * p)]?.photo).filter((x): x is string => !!x);
-  /** 教科の みち(どうとくは「いまを 生きる 力」から 入る。同じ ものへの 入口は 1つ) */
-  const MICHI = ROADS.filter((r) => r.key !== "doutoku").map((r) => ({ href: roadPath(r), name: ROAD_NAME[r.key] ?? r.name, th: r.key === "sansu" ? peek(nazoList) : peek(roadNazoList(r)) }));
-  /** はらっぱに ある もの(名前は ものの 名前。全学年の 入口なので 漢字+ふりがな) */
-  const MONO: { href: string; name: string; th: string[] }[] = [
-    { href: "/manabi/kanji", name: "漢字{かんじ}", th: ["山", "川", "日"] },
-    { href: "/manabi/zukan", name: "草花{くさばな}と 虫{むし}", th: ["hotokenoza", "minminzemi", "nazuna"].map((x) => `/manabi/zukan/zukan-${x}.webp`) },
-    { href: "/manabi/chizucho", name: "日本{にほん}の 地図{ちず}", th: [1, 13, 47].map((x) => `/manabi/photo/chizucho-${x}.webp`) },
-  ];
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(siteLd()) }} />
@@ -123,50 +100,13 @@ export default function ManabiHome() {
       </section>
 
       <div className="mx-wrap">
-        {/* 教科の みち。学年を えらばなくても、どの 教科からでも 入れる(12/19 全部の 教科が 学年またぎの みちに なった) */}
-        <h2 className="mx-sec-title mx-reveal">{bun("教科{きょうか}の みち")}</h2>
-        <ul className="ob-mono">
-          {MICHI.map((m) => (
-            <li key={m.href} className="mx-reveal">
-              <Link href={m.href}>
-                <span className="th" aria-hidden="true">
-                  {m.th.map((t) => (t.startsWith("/") ? <Image key={t} src={t} alt="" width={160} height={160} sizes="(max-width: 720px) 14vw, 80px" quality={75} /> : <span key={t}>{t}</span>))}
-                </span>
-                <b>{bun(m.name)}</b>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {/* みち(教科・いまを 生きる 力)。入口は ここと メニューの 2か所だけ。ならびは サイトマップの 正本(sitemap.ts) */}
+        <h2 className="mx-sec-title mx-reveal">{bun("学{まな}びの みち")}</h2>
+        <MichiList avoid={[0, 0.45, 0.85].map((p) => nazoList[Math.floor(nazoList.length * p)]?.photo).filter((x): x is string => !!x)} />
 
         {/* はらっぱに ある もの。やる こと(べんきょう・ドリル)で なく、もの(字・生きもの・地図)を ならべる */}
         <h2 className="mx-sec-title mx-reveal">{bun("はらっぱに ある もの")}</h2>
-        <ul className="ob-mono">
-          {MONO.map((m) => (
-            <li key={m.href} className="mx-reveal">
-              <Link href={m.href}>
-                <span className="th" aria-hidden="true">
-                  {m.th.map((t) => (t.startsWith("/") ? <Image key={t} src={t} alt="" width={160} height={160} sizes="(max-width: 720px) 14vw, 80px" quality={75} /> : <span key={t}>{t}</span>))}
-                </span>
-                <b>{bun(m.name)}</b>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="mx-sec-title mx-reveal">{bun("いまを 生{い}きる 力{ちから}")}</h2>
-        <p className="mx-sec-lead mx-reveal">{bun("情報{じょうほう}・お金{かね}・言葉{ことば}・心{こころ}。学年{がくねん}で 分{わ}けずに、くらしの 中{なか}で すぐ 使{つか}える 学{まな}びだよ。")}</p>
-        <div className="mx-grid subjects">
-          {IMA.map((x, i) => (
-            <Link key={x.key} href={x.href} className={`mx-card mx-subject std mx-s-${x.key} mx-reveal`} style={{ ["--i" as string]: i }}>
-              <Illust name={`s-${x.key}` as IllustName} size={56} />
-              <span>
-                <h3>{bun(x.title)}</h3>
-                <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--mx-ink-2)" }}>{bun(x.sub)}</p>
-              </span>
-              <span className="arrow" aria-hidden="true">→</span>
-            </Link>
-          ))}
-        </div>
+        <MonoList />
 
         {/* 学年は 入口の 手続きで なく、さがす ときの しぼりこみ */}
         <h2 className="mx-sec-title mx-reveal">{bun("学年{がくねん}で さがす")}</h2>

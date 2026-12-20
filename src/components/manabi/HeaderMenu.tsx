@@ -7,15 +7,14 @@ import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/manabi/progress";
 import { gk } from "@/lib/manabi/gakunen-ji";
 import { Illust, type IllustName } from "./Illust";
-import KagiPic from "./KagiPic";
 import { bun } from "./bun";
-import { IMA } from "@/lib/manabi/ima";
+import { MICHI_GROUPS, MONO } from "@/lib/manabi/sitemap";
 import { otoOn, setOto } from "@/lib/manabi/oto";
 
 /*
  * ヘッダーの「メニュー」(ハンバーガー。≡ だけで 字は 書かない。たか 12/16「子どもの 方が リテラシー 高い」)。どの ページからでも、同じ 場所で ひらける。
  * 2026-12 たか「なかまカードは いいけど、どこから 見るのか わかりづらい。メニューに 入れたら」。
- * 中みは「いまの 学年で いける ところ」を 上に、学年を かえる・おうちのかたへ を 下に。
+ * 中みは トップと 同じ ならび(学びの みち・はらっぱに ある もの)。学年は さがす ときの しぼりこみで 下に(12/19 サイトマップ)。
  * カード(単元を ゴールすると 1まい)は あつめた 数を 出して、つづけたく なるように する。
  * <dialog> の showModal で ひらく(Esc・フォーカスは ブラウザまかせ)。ヘッダーの nav の きまりが かからないように、
  * dialog は .mx の すぐ 下に 出す(portal)。
@@ -23,6 +22,7 @@ import { otoOn, setOto } from "@/lib/manabi/oto";
 export type MenuArea = { key: string; total: number; ids: string[] };
 
 const GRADES = [1, 2, 3, 4, 5, 6] as const;
+const MONO_ICON: Record<string, IllustName> = { kanji: "notebook", kotoba: "book", zukan: "flower", chizucho: "map" };
 
 const noop = () => () => {};
 /** dialog を 出す 先(.mx)。サーバーと さいしょの 描画では まだ ない */
@@ -97,8 +97,6 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
         ? "たんげんを 1つ ゴールすると もらえるよ"
         : `カードを ${got}まい もらったよ`;
 
-  const nenHref = `/manabi/nen/${g}`;
-  const kanjiHref = g === 1 ? "/manabi/kanji" : `/manabi/kanji/${g}`;
 
   return (
     <>
@@ -134,29 +132,28 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
             </Link>
           )}
 
-          <h2 className="mx-menu-h">{k(`${g}ねんせい`)}</h2>
-          <ul className="mx-menu-list">
-            <Item href={nenHref} here={path === nenHref} icon={<Illust name="book" size={36} />} title={k(`${g}ねんせいの ページ`)} sub={k("こくご・さんすう など")} />
-            <Item href="/manabi/michi/sansu" here={path === "/manabi/michi/sansu"} icon={<Illust name="s-sansu" size={36} />} title={k("さんすうの みち")} />
-            <Item href={`/manabi/card/${g}`} here={path === `/manabi/card/${g}`} icon={<Illust name="hinopon" size={36} />} title="カード" sub={cardSub && bun(cardSub)} />
-            {g >= 3 && <Item href="/manabi/chizucho" here={path === "/manabi/chizucho"} icon={<Illust name="map" size={36} />} title={bun("地図帳{ちずちょう}")} sub={bun("日本{にほん}の 都道府県{とどうふけん}を しらべよう")} />}
-            <Item href="/manabi/zukan" here={path === "/manabi/zukan"} icon={<Illust name="flower" size={36} />} title="くさばなと むしの ずかん" sub="みつけた くさばなや むしを あつめよう" />
-            {g === 1 && <Item href="/manabi/moji" here={path === "/manabi/moji"} icon={<Illust name="book" size={36} />} title="ひらがなの ことば" sub="ことばを よむ ゲーム" />}
-            <Item href={`/manabi/drill/${g}`} here={path === `/manabi/drill/${g}`} icon={<Illust name="pencil" size={36} />} title="ドリル" sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
-            <Item href={kanjiHref} here={path === kanjiHref} icon={<Illust name="notebook" size={36} />} title={k(`${g}ねんせいの かんじ`)} sub={k("かきじゅんと よみかた")} />
-            <Item href="/manabi/kiroku" here={path === "/manabi/kiroku"} icon={<KagiPic i={52} size={36} />} title="きろくの かぎ" sub="タブレットや スマホを かえても つづきから" />
-          </ul>
+          {/* ならびは トップと 同じ(サイトマップの 正本 sitemap.ts。12/19 たか「どうせんが ばらばら」) */}
+          {MICHI_GROUPS.map((gr) => (
+            <div key={gr.key}>
+              <h2 className="mx-menu-h">{bun(gr.name)}</h2>
+              <ul className="mx-menu-list">
+                {gr.items.map((x) => (
+                  <Item key={x.key} href={x.href} here={path === x.href || path.startsWith(`${x.href}/`)} icon={<Illust name={`s-${x.subj}` as IllustName} size={36} />} title={bun(x.name)} sub={bun(x.span)} />
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {/* 12/18 たか「お金・社会、情報、英語で話そう、道徳は『現代を生きる力』みたいなまとめ方でも」 */}
-          <h2 className="mx-menu-h">{bun("いまを 生{い}きる 力{ちから}")}</h2>
+          <h2 className="mx-menu-h">{bun("はらっぱに ある もの")}</h2>
           <ul className="mx-menu-list">
-            {/* 学年で 分けない まなびなので、漢字に よみがなを つけて 出す(12/18 たか「全学年対応なので、漢字つかってこう」) */}
-            {IMA.map((x) => (
-              <Item key={x.href} href={x.href} here={path.startsWith(x.href)} icon={<Illust name={`s-${x.key}` as IllustName} size={36} />} title={bun(x.title)} sub={bun(x.sub)} />
+            {MONO.map((x) => (
+              <Item key={x.key} href={x.href} here={path === x.href || path.startsWith(`${x.href}/`)} icon={<Illust name={MONO_ICON[x.key] ?? "book"} size={36} />} title={bun(x.name)} sub={bun(x.sub)} />
             ))}
+            <Item href={`/manabi/card/${g}`} here={path.startsWith("/manabi/card/")} icon={<Illust name="hinopon" size={36} />} title={k(`${g}ねんせいの カード`)} sub={cardSub && bun(cardSub)} />
+            <Item href={`/manabi/drill/${g}`} here={path.startsWith("/manabi/drill/")} icon={<Illust name="pencil" size={36} />} title={k(`${g}ねんせいの ドリル`)} sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
           </ul>
 
-          <h2 className="mx-menu-h">ほかの がくねんを みる</h2>
+          <h2 className="mx-menu-h">{bun("学年{がくねん}で さがす")}</h2>
           <ul className="mx-menu-grades">
             {GRADES.map((x) => (
               <li key={x}>
@@ -174,7 +171,8 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
           </button>
 
           <ul className="mx-menu-sub">
-            <li><Link href="/manabi">いちばん さいしょの ページ</Link></li>
+            <li><Link href="/manabi">ホーム</Link></li>
+            <li><Link href="/manabi/kiroku">きろくの かぎ</Link></li>
             <li><Link href="/manabi/about">{bun("おうちのかた・先生{せんせい}へ")}</Link></li>
           </ul>
         </div>
