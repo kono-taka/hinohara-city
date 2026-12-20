@@ -221,3 +221,27 @@
 :root .mx .mw.on .up-tag.mini .mx-bun { white-space: normal; }
 .mx .mw-ar-nen { margin: 16px 4px 6px; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .mw-sheet li:first-child .mw-ar-nen { margin-top: 4px; }
+
+/* 上下の うすい もや(たか 12/20「道の 画面 上下に 微妙な スモッグを かけて、奥行きと 先が 気になる 感じ、いまに フォーカス」)。
+ * 画面に はりつく 高さ 0 の 箱から、白い グラデーションと 少しの ぼかしを 上下に のばす。押す じゃまは しない。
+ * 上は 帯(.mw-bar)の すぐ下。地図の いちばん 上(タブ・数)に かからない ように、少し スクロール してから 出る */
+.mx .mw-smog { position: sticky; height: 0; z-index: 6; pointer-events: none; }
+.mx .mw-smog::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); }
+.mx .mw-smog.top { top: 128px; opacity: 0; }
+.mx .mw-smog.top::before { top: 0; height: 110px; background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55) 40%, rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.mx .mw-smog.bottom { bottom: 0; }
+.mx .mw-smog.bottom::before { bottom: 0; height: 150px; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0.9)); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+@supports (animation-timeline: scroll()) {
+  .mx .mw-smog.top { animation: mw-smog-in linear both; animation-timeline: scroll(root); animation-range: 0 320px; }
+}
+@keyframes mw-smog-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* いまの 丸と「はじめる」に、ときどき 光が すっと 通る(Duolingo の いまの 丸。たか 12/20 の 画面録画)。目を いまに あつめる */
+.mx .mw.on .up-u.goal .up-node::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 50%; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%) no-repeat; background-size: 300% 100%; background-position: 120% 0; }
+.mx .mw.on .up-u.goal .up-go { position: relative; overflow: hidden; }
+.mx .mw.on .up-u.goal .up-go::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%) no-repeat; background-size: 300% 100%; background-position: 120% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mx .mw.on .up-u.goal .up-node::after { animation: mw-shine 3.6s ease-in-out 0.8s infinite; }
+  .mx .mw.on .up-u.goal .up-go::after { animation: mw-shine 3.6s ease-in-out 1.1s infinite; }
+}
+@keyframes mw-shine { 0% { background-position: 120% 0; } 30%, 100% { background-position: -20% 0; } }

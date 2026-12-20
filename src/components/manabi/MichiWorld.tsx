@@ -862,6 +862,8 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
   return (
     <div ref={root} className={`mw${map ? " on" : ""}`}>
       {map && map.obis.length > 1 && <Course obis={map.obis} root={root} />}
+      {/* 上下の うすい もや: 画面の まん中(いま 見て いる 所)に 目が いき、上と 下は 奥へ つづいて 見える(たか 12/20「道の 画面 上下に 微妙な スモッグ」。Apple の scroll edge effect の soft と 同じ 考え) */}
+      {map && <div className="mw-smog top" aria-hidden="true" />}
       {map && (
         <div className="mw-bg" aria-hidden="true">
           <svg className="mw-defs" width="0" height="0">
@@ -949,6 +951,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
           )}
         </div>
       )}
+      {map && <div className="mw-smog bottom" aria-hidden="true" />}
       {np && (
         // eslint-disable-next-line @next/next/no-img-element -- 位置を 動かす ので ふつうの img
         <img className={`mw-noppy${walk ? " from" : ""}`} src="/manabi/nakama/noppy-e.webp" alt="" aria-hidden="true" style={{ left: np.x - 24, top: np.y + 30 }} />
