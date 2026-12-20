@@ -56,10 +56,10 @@ export function MichiList({ grade, kara }: { grade?: number; /** みちの key �
   );
 }
 
-/** ものの 顔: 絵 1まい か、字 1つ(漢字・ひらがなは 字そのものが もの) */
+/** ものの 顔: 絵 1まい か、字 1つ。漢字・ひらがなも ほかの カードと 同じ 静物写真に そろえた(たか 12/20「この二つの画像もつくってね」、字は 写さない) */
 const MONO_FACE: Record<string, string> = {
-  kanji: "山",
-  kotoba: "あ",
+  kanji: "/manabi/photo/kyouka-kanji.webp",
+  kotoba: "/manabi/photo/kyouka-kotoba.webp",
   zukan: "/manabi/zukan/zukan-hotokenoza.webp",
   chizucho: "/manabi/photo/chizucho-13.webp",
 };
