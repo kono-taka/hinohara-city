@@ -70,12 +70,12 @@ type Pt = { x: number; y: number };
  * エリアの かんばん(docs/manabi-chizu.md): その エリアで 学ぶ 単元の 名前だけを 書く(たか 12/19「何を 学習するかを 書いて、デザインの 説明は いらない」)。
  * 高さは 行の 数で きまる(1行 30px、上下 16px)。何にも 重ならない よう、前後の 丸・ふだから SIGN_GAP あける。
  */
-type Obi = { n: number; names: readonly string[]; /** こみちの 題(ふりがな つき) */ html?: string; /** エリアの 頭の 単元(course/unit)。飛び級の 先 */ head?: string; tobi: boolean; y: number; h: number; done: number; all: number; here: boolean; mada: boolean; term: boolean };
+type Obi = { n: number; names: readonly string[]; /** 学年(学校の 何年生 相当か) */ nen?: number; /** ここから 学年が かわる(帯に「3年生」を 出す) */ nenHead?: boolean; /** こみちの 題(ふりがな つき) */ html?: string; /** エリアの 頭の 単元(course/unit)。飛び級の 先 */ head?: string; tobi: boolean; y: number; h: number; done: number; all: number; here: boolean; mada: boolean; term: boolean };
 /** 帯の ぶん あける すき間(前の 丸の 線を のばす ので 道は つながった まま) */
 type Pad = { el: HTMLElement; k: "paddingBottom" | "marginTop"; px: number };
 type Map = { w: number; h: number; secs: Sec[]; noppy?: Pt; goalAt: number; obis: Obi[]; pads: Pad[] };
 /** エリアの 区切り: 単元の 数と 名前(みちの 順) */
-export type Kukiri = { n: number; names: string[] };
+export type Kukiri = { n: number; names: string[]; /** 学年(学校の 何年生 相当か) */ nen?: number; /** この まとまりから 学年が かわる */ nenHead?: boolean };
 const SIGN_PAD = 16;
 const SIGN_LINE = 30;
 const SIGN_TOBI = 56;
@@ -164,11 +164,13 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
     const us = g.filter(isUnit);
     const kIdx = kukiri && !byTerm ? (() => { let a = 0; const at = units.indexOf(us[0]); for (let q = 0; q < kukiri.length; q++) { if (a === at) return q; a += kukiri[q].n; } return -1; })() : -1;
     const names = kIdx >= 0 ? kukiri![kIdx].names : [];
+    const nen = kIdx >= 0 ? kukiri![kIdx].nen : undefined;
+    const nenHead = kIdx >= 0 && !!kukiri![kIdx].nenHead;
     const h2 = byTerm ? g[0].li.closest(".up-term")?.querySelector<HTMLElement>(".up-band h2") : undefined;
     const hm = /^\/manabi\/([^/?#]+)\/([^/?#]+)/.exec(us[0]?.li.querySelector<HTMLAnchorElement>("a.up-node")?.getAttribute("href") ?? "");
     const mada = hereG >= 0 && gi > hereG;
     const tobi = tobiOk && !byTerm && gi === hereG + 1 && hereG >= 0 && !!hm;
-    const h = byTerm || !names.length ? 0 : SIGN_PAD * 2 + (mada ? 2 : 1) * SIGN_LINE + (tobi ? SIGN_TOBI : 0);
+    const h = byTerm || !names.length ? 0 : SIGN_PAD * 2 + ((mada ? 2 : 1) + (nenHead ? 1 : 0)) * SIGN_LINE + (tobi ? SIGN_TOBI : 0);
     let y = 0;
     if (byTerm) y = rel(g[0].li.closest<HTMLElement>(".up-term")!.getBoundingClientRect()).t;
     else if (h) {
@@ -190,7 +192,7 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
         y = prevBottom + (nextTop - prevBottom - h) / 2;
       }
     }
-    obis.push({ n: gi + 1, names, html: h2?.innerHTML, head: hm ? `${hm[1]}/${hm[2]}` : undefined, tobi, y, h, done: us.filter((r) => r.li.classList.contains("done")).length, all: us.length, here: gi === hereG, mada, term: byTerm });
+    obis.push({ n: gi + 1, names, nen, nenHead, html: h2?.innerHTML, head: hm ? `${hm[1]}/${hm[2]}` : undefined, tobi, y, h, done: us.filter((r) => r.li.classList.contains("done")).length, all: us.length, here: gi === hereG, mada, term: byTerm });
   });
   const allBoxes: Box[] = [...root.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card, .up-sum, .up-note, .up-all, .up-tabs, .up-term > .up-band, .up-term > .up-lead")].map((e) => {
     const q = rel(e.getBoundingClientRect());
@@ -872,6 +874,11 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
             o.h > 0 ? (
               <div key={o.n} className={`mw-obi${o.mada ? " mada" : ""}`} style={{ top: o.y, height: o.h }}>
                 <ul>
+                  {o.nenHead && o.nen && (
+                    <li className="nen">
+                      <span>{nenOf(o.nen)}</span>
+                    </li>
+                  )}
                   {o.mada && <li className="mada-t">ここからは まだ さきの ところ</li>}
                   <li>
                     <span>{nameOf(o, 16)}</span>
@@ -893,6 +900,9 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
     </div>
   );
 }
+
+/** 学年の しるし(学校の 何年生 相当か)。地図の 帯・上の 題・もくじで 同じ 形 */
+const nenOf = (g: number) => ruby(`${g}年{ねん}生{せい}`);
 
 /** エリアの 名前: こみちの 題か、単元の 名前を「・」で つないだ もの(まとまり だと わかる ように) */
 const nameOf = (o: Obi, max: number) => {
@@ -947,8 +957,9 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
     <>
       <div className="mw-bar">
         <span className="t">
+          {o.nen && <em className="nen">{nenOf(o.nen)}</em>}
           {o.mada && <em>まだ さき</em>}
-          {nameOf(o, o.mada ? 8 : 12)}
+          {nameOf(o, (o.mada ? 8 : 12) - (o.nen ? 4 : 0))}
         </span>
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4.5C7.5 3.3 5 3 2.5 3.4v10.4C5 13.4 7.5 13.7 9 15c1.5-1.3 4-1.6 6.5-1.2V3.4C13 3 10.5 3.3 9 4.5zM9 4.5V15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
@@ -967,6 +978,7 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
             <ol>
               {obis.map((q) => (
                 <li key={q.n}>
+                  {q.nenHead && q.nen && <h3 className="mw-ar-nen">{nenOf(q.nen)}</h3>}
                   <button type="button" className={`mw-ar${q.here ? " here" : ""}${q.mada ? " mada" : ""}`} onClick={() => go(q)}>
                     <span className="t">
                       <span className="tags">

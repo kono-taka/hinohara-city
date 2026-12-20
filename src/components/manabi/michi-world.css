@@ -111,6 +111,9 @@
 .mx .mw-obi li { height: 30px; text-align: center; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; }
 .mx .mw-obi li > span { display: block; box-sizing: border-box; height: 30px; padding-top: 6px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mx .mw-obi li * { white-space: nowrap; }
+/* 学年の しるし(学校の 何年生 相当か、12/20 たか)。学年が かわる 帯だけ、名前の 上に 小さく。押せない ので 枠も 色も なし */
+.mx .mw-obi li.nen { display: flex; justify-content: center; font-size: 14px; color: var(--mx-ink-2); }
+.mx .mw-obi li.nen > span { display: inline-block; height: 30px; padding-top: 10px; line-height: 18px; box-sizing: border-box; }
 .mx .mw-obi li.mada-t { padding-top: 8px; box-sizing: border-box; font-size: 14px; color: #4a4a4a; }
 .mx .mw-obi li.hoka { padding-top: 10px; box-sizing: border-box; font-size: 13px; font-weight: 400; color: var(--mx-ink-2); }
 .mx .mw-obi.mada { background: rgba(244, 244, 242, 0.82); color: #6b6b6b; }
@@ -120,6 +123,7 @@
 .mx .mw-bar { position: sticky; top: 72px; z-index: var(--mx-z-sticky, 29); height: 56px; margin: 4px 0 0; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 16px; background: var(--mx-subj); color: #fff; box-shadow: 0 4px 0 var(--mx-subj-deep, rgba(0, 0, 0, 0.18)); transition: background-color 200ms ease; }
 .mx .mw-bar::before { content: ""; position: absolute; left: -8px; right: -8px; bottom: 100%; height: 9px; background: #fff; }
 .mx .mw-bar .t em { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #555; font-size: 12px; font-style: normal; font-weight: 700; vertical-align: 2px; }
+.mx .mw-bar .t em.nen { background: none; color: #fff; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); font-size: 14px; vertical-align: 0; }
 .mx .mw-bar .t { flex: 1; min-width: 0; padding-top: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; }
 .mx .mw-bar button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border: 0; border-left: 2px solid rgba(255, 255, 255, 0.35); border-radius: 0 12px 12px 0; background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .mx .mw-bar { transition: none; } }
@@ -150,3 +154,5 @@
 .mx .mw.on .mw-pet { opacity: 0.85; }
 .mx .mw.on .up-node { filter: drop-shadow(0 10px 10px rgba(30, 50, 40, 0.28)); }
 .mx .mw.on .up-tag { box-shadow: 0 8px 16px -8px rgba(30, 50, 70, 0.35); }
+.mx .mw-ar-nen { margin: 16px 4px 6px; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
+.mx .mw-sheet li:first-child .mw-ar-nen { margin-top: 4px; }
