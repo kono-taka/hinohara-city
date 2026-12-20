@@ -1083,6 +1083,7 @@ export const AREAS: readonly Area[] = [
  * さんすう = 身近な 所と ふしぎな 所を 交互に した ぼうけん、しゃかい = 日本の 時代の 順から 世界へ、りか = 自然から 遠い 世界へ、
  * こくご = 物語の 世界、おかね = 市場・港・世界の 取り引き、じょうほう = 今の まちから 未来・電子の 世界へ。まだ 素材が ない エリアは とばす
  */
+// 道ごとに はじめの 場所を ちがえる(12/20 たか「道ごとに 出てくる フェルトアイテムって、違うよね?」。開いて すぐの 画面で 教科が わかる ように)
 export const ROUTES: Record<string, readonly string[]> = {
   sansu: [
     "harappa",
@@ -1103,8 +1104,8 @@ export const ROUTES: Record<string, readonly string[]> = {
     "uchu",
   ],
   shakai: [
-    "harappa",
     "tanbo",
+    "harappa",
     "mukashi",
     "edo",
     "machi",
@@ -1116,8 +1117,8 @@ export const ROUTES: Record<string, readonly string[]> = {
     "yukiyama",
   ],
   rika: [
-    "harappa",
     "mori",
+    "harappa",
     "tanbo",
     "mizuumi",
     "yama",
@@ -1129,9 +1130,9 @@ export const ROUTES: Record<string, readonly string[]> = {
     "uchu",
   ],
   kokugo: [
+    "oshiro",
     "harappa",
     "mori",
-    "oshiro",
     "doukutsu",
     "machi",
     "mizuumi",
@@ -1140,8 +1141,8 @@ export const ROUTES: Record<string, readonly string[]> = {
     "hoshi",
   ],
   okane: [
-    "harappa",
     "ichiba",
+    "harappa",
     "machi",
     "minato",
     "edo",
@@ -1149,16 +1150,16 @@ export const ROUTES: Record<string, readonly string[]> = {
     "oshiro",
     "mirai",
   ],
-  joho: ["harappa", "machi", "mirai", "denshi", "hoshi", "uchu"],
+  joho: ["mirai", "harappa", "machi", "denshi", "hoshi", "uchu"],
   // せいかつ=みのまわり、どうとく=くらしと せかい、えいご=みなとから せかいへ、かてい=くらしの むかしと いま
-  seikatsu: ["harappa", "mori", "tanbo", "mizuumi", "machi", "yama"],
-  doutoku: ["harappa", "machi", "mukashi", "mori", "sekai", "hoshi"],
-  eigo: ["machi", "minato", "sekai", "oshiro", "jungle", "uchu"],
-  katei: ["machi", "ichiba", "edo", "mukashi", "mirai"],
+  seikatsu: ["mizuumi", "harappa", "mori", "tanbo", "machi", "yama"],
+  doutoku: ["machi", "harappa", "mukashi", "mori", "sekai", "hoshi"],
+  eigo: ["minato", "machi", "sekai", "oshiro", "jungle", "uchu"],
+  katei: ["mukashi", "machi", "ichiba", "edo", "mirai"],
   // おんがく・ずこう・たいいく(みちの 分け方は 謎解きの スレッド PR 230)
-  ongaku: ["harappa", "mori", "oshiro", "sekai", "hoshi"],
-  zuko: ["harappa", "iseki", "doukutsu", "mirai", "denshi", "uchu"],
-  taiiku: ["harappa", "yama", "yukiyama", "mizuumi", "umisoko", "jungle"],
+  ongaku: ["sekai", "harappa", "mori", "oshiro", "hoshi"],
+  zuko: ["iseki", "harappa", "doukutsu", "mirai", "denshi", "uchu"],
+  taiiku: ["yama", "harappa", "yukiyama", "mizuumi", "umisoko", "jungle"],
 };
 // こみちの ある 道(おかね・じょうほう)は、こみち 1つ = エリア 1つ。こみちの 中身に 合う 場所を えらぶ(12/19 たか「情報と お金も 道を リッチに」)
 export const TERM_ROUTES: Record<string, readonly string[]> = {

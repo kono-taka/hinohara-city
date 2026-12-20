@@ -174,7 +174,8 @@ function measure(root: HTMLElement, route0: readonly Area[], termRoute?: readonl
   // エリアの かんばんと、その ぶんの すき間(丸・ふだの 実際の はこで はかる)
   const obis: Obi[] = [];
   const pads: Pad[] = [];
-  const boxes = (r: Row) => [...r.li.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card")].map((e) => rel(e.getBoundingClientRect()));
+  // 見えない物(地図では 出さない ふだ・いまの カード)は 箱が 0 で ページの 上の はしを さし、すき間が ふくらみ つづける ので のぞく
+  const boxes = (r: Row) => [...r.li.querySelectorAll(".up-node, .up-tag, .up-card, .up-bamen-card")].map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0 && b.height > 0).map(rel);
   const units = rows.filter(isUnit);
   const hereG = groups.findIndex((g) => g.some((r) => r.goal));
   groups.forEach((g, gi) => {

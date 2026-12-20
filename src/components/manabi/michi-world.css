@@ -264,3 +264,7 @@
 /* もくじで いま 見て いる まとまり: 字の しるしの かわりに うすい 色(たか 12/20「こんな 説明 いらない」) */
 .mx .mw-ar[aria-current="location"] { background: var(--mx-subj-soft, #eef3ff); }
 .mx .mw-ar.mada b { color: var(--mx-ink-3, #8b909c); }
+/* 地図の 上では、いまの 丸の 下の カードを はじめから 出さない。丸を 押すと 出る 面(NazoSheet)1つに まとめる
+ * (たか 12/20「アクションする前から 吹き出しが 出てるのは 邪魔。押した ときの カードとの 住み分けも わからない」。Duolingo も 押してから 出る)。
+ * いまの 丸は 大きさ・まわりの 輪・光・のっぴーで わかる */
+:root .mx .mw.on .up-u.goal > .up-card { display: none; }
