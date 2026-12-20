@@ -418,6 +418,9 @@
 .mx .jh-x { margin: 0; font-size: 16px; line-height: 1.7; }
 .mx .jh-who { margin: 0; font-size: 14px; color: var(--mx-ink-2); }
 .mx .jh-body { margin: 6px 0 0; padding: 10px 12px; background: var(--mx-sunken); border-radius: var(--mx-r-s, 8px); font-size: 16px; line-height: 1.8; }
+.mx .jh-kiri { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 12px; border: 1.5px solid var(--mx-line); border-radius: var(--mx-r-m); background: #f7f7fb; }
+.mx .jh-kiri-c { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; }
+.mx .jh-kiri.all .jh-kiri-c.in { outline: 3px dashed var(--mx-subj-deep); outline-offset: -2px; }
 .mx .jh-msg { display: grid; gap: 6px; padding: 12px; border: 1.5px solid var(--mx-line); border-radius: var(--mx-r-m); background: #f7f7fb; }
 .mx .jh-from { margin: 0 0 4px; font-size: 14px; font-weight: 900; color: var(--mx-ink-2); }
 .mx .jh-line { font: inherit; font-size: 17px; line-height: 1.7; text-align: left; padding: 8px 12px; min-height: 44px; border: 2px solid transparent; border-radius: 12px; background: #fff; cursor: var(--mx-cur-pointer, pointer); color: var(--mx-ink); }

@@ -212,7 +212,9 @@ export type PlayW =
    */
   | { k: "kensaku"; words: string[]; pages: KPage[]; notes?: Record<string, string>; start?: string[] }
   /** あやしい ところ さがし: とどいた メッセージの 文を タッチ。mark が ある 文は あやしい(mark が その わけ) */
-  | { k: "ayashii"; from: string; lines: { text: string; mark?: string }[] }
+  | { k: "ayashii"; from: string; lines: { text: string; mark?: string }[]; /** さがす ものの 名前(ふつうは「あやしいところ」) */ noun?: string; /** ぜんぶ 見つけた ときの ひとこと */ done?: string }
+  /** 切りとられた 写真: items の うち from〜to-1 だけを 見せる。「まわりも 見る」で ぜんぶ。cut/full は その ときの ぽこ先生の ひとこと */
+  | { k: "kiritori"; items: IllustName[]; from: number; to: number; cut: string; full: string }
   /** 文字だけの ことば: 送る 人の 顔を かえても、受け取る 人に 見えるのは text だけ。more で 言葉を 足せる */
   | { k: "kimochi"; text: string; more?: string }
   /** 消しても のこる: 送る → 画面の 写真 → 広がる → 自分の 画面から 消す */
