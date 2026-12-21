@@ -57,6 +57,11 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "kurumisensei", face: "normal", text: "まず、写真を入れて、残したい範囲に枠を動かします。つぎに、右下の角を引っぱって大きさを合わせ、「この範囲で切り抜く」を押します。人に見せる写真は、ほかの人の顔が写っていないかも確かめましょう。" },
     { who: "hinopon", face: "happy", text: "横向きの写真も、これで直せるぽん!" },
   ],
+  scan: [
+    { who: "hinopon", face: "think", text: "自治会のA3のカラーのお知らせ、うちのスキャナーには入らないぽん。" },
+    { who: "kurumisensei", face: "normal", text: "まず、紙を明るい場所に広げて、写真いっぱいに写るように撮ります。つぎに、写真をここに入れて、白い丸が紙の四すみに合っているかを確かめます。最後に「スキャンのように整える」を押して保存します。" },
+    { who: "hinopon", face: "happy", text: "影も消えて、色もそのままだぽん!" },
+  ],
   "shashin-pdf": [
     { who: "hinopon", face: "think", text: "「PDFで添付」って書いてあるけど、スキャナーがないぽん。" },
     { who: "kurumisensei", face: "normal", text: "まず、書類を明るい場所で真上から撮ります。つぎに、写真をここに入れて、ページの順番をそろえます。最後に「PDFにまとめる」を押して保存すれば、そのまま添付できます。" },

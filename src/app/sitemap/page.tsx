@@ -207,6 +207,7 @@ const SITEMAP: Section[] = [
           { href: "/commons/keishiki",      label: "├ 写真の形式を変える" },
           { href: "/commons/haikei",        label: "├ 写真の背景を消す" },
           { href: "/commons/kirinuki",      label: "├ 写真を切り抜く・回す" },
+          { href: "/commons/scan",          label: "├ 書類の写真をスキャンのように整える" },
           { href: "/commons/shashin-pdf",   label: "├ 写真をPDFにまとめる" },
           { href: "/commons/pdf",           label: "├ PDFをまとめる・分ける" },
           { href: "/commons/qr",            label: "├ QRコードをつくる" },
