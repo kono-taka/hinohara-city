@@ -16,6 +16,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // public/ の写真・音源(約480MB)は CDN からそのまま配るので、サーバーの関数には入れない。
+  // ビルドのときに「ファイルがあるか」を調べる所(src/lib/public-file.ts など)があると、
+  // public/ が丸ごと関数に入り、Vercel の関数の大きさの上限(250MB)をこえて公開が止まる(2026-12-21)。
+  // 点検: npm run check:trace(ビルドのあとに自動)
+  outputFileTracingExcludes: {
+    "/*": ["public/**/*"],
+  },
   images: {
     // 写真の教材は 90 で出す(75 だと ぼやける。たか 12/14)
     qualities: [75, 90],

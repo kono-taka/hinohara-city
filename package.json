@@ -21,7 +21,9 @@
     "check:chizu": "node scripts/check-chizu.mjs",
     "kodomo": "node scripts/kodomo.mjs",
     "gazou": "jiti scripts/gazou.mjs",
-    "check:sitemap": "node scripts/check-sitemap.mjs"
+    "check:sitemap": "node scripts/check-sitemap.mjs",
+    "postbuild": "node scripts/check-trace.mjs",
+    "check:trace": "node scripts/check-trace.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
