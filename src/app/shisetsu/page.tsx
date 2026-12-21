@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { publicFileExists } from "@/lib/public-file";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Sidebar from "@/components/Sidebar";
@@ -122,7 +123,7 @@ export default function ShisetsuPage() {
             {facilities.map((f, i) => (
               <div key={i} className="facility-item">
                 <div className="facility-photo" style={{ position: "relative", overflow: "hidden", flexShrink: 0 }}>
-                  {"photo" in f ? (
+                  {"photo" in f && publicFileExists((f as { photo: string }).photo) ? (
                     <Image
                       src={(f as { photo: string }).photo}
                       alt={(f as { alt: string }).alt}
