@@ -151,6 +151,26 @@ export const SRC = src({
     by: "文部科学省",
     title: "小学校学習指導要領(平成29年告示) 第1章 総則 第2の2(1)(情報活用能力を学習の基盤となる資質・能力とする)",
   },
+  kumar2017: {
+    by: "Kumar ほか(CSCW 2017)",
+    title: "\"No Telling Passcodes Out Because They're Private\": Understanding Children's Mental Models of Privacy and Security Online",
+    url: "https://pearl.umd.edu/wp-content/uploads/2019/01/Kumar_etal-2017-CSCW.pdf",
+  },
+  biaShare: {
+    by: "Google",
+    title: "Be Internet Awesome カリキュラム「Share with Care」(2021)",
+    url: "https://storage.googleapis.com/gweb-interland.appspot.com/en-us/hub/pdfs/2021/BIA_Curriculum_Smart_ShareWithCare_June-2021.pdf",
+  },
+  tokyoSmartphone: {
+    by: "東京都",
+    title: "令和6年度 家庭における青少年のスマートフォン等の利用等に関する調査",
+    url: "https://www.metro.tokyo.lg.jp/information/press/2025/04/2025043010",
+  },
+  shegLateral: {
+    by: "スタンフォード大学教育大学院(Wineburg・McGrew)",
+    title: "専門家はネットの情報をどう確かめるか(横に読む lateral reading)",
+    url: "https://ed.stanford.edu/news/stanford-scholars-observe-experts-see-how-they-evaluate-credibility-information-online",
+  },
   soumuTrouble: {
     by: "総務省",
     title: "インターネットトラブル事例集(2025年版)",

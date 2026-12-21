@@ -89,7 +89,7 @@ export function KensakuPlay({ words, pages, notes, start }: { words: string[]; p
 }
 
 /* ---------- あやしい ところ さがし: メッセージの 文を タッチすると、あやしい わけが 出る ---------- */
-export function AyashiiPlay({ from, lines }: { from: string; lines: { text: string; mark?: string }[] }) {
+export function AyashiiPlay({ from, lines, noun = "あやしいところ", done }: { from: string; lines: { text: string; mark?: string }[]; noun?: string; done?: string }) {
   const [hit, setHit] = useState<number[]>([]);
   const [miss, setMiss] = useState<number | null>(null);
   const marks = lines.filter((l) => l.mark).length;
@@ -105,15 +105,15 @@ export function AyashiiPlay({ from, lines }: { from: string; lines: { text: stri
   };
   const last = hit.length ? lines[hit[hit.length - 1]].mark! : "";
   const say = hit.length === marks
-    ? `あやしいところを${marks}つ全部{ぜんぶ}見{み}つけた! ${last}`
+    ? done ?? `${noun}を${marks}つ全部{ぜんぶ}見{み}つけた! ${last}`
     : miss !== null
       ? "そこは、ふつうの文{ぶん}だね。ほかをさがそう。"
       : hit.length
         ? `${last}(${hit.length}/${marks})`
-        : `あやしいところが${marks}つある。文{ぶん}をタッチしてさがそう。`;
+        : `${noun}が${marks}つある。文{ぶん}をタッチしてさがそう。`;
   return (
     <div className="pl jh">
-      <div className="jh-msg" aria-label="とどいた メッセージ">
+      <div className="jh-msg" aria-label={from}>
         <p className="jh-from">{bun(from)}</p>
         {lines.map((l, i) => (
           <button key={i} type="button" className={`jh-line${hit.includes(i) ? " hit" : ""}${miss === i ? " miss" : ""}`} aria-pressed={hit.includes(i)} onClick={() => tap(i)}>{bun(l.text)}</button>
@@ -240,6 +240,24 @@ export function KakinPlay({ price, max }: { price: number; max: number }) {
       <button type="button" className="pl-btn wide" disabled={n >= max} onClick={() => setN(n + 1)}>{bun(n < max ? `ガチャを ひく(${price}円{えん})` : "おしまい")}</button>
       {n > 0 && <button type="button" className="pl-btn ghost" onClick={() => setN(0)}>はじめから</button>}
       <Line who="pokosensei">{say}</Line>
+    </div>
+  );
+}
+
+/* ---------- 切りとられた 写真: 一部{いちぶ}だけ 見せると、意味{いみ}が かわる。「まわりも 見る」で ぜんぶ ---------- */
+export function KiritoriPlay({ items, from, to, cut, full }: { items: IllustName[]; from: number; to: number; cut: string; full: string }) {
+  const [all, setAll] = useState(false);
+  return (
+    <div className="pl jh">
+      <div className={`jh-kiri${all ? " all" : ""}`} aria-label={all ? "写真の ぜんぶ" : "切りとられた 写真"}>
+        {items.map((it, i) => {
+          const inside = i >= from && i < to;
+          if (!all && !inside) return null;
+          return <span key={i} className={`jh-kiri-c${inside ? " in" : ""}`}><Illust name={it} size={40} /></span>;
+        })}
+      </div>
+      <button type="button" className="pl-btn wide" aria-pressed={all} onClick={() => { oto("ok"); setAll(!all); }}>{bun(all ? "切{き}りとった所{ところ}だけにもどす" : "まわりも見{み}る")}</button>
+      <Line who="pokosensei">{all ? full : cut}</Line>
     </div>
   );
 }

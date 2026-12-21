@@ -50,6 +50,8 @@ const nextConfig: NextConfig = {
       // まなび: 学年の 教科の もくじは 学年またぎの みちに なった(2026-12-19 サイトマップ)。もくじの URL は みちの その学年の ところへ
       ...COURSE_REDIRECTS.map(({ course, to }) => ({ source: `/manabi/${course}`, destination: to, permanent: false })),
       { source: "/manabi/doutoku", destination: "/manabi/michi/doutoku", permanent: false },
+      // まなび じょうほう: やり方(検索の 言葉の 選び方)の 単元と、コミュニケーションの 単元を 外した(2026-12-20 たか)。前の URL は じょうほうの みちへ
+      ...["kensaku-kotoba", "kotoba-wo-kaeru", "moji-dake"].map((u) => ({ source: `/manabi/joho/${u}`, destination: "/manabi/joho", permanent: false })),
       // まなび: 単元の 少ない 教科を まとめた(2026-12-18、matome.ts)。元の 教科の URL は まとめた 先へ(名前を かえた 単元は 先に)
       ...Object.entries(MATOME_RENAME).map(([id, to]) => ({ source: `/manabi/${id}`, destination: `/manabi/${matomeCourse(id.split("/")[0])}/${to}`, permanent: true })),
       ...MATOME.flatMap((m) =>
