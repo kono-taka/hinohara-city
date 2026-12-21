@@ -11,6 +11,8 @@ export type Mode = "clean" | "original" | "gray";
 
 /** 紙の大きさ（mm、縦向き） */
 export const PAPERS = [
+  { key: "a1", label: "A1", w: 594, h: 841 },
+  { key: "a2", label: "A2", w: 420, h: 594 },
   { key: "a3", label: "A3", w: 297, h: 420 },
   { key: "a4", label: "A4", w: 210, h: 297 },
   { key: "b4", label: "B4", w: 257, h: 364 },
