@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar";
 import PageInfo from "@/components/PageInfo";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Image from "next/image";
+import { publicFileExists } from "@/lib/public-file";
 import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
@@ -176,9 +177,10 @@ export default function GaiyouPage() {
                 タブノキ<span style={{ fontWeight: "normal", fontSize: 13, color: "#666" }}>（椨の木）</span>
               </h3>
               <div style={{ display: "flex", gap: 20, flexWrap: "wrap", alignItems: "flex-start" }}>
+                {publicFileExists("/images/symbols/symbol-tree.png") && (
                 <div style={{ flexShrink: 0, width: 200, height: 180, background: "#f4f8f6", border: "1px solid #c8ddd5", borderRadius: 4, overflow: "hidden", position: "relative" }}>
                   <Image src="/images/symbols/symbol-tree.png" alt="市の木 タブノキ" fill style={{ objectFit: "cover" }} sizes="200px" />
-                </div>
+                </div>)}
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <p style={{ fontSize: 13, lineHeight: 1.9, marginBottom: 12 }}>
                     房総丘陵の照葉樹林を代表する常緑高木で、市域の山林を象徴する樹木です。市域面積の約57%を覆う豊かな森の主役であり、その力強い生命力と永続性が日野原市のまちづくりの精神を表しています。樹齢100年を超える巨木が市内各所の神社・仏閣に見られます。
@@ -199,9 +201,10 @@ export default function GaiyouPage() {
                 ヤマユリ<span style={{ fontWeight: "normal", fontSize: 13, color: "#666" }}>（山百合）</span>
               </h3>
               <div style={{ display: "flex", gap: 20, flexWrap: "wrap", alignItems: "flex-start" }}>
+                {publicFileExists("/images/symbols/symbol-flower.png") && (
                 <div style={{ flexShrink: 0, width: 200, height: 180, background: "#f4f8f6", border: "1px solid #c8ddd5", borderRadius: 4, overflow: "hidden", position: "relative" }}>
                   <Image src="/images/symbols/symbol-flower.png" alt="市の花 ヤマユリ" fill style={{ objectFit: "cover" }} sizes="200px" />
-                </div>
+                </div>)}
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <p style={{ fontSize: 13, lineHeight: 1.9, marginBottom: 12 }}>
                     日野原市の山林・里山に自生するユリ科の多年草。毎年7〜8月に純白で大きな花を咲かせ、清らかな芳香を放ちます。白嶺地区の群生地では夏に美しい花が咲き誇り、ハイキングコース沿いでも観察できます。球根（百合根）は古くから地域の食文化にも親しまれてきました。
@@ -222,9 +225,10 @@ export default function GaiyouPage() {
                 ルリビタキ<span style={{ fontWeight: "normal", fontSize: 13, color: "#666" }}>（瑠璃鶲）</span>
               </h3>
               <div style={{ display: "flex", gap: 20, flexWrap: "wrap", alignItems: "flex-start" }}>
+                {publicFileExists("/images/symbols/symbol-bird.png") && (
                 <div style={{ flexShrink: 0, width: 200, height: 180, background: "#f4f8f6", border: "1px solid #c8ddd5", borderRadius: 4, overflow: "hidden", position: "relative" }}>
                   <Image src="/images/symbols/symbol-bird.png" alt="市の鳥 ルリビタキ" fill style={{ objectFit: "cover" }} sizes="200px" />
-                </div>
+                </div>)}
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <p style={{ fontSize: 13, lineHeight: 1.9, marginBottom: 12 }}>
                     全長約14cmの小型野鳥で、オスは鮮やかな瑠璃色の羽が特徴的です。日野原市の山林・丘陵地に生息し、秋冬には里山の林縁部にも姿を見せます。澄んだ鳴き声と美しい青色は市内の豊かな自然環境の象徴として、市制施行時に選定されました。
@@ -265,10 +269,16 @@ export default function GaiyouPage() {
                   </div>
                 ))}
               </div>
+              {publicFileExists("/images/symbols/symbol-score.png") && (
+              <>
               <h4 style={{ fontSize: 13, fontWeight: "bold", marginBottom: 8 }}>楽譜</h4>
               <div style={{ position: "relative", height: 260, background: "#f9fbf9", border: "1px solid #c8ddd5", borderRadius: 4, overflow: "hidden", marginBottom: 16 }}>
                 <Image src="/images/symbols/symbol-score.png" alt="市の歌 楽譜" fill style={{ objectFit: "contain" }} sizes="(max-width: 640px) 100vw, 640px" />
               </div>
+              </>
+              )}
+              {publicFileExists("/files/symbols/city-song.mp3") && (
+              <>
               <h4 style={{ fontSize: 13, fontWeight: "bold", marginBottom: 8 }}>試聴</h4>
               <div style={{ background: "#f5faf7", border: "1px solid #c8ddd5", borderRadius: 4, padding: "12px 16px" }}>
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
@@ -280,6 +290,8 @@ export default function GaiyouPage() {
                   ※著作権法に基づき、音源の無断複製・転用を禁じます。
                 </p>
               </div>
+              </>
+              )}
             </section>
 
             {/* マスコット ひのぽん */}
