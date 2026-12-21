@@ -62,7 +62,7 @@ export default function AboutPage() {
             <ul>
               {characters.map((c) => <li key={c.name}><strong>{c.name}({c.kanji})</strong>: {c.role}。{c.text}</li>)}
             </ul>
-            <p>「まなびのはらっぱ」という名前は、原っぱで遊ぶように、のびのびと学べる場所になってほしいという思いから付けました。「ひのはら」の「はら」もかけています。</p>
+            <p>「まなびのはらっぱ」（学びの原っぱ）という名前は、原っぱで遊ぶように、のびのびと学べる場所になってほしいという思いから付けました。「ひのはら」の「はら」もかけています。</p>
           </div>
         </section>
         <section className="mx-sec" id="unei">
