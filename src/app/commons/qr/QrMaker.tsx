@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
 import Icon from "@/components/commons/Icon";
+import SaveButtons, { PhotoSaveNote } from "@/components/commons/SaveButtons";
 import { Choice, useStored } from "@/components/commons/Fields";
 import { qrFileName, qrPayload, type QrKind, type WifiSecurity } from "@/lib/qr";
 
@@ -28,7 +29,7 @@ export default function QrMaker() {
   const [s, setS] = useStored<Settings>("hinohara-qr-v1", INITIAL);
   const [password, setPassword] = useState("");
   // 作ったQRコード（どの中身・色から作ったかも持っておき、入力が変わったら古いものは出さない）
-  const [made, setMade] = useState({ key: "", svg: "", error: "" });
+  const [made, setMade] = useState({ key: "", svg: "", png: "", error: "" });
   const set = <K extends keyof Settings>(k: K) => (v: Settings[K]) => setS((p) => ({ ...p, [k]: v }));
 
   const payload = useMemo(() => qrPayload(s.kind, { ...s, password }), [s, password]);
@@ -37,19 +38,18 @@ export default function QrMaker() {
   const key = `${dark}|${payload}`;
   useEffect(() => {
     if (!payload) return;
-    QRCode.toString(payload, { type: "svg", errorCorrectionLevel: "M", margin: 2, color: { dark, light: "#ffffff" } })
-      .then((svg) => setMade({ key, svg, error: "" }))
-      .catch(() => setMade({ key, svg: "", error: "文字が多すぎて、QRコードにできません。短くしてください。" }));
+    // 画面に出す SVG と、写真アプリにも入れられる PNG を、いっしょに作っておく
+    Promise.all([
+      QRCode.toString(payload, { type: "svg", errorCorrectionLevel: "M", margin: 2, color: { dark, light: "#ffffff" } }),
+      QRCode.toDataURL(payload, { errorCorrectionLevel: "M", margin: 2, width: 1200, color: { dark, light: "#ffffff" } }),
+    ])
+      .then(([svg, png]) => setMade({ key, svg, png, error: "" }))
+      .catch(() => setMade({ key, svg: "", png: "", error: "文字が多すぎて、QRコードにできません。短くしてください。" }));
   }, [key, payload, dark]);
   const fresh = payload && made.key === key;
   const svg = fresh ? made.svg : "";
   const error = fresh ? made.error : "";
 
-  async function savePng() {
-    const url = await QRCode.toDataURL(payload, { errorCorrectionLevel: "M", margin: 2, width: 1200, color: { dark, light: "#ffffff" } });
-    const a = document.createElement("a");
-    a.href = url; a.download = qrFileName(s.kind, payload, "png"); a.click();
-  }
   function saveSvg() {
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     const a = document.createElement("a");
@@ -107,9 +107,10 @@ export default function QrMaker() {
                 <div className="cm-qr" aria-label="できあがったQRコード" role="img" dangerouslySetInnerHTML={{ __html: svg }} />
                 <p className="cm-qr__payload">{s.kind === "wifi" ? `Wi-Fi「${s.ssid}」につながります` : payload}</p>
                 <div className="cm-tool__bar" style={{ justifyContent: "center" }}>
-                  <button type="button" className="cm-btn cm-btn--sm cm-btn--primary" onClick={savePng}><Icon name="download" />画像で保存（PNG）</button>
+                  <SaveButtons url={made.png} name={qrFileName(s.kind, payload, "png")} label="画像で保存（PNG）" />
                   <button type="button" className="cm-btn cm-btn--sm cm-btn--ghost" onClick={saveSvg}><Icon name="download" />印刷用に保存（SVG）</button>
                 </div>
+                <PhotoSaveNote style={{ marginTop: 8, textAlign: "center" }} />
               </>
             ) : (
               <p className={error ? "cm-note is-error" : "cm-note"}>{error || "入力すると、ここにQRコードが表示されます。"}</p>

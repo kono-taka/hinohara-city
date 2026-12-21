@@ -3,6 +3,7 @@ import { useRevealOnNarrow } from "@/components/commons/useRevealOnNarrow";
 // 写真の背景を消す。AIも写真の処理も、すべてこの端末のブラウザの中で動かす（市には送らない）
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/commons/Icon";
+import SaveButtons, { PhotoSaveNote } from "@/components/commons/SaveButtons";
 import { Choice, useStored } from "@/components/commons/Fields";
 import { formatBytes, outName } from "@/lib/shashin";
 import { whiteAlpha, type Strength } from "@/lib/haikei";
@@ -218,9 +219,10 @@ export default function Haikei() {
               <div className="cm-result" style={{ marginTop: 12 }}>
                 <Icon name="photo" />
                 <span className="cm-result__info"><b>{out.name}</b><small>{out.w}×{out.h}・{formatBytes(out.size)}</small></span>
-                <a className="cm-btn cm-btn--sm cm-btn--primary" href={out.url} download={out.name}><Icon name="download" />保存</a>
+                <SaveButtons url={out.url} name={out.name} />
               </div>
             )}
+            {out && <PhotoSaveNote style={{ marginTop: 8 }} />}
           </div>
         </section>
         <p className="cm-note" style={{ marginTop: 12 }}>
