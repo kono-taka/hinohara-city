@@ -30,6 +30,7 @@ export default function SiteFooter() {
               <li><a href="/kurashi/jutaku">住宅</a></li>
               <li><a href="/kurashi/bousai">防災・安全</a></li>
               <li><a href="/shinsei">申請書類ダウンロード</a></li>
+              <li><Link href="/commons">ひのはらコモンズ（市の無料ウェブツール）</Link></li>
             </ul>
           </div>
           <div className="footer-nav-col">
@@ -50,6 +51,7 @@ export default function SiteFooter() {
               <li><a href="/kyoiku/hoiku">保育所・幼稚園</a></li>
               <li><a href="/kyoiku/shogaigakushu">生涯学習</a></li>
               <li><a href="/kyoiku/toshokan">図書館</a></li>
+              <li><Link href="/manabi">まなびのはらっぱ（Web教科書）</Link></li>
               <li><a href="/kanko/bunka">文化財・歴史</a></li>
               <li><a href="/kyoiku/sport">スポーツ</a></li>
             </ul>

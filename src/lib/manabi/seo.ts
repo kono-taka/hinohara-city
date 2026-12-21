@@ -11,6 +11,8 @@ import type { Course, Unit } from "./types";
  */
 
 export const SITE = "まなびのはらっぱ";
+/** 漢字で打って探す人のための別名(12/21 たか「学びの原っぱ」で検索に出ない)。トップの説明・構造化データ・about に出す */
+export const SITE_KANJI = "学びの原っぱ";
 export const BASE = "https://hinohara.city";
 export const OG_IMAGE = { url: "/manabi/og.png", width: 1200, height: 630, alt: "まなびのはらっぱ だれでも学べるWeb教科書(日野原市)" };
 
@@ -173,7 +175,7 @@ export function siteLd() {
     "@type": "WebSite",
     "@id": `${BASE}/manabi#site`,
     name: SITE,
-    alternateName: "まなびのはらっぱ だれでも学べるWeb教科書",
+    alternateName: [SITE_KANJI, "まなびのはらっぱ だれでも学べるWeb教科書"],
     url: `${BASE}/manabi`,
     inLanguage: "ja",
     description: "日野原市が無料で公開するWeb教科書。小学1〜6年の学習指導要領にそった単元を、図や練習問題、ミニゲームで学べます。登録不要・広告なし。",

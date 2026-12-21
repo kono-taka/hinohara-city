@@ -54,7 +54,7 @@ export default function CommonsLayout({ children }: { children: React.ReactNode 
             <div>
               <Brand id="foot" />
               <p style={{ marginTop: 16, maxWidth: "28em" }}>
-                日野原市が提供している、暮らしと仕事の計算に使える無料のウェブツールです。安心してお使いいただけるものをめざしてつくっています。登録は要りません。
+                {COMMONS.name}（{COMMONS.nameKanji}）は、日野原市が提供している、暮らしと仕事の計算に使える無料のウェブツールです。安心してお使いいただけるものをめざしてつくっています。登録は要りません。
               </p>
             </div>
             <div>

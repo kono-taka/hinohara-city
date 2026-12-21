@@ -9,7 +9,22 @@ import { ADVISOR } from "@/lib/advisor";
 
 export const metadata: Metadata = {
   title: { absolute: `${COMMONS.name}｜${COMMONS.tagline}` },
+  description: `${COMMONS.name}（${COMMONS.nameKanji}）は、${COMMONS.description}`,
   alternates: { canonical: "/commons" },
+};
+
+// 名前で探したときに、このページが「ひのはらコモンズ」そのものだと Google に伝える（別名に漢字の書き方と英語名）
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${COMMONS.origin}${COMMONS.base}#page`,
+  url: `${COMMONS.origin}${COMMONS.base}`,
+  name: COMMONS.name,
+  alternateName: [COMMONS.nameKanji, COMMONS.nameEn],
+  description: COMMONS.description,
+  inLanguage: "ja",
+  isPartOf: { "@type": "WebSite", name: "日野原市", url: COMMONS.origin },
+  publisher: { "@type": "GovernmentOrganization", name: "日野原市", url: COMMONS.origin },
 };
 
 const promises: { icon: IconName; tone: string; title: string; body: string }[] = [
@@ -34,6 +49,7 @@ const steps: { icon: IconName; title: string; body: string }[] = [
 export default function CommonsHome() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       <section className="cm-hero">
         <div className="cm-hero__glow" aria-hidden="true" />
         <div className="cm-container cm-hero__grid">
