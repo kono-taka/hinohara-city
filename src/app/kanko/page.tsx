@@ -7,13 +7,16 @@ import PageInfo from "@/components/PageInfo";
 import type { Metadata } from "next";
 
 import Glyph from "@/components/Glyph";
+import KankoSeason from "@/components/KankoSeason";
+import { spotPeriod } from "@/lib/kanko-season";
+import { todayInJst } from "@/lib/notice-period";
 export const metadata: Metadata = { title: "観光・移住", description: "白嶺高原・やまびこ祭りなど観光情報、移住・定住支援制度、空き家バンク、特産品（びわ・落花生）など日野原市の魅力をご案内します。" };
 
 const spots = [
   {
     name: "日野原アルプス（標高382m）",
     desc: "本市の象徴。6月下旬から7月にかけて房総の山野草が咲き誇り、ハイキング客で賑わいます。",
-    season: "ハイキングシーズン：通年（春・秋が最適）",
+    season: spotPeriod.alps,
     photo: "/images/spots/spot-alps.png",
     alt: "日野原アルプスの山並み",
     href: "/kanko/alps",
@@ -21,7 +24,7 @@ const spots = [
   {
     name: "白嶺温泉郷",
     desc: "泉質はナトリウム・カルシウム－塩化物泉（食塩泉）。標高280mの丘陵地に湧く温泉で、周囲の照葉樹林が美しい。",
-    season: "通年営業（旅館6軒・日帰り施設2か所）",
+    season: spotPeriod.onsen,
     photo: "/images/spots/spot-onsen2.png",
     alt: "白嶺温泉郷の露天風呂",
     href: "/kanko/onsen",
@@ -29,7 +32,7 @@ const spots = [
   {
     name: "原野川渓谷",
     desc: "全長約18kmの渓谷。新緑と紅葉の季節は特に美しく、ハイキングコースが整備されています。",
-    season: "紅葉見頃：10月中旬〜11月上旬",
+    season: spotPeriod.valley,
     photo: "/images/spots/spot-valley.png",
     alt: "原野川渓谷の紅葉",
     href: "/kanko/hiking",
@@ -37,7 +40,7 @@ const spots = [
   {
     name: "下原遺跡（縄文時代）",
     desc: "縄文時代中期の遺跡。国指定史跡。出土品は市立歴史民俗資料館で展示。",
-    season: "史跡公園：4月〜11月（無料）",
+    season: spotPeriod.ruins,
     photo: "/images/spots/spot-ruins.png",
     alt: "下原遺跡の史跡公園",
     href: null,
@@ -45,7 +48,7 @@ const spots = [
   {
     name: "びわ狩り観光農園",
     desc: "市内旧本縄地区の幻の在来種「ぽんなわびわ」（5月旬）と、一般的な房州びわ（6月旬）の2シーズンでびわ狩りが楽しめます。特にぽんなわびわは糖度15〜17度の希少品です。",
-    season: "ぽんなわびわ：5月上旬〜下旬　房州びわ：6月上旬〜下旬",
+    season: spotPeriod.biwa,
     photo: "/images/spots/spot-biwa.png",
     alt: "ぽんなわびわ狩り体験農園",
     href: "/kanko/biwa",
@@ -53,7 +56,7 @@ const spots = [
   {
     name: "白嶺の棚田",
     desc: "市南部・白嶺地区に広がる約80haの棚田群。日本の棚田百選認定地。春の水張りと秋の黄金色の稲穂が美しく、散策路も整備されています。棚田オーナー制度で農家と交流しながら農業体験も可能。",
-    season: "水張り見頃：5月上旬　稲刈り：9月下旬",
+    season: spotPeriod.tanada,
     photo: "/images/spots/spot-valley.png",
     alt: "白嶺の棚田と里山の景色",
     href: "/kanko/bunka",
@@ -61,7 +64,7 @@ const spots = [
   {
     name: "中央公園・市民の森",
     desc: "市街地に隣接する約8haの公園。桜並木（約300本）で春には花見客が多く訪れます。",
-    season: "桜の見頃：4月中旬（例年）",
+    season: spotPeriod.park,
     photo: "/images/spots/spot-park.png",
     alt: "中央公園の桜並木",
     href: null,
@@ -78,6 +81,8 @@ export default function KankoPage() {
             <Link href="/">トップ</Link><span>›</span><span>観光・移住</span>
           </div>
           <h1 className="page-title">観光・移住</h1>
+
+          <KankoSeason builtOn={todayInJst()} />
 
           <div className="section-title">日野原市の観光スポット</div>
           <div className="spot-grid" style={{ marginTop: 0, borderTop: "none" }}>
