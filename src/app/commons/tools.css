@@ -169,3 +169,18 @@
 @media (prefers-reduced-motion: reduce) { .cm-spinner { animation-duration: 2.5s; } }
 .cm-drop__drag { font-style: normal; }
 @media (hover: none) { .cm-drop__drag { display: none; } }
+
+/* 書類の写真をスキャンのように整える */
+.cm-scan { overflow: visible; }
+.cm-scan img { border-radius: 12px; }
+.cm-scan__shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.cm-scan__shade path { fill: rgba(15, 25, 20, 0.5); }
+.cm-scan__shade polygon { fill: none; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.cm-scan__pt { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; z-index: 1; }
+.cm-scan__pt::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); transition: transform var(--cm-dur-quick, 200ms); }
+.cm-scan__pt.is-active::before { transform: scale(1.25); }
+.cm-scan__pt:focus-visible::before { border-color: var(--cm-forest-500); }
+.cm-scan__loupe { position: absolute; top: 8px; width: 112px; height: 112px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); background-repeat: no-repeat; pointer-events: none; z-index: 2; }
+.cm-scan__loupe::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--cm-forest-500); border-radius: 50%; }
+.cm-scan__result { border-radius: 12px; overflow: hidden; background: var(--cm-surface-3); display: grid; place-items: center; margin-bottom: 12px; }
+.cm-scan__result img { display: block; max-width: 100%; max-height: 60vh; object-fit: contain; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12); }

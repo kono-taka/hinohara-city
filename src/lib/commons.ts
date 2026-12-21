@@ -195,6 +195,13 @@ export const TOOLS: CommonsTool[] = [
     keywords: ["写真 切り抜き", "トリミング", "画像 回転", "証明写真 サイズ", "正方形"],
   },
   {
+    slug: "scan", title: "書類の写真をスキャンのように整える", catch: "斜めに撮った書類を、真上から読んだようにまっすぐにします。",
+    desc: "紙の四すみを見つけてゆがみを直し、影や照明のムラを消して紙を白くそろえます。印やグラフの色は残します。A3・A4などの大きさに合わせ、JPEG・PNG・PDFで保存できます。",
+    who: "スキャナーがなく、書類をスマートフォンで撮ってデータにする方", icon: "photo", tone: "work", category: "shorui",
+    audience: ["personal", "business"], maker: "city", isNew: true,
+    keywords: ["スキャン アプリ", "書類 撮影 補正", "台形補正", "影 消す", "A3 スキャン", "書類 データ化"],
+  },
+  {
     slug: "shashin-pdf", title: "写真をPDFにまとめる", catch: "書類を撮った写真を、1つのPDFにまとめます。",
     desc: "申請書類や領収書をスマートフォンで撮れば、スキャナーがなくてもA4のPDFにできます。ページの順番も入れかえられます。",
     who: "オンライン申請で書類をPDFで添付する方", icon: "pdf", tone: "work", category: "shorui",
