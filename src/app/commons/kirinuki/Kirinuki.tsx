@@ -3,6 +3,7 @@ import { useRevealOnNarrow } from "@/components/commons/useRevealOnNarrow";
 // 写真を切り抜く・回す。読み込み・書き出しは、すべてこの端末のブラウザの中で行う（市には送らない）
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/commons/Icon";
+import SaveButtons, { PhotoSaveNote } from "@/components/commons/SaveButtons";
 import { Choice, useStored } from "@/components/commons/Fields";
 import { formatBytes, outName, type OutFormat } from "@/lib/shashin";
 import { ASPECTS, initialBox, moveBox, resizeBox, rotatedSize, toPixels, type Box } from "@/lib/kirinuki";
@@ -188,7 +189,7 @@ export default function Kirinuki() {
                   <div className="cm-result">
                     <Icon name="photo" />
                     <span className="cm-result__info"><b>{out.name}</b><small>{out.w}×{out.h}・{formatBytes(out.size)}</small></span>
-                    <a className="cm-btn cm-btn--sm cm-btn--primary" href={out.url} download={out.name}><Icon name="download" />保存</a>
+                    <SaveButtons url={out.url} name={out.name} />
                   </div>
                 ) : (
                   <button type="button" className="cm-btn cm-btn--primary" style={{ width: "100%" }} onClick={save}><Icon name="check" />この範囲で切り抜く</button>
@@ -197,6 +198,7 @@ export default function Kirinuki() {
             )}
           </div>
         </section>
+        {out && <PhotoSaveNote style={{ marginTop: 12 }} />}
         <p className="cm-note" style={{ marginTop: 12 }}>
           書き出した写真には、撮影した場所（位置情報）などの付帯情報は含まれません。もとの写真は変わりません。
         </p>

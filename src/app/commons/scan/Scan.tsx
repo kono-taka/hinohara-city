@@ -4,6 +4,7 @@ import { useRevealOnNarrow } from "@/components/commons/useRevealOnNarrow";
 import { useEffect, useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
 import Icon from "@/components/commons/Icon";
+import SaveButtons, { PhotoSaveNote } from "@/components/commons/SaveButtons";
 import { Choice, useStored } from "@/components/commons/Fields";
 import { formatBytes } from "@/lib/shashin";
 import { MAX_AREA, MAX_AREA_PC, PAPERS, defaultQuad, insetQuad, orderCorners, outputSize, type Mode, type PaperKey, type Quad } from "@/lib/scan";
@@ -224,8 +225,9 @@ export default function Scan() {
                     <b>{out.name}</b>
                     <small>{out.w}×{out.h}・{formatBytes(out.size)}{out.dpi ? `・${paperLabel}で約${out.dpi}dpi` : ""}</small>
                   </span>
-                  <a className="cm-btn cm-btn--sm cm-btn--primary" href={out.url} download={out.name}><Icon name="download" />保存</a>
+                  <SaveButtons url={out.url} name={out.name} />
                 </div>
+                <PhotoSaveNote style={{ marginTop: 8 }} />
                 {out.dpi !== null && out.dpi < 200 && (
                   <p className="cm-note" style={{ marginTop: 12 }}>細かい文字がつぶれることがあります。紙が写真いっぱいに写るよう近づいて撮りなおすと、細かく残せます。</p>
                 )}

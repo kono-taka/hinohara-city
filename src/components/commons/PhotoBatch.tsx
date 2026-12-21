@@ -2,6 +2,7 @@
 // 写真を何枚か入れて、まとめて書き出す部品（写真の容量・形式のツールで共通）。処理はすべて端末のブラウザの中で行う
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/commons/Icon";
+import SaveButtons, { PhotoSaveNote } from "@/components/commons/SaveButtons";
 import { QUALITY_STEPS, fitSize, formatBytes, outName, type OutFormat } from "@/lib/shashin";
 
 export type EncodeOpts = { longEdge: number; maxKB: number; format: OutFormat; quality?: number };
@@ -147,12 +148,13 @@ export function PhotoResults({ items, clear, empty }: { items: PhotoItem[]; clea
                     )}
                   </span>
                   {it.status === "done" && (
-                    <a className="cm-btn cm-btn--sm cm-btn--primary" href={it.url} download={it.outName}><Icon name="download" />保存</a>
+                    <SaveButtons url={it.url!} name={it.outName!} />
                   )}
                 </li>
               ))}
             </ul>
           )}
+          {items.some((it) => it.status === "done") && <PhotoSaveNote style={{ marginTop: 12 }} />}
           {items.length > 0 && (
             <div className="cm-tool__bar">
               <button type="button" className="cm-btn cm-btn--sm cm-btn--ghost" onClick={clear}><Icon name="reset" />一覧を消す</button>
