@@ -30,6 +30,7 @@ export default function SiteFooter() {
               <li><a href="/kurashi/jutaku">住宅</a></li>
               <li><a href="/kurashi/bousai">防災・安全</a></li>
               <li><a href="/shinsei">申請書類ダウンロード</a></li>
+              <li><Link href="/commons">ひのはらコモンズ（市の無料ウェブツール）</Link></li>
             </ul>
           </div>
           <div className="footer-nav-col">
