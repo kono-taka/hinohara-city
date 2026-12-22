@@ -595,7 +595,7 @@ const units: Unit[] = [
       { q: "5ばんめの 人{ひと}の うしろに 2人{ふたり}。ぜんぶで なん人{にん}?", a: "7", fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl", "boy"], mark: [4], front: "left" } },
       { q: "9人{にん}の れつ。3ばんめの うしろは なん人{にん}?", a: "6", fig: { k: "row", items: ["boy", "girl", "boy", "girl", "boy", "girl", "boy", "girl", "boy"], mark: [0, 1, 2], front: "left" } },
       { q: "いすは いくつ あまる?", a: "5", fig: { k: "match", top: 9, bottom: 4, topIcons: ["isu"], bottomIcons: ["boy", "girl"] }, hint: "子{こ}どもが 1人{ひとり}ずつ すわると、すわらない いすが あまりだよ。" },
-      { q: "しろは あかより 4ほん 多{おお}い。しろは なんぼん?", a: "9", fig: { k: "tape", rows: [{ label: "あか", parts: [{ len: 5, text: "5" }] }, { label: "しろ", parts: [{ len: 5, text: "5" }, { len: 4, text: "4 多い", q: false }] }] }, hint: "赤{あか}い 花{はな}の 数{かず}から、4つ 多{おお}い ところまで 数{かぞ}えよう。" },
+      { q: "しろは あかより 4ほん 多{おお}い。しろは なんぼん?", a: "9", fig: { k: "tape", rows: [{ label: "あか", parts: [{ len: 5, text: "5" }] }, { label: "しろ", parts: [{ len: 5, text: "5" }, { len: 4, text: "4 おおい", q: false }] }] }, hint: "赤{あか}い 花{はな}の 数{かず}から、4つ 多{おお}い ところまで 数{かぞ}えよう。" },
     ],
     home: "文章の言葉だけで式を決めず、図をかいて考える習慣は、学年が上がるほど役立ちます。子どもが描いた図を「なるほど、どう考えたの？」と聞いてあげてください。",
   },
