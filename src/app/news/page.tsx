@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "お知らせ・新着情報", description: "日野原市からの最新のお知らせ、行政情報、イベント情報、緊急・重要情報を掲載しています。" };
 
 const allNews = [
+  { date: "2026.12.22", tag: "event", label: "イベント", text: "令和9年 日野原市 二十歳を祝う会のご案内（1月10日開催・参加無料）", dept: "生涯学習課", href: "/news/r9-hatachi-iwaukai" },
   { date: "2026.12.18", tag: "info", label: "お知らせ", text: "年末年始の公共施設の休館日について（図書館・文化センターなど、再開は1月3日〜5日）", dept: "施設管理課", href: "/news/r8-nenmatsu-shisetsu" },
   { date: "2026.12.15", tag: "info", label: "お知らせ", text: "令和8年度 高齢者肺炎球菌ワクチン定期接種のご案内（65歳以上の方へ、令和9年3月31日まで）", dept: "健康推進課", href: "/news/r8-haienkyukin-yobo" },
   { date: "2026.12.14", tag: "event", label: "イベント", text: "令和9年1月〜3月の行事予定を掲載しました（二十歳を祝う会、梅まつりなど）", dept: "産業振興課", href: "/kanko/event" },
