@@ -47,6 +47,8 @@ export const RULES = {
   "E3 ふきだしの 文の 頭に 話す 人の 名前": "tomeru",
   "F2 はじめの ひとことが ほかの 単元と 同じ": "tomeru",
   "F4 読むだけの 画面が 4つ より 多く つづく": "me",
+  "G2 同じ 問いが 1つの 単元に 2回 出る": "tomeru",
+  "G3 まとめが 文だけで 図が ない": "me",
 };
 
 /** WebP / PNG / JPEG の よこ幅(px)。読めない ときは undefined */
@@ -111,11 +113,12 @@ export async function checkKanten() {
   const { HOOKS } = await jiti.import("../src/lib/manabi/hooks.ts");
   const { WAKES } = await jiti.import("../src/lib/manabi/wakes.ts");
   const { kanjiGrade } = await jiti.import("../src/lib/manabi/kanji-grade-map.ts");
-  return checkData({ courses, BAMEN, HOOKS, WAKES, kanjiGrade });
+  const { gameMainOf } = await jiti.import("../src/lib/manabi/koma.ts");
+  return checkData({ courses, BAMEN, HOOKS, WAKES, kanjiGrade, gameMainOf });
 }
 
 /** データを 受けて 見る ところ(tests/kanten.test.mjs は わざと まちがえた 単元を わたして、1つずつ 止まるかを 確かめる) */
-export function checkData({ courses, BAMEN, HOOKS, WAKES, kanjiGrade }) {
+export function checkData({ courses, BAMEN, HOOKS, WAKES, kanjiGrade, gameMainOf }) {
   const out = [];
   const add = (rule, at, hit) => out.push({ rule, level: RULES[rule], at, hit });
 
@@ -211,6 +214,20 @@ export function checkData({ courses, BAMEN, HOOKS, WAKES, kanjiGrade }) {
       run = active ? 0 : run + 1;
       max = Math.max(max, run);
     }
+    // ゲームが 中心の 単元(koma.ts の gameMainOf)は ステップを 画面に 出さないので、まとめと れんしゅうだけ 見る
+    const asked = new Set();
+    exercises(gameMainOf?.(u) ? { ...u, steps: undefined, intro: undefined } : u, (ex) => {
+      // 問題文・こたえ・図・えらびが ぜんぶ 同じ ものだけ(「いくつ?」の ように 図が ちがう 問題は 別の 問題)
+      const same = Object.fromEntries(Object.entries(ex).filter(([k]) => !["hint", "after", "then", "lv"].includes(k)));
+      const id = JSON.stringify({ ...same, q: tight(ex.q), a: tight(ex.a), choices: ex.choices?.map(tight).sort() });
+      if (asked.has(id)) add("G2 同じ 問いが 1つの 単元に 2回 出る", at, `${plain(ex.q)} = ${plain(ex.a)}`);
+      asked.add(id);
+    });
+
+    const matome = [];
+    blocks(u.learn, (b) => matome.push(b.t));
+    if (matome.length && matome.every((t) => ["p", "say", "key"].includes(t))) add("G3 まとめが 文だけで 図が ない", at, matome.join("・"));
+
     if (max > 4) add("F4 読むだけの 画面が 4つ より 多く つづく", at, `${max}つ`);
   }
 

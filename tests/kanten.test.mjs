@@ -34,6 +34,8 @@ const BAD = {
   C2: { practice: [q({ q: "この 三角形の 面積は?", a: "12" })] },
   D15: { learn: [p("最頻値を もとめよう。")] },
   E3: { learn: [{ t: "say", who: "harasensei", text: "はら先生「やって みよう」" }] },
+  G2: { steps: [step([p("よむ。")], q({ q: "3+4=", a: "7" }))], practice: [q({ q: "3 + 4 =", a: "7", hint: "3から 数えよう。" })] },
+  G3: { learn: [p("あたためると ふえる。"), { t: "key", text: "あたためると ふえる。" }] },
   F4: { steps: [1, 2, 3, 4, 5].map(() => step([p("よむ だけ。")])) },
 };
 for (const [id, over] of Object.entries(BAD)) test(`見つける: ${id}`, () => assert.ok(run(over).some((r) => r.startsWith(id)), id));
@@ -51,7 +53,7 @@ test("見つける: C5 写真の 使いまわし", () => {
 
 test("よい 単元では 何も 出ない", () => {
   assert.deepEqual(run({
-    learn: [p("バスに 1人{ひとり} のりました。最頻値{さいひんち}を もとめます。")],
+    learn: [p("バスに 1人{ひとり} のりました。最頻値{さいひんち}を もとめます。"), { t: "fig", fig: { k: "parts", n: 5, show: 5 } }],
     practice: [q({ q: "かくれて いるのは いくつ?", a: "3", fig: { k: "parts", n: 5, show: 2, cover: true } }), q({ q: "食べるのは?", a: "カエル", choices: ["カエル", "バッタ"], hint: "口の 形を 見よう。" })],
   }), []);
 });

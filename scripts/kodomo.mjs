@@ -143,7 +143,8 @@ function look(vw) {
   for (const el of flow.querySelectorAll("button:not(:disabled), a[href], [role=button], input, summary")) {
     if (!vis(el) || el.closest(ADULT) || el.closest(".mn-stage[hidden]")) continue;
     const r = el.getBoundingClientRect();
-    if (getComputedStyle(el).display === "inline") continue;
+    // 2px より 小さい ものは 読み上げ用に かくして ある ボタン(.sg-sr など)。目で 見て 押す ものでは ない
+    if (getComputedStyle(el).display === "inline" || r.width < 2 || r.height < 2) continue;
     if (r.width < 43.5 || r.height < 43.5) out.warn.push(`おす ものが 小さい(${Math.round(r.width)}×${Math.round(r.height)}px): .${(el.closest("[class]")?.getAttribute("class") ?? el.tagName).split(" ")[0]}「${(el.innerText || name(el)).trim().slice(0, 14)}」`);
   }
   const small = new Map();
