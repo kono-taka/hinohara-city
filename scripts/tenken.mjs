@@ -270,6 +270,21 @@ for (const f of files) {
   else if (n < kijun["hint-kimari"]) console.log(`△ ヒントの 決まり文句が ${n}件に へった。scripts/kijun.json の hint-kimari を ${n} に 下げる`);
 }
 
+/* ---------- 9. まなび: 総点検(2026-12-23)で 足した 観点(scripts/kanten.mjs、観点の 番号は docs/manabi-kanten.md) ---------- */
+// 型ごとに 上限(scripts/kijun.json の kanten。書いて いない 型は 0)を こえたら 止める。「目で 見る」型は 数だけ 出す(場所は npm run kanten)
+{
+  const { checkKanten, RULES: KANTEN } = await import("./kanten.mjs");
+  const cap = JSON.parse(readFileSync(join(ROOT, "scripts/kijun.json"), "utf8")).kanten ?? {};
+  const all = await checkKanten();
+  for (const [name, level] of Object.entries(KANTEN)) {
+    const xs = all.filter((x) => x.rule === name);
+    const max = cap[name] ?? 0;
+    if (level === "me") for (const x of xs) found.push({ level: "warn", name: `目で 見る: ${name}`, path: x.at, line: "", hit: x.hit });
+    else if (xs.length > max) for (const x of xs) found.push({ level: "error", name: `${name}(${xs.length}件 > 上限 ${max}件)`, path: x.at, line: "", hit: x.hit });
+    else if (xs.length < max) console.log(`△ 「${name}」が ${xs.length}件に へった。scripts/kijun.json の kanten を ${xs.length} に 下げる`);
+  }
+}
+
 const groups = new Map();
 for (const x of found) {
   const k = `${x.level}\t${x.name}`;

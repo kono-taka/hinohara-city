@@ -13,12 +13,13 @@
 //      たしかめの 問題が ある 画面は、わざと 1つ目の えらびを 押した あとも 撮る(まちがえた ときの ヒントを 見るため)。
 //
 // 使い方: npm run build && npx next start -p 3100 を 別に 立ててから
-//   node scripts/kodomo.mjs [--base http://localhost:3100] [--only shakai6/kenpou,sansu1] [--shots /tmp/kodomo] [--conc 4]
+//   node scripts/kodomo.mjs [--base http://localhost:3100] [--only shakai6/kenpou,sansu1] [--shots /tmp/kodomo] [--conc 4] [--json out.json]
 //   --only は「教科+学年」か「教科+学年/単元」。ばめんは bamen/<slug>。
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createJiti } from "jiti";
+import { inspect } from "./wrap-inspect.mjs";
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) => {
   if (a.startsWith("--")) acc.push([a.slice(2), arr[i + 1]?.startsWith("--") || arr[i + 1] === undefined ? "1" : arr[i + 1]]);
@@ -135,11 +136,34 @@ function look(vw) {
   const raw = (stage.innerText || "").match(/[^\s{}]{1,6}\{[ぁ-んァ-ヶー]+\}/);
   if (raw) out.error.push(`ふりがなの 書き方が そのまま 出て いる: 「${raw[0]}」`);
 
+  // 5) おす ものが 小さい(44px)・字が 小さい(子どもの 文 14px)。文の 中の リンク・ふりがな・大人の 欄は 見ない
+  const ADULT = ".mx-adult, .mx-adult-zone, .mx-kome, rt, svg";
+  const flow = stage.closest(".mn-flow") ?? stage;
+  // 上の 進みぐあい(.mn-steps-bar など)は 見る ための 印を かねるので、押せない(disabled)ものは 見ない
+  for (const el of flow.querySelectorAll("button:not(:disabled), a[href], [role=button], input, summary")) {
+    if (!vis(el) || el.closest(ADULT) || el.closest(".mn-stage[hidden]")) continue;
+    const r = el.getBoundingClientRect();
+    if (getComputedStyle(el).display === "inline") continue;
+    if (r.width < 43.5 || r.height < 43.5) out.warn.push(`おす ものが 小さい(${Math.round(r.width)}×${Math.round(r.height)}px): .${(el.closest("[class]")?.getAttribute("class") ?? el.tagName).split(" ")[0]}「${(el.innerText || name(el)).trim().slice(0, 14)}」`);
+  }
+  const small = new Map();
+  const tw = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
+  for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+    const p = t.parentElement;
+    if (!t.nodeValue.trim() || !p || p.closest(ADULT) || !vis(p)) continue;
+    const fs = parseFloat(getComputedStyle(p).fontSize);
+    if (fs > 0 && fs < 13.5) small.set(`${fs.toFixed(1)}px .${(p.closest("[class]")?.getAttribute("class") ?? p.tagName).split(" ")[0]}`, t.nodeValue.trim().slice(0, 14));
+  }
+  for (const [k, v] of small) out.warn.push(`字が 小さい(${k}): 「${v}」`);
+  // 6) つぎへの 場所(画面の 下からの 長さ・はば)。画面ごとに 動かない ことを あとで くらべる
+  const nb = [...document.querySelectorAll(".mn-pager-next")].find(vis)?.getBoundingClientRect();
+  const pager = nb ? { left: Math.round(nb.left), width: Math.round(nb.width), bottom: Math.round(innerHeight - nb.bottom), height: Math.round(nb.height) } : null;
+
   const at = stage.id || "";
   const step = [...document.querySelectorAll(".mn-stage:not([hidden]) [aria-current=step] span")].map((e) => e.textContent).join(".");
   const nexts = [...document.querySelectorAll(".mn-pager-next")].filter(vis);
   const end = !!document.querySelector(".mn-flow-pager.end") && nexts.length === 0;
-  return { ...out, at: `${at}${step ? `#${step}` : ""}`, end, nexts: nexts.length, hasChoice: [...stage.querySelectorAll(".mn-choice:not([disabled])")].some(vis), text: (stage.innerText || "").replace(/\n{3,}/g, "\n\n").trim() };
+  return { ...out, pager, at: `${at}${step ? `#${step}` : ""}`, end, nexts: nexts.length, hasChoice: [...stage.querySelectorAll(".mn-choice:not([disabled])")].some(vis), text: (stage.innerText || "").replace(/\n{3,}/g, "\n\n").trim() };
 }
 
 async function settle(page) {
@@ -186,11 +210,17 @@ async function walk(page, t, report) {
   // はじめの 画面(題・はじめの 絵)
   if (dir) screens.push({ n: 0, at: "はじめ", files: await page.screenshot({ path: join(dir, "00.png"), clip: { x: 0, y: 0, width: W, height: 844 } }).then(() => ["00.png"]) });
   let last = "";
+  let pager = null;
   for (let n = 1; n <= MAX_SCREENS; n++) {
     await settle(page);
     const s = await page.evaluate(look, W);
     for (const e of s.error) report.push({ level: "error", id: t.id, at: s.at || `画面${n}`, msg: e });
     for (const w of s.warn) report.push({ level: "warn", id: t.id, at: s.at || `画面${n}`, msg: w });
+    // 改行(check:wrap と 同じ 見方)。check:wrap は 最初の 画面だけなので、進んだ あとの 画面は ここで 見る
+    if (n > 1) for (const x of await page.evaluate(inspect)) report.push({ level: "warn", id: t.id, at: s.at || `画面${n}`, msg: `改行が おかしい(${x.kind}): ${x.text}` });
+    if (s.pager && pager && Object.keys(pager).some((k) => Math.abs(pager[k] - s.pager[k]) > 2))
+      report.push({ level: "warn", id: t.id, at: s.at || `画面${n}`, msg: `つぎへの 場所が 前の 画面と ちがう: ${JSON.stringify(pager)} → ${JSON.stringify(s.pager)}` });
+    pager = s.pager ?? pager;
     const key = `${s.at}|${s.text.length}`;
     if (key === last) break;
     last = key;
@@ -242,6 +272,14 @@ if (SHOTS) {
   mkdirSync(SHOTS, { recursive: true });
   writeFileSync(join(SHOTS, "kikai.json"), JSON.stringify(report, null, 1));
 }
+// 同じ 単元の 同じ ことは 1回だけ(ステップの 中で 画面が すすむ たびに 同じ 上の 印を 数えない)
+const once = new Set();
+for (let i = report.length - 1; i >= 0; i--) {
+  const key = `${report[i].id}|${report[i].msg}`;
+  if (once.has(key)) report.splice(i, 1);
+  once.add(key);
+}
+if (args.json) writeFileSync(args.json, JSON.stringify(report, null, 1));
 const groups = new Map();
 for (const r of report) {
   const name = r.msg.replace(/[(:].*$/, "").trim();
