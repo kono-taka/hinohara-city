@@ -1,5 +1,5 @@
 import { Resume } from "@/components/manabi/Marks";
-import { gk } from "@/lib/manabi/gakunen-ji";
+import { gk, gkPage } from "@/lib/manabi/gakunen-ji";
 import Link from "next/link";
 import { ROADS } from "@/lib/manabi/michi-road";
 import { MichiList } from "@/components/manabi/MichiCards";
@@ -41,13 +41,13 @@ export default async function GradePage({ params }: { params: Params }) {
   const cardIds = gradeAreas(g).flatMap((a) => a.ids);
   const wordsBlock = (
     <>
-        <h2 className="mx-sec-title mx-reveal">もじと ことば</h2>
+        <h2 className="mx-sec-title mx-reveal">{bun(gkPage("もじと ことば", g))}</h2>
         <div className="gr-words">
           <Link href={kanjiHref(g)} className="mx-card gr-word mx-reveal">
             <span className="big" aria-hidden="true">字</span>
             <span>
               <h3>{bun(gk(`${g}ねんせいの かんじ`, g))}</h3>
-              <p>{kanjiCount(g)}じ。よみかた・かきじゅん・つかいかた</p>
+              <p>{bun(`${kanjiCount(g)}字{じ}`)}</p>
             </span>
           </Link>
           {g === 1 && (
@@ -63,8 +63,8 @@ export default async function GradePage({ params }: { params: Params }) {
             <Link href="/manabi/kotoba" className="mx-card gr-word mx-reveal">
               <span className="big" aria-hidden="true">あ</span>
               <span>
-                <h3>50おんひょう</h3>
-                <p>あ から ん まで、はじまる ことば</p>
+                <h3>ひらがな</h3>
+                <p>{bun("50音{おん}と ことば")}</p>
               </span>
             </Link>
           )}
@@ -94,16 +94,16 @@ export default async function GradePage({ params }: { params: Params }) {
         {/* 「きょうの 1つ」は やめた(たか 12/17「あまり使われない」)。学んだ きろくが ある ときだけ「つづきから」 */}
         {open.length < 3 && wordsBlock}
         {/* 学年は しぼりこみ。みちカードは トップと 同じ 部品で、その 学年の ところから はじまる(12/19 サイトマップ) */}
-        <h2 className="mx-sec-title mx-reveal">{bun(gk("まなびの みち", g))}</h2>
+        <h2 className="mx-sec-title mx-reveal">{bun("学{まな}びの みち")}</h2>
         <MichiList grade={g} kara={Object.fromEntries(ROADS.flatMap((r) => { const c = r.courses.find((x) => x.endsWith(String(g))); return c ? [[r.key, c]] : []; }))} />
 
-        <h2 className="mx-sec-title mx-reveal">れんしゅう ドリルと カード</h2>
+        <h2 className="mx-sec-title mx-reveal">ドリルと カード</h2>
         <div className="gr-words">
           <CardEntry grade={g} ids={cardIds} />
           <Link href={`/manabi/drill/${g}`} className="mx-card gr-word mx-reveal">
             <span className="big" aria-hidden="true">{g <= 3 ? "+" : "字"}</span>
             <span>
-              <h3>{g <= 3 ? "けいさんと かんじの ドリル" : "かんじの ドリル"}</h3>
+              <h3>{bun(gkPage(g <= 3 ? "けいさんと かんじの ドリル" : "かんじの ドリル", g))}</h3>
               <p>{bun(g <= 2 ? "1回{かい} 10もん。まちがえた もんだいは、あとで もう 一度{いちど} 出{で}るよ。" : "1回{かい}10問{もん}。まちがえた問題{もんだい}は、あとでもう一度{いちど}出{で}るよ。")}</p>
             </span>
           </Link>

@@ -59,11 +59,11 @@ export default function MichiKimeru({ toi, first = toi[0]?.id, onDone }: { toi: 
   if (mode === "ask") {
     return (
       <section className="mx-sec mx-kids mr-ask" aria-labelledby="mr-ask-h">
-        <h2 id="mr-ask-h">{bun("どこから はじめる?")}</h2>
-        <p>{bun("もんだいに こたえると、きみに あう ところが わかるよ。まちがえても だいじょうぶ")}</p>
+        <h2 id="mr-ask-h">{bun("どこから 始{はじ}める?")}</h2>
+        <p>{bun("問題{もんだい}に 答{こた}えると、きみに 合{あ}う 所{ところ}が わかるよ。まちがえても だいじょうぶ")}</p>
         <div className="mr-kime">
-          <button type="button" className="mx-btn" onClick={() => setMode("run")}>{bun("なぞで さがす")}</button>
-          <button type="button" className="mx-btn ghost" onClick={() => onDone(first)}>{bun("いちばん さいしょから")}</button>
+          <button type="button" className="mx-btn" onClick={() => setMode("run")}>{bun("問題{もんだい}で さがす")}</button>
+          <button type="button" className="mx-btn ghost" onClick={() => onDone(first)}>{bun("いちばん 最初{さいしょ}から")}</button>
         </div>
       </section>
     );
@@ -73,8 +73,8 @@ export default function MichiKimeru({ toi, first = toi[0]?.id, onDone }: { toi: 
     const start = lo < 0 ? { id: first, title: "" } : (toi[lo].next ?? toi[lo]);
     return (
       <section className="mx-sec mx-kids mr-ask" aria-live="polite">
-        <h2>{bun(lo < 0 ? "いちばん さいしょから すすもう" : `「${start.title}」から はじめよう`)}</h2>
-        <p>{bun("むずかしかったら、みちを まえに もどって いいよ")}</p>
+        <h2>{bun(lo < 0 ? "いちばん 最初{さいしょ}から 進{すす}もう" : `「${start.title}」から 始{はじ}めよう`)}</h2>
+        <p>{bun("むずかしかったら、みちを 前{まえ}に もどって いいよ")}</p>
         <div className="mr-kime">
           <button type="button" className="mx-btn" onClick={() => onDone(start.id)}>{bun("みちへ")}</button>
         </div>
@@ -85,7 +85,7 @@ export default function MichiKimeru({ toi, first = toi[0]?.id, onDone }: { toi: 
   const plain = (c: string) => c.replace(/\{[^{}]*\}/g, "");
   return (
     <section className="mx-sec mx-kids mr-kimeru" key={at}>
-      <p className="nz-k">{`なぞ ${asked + 1}`}<span className="mr-kime-dots" aria-hidden="true">{Array.from({ length: MAX }, (_, i) => <i key={i} className={i < asked ? "on" : i === asked ? "cur" : ""} />)}</span></p>
+      <p className="nz-k">{bun(`問題{もんだい} ${asked + 1}`)}<span className="mr-kime-dots" aria-hidden="true">{Array.from({ length: MAX }, (_, i) => <i key={i} className={i < asked ? "on" : i === asked ? "cur" : ""} />)}</span></p>
       {t.nazo ? (
         <>
           <div className="nz-card">
@@ -107,7 +107,7 @@ export default function MichiKimeru({ toi, first = toi[0]?.id, onDone }: { toi: 
             ex={t.ex!}
             fig={t.ex!.fig ? <Figure fig={t.ex!.fig} /> : null}
             s={s}
-            label={`なぞ ${asked + 1}`}
+            label={`もんだい ${asked + 1}`}
             onChange={(p) => {
               const r = p.result;
               if (r === "ok" || r === "ng" || r === "open") return answer(r !== "ng");

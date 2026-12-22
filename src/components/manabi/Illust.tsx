@@ -562,8 +562,8 @@ export const illusts = {
   /* ---------- きょうか ---------- */
   "s-sansu": (
     <g>
-      <path d="M14 10v12M8 16h12M28 16h12M28 30h12M28 37h12" fill="none" {...st} stroke="#fff" strokeWidth={3.5} />
-      <path d="M9 29l10 10M19 29 9 39" fill="none" stroke="#fff" strokeWidth={3.5} strokeLinecap="round" />
+      <path d="M14 10v12M8 16h12M28 16h12M28 30h12M28 37h12" fill="none" {...st} stroke={INK} strokeWidth={3.5} />
+      <path d="M9 29l10 10M19 29 9 39" fill="none" stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
     </g>
   ),
   "s-kokugo": (
@@ -580,7 +580,7 @@ export const illusts = {
   ),
   "s-ongaku": (
     <g>
-      <path d="M18 34V10l18-4v24" fill="none" {...st} stroke="#fff" strokeWidth={3.5} />
+      <path d="M18 34V10l18-4v24" fill="none" {...st} stroke={INK} strokeWidth={3.5} />
       <ellipse cx={14} cy={35} rx={5.5} ry={4.5} fill="#fff" {...st} />
       <ellipse cx={32} cy={31} rx={5.5} ry={4.5} fill="#fff" {...st} />
     </g>

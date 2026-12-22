@@ -100,7 +100,7 @@ export function FuriRun({ items, id, tobi }: { items: FuriItem[]; /** ふりか�
           </div>
           {pick && (
             <div className={`nz-ans${pick === nz.seikai ? "" : " miss"}`} aria-live="polite">
-              <p className="nz-ans-t">{bun(pick === nz.seikai ? (tobi ? "せいかい!" : "おぼえてた!") : `こたえは ${nz.seikai}`)}</p>
+              <p className="nz-ans-t">{bun(pick === nz.seikai ? (tobi ? "せいかい!" : "覚{おぼ}えてた!") : `答{こた}えは ${nz.seikai}`)}</p>
               {nz.after && <div className="nz-after"><Figure fig={nz.after} /></div>}
               {nz.shiki && <p className="nz-shiki">{nz.shiki}</p>}
               <p>{bun(nz.kotae)}</p>
@@ -161,21 +161,21 @@ export function FuriEnd({ id, road }: { id: string; road: string }) {
   if (!missed.length) {
     return (
       <section className="mx-sec mx-kids mr-end">
-        <p className="mr-end-t">{bun("ぜんぶ おぼえてた!")}</p>
-        <p className="mr-end-s">{bun("この ちょうしで すすもう")}</p>
+        <p className="mr-end-t">{bun("ぜんぶ 覚{おぼ}えてた!")}</p>
+        <p className="mr-end-s">{bun("この 調子{ちょうし}で 進{すす}もう")}</p>
         <Link className="mx-btn mn-end-next" href={road}>みちに もどる</Link>
       </section>
     );
   }
   return (
     <section className="mx-sec mx-kids mr-end">
-      <p className="mr-end-t">{bun(`${missed.length}つ もう 1かい やって みよう`)}</p>
-      <p className="mr-end-s">{bun("もう 1かい とくと、おぼえられるよ。おわったら みちの ふりかえりを もう いちど")}</p>
+      <p className="mr-end-t">{bun(`${missed.length}つ もう 1回{かい} やって みよう`)}</p>
+      <p className="mr-end-s">{bun("もう 1回{かい} とくと、覚{おぼ}えられるよ。終{お}わったら、みちの ふりかえりを もう 一度{いちど}")}</p>
       {/* どの なぞか わかるように、なぞの 1行を ボタンに */}
       {missed.map((m, i) => (
         <Link key={m.href} className={`mr-miss${i === 0 ? " first" : ""}`} href={m.href}>
           <span className="q">{bun(m.line)}</span>
-          <span className="go">もう 1かい とく</span>
+          <span className="go">{bun("もう 1回{かい} とく")}</span>
         </Link>
       ))}
       <Link className="mx-btn ghost sm" href={road}>みちに もどる</Link>
@@ -221,8 +221,8 @@ export function TobiEnd({ id, miss, road, title }: { id: string; miss: number; r
   }
   return (
     <section className="mx-sec mx-kids mr-end">
-      <p className="mr-end-t">{bun("いまの ところから すすもう")}</p>
-      <p className="mr-end-s">{bun("この なぞを とくと、先へ すすめるよ")}</p>
+      <p className="mr-end-t">{bun("今{いま}の 所{ところ}から 進{すす}もう")}</p>
+      <p className="mr-end-s">{bun("この 問題{もんだい}を とくと、先{さき}へ 進{すす}めるよ")}</p>
       {missed.map((m, i) => (
         <Link key={m.href} className={`mr-miss${i === 0 ? " first" : ""}`} href={m.href}>
           <span className="q">{bun(m.line)}</span>

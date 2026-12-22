@@ -42,7 +42,6 @@ export default async function CardPage({ params }: { params: Params }) {
           ))}
         </nav>
         <CardBook grade={g} shelves={gradeCards(g).map((s) => ({ ...s, name: gk(s.name, g) }))} />
-        <p className="cz-note">カードの きろくは、この たんまつの 中だけに のこるよ。</p>
       </div>
     </main>
   );

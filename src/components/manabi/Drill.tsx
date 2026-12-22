@@ -27,6 +27,7 @@ import {
 } from "@/lib/manabi/drill";
 import Burst from "./Burst";
 import { bun } from "./bun";
+import { gkPage } from "@/lib/manabi/gakunen-ji";
 import "./drill.css";
 import { CheerAnim } from "./Cheer";
 
@@ -535,14 +536,14 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
     return (
       <button key={k.id} type="button" className={`mx-card dr-pick mx-s-${k.subj}`} onClick={() => open(k)}>
         <span className="dr-pick-h">
-          <b>{k.title}</b>
-          <small lang="ja">{k.ex}</small>
+          <b>{bun(gkPage(k.title, g))}</b>
+          <small lang="ja">{bun(gkPage(k.ex, g))}</small>
         </span>
         <StampCard stamps={r.stamps} />
         <span className="dr-pick-foot">
           {isKanji ? (
             <span className="mx-chip subj">
-              できた じ {r.ok.length} / {kanji.length}
+              {bun("できた 字{じ}")} {r.ok.length} / {kanji.length}
             </span>
           ) : (
             r.best !== undefined && <span className="mx-chip subj">ベスト {timeText(r.best)}</span>
@@ -565,7 +566,7 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
         />
       ) : (
         <>
-          <h2 className="mx-sec-title">けいさん</h2>
+          <h2 className="mx-sec-title">{bun(gkPage("けいさん", g))}</h2>
           {calc.length > 0 ? (
             <div className="dr-grid">{calc.map(card)}</div>
           ) : (
@@ -573,7 +574,7 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
               <span className="mx-chip">じゅんびちゅう</span> {bun(t(g, "けいさんの ドリルは、いまは 3年生{ねんせい}までだよ。", "計算{けいさん}のドリルは、いまは3年生{ねんせい}までだよ。"))}
             </p>
           )}
-          <h2 className="mx-sec-title">かんじ</h2>
+          <h2 className="mx-sec-title">{bun(gkPage("かんじ", g))}</h2>
           <div className="dr-grid">{kj.map(card)}</div>
         </>
       )}

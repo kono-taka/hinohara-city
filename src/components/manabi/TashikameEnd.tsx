@@ -10,8 +10,8 @@ export default function TashikameEnd({ id, unit, road }: { id: string; unit: str
   if (rec?.tobi) {
     return (
       <section className="mx-sec mx-kids mr-end">
-        <p className="mr-end-t">{bun("3もん ぜんぶ できた!")}</p>
-        <p className="mr-end-s">{bun("ここは とばして、つぎへ すすめるよ")}</p>
+        <p className="mr-end-t">{bun("3問{もん} ぜんぶ できた!")}</p>
+        <p className="mr-end-s">{bun("ここは とばして、次{つぎ}へ 進{すす}めるよ")}</p>
         <Link className="mx-btn mn-end-next" href={road}>みちに もどる</Link>
       </section>
     );
@@ -19,8 +19,8 @@ export default function TashikameEnd({ id, unit, road }: { id: string; unit: str
   return (
     <section className="mx-sec mx-kids mr-end">
       <p className="mr-end-t">{bun("あと すこし!")}</p>
-      <p className="mr-end-s">{bun("まちがえた もんだいが あったね。この なぞを まなびに いこう")}</p>
-      <Link className="mx-btn mn-end-next" href={unit}>まなびに いく</Link>
+      <p className="mr-end-s">{bun("まちがえた 問題{もんだい}が あったね。ここから 学{まな}ぼう")}</p>
+      <Link className="mx-btn mn-end-next" href={unit}><span>{bun("学{まな}びに いく")}</span></Link>
       <Link className="mx-btn ghost sm" href={road}>みちに もどる</Link>
     </section>
   );

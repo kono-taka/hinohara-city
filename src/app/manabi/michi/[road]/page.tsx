@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ road: str
   if (!r) return {};
   const gs = roadCourses(r).map((c) => c.grade);
   const nen = `${gs[0]}〜${gs[gs.length - 1]}年`;
-  return manabiMeta({ title: `${r.name}(${nen}を1本の道で)`, description: `小学${nen}の単元を、学年で区切らず1本の道に並べました。どこからでも進めて、つまずいたら前にもどれます。`, path: `/manabi/michi/${r.key}` });
+  return manabiMeta({ title: `${plain(r.name)}(${nen}を1本の道で)`, description: `小学${nen}の単元を、学年で区切らず1本の道に並べました。どこからでも進めて、つまずいたら前にもどれます。`, path: `/manabi/michi/${r.key}` });
 }
 
 

@@ -72,7 +72,7 @@ export default async function EigoScenePage({ params }: { params: Params }) {
           tocLabel="ばめんの いちらん"
           id={`eigo/${s.slug}`}
           path={`/manabi/eigo/${s.slug}`}
-          label={`えいごで はなそう ${s.en}`}
+          label={`英語で話そう ${s.en}`}
           hasPractice={false}
           toc="/manabi/eigo"
           prev={prev ? { href: `/manabi/eigo/${prev.slug}`, title: <>{prev.en} {prev.title}</> } : undefined}
@@ -91,7 +91,7 @@ export default async function EigoScenePage({ params }: { params: Params }) {
         <div className="mx-wrap">
           <nav className="mx-crumb">
             <Link href="/manabi">まなび</Link><span>›</span>
-            <Link href="/manabi/eigo">えいごで はなそう</Link><span>›</span>
+            <Link href="/manabi/eigo">英語で話そう</Link><span>›</span>
             <span>{s.title}</span>
           </nav>
           <span className="mx-chip glass mx-in">めやす {s.meyasu}ねん〜</span>

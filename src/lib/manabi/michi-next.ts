@@ -33,7 +33,7 @@ export type RoadNazo = {
 export type Kiroku = { units: Record<string, { koma?: number[]; done?: number; tobi?: true } | undefined>; last?: { path: string } };
 
 export type NazoState = "mada" | "tochuu" | "toketa" | "tobikoeta";
-export const STATE_WORD: Record<NazoState, string> = { mada: "まだ", tochuu: "とちゅう", toketa: "とけた", tobikoeta: "とびこえた" };
+export const STATE_WORD: Record<NazoState, string> = { mada: "まだ", tochuu: "とちゅう", toketa: "できた", tobikoeta: "とびこえた" };
 
 export function nazoState(n: RoadNazo, k: Kiroku): NazoState {
   const r = k.units[n.id];

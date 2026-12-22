@@ -50,7 +50,7 @@ export default function NextNazo({ road, name, list, starts }: { road: string; /
         <p className="ob-next-h">
           <b>{bun(name)}</b>
           {x && (
-            <span className="ob-next-n" aria-label={`${list.length}この うち ${toketa}こ とけた`}>
+            <span className="ob-next-n" aria-label={`${list.length}この うち ${toketa}こ できた`}>
               <span className="bar" aria-hidden="true"><i style={{ width: `${Math.round((toketa / list.length) * 100)}%` }} /></span>
               {toketa} / {list.length}
             </span>
@@ -58,7 +58,7 @@ export default function NextNazo({ road, name, list, starts }: { road: string; /
         </p>
         {x?.word === "ふりかえり" ? (
           <>
-            <p className="ob-q">{bun("まえに といた 問{と}いを 3つ、もう いちど とくよ")}</p>
+            <p className="ob-q">{bun("前{まえ}に といた 問題{もんだい}を 3つ、もう 一度{いちど} とくよ")}</p>
             <Link href={x.href} className="mx-btn ob-go" onClick={() => setFrom(r)}>ふりかえる</Link>
           </>
         ) : x ? (

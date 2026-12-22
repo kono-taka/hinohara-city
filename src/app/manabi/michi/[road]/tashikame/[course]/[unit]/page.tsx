@@ -46,10 +46,10 @@ export default async function TashikamePage({ params }: { params: Promise<{ road
   const stages: Stage[] = [
     {
       id: "nazo",
-      label: "なぞ",
+      label: "たしかめ",
       node: (
         <section className="mx-sec mx-kids mr-nazo">
-          <p className="mr-nazo-k">なぞ</p>
+          <p className="mr-nazo-k">たしかめ</p>
           {/* 単元の 入口と 同じ なぞ(ぱっと見の 絵は えらぶ ところが ないので 出さない) */}
           {zu && <div className="nz-card"><NazoZu zu={u.nazo!.zu} imi={u.nazo!.imi} /></div>}
           <h1 className="mr-nazo-t">{bun(zu ? u.nazo!.line : toiOf(u))}</h1>

@@ -13,7 +13,7 @@ export default function MichiProg({ ids }: { ids: string[] }) {
   const n = ids.filter((id) => store.units[id]?.done).length;
   if (!n) return null;
   return (
-    <span className="ob-prog" role="img" aria-label={`${ids.length}この うち ${n}こ とけた`}>
+    <span className="ob-prog" role="img" aria-label={`${ids.length}この うち ${n}こ できた`}>
       <span className="bar" aria-hidden="true">
         <i style={{ width: `${Math.max(4, Math.round((n / ids.length) * 100))}%` }} />
       </span>

@@ -28,6 +28,8 @@ import { kazuNazo } from "@/lib/manabi/kazu-nazo";
  */
 
 type State = { value: string; result: "ok" | "ng" | "open" | null; miss: number; shown: boolean };
+/** こたえが 出た(正解、または 正解を 決めない 問題に こたえた) */
+const solved = (s: State) => s.result === "ok" || s.result === "open";
 const blank = (): State => ({ value: "", result: null, miss: 0, shown: false });
 
 /**
@@ -288,7 +290,7 @@ export function ExItem({
       </Flash>
       {tap ? null : ex.choices ? (
         // 長い えらびが 1つでも あれば、ぜんぶ 横いっぱいの 1列に そろえる(12/16 たか「選択肢のサイズ/文字寄せがブレる」)
-        <div className={`mn-choices${ex.choices.some((c) => c.length > 6) ? " list" : ""}`}>
+        <div className={`mn-choices${ex.choices.some((c) => c.length > 6) ? " list" : " even"}`} style={{ ["--cw" as string]: Math.max(...ex.choices.map((c) => c.replace(/\{[^}]*\}/g, "").length)) }}>
           {orderChoices(ex).map((c, i) => (
             <button key={c} type="button" data-v={c} className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
               {!digitNames && i < 9 && <span className="mn-choice-n" aria-hidden="true">{i + 1}</span>}
@@ -340,7 +342,7 @@ export function ExItem({
       )}
       {s.result === "ng" && <div key={s.miss} className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" /><span>{bun(retryLine(ex, s.value, s.miss))}</span></div>}
       {s.result === "open" && (
-        <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
+        <div className="mn-res open"><span>{bun(`「${s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。`)}</span></div>
       )}
       {s.result === "open" && ex.then && <div className="mn-after"><p className="mn-after-t">{bun(ex.then)}</p></div>}
       {s.miss > 0 && s.result !== "ok" && (
@@ -382,7 +384,6 @@ function PracticeList({ items, figs, onAllDone, onStuck, more }: { items: Exerci
   useEffect(() => {
     if (items.length > 1) setSub((cur + 1) / items.length);
   }, [cur, items.length, setSub]);
-  const solved = (s: State) => s.result === "ok" || s.result === "open";
   const okCount = state.filter(solved).length;
   const allOpen = items.every((x) => x.open);
   const finished = okCount === items.length;
@@ -494,7 +495,8 @@ export function StepCheck({ ex, n, onDone }: { ex: Exercise; n: number; onDone?:
         className="mn-ex-step"
         onChange={(p) => {
           const next = { ...s, ...p };
-          if (next.result === "ok" && s.result !== "ok") onDone?.();
+          // 正解を 決めない 問題(open)も、こたえたら できた
+          if (solved(next) && !solved(s)) onDone?.();
           setS(next);
         }}
       />
@@ -603,7 +605,7 @@ export default function Practice({
       {/* みちから 来た 子が つまずいたら、もとの なぞを 1つ 見せる(1回だけ)。学年・単元名は 言わない(設計案 4.5) */}
       {stuck === "open" && mae && (
         <div className="mn-modoru" role="dialog" aria-labelledby="mn-modoru-h">
-          <p id="mn-modoru-h" className="mn-modoru-h">{bun("この なぞが とけると、いまの なぞも とけるよ")}</p>
+          <p id="mn-modoru-h" className="mn-modoru-h">{bun("これが わかると、今{いま}の 問題{もんだい}も とけるよ")}</p>
           <p className="mn-modoru-nazo"><span className="q" aria-hidden="true">?</span><span>{bun(mae.toi)}</span></p>
           <Link className="mx-btn mn-modoru-go" href={mae.href}>いって みる</Link>
           <button type="button" className="mx-btn ghost mn-modoru-stay" onClick={() => setStuck("closed")}>このまま つづける</button>

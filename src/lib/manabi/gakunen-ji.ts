@@ -55,5 +55,9 @@ export function gk(text: string, g: number, words: [string, string][] = WORDS): 
 export const BTN_WORDS: [string, string][] = [["もんだい", "問題"], ["たんげん", "単元"], ["つぎ", "次"]];
 export const gkBtn = (text: string, g: number) => gk(text, g, BTN_WORDS);
 
+/** 学年の ページ・ドリル・カード・メニューの 見出しに 出る ことば。教科名と 同じ きまりで、習う 学年から 漢字に(6年生に「かんじの れんしゅう」と 出さない) */
+export const PAGE_WORDS: [string, string][] = [...WORDS, ["れんしゅう", "練習"], ["けいさん", "計算"], ["もんだい", "問題"], ["ことば", "言葉"], ["もじ", "文字"]];
+export const gkPage = (text: string, g: number) => gk(text, g, PAGE_WORDS);
+
 /** ふりがなの 書き方を はずす(title や aria-label 用) */
 export const gkPlain = (text: string, g: number) => gk(text, g).replace(/\{[^}]*\}/g, "");

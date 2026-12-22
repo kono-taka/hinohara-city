@@ -58,14 +58,14 @@ export default function KanjiBoard({ groups, grade, parts, nakama, radicals }: B
 
   return (
     <>
-      <section className="kj-recall mx-run-hide" aria-label="おもいだす れんしゅう">
+      <section className="kj-recall mx-run-hide" aria-label="思い出す 練習">
         <div>
-          <h2>おもいだす れんしゅう</h2>
+          <h2>{bun("思{おも}い出{だ}す 練習{れんしゅう}")}</h2>
           <p>{bun("言葉{ことば}の 中{なか}の 漢字{かんじ}を 思{おも}い出{だ}して 選{えら}ぶよ。まちがえた 字{じ}から 先{さき}に 出{で}るよ。")}</p>
           <div className="kj-meter" aria-label={`おぼえた かんじ ${done}じ / ${all.length}じ`}>
             <span style={{ width: `${(done / all.length) * 100}%` }} />
           </div>
-          <small>おぼえた かんじ {done} / {all.length}</small>
+          <small>{bun("覚{おぼ}えた 漢字{かんじ}")} {done} / {all.length}</small>
         </div>
         <button
           type="button"
@@ -87,7 +87,7 @@ export default function KanjiBoard({ groups, grade, parts, nakama, radicals }: B
                 {g.mark && <span className="kj-mark">{g.mark}</span>}
                 {g.name}
                 <small>
-                  {g.lead}・{g.list.length}じ
+                  {g.lead}・{bun(`${g.list.length}字{じ}`)}
                 </small>
               </h2>
               <div className="kj-grid">
