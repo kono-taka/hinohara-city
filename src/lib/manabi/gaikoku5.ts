@@ -370,7 +370,7 @@ const units: Unit[] = [
     cs: ["S2", "W1", "K2"],
     aim: "We have 〜. / We can 〜. を使い、日野原のよいところを英語で発表し、短い文を書き写してポスターにする。",
     intro: [
-      { t: "photo", src: "/manabi/photo/gaikoku5-my-town.webp", w: 1200, h: 896, alt: "海と山の見えるおかで、5年生がまちのポスターをかかげている" },
+      { t: "photo", src: "/manabi/photo/gaikoku5-my-town-yama.webp", w: 1200, h: 896, alt: "山と川の見えるおかで、5年生がまちのポスターをかかげている" },
       { t: "say", who: "hinopon", text: "日野原{ひのはら}のいいところを、世界{せかい}の人{ひと}に伝{つた}えたいぽん!" },
       { t: "say", who: "harasensei", text: "ほうほう、日野原{ひのはら}のいいところを、まず3つ考{かんが}えてみよう。" },
     ],
