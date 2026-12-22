@@ -28,6 +28,8 @@ import { kazuNazo } from "@/lib/manabi/kazu-nazo";
  */
 
 type State = { value: string; result: "ok" | "ng" | "open" | null; miss: number; shown: boolean };
+/** こたえが 出た(正解、または 正解を 決めない 問題に こたえた) */
+const solved = (s: State) => s.result === "ok" || s.result === "open";
 const blank = (): State => ({ value: "", result: null, miss: 0, shown: false });
 
 /**
@@ -340,7 +342,7 @@ export function ExItem({
       )}
       {s.result === "ng" && <div key={s.miss} className="mn-res ng"><CharacterAnim id="noppy" anim="fall" size={52} label="" /><span>{bun(retryLine(ex, s.value, s.miss))}</span></div>}
       {s.result === "open" && (
-        <div className="mn-res open">「{s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。</div>
+        <div className="mn-res open"><span>{bun(`「${s.value}」と かんがえたんだね。どうして そう おもったのか、だれかに はなして みよう。`)}</span></div>
       )}
       {s.result === "open" && ex.then && <div className="mn-after"><p className="mn-after-t">{bun(ex.then)}</p></div>}
       {s.miss > 0 && s.result !== "ok" && (
@@ -382,7 +384,6 @@ function PracticeList({ items, figs, onAllDone, onStuck, more }: { items: Exerci
   useEffect(() => {
     if (items.length > 1) setSub((cur + 1) / items.length);
   }, [cur, items.length, setSub]);
-  const solved = (s: State) => s.result === "ok" || s.result === "open";
   const okCount = state.filter(solved).length;
   const allOpen = items.every((x) => x.open);
   const finished = okCount === items.length;
@@ -494,7 +495,8 @@ export function StepCheck({ ex, n, onDone }: { ex: Exercise; n: number; onDone?:
         className="mn-ex-step"
         onChange={(p) => {
           const next = { ...s, ...p };
-          if (next.result === "ok" && s.result !== "ok") onDone?.();
+          // 正解を 決めない 問題(open)も、こたえたら できた
+          if (solved(next) && !solved(s)) onDone?.();
           setS(next);
         }}
       />

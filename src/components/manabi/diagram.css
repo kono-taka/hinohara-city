@@ -39,6 +39,7 @@
 .mx .dg-list .ic { flex: none; }
 .mx .dg-kinds { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 12px; align-items: stretch; }
 .mx .dg-kinds ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; width: 100%; }
+.mx .dg-kinds li:only-child { grid-column: 1 / -1; }
 .mx .dg-kinds li { font-size: 16px; font-weight: 700; line-height: 1.6; background: var(--mx-surface); border-radius: 10px; padding: 6px 10px; }
 .mx .dg-cmp-card p { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
 
