@@ -467,9 +467,9 @@ function KonchuYaku({ caption }: { caption?: string }) {
         <circle cx={60} cy={88} r={7} fill={YELLOW} stroke={INK} strokeWidth={1.5} />
         <ellipse cx={96} cy={52} rx={11} ry={7} fill={YELLOW} stroke={INK} strokeWidth={1.8} />
         <path d="M92 46V58M98 46V58" stroke={INK} strokeWidth={2} />
-        <ellipse cx={92} cy={42} rx={7} ry={4} fill="#dff1ff" stroke={INK} strokeWidth={1.2} />
-        <circle cx={104} cy={52} r={4} fill="#5b4a2f" />
-        <Arrow from={[92, 62]} to={[70, 82]} color={RED} width={2.5} />
+        <ellipse cx={99} cy={42} rx={7} ry={4} fill="#dff1ff" stroke={INK} strokeWidth={1.2} />
+        <circle cx={86} cy={52} r={4} fill="#5b4a2f" />
+        <Arrow from={[88, 62]} to={[70, 80]} color={RED} width={2.5} />
       </g>
       {/* 2 おちばを 土に もどす(ダンゴムシ) */}
       <g>
