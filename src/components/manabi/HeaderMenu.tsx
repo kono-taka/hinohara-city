@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/manabi/progress";
-import { gk } from "@/lib/manabi/gakunen-ji";
+import { gkPage } from "@/lib/manabi/gakunen-ji";
 import { Illust, type IllustName } from "./Illust";
 import { bun } from "./bun";
 import { MICHI_GROUPS, MONO } from "@/lib/manabi/sitemap";
@@ -59,7 +59,7 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
   const { units, last } = useProgress();
   const g = grade;
   const host = useHost();
-  const k = (s: string) => bun(gk(s, kanjiOk));
+  const k = (s: string) => bun(gkPage(s, kanjiOk));
 
   // ページが かわったら とじる
   useEffect(() => {
@@ -149,8 +149,8 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
             {MONO.map((x) => (
               <Item key={x.key} href={x.href} here={path === x.href || path.startsWith(`${x.href}/`)} icon={<Illust name={MONO_ICON[x.key] ?? "book"} size={36} />} title={bun(x.name)} sub={bun(x.sub)} />
             ))}
-            <Item href={`/manabi/card/${g}`} here={path.startsWith("/manabi/card/")} icon={<Illust name="hinopon" size={36} />} title={k(`${g}ねんせいの カード`)} sub={cardSub && bun(cardSub)} />
-            <Item href={`/manabi/drill/${g}`} here={path.startsWith("/manabi/drill/")} icon={<Illust name="pencil" size={36} />} title={k(`${g}ねんせいの ドリル`)} sub={g <= 3 ? "けいさんと かんじの もんだい" : k("かんじの もんだい")} />
+            <Item href={`/manabi/card/${g}`} here={path.startsWith("/manabi/card/")} icon={<Illust name="hinopon" size={36} />} title={k(`${g}ねんせいの カード`)} sub={cardSub && k(cardSub)} />
+            <Item href={`/manabi/drill/${g}`} here={path.startsWith("/manabi/drill/")} icon={<Illust name="pencil" size={36} />} title={k(`${g}ねんせいの ドリル`)} sub={k(g <= 3 ? "けいさんと かんじの もんだい" : "かんじの もんだい")} />
           </ul>
 
           <h2 className="mx-menu-h">{bun("学年{がくねん}で さがす")}</h2>

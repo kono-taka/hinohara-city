@@ -109,7 +109,7 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
                           <span className="tx">
                             <small>{`ばめん・${b.kisetsu}`}</small>
                             <span className="t">{bun(b.title)}</span>
-                            <span className="s">ならった ことを つかう ばめん</span>
+                            <span className="s">{bun("習{なら}った ことを 使{つか}う ばめん")}</span>
                           </span>
                         </Link>
                       </li>
@@ -171,7 +171,7 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
                       {st === "goal" ? (
                         <div className="up-card">
                           <small>ふりかえり</small>
-                          <span className="t">{bun("まえに といた なぞを 3つ、もう いちど とくよ")}</span>
+                          <span className="t">{bun("前{まえ}に といた 問題{もんだい}を 3つ、もう 一度{いちど} とくよ")}</span>
                           <Link href={nHref(x)} className="up-go">はじめる</Link>
                         </div>
                       ) : (
@@ -219,7 +219,7 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
                         ) : u.tags.length > 0 && <span className="tags">{u.tags.join("・")}</span>}
                         <Link href={nHref(x)} className="up-go">{now ? "つづける" : "はじめる"}</Link>
                         {/* 学年の ない みち: なぞが もう わかるなら、たしかめて とびこえる(単元を はじめる 前だけ) */}
-                        {x.first && !units[uid(u)] && tobi?.(u) && <Link href={tobi(u)!} className="up-tobi">もう わかる? 3もんで とばす</Link>}
+                        {x.first && !units[uid(u)] && tobi?.(u) && <Link href={tobi(u)!} className="up-tobi"><span>{bun("もう わかる? 3問{もん}で とばす")}</span></Link>}
                       </div>
                     ) : x.first ? (
                       <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
@@ -240,8 +240,7 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
           </section>
         );
       })}
-      {got === all.length && all.length > 0 && <p className="up-all">ぜんぶ できたね。すきな たんげんを もう いちど やっても いいよ。</p>}
-      <p className="up-note">いろが ついた ところは、さいごまで できた たんげん。しるしは この たんまつの 中だけに のこるよ。</p>
+      {got === all.length && all.length > 0 && <p className="up-all">{bun("ぜんぶ できたね。好{す}きな 所{ところ}を もう 一度{いちど} やっても いいよ。")}</p>}
     </div>
   );
 }

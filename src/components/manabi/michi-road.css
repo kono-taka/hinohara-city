@@ -13,7 +13,7 @@
 .mx .mr-nazo-s { margin: 0; font-size: 15px; color: var(--mx-ink-2); }
 .mx .mr-end { display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: center; }
 .mx .mr-end-t { margin: 24px 0 8px; font-size: 24px; font-weight: 700; }
-:root .mx .mr-end .mx-btn { display: flex; justify-content: center; text-align: center; }
+:root .mx .mr-end .mx-btn { display: flex; justify-content: center; align-items: center; text-align: center; }
 .mx .mr-end-s { margin: -4px 0 12px; font-size: 16px; line-height: 1.7; color: var(--mx-ink-2); }
 /* ふりかえりの おしまい: まちがえた なぞへ もどる カード(なぞの 1行+うごき) */
 .mx .mr-miss { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d9dce3; color: var(--mx-ink); text-decoration: none; text-align: left; }

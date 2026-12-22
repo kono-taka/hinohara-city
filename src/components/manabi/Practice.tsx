@@ -288,7 +288,7 @@ export function ExItem({
       </Flash>
       {tap ? null : ex.choices ? (
         // 長い えらびが 1つでも あれば、ぜんぶ 横いっぱいの 1列に そろえる(12/16 たか「選択肢のサイズ/文字寄せがブレる」)
-        <div className={`mn-choices${ex.choices.some((c) => c.length > 6) ? " list" : ""}`}>
+        <div className={`mn-choices${ex.choices.some((c) => c.length > 6) ? " list" : " even"}`} style={{ ["--cw" as string]: Math.max(...ex.choices.map((c) => c.replace(/\{[^}]*\}/g, "").length)) }}>
           {orderChoices(ex).map((c, i) => (
             <button key={c} type="button" data-v={c} className={`mn-choice ${s.value === c ? "picked" : ""}`} onClick={(e) => check(c, e.currentTarget)}>
               {!digitNames && i < 9 && <span className="mn-choice-n" aria-hidden="true">{i + 1}</span>}
@@ -603,7 +603,7 @@ export default function Practice({
       {/* みちから 来た 子が つまずいたら、もとの なぞを 1つ 見せる(1回だけ)。学年・単元名は 言わない(設計案 4.5) */}
       {stuck === "open" && mae && (
         <div className="mn-modoru" role="dialog" aria-labelledby="mn-modoru-h">
-          <p id="mn-modoru-h" className="mn-modoru-h">{bun("この なぞが とけると、いまの なぞも とけるよ")}</p>
+          <p id="mn-modoru-h" className="mn-modoru-h">{bun("これが わかると、今{いま}の 問題{もんだい}も とけるよ")}</p>
           <p className="mn-modoru-nazo"><span className="q" aria-hidden="true">?</span><span>{bun(mae.toi)}</span></p>
           <Link className="mx-btn mn-modoru-go" href={mae.href}>いって みる</Link>
           <button type="button" className="mx-btn ghost mn-modoru-stay" onClick={() => setStuck("closed")}>このまま つづける</button>

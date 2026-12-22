@@ -382,7 +382,7 @@
 /* 学年ページの 上の 学年の えらびは 小さく 1行(「3年」)。題との 間は ひろく(たか 12/17「えらんだ後は そんなに 重要でない」「距離が近い」) */
 :root .mx .gr-pick.compact .gr-tile { display: flex; align-items: baseline; justify-content: center; gap: 1px; padding: 9px 4px 10px; border-radius: 14px; }
 :root .mx .gr-pick.compact .gr-tile .n { font-size: 20px; line-height: 1; }
-:root .mx .gr-pick.compact .gr-tile .t { font-size: 13px; line-height: 1; }
+:root .mx .gr-pick.compact .gr-tile .t { font-size: 14px; line-height: 1; }
 :root .mx .gr-pick.compact .gr-tile .t rt, :root .mx .gr-pick.compact .gr-tile .t ruby::before { display: none; }
 :root .mx .gr-hero .gr-pick.compact + h1 { margin-top: 40px; }
 
@@ -483,7 +483,7 @@
 /* 学年ページの カードの 入口: あたらしい カードの しるしは ここに(メニューには 出さない。たか 12/17) */
 :root .mx .gr-cardentry .big { color: var(--ac-deep); }
 :root .mx .gr-cardentry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-:root .mx .gr-new { font-style: normal; font-size: 13px; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 999px; background: #ef4a3a; color: #fff; }
+:root .mx .gr-new { font-style: normal; font-size: 14px; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 999px; background: #ef4a3a; color: #fff; }
 :root .mx .gr-news { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 12px 16px; min-height: 52px; box-sizing: border-box; border-radius: 16px; background: #fff; box-shadow: var(--sp-card); color: var(--mx-ink, #1f2328); font-weight: 700; text-decoration: none; }
 :root .mx .gr-news span { flex: 1; }
 :root .mx .gr-news svg { color: var(--ac-deep); }
@@ -495,3 +495,29 @@
 @keyframes mx-kakuu-hi { 0%, 40% { background: #fff3b0; } 100% { background: transparent; } }
 /* 写真の すぐ 下の 説明は、ふりがなの ぶん 写真から はなす(DS #furigana、check:ruby) */
 :root .mx .mn-photo > .mn-cap { margin-top: 0.5em; }
+
+/* 押せる ものは 44px 以上、字は 14px 以上(design.ts sizes)。総点検 12/23 で 足りなかった 所を そろえる */
+:root .mx .mx-logo { min-width: 44px; }
+:root .mx .mx-adult-tag { min-height: 44px; }
+:root .mx .gj-table .gj-colhead button { min-height: 44px; }
+:root .mx .gr-tile .t { font-size: 15px; }
+:root .mx .gr-tile .s { font-size: 14px; }
+:root .mx .uc-foot span { font-size: 14px; }
+/* 上の 進みバー・たしかめの 点: 見た目は 細い まま、押せる 範囲だけ 44px に(すきま 4px の まん中まで。となりとは 重ねない) */
+.mx .mn-flow > .mn-trail button { position: relative; }
+.mx .mn-flow > .mn-trail button::after { content: ""; position: absolute; inset: -8px -2px; }
+:root .mx .mn-step-checks-bar ol { gap: 0; }
+:root .mx .mn-step-checks-bar button, :root .mx .mn-step-checks-bar li.cur button { width: 44px; height: 44px; }
+/* 小さすぎた 字 */
+:root .mx .kj-tabs a small, :root .mx .kj-recall small, :root .mx .kj-head dt, :root .mx .kj-steps button b, :root .mx .kj-again, :root .mx .kj-note small, :root .mx .kj-nav-pos { font-size: 14px; }
+:root .mx .ob-mono .ob-nen small, :root .mx .ob-prog, :root .mx .ob-item small, :root .mx .ob-mae small { font-size: 14px; }
+:root .mx .up-tag.mini, :root .mx .mw-ar .s, :root .mx .czc-q1-th { font-size: 14px; }
+:root .mx .kg-e small, :root .mx .kg-qr small, :root .mx .kg-modosu small, :root .mx .mi-nums small, :root .mx .mi-list small { font-size: 14px; }
+/* みじかい えらびも、1つの 問題の 中では ぜんぶ 同じ 大きさに(いちばん 長い ことばの 字数 --cw から きめる)。大きさの ちがいが 答えの 手がかりに 見えない ように */
+:root .mx .mn-choices.even { display: grid; grid-template-columns: repeat(auto-fill, min(100%, calc(var(--cw) * 19px + 44px))); }
+:root .mx .mn-choices.even .mn-choice { width: 100%; padding-left: 10px; padding-right: 10px; text-align: center; }
+/* マウスの 端末では 番号が つくので、その分 広く、番号の 位置を そろえる */
+@media (hover: hover) and (pointer: fine) {
+  :root .mx .mn-choices.even { grid-template-columns: repeat(auto-fill, min(100%, calc(var(--cw) * 19px + 82px))); }
+  :root .mx .mn-choices.even .mn-choice { padding-left: 24px; text-align: left; }
+}

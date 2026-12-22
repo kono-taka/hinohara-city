@@ -12,7 +12,7 @@ import "./eigo.css";
 
 export const metadata: Metadata = manabiMeta({
   path: "/manabi/eigo",
-  title: "えいごで はなそう(小学生の英会話練習)",
+  title: "英語で話そう(小学生の英会話練習)",
   description: "あいさつ、お店での注文、道案内。生活の場面で、英語を聞いて、まねして、相手との会話で身につける、日野原市の無料の英会話練習。1年生から。",
 });
 
@@ -24,9 +24,9 @@ export default function EigoTop() {
         <div className="mx-hero-shape b" />
         <div className="mx-wrap">
           <nav className="mx-crumb">
-            <Link href="/manabi">まなび</Link><span>›</span><span>えいごで はなそう</span>
+            <Link href="/manabi">まなび</Link><span>›</span><span>英語で話そう</span>
           </nav>
-          <h1 className="mx-in">えいごで はなそう</h1>
+          <h1 className="mx-in">{bun("英語{えいご}で 話{はな}そう")}</h1>
           <p className="mx-in" style={{ ["--i" as string]: 1 }}>
             {bun("ばめんごとに、きいて、まねして、あいてと はなして みよう。こえに だすほど、口{くち}が おぼえるよ。")}
           </p>

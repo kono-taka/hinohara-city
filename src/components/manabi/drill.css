@@ -121,9 +121,10 @@
 }
 
 /* 学年の タブ */
-.mx .dr-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--mx-sp-5) 0 0; }
-.mx .dr-tabs a { text-decoration: none; font-weight: 900; font-size: 15px; border: 2px solid rgba(255, 255, 255, 0.6); color: #fff; border-radius: 20px; padding: 6px 14px; }
-.mx .dr-tabs a.on { background: #fff; color: var(--mx-subj-deep); border-color: #fff; }
+.mx .dr-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 440px; gap: 6px; margin: var(--mx-sp-5) 0 0; }
+/* 頭の 地は 白に 近い うすい 色(note.css)なので、字は 墨、えらんだ 学年だけ 教科の 色。白い 字・白い ふちだと 見えない */
+.mx .dr-tabs a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; text-decoration: none; font-weight: 700; font-size: 16px; border: 2px solid var(--mx-line); background: #fff; color: var(--mx-ink); border-radius: 24px; padding: 6px 4px; }
+.mx .dr-tabs a.on { background: var(--mx-ink); color: #fff; border-color: var(--mx-ink); }
 
 /* おうちのかたへ: くわしい説明は たたんでおく */
 .mx .dr-more { margin-top: 8px; }

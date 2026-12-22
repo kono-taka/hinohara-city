@@ -229,7 +229,7 @@
 /* 上下の うすい もや(たか 12/20「道の 画面 上下に 微妙な スモッグを かけて、奥行きと 先が 気になる 感じ、いまに フォーカス」)。
  * 画面に はりつく 高さ 0 の 箱から、白い グラデーションと 少しの ぼかしを 上下に のばす。押す じゃまは しない。
  * 上は 帯(.mw-bar)の すぐ下。地図の いちばん 上(タブ・数)に かからない ように、少し スクロール してから 出る */
-.mx .mw-smog { position: sticky; height: 0; z-index: 6; pointer-events: none; }
+.mx .mw-smog { position: sticky; height: 0; z-index: var(--mx-z-sticky); pointer-events: none; }
 .mx .mw-smog::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
 /* ぼかし(backdrop-filter)は 使わない: 動く 中身の 上に 画面いっぱいで のせると スクロールの たびに かき直しになり、iOS では はりつく 箱の 中で こわれる(WebKit bug 298709)。白の グラデーションだけで もやに 見える */
 .mx .mw-smog.top { top: 128px; opacity: 0; }

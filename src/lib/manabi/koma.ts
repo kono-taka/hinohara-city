@@ -93,7 +93,7 @@ export function komaLabel(k: Koma, u: Unit): string {
  */
 export const usesKoma = (_course: string, u: Unit) => komaOf(u).length > 1;
 
-/** もくじの みちの 呼び名(2026-12-17 たか「道って 語呂 悪い」。ボタン・見出しは ここから) */
-export const MICHI_NAME = "こみち";
+/** みちの 呼び名。ページの 題は「算数の みち」なので、おわりの ボタンも「みちに もどる」(1つの 所に 呼び名は 1つ。2026-12-20 たか) */
+export const MICHI_NAME = "みち";
 /** もくじの 見出しに 出す 名前(はらっぱに かける。たか 12/17) */
 export const MICHI_TITLE = "はらっぱの こみち";

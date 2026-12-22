@@ -27,7 +27,7 @@ export default function NazoPick({ road, list, children }: { /** みちの key(m
   };
   const [view, setView] = useState<View>("michi");
   const byId = useMemo(() => new Map(list.map((n) => [n.id, n])), [list]);
-  // とびこえた なぞは「とけた」の 数に 入れない(12/19 子ども役レビュー「といたのか わからない」)。とけたの 下に 分けて ならべる
+  // とびこえた ところは「とけた」の 数に 入れない(12/19 子ども役レビュー「といたのか わからない」)。とけたの 下に 分けて ならべる
   const toketa = list.filter((n) => nazoState(n, store) === "toketa");
   const tobi = list.filter((n) => nazoState(n, store) === "tobikoeta");
   const mada = list.filter((n) => !store.units[n.id]?.done);
@@ -65,7 +65,7 @@ export default function NazoPick({ road, list, children }: { /** みちの key(m
       {toketa.length + tobi.length > 0 && (
         <div className="ob-tabs" role="group" aria-label="ならべかた">
           <button type="button" aria-pressed={view === "michi"} onClick={() => setView("michi")}>みち</button>
-          <button type="button" aria-pressed={view === "toketa"} onClick={() => setView("toketa")}>とけた {toketa.length}</button>
+          <button type="button" aria-pressed={view === "toketa"} onClick={() => setView("toketa")}>できた {toketa.length}</button>
           <button type="button" aria-pressed={view === "mada"} onClick={() => setView("mada")}>まだ {mada.length}</button>
         </div>
       )}
@@ -73,7 +73,7 @@ export default function NazoPick({ road, list, children }: { /** みちの key(m
       {view === "toketa" && (
         <>
           {grid(toketa)}
-          {tobi.length > 0 && <h2 className="ob-list-h">とびこえた なぞ</h2>}
+          {tobi.length > 0 && <h2 className="ob-list-h">とびこえた ところ</h2>}
           {grid(tobi)}
         </>
       )}
