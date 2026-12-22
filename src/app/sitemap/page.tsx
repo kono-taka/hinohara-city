@@ -198,7 +198,7 @@ const SITEMAP: Section[] = [
           { href: "/sangyo/shoko",          label: "商工業" },
           { href: "/jigyosha",              label: "├ 事業者向け情報まとめ" },
           { href: "/commons",               label: "ひのはらコモンズ（市の無料ツール）" },
-          { href: "/commons/lifeplan",      label: "├ ライフプラン試算" },
+          { href: "/commons/lifeplan",      label: "├ ファイナンシャルプラン試算" },
           { href: "/commons/tedori",        label: "├ 手取り計算" },
           { href: "/commons/furusato",      label: "├ ふるさと納税の上限計算" },
           { href: "/commons/souzoku",       label: "├ 相続税の計算" },

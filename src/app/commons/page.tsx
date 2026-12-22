@@ -87,7 +87,7 @@ export default function CommonsHome() {
             </div>
             <div className="cm-float" style={{ left: "0%", top: "12%", "--d": "0s" } as React.CSSProperties}>
               <span className="cm-icon-tile cm-icon-tile--sm cm-tone-life"><Icon name="growth" /></span>
-              <span>ライフプラン試算<small>95歳までの見通し</small></span>
+              <span>ファイナンシャルプラン試算<small>95歳までの見通し</small></span>
             </div>
             <div className="cm-float" style={{ right: "0%", top: "42%", "--d": "-2s" } as React.CSSProperties}>
               <span className="cm-icon-tile cm-icon-tile--sm cm-tone-money"><Icon name="coin" /></span>

@@ -9,9 +9,9 @@ const tool = commonsTool("lifeplan");
 const src = advisorTool("lifeplan");
 
 export const metadata: Metadata = {
-  title: "ライフプラン試算（無料・登録不要）",
+  title: "ファイナンシャルプラン試算（無料・登録不要）",
   description:
-    "収入・住まい・子育て・老後までのお金の見通しを、無料・登録不要で試算できるシミュレーターのご案内です。日野原市 公共SaaS推進顧問の HINOHARAHIRO が公開しているシミュレーターを、市の無料ウェブツールとしてご案内しています。",
+    "収入・住まい・子育て・老後までのお金の見通し（ライフプラン）を、無料・登録不要で試算できるシミュレーターのご案内です。日野原市 公共SaaS推進顧問の HINOHARAHIRO が公開しているシミュレーターを、市の無料ウェブツールとしてご案内しています。",
   alternates: { canonical: "/commons/lifeplan" },
 };
 
@@ -36,7 +36,7 @@ export default function LifeplanPage() {
       />
       <div className="cm-actions" data-reveal>
         <a className="cm-btn cm-btn--primary cm-btn--lg" href={src.url} target="_blank" rel="noopener noreferrer">
-          ライフプラン試算を始める<Icon name="external" />
+          試算を始める<Icon name="external" />
         </a>
         <span className="cm-note">HINOHARAHIRO のサイトが新しいタブで開きます（登録は要りません）</span>
       </div>
