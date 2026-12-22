@@ -216,8 +216,8 @@ export function checkData({ courses, BAMEN, HOOKS, WAKES, kanjiGrade }) {
 
   for (const c of courses) for (const u of c.units ?? []) {
     const at = `${c.slug}/${u.slug}`;
-    const { title: _t, ...child } = u; // title は 大人向けの 名前(子どもには toi)
-    one(at, { ...child, title: u.toi ? undefined : u.title, hook: HOOKS[at]?.text, wakeText: u.wake ? undefined : WAKES[at] }, u.meyasu ?? c.grade, c.key);
+    // title は 大人向けの 名前(子どもには toi)
+    one(at, { ...u, title: u.toi ? undefined : u.title, hook: HOOKS[at]?.text, wakeText: u.wake ? undefined : WAKES[at] }, u.meyasu ?? c.grade, c.key);
     if (HOOKS[at]) {
       const h = tight(HOOKS[at].text);
       if (hooks.has(h)) add("F2 はじめの ひとことが ほかの 単元と 同じ", at, `${plain(HOOKS[at].text)}(${hooks.get(h)} と 同じ)`);
