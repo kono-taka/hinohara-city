@@ -60,7 +60,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "heart", before: "いう まえは どきどき", act: "「おはよう」と いう", after: "きもちが つながる" }, caption: "あいさつで 心{こころ}が かわる" },
+      { t: "diagram", d: { k: "heart", before: "いう まえは どきどき", act: "「おはよう」と いう", after: "どんな きもち?" }, caption: "言{い}う 前{まえ}と、言{い}った あと" },
       { t: "say", who: "harasensei", text: "みいの 足{あし}が かるく なったのは、どうしてだろう。" },
       { t: "say", who: "cat", name: "みい", text: "言{い}う 前{まえ}は どきどき したけど、言{い}ったら …。" },
       { t: "toi", text: "あいさつを する 前{まえ}と した あとで、みいの 気{き}もちは どう ちがうかな。" },
@@ -112,7 +112,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "heart", before: "むねが おもい", act: "ほんとうの ことを いう", after: "こころが かるい" }, caption: "本当{ほんとう}の ことを 言{い}うと" },
+      { t: "diagram", d: { k: "heart", before: "むねが おもい", act: "ほんとうの ことを いう", after: "どんな きもち?" }, caption: "言{い}う 前{まえ}と、言{い}った あと" },
       { t: "say", who: "harasensei", text: "ぴょんの むねが おもいのは どうしてだろう。" },
       { t: "say", who: "harasensei", text: "次{つぎ}の 日{ひ}、ぴょんは どう したら いいかな。" },
       { t: "toi", text: "本当{ほんとう}の ことを 言{い}うのは、どうして こわいのかな。" },
@@ -163,7 +163,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "compare", a: { title: "ちくちく ことば", icon: "think", text: "あいてが いやな きもちに なる" }, b: { title: "ふわふわ ことば", icon: "heart", text: "あいてが うれしく なる" }, good: "b" }, caption: "言葉{ことば}で 気持{きも}ちは かわる" },
+      { t: "diagram", d: { k: "compare", a: { title: "ちくちく ことば", icon: "think", text: "あいてが いやな きもちに なる" }, b: { title: "ふわふわ ことば", icon: "heart", text: "あいてが うれしく なる" } }, caption: "2つの 言葉{ことば}の かんじ" },
       { t: "say", who: "harasensei", text: "ころは、どんな ことを 考{かんが}えて いたかな。" },
       { t: "toi", text: "言{い}われて いやな 言葉{ことば}と、うれしい 言葉{ことば}。どこが ちがうのかな。" },
       { t: "toi", text: "すきな 遊{あそ}びが ちがう とき、いっしょに たのしむ ほうほうは あるかな。" },
@@ -239,7 +239,7 @@ const units: Unit[] = [
     ],
     learn: [
       { t: "diagram", d: { k: "branch", scene: "ブランコに ならんで いる。10かいで こうたいの きまり", options: [{ text: "きまりを まもる", then: "まって いる ひとも のれる" }, { text: "ずっと のって いる", then: "まって いる ひとは どんな きもち?" }] } },
-      { t: "say", who: "harasensei", text: "どうして「10かいで こうたい」と 言{い}う 決{き}まりが あるのかな。" },
+      { t: "say", who: "harasensei", text: "どうして「10かいで こうたい」と いう 決{き}まりが あるのかな。" },
       { t: "toi", text: "「10かいで こうたい」の 決{き}まりは、だれの ために あるのかな。" },
     ],
     practice: [
@@ -395,7 +395,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "compare", a: { title: "はやい", icon: "run", text: "あっと いうまに できる" }, b: { title: "こつこつ", icon: "practice", text: "まいにち つづけられる" } }, caption: "どちらも すてきな いいところ" },
+      { t: "diagram", d: { k: "compare", a: { title: "はやい", icon: "run", text: "あっと いうまに できる" }, b: { title: "こつこつ", icon: "practice", text: "まいにち つづけられる" } }, caption: "はやい こと、こつこつ すること" },
       { t: "say", who: "harasensei", text: "のろの いいところは、どこだろう。" },
       { t: "toi", text: "はやく はしれる ことの ほかに、どんな いいところが あるかな。" },
     ],
@@ -448,7 +448,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "みんなの ために はたらく" }, { icon: "heart", text: "みんなが たすかる" }, { icon: "star", text: "じぶんも うれしい" }], center: "はたらく よさ" }, caption: "はたらく ことの わ" },
+      { t: "diagram", d: { k: "cycle", items: [{ icon: "hands", text: "みんなの ために はたらく" }, { icon: "heart", text: "みんなが たすかる" }, { icon: "star", text: "じぶんは どんな きもち?" }], center: "かかりの しごと" }, caption: "かかりの 仕事{しごと}を すると" },
       { t: "say", who: "harasensei", text: "ぶうは、どうして にっこり したのかな。" },
       { t: "toi", text: "みんなの ために はたらくと、だれが どんな 気{き}もちに なるかな。" },
     ],
@@ -506,7 +506,7 @@ const units: Unit[] = [
       { q: "生{い}きものを 大切{たいせつ}に する ために できる ことは?", a: "", choices: ["せわを する", "そっと みる", "もとの ばしょに かえす", "むやみに とらない"], open: true },
     ],
     think: ["「いきて いる」って、どういう ことだろう?", "あさがおは 種{たね}を のこす。生{い}きものは どうして 子{こ}どもを のこすのかな?"],
-    kurashi: "自分{じぶん}が うまれた 日{ひ}の ことを、おうちの 人{ひと}に 聞{き}いて みよう。",
+    kurashi: "自分{じぶん}が 小{ちい}さかった ころの ことを、知{し}って いる 人{ひと}に 聞{き}いて みよう。",
     home: "命の授業は、子どもによって受け止め方が大きく異なります。身近な生き物の死や家族の話に触れることもあるため、気持ちを丁寧に受け止めてください。",
     teach: {
       flow: [
@@ -648,7 +648,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "branch", scene: "だれも みて いない とき", options: [{ text: "きまりを まもる", then: "じぶんの こころに うそが ない" }, { text: "やぶって しまう", then: "どんな きもちが のこる?" }, { text: "きまりを かえたい", then: "みんなで はなしあう" }] } },
+      { t: "diagram", d: { k: "branch", scene: "だれも みて いない とき", options: [{ text: "きまりを まもる", then: "どんな きもちに なる?" }, { text: "やぶって しまう", then: "どんな きもちが のこる?" }, { text: "きまりを かえたい", then: "みんなで はなしあう" }] } },
       { t: "say", who: "harasensei", text: "くうは、どうしたら いいと 思{おも}う? どうして そう 思{おも}う?" },
       { t: "toi", text: "だれも 見{み}て いなかったら、約束{やくそく}を やぶっても いいのかな。" },
       { t: "say", who: "harasensei", text: "ほうほう、約束{やくそく}を かえたい ときは、だまって やぶらずに、はなして みる ことも できるね。そう すれば、まって いる ともだちも こまらない。" },
