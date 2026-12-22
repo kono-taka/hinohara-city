@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useProgress } from "@/lib/manabi/progress";
 import { useCardSeen } from "@/lib/manabi/card-seen";
 import { bun } from "./bun";
+import { gkPage } from "@/lib/manabi/gakunen-ji";
 
 /*
  * 学年ページの「カード」の 入口。まだ 見て いない カードが あれば ここに 数を 出す。
@@ -44,7 +45,7 @@ export default function CardEntry({ grade, ids }: { grade: number; ids: string[]
           カード
           {fresh > 0 && <i className="gr-new">{`あたらしい カード ${fresh}まい`}</i>}
         </h3>
-        <p>{bun(sub)}</p>
+        <p>{bun(gkPage(sub, grade))}</p>
       </span>
     </Link>
   );

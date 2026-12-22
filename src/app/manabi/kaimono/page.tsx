@@ -43,7 +43,7 @@ export default function KaimonoPage() {
               label="おかいもの シミュレーション"
               hasPractice={false}
               toc="/manabi/okane"
-              tocLabel="おかね・しゃかいの いちらんへ"
+              tocLabel="お金の みち"
               next={{ href: "/manabi/okane/hoshii-to-hitsuyou", title: "ほしいと ひつよう" }}
             />
           }

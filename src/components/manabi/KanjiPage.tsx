@@ -73,21 +73,14 @@ export default function KanjiPage({ grade }: { grade: Grade }) {
             <span>›</span>
             <span>{bun(gk("かんじ", grade))}</span>
           </nav>
-          <h1 className="mx-in">{bun(gk(`${grade}ねんせいの かんじ`, grade))} {n}じ</h1>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>
-            {grade === 1
-              ? "なかまごとに ならべたよ。かんじを タッチして、みる・わける・かく の じゅんに ためそう。"
-              : grade === 2
-                ? "おなじ ぶぶんを もつ なかまごとに ならべたよ。かんじを タッチして、みる・わける・かく の じゅんに ためそう。"
-                : bun("同{おな}じ部首{ぶしゅ}をもつ字{じ}ごとにならべたよ。漢字{かんじ}をタッチして、「みる・わける・かく」の順{じゅん}にためそう。")}
-          </p>
+          <h1 className="mx-in">{bun(gk(`${grade}ねんせいの かんじ`, grade))} {bun(`${n}字{じ}`)}</h1>
         </div>
       </section>
       <div className="mx-wrap mx-kids" style={{ paddingTop: 24, paddingBottom: 64 }}>
         <nav className="kj-tabs mx-run-hide" aria-label="がくねん">
           {GRADES.map((g) => (
             <Link key={g} href={kanjiHref(g)} aria-current={g === grade ? "page" : undefined} className={g === grade ? "on" : ""}>
-              {bun(gk(`${g}ねん`, grade))}<small>{GRADE_COUNT[g]}じ</small>
+              {bun(gk(`${g}ねん`, grade))}<small>{bun(`${GRADE_COUNT[g]}字{じ}`)}</small>
             </Link>
           ))}
         </nav>

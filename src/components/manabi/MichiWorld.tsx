@@ -1,6 +1,6 @@
 "use client";
 
-import { plain, ruby } from "./bun";
+import { bun, plain, ruby } from "./bun";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import "./michi-world.css";
 import { CHIKEI, meander, roadX, type Zone } from "./michi-world-chikei";
@@ -978,7 +978,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
                 </ul>
                 {/* 飛び級(Duolingo の「ここに 飛び級する?」、たか 12/19): いちばん 手前の グレーの エリアだけ。たしかめの 問題は tobikyu ページ */}
                 {o.tobi && o.head && (
-                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}>もう わかる? 5もんで とばす</a>
+                  <a className="mw-tobi" href={`/manabi/michi/${road}/tobikyu/${o.head}`}><span>{bun("もう わかる? 5問{もん}で とばす")}</span></a>
                 )}
               </div>
             ) : null,

@@ -43,7 +43,7 @@ export default async function TobikyuPage({ params }: { params: Promise<{ road: 
         <section className="mx-sec mx-kids mr-nazo">
           <p className="mr-nazo-k">ここへ とびこす?</p>
           <h1 className="mr-nazo-t">{bun(`「${title}」まで とびこす`)}</h1>
-          <p className="mr-nazo-s">{bun(miss ? `${n}もん とくよ。${n - miss}もん できたら とびこせる` : `${n}もん とくよ。ぜんぶ できたら とびこせる`)}</p>
+          <p className="mr-nazo-s">{bun(miss ? `${n}問{もん} とくよ。${n - miss}問{もん} できたら とびこせる` : `${n}問{もん} とくよ。ぜんぶ できたら とびこせる`)}</p>
         </section>
       ),
     },

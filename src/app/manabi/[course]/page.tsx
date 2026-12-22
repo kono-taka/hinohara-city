@@ -18,6 +18,7 @@ import { unitPhoto } from "@/lib/manabi/unit-card";
 import { bamenOnPath } from "@/lib/manabi/bamen";
 import "@/components/manabi/unit-path.css";
 import { plain } from "@/components/manabi/bun";
+import { MICHI_ITEMS } from "@/lib/manabi/sitemap";
 import { HASHIRA } from "@/lib/manabi/michi";
 import { TAIKEN_NOTE } from "@/lib/manabi/taiken";
 import { breadcrumbLd, courseDescription, courseLabel, courseLd, ldJson, manabiMeta } from "@/lib/manabi/seo";
@@ -42,7 +43,8 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const c = findCourse(course);
   if (!c) notFound();
   const total = c.units.reduce((a, u) => a + u.hours, 0);
-  const name = c.extra ? c.subjectKana : gk(`${c.grade}ねん ${c.subjectKana}`, c.grade);
+  // 3つの力の ページは、トップの みちカードと 同じ 名前で(入口と ページで 名前を かえない)
+  const name = c.extra ? (MICHI_ITEMS.find((x) => x.key === c.slug)?.name ?? c.subjectKana) : gk(`${c.grade}ねん ${c.subjectKana}`, c.grade);
   const hashira = c.extra ? HASHIRA.find((h) => h.course === c.slug) : undefined;
   const roads = roadsOfCourse(c.slug);
   // 体験で 学ぶ 単元を 閉じた 教科は、入口に「これは 学校や おうちで」の ひとことを そえる(taiken.ts)
@@ -87,9 +89,9 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
             {fs.existsSync(path.join(process.cwd(), "public", `/manabi/photo/kyouka-${c.key}.webp`)) ? <SubjFace k={c.key} big /> : <span className="mx-pop-in" style={{ width: 68, height: 68, borderRadius: 22, background: "rgba(255,255,255,0.2)", display: "grid", placeItems: "center", flex: "none" }}><Illust name={`s-${c.key}` as IllustName} size={44} /></span>}
             <h1 className="mx-in">{bun(name)}</h1>
           </div>
-          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? `${c.lead}学年{がくねん}で 分{わ}けずに 並{なら}べて いるよ。どこからでも 始{はじ}められる。` : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
+          <p className="mx-in" style={{ ["--i" as string]: 1 }}>{bun(c.extra ? c.lead : gk(`${c.lead}${c.units.length ? `ぜんぶで ${c.units.length}たんげん。` : ""}`, c.grade))}</p>
           {c.key === "gaikoku" && (
-            <Link href="/manabi/eigo" className="mx-btn ghost mx-in" style={{ marginTop: 12, marginLeft: 10, ["--i" as string]: 3 }}>えいごで はなそう</Link>
+            <Link href="/manabi/eigo" className="mx-btn ghost mx-in" style={{ marginTop: 12, marginLeft: 10, ["--i" as string]: 3 }}>{bun("英語{えいご}で 話{はな}そう")}</Link>
           )}
         </div>
       </section>

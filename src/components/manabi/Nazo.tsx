@@ -48,7 +48,7 @@ export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "t
   const long = nazo.choices.some((c) => c !== "わからない" && plain(c).length > 4);
   return (
     <section className="mx-sec mx-kids nz">
-      <p className="nz-k">{mode === "toi" ? "なぞ" : "さいしょの なぞ"}</p>
+      {mode === "kotae" && <p className="nz-k">{bun("最初{さいしょ}の 問題{もんだい}")}</p>}
       <div className="nz-card">
         <NazoZu zu={nazo.zu} imi={nazo.imi} done={solved} />
         <p className="nz-q">{bun(nazo.line)}</p>
@@ -65,13 +65,13 @@ export default function Nazo({ nazo, id, mode }: { nazo: N; id: string; mode: "t
       {mode === "kotae" && pick && !solved && <p className="nz-yosou">{bun("もう いちど")}</p>}
       {solved && (
         <div className="nz-ans" aria-live="polite">
-          <p className="nz-ans-t">{bun("なぞが とけた!")}</p>
+          <p className="nz-ans-t">{bun("とけた!")}</p>
           {nazo.after && <div className="nz-after"><Figure fig={nazo.after} /></div>}
           {nazo.shiki && <p className="nz-shiki">{nazo.shiki}</p>}
           <p>{bun(nazo.kotae)}</p>
         </div>
       )}
-      {mode === "toi" && yosou && <p className="nz-yosou">{bun("この なぞを ときに いこう")}</p>}
+      {mode === "toi" && yosou && <p className="nz-yosou">{bun("たしかめに いこう")}</p>}
     </section>
   );
 }

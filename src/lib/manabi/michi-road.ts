@@ -9,7 +9,7 @@
  */
 export type Road = {
   key: "sansu" | "kokugo" | "seikatsu" | "rika" | "shakai" | "eigo" | "doutoku" | "katei" | "ongaku" | "zuko" | "taiiku";
-  /** 子どもに 見せる 名前(学校の 教科名。12/18 たかカード決定「さんすうの みち」) */
+  /** 子どもに 見せる 名前。トップの みちカード(sitemap.ts)と 同じ 書き方(漢字+ふりがな)に そろえる。入口と ページで 名前を かえない */
   name: string;
   /** つなぐ 学年の 教科(学年の じゅん) */
   courses: string[];
@@ -19,18 +19,18 @@ export type Road = {
 
 const nen = (s: string, from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => `${s}${from + i}`);
 export const ROADS: Road[] = [
-  { key: "sansu", name: "さんすうの みち", courses: nen("sansu", 1, 6) },
-  { key: "kokugo", name: "こくごの みち", courses: nen("kokugo", 1, 6) },
+  { key: "sansu", name: "算数{さんすう}の みち", courses: nen("sansu", 1, 6) },
+  { key: "kokugo", name: "国語{こくご}の みち", courses: nen("kokugo", 1, 6) },
   // 1・2年の「せいかつ」には 音楽・図工を まとめて 季節の 順に まぜて いる(matome.ts)。みちでは 教科ごとに 分ける(たか 12/19「生活の道が めちゃくちゃ」)
-  { key: "seikatsu", name: "せいかつの みち", courses: nen("seikatsu", 1, 2), subj: ["seikatsu"] },
-  { key: "rika", name: "りかの みち", courses: nen("rika", 3, 6) },
-  { key: "shakai", name: "しゃかいの みち", courses: nen("shakai", 3, 6) },
-  { key: "eigo", name: "えいごの みち", courses: nen("gaikoku", 3, 6) },
-  { key: "doutoku", name: "どうとくの みち", courses: nen("doutoku", 1, 6) },
-  { key: "katei", name: "かていの みち", courses: nen("katei", 5, 6) },
-  { key: "ongaku", name: "おんがくの みち", courses: [...nen("seikatsu", 1, 2), ...nen("jitsugi", 3, 6)], subj: ["ongaku"] },
-  { key: "zuko", name: "ずこうの みち", courses: [...nen("seikatsu", 1, 2), ...nen("jitsugi", 3, 6)], subj: ["zuko"] },
-  { key: "taiiku", name: "たいいくの みち", courses: nen("jitsugi", 3, 6), subj: ["taiiku"] },
+  { key: "seikatsu", name: "生活{せいかつ}の みち", courses: nen("seikatsu", 1, 2), subj: ["seikatsu"] },
+  { key: "rika", name: "理科{りか}の みち", courses: nen("rika", 3, 6) },
+  { key: "shakai", name: "社会{しゃかい}の みち", courses: nen("shakai", 3, 6) },
+  { key: "eigo", name: "英語{えいご}の みち", courses: nen("gaikoku", 3, 6) },
+  { key: "doutoku", name: "道徳{どうとく}の みち", courses: nen("doutoku", 1, 6) },
+  { key: "katei", name: "家庭{かてい}の みち", courses: nen("katei", 5, 6) },
+  { key: "ongaku", name: "音楽{おんがく}の みち", courses: [...nen("seikatsu", 1, 2), ...nen("jitsugi", 3, 6)], subj: ["ongaku"] },
+  { key: "zuko", name: "図工{ずこう}の みち", courses: [...nen("seikatsu", 1, 2), ...nen("jitsugi", 3, 6)], subj: ["zuko"] },
+  { key: "taiiku", name: "体育{たいいく}の みち", courses: nen("jitsugi", 3, 6), subj: ["taiiku"] },
 ];
 
 /** この 学年の 教科が 入って いる みち(ぜんぶ) */

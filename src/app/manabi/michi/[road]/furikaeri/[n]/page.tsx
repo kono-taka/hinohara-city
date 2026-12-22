@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ road: string; n: string }> }): Promise<Metadata> {
   const { road, n } = await params;
   if (!findRoad(road)) return {};
-  return manabiMeta({ title: "ふりかえり", description: "前にといたなぞを、まぜてもう一度ときます。", path: `/manabi/michi/${road}/furikaeri/${n}`, noindex: true });
+  return manabiMeta({ title: "ふりかえり", description: "前にといた問題を、まぜてもう一度ときます。", path: `/manabi/michi/${road}/furikaeri/${n}`, noindex: true });
 }
 
 export default async function FurikaeriPage({ params }: { params: Promise<{ road: string; n: string }> }) {
@@ -37,8 +37,8 @@ export default async function FurikaeriPage({ params }: { params: Promise<{ road
       node: (
         <section className="mx-sec mx-kids mr-nazo">
           <p className="mr-nazo-k">ふりかえり</p>
-          <h1 className="mr-nazo-t">{bun("まえの なぞ、おぼえてる?")}</h1>
-          <p className="mr-nazo-s">{bun(`まえに まなんだ ことの もんだいが ${items.length}つ でるよ`)}</p>
+          <h1 className="mr-nazo-t">{bun("前{まえ}に といた 問題{もんだい}、覚{おぼ}えてる?")}</h1>
+          <p className="mr-nazo-s">{bun(`${items.length}つ とくよ`)}</p>
         </section>
       ),
     },

@@ -141,7 +141,7 @@ export default async function UnitPage({ params }: { params: Params }) {
           </section>
   ) });
   // 入口の なぞ(設計案 4.6)。さいごに もう一度 こたえる(kotae)
-  if (u.nazo) stages.push({ id: "nazo", label: "なぞ", node: <Nazo nazo={u.nazo} id={`${c.slug}/${u.slug}`} mode="toi" /> });
+  if (u.nazo) stages.push({ id: "nazo", label: "よそう", node: <Nazo nazo={u.nazo} id={`${c.slug}/${u.slug}`} mode="toi" /> });
   if (u.game && gameMain) stages.push({ id: "game", label: "あそぼう", node: (
           <section className="mx-sec mx-kids">
             <SecHead icon="play" title={bun(u.game.title)} />

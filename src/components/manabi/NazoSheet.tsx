@@ -48,7 +48,7 @@ export default function NazoSheet({ road, n, mae, back, onBack, onClose, onPick 
     <dialog
       ref={ref}
       className="ob-sheet"
-      aria-label="えらんだ なぞ"
+      aria-label="えらんだ ところ"
       onClose={onClose}
       onClick={(e) => {
         // そとの くらい ところを おしたら とじる
@@ -69,13 +69,13 @@ export default function NazoSheet({ road, n, mae, back, onBack, onClose, onPick 
           <p className={`ob-st ${st}`}>{STATE_WORD[st]}</p>
           <Link href={st === "tochuu" ? nazoHref(n, store) : n.koma ? `${n.href}?k=1` : n.href} className="mx-btn ob-go" autoFocus>{go}</Link>
           {/* する ことは 少なく: はじめる 前は「もう わかる? 3もんで とばす」、といた あとは「れんしゅう」(12/19 子ども役レビュー「とく と れんしゅうの ちがいが わからない」) */}
-          {st === "mada" && n.tobi && <Link href={n.tobi} className="ob-act">もう わかる? 3もんで とばす</Link>}
+          {st === "mada" && n.tobi && <Link href={n.tobi} className="ob-act"><span>{bun("もう わかる? 3問{もん}で とばす")}</span></Link>}
           {(st === "toketa" || st === "tobikoeta") && n.renshu !== undefined && <Link href={`${n.href}?k=${n.renshu + 1}`} className="ob-act">れんしゅう</Link>}
           {mae && st !== "toketa" && (
             <button type="button" className="ob-mae" onClick={() => onPick(mae.id)}>
               {mae.photo && <Image src={mae.photo} alt="" width={96} height={96} sizes="48px" quality={75} />}
               <span>
-                <small>むずかしい ときは、さきに こっち</small>
+                <small>{bun("むずかしい ときは、先{さき}に こっち")}</small>
                 <b>{bun(mae.title)}</b>
               </span>
             </button>
