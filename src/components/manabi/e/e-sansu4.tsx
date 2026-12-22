@@ -1399,7 +1399,7 @@ function BunsuTape5({ caption }: { caption?: string }) {
   return (
     <Pict w={340} h={170} label="1/4mのテープ5本を1mの線の上にならべる。5本めは1mからはみ出す。" caption={caption}>
       {[0, 1, 2, 3, 4].map((i) => (
-        <rect key={i} x={x0 + i * u} y={30} width={u} height={32} fill={i < 4 ? "#ffd9a0" : "#ffb3b3"} stroke={i < 4 ? ORANGE : RED} strokeWidth={2.5} />
+        <rect key={i} x={x0 + i * u} y={26} width={u} height={48} fill={i < 4 ? "#ffd9a0" : "#ffb3b3"} stroke={i < 4 ? ORANGE : RED} strokeWidth={2.5} />
       ))}
       {[0, 1, 2, 3, 4].map((i) => (
         <Fr key={i} x={x0 + i * u + u / 2} y={50} n="1" d="4" size={17} />
@@ -1413,7 +1413,7 @@ function BunsuTape5({ caption }: { caption?: string }) {
       <text x={x0 + 4 * u} y={122} textAnchor="middle" fontSize={17} fontWeight={800} fill={INK}>
         1m
       </text>
-      <Tag x={x0 + 4 * u + 24} y={104} to={[x0 + 4.5 * u, 66]} anchor="middle" hi>
+      <Tag x={x0 + 4.5 * u} y={15} anchor="middle" hi>
         1mを こえた
       </Tag>
       <text x={170} y={158} textAnchor="middle" fontSize={17} fontWeight={800} fill={INK}>
@@ -1424,7 +1424,7 @@ function BunsuTape5({ caption }: { caption?: string }) {
 }
 
 function Bunsu3Shu({ mode, caption }: { mode: "shin-ka" | "tai"; caption?: string }) {
-  const w = 120;
+  const w = mode === "shin-ka" ? 104 : 120;
   if (mode === "shin-ka")
     return (
       <Pict w={340} h={206} label="3/4は1より小さい(真分数)。4/4や5/4は1と同じか1より大きい(仮分数)。" caption={caption}>
@@ -1453,7 +1453,7 @@ function Bunsu3Shu({ mode, caption }: { mode: "shin-ka" | "tai"; caption?: strin
       <text x={20 + w / 2} y={36} textAnchor="middle" fontSize={17} fontWeight={900} fill={INK}>
         1
       </text>
-      <Fr x={20 + w + w / 8} y={26} n="1" d="4" size={17} />
+      <Fr x={20 + w + w / 8} y={20} n="1" d="4" size={17} />
       <text x={20} y={118} fontSize={17} fontWeight={900} fill={INK}>
         1と
       </text>
@@ -2351,7 +2351,7 @@ function Kumikae({ caption }: { caption?: string }) {
   const dots = (x: number, y: number, r: number, c: number) =>
     Array.from({ length: r * c }, (_, i) => <circle key={i} cx={x + 8 + (i % c) * g} cy={y + 8 + Math.floor(i / c) * g} r={5} fill={BLUE} />);
   return (
-    <Pict w={340} h={200} label="●が30こ。2×3のまとまりが5つと見ても、3×5のまとまりが2つと見ても、30こ。" caption={caption}>
+    <Pict w={340} h={212} label="●が30こ。2×3のまとまりが5つと見ても、3×5のまとまりが2つと見ても、30こ。" caption={caption}>
       <text x={10} y={22} fontSize={17} fontWeight={900} fill={INK}>
         2×3の まとまりが 5つ
       </text>
@@ -2370,7 +2370,7 @@ function Kumikae({ caption }: { caption?: string }) {
           {dots(10 + i * 104 + 1, 128 + 1, 3, 5)}
         </g>
       ))}
-      <text x={10} y={192} fontSize={17} fontWeight={900} fill={RED}>
+      <text x={10} y={204} fontSize={17} fontWeight={900} fill={RED}>
         どちらも 30こ
       </text>
     </Pict>
