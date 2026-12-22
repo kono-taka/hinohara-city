@@ -918,7 +918,11 @@ a.mx-unit-card:hover::after { transform: translateX(3px); background: var(--mx-s
 /* まとめは なかまが 言う(Blocks.tsx KeyTalk) */
 .mn-key.with-char::before { display: none; }
 .mn-key-who { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+/* 切れない ことば(式・長い 文節)が 顔の よこに 入らない ときだけ、顔が 上に のって 字が はば いっぱいを つかう */
+.mn-key-who { flex-wrap: wrap; row-gap: 4px; }
 .mn-key-who > span { display: block; }
+.mn-key-who > :last-child:not(:first-child) { flex: 1 1 0; min-width: min-content; max-width: 100%; }
+@media (max-width: 480px) { .mx .mn-key.with-char { padding-inline: 16px; } }
 .mn-key-who small { font-size: 12px; font-weight: 700; color: var(--mx-ink-3); }
 /* 長い しき(「1000 × 0.2 = 200」など)は 390px で 折り返すので、小さめに して 1行に(2026-12-16) */
 .mn-eq.long { font-size: clamp(22px, 5.6vw, 40px); letter-spacing: 0.04em; white-space: nowrap; padding: 4px 18px; }

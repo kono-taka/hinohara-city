@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { manabiMeta } from "@/lib/manabi/seo";
 import { Illust } from "@/components/manabi/Illust";
 import { characters } from "@/lib/manabi/characters";
+import { UNDOU_LINKS } from "@/lib/manabi/taiken";
 import { SITE_ABOUT } from "@/lib/site-about";
 
 export const metadata: Metadata = manabiMeta({
@@ -28,9 +29,14 @@ export default function AboutPage() {
           <div className="mx-sec-h"><span className="ic"><Illust name="book" size={34} /></span><h2>大切にしていること</h2></div>
           <div className="mx-adult">
             <h3>学ぶべきことは、きちんと押さえる</h3>
-            <p>教科の単元は、すべて小学校学習指導要領(平成29年告示)の内容に対応させています。対応は、各単元の「おうちのかた・先生へ」に載せています。このほかに、お金や社会のしくみなど、市が独自に加えている学びがあります。</p>
+            <p>教科の単元は、すべて小学校学習指導要領(平成29年告示)の内容に対応させています。対応は、<Link href="/manabi/about/taiou">学年・教科ごとの対応表</Link>と、各単元の「おうちのかた・先生へ」に載せています。このほかに、お金や社会のしくみなど、市が独自に加えている学びがあります。</p>
             <h3>画面で学ぶほうが深まることに、しぼる</h3>
             <p>国語・算数・理科・社会に力を注いでいます。歌う・演奏する・絵をかく・工作をする・体を動かすといった、実際にやってこそ身につく学習は、学校やご家庭での活動にお任せしています。音楽はリズム・聞いて比べる鑑賞・楽ふの読み方、図画工作は名画を見て話す鑑賞と色や形のしくみ、体育は保健にしぼり、運動はお手本の動画の紹介にとどめています。</p>
+            <ul>
+              {UNDOU_LINKS.map((l) => (
+                <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer">{l.title}</a>（{l.by}）: {l.text}</li>
+              ))}
+            </ul>
             <h3>丸暗記ではなく、自分で考える</h3>
             <p>各単元に、答えが一つでない「なぜ?」の問いを置いています。答えそのものより、どう考えたかを言葉にすることを大切にしています。</p>
             <h3>さわって、楽しく</h3>

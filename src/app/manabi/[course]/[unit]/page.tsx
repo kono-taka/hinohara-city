@@ -1,5 +1,6 @@
 import { toiOf } from "@/lib/manabi/toi";
 import Link from "next/link";
+import { taiouPath } from "@/lib/manabi/taiou";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { parentOf } from "@/lib/manabi/sitemap";
@@ -405,6 +406,7 @@ export default async function UnitPage({ params }: { params: Params }) {
               {u.cs.map((code) => <li key={code}>{c.cs[code]}</li>)}
             </ul>
             <p>授業時数のめやす: {u.hours}単位時間</p>
+            {!c.extra && <p><Link href={taiouPath(c)} prefetch={false}>{c.grade}年 {c.subject}の対応表</Link></p>}
             {u.refs && u.refs.length > 0 && (
               <>
                 <h3>よりどころ(参考にした研究・資料)</h3>

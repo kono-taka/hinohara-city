@@ -61,7 +61,7 @@ export default function HeaderNav({ courses, bamen = {}, areas, site }: { course
       {to && (
         <Link href={to.href} className="mx-up">
           <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
-          {bun(to.label)}
+          <span>{bun(to.label)}</span>
         </Link>
       )}
       <HeaderMenu grade={g} kanjiOk={pg} areas={areas} />

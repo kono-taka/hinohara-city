@@ -1,0 +1,15 @@
+/* 学習指導要領との対応表(/manabi/about/taiou、大人向け) */
+.mn-taiou-nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: var(--mx-sp-4); }
+.mn-taiou-nav a { display: grid; place-items: center; min-height: 44px; border-radius: var(--mx-r-m); background: var(--mx-surface); border: 1px solid var(--mx-line); color: inherit; font-weight: 700; text-decoration: none; }
+.mn-taiou-h { margin: 0 0 var(--mx-sp-3); font-size: 20px; font-weight: 700; }
+.mn-taiou-list { display: grid; gap: 8px; }
+:is(.mn-taiou-c, .mx-sec[id^="nen"]) { scroll-margin-top: 84px; }
+.mn-taiou-c .mx-adult-more { margin: 0; padding: 4px 16px; }
+.mn-taiou-c .mx-adult-more > summary { min-height: 44px; font-size: 16px; }
+.mn-taiou-c .mx-adult-more > div { margin: 4px 0 12px; }
+.mn-taiou { table-layout: fixed; }
+.mn-taiou th:last-child { width: 38%; }
+.mn-taiou :is(th, td) { padding-inline: 0 12px; overflow-wrap: anywhere; }
+.mn-taiou small { display: block; font-size: 13px; color: var(--mx-ink-2); }
+.mn-taiou ul { margin: 0; padding: 0; list-style: none; }
+.mn-taiou li a { display: block; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
