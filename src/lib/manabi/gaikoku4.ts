@@ -227,7 +227,7 @@ const units: Unit[] = [
     ],
     practice: [
       { q: "「B」の小文字{こもじ}は?", a: "b", choices: ["b", "d", "p"] },
-      { q: "おなかが左{ひだり}にあるのは?", a: "d", choices: ["d", "b"] },
+      { q: "おなかが左{ひだり}にあるのは?", a: "d", choices: ["d", "b", "p"] },
       { q: "大文字{だいもんじ}と小文字{こもじ}の読{よ}み方{かた}は?", a: "おなじ", choices: ["おなじ", "ちがう"] },
     ],
     think: ["町{まち}の中{なか}で、小文字{こもじ}が使{つか}われているものをさがそう。"],
@@ -326,7 +326,7 @@ const units: Unit[] = [
     practice: [
       { q: "「起{お}きる」は?", a: "wake up", choices: ["wake up", "go to bed", "go home"] },
       { q: "「8時{じ}に学校{がっこう}へ行{い}く」は?", a: "I go to school at 8.", choices: ["I go to school at 8.", "I'm 8.", "8 school."] },
-      { q: "「ねる」は?", a: "go to bed", choices: ["go to bed", "wake up"] },
+      { q: "「ねる」は?", a: "go to bed", choices: ["go to bed", "wake up", "go home"] },
     ],
     think: ["ほかの国{くに}の子{こ}どもの1日{にち}は、自分{じぶん}とどこがちがうかな?"],
     kurashi: "自分{じぶん}の1日{にち}を英語{えいご}で4文{ぶん}にして、家族{かぞく}に発表{はっぴょう}しよう。",

@@ -333,8 +333,8 @@ const units: Unit[] = [
     ],
     practice: [
       { q: "下{した}にのびる文字{もじ}は?", a: "p", choices: ["p", "b", "a"] },
-      { q: "文{ぶん}の始{はじ}めは?", a: "おおもじ", choices: ["おおもじ", "こもじ"] },
-      { q: "文{ぶん}の終{お}わりに打{う}つのは?", a: "ピリオド", choices: ["ピリオド", "てん"] },
+      { q: "文{ぶん}の始{はじ}めは?", a: "おおもじ", choices: ["おおもじ", "こもじ", "すうじ"] },
+      { q: "文{ぶん}の終{お}わりに打{う}つのは?", a: "ピリオド", choices: ["ピリオド", "てん", "コンマ"] },
     ],
     think: ["読{よ}みやすい字{じ}を書{か}くコツを、友{とも}だちと見{み}つけよう。"],
     kurashi: "自分{じぶん}の名前{なまえ}と好{す}きなものを、英語{えいご}で4本{ほん}の線{せん}に書{か}こう。",
@@ -370,16 +370,16 @@ const units: Unit[] = [
     cs: ["S2", "W1", "K2"],
     aim: "We have 〜. / We can 〜. を使い、日野原のよいところを英語で発表し、短い文を書き写してポスターにする。",
     intro: [
-      { t: "photo", src: "/manabi/photo/gaikoku5-my-town.webp", w: 1200, h: 896, alt: "海と山の見えるおかで、5年生がまちのポスターをかかげている" },
+      { t: "photo", src: "/manabi/photo/gaikoku5-my-town-yama.webp", w: 1200, h: 896, alt: "山と川の見えるおかで、5年生がまちのポスターをかかげている" },
       { t: "say", who: "hinopon", text: "日野原{ひのはら}のいいところを、世界{せかい}の人{ひと}に伝{つた}えたいぽん!" },
       { t: "say", who: "harasensei", text: "ほうほう、日野原{ひのはら}のいいところを、まず3つ考{かんが}えてみよう。" },
     ],
     learn: [
-      { t: "diagram", d: { k: "flow", items: [{ text: "This is Hinohara." }, { text: "We have a beautiful lake." }, { text: "We can eat loquats.(びわ)" }, { text: "Please come to Hinohara!" }] }, caption: "まちのしょうかい" },
+      { t: "diagram", d: { k: "flow", items: [{ text: "This is Hinohara." }, { text: "We have a beautiful river." }, { text: "We can eat loquats.(びわ)" }, { text: "Please come to Hinohara!" }] }, caption: "まちのしょうかい" },
       { t: "key", text: "We have 〇〇. / We can 〇〇. で、まちのよさを伝{つた}える。" },
     ],
     practice: [
-      { q: "「まちには みずうみが あります」は?", a: "We have a lake.", choices: ["We have a lake.", "We are a lake.", "We like a lake."] },
+      { q: "「まちには かわが あります」は?", a: "We have a river.", choices: ["We have a river.", "We are a river.", "We like a river."] },
       { q: "「びわを たべる ことが できます」は?", a: "We can eat loquats.", choices: ["We can eat loquats.", "We have eat loquats.", "We go eat loquats."] },
     ],
     think: ["日野原{ひのはら}で、外国{がいこく}の人{ひと}に一番{いちばん}見{み}てほしい所{ところ}はどこ?"],

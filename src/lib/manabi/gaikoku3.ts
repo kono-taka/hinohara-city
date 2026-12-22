@@ -44,7 +44,7 @@ const units: Unit[] = [
     practice: [
       { q: "はじめて会{あ}った人{ひと}に言{い}うのは?", a: "Nice to meet you.", choices: ["Nice to meet you.", "Good night.", "See you."] },
       { q: "「ぼくはケンです」は?", a: "I'm Ken.", choices: ["I'm Ken.", "Ken is.", "You Ken."] },
-      { q: "あいさつのとき、どこを見{み}る?", a: "あいての め", choices: ["あいての め", "じぶんの あし", "そら"] },
+      { q: "Nice to meet you. と言{い}われたら、何{なん}と返{かえ}す?", a: "Nice to meet you, too.", choices: ["Nice to meet you, too.", "Good night.", "How many?"] },
     ],
     think: ["言葉{ことば}が通{つう}じない人{ひと}とも、なかよくなるには、どうすればいいかな?"],
     kurashi: "家族{かぞく}に、英語{えいご}で Hello! I'm 〇〇. と言{い}ってみよう。",
@@ -344,7 +344,7 @@ const units: Unit[] = [
     practice: [
       { q: "「これはびわです」は?", a: "This is biwa.", choices: ["This is biwa.", "I'm biwa.", "Biwa is this."] },
       { q: "「あまい」は?", a: "sweet", choices: ["sweet", "big", "red"] },
-      { q: "しょうかいしたい物{もの}をえらぼう", a: "", choices: ["びわ", "らっかせい", "うみ"], open: true },
+      { q: "しょうかいしたい物{もの}をえらぼう", a: "", choices: ["びわ", "らっかせい", "やま"], open: true },
     ],
     think: ["外国{がいこく}の人{ひと}に日野原市{ひのはらし}のことを伝{つた}えるなら、何{なに}を見{み}せる?"],
     kurashi: "家族{かぞく}の前{まえ}で、日野原市{ひのはらし}の好{す}きな物{もの}を英語{えいご}で3文{ぶん}しょうかいしよう。",

@@ -150,7 +150,7 @@ export const G3: Record<string, string> = {
   // gaikoku3/hello
   "gaikoku3/hello|はじめて会{あ}った人{ひと}に言{い}うのは?|Nice to meet you.": "はじめて会{あ}った人{ひと}には、「会{あ}えてうれしい」と伝{つた}えるよ。",
   "gaikoku3/hello|「ぼくはケンです」は?|I'm Ken.": "自分{じぶん}の名前{なまえ}を言{い}うときは、I'm のあとに名前{なまえ}をつけるよ。",
-  "gaikoku3/hello|あいさつのとき、どこを見{み}る?|あいての め": "あいさつのときは、相手{あいて}の顔{かお}を見{み}ると気{き}もちが伝{つた}わるね。",
+  "gaikoku3/hello|Nice to meet you. と言{い}われたら、何{なん}と返{かえ}す?|Nice to meet you, too.": "too は「わたしも」という意味{いみ}だよ。",
   // gaikoku3/how-are-you
   "gaikoku3/how-are-you|「おなかがすいた」は?|hungry": "「おなかがすいた」は、食{た}べ物{もの}がほしい気{き}もちだよ。happy はうれしい、sleepy はねむい。",
   "gaikoku3/how-are-you|How are you? への答{こた}え方{かた}は?|I'm fine.": "How are you? は「元気{げんき}?」。自分{じぶん}の調子{ちょうし}を I'm 〜. で答{こた}えるよ。",
@@ -180,7 +180,7 @@ export const G3: Record<string, string> = {
   // doutoku3/sougo-rikai
   "doutoku3/sougo-rikai|ひのぽんの理由{りゆう}は?|ボールが こわい ひとも いる": "ひのぽんは、ボール遊{あそ}びをしない人{ひと}の気{き}もちを考{かんが}えたね。",
   // doutoku3/kimari-3
-  "doutoku3/kimari-3|ボール遊{あそ}びがきんしになった理由{りゆう}は?|ちいさな こが けがを した": "公園{こうえん}のきまりができたのは、けがをした人{ひと}がいたからだよ。",
+  "doutoku3/kimari-3|ボール遊{あそ}びがきんしになった理由{りゆう}は?|ちいさな こが けがを した": "お父{とう}さんの話{はなし}を思{おも}い出{だ}そう。先月{せんげつ}、公園{こうえん}で何{なに}があったかな。",
   "doutoku3/kimari-3|たいちが考{かんが}えたことは?|しやくしょに きく": "たいちは、きまりを作{つく}ったところに、わけをたずねようとしたね。",
   // doutoku3/kazoku-3
   // doutoku3/kyoudo
