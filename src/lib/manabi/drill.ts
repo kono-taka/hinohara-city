@@ -42,26 +42,44 @@ export const shuffle = <T,>(r: Rng, xs: readonly T[]): T[] => {
 export type Op = "+" | "-" | "×" | "÷" | "÷r";
 /** 計算の問題。key は「7+8」のような形で、記録から同じ問題を作り直せる */
 export type CalcQ = { kind: "calc"; key: string; a: number; b: number; op: Op; ans: number[] };
+/** 分数の問題(5・6年)。a・b は [分子, 分母](整数は 分母 1)。ans は これ以上 約分できない [分子, 分母](仮分数の まま) */
+export type FracQ = { kind: "frac"; key: string; a: [number, number]; b: [number, number]; op: "+" | "-" | "×" | "÷"; ans: [number, number] };
 /** 漢字の問題。yomi = 漢字の言葉を見て読みを選ぶ / kaki = 読みを見て□に入る字を選ぶ */
 export type KanjiQ = { kind: "yomi" | "kaki"; key: string; word: string; reading: string; target: string; ans: string; choices: string[] };
-export type DrillQ = CalcQ | KanjiQ;
+export type DrillQ = CalcQ | FracQ | KanjiQ;
 
 export const ROUND = 10;
 
+/** 小数の 計算で 出る はしたの ずれ(0.1 + 0.2 = 0.30000000000000004)を 取る */
+const kiri = (x: number) => Number(x.toFixed(6));
+export const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
 export function calcQ(a: number, b: number, op: Op): CalcQ {
   const ans =
-    op === "+" ? [a + b] : op === "-" ? [a - b] : op === "×" ? [a * b] : op === "÷" ? [a / b] : [Math.floor(a / b), a % b];
+    op === "+" ? [kiri(a + b)] : op === "-" ? [kiri(a - b)] : op === "×" ? [kiri(a * b)] : op === "÷" ? [kiri(a / b)] : [Math.floor(a / b), a % b];
   return { kind: "calc", key: `${a}${op}${b}`, a, b, op, ans };
 }
-/** 「17÷r5」→ 問題。こわれた key は null */
-export function fromKey(key: string): CalcQ | null {
-  const m = key.match(/^(\d+)(\+|-|×|÷r|÷)(\d+)$/);
+const fracText = ([n, d]: [number, number]) => (d === 1 ? String(n) : `${n}/${d}`);
+export function fracQ(a: [number, number], b: [number, number], op: FracQ["op"]): FracQ {
+  const [n, d]: [number, number] =
+    op === "+" ? [a[0] * b[1] + b[0] * a[1], a[1] * b[1]] : op === "-" ? [a[0] * b[1] - b[0] * a[1], a[1] * b[1]] : op === "×" ? [a[0] * b[0], a[1] * b[1]] : [a[0] * b[1], a[1] * b[0]];
+  const c = gcd(n, d);
+  return { kind: "frac", key: `${fracText(a)}${op}${fracText(b)}`, a, b, op, ans: [n / c, d / c] };
+}
+/** 大きさは 同じでも まだ 約分できる 答えか(まちがいに しないで、「約分できるよ」と 返す) */
+export const mada = (q: FracQ, n: number, d: number) => d > 0 && n * q.ans[1] === d * q.ans[0] && gcd(n, d) > 1;
+
+/** 「17÷r5」「2.4×1.3」「1/2+1/3」→ 問題。こわれた key は null */
+export function fromKey(key: string): CalcQ | FracQ | null {
+  const f = key.match(/^(\d+)(?:\/(\d+))?(\+|-|×|÷)(\d+)(?:\/(\d+))?$/);
+  if (f && (f[2] || f[5])) return fracQ([Number(f[1]), Number(f[2] ?? 1)], [Number(f[4]), Number(f[5] ?? 1)], f[3] as FracQ["op"]);
+  const m = key.match(/^(\d+(?:\.\d+)?)(\+|-|×|÷r|÷)(\d+(?:\.\d+)?)$/);
   return m ? calcQ(Number(m[1]), Number(m[3]), m[2] as Op) : null;
 }
 export const opText = (op: Op) => (op === "-" ? "−" : op === "÷r" ? "÷" : op);
 
 /* ---------- 計算ドリルの しゅるい ---------- */
-export type CalcDrill = { id: string; g: number; title: string; ex: string; make: (r: Rng) => CalcQ };
+export type CalcDrill = { id: string; g: number; title: string; ex: string; make: (r: Rng) => CalcQ | FracQ; /** 答えが 小数に なる(「.」の ボタンを 出す) */ shousuu?: boolean };
 
 const add = (lo: number, hi: number, test: (a: number, b: number) => boolean) => (r: Rng) => {
   for (;;) {
@@ -79,6 +97,33 @@ const borrows = (a: number, b: number) => {
   return false;
 };
 const kuku = (dans: number[]) => (r: Rng) => calcQ(dans[int(r, 0, dans.length - 1)], int(r, 1, 9), "×");
+
+/** 小数を 1つ。整数の 部分が lo〜hi、小数第 keta 位が 0でない */
+const shou = (r: Rng, lo: number, hi: number, keta: number) => {
+  const t = 10 ** keta;
+  for (;;) {
+    const n = int(r, lo * t + 1, hi * t + t - 1);
+    if (n % 10 !== 0) return n / t;
+  }
+};
+/** これ以上 約分できない 真分数(分母 2〜10) */
+const shinbun = (r: Rng): [number, number] => {
+  for (;;) {
+    const d = int(r, 2, 10);
+    const n = int(r, 1, d - 1);
+    if (gcd(n, d) === 1) return [n, d];
+  }
+};
+/** 分数の 問題。答えは 0より 大きく、整数に ならない もの。+・- は 分母の ちがう 2つで、答えの 分母は 60まで */
+const bunsuu = (r: Rng, op: FracQ["op"], seisuu = false): FracQ => {
+  for (;;) {
+    const a = shinbun(r);
+    const b: [number, number] = seisuu ? [int(r, 2, 6), 1] : shinbun(r);
+    if ((op === "+" || op === "-") && a[1] === b[1]) continue;
+    const q = fracQ(a, b, op);
+    if (q.ans[0] > 0 && q.ans[1] > 1 && q.ans[1] <= (op === "+" || op === "-" ? 60 : 99)) return q;
+  }
+};
 
 export const CALC: CalcDrill[] = [
   // 1年: 10までの たし算・ひき算 → くりあがり・くりさがり(1位数どうし、十いくつ−1位数)
@@ -158,11 +203,98 @@ export const CALC: CalcDrill[] = [
     },
   },
   { id: "c3-kake", g: 3, title: "2けた × 1けた", ex: "24 × 3", make: (r) => calcQ(int(r, 11, 99), int(r, 2, 9), "×") },
+  // 4年 A(3) わり算(2・3位数 ÷ 1・2位数)、A(4) 小数の 加減と、小数 × 整数・小数 ÷ 整数
+  {
+    id: "c4-waru1",
+    g: 4,
+    title: "わり算(÷ 1けた)",
+    ex: "96 ÷ 4",
+    make: (r) => {
+      const b = int(r, 2, 9);
+      return calcQ(b * int(r, 11, Math.floor(999 / b)), b, "÷");
+    },
+  },
+  {
+    id: "c4-waru2",
+    g: 4,
+    title: "わり算(÷ 2けた)",
+    ex: "96 ÷ 24",
+    make: (r) => {
+      const b = int(r, 12, 49);
+      return calcQ(b * int(r, 2, Math.min(19, Math.floor(999 / b))), b, "÷");
+    },
+  },
+  {
+    id: "c4-amari",
+    g: 4,
+    title: "あまりのある わり算(÷ 2けた)",
+    ex: "75 ÷ 23",
+    make: (r) => {
+      const b = int(r, 12, 49);
+      return calcQ(b * int(r, 2, 9) + int(r, 1, b - 1), b, "÷r");
+    },
+  },
+  {
+    id: "c4-shotasu",
+    g: 4,
+    title: "小数の たし算",
+    ex: "2.7 + 1.85",
+    shousuu: true,
+    make: (r) => calcQ(shou(r, 1, 9, int(r, 1, 2)), shou(r, 1, 9, 2), "+"),
+  },
+  {
+    id: "c4-shohiku",
+    g: 4,
+    title: "小数の ひき算",
+    ex: "5.2 − 1.75",
+    shousuu: true,
+    make: (r) => {
+      for (;;) {
+        const a = shou(r, 2, 9, int(r, 1, 2));
+        const b = shou(r, 0, 8, int(r, 1, 2));
+        if (a > b) return calcQ(a, b, "-");
+      }
+    },
+  },
+  { id: "c4-shokake", g: 4, title: "小数 × 整数", ex: "1.6 × 4", shousuu: true, make: (r) => calcQ(shou(r, 0, 9, 1), int(r, 2, 9), "×") },
+  {
+    id: "c4-showaru",
+    g: 4,
+    title: "小数 ÷ 整数",
+    ex: "7.2 ÷ 3",
+    shousuu: true,
+    make: (r) => {
+      for (;;) {
+        const b = int(r, 2, 9);
+        const a = kiri(shou(r, 0, 9, 1) * b);
+        if (a % 1 !== 0) return calcQ(a, b, "÷");
+      }
+    },
+  },
+  // 5年 A(3) 乗数・除数が 小数、A(5) 分母の ちがう 分数の 加減
+  { id: "c5-shokake", g: 5, title: "小数 × 小数", ex: "2.4 × 1.3", shousuu: true, make: (r) => calcQ(shou(r, 1, 9, 1), shou(r, 0, 4, 1), "×") },
+  {
+    id: "c5-showaru",
+    g: 5,
+    title: "小数 ÷ 小数",
+    ex: "7.2 ÷ 1.8",
+    shousuu: true,
+    make: (r) => {
+      const b = shou(r, 0, 4, 1);
+      return calcQ(kiri(b * (r() < 0.5 ? int(r, 2, 9) : shou(r, 1, 9, 1))), b, "÷");
+    },
+  },
+  { id: "c5-buntasu", g: 5, title: "分数の たし算", ex: "1/2 + 1/3", make: (r) => bunsuu(r, "+") },
+  { id: "c5-bunhiku", g: 5, title: "分数の ひき算", ex: "3/4 − 1/3", make: (r) => bunsuu(r, "-") },
+  // 6年 A(1) 分数の 乗除(整数を ふくむ)
+  { id: "c6-bunseisuu", g: 6, title: "分数と 整数の かけ算・わり算", ex: "2/7 × 3", make: (r) => bunsuu(r, r() < 0.5 ? "×" : "÷", true) },
+  { id: "c6-bunkake", g: 6, title: "分数 × 分数", ex: "2/3 × 4/5", make: (r) => bunsuu(r, "×") },
+  { id: "c6-bunwaru", g: 6, title: "分数 ÷ 分数", ex: "2/3 ÷ 4/5", make: (r) => bunsuu(r, "÷") },
 ];
 
 /** 1ラウンド分。記録の「まちがえた問題」を先に(3問まで)、のこりは新しく作る。同じ問題は出さない */
-export function calcRound(d: CalcDrill, r: Rng, miss: string[]): CalcQ[] {
-  const out: CalcQ[] = [];
+export function calcRound(d: CalcDrill, r: Rng, miss: string[]): (CalcQ | FracQ)[] {
+  const out: (CalcQ | FracQ)[] = [];
   const seen = new Set<string>();
   for (const k of shuffle(r, miss)) {
     const q = fromKey(k);
@@ -320,10 +452,11 @@ export function saveRound(id: string, first: string[], missed: string[], ms: num
 /** 答えの くらべかた(数字のならび) */
 export const sameAns = (a: number[], b: (number | null)[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
-/** 「1ぷん 20びょう」 */
-export function timeText(ms: number): string {
+/** 「1ぷん 20びょう」。kanji は 3年から(「分」は 2年、「秒」は 3年で 習う) */
+export function timeText(ms: number, kanji = false): string {
   const s = Math.max(1, Math.round(ms / 1000));
   const m = Math.floor(s / 60);
+  if (kanji) return m > 0 ? `${m}分${s % 60}秒` : `${s}秒`;
   const fun = (n: number) => ([1, 3, 4, 6, 8, 0].includes(n % 10) ? `${n}ぷん` : `${n}ふん`);
   return m > 0 ? `${fun(m)} ${s % 60}びょう` : `${s}びょう`;
 }
