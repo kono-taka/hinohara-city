@@ -41,6 +41,7 @@ export const RULES = {
   "B10 「いちばん」を 聞く 図に 同じ 数が ある": "tomeru",
   "B12 ヒントが 答えを 言って いる": "me",
   "C2 図形の 問題に 図が ない": "me",
+  "C4 ハートの 図の 矢印の 字が 9字を こえて 重なる": "tomeru",
   "C5 同じ 写真を 3つより 多い 単元で 使いまわす": "tomeru",
   "C10 写真の ファイルが 画面より 小さい(よこ 640px 未満)": "tomeru",
   "D15 まだ 習わない 漢字に ふりがなが ない": "tomeru",
@@ -200,6 +201,7 @@ export function checkData({ courses, BAMEN, HOOKS, WAKES, kanjiGrade, gameMainOf
         if (n > 3) add("A8 地の文が 1まとまりで 3文より 多い", at, `${n}文: ${plain(b.text).slice(0, 40)}…`);
       }
       if (b.t === "say" && /^(はら先生|はらせんせい|のっぴー|ひのぽん|ぽこ先生|ぽこせんせい)\s*[「:：]/.test(plain(b.text))) add("E3 ふきだしの 文の 頭に 話す 人の 名前", at, plain(b.text));
+      if (b.t === "diagram" && b.d?.k === "heart" && tight(b.d.act).length > 9) add("C4 ハートの 図の 矢印の 字が 9字を こえて 重なる", at, plain(b.d.act));
       const src = b.t === "picquiz" ? b.img : b.src;
       if (typeof src === "string" && src.startsWith("/")) {
         if (!photos.has(src)) photos.set(src, new Set());
