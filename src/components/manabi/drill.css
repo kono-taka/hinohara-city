@@ -16,7 +16,6 @@
 .mx .dr-pick-h b { display: block; font-size: 19px; font-weight: 900; line-height: 1.4; color: var(--mx-subj-deep); }
 .mx .dr-pick-h small { display: block; font-size: 15px; font-weight: 700; color: var(--mx-ink-2); letter-spacing: 0.04em; }
 .mx .dr-pick-foot { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; }
-.mx .dr-soon { color: var(--mx-ink-2); font-weight: 700; margin-bottom: var(--mx-sp-7); }
 
 /* スタンプ(はなまる) */
 .mx .dr-stamps { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
@@ -48,6 +47,11 @@
 .mx .dr-calc { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; font-size: clamp(30px, 9vw, 52px); font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .mx .dr-op { color: var(--mx-ink-2); }
 .mx .dr-amari { font-size: 0.42em; font-weight: 900; color: var(--mx-ink-2); }
+.mx .dr-frac { display: inline-grid; justify-items: center; font-size: 0.8em; line-height: 1.25; }
+.mx .dr-frac > span { display: block; min-width: 1.3em; text-align: center; padding: 0 0.15em; }
+.mx .dr-frac > span + span { border-top: 4px solid currentColor; }
+.mx .dr-frac.in > span { padding: 5px 0.15em; }
+.mx .dr-frac .dr-box { min-width: 1.9em; }
 .mx .dr-box {
   min-width: var(--w, 1.9em); height: 1.35em; padding: 0 0.2em; font: inherit; color: var(--mx-ink); cursor: var(--mx-cur-pointer, pointer);
   background: #fff; border: 3px solid var(--mx-line); border-radius: 12px; font-variant-numeric: tabular-nums;
@@ -72,6 +76,8 @@
   transition: transform var(--mx-dur-1) var(--mx-ease-spring);
 }
 .mx .dr-pad button:active { transform: translateY(2px) scale(0.96); box-shadow: inset 0 -1px 0 #dcd8ce; }
+.mx .dr-pad.ten button { min-height: 54px; }
+.mx .dr-pad.ten .ok { grid-column: 1 / -1; min-height: 50px; }
 .mx .dr-pad .del { color: var(--mx-ink-2); }
 .mx .dr-pad .ok { background: var(--mx-subj); border-color: var(--mx-subj-deep); color: #fff; font-size: 17px; box-shadow: inset 0 -4px 0 var(--mx-subj-deep); }
 .mx .dr-pad .ok:disabled { opacity: 0.4; cursor: var(--mx-cur, default); }

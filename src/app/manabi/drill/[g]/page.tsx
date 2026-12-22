@@ -10,7 +10,7 @@ import { GRADE_GROUPS } from "@/lib/manabi/kanji-grades";
 import { GRADES, isGrade, type Grade } from "@/lib/manabi/grades";
 import { gk } from "@/lib/manabi/gakunen-ji";
 
-/* れんしゅうドリル(/manabi/drill/1〜6)。計算は1〜3年、漢字は1〜6年 */
+/* れんしゅうドリル(/manabi/drill/1〜6)。計算・漢字とも1〜6年 */
 
 export const dynamicParams = false;
 
@@ -77,12 +77,15 @@ export default async function DrillPage({ params }: { params: Params }) {
             <details className="dr-more">
               <summary>くわしく</summary>
               <p>
-                計算は小学校学習指導要領(平成29年告示)算数の各学年の内容から出しています(4〜6年は準備中)。漢字は学年別漢字配当表のその学年の字で、言葉はその学年までに習う字だけでできたものを使います。
+                計算は小学校学習指導要領(平成29年告示)算数の各学年の内容から出しています(4年: 2けたの数でわるわり算・小数のたし算とひき算・小数と整数のかけ算とわり算、5年: 小数どうしのかけ算とわり算・分母のちがう分数のたし算とひき算、6年: 分数のかけ算とわり算)。分数の答えは、約分した仮分数・真分数で入れます。漢字は学年別漢字配当表のその学年の字で、言葉はその学年までに習う字だけでできたものを使います。
               </p>
               <p>
                 続けやすさは子ども向け学習アプリの仕組みを参考にし、スタンプと自分のベストタイムは取り入れ、連続日数・ライフ・ランキングは取り入れていません。
               </p>
               <ul className="mn-refs">
+                <li>
+                  文部科学省「<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf" target="_blank" rel="noopener noreferrer">小学校学習指導要領(平成29年告示)解説 算数編</a>」
+                </li>
                 <li>
                   <a href="https://apps.apple.com/jp/app/id1581994395" target="_blank" rel="noopener noreferrer">小学生手書き計算ドリル</a>・
                   <a href="https://apps.apple.com/jp/app/id492090392" target="_blank" rel="noopener noreferrer">小学生手書き漢字ドリル1026</a>

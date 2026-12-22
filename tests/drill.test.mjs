@@ -2,15 +2,26 @@
 // 実行: npm test(node --experimental-strip-types --test)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CALC, ROUND, WORDS_1, calcRound, fromKey, kanjiRound, makeRng, recOf, wordFor } from "../src/lib/manabi/drill.ts";
+import { CALC, ROUND, WORDS_1, calcRound, fromKey, kanjiRound, mada, makeRng, recOf, wordFor } from "../src/lib/manabi/drill.ts";
 import { KANJI_GROUPS } from "../src/lib/manabi/kanji1.ts";
 import { GRADE_GROUPS } from "../src/lib/manabi/kanji-grades.ts";
 
+const kiri = (x) => Number(x.toFixed(6));
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const isShou = (x) => !Number.isInteger(x);
+const keta = (x) => (String(x).split(".")[1] ?? "").length;
 const eval2 = (q) => {
-  if (q.op === "+") return [q.a + q.b];
-  if (q.op === "-") return [q.a - q.b];
-  if (q.op === "×") return [q.a * q.b];
-  if (q.op === "÷") return [q.a / q.b];
+  if (q.kind === "frac") {
+    // 分子・分母を かけあわせて たしかめる(作る側と ちがう 道すじ: 答え × 分母 で くらべる)
+    const v = { "+": q.a[0] / q.a[1] + q.b[0] / q.b[1], "-": q.a[0] / q.a[1] - q.b[0] / q.b[1], "×": (q.a[0] / q.a[1]) * (q.b[0] / q.b[1]), "÷": q.a[0] / q.a[1] / (q.b[0] / q.b[1]) }[q.op];
+    assert.ok(Math.abs(q.ans[0] / q.ans[1] - v) < 1e-9, q.key);
+    assert.equal(gcd(q.ans[0], q.ans[1]), 1, q.key);
+    return q.ans;
+  }
+  if (q.op === "+") return [kiri(q.a + q.b)];
+  if (q.op === "-") return [kiri(q.a - q.b)];
+  if (q.op === "×") return [kiri(q.a * q.b)];
+  if (q.op === "÷") return [kiri(q.a / q.b)];
   return [Math.floor(q.a / q.b), q.a % q.b];
 };
 const digits = (n) => String(n).length;
@@ -33,6 +44,20 @@ const RANGE = {
   "c3-waru": (q) => q.op === "÷" && q.a % q.b === 0 && q.b >= 2 && q.b <= 9 && q.a / q.b >= 1 && q.a / q.b <= 9,
   "c3-amari": (q) => q.op === "÷r" && q.b >= 2 && q.b <= 9 && q.a % q.b > 0 && Math.floor(q.a / q.b) <= 9,
   "c3-kake": (q) => q.op === "×" && digits(q.a) === 2 && digits(q.b) === 1,
+  "c4-waru1": (q) => q.op === "÷" && q.a % q.b === 0 && digits(q.b) === 1 && q.a <= 999 && q.a / q.b > 10,
+  "c4-waru2": (q) => q.op === "÷" && q.a % q.b === 0 && digits(q.b) === 2 && q.a <= 999,
+  "c4-amari": (q) => q.op === "÷r" && q.a % q.b > 0 && digits(q.b) === 2 && q.a <= 999 && Math.floor(q.a / q.b) <= 9,
+  "c4-shotasu": (q) => q.op === "+" && isShou(q.a) && isShou(q.b) && keta(q.a) <= 2 && keta(q.b) <= 2,
+  "c4-shohiku": (q) => q.op === "-" && isShou(q.a) && isShou(q.b) && q.a > q.b && keta(q.a) <= 2 && keta(q.b) <= 2,
+  "c4-shokake": (q) => q.op === "×" && keta(q.a) === 1 && Number.isInteger(q.b),
+  "c4-showaru": (q) => q.op === "÷" && keta(q.a) === 1 && Number.isInteger(q.b) && keta(q.ans[0]) <= 1,
+  "c5-shokake": (q) => q.op === "×" && keta(q.a) === 1 && keta(q.b) === 1,
+  "c5-showaru": (q) => q.op === "÷" && keta(q.b) === 1 && keta(q.a) <= 2 && keta(q.ans[0]) <= 1,
+  "c5-buntasu": (q) => q.kind === "frac" && q.op === "+" && q.a[1] !== q.b[1] && q.ans[1] <= 60,
+  "c5-bunhiku": (q) => q.kind === "frac" && q.op === "-" && q.a[1] !== q.b[1] && q.ans[0] > 0 && q.ans[1] <= 60,
+  "c6-bunseisuu": (q) => q.kind === "frac" && (q.op === "×" || q.op === "÷") && q.b[1] === 1 && q.ans[1] > 1,
+  "c6-bunkake": (q) => q.kind === "frac" && q.op === "×" && q.b[1] > 1 && q.ans[1] > 1,
+  "c6-bunwaru": (q) => q.kind === "frac" && q.op === "÷" && q.b[1] > 1 && q.ans[1] > 1,
 };
 
 test("計算ドリル: 答えが正しく、学年の範囲に入り、1回に同じ問題が出ない", () => {
@@ -44,12 +69,25 @@ test("計算ドリル: 答えが正しく、学年の範囲に入り、1回に�
       assert.equal(new Set(qs.map((q) => q.key)).size, ROUND, d.id);
       for (const q of qs) {
         assert.deepEqual(q.ans, eval2(q), `${d.id} ${q.key}`);
-        assert.ok(q.ans.every((x) => Number.isInteger(x) && x >= 0), `${d.id} ${q.key}`);
+        assert.ok(q.ans.every((x) => (d.shousuu || Number.isInteger(x)) && x >= 0), `${d.id} ${q.key}`);
         assert.ok(RANGE[d.id](q), `${d.id} の範囲外: ${q.key}`);
         assert.deepEqual(fromKey(q.key), q);
       }
     }
   }
+});
+
+test("計算ドリル: 1〜6年 ぜんぶに ある", () => {
+  for (const g of [1, 2, 3, 4, 5, 6]) assert.ok(CALC.some((d) => d.g === g), `${g}年`);
+});
+
+test("分数: 約分できる 答えは まちがいと 分ける", () => {
+  const q = fromKey("1/6+1/3");
+  assert.deepEqual(q.ans, [1, 2]);
+  assert.ok(mada(q, 3, 6));
+  assert.ok(!mada(q, 1, 2));
+  assert.ok(!mada(q, 2, 6));
+  assert.ok(!mada(q, 0, 0));
 });
 
 test("計算ドリル: まちがえた問題が次の回に先に入る", () => {

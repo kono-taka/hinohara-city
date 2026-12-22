@@ -11,6 +11,7 @@ import {
   ROUND,
   calcRound,
   kanjiRound,
+  mada,
   makeRng,
   opText,
   parse,
@@ -23,6 +24,7 @@ import {
   type CalcDrill,
   type CalcQ,
   type DrillQ,
+  type FracQ,
   type KanjiQ,
 } from "@/lib/manabi/drill";
 import Burst from "./Burst";
@@ -36,7 +38,7 @@ import { CheerAnim } from "./Cheer";
  * 1・2年は 分かち書き、3年からは .mx-kanji で ふつうに 折る。
  */
 
-type Kind = { id: string; title: string; ex: string; subj: "sansu" | "kokugo"; make: (miss: string[], seen: string[]) => DrillQ[] };
+type Kind = { id: string; title: string; ex: string; subj: "sansu" | "kokugo"; /** 「.」の ボタンを 出す */ ten?: boolean; make: (miss: string[], seen: string[]) => DrillQ[] };
 
 /** はなまる(スタンプ)。かさなった 花びらと まんなかの うずまき */
 function Hanamaru({ on, size = 30 }: { on: boolean; size?: number }) {
@@ -75,18 +77,42 @@ const WAIT = 1100;
 
 /* ---------- 1もんの こたえる ところ ---------- */
 
-function CalcAsk({ q, slots, active, setActive, state }: { q: CalcQ; slots: string[]; active: number; setActive: (i: number) => void; state: string }) {
+/** 分数(たてに かさねて 書く)。整数は そのまま */
+function Bun({ n, d }: { n: number; d: number }) {
+  if (d === 1) return <span className="dr-num">{n}</span>;
+  return (
+    <span className="dr-frac" role="img" aria-label={`${d}ぶんの ${n}`}>
+      <span>{n}</span>
+      <span>{d}</span>
+    </span>
+  );
+}
+
+function CalcAsk({ q, slots, active, setActive, state }: { q: CalcQ | FracQ; slots: string[]; active: number; setActive: (i: number) => void; state: string }) {
   const box = (i: number) => (
     <button
       type="button"
       className={`dr-box ${active === i ? "on" : ""} ${state}`}
       onClick={() => setActive(i)}
       style={{ ["--w" as string]: `${String(q.ans[i]).length * 0.62 + 0.6}em` }}
-      aria-label={i === 0 ? "こたえ" : "あまり"}
+      aria-label={q.kind === "frac" ? (i === 0 ? "ぶんし" : "ぶんぼ") : i === 0 ? "こたえ" : "あまり"}
     >
       {slots[i] || ""}
     </button>
   );
+  if (q.kind === "frac")
+    return (
+      <div className="dr-calc" aria-live="polite">
+        <Bun n={q.a[0]} d={q.a[1]} />
+        <span className="dr-op">{opText(q.op)}</span>
+        <Bun n={q.b[0]} d={q.b[1]} />
+        <span className="dr-op">=</span>
+        <span className="dr-frac in">
+          <span>{box(0)}</span>
+          <span>{box(1)}</span>
+        </span>
+      </div>
+    );
   return (
     <div className="dr-calc" aria-live="polite">
       <span className="dr-num">{q.a}</span>
@@ -104,10 +130,11 @@ function CalcAsk({ q, slots, active, setActive, state }: { q: CalcQ; slots: stri
   );
 }
 
-function Pad({ onKey, ready }: { onKey: (k: string) => void; ready: boolean }) {
-  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok"];
+function Pad({ onKey, ready, ten }: { onKey: (k: string) => void; ready: boolean; ten?: boolean }) {
+  // 小数の ドリルは 「.」が ふえる ぶん、「けす」と「こたえる」を 下の 段に おく
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ...(ten ? [".", "0", "del", "ok"] : ["del", "0", "ok"])];
   return (
-    <div className="dr-pad">
+    <div className={`dr-pad${ten ? " ten" : ""}`}>
       {keys.map((k) => (
         <button
           key={k}
@@ -115,7 +142,7 @@ function Pad({ onKey, ready }: { onKey: (k: string) => void; ready: boolean }) {
           className={k === "ok" ? "ok" : k === "del" ? "del" : ""}
           onClick={() => onKey(k)}
           disabled={k === "ok" && !ready}
-          aria-label={k === "del" ? "1もじ けす" : k === "ok" ? "こたえる" : k}
+          aria-label={k === "del" ? "1もじ けす" : k === "ok" ? "こたえる" : k === "." ? "てん" : k}
         >
           {k === "del" ? (
             <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
@@ -161,7 +188,12 @@ function KanjiAsk({ q, got }: { q: KanjiQ; got: string | null }) {
 
 /* ---------- 1ラウンド ---------- */
 
-type Phase = "ask" | "ok" | "retry" | "show";
+/** yaku = 大きさは あって いるけれど まだ 約分できる(まちがいに かぞえない) */
+type Phase = "ask" | "ok" | "retry" | "yaku" | "show";
+/** 答えの らんが 2つ ある 問題(あまりの ある わり算・分数) */
+const two = (q: DrillQ) => q.kind === "frac" || (q.kind === "calc" && q.op === "÷r");
+const isNum = (q: DrillQ): q is CalcQ | FracQ => q.kind === "calc" || q.kind === "frac";
+const shikiText = (q: CalcQ | FracQ) => (q.kind === "calc" ? `${q.a} ${opText(q.op)} ${q.b}` : q.key.replace(/([+\-×÷])/, (o) => ` ${opText(o as FracQ["op"])} `));
 type Dot = "todo" | "ok1" | "ok2" | "ng";
 
 function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; onEnd: (again: boolean) => void }) {
@@ -234,7 +266,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
     }
     setStreak(0);
     // 計算は 1回だけ その場で やりなおせる。2回目も ちがえば 答えを 見せる
-    if (q.kind === "calc" && tries === 0) {
+    if (isNum(q) && tries === 0) {
       setTries(1);
       setPhase("retry");
       setSlots(["", ""]);
@@ -253,37 +285,49 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
     }
   };
 
-  const calcReady = q?.kind === "calc" && slots[0] !== "" && (q.op !== "÷r" || slots[1] !== "");
+  const calcReady = !!q && isNum(q) && slots[0] !== "" && (!two(q) || slots[1] !== "");
   const timer = useRef<number | undefined>(undefined);
-  const judgeRef = useRef(judge);
-  useEffect(() => {
-    judgeRef.current = judge;
-  });
   useEffect(() => () => window.clearTimeout(timer.current), [i]);
   const pickBox = (n: number) => {
     window.clearTimeout(timer.current);
     setActive(n);
   };
+  const answer = (ns: string[]) => {
+    if (!q || !isNum(q)) return;
+    if (q.kind === "frac" && mada(q, Number(ns[0]), Number(ns[1]))) {
+      setPhase("yaku");
+      setSlots(["", ""]);
+      setActive(0);
+      return;
+    }
+    judge(q.ans.every((a, j) => String(a) === ns[j]));
+  };
+  const answerRef = useRef(answer);
+  useEffect(() => {
+    answerRef.current = answer;
+  });
   const onPad = (k: string) => {
-    if (!q || q.kind !== "calc" || phase === "ok" || phase === "show") return;
+    if (!q || !isNum(q) || phase === "ok" || phase === "show") return;
     window.clearTimeout(timer.current);
-    if (phase === "retry") setPhase("ask");
+    if (phase === "retry" || phase === "yaku") setPhase("ask");
     if (k === "del") {
       setSlots((s) => s.map((v, j) => (j === active ? v.slice(0, -1) : v)));
       return;
     }
     if (k === "ok") {
-      if (q.op === "÷r" && active === 0 && slots[1] === "") {
+      if (two(q) && active === 0 && slots[1] === "") {
         setActive(1);
         return;
       }
       if (!calcReady) return;
-      judge(q.ans.every((a, j) => String(a) === slots[j]));
+      answer(slots);
       return;
     }
-    const max = String(q.ans[active]).length + 1;
+    // 約分する 前の 答え(12/20 など)も 入れられるように、分数は 3けたまで
+    const max = q.kind === "frac" ? 3 : String(q.ans[active]).length + (kind.ten ? 2 : 1);
     const cur = slots[active];
-    const nv = cur.length < max ? (cur === "0" ? k : cur + k) : cur;
+    if (k === "." && (!kind.ten || cur.includes("."))) return;
+    const nv = cur.length < max ? (k === "." ? `${cur || "0"}.` : cur === "0" ? k : cur + k) : cur;
     const ns = slots.map((v, j) => (j === active ? nv : v));
     setSlots(ns);
     autoCheck(ns);
@@ -294,18 +338,19 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
    * - あって いたら、その場で「せいかい」
    * - ちがう ときは すぐ ×に しない。つづきの 数字を 入れるかも しれないので、ひと呼吸(WAIT)まってから 返す
    * - こたえより けたが 少ない ときは、とちゅうかも しれないので 自動では 返さない(「こたえる」で 返す)
+   * - 分数は、大きさが 同じで まだ 約分できる ときも、ひと呼吸 まってから「約分できるよ」と 返す
    * - あまりの ある わりざんは、しょうが あえば あまりの わくへ うつる
    */
   const autoCheck = (ns: string[]) => {
-    if (!q || q.kind !== "calc") return;
+    if (!q || !isNum(q)) return;
     const want = q.ans.map(String);
-    if (q.op === "÷r" && active === 0) {
+    if (two(q) && active === 0) {
       if (ns[0] === want[0] && ns[1] === "") setActive(1);
       if (ns[1] === "") return;
     }
     if (want.every((w, j) => ns[j] === w)) return judge(true);
     if (want.every((w, j) => ns[j].length >= w.length)) {
-      timer.current = window.setTimeout(() => judgeRef.current(false), WAIT);
+      timer.current = window.setTimeout(() => answerRef.current(ns), WAIT);
     }
   };
 
@@ -319,8 +364,8 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
       next();
       return;
     }
-    if (q.kind === "calc") {
-      if (/^[0-9]$/.test(e.key)) onPad(e.key);
+    if (isNum(q)) {
+      if (/^[0-9.]$/.test(e.key)) onPad(e.key);
       else if (e.key === "Backspace") onPad("del");
       else if (e.key === "Enter") onPad("ok");
       else return;
@@ -356,7 +401,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
           </li>
           <li>
             <span>{bun(t(g, "かかった 時間{じかん}", "かかった時間{じかん}"))}</span>
-            <b>{timeText(result.ms)}</b>
+            <b>{timeText(result.ms, g >= 3)}</b>
           </li>
         </ul>
         {result.best && <p className="dr-best">{bun(t(g, "じぶんの ベスト きろく!", "自分{じぶん}のベスト記録{きろく}!"))}</p>}
@@ -368,7 +413,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
                 const mq = qs.find((x) => x.key === k)!;
                 return (
                   <span key={k} lang="ja" className="chip">
-                    {mq.kind === "calc" ? `${mq.a} ${opText(mq.op)} ${mq.b}` : mq.word}
+                    {isNum(mq) ? bun(shikiText(mq)) : mq.word}
                   </span>
                 );
               })}
@@ -402,12 +447,14 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
     q.kind === "calc"
       ? q.op === "÷r"
         ? t(g, "答{こた}えと あまりを 入{い}れよう", "答{こた}えとあまりを入{い}れよう")
-        : t(g, "答{こた}えを 入{い}れよう", "答{こた}えを入{い}れよう")
+        : t(g, "答{こた}えを 入{い}れよう", g >= 4 ? "答{こた}えを入{い}れよう。紙{かみ}に計算{けいさん}してもいいよ" : "答{こた}えを入{い}れよう")
+      : q.kind === "frac"
+        ? "これ以上{いじょう}約分{やくぶん}できない分数{ぶんすう}で答{こた}えよう"
       : q.kind === "yomi"
-        ? "よみかたを えらぼう"
-        : "□に はいる かんじを えらぼう";
+        ? t(g, "よみかたを えらぼう", "読{よ}み方{かた}を選{えら}ぼう")
+        : t(g, "□に はいる かんじを えらぼう", "□に入{はい}る漢字{かんじ}を選{えら}ぼう");
   const extra = qs.length - ROUND;
-  const ansText = q.kind === "calc" ? (q.op === "÷r" ? `${q.ans[0]} あまり ${q.ans[1]}` : String(q.ans[0])) : `「${q.ans}」`;
+  const ansText = q.kind === "frac" ? `${q.ans[0]}/${q.ans[1]}` : q.kind === "calc" ? (q.op === "÷r" ? `${q.ans[0]} あまり ${q.ans[1]}` : String(q.ans[0])) : `「${q.ans}」`;
 
   return (
     <div className={`dr-run mx-run mx-s-${subj}`}>
@@ -430,7 +477,7 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
 
       <p className="dr-lead">{bun(lead)}</p>
       <div className={`dr-q ${phase}`} key={`${i}-${q.key}`}>
-        {q.kind === "calc" ? (
+        {isNum(q) ? (
           <CalcAsk q={q} slots={slots} active={active} setActive={pickBox} state={phase === "ok" ? "ok" : phase === "retry" || phase === "show" ? "ng" : ""} />
         ) : (
           <KanjiAsk q={q} got={got} />
@@ -454,10 +501,11 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
             {bun(t(g, "おしい! もう 一度{いちど}", "おしい!もう一度{いちど}"))}
           </p>
         )}
+        {phase === "yaku" && <p>{bun("大{おお}きさは合{あ}っているよ。もっと約分{やくぶん}できるかな。")}</p>}
         {phase === "show" && (
           <div className="show">
             <p>
-              {q.kind === "calc"
+              {isNum(q)
                 ? bun(t(g, `答{こた}えは ${ansText}。あとで もう 一度{いちど} 出{で}るよ。`, `答{こた}えは${ansText}。あとでもう一度{いちど}出{で}るよ。`))
                 : bun(`こたえは ${ansText}。あとで もう いちど でるよ。`)}
             </p>
@@ -468,8 +516,8 @@ function Run({ g, kind, round, onEnd }: { g: number; kind: Kind; round: number; 
         )}
       </div>
 
-      {q.kind === "calc" ? (
-        <Pad onKey={onPad} ready={phase !== "ok" && phase !== "show" && (calcReady || (q.op === "÷r" && active === 0 && slots[0] !== ""))} />
+      {isNum(q) ? (
+        <Pad onKey={onPad} ten={kind.ten} ready={phase !== "ok" && phase !== "show" && (calcReady || (two(q) && active === 0 && slots[0] !== ""))} />
       ) : (
         <div className="dr-choices">
           {q.choices.map((c, j) => (
@@ -506,12 +554,13 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
     title: d.title,
     ex: d.ex,
     subj: "sansu",
+    ten: d.shousuu,
     make: (miss) => calcRound(d, makeRng(Date.now()), miss),
   }));
   const kj: Kind[] = (["yomi", "kaki"] as const).map((k) => ({
     id: `k${g}-${k}`,
-    title: k === "yomi" ? "かんじの よみ" : "かんじを えらぶ",
-    ex: k === "yomi" ? "かんじを 見て、よみかたを えらぶ" : "ことばの □に はいる かんじを えらぶ",
+    title: k === "yomi" ? t(g, "かんじの よみ", "漢字{かんじ}の読{よ}み") : t(g, "かんじを えらぶ", "漢字{かんじ}を選{えら}ぶ"),
+    ex: k === "yomi" ? t(g, "かんじを 見て、よみかたを えらぶ", "漢字{かんじ}を見{み}て、読{よ}み方{かた}を選{えら}ぶ") : t(g, "ことばの □に はいる かんじを えらぶ", "言葉{ことば}の□に入{はい}る漢字{かんじ}を選{えら}ぶ"),
     subj: "kokugo",
     make: (miss, seen) => kanjiRound(k, kanji, g, knownSet, makeRng(Date.now()), miss, seen),
   }));
@@ -535,8 +584,8 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
     return (
       <button key={k.id} type="button" className={`mx-card dr-pick mx-s-${k.subj}`} onClick={() => open(k)}>
         <span className="dr-pick-h">
-          <b>{k.title}</b>
-          <small lang="ja">{k.ex}</small>
+          <b>{bun(k.title)}</b>
+          <small lang="ja">{bun(k.ex)}</small>
         </span>
         <StampCard stamps={r.stamps} />
         <span className="dr-pick-foot">
@@ -545,7 +594,7 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
               できた じ {r.ok.length} / {kanji.length}
             </span>
           ) : (
-            r.best !== undefined && <span className="mx-chip subj">ベスト {timeText(r.best)}</span>
+            r.best !== undefined && <span className="mx-chip subj">ベスト {timeText(r.best, g >= 3)}</span>
           )}
           {r.miss.length > 0 && <span className="mx-chip">にがて {r.miss.length}</span>}
         </span>
@@ -565,15 +614,9 @@ export default function DrillBoard({ g, kanji, known }: { g: number; kanji: Kanj
         />
       ) : (
         <>
-          <h2 className="mx-sec-title">けいさん</h2>
-          {calc.length > 0 ? (
-            <div className="dr-grid">{calc.map(card)}</div>
-          ) : (
-            <p className="dr-soon">
-              <span className="mx-chip">じゅんびちゅう</span> {bun(t(g, "けいさんの ドリルは、いまは 3年生{ねんせい}までだよ。", "計算{けいさん}のドリルは、いまは3年生{ねんせい}までだよ。"))}
-            </p>
-          )}
-          <h2 className="mx-sec-title">かんじ</h2>
+          <h2 className="mx-sec-title">{bun(t(g, "けいさん", "計算{けいさん}"))}</h2>
+          <div className="dr-grid">{calc.map(card)}</div>
+          <h2 className="mx-sec-title">{bun(t(g, "かんじ", "漢字{かんじ}"))}</h2>
           <div className="dr-grid">{kj.map(card)}</div>
         </>
       )}
