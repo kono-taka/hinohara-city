@@ -51,16 +51,43 @@ function Moon({ cx, cy, r, lit, f }: { cx: number; cy: number; r: number; lit: "
 
 /* ================= きせつと 生きもの ================= */
 
-/** 同じ サクラの木の 4つの きせつ。気温と テントウムシの 数 */
+/** チョウ */
+function Chou({ x, y, r = 8 }: { x: number; y: number; r?: number }) {
+  return (
+    <g stroke={INK} strokeWidth={1.2}>
+      <ellipse cx={x - r * 0.6} cy={y - r * 0.2} rx={r * 0.6} ry={r * 0.75} fill="#fff" />
+      <ellipse cx={x + r * 0.6} cy={y - r * 0.2} rx={r * 0.6} ry={r * 0.75} fill="#fff" />
+      <path d={`M${x} ${y - r * 0.6}V${y + r * 0.7}`} strokeWidth={2.4} strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** アリ */
+function Ari({ x, y, r = 7 }: { x: number; y: number; r?: number }) {
+  return (
+    <g stroke={INK} strokeWidth={1.2} strokeLinecap="round" fill={INK}>
+      <path d={`M${x - r * 0.5} ${y}v${r * 0.8}M${x} ${y}v${r * 0.8}M${x + r * 0.5} ${y}v${r * 0.8}`} />
+      <circle cx={x - r * 0.9} cy={y} r={r * 0.4} />
+      <circle cx={x} cy={y} r={r * 0.3} />
+      <ellipse cx={x + r * 0.9} cy={y} rx={r * 0.55} ry={r * 0.42} />
+    </g>
+  );
+}
+
+/** きせつの 絵に かく 虫の しゅるい */
+const MUSHI = { ten: Ladybug, chou: Chou, ari: Ari };
+type Mushi = [keyof typeof MUSHI, number, number];
+
+/** 同じ サクラの木の 4つの きせつ。気温と 見つけた 虫の 数(暑い夏に テントウムシは へるので、1しゅるいに しない) */
 function KisetsuYonkisetsu({ caption }: { caption?: string }) {
-  const P = [
-    { x: 10, y: 8, name: "はる", ond: "15ど", crown: PINK, bugs: [[60, 58], [98, 58]], bud: false },
-    { x: 180, y: 8, name: "なつ", ond: "28ど", crown: "#4caf6a", bugs: [[79, 38], [60, 56], [98, 56], [70, 70], [90, 70]], bud: false },
-    { x: 10, y: 178, name: "あき", ond: "12ど", crown: ORANGE, bugs: [[88, 62]], bud: false },
-    { x: 180, y: 178, name: "ふゆ", ond: "3ど", crown: "", bugs: [] as number[][], bud: true },
+  const P: { x: number; y: number; name: string; ond: string; crown: string; bugs: Mushi[]; bud: boolean }[] = [
+    { x: 10, y: 8, name: "はる", ond: "15ど", crown: PINK, bugs: [["ten", 60, 58], ["chou", 134, 72]], bud: false },
+    { x: 180, y: 8, name: "なつ", ond: "28ど", crown: "#4caf6a", bugs: [["chou", 26, 62], ["chou", 136, 52], ["ari", 34, 112], ["ari", 60, 112], ["ari", 116, 112]], bud: false },
+    { x: 10, y: 178, name: "あき", ond: "12ど", crown: ORANGE, bugs: [["ari", 116, 112]], bud: false },
+    { x: 180, y: 178, name: "ふゆ", ond: "3ど", crown: "", bugs: [], bud: true },
   ];
   return (
-    <Pict w={350} h={348} label="同じ サクラの 木の 春・夏・秋・冬。気温が 高い 夏は テントウムシが 多く、冬は 見えない。冬の えだには めが ついて いる。" caption={caption}>
+    <Pict w={350} h={348} label="同じ サクラの 木の 春・夏・秋・冬。気温が 高い 夏は 見つかる 虫が 多く、冬は 見えない。冬の えだには めが ついて いる。" caption={caption}>
       {P.map((p) => (
         <g key={p.name} transform={`translate(${p.x},${p.y})`}>
           <rect width={160} height={160} rx={10} fill={SKY} stroke={SOFT} strokeWidth={1.5} />
@@ -78,8 +105,11 @@ function KisetsuYonkisetsu({ caption }: { caption?: string }) {
           {p.bud && <g fill="#7a4a2a" stroke={INK} strokeWidth={1}><ellipse cx={58} cy={28} rx={4} ry={7} /><ellipse cx={100} cy={28} rx={4} ry={7} /><ellipse cx={79} cy={22} rx={4} ry={7} /><ellipse cx={54} cy={44} rx={4} ry={6} /><ellipse cx={106} cy={44} rx={4} ry={6} /></g>}
           {p.bud && <T x={118} y={62} to={[102, 32]} hi>め</T>}
           <Tx x={8} y={22} size={17}>{p.name}  {p.ond}</Tx>
-          {p.bugs.map(([bx, by], i) => <Ladybug key={i} x={bx} y={by} r={6} />)}
-          <Tx x={80} y={140} anchor="middle" size={17}>テントウムシ {p.bugs.length}ひき</Tx>
+          {p.bugs.map(([name, bx, by], i) => {
+            const M = MUSHI[name];
+            return <M key={i} x={bx} y={by} />;
+          })}
+          <Tx x={80} y={140} anchor="middle" size={17}>むし {p.bugs.length}ひき</Tx>
         </g>
       ))}
     </Pict>
@@ -794,7 +824,7 @@ function MizuJouhatsu({ caption }: { caption?: string }) {
 /** こおり・みず・すいじょうき と あたためる・ひやす。すいじょうきは 見えないので 点線の まる */
 function MizuSugata({ caption }: { caption?: string }) {
   return (
-    <Pict w={360} h={236} label="水は ひやすと 氷に、あたためると 水じょう気に 変わる。水じょう気は 目に 見えない。" caption={caption}>
+    <Pict w={360} h={236} label="水は ひやすと 氷に、あたためると 水蒸気に 変わる。水蒸気は 目に 見えない。" caption={caption}>
       {/* こおり */}
       <g stroke={INK} strokeWidth={2.5}>
         <rect x={10} y={80} width={46} height={46} rx={6} fill="#d6efff" />
@@ -827,7 +857,7 @@ function MizuSugata({ caption }: { caption?: string }) {
 /** じょうはつ: お皿の 水が 見えない すいじょうきに なって 空気の 中へ */
 function MizuJouhatsu2({ caption }: { caption?: string }) {
   return (
-    <Pict w={350} h={230} label="お皿の 水が、目に 見えない 水じょう気に なって 空気の 中へ 出て いく。これを じょうはつと いう。" caption={caption}>
+    <Pict w={350} h={230} label="お皿の 水が、目に 見えない 水蒸気に なって 空気の 中へ 出て いく。これを じょうはつと いう。" caption={caption}>
       <rect width={350} height={230} fill={SKY} />
       <path d="M40 160H200L188 196H52Z" fill="#fff" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
       <path d="M46 166H194L189 190H51Z" fill="#6bb4f0" />
@@ -843,7 +873,7 @@ function MizuJouhatsu2({ caption }: { caption?: string }) {
 /** 水の めぐり(海・空・雲・雨・川) */
 function MizuMeguri({ caption }: { caption?: string }) {
   return (
-    <Pict w={360} h={296} label="水の めぐり。海の 水が じょうはつして 水じょう気に なって 空へ のぼり、雲に なる。雲から 雨が ふり、山から 川を 流れて 海へ もどる。" caption={caption}>
+    <Pict w={360} h={296} label="水の めぐり。海の 水が じょうはつして 水蒸気に なって 空へ のぼり、雲に なる。雲から 雨が ふり、山から 川を 流れて 海へ もどる。" caption={caption}>
       <rect width={360} height={296} fill={SKY} />
       <circle cx={326} cy={34} r={16} fill={YELLOW} stroke={INK} strokeWidth={2} />
       {/* 山と 土 */}
@@ -921,7 +951,7 @@ function MizuKoori({ caption }: { caption?: string }) {
 /** けつろ: つめたい コップの 外に 水てき */
 function MizuKetsuro({ caption }: { caption?: string }) {
   return (
-    <Pict w={350} h={240} label="冷たい 水の 入った コップの 外がわに 水てきが つく。まわりの 空気の 中の 水じょう気が 冷えて 水に もどった。" caption={caption}>
+    <Pict w={350} h={240} label="冷たい 水の 入った コップの 外がわに 水てきが つく。まわりの 空気の 中の 水蒸気が 冷えて 水に もどった。" caption={caption}>
       <path d="M118 70H202L192 190H128Z" fill="#fff" stroke={INK} strokeWidth={3} />
       <path d="M121 100H199L192 190H128Z" fill="#8fc7f5" />
       <rect x={140} y={118} width={20} height={20} rx={3} fill="#e6f6ff" stroke="#8fc7f5" strokeWidth={1.5} /><rect x={166} y={134} width={18} height={18} rx={3} fill="#e6f6ff" stroke="#8fc7f5" strokeWidth={1.5} />
