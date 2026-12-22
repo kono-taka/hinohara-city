@@ -253,6 +253,7 @@ const m = (path: string, priority: number, freq: Freq = "monthly"): PageDef => (
 const manabiPages: PageDef[] = [
   m("/manabi", 0.9, "weekly"),
   m("/manabi/about", 0.6),
+  m("/manabi/about/taiou", 0.5),
   ...GRADES.map((g) => m(`/manabi/nen/${g}`, 0.8, "weekly")),
   // 学年の 教科の もくじの うち、みちへ 転送する ものは のせない(みちの ページを のせる)
   ...courses.filter((c) => !COURSE_REDIRECTS.some((x) => x.course === c.slug)).map((c) => m(`/manabi/${c.slug}`, c.units.length ? 0.8 : 0.4)),

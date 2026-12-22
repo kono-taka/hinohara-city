@@ -112,6 +112,8 @@ export function parentOf(path: string, ctx: SiteCtx): Parent | null {
       return { href: "/manabi/okane", label: "お金{かね}の みち" };
     case "bamen":
       return roadParent(b ? ctx.bamenRoad[b] : undefined);
+    case "about":
+      return b ? { href: "/manabi/about", label: "おうちのかた・先生へ" } : HOME;
     case "nen":
     case "card":
     case "drill":
@@ -120,7 +122,6 @@ export function parentOf(path: string, ctx: SiteCtx): Parent | null {
     case "moji":
     case "zukan":
     case "chizucho":
-    case "about":
     case "kiroku":
     case "mimamori":
     case "doutoku":
