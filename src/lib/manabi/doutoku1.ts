@@ -112,7 +112,7 @@ const units: Unit[] = [
       },
     ],
     learn: [
-      { t: "diagram", d: { k: "heart", before: "むねが おもい", act: "ほんとうの ことを いう", after: "どんな きもち?" }, caption: "言{い}う 前{まえ}と、言{い}った あと" },
+      { t: "diagram", d: { k: "heart", before: "むねが おもい", act: "しょうじきに いう", after: "どんな きもち?" }, caption: "言{い}う 前{まえ}と、言{い}った あと" },
       { t: "say", who: "harasensei", text: "ぴょんの むねが おもいのは どうしてだろう。" },
       { t: "say", who: "harasensei", text: "次{つぎ}の 日{ひ}、ぴょんは どう したら いいかな。" },
       { t: "toi", text: "本当{ほんとう}の ことを 言{い}うのは、どうして こわいのかな。" },

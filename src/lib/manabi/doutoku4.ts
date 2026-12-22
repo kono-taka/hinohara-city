@@ -511,7 +511,7 @@ const units: Unit[] = [
       ] },
     ],
     learn: [
-      { t: "diagram", d: { k: "heart", before: "1ぴきくらい", act: "うまれた ひを おもいだす", after: "1ぴき1ぴき ちがう いのち" }, caption: "ゆなの気持{きも}ち" },
+      { t: "diagram", d: { k: "heart", before: "1ぴきくらい", act: "うまれた ひを おもう", after: "1ぴき1ぴき ちがう いのち" }, caption: "ゆなの気持{きも}ち" },
       { t: "toi", text: "「1ぴきくらい」と言{い}われて、ゆなが何{なに}も言{い}えなかったのはどうしてかな。" },
     ],
     practice: [
