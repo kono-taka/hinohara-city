@@ -366,7 +366,7 @@ const units: Unit[] = [
     slug: "seibutsu-kankyou",
     no: 4,
     title: "生き物と かんきょう",
-    toi: "生き物どうしは、どう つながって いる?",
+    toi: "生き物は、どう つながって いる?",
     term: 1,
     hours: 8,
     cs: ["RB3"],
