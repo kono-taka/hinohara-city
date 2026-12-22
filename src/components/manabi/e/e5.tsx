@@ -113,7 +113,7 @@ function TenkiKumo({ caption, hide3, variant = "a" }: P & { hide3?: boolean; var
         { cx: 232, cloud: [], w: "", d: "3にちめ" },
       ];
   return (
-    <Pict w={340} h={286} label={variant === "a" ? "3日分の雲の写真。雲のかたまりが、日本の上を西から東へ動いて、日野原市の上に来る。" : "2日分の雲の写真。1日目は日野原市の上に雲があるが、2日目は雲が東へ動いて、日野原市の西の空に雲がない。3日目は?"} caption={caption}>
+    <Pict w={340} h={286} label={variant === "a" ? "3日分の雲の写真。雲のかたまりが、日本の上を西から東へ動いて、東京の上に来る。" : "2日分の雲の写真。1日目は東京の上に雲があるが、2日目は雲が東へ動いて、東京の西の空に雲がない。3日目は?"} caption={caption}>
       {days.map((d, di) => (
         <g key={d.d} transform={`translate(${d.cx} 30)`}>
           <rect width={96} height={110} rx={8} fill="#bfe0ff" stroke={INK} strokeWidth={2} />
@@ -135,9 +135,9 @@ function TenkiKumo({ caption, hide3, variant = "a" }: P & { hide3?: boolean; var
       <Arrow from={[48, 212]} to={[292, 212]} color={BLUE} width={4} />
       <T x={34} y={238} size={17}>にし</T>
       <T x={304} y={238} size={17}>ひがし</T>
-      <T x={170} y={238} size={16}>{variant === "a" ? "くもは にしから ひがしへ" : "あかい さんかくが ひのはら"}</T>
+      {variant === "a" && <T x={170} y={238} size={16}>くもは にしから ひがしへ</T>}
       <path d="M20 272 l6 -10 l6 10 z" fill={RED} stroke={INK} strokeWidth={1} />
-      <T x={40} y={274} size={16} anchor="start" color={RED}>ひのはらの ばしょ</T>
+      <T x={40} y={274} size={16} anchor="start" color={RED}>とうきょうの ばしょ</T>
     </Pict>
   );
 }
@@ -463,10 +463,10 @@ function MedakaJusei({ caption }: P) {
   );
 }
 
-/** そうがんじっけんけんび鏡(かいぼうけんび鏡) */
+/** そうがん実体けんび鏡(両目で のぞく) */
 function MedakaKenbikyo({ caption }: P) {
   return (
-    <Pict w={340} h={262} label="かいぼうけんび鏡の絵。両目でのぞく2つの筒、レンズ、卵をおく台、支える柱とそこ。" caption={caption}>
+    <Pict w={340} h={262} label="そうがん実体けんび鏡の絵。両目でのぞく2つの筒、レンズ、卵をおく台、支える柱とそこ。" caption={caption}>
       <rect x={70} y={226} width={200} height={16} rx={7} fill="#6c7aa8" stroke={INK} strokeWidth={2} />
       <rect x={246} y={62} width={18} height={166} fill="#8c93b8" stroke={INK} strokeWidth={2} />
       <rect x={196} y={64} width={56} height={14} rx={4} fill="#8c93b8" stroke={INK} strokeWidth={2} />

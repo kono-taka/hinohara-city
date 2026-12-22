@@ -1070,7 +1070,7 @@ function ShokubutsuIromizu({ caption }: { caption?: string }) {
 /** まとめ: 日光で でんぷんを つくり、水が くきを 通る */
 function ShokubutsuMatome({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={270} label="植物のまとめ。葉に日光が当たるとでんぷんができる。根から吸った水は、くきを通って葉へ行き、水じょう気になって出ていく。" caption={caption}>
+    <Pict w={340} h={270} label="植物のまとめ。葉に日光が当たるとでんぷんができる。根から吸った水は、くきを通って葉へ行き、水蒸気になって出ていく。" caption={caption}>
       <Plant>
         <Arrow from={[132, 214]} to={[132, 130]} color={BLUE} width={5} />
         <circle cx={292} cy={34} r={20} fill={SUN} stroke={INK} strokeWidth={2} />
@@ -1225,7 +1225,7 @@ function Plant({ children }: { children?: React.ReactNode }) {
 
 function ShokubutsuMizu({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={270} label="植物の水の通り道。根から吸った水が、くきを通って、葉まで上がり、葉から水じょう気になって出ていく。" caption={caption}>
+    <Pict w={340} h={270} label="植物の水の通り道。根から吸った水が、くきを通って、葉まで上がり、葉から水蒸気になって出ていく。" caption={caption}>
       <Plant>
         <Arrow from={[132, 214]} to={[132, 130]} color={BLUE} width={5} />
         <g fill="none" stroke="#6fb6e6" strokeWidth={3} strokeLinecap="round" strokeDasharray="2 6">
@@ -1243,7 +1243,7 @@ function ShokubutsuMizu({ caption }: { caption?: string }) {
 
 function ShokubutsuKiko({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={262} label="葉のうらの表面をけんび鏡で見ると、気こうという小さなあながある。水は水じょう気になって、気こうから出ていく。" caption={caption}>
+    <Pict w={340} h={262} label="葉のうらの表面をけんび鏡で見ると、気こうという小さなあながある。水は水蒸気になって、気こうから出ていく。" caption={caption}>
       <rect x={20} y={90} width={300} height={110} rx={10} fill="#a4e0b3" stroke={INK} strokeWidth={2.5} />
       {/* 細ぼう */}
       <g stroke="#5fae78" strokeWidth={2} fill="none">

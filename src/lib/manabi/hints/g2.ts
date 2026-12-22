@@ -68,7 +68,7 @@ export const G2: Record<string, string> = {
   // sansu2/kasa-l-dl-ml
   "sansu2/kasa-l-dl-ml|1dLの ますで 6ぱいぶん。何{なん}dL?|6": "1dL が 1ぱい。6ぱいぶんだね。",
   "sansu2/kasa-l-dl-ml|2L は 何{なん}dL?|20": "1L は 10dL。2L は 10dL が 2つ。",
-  "sansu2/kasa-l-dl-ml|1dL は 何{なん}mL?|100": "1L は 1000mL。1L は 10dL だね。",
+  "sansu2/kasa-l-dl-ml|1dL は 何{なん}mL?|100": "1dLを100こにわけた1つぶんが1mLだったね。",
   "sansu2/kasa-l-dl-ml|2L4dL + 3dL = ?|2L7dL": "L は L どうし、dL は dL どうしで たすよ。",
   "sansu2/kasa-l-dl-ml|3L は 何{なん}dL?|30": "1L は 10dL。3L は 10dL が 3つ。",
   "sansu2/kasa-l-dl-ml|40dL は 何{なん}L?|4": "10dL で 1L。40dL には 10dL が いくつ あるかな。",
