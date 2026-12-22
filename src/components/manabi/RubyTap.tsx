@@ -36,7 +36,7 @@ export default function RubyTap() {
     const openHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       const el = id ? document.getElementById(id) : null;
-      const d = el?.closest("details");
+      const d = el?.closest("details") ?? (el?.matches(".mn-taiou-c") ? el.querySelector("details") : null);
       if (d && !d.open) {
         d.open = true;
         requestAnimationFrame(() => el?.scrollIntoView({ block: "start" }));
