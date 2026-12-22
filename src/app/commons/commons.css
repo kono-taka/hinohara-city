@@ -517,7 +517,7 @@
   .cm-promise h3 { font-size: 15px; margin-top: 10px; }
   .cm-promise p { font-size: 13px; line-height: 1.7; }
 }
-/* カード型の並び（ライフプランの「できること」など） */
+/* カード型の並び（ファイナンシャルプランの「できること」など） */
 .cm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .cm-cards > div { background: var(--cm-surface); border: 1px solid var(--cm-line); border-radius: var(--cm-r-lg); padding: 24px; }
 .cm-cards h3 { font-size: 17px; margin-top: 14px; }
@@ -752,6 +752,7 @@ a.cm-toolcard:hover .cm-toolcard__go .cm-icon { transform: translateX(4px); }
   .cm-toolhead__row .cm-icon-tile--lg { width: 48px; height: 48px; border-radius: 14px; flex: none; }
   .cm-toolhead__row .cm-icon-tile--lg .cm-icon { width: 24px; height: 24px; }
   .cm-toolhead h1 { font-size: 24px; }
+  .cm-toolhead h1.is-longword { font-size: min(24px, calc((100vw - 104px) / 13.5)); } /* 13字（ファイナンシャルプラン試算）が1行に入る大きさ */
   .cm-toolhead .cm-lead { margin-top: 12px; font-size: 15px; line-height: 1.8; }
   .cm-toolhead .cm-badges { flex-wrap: nowrap; overflow-x: auto; margin: 14px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
   .cm-toolhead .cm-badges::-webkit-scrollbar { display: none; }

@@ -52,7 +52,8 @@ export function ToolHead({ tool, lead }: { tool: CommonsTool; lead: React.ReactN
       <div className="cm-toolhead__row" data-enter style={{ "--i": 1 } as React.CSSProperties}>
         <span className={`cm-icon-tile cm-icon-tile--lg cm-tone-${tool.tone}`}><Icon name={tool.icon} /></span>
         <div>
-          <h1>{tool.title}</h1>
+          {/* 長いカタカナ語は途中で折れないので、スマートフォンでは1行に収まる大きさにする */}
+          <h1 className={/[ァ-ヶー]{11,}/.test(tool.title) ? "is-longword" : undefined}>{tool.title}</h1>
         </div>
       </div>
       <p className="cm-lead" data-enter style={{ "--i": 2 } as React.CSSProperties}>{lead}</p>

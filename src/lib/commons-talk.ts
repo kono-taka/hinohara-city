@@ -13,7 +13,7 @@ export const TALKS: Record<string, TalkLine[]> = {
     { who: "hinopon", face: "happy", text: "まずは選んでみるぽん!" },
   ],
   lifeplan: [
-    { who: "hinopon", face: "think", text: "ライフプランって、なにがわかるぽん?" },
+    { who: "hinopon", face: "think", text: "ファイナンシャルプランって、なにがわかるぽん?" },
     { who: "kurumisensei", face: "normal", text: "まず、これからの収入と、住まい・子育て・老後の大きな出費をならべます。つぎに、それを年ごとにつなげると、お金が足りなくなりそうな時期が見えてきます。どう備えるかは、ご家庭ごとにちがいます。" },
     { who: "hinopon", face: "happy", text: "先のことが見えると、考えやすいぽん!" },
   ],
