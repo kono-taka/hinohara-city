@@ -897,9 +897,10 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
   return (
     <div className="mw-pc">
     <div ref={root} className={`mw${map ? " on" : ""}`}>
-      {map && map.obis.length > 1 && <Course obis={map.obis} root={root} />}
       {/* 上下の うすい もや: 画面の まん中(いま 見て いる 所)に 目が いき、上と 下は 奥へ つづいて 見える(たか 12/20「道の 画面 上下に 微妙な スモッグ」。Apple の scroll edge effect の soft と 同じ 考え) */}
       {map && <div className="mw-smog top" aria-hidden="true" />}
+      {/* 題は もやの あと(同じ 段なので、あとに 置いた ほうが 上に なる) */}
+      {map && map.obis.length > 1 && <Course obis={map.obis} root={root} />}
       {map && (
         <div className="mw-bg" aria-hidden="true">
           <svg className="mw-defs" width="0" height="0">

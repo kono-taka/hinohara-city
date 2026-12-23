@@ -3,6 +3,7 @@
 // 決まり(docs/manabi-chizu.md): 地図の 上に 置く 物(かんばん・小物・動物・はりつく 帯)は、
 // 見出し・帯・ほかの かんばんに 重ならない(小物・動物は 奥の 層なので 丸・ふきだし・カードには かかって よい。かんばんは どれにも 重ならない)。帯は ページの 題に 重ならない。
 //   かさなり: 地図の 物 と 道の 物 の 箱が 重なる(小物の 絵は 透明な ふちが あるので 10% 内がわで はかる)
+//   ふだ:     字が 丸の よこの ふだ(.up-tag)の わくや 画面の 外へ 出る / ふだが となりの 丸に 重なる
 //   帯:       地図の 上で ヘッダーの すぐ下(64px)に はりつく / いちばん 上では 題(h1)の 下に ある
 //
 // 使い方: dev か start の サーバーを 立ててから
@@ -14,7 +15,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) =>
   return acc;
 }, []));
 const BASE = args.base ?? "http://localhost:3100";
-const WIDTHS = (args.width ?? "390").split(",").map(Number);
+const WIDTHS = (args.width ?? "375,390").split(",").map(Number);
 const HEADER = 64;
 
 async function pages() {
@@ -53,6 +54,22 @@ function inspect() {
       if (art.includes(a) && z.e.matches(".up-node, .up-tag, .up-card")) continue;
       if (hit(a.b, z.b)) bad.push(`${name(a.e)} × ${name(z.e)} (y=${Math.round(Math.max(a.b.t, z.b.t))})`);
     }
+  // ふだ: 長い 文節が 折れずに わくの 外へ 出る(2026-12-23。375px で 18件 あった)
+  const g = document.createRange();
+  const nodes = [...mw.querySelectorAll(".up-node")].filter(seen).map((e) => ({ e, b: box(e, 0.05) }));
+  for (const e of [...mw.querySelectorAll(".up-tag")].filter(seen)) {
+    const f = box(e);
+    let out = 0;
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.nodeValue.trim() || n.parentElement.closest("rt")) continue;
+      g.selectNodeContents(n);
+      for (const q of g.getClientRects()) out = Math.max(out, q.right - f.r, f.l - q.left);
+    }
+    if (out > 1) bad.push(`${name(e)} の 字が わくから ${Math.round(out)}px 出る (y=${Math.round(f.t)})`);
+    if (f.l < 0 || f.r > innerWidth) bad.push(`${name(e)} が 画面の 外へ 出る (y=${Math.round(f.t)})`);
+    for (const z of nodes) if (hit(f, z.b)) bad.push(`${name(e)} × ${name(z.e)} (y=${Math.round(f.t)})`);
+  }
   return { map: true, bad };
 }
 

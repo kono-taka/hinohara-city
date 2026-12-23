@@ -852,7 +852,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
           { t: "say", who: "harasensei", text: "13 - 9。ばらの 3から 9は ひけないね。「ばらから とれる?」を おして、1つずつ すすめて みよう。" },
           { t: "play", w: { k: "break10", n: 13, minus: 9 } },
           { t: "eq", text: "13 - 9 = 4" },
-          { t: "key", text: "10の まとまりから ひく この やり方を「くりさがり」と いうよ。" },
+          { t: "key", text: "10の まとまりから ひく この やりかたを「くりさがり」と いうよ。" },
         ],
         check: q("12 - 9 =", 3, { fig: { k: "break10", n: 12, minus: 9 } }),
       },
@@ -1056,7 +1056,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
   "zu-de-kangaeru": {
     steps: [
       {
-        title: "ぼくの 前に 4人",
+        title: "ぼくの まえに 4人",
         body: [
           { t: "say", who: "harasensei", text: "お話{はなし}を 絵{え}に かいて ならべると、数{かぞ}えて とけるよ。「ぼくの 前{まえ}に 4人{にん}、うしろに 3人{にん}」を 絵{え}に して みよう。" },
           { t: "diagram", d: { k: "e", id: "s1-zu-boku" }, caption: "ぼくの 前{まえ}に 4人{にん}、うしろに 3人{にん}。ぼくも いれて 8人{にん}" },
@@ -1091,7 +1091,7 @@ export const STEPS: Record<string, { steps: Step[]; teach: Teach }> = {
         title: "「〜より おおい」を テープで",
         body: [
           { t: "say", who: "harasensei", text: "白{しろ}い 花{はな}は、赤{あか}い 花{はな}より 2ほん 多{おお}いよ。テープに すると どちらが いくつ 多{おお}いか 見{み}える。" },
-          { t: "fig", fig: { k: "tape", rows: [{ label: "あか", parts: [{ len: 4, text: "4" }] }, { label: "しろ", parts: [{ len: 4, text: "4" }, { len: 2, text: "2 多い" }] }] }, caption: "しろは、あかの 4ほんと おなじ ぶんと、あと 2ほん。4 + 2 = 6" },
+          { t: "fig", fig: { k: "tape", rows: [{ label: "あか", parts: [{ len: 4, text: "4" }] }, { label: "しろ", parts: [{ len: 4, text: "4" }, { len: 2, text: "2 おおい" }] }] }, caption: "しろは、あかの 4ほんと おなじ ぶんと、あと 2ほん。4 + 2 = 6" },
         ],
         check: q("しろは あかより 3ぼん 多{おお}い。しろは なんぼん?", 9, { fig: { k: "tape", rows: [{ label: "あか", parts: [{ len: 6, text: "6" }] }, { label: "しろ", parts: [{ len: 6, text: "6" }, { len: 3, text: "?", q: true }] }] }, hint: "しろは あかの 6ぽんに、3ぼん たした 数{かず}だよ。" }),
       },

@@ -316,6 +316,8 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "fig", fig: { k: "tens", tens: 5, ones: 2 }, caption: "52" },
+      { t: "fig", fig: { k: "tens", tens: 4, ones: 12 }, caption: "10を 1つ かりると、4つと 12" },
       { t: "key", text: "ひき算{ざん}の ひっ算{さん}も くらいを そろえて 一の くらいから。ひけない ときは 十の くらいから 10を 1つ かりる。" },
       { t: "key", text: "こたえに ひいた 数{かず}を たすと、はじめの 数{かず}に もどる(たし算{ざん}で たしかめ)。" },
       { t: "say", who: "hinopon", face: "happy", text: "ひけない ときは、十の くらいから 10を かりれば いいんだぽん。" },
@@ -829,7 +831,9 @@ const units: Unit[] = [
       },
     ],
     learn: [
+      { t: "fig", fig: { k: "tape", rows: [{ parts: [{ len: 26, text: "26" }, { len: 18, text: "18" }, { len: 7, text: "4" }] }], total: "どこから たしても 48" } },
       { t: "key", text: "( )の 中{なか}を 先{さき}に 計算{けいさん}する。たし算{ざん}は じゅんばんを かえても、( ) で かこむ ところを かえても こたえは おなじ。" },
+      { t: "fig", fig: { k: "groups", parts: [7, 5] }, caption: "●1つが 10。70 + 50 = 120" },
       { t: "key", text: "10や 100の まとまりで 考{かんが}えると、大{おお}きな 数{かず}の 計算{けいさん}も らくに できる。" },
       { t: "say", who: "hinopon", face: "happy", text: "くふうすると、計算{けいさん}が らくに なるぽん!" },
     ],

@@ -325,10 +325,10 @@ function HatsugaShiboru({ caption }: P) {
       <ellipse cx={306} cy={78} rx={24} ry={13} fill={GREEN} stroke={INK} strokeWidth={1.6} transform="rotate(20 306 78)" />
       <Tag x={100} y={72} to={[148, 100]}>しよう</Tag>
       <T x={170} y={204} size={16}>しようは</T>
-      <T x={170} y={224} size={16}>ふくらんで いる</T>
+      <T x={164} y={224} size={16}>ふくらんで いる</T>
       <Tag x={206} y={150} to={[268, 118]} anchor="start">しよう</Tag>
       <T x={282} y={204} size={16}>しようは</T>
-      <T x={282} y={224} size={16}>しぼんで いる</T>
+      <T x={286} y={224} size={16}>しぼんで いる</T>
     </Pict>
   );
 }
@@ -1005,7 +1005,7 @@ function TokekataJouhatsu({ caption }: P) {
     </g>
   );
   return (
-    <Pict w={340} h={262} label="食塩水を蒸発皿に入れて熱すると、水が湯気になって出ていく。水がなくなると、皿に白い食塩のつぶが残る。" caption={caption}>
+    <Pict w={340} h={262} label="食塩水を蒸発皿に入れて熱すると、水が蒸発して出ていく。水がなくなると、皿に白い食塩のつぶが残る。" caption={caption}>
       <T x={86} y={22} size={16}>1 ねっする</T>
       <T x={254} y={22} size={16}>2 みずが なくなる</T>
       {dish(86, true)}
@@ -1017,7 +1017,7 @@ function TokekataJouhatsu({ caption }: P) {
       {/* ほのお */}
       <path d="M86 208 Q70 190 86 168 Q102 190 86 208 Z" fill="#ff9a3c" stroke={RED} strokeWidth={1.8} />
       <rect x={70} y={208} width={32} height={14} rx={3} fill="#8c93b8" stroke={INK} strokeWidth={2} />
-      <T x={86} y={244} size={16}>みずが ゆげに なる</T>
+      <T x={86} y={244} size={16}>みずが じょうはつする</T>
       <T x={254} y={196} size={16}>しろい つぶが</T>
       <T x={254} y={216} size={16} color={GREEN}>のこった</T>
       <Tag x={190} y={74} to={[222, 118]} anchor="start" size={16}>じょうはつざら</Tag>
@@ -1354,12 +1354,12 @@ function HanaHachi({ caption }: P) {
       {/* ハチ */}
       <ellipse cx={168} cy={70} rx={30} ry={18} fill="#ffe14a" stroke={INK} strokeWidth={2.2} />
       <path d="M156 54 L156 86 M170 52 L170 88 M184 54 L184 86" stroke={INK} strokeWidth={5} />
-      <circle cx={140} cy={70} r={10} fill="#5a4a2a" stroke={INK} strokeWidth={2} />
+      <circle cx={196} cy={70} r={10} fill="#5a4a2a" stroke={INK} strokeWidth={2} />
       <ellipse cx={164} cy={44} rx={18} ry={10} fill="#e9f5ff" stroke={SOFT} strokeWidth={1.6} opacity={0.9} />
       <ellipse cx={178} cy={42} rx={16} ry={9} fill="#e9f5ff" stroke={SOFT} strokeWidth={1.6} opacity={0.9} />
       <circle cx={160} cy={90} r={4} fill="#f5b82e" /><circle cx={172} cy={92} r={4} fill="#f5b82e" /><circle cx={184} cy={90} r={4} fill="#f5b82e" />
-      <Arrow from={[100, 120]} to={[130, 84]} color={BLUE} width={3} />
-      <Arrow from={[204, 84]} to={[248, 100]} color={BLUE} width={3} />
+      <Arrow from={[98, 118]} to={[132, 84]} color={BLUE} width={3} />
+      <Arrow from={[212, 82]} to={[252, 98]} color={BLUE} width={3} />
       <Tag x={8} y={30} to={[64, 104]} anchor="start" hi>かふん</Tag>
       <Tag x={134} y={186} to={[172, 94]} anchor="start" hi>からだに ついた</Tag>
       <T x={134} y={206} size={16} anchor="start" color={RED}>かふん</T>

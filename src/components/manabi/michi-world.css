@@ -120,8 +120,8 @@
 .mx .mw-tobi { pointer-events: auto; margin-top: 8px; display: inline-flex; align-items: center; height: 44px; padding: 0 8px; box-sizing: border-box; color: var(--mx-subj-deep, var(--mx-subj)); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 
 /* 地図の 上だけに はりつく 帯(ヘッダー 64px の すぐ下、はば いっぱい、1本だけ。ページの 題には 重ならない) */
-.mx .mw-bar { position: sticky; top: 72px; z-index: var(--mx-z-sticky, 29); height: 56px; margin: 4px 0 0; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 16px; background: var(--mx-subj); color: #fff; box-shadow: 0 4px 0 var(--mx-subj-deep, rgba(0, 0, 0, 0.18)); transition: background-color 200ms ease; }
-.mx .mw-bar::before { content: ""; position: absolute; left: -8px; right: -8px; bottom: 100%; height: 9px; background: #fff; }
+/* 題の まわりは 画面の はしまで 白い 面(24px の 白い 影)。ないと、題の よこ・角から 奥の 小物が のぞいて「かぶって」 見える(たか 12/23)。下は 色の ふち 4px まで */
+.mx .mw-bar { position: sticky; top: 72px; z-index: var(--mx-z-sticky, 29); height: 56px; margin: 4px 0 0; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 16px; background: var(--mx-subj); color: #fff; box-shadow: 0 4px 0 var(--mx-subj-deep, rgba(0, 0, 0, 0.18)), 0 0 0 var(--mx-sp-5) #fff; clip-path: inset(-9px calc(-1 * var(--mx-sp-5)) -4px); transition: background-color 200ms ease; }
 .mx .mw-bar .t em { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #555; font-size: 12px; font-style: normal; font-weight: 700; vertical-align: 2px; }
 .mx .mw-bar .t em.nen { background: none; color: #fff; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); font-size: 14px; vertical-align: 0; }
 .mx .mw-bar .t { flex: 1; min-width: 0; padding-top: 12px; line-height: 24px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; }
@@ -218,27 +218,38 @@
 :root .mx .mw.on .up-u .up-tag.l { right: calc(50% - var(--off) + 54px); max-width: calc(50% + var(--off) - 58px); }
 :root .mx .mw.on .up-u.sub { min-height: 112px; }
 :root .mx .mw.on .up-u.sub .up-tag { top: 74px; }
+/* ふだの 字は わくの 外へ 出さない: スマホは ふだを 画面の はしの 近くまで 広げ、それでも 入らない 長い 文節だけ 途中で 折る */
+:root .mx .up-tag > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+:root .mx .up-tag .mx-bun { white-space: normal; }
+:root .mx .up-tag .up-tail { white-space: nowrap; }
+@media (max-width: 480px) {
+  :root .mx .mw.on .up-u .up-tag { padding-inline: 9px 8px; }
+  :root .mx .mw.on .up-u .up-tag.r { left: calc(50% + var(--off) + 50px); max-width: calc(50% - var(--off) - 34px); }
+  :root .mx .mw.on .up-u .up-tag.l { right: calc(50% - var(--off) + 50px); max-width: calc(50% + var(--off) - 34px); }
+}
 /* 小物・道の 線が ふきだしの 下に くるので、小さな ふだの 読み(ふりがな)は ふだの 白い 面の 中に おさめる(check:ruby「絵に かぶる」) */
 :root .mx .mw.on .up-tag.mini:has(ruby) { padding-top: 9px; }
 /* 小さな ふだの「…」の まとまりは、ふだの はばに 入らない ときは 中で 折る(折らないと 字が ふだの 外へ はみ出す) */
 :root .mx .mw.on .up-tag.mini .mx-q { display: inline; }
-:root .mx .mw.on .up-tag.mini .mx-bun { white-space: normal; }
 .mx .mw-ar-nen { margin: 16px 4px 6px; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .mw-sheet li:first-child .mw-ar-nen { margin-top: 4px; }
 
 /* 上下の うすい もや(たか 12/20「道の 画面 上下に 微妙な スモッグを かけて、奥行きと 先が 気になる 感じ、いまに フォーカス」)。
  * 画面に はりつく 高さ 0 の 箱から、白い グラデーションと 少しの ぼかしを 上下に のばす。押す じゃまは しない。
  * 上は 帯(.mw-bar)の すぐ下。地図の いちばん 上(タブ・数)に かからない ように、少し スクロール してから 出る */
+/* 層は はりつく 題(.mw-bar)の すぐ 下。段は 同じで、HTML で 題より 前に 置く(たか 12/23「白いモヤは タイトル・もくじの レイヤーの 下の 方が いい」)。上に のせると、題の 下の ふちと 角の 丸みが 白く かくれる */
 .mx .mw-smog { position: sticky; height: 0; z-index: var(--mx-z-sticky); pointer-events: none; }
-.mx .mw-smog::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+/* 左右は 地図の 余白の 外(画面の はし)まで。題と 同じ はばだと、はしの 小物に たての 切れ目が 出る(たか 12/23) */
+.mx .mw-smog::before { content: ""; position: absolute; left: calc(-1 * var(--mx-sp-5)); right: calc(-1 * var(--mx-sp-5)); pointer-events: none; }
 /* ぼかし(backdrop-filter)は 使わない: 動く 中身の 上に 画面いっぱいで のせると スクロールの たびに かき直しになり、iOS では はりつく 箱の 中で こわれる(WebKit bug 298709)。白の グラデーションだけで もやに 見える */
-.mx .mw-smog.top { top: 128px; opacity: 0; }
-.mx .mw-smog.top::before { top: 0; height: 110px; background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55) 40%, rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.mx .mw-smog.top { top: 112px; opacity: 0; }
+.mx .mw-smog.top::before { top: 0; height: 126px; background: linear-gradient(rgba(255, 255, 255, 0.92) 16px, rgba(255, 255, 255, 0.55) 60px, rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(#000 16px, transparent); mask-image: linear-gradient(#000 16px, transparent); }
 .mx .mw-smog.bottom { bottom: 0; }
 /* スマホ: 下の もやは 画面に 固定(iOS 26 の sticky bottom は ツールバーが かくれる とき ついて こない。Apple Developer Forums 801028)。地図が 画面に ある 間だけ(.in) */
 @media (max-width: 719px) {
   .mx .mw-smog.bottom { position: fixed; left: 0; right: 0; opacity: 0; transition: opacity 200ms; }
   .mx .mw-smog.bottom.in { opacity: 1; }
+  .mx .mw-smog.bottom::before { left: 0; right: 0; }
 }
 .mx .mw-smog.bottom::before { bottom: 0; height: 150px; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0.9)); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
 @supports (animation-timeline: scroll()) {
