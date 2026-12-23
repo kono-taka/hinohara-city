@@ -125,8 +125,8 @@ function look(vw) {
     if (r.width >= 150) figs++;
     if (big && r.width < vw * 0.5 && r.width >= 40) out.warn.push(`スマホで 絵・図が 小さい(${Math.round(r.width)}px): ${name(el)}`);
   }
-  // 図(HTML で 組んだ 図 .dg も)・写真
-  for (const el of stage.querySelectorAll(".dg, .mn-photo, canvas, figure")) if (vis(el) && el.getBoundingClientRect().width >= 150) figs++;
+  // 図(HTML で 組んだ 図 .dg・表 も)・写真
+  for (const el of stage.querySelectorAll(".dg, .mn-photo, canvas, figure, table")) if (vis(el) && el.getBoundingClientRect().width >= 150) figs++;
   // 見えて いる 文の 字数(ふりがな・大人の 欄・ボタンは 数えない)
   const len = (els) => els.filter(vis).reduce((n, e) => n + (e.innerText || "").replace(/\s+/g, "").length, 0);
   const sel = (q) => [...stage.querySelectorAll(q)];

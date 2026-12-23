@@ -32,6 +32,7 @@ const BAD = {
   "B10 「いちばん": { practice: [q({ q: "いちばん 多いのは?", a: "あ", fig: { k: "bargraph", cols: [{ label: "あ", n: 5 }, { label: "い", n: 5 }] } })] },
   B12: { practice: [q({ q: "食べるのは?", a: "カエル", choices: ["カエル", "バッタ"], hint: "カエルが 食べるね。" })] },
   C2: { practice: [q({ q: "この 三角形の 面積は?", a: "12" })] },
+  C4: { learn: [{ t: "diagram", d: { k: "heart", before: "どきどき", act: "ほんとうの ことを いう", after: "どんな きもち?" } }] },
   D15: { learn: [p("最頻値を もとめよう。")] },
   E3: { learn: [{ t: "say", who: "harasensei", text: "はら先生「やって みよう」" }] },
   G2: { steps: [step([p("よむ。")], q({ q: "3+4=", a: "7" }))], practice: [q({ q: "3 + 4 =", a: "7", hint: "3から 数えよう。" })] },
