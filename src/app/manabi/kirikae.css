@@ -4,13 +4,18 @@
  * --mx-mado-out は src/lib/manabi/kirikae.ts の OUT と 同じに する。
  */
 .mx, :root {
-  --mx-mado-in: 300ms;
-  --mx-mado-out: 200ms;
-  --mx-page-in: 240ms;
-  --mx-page-out: 100ms;
-  --mx-ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* 切りかわりは .mx の 外(:root)に 出るので、ここにも おく */
-  --mx-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --mx-mado-in: 380ms;
+  --mx-mado-out: 240ms;
+  --mx-page-in: 320ms;
+  --mx-page-out: 140ms;
+  --mx-ease-in: cubic-bezier(0.4, 0, 0.8, 0.6);
+  --mx-ease-mado: cubic-bezier(0.32, 0.72, 0, 1); /* 大きい 面: 出だしを やわらかく、長く 止まる */
+  --mx-ease-page: cubic-bezier(0.25, 0.6, 0.3, 1);
 }
+
+/* スクロールバーが 出たり 消えたり しても、中身が 横に ずれない(ページの 長さの ちがい・メニューを ひらいた とき) */
+html:has(.mx) { overflow-y: scroll; }
+html.mx-menu-open:has(.mx) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- 窓 ---------- */
 @keyframes mado-shita { from { transform: translateY(100%); } }
@@ -19,8 +24,8 @@
 @keyframes mado-migi-out { to { transform: translateX(100%); } }
 @keyframes mado-hidari { from { transform: translateX(-24px); opacity: 0; } }
 @keyframes mado-hidari-out { to { transform: translateX(-24px); opacity: 0; } }
-@keyframes mado-naka { 0% { transform: scale(0.88); opacity: 0; } 30% { opacity: 1; } } /* 濃さは 先に そろえる(うしろの 字と 重なって 読めない 時間を 短く) */
-@keyframes mado-naka-out { to { transform: scale(0.94); opacity: 0; } }
+@keyframes mado-naka { 0% { transform: scale(0.95); opacity: 0; } 30% { opacity: 1; } } /* 濃さは 先に そろえる(うしろの 字と 重なって 読めない 時間を 短く) */
+@keyframes mado-naka-out { to { transform: scale(0.97); opacity: 0; } }
 @keyframes mado-usu { from { opacity: 0; } }
 @keyframes mado-usu-out { to { opacity: 0; } }
 /* 窓を 中に もつ うす暗さは、色だけ かえる(窓まで すけない ように) */
@@ -28,13 +33,13 @@
 @keyframes mado-kage-out { to { background-color: transparent; } }
 
 /* 下から 出る 面 */
-.mx dialog.ob-sheet[open], .mx .mw-sheet, .mx .mn-modoru, .mx .czc-sheet { animation: mado-shita var(--mx-mado-in) var(--mx-ease-out) backwards; }
+.mx dialog.ob-sheet[open], .mx .mw-sheet, .mx .mn-modoru, .mx .czc-sheet { animation: mado-shita var(--mx-mado-in) var(--mx-ease-mado) backwards; }
 .mx dialog.ob-sheet.is-leaving, .mx .is-leaving > .mw-sheet, .mx .mn-modoru.is-leaving, .mx .czc-sheet.is-leaving { animation: mado-shita-out var(--mx-mado-out) var(--mx-ease-in) forwards; }
 /* 右の ひきだし */
-.mx dialog.mx-menu[open] { animation: mado-migi var(--mx-mado-in) var(--mx-ease-out) backwards; }
+.mx dialog.mx-menu[open] { animation: mado-migi var(--mx-mado-in) var(--mx-ease-mado) backwards; }
 .mx dialog.mx-menu.is-leaving { animation: mado-migi-out var(--mx-mado-out) var(--mx-ease-in) forwards; }
 /* まん中の 窓(図鑑): 押した カードの 方から ひらく */
-.mx .zk-dlg { transform-origin: calc(50% + var(--ox, 0px)) calc(50% + var(--oy, 0px)); animation: mado-naka var(--mx-mado-in) var(--mx-ease-out) backwards; }
+.mx .zk-dlg { transform-origin: calc(50% + var(--ox, 0px)) calc(50% + var(--oy, 0px)); animation: mado-naka var(--mx-mado-in) var(--mx-ease-mado) backwards; }
 .mx .is-leaving > .zk-dlg { animation: mado-naka-out var(--mx-mado-out) var(--mx-ease-in) forwards; }
 /* 地図帳の カードは、大きい 画面では 左に 出る */
 @media (min-width: 900px) {
@@ -44,7 +49,7 @@
 /* 漢字・50音の 面(いつも あって、.open で 出入りする) */
 @media (max-width: 860px) {
   .mx .kj-detail { transition: transform var(--mx-mado-out) var(--mx-ease-in); }
-  .mx .kj-detail.open { transition: transform var(--mx-mado-in) var(--mx-ease-out); }
+  .mx .kj-detail.open { transition: transform var(--mx-mado-in) var(--mx-ease-mado); }
   .mx .kj-scrim { transition: opacity var(--mx-mado-out); }
 }
 /* うしろの うす暗さ */
@@ -62,12 +67,12 @@
 .mx dialog.mx-menu[open]:not(.is-leaving) { view-transition-name: mx-menu; }
 @keyframes page-in { from { opacity: 0; translate: var(--page-x) 0; } }
 @keyframes page-out { to { opacity: 0; translate: calc(var(--page-x) * -0.5) 0; } }
-:root { --page-x: 32px; }
-:root[data-nav="back"] { --page-x: -32px; }
+:root { --page-x: 12px; }
+:root[data-nav="back"] { --page-x: -12px; }
 /* 移動して きた ときは、題や カードを 1つずつ 出さない(ページの うごきと 二重に なる) */
-:root[data-nav] .mx .mx-in { animation: none; }
+:root[data-nav] .mx :is(.mx-in, .mx-pop-in) { animation: none; }
 ::view-transition { pointer-events: none; }
-::view-transition-new(.mx-page) { animation: page-in var(--mx-page-in) var(--mx-ease-out) 60ms both; }
+::view-transition-new(.mx-page) { animation: page-in var(--mx-page-in) var(--mx-ease-page) 80ms both; }
 ::view-transition-old(.mx-page) { animation: page-out var(--mx-page-out) ease-in both; }
 /* ヘッダーは 動かない 目じるし */
 ::view-transition-group(mx-header) { animation: none; z-index: 10; }
@@ -82,3 +87,13 @@
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
   .mx dialog::backdrop { animation: none !important; }
 }
+
+/* ---------- みちの 地図(MichiWorld) ---------- */
+/* 丸や 小物の 場所が 落ちつくまで 見せず、落ちついてから 1回だけ ふわっと 出す。JS が 動かない ときは 3秒で 出す */
+.mx .mw:not(.ready) { opacity: 0; animation: mw-miseru 1ms linear 3s forwards; }
+.mx .mw:not(.ready), .mx .mw:not(.ready) * { transition: none !important; }
+.mx .mw.ready { animation: mado-usu 260ms ease-out backwards; }
+/* はりつく 題(.mw-bar、高さ56+上4)が 出る 前から、その 分を あけて はかる */
+.mx .mw.bar:not(:has(.mw-bar)) .mw-body { margin-top: 60px; }
+@keyframes mw-miseru { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mx .mw:not(.ready) { animation: mw-miseru 1ms linear 3s forwards !important; } }

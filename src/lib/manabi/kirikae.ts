@@ -6,10 +6,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
  * 窓の 開け閉めと、画面の 中の 切りかわり(つぎへ・もどる)の うごき。
  * 決まりと 根拠は docs/manabi-kirikae.md、長さは src/app/manabi/kirikae.css(OUT は --mx-mado-out と 同じ)。
  */
-const OUT = 200;
-const IN = 260;
-const SHIFT = 28;
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const OUT = 240;
+const IN = 320;
+const SHIFT = 10;
+const EASE = "cubic-bezier(0.25, 0.6, 0.3, 1)";
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

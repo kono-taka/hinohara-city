@@ -14,7 +14,7 @@
  * 自分で折り返しを決めている所（white-space: nowrap、まなびの分かち書き .mx-bun、data-nophrase を付けた所）には触らない。
  * 点検: npm run check:wrap（scripts/check-wrap.mjs）がスマホ幅で全ページを見て、途中で折れた語と、早すぎる改行を数える。
  */
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const ZWSP = "\u200b"; // 文節の境目（ここで折ってよい）
@@ -188,7 +188,8 @@ export default function PhraseWrap() {
     return () => document.removeEventListener("copy", stripOnCopy);
   }, []);
   const pathname = usePathname();
-  useEffect(() => {
+  // 画面に 出る 前に 当てる(あとから 当てると、ページが 出た あとに 行が 折り直されて ずれる)
+  useLayoutEffect(() => {
     let cancelled = false;
     let observer: MutationObserver | null = null;
     let timer = 0;
