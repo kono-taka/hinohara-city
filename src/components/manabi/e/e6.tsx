@@ -453,7 +453,8 @@ function DenkiLed({ caption }: { caption?: string }) {
       <line x1={246} y1={144} x2={246} y2={170} stroke={INK} strokeWidth={3} />
       <line x1={278} y1={144} x2={278} y2={170} stroke={INK} strokeWidth={3} />
       <T x={248} y={36} to={[262, 76]}>LED</T>
-      <T x={214} y={196}>あつくならない</T>
+      <T x={214} y={196}>あまり</T>
+      <T x={214} y={216}>あつくならない</T>
     </Pict>
   );
 }
@@ -1235,7 +1236,7 @@ function ShokubutsuMizu({ caption }: { caption?: string }) {
       <T x={198} y={246} to={[170, 232]}>根</T>
       <T x={196} y={160} to={[154, 150]}>くき</T>
       <T x={12} y={130} to={[90, 106]}>葉</T>
-      <T x={236} y={90} to={[216, 70]} hi>みずじょうき</T>
+      <T x={236} y={90} to={[216, 70]} hi>すいじょうき</T>
       <T x={4} y={236} hi>みずが のぼる</T>
     </Pict>
   );
@@ -1257,7 +1258,7 @@ function ShokubutsuKiko({ caption }: { caption?: string }) {
         </g>
       ))}
       <g fill="none" stroke="#6fb6e6" strokeWidth={3} strokeLinecap="round" strokeDasharray="2 6"><path d="M180 128Q170 100 182 70" /><path d="M200 128Q212 100 202 70" /></g>
-      <T x={214} y={70} hi>みずじょうき</T>
+      <T x={214} y={70} hi>すいじょうき</T>
       <Arrow from={[190, 112]} to={[190, 60]} color="#6fb6e6" width={4} />
       <T x={214} y={226} to={[200, 156]}>きこう</T>
       <T x={20} y={250}>ちいさな あなが たくさん ある</T>

@@ -1103,13 +1103,13 @@ function EnTenkai({ caption }: { caption?: string }) {
       <line x1={150} y1={84} x2={150} y2={146} stroke={BLUE} strokeWidth={5} />
       <line x1={104} y1={105} x2={136} y2={105} stroke={SOFT} strokeWidth={4} />
       <path d="M136 105l-9 -6v12z" fill={SOFT} />
-      <T x={96} y={152} size={16}>きる せん</T>
+      <T x={52} y={162} size={16}>きる せん</T>
       <rect x={150} y={84} width={170} height={62} fill={PALE_B} stroke={INK} strokeWidth={2} />
       <circle cx={190} cy={57} r={27} fill={YELLOW} stroke={RED} strokeWidth={4} />
       <circle cx={190} cy={173} r={27} fill={YELLOW} stroke={RED} strokeWidth={4} />
       <line x1={150} y1={84} x2={320} y2={84} stroke={RED} strokeWidth={5} />
-      <T x={235} y={120} size={16}>よこ=えんしゅう</T>
-      <T x={144} y={120} anchor="end" size={16}>たかさ</T>
+      <T x={178} y={120} size={16}>よこ=えんしゅう</T>
+      <T x={144} y={128} anchor="end" size={16}>たかさ</T>
       <Tag x={228} y={64} to={[214, 62]} hi>えんしゅう</Tag>
     </Pict>
   );

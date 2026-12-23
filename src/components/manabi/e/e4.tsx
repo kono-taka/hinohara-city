@@ -1290,7 +1290,7 @@ function Star({ cx, cy, r, fill }: { cx: number; cy: number; r: number; fill: st
 }
 
 function TsukiDaisankaku({ caption }: { caption?: string }) {
-  const S = [{ n: "ベガ", x: 64, y: 78, r: 13, f: "#ffffff" }, { n: "デネブ", x: 138, y: 102, r: 9, f: "#cfe3ff" }, { n: "アルタイル", x: 84, y: 162, r: 11, f: "#ffe9a0" }];
+  const S = [{ n: "ベガ", x: 140, y: 92, r: 13, f: "#ffffff" }, { n: "デネブ", x: 66, y: 78, r: 9, f: "#cfe3ff" }, { n: "アルタイル", x: 100, y: 162, r: 11, f: "#ffe9a0" }];
   const dx = 110;
   const dy = 34;
   const tri = (ox: number, oy: number) => `M${S[0].x + ox} ${S[0].y + oy}L${S[1].x + ox} ${S[1].y + oy}L${S[2].x + ox} ${S[2].y + oy}Z`;
@@ -1306,9 +1306,9 @@ function TsukiDaisankaku({ caption }: { caption?: string }) {
       <path d={tri(dx, dy)} fill="none" stroke="#fff" strokeWidth={1.8} strokeDasharray="4 3" />
       {S.map((s) => <Star key={s.n} cx={s.x + dx} cy={s.y + dy} r={s.r} fill={s.f} />)}
       {S.map((s) => <Arrow key={s.n} from={[s.x + 18, s.y + 4]} to={[s.x + dx - 18, s.y + dy - 4]} color="#8fb0ff" width={2} />)}
-      <text x={46} y={84} fontSize={15} fontWeight={900} fill="#fff" textAnchor="end">ベガ</text>
-      <text x={138} y={132} fontSize={15} fontWeight={900} fill="#fff" textAnchor="middle">デネブ</text>
-      <text x={84} y={194} fontSize={15} fontWeight={900} fill="#fff" textAnchor="middle">アルタイル</text>
+      <text x={140} y={72} fontSize={15} fontWeight={900} fill="#fff" textAnchor="middle">ベガ</text>
+      <text x={54} y={84} fontSize={15} fontWeight={900} fill="#fff" textAnchor="end">デネブ</text>
+      <text x={100} y={194} fontSize={15} fontWeight={900} fill="#fff" textAnchor="middle">アルタイル</text>
       <Tx x={50} y={270} anchor="middle" size={17}>ひがし</Tx>
       <Tx x={175} y={270} anchor="middle" size={17}>みなみ</Tx>
       <Tx x={300} y={270} anchor="middle" size={17}>にし</Tx>

@@ -265,7 +265,7 @@ function WzSara({ caption }: { caption?: string }) {
 
 function WzKubaru({ caption }: { caption?: string }) {
   return (
-    <Pict w={340} h={280} label="3人に 1こずつ くばるのを 4回。1回で 3こ へる。4回で 3×4=12。" caption={caption}>
+    <Pict w={340} h={290} label="3人に 1こずつ くばるのを 4回。1回で 3こ へる。4回で 3×4=12。" caption={caption}>
       <Txt x={170} y={22}>3人に 1こずつ くばる</Txt>
       {[0, 1, 2].map((p) => <Sara key={p} x={150 + p * 76} y={196} rx={32} />)}
       {[0, 1, 2, 3].map((round) => (
@@ -275,8 +275,8 @@ function WzKubaru({ caption }: { caption?: string }) {
         </g>
       ))}
       <Txt x={170} y={236} size={22}>3×4=12</Txt>
-      <Txt x={170} y={268} size={22}>12 ÷ 3 = 4</Txt>
-      <Pt from={[196, 248]} to={[170, 258]} />
+      <Txt x={170} y={278} size={22}>12 ÷ 3 = 4</Txt>
+      <Pt from={[256, 242]} to={[177, 257]} />
       <Txt x={262} y={246} anchor="start" color={RED}>わる数</Txt>
     </Pict>
   );
