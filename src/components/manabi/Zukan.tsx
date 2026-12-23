@@ -1,5 +1,6 @@
 "use client";
 
+import { useLeave } from "@/lib/manabi/kirikae";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -89,6 +90,9 @@ export default function Zukan({ items = ZUKAN, units = {} }: { items?: ZukanItem
   const kind: ZukanKind = picked ?? hashKind ?? "kusa";
   const [season, setSeason] = useState<Kisetsu | "all">("all");
   const [open, setOpen] = useState<ZukanItem | null>(null);
+  const [item, leaving] = useLeave(open);
+  // 押した カードの 場所(画面の まん中からの きょり)。窓は そこから ひらく
+  const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const { found, toggle } = useFound();
 
   useEffect(() => {
@@ -139,7 +143,11 @@ export default function Zukan({ items = ZUKAN, units = {} }: { items?: ZukanItem
       <ul className="zk-grid">
         {list.map((it) => (
           <li key={it.id}>
-            <button type="button" className={found[it.id] ? "zk-card got" : "zk-card"} onClick={() => setOpen(it)}>
+            <button type="button" className={found[it.id] ? "zk-card got" : "zk-card"} onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setOrigin({ x: r.left + r.width / 2 - window.innerWidth / 2, y: r.top + r.height / 2 - window.innerHeight / 2 });
+              setOpen(it);
+            }}>
               <Photo it={it} sizes="(min-width: 640px) 240px, 50vw" />
               <span className="zk-name" style={{ ["--n" as string]: it.name.length }}>{it.name}</span>
               {found[it.id] && <span className="zk-stamp">見{"​"}つけた</span>}
@@ -148,38 +156,38 @@ export default function Zukan({ items = ZUKAN, units = {} }: { items?: ZukanItem
         ))}
       </ul>
 
-      {open && (
-        <div className="zk-back" onClick={() => setOpen(null)}>
-          <div className="zk-dlg" role="dialog" aria-modal="true" aria-labelledby="zk-dlg-h" onClick={(e) => e.stopPropagation()}>
-            <Photo it={open} sizes="(min-width: 640px) 600px, 100vw" />
+      {item && (
+        <div className={`zk-back${leaving ? " is-leaving" : ""}`} onClick={() => setOpen(null)}>
+          <div className="zk-dlg" style={{ ["--ox" as string]: `${origin.x}px`, ["--oy" as string]: `${origin.y}px` }} role="dialog" aria-modal="true" aria-labelledby="zk-dlg-h" onClick={(e) => e.stopPropagation()}>
+            <Photo it={item} sizes="(min-width: 640px) 600px, 100vw" />
             <div className="zk-body">
-              <h2 id="zk-dlg-h">{open.name}</h2>
+              <h2 id="zk-dlg-h">{item.name}</h2>
               <p className="zk-tags">
-                <span className="zk-when">{bun("見{み}られる きせつ:")} {open.kisetsu.map((k) => KLABEL[k]).join("・")}</span>
-                {open.kind === "mushi" && (open.konchu ? <span className="zk-k">{bun("こん虫{ちゅう}")}</span> : <span className="zk-nk">{bun("こん虫{ちゅう}では ない")}</span>)}
+                <span className="zk-when">{bun("見{み}られる きせつ:")} {item.kisetsu.map((k) => KLABEL[k]).join("・")}</span>
+                {item.kind === "mushi" && (item.konchu ? <span className="zk-k">{bun("こん虫{ちゅう}")}</span> : <span className="zk-nk">{bun("こん虫{ちゅう}では ない")}</span>)}
               </p>
               <dl>
                 <dt>{bun("ここを 見{み}れば わかる")}</dt>
-                <dd>{bun(open.miwake)}</dd>
+                <dd>{bun(item.miwake)}</dd>
                 <dt>{bun("どこに いる?")}</dt>
-                <dd>{bun(open.doko)}</dd>
-                {open.konchu && (
+                <dd>{bun(item.doko)}</dd>
+                {item.konchu && (
                   <>
                     <dt>{bun("体{からだ}と 育{そだ}ち方{かた}")}</dt>
                     <dd>
                       {bun("あしは 6本{ぽん}。体{からだ}は 頭{あたま}・むね・はらの 3つに 分{わ}かれる。")}
                       <br />
-                      {bun(open.sanagi ? "たまご → よう虫{ちゅう} → さなぎ → せい虫{ちゅう}(おとな)と 育{そだ}つ。" : "たまご → よう虫{ちゅう} → せい虫{ちゅう}(おとな)と 育{そだ}つ。さなぎには ならない。")}
+                      {bun(item.sanagi ? "たまご → よう虫{ちゅう} → さなぎ → せい虫{ちゅう}(おとな)と 育{そだ}つ。" : "たまご → よう虫{ちゅう} → せい虫{ちゅう}(おとな)と 育{そだ}つ。さなぎには ならない。")}
                     </dd>
                   </>
                 )}
                 <dt>へえ!</dt>
-                <dd>{bun(open.mame)}</dd>
+                <dd>{bun(item.mame)}</dd>
               </dl>
               <p className="zk-how">{bun("外{そと}で 本物{ほんもの}を 見{み}つけたら おそう。")}</p>
               <div className="zk-acts">
-                <button type="button" className={found[open.id] ? "zk-found on" : "zk-found"} aria-pressed={!!found[open.id]} onClick={() => toggle(open.id)}>
-                  {found[open.id] ? bun("見{み}つけた! しるしが ついたよ") : bun("見{み}つけた!")}
+                <button type="button" className={found[item.id] ? "zk-found on" : "zk-found"} aria-pressed={!!found[item.id]} onClick={() => toggle(item.id)}>
+                  {found[item.id] ? bun("見{み}つけた! しるしが ついたよ") : bun("見{み}つけた!")}
                 </button>
                 <button type="button" className="zk-close" onClick={() => setOpen(null)}>とじる</button>
               </div>

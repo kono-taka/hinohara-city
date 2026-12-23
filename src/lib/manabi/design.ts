@@ -65,6 +65,8 @@ export const motion = [
   { name: "ease-jelly", value: "cubic-bezier(.33,0,.3,1)", use: "ぷるんの1こま1こま。はずみはキーフレームに書く" },
   { name: "squash & stretch", value: "scale(1.05, .9)", use: "押すと横にふくらんで ぷにっとつぶれる。高さが縮んだぶん横にのびる" },
   { name: "--j", value: "1(横長の面は .35)", use: "ぷるんの大きさ。文の入った広い面は小さく(読みにくくしない)" },
+  { name: "窓(mado-in / out)", value: "300ms / 200ms", use: "メニュー・下から出る面・図鑑。開いた道を逆にたどって閉じる。大きい面は はずませない" },
+  { name: "画面の切りかわり", value: "右から 300ms / もどるは左から", use: "ページの移動・つぎへ・もどる。ヘッダーと下のボタンは動かさない(docs/manabi-kirikae.md)" },
   { name: "stagger", value: "60ms", use: "並んだものを順番に出す" },
   { name: "scroll reveal", value: "animation-timeline: view()", use: "スクロールで見えたら出る(対応ブラウザのみ)" },
   { name: "reduced motion", value: "prefers-reduced-motion", use: "設定があればすべて止める" },

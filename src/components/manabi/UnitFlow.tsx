@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { komaOfPath, useShowAll } from "@/lib/manabi/progress";
 import { gkBtn } from "@/lib/manabi/gakunen-ji";
+import { useSlide } from "@/lib/manabi/kirikae";
 import { bun } from "./bun";
 
 /*
@@ -50,6 +51,7 @@ export default function UnitFlow({ stages: flat, komas, grade = 0 }: { stages?: 
   const [subs, setSubs] = useState<Record<number, number>>({});
   const root = useRef<HTMLDivElement>(null);
   const trail = useRef<HTMLOListElement>(null);
+  useSlide(root, cur);
 
   const go = useCallback(
     (i: number, scroll = true) => {

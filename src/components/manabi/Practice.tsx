@@ -1,5 +1,6 @@
 "use client";
 
+import { useLeave, useSlide } from "@/lib/manabi/kirikae";
 import { bun, plain } from "./bun";
 import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -384,6 +385,8 @@ function PracticeList({ items, figs, onAllDone, onStuck, more }: { items: Exerci
   useEffect(() => {
     if (items.length > 1) setSub((cur + 1) / items.length);
   }, [cur, items.length, setSub]);
+  const root = useRef<HTMLDivElement>(null);
+  useSlide(root, cur);
   const okCount = state.filter(solved).length;
   const allOpen = items.every((x) => x.open);
   const finished = okCount === items.length;
@@ -402,7 +405,7 @@ function PracticeList({ items, figs, onAllDone, onStuck, more }: { items: Exerci
   const lvNow = items[cur]?.lv;
 
   return (
-    <div className="mn-practice-wrap">
+    <div className="mn-practice-wrap" ref={root}>
       {!all && items.length > 1 && (
         <div className="mn-q-bar">
           <ol>
@@ -514,10 +517,12 @@ export function StepChecks({ exs, n, k: kOut, onOk, onDone }: { exs: Exercise[];
   const [kIn, setKIn] = useState(0);
   const [okAt, setOkAt] = useState(-1);
   const k = kOut ?? kIn;
+  const root = useRef<HTMLDivElement>(null);
+  useSlide(root, k);
   const ok = okAt === k;
   const many = exs.length > 1;
   return (
-    <div className="mn-step-checks">
+    <div className="mn-step-checks" ref={root}>
       {many && (
         <div className="mn-q-bar mn-step-checks-bar">
           <ol>
@@ -574,6 +579,7 @@ export default function Practice({
   const [stuck, setStuck] = useState<"no" | "open" | "closed">("no");
   const [round, setRound] = useState<{ n: number; items: Exercise[] } | null>(null);
   const can = !!course && !!unit && canGenerate(course, unit);
+  const [showMae, maeOut] = useLeave(stuck === "open" && mae);
   const next = () => {
     if (!can) return;
     const seed = Math.floor(Math.random() * 2 ** 31);
@@ -603,11 +609,11 @@ export default function Practice({
         }
       />
       {/* みちから 来た 子が つまずいたら、もとの なぞを 1つ 見せる(1回だけ)。学年・単元名は 言わない(設計案 4.5) */}
-      {stuck === "open" && mae && (
-        <div className="mn-modoru" role="dialog" aria-labelledby="mn-modoru-h">
+      {showMae && (
+        <div className={`mn-modoru${maeOut ? " is-leaving" : ""}`} role="dialog" aria-labelledby="mn-modoru-h">
           <p id="mn-modoru-h" className="mn-modoru-h">{bun("これが わかると、今{いま}の 問題{もんだい}も とけるよ")}</p>
-          <p className="mn-modoru-nazo"><span className="q" aria-hidden="true">?</span><span>{bun(mae.toi)}</span></p>
-          <Link className="mx-btn mn-modoru-go" href={mae.href}>いって みる</Link>
+          <p className="mn-modoru-nazo"><span className="q" aria-hidden="true">?</span><span>{bun(showMae.toi)}</span></p>
+          <Link className="mx-btn mn-modoru-go" href={showMae.href}>いって みる</Link>
           <button type="button" className="mx-btn ghost mn-modoru-stay" onClick={() => setStuck("closed")}>このまま つづける</button>
         </div>
       )}

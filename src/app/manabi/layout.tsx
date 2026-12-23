@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
 import { Illust } from "@/components/manabi/Illust";
 import RubyTap from "@/components/manabi/RubyTap";
+import PageMove from "@/components/manabi/PageMove";
 import HeaderNav from "@/components/manabi/HeaderNav";
 import { siteCtx } from "@/lib/manabi/sitemap-data";
 import OtoRoot from "@/components/manabi/Oto";
@@ -18,6 +19,7 @@ import "./flow.css";
 import "./cursor.css";
 import "./ima.css";
 import "./note.css";
+import "./kirikae.css";
 
 /*
  * まなびのはらっぱ は、市サイト(hinohara.city)の中にある独自の専門サイト。
@@ -48,6 +50,7 @@ export const metadata: Metadata = {
 const menuAreas = Object.fromEntries(GRADES.map((g) => [g, gradeAreas(g).map(({ key, total, ids }) => ({ key, total, ids }))]));
 
 export default function ManabiLayout({ children }: { children: React.ReactNode }) {
+  const site = siteCtx();
   return (
     <div className={`mx ${font.variable}`}>
       <RubyTap />
@@ -60,10 +63,10 @@ export default function ManabiLayout({ children }: { children: React.ReactNode }
               <small>だれでも学べるWeb教科書</small>
             </span>
           </Link>
-          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} bamen={Object.fromEntries(BAMEN.map((b) => [b.slug, b.grade]))} areas={menuAreas} site={siteCtx()} />
+          <HeaderNav courses={Object.fromEntries(courses.map((c) => [c.slug, { grade: c.grade, extra: !!c.extra }]))} bamen={Object.fromEntries(BAMEN.map((b) => [b.slug, b.grade]))} areas={menuAreas} site={site} />
         </div>
       </header>
-      {children}
+      <PageMove site={site}>{children}</PageMove>
       <OtoRoot />
       <KirokuSync />
       <footer className="mx-footer">

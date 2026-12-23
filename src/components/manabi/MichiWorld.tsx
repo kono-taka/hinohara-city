@@ -1,5 +1,6 @@
 "use client";
 
+import { useLeave } from "@/lib/manabi/kirikae";
 import { bun, plain, ruby } from "./bun";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import "./michi-world.css";
@@ -1093,6 +1094,7 @@ function Side({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElemen
 
 function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElement | null> }) {
   const [open, setOpen] = useState(false);
+  const [sheet, sheetOut] = useLeave(open);
   const see = useSee(obis, root);
   const go = (o: Obi) => {
     setOpen(false);
@@ -1111,8 +1113,8 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
           もくじ
         </button>
       </div>
-      {open && (
-        <div className="mw-sheet-bg" onClick={() => setOpen(false)}>
+      {sheet && (
+        <div className={`mw-sheet-bg${sheetOut ? " is-leaving" : ""}`} onClick={() => setOpen(false)}>
           <div className="mw-sheet" role="dialog" aria-modal="true" aria-label="もくじ" onClick={(e) => e.stopPropagation()}>
             <div className="mw-sheet-top">
               <b>もくじ</b>

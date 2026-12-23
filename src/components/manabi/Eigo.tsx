@@ -1,5 +1,6 @@
 "use client";
 
+import { useSlide } from "@/lib/manabi/kirikae";
 import { useOtoWhen } from "./Oto";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { EigoLine, EigoScene } from "@/lib/manabi/eigo";
@@ -349,6 +350,8 @@ export function Mane({ s }: { s: EigoScene }) {
   const hear = useHear();
   const rec = useRecorder();
   const { l, i } = mine[k];
+  const root = useRef<HTMLDivElement>(null);
+  useSlide(root, k);
   const prev = i > 0 ? s.model[i - 1] : undefined;
   const score = hear.state === "done" ? match(l.en, hear.heard) : 0;
   useOtoWhen(hear.state === "done" && score >= 0.6);
@@ -363,7 +366,7 @@ export function Mane({ s }: { s: EigoScene }) {
   };
 
   return (
-    <div className="eg-stage">
+    <div className="eg-stage" ref={root}>
       <h2 className="mn-stage-h">いって みよう <small>{k + 1} / {mine.length}</small></h2>
       {prev && prev.who === "you" && (
         <div className="eg-talk small">

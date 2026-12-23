@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": ["public/**/*"],
   },
+  // まなびの ページの 切りかわり(src/components/manabi/PageMove.tsx)
+  experimental: { viewTransition: true },
   images: {
     // 写真の教材は 90 で出す(75 だと ぼやける。たか 12/14)
     qualities: [75, 90],

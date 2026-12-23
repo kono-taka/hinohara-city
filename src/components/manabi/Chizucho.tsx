@@ -1,5 +1,6 @@
 "use client";
 
+import { fadeIn, useLeave } from "@/lib/manabi/kirikae";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -381,6 +382,15 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
   }, [sel, toi]);
 
   const k = sel ? KEN_BY[sel] : null;
+  const [kc, kcOut] = useLeave(k);
+  const [tc, tcOut] = useLeave(toi);
+  // ひらいた まま べつの 県に かえた ときは、面は そのままで 中身だけ 入れかえる
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!sel || !card.current) return;
+    card.current.scrollTop = 0;
+    for (const x of card.current.children) if (!x.matches(".czc-close")) fadeIn(x);
+  }, [sel]);
   const back = from && units[from] ? { href: `/manabi/${from}`, title: units[from] } : null;
 
   return (
@@ -434,42 +444,42 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
       )}
 
       {/* 県の カード */}
-      {k && (
-        <section className="czc-sheet" aria-label={plain(k.name)} key={k.c}>
+      {kc && (
+        <section ref={card} className={`czc-sheet${kcOut ? " is-leaving" : ""}`} aria-label={plain(kc.name)}>
           <button type="button" className="czc-close" aria-label="とじる" onClick={() => setSel(null)}>
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
           </button>
           <p className="czc-chihou">
-            <i style={{ background: CHIHOU[k.chihou].color }} aria-hidden="true" />
-            {bun(CHIHOU[k.chihou].name)}
+            <i style={{ background: CHIHOU[kc.chihou].color }} aria-hidden="true" />
+            {bun(CHIHOU[kc.chihou].name)}
           </p>
-          <h2>{bun(k.name)}</h2>
-          {KEN_E[k.c] && (
+          <h2>{bun(kc.name)}</h2>
+          {KEN_E[kc.c] && (
             <div className="czc-e">
-              <Image src={`/manabi/photo/chizucho-${k.c}.webp`} alt={KEN_E[k.c]} width={1200} height={896} sizes="(min-width: 900px) 340px, 92vw" quality={85} />
+              <Image src={`/manabi/photo/chizucho-${kc.c}.webp`} alt={KEN_E[kc.c]} width={1200} height={896} sizes="(min-width: 900px) 340px, 92vw" quality={85} />
             </div>
           )}
           <dl>
             <div>
-              <dt>{bun(`${choName(k)}の ある 所{ところ}`)}</dt>
-              <dd>{bun(k.cho)}</dd>
+              <dt>{bun(`${choName(kc)}の ある 所{ところ}`)}</dt>
+              <dd>{bun(kc.cho)}</dd>
             </div>
             <div>
               <dt>{bun("土地{とち}と 天気{てんき}")}</dt>
-              <dd>{bun(k.kikou)}</dd>
+              <dd>{bun(kc.kikou)}</dd>
             </div>
           </dl>
           <h3>{bun("よく 知{し}られて いる もの")}</h3>
           <ul className="czc-toku">
-            {k.toku.map((t) => (
+            {kc.toku.map((t) => (
               <li key={t.t}>{bun(t.t)}</li>
             ))}
           </ul>
-          {KEN_GEO[k.c].nb.length > 0 && (
+          {KEN_GEO[kc.c].nb.length > 0 && (
             <>
               <h3>{bun("となりの 県{けん}")}</h3>
               <ul className="czc-nb">
-                {KEN_GEO[k.c].nb.map((c) => (
+                {KEN_GEO[kc.c].nb.map((c) => (
                   <li key={c}>
                     <button type="button" onClick={() => pick(c)}>
                       <i style={{ background: CHIHOU[KEN_BY[c].chihou].color }} aria-hidden="true" />
@@ -484,15 +494,15 @@ export default function Chizucho({ units = {} }: { /** 単元から 来たとき
       )}
 
       {/* 問いの カード */}
-      {!k && toi && (
-        <section className="czc-sheet" aria-label={plain(toi.q)}>
+      {!kc && tc && (
+        <section className={`czc-sheet${tcOut ? " is-leaving" : ""}`} aria-label={plain(tc.q)}>
           <button type="button" className="czc-close" aria-label="とじる" onClick={() => setToi(null)}>
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
           </button>
-          <h2 className="czc-q">{bun(toi.q)}</h2>
-          <p className="czc-note">{bun(toi.note)}</p>
+          <h2 className="czc-q">{bun(tc.q)}</h2>
+          <p className="czc-note">{bun(tc.note)}</p>
           <ul className="czc-nb">
-            {toi.ans.map((c) => (
+            {tc.ans.map((c) => (
               <li key={c}>
                 <button type="button" onClick={() => pick(c)}>
                   <i style={{ background: HI }} aria-hidden="true" />

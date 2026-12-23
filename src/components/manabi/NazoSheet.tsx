@@ -7,6 +7,7 @@ import { useProgress } from "@/lib/manabi/progress";
 import { nazoHref, nazoState, STATE_WORD, type RoadNazo } from "@/lib/manabi/michi-next";
 import NazoZu from "./NazoZu";
 import { findRoad, setFrom } from "@/lib/manabi/michi-road";
+import { closeSoft } from "@/lib/manabi/kirikae";
 import { bun } from "./bun";
 
 /*
@@ -50,16 +51,20 @@ export default function NazoSheet({ road, n, mae, back, onBack, onClose, onPick 
       className="ob-sheet"
       aria-label="えらんだ ところ"
       onClose={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        closeSoft(e.currentTarget);
+      }}
       onClick={(e) => {
         // そとの くらい ところを おしたら とじる
-        if (e.target === e.currentTarget) ref.current?.close();
+        if (e.target === e.currentTarget) closeSoft(ref.current);
         const r = findRoad(road);
         if (r && (e.target as HTMLElement).closest("a")) setFrom(r);
       }}
     >
       {n && (
         <div className="ob-sheet-in" key={n.id}>
-          <button type="button" className="ob-close" onClick={() => ref.current?.close()}>
+          <button type="button" className="ob-close" onClick={() => closeSoft(ref.current)}>
             <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
             とじる
           </button>
