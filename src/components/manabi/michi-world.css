@@ -120,8 +120,8 @@
 .mx .mw-tobi { pointer-events: auto; margin-top: 8px; display: inline-flex; align-items: center; height: 44px; padding: 0 8px; box-sizing: border-box; color: var(--mx-subj-deep, var(--mx-subj)); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 
 /* 地図の 上だけに はりつく 帯(ヘッダー 64px の すぐ下、はば いっぱい、1本だけ。ページの 題には 重ならない) */
-.mx .mw-bar { position: sticky; top: 72px; z-index: var(--mx-z-sticky, 29); height: 56px; margin: 4px 0 0; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 16px; background: var(--mx-subj); color: #fff; box-shadow: 0 4px 0 var(--mx-subj-deep, rgba(0, 0, 0, 0.18)); transition: background-color 200ms ease; }
-.mx .mw-bar::before { content: ""; position: absolute; left: -8px; right: -8px; bottom: 100%; height: 9px; background: #fff; }
+/* 題の まわりは 画面の はしまで 白い 面(24px の 白い 影)。ないと、題の よこ・角から 奥の 小物が のぞいて「かぶって」 見える(たか 12/23)。下は 色の ふち 4px まで */
+.mx .mw-bar { position: sticky; top: 72px; z-index: var(--mx-z-sticky, 29); height: 56px; margin: 4px 0 0; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 16px; background: var(--mx-subj); color: #fff; box-shadow: 0 4px 0 var(--mx-subj-deep, rgba(0, 0, 0, 0.18)), 0 0 0 var(--mx-sp-5) #fff; clip-path: inset(-9px calc(-1 * var(--mx-sp-5)) -4px); transition: background-color 200ms ease; }
 .mx .mw-bar .t em { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #555; font-size: 12px; font-style: normal; font-weight: 700; vertical-align: 2px; }
 .mx .mw-bar .t em.nen { background: none; color: #fff; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); font-size: 14px; vertical-align: 0; }
 .mx .mw-bar .t { flex: 1; min-width: 0; padding-top: 12px; line-height: 24px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; }
@@ -238,7 +238,8 @@
  * 画面に はりつく 高さ 0 の 箱から、白い グラデーションと 少しの ぼかしを 上下に のばす。押す じゃまは しない。
  * 上は 帯(.mw-bar)の すぐ下。地図の いちばん 上(タブ・数)に かからない ように、少し スクロール してから 出る */
 .mx .mw-smog { position: sticky; height: 0; z-index: var(--mx-z-sticky); pointer-events: none; }
-.mx .mw-smog::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+/* 左右は 地図の 余白の 外(画面の はし)まで。題と 同じ はばだと、はしの 小物に たての 切れ目が 出る(たか 12/23) */
+.mx .mw-smog::before { content: ""; position: absolute; left: calc(-1 * var(--mx-sp-5)); right: calc(-1 * var(--mx-sp-5)); pointer-events: none; }
 /* ぼかし(backdrop-filter)は 使わない: 動く 中身の 上に 画面いっぱいで のせると スクロールの たびに かき直しになり、iOS では はりつく 箱の 中で こわれる(WebKit bug 298709)。白の グラデーションだけで もやに 見える */
 .mx .mw-smog.top { top: 128px; opacity: 0; }
 .mx .mw-smog.top::before { top: 0; height: 110px; background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55) 40%, rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
@@ -247,6 +248,7 @@
 @media (max-width: 719px) {
   .mx .mw-smog.bottom { position: fixed; left: 0; right: 0; opacity: 0; transition: opacity 200ms; }
   .mx .mw-smog.bottom.in { opacity: 1; }
+  .mx .mw-smog.bottom::before { left: 0; right: 0; }
 }
 .mx .mw-smog.bottom::before { bottom: 0; height: 150px; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0.9)); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
 @supports (animation-timeline: scroll()) {
