@@ -237,12 +237,13 @@
 /* 上下の うすい もや(たか 12/20「道の 画面 上下に 微妙な スモッグを かけて、奥行きと 先が 気になる 感じ、いまに フォーカス」)。
  * 画面に はりつく 高さ 0 の 箱から、白い グラデーションと 少しの ぼかしを 上下に のばす。押す じゃまは しない。
  * 上は 帯(.mw-bar)の すぐ下。地図の いちばん 上(タブ・数)に かからない ように、少し スクロール してから 出る */
+/* 層は はりつく 題(.mw-bar)の すぐ 下。段は 同じで、HTML で 題より 前に 置く(たか 12/23「白いモヤは タイトル・もくじの レイヤーの 下の 方が いい」)。上に のせると、題の 下の ふちと 角の 丸みが 白く かくれる */
 .mx .mw-smog { position: sticky; height: 0; z-index: var(--mx-z-sticky); pointer-events: none; }
 /* 左右は 地図の 余白の 外(画面の はし)まで。題と 同じ はばだと、はしの 小物に たての 切れ目が 出る(たか 12/23) */
 .mx .mw-smog::before { content: ""; position: absolute; left: calc(-1 * var(--mx-sp-5)); right: calc(-1 * var(--mx-sp-5)); pointer-events: none; }
 /* ぼかし(backdrop-filter)は 使わない: 動く 中身の 上に 画面いっぱいで のせると スクロールの たびに かき直しになり、iOS では はりつく 箱の 中で こわれる(WebKit bug 298709)。白の グラデーションだけで もやに 見える */
-.mx .mw-smog.top { top: 128px; opacity: 0; }
-.mx .mw-smog.top::before { top: 0; height: 110px; background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55) 40%, rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.mx .mw-smog.top { top: 112px; opacity: 0; }
+.mx .mw-smog.top::before { top: 0; height: 126px; background: linear-gradient(rgba(255, 255, 255, 0.92) 16px, rgba(255, 255, 255, 0.55) 60px, rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(#000 16px, transparent); mask-image: linear-gradient(#000 16px, transparent); }
 .mx .mw-smog.bottom { bottom: 0; }
 /* スマホ: 下の もやは 画面に 固定(iOS 26 の sticky bottom は ツールバーが かくれる とき ついて こない。Apple Developer Forums 801028)。地図が 画面に ある 間だけ(.in) */
 @media (max-width: 719px) {
