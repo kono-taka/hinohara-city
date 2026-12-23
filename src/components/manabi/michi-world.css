@@ -135,7 +135,10 @@
 .mx .mw-sheet ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .mx .mw-ar { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border: 2px solid transparent; border-radius: 18px; background: #fff; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .mx .mw-ar .t { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.mx .mw-ar b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-top: 10px; }
+/* もくじの 列は わくの はばを こえない(題が 1つ 長いと 列ごと 広がって、どの カードも 右が 切れた。12/23 たか「右端切れてる」)。長い 題は 切らずに 2行に する */
+.mx .mw-ar { min-width: 0; }
+.mx .mw-sheet ol, .mx .mw-side ol { grid-template-columns: minmax(0, 1fr); }
+.mx .mw-ar b { min-width: 0; padding-top: 10px; line-height: 1.75; overflow-wrap: anywhere; }
 .mx .mw-ar .tags { display: flex; gap: 6px; }
 .mx .mw-ar em.m { background: #8a8a8a; }
 .mx .mw-ar em.see { background: #fff; color: var(--mx-ink-2); border: 1.5px solid #c9ccd2; }

@@ -5,6 +5,7 @@
 //   かさなり: 地図の 物 と 道の 物 の 箱が 重なる(小物の 絵は 透明な ふちが あるので 10% 内がわで はかる)
 //   ふだ:     字が 丸の よこの ふだ(.up-tag)の わくや 画面の 外へ 出る / ふだが となりの 丸に 重なる
 //   帯:       地図の 上で ヘッダーの すぐ下(64px)に はりつく / いちばん 上では 題(h1)の 下に ある
+//   もくじ:   カードや 題の 字が、もくじの わくの 右へ 出て 切れる(スマホは 押すと 出る 面、PC 1100px〜 は 地図の よこ)
 //
 // 使い方: dev か start の サーバーを 立ててから
 //   node scripts/check-chizu.mjs [--base http://localhost:3100] [--width 390] [--only /manabi/michi/sansu,/manabi/okane]
@@ -73,6 +74,25 @@ function inspect() {
   return { map: true, bad };
 }
 
+/** もくじ(sel の わく)の 中で、カードか 題の 字が 右へ はみ出して 切れて いる もの */
+function mokuji(sel) {
+  const s = document.querySelector(sel);
+  if (!s || !s.querySelector(".mw-ar")) return [`もくじ(${sel})が ない`];
+  const right = s.getBoundingClientRect().left + s.clientLeft + s.clientWidth;
+  const g = document.createRange();
+  const bad = [];
+  for (const c of s.querySelectorAll(".mw-ar")) {
+    const t = c.querySelector("b");
+    g.selectNodeContents(t);
+    const ji = Math.max(...[...g.getClientRects()].map((r) => r.right)) - t.getBoundingClientRect().right;
+    const card = c.getBoundingClientRect().right - right;
+    if (card > 1) bad.push(`もくじの カード「${t.textContent.slice(0, 16)}」が わくから ${Math.round(card)}px 出て 切れる`);
+    if (ji > 1) bad.push(`もくじの 題「${t.textContent.slice(0, 16)}」の 字が ${Math.round(ji)}px 切れる`);
+  }
+  return bad;
+}
+const PC = 1168; // もくじが よこに 出る はば(1100px〜)
+
 const browser = await chromium.launch();
 let total = 0;
 for (const width of WIDTHS) {
@@ -107,7 +127,23 @@ for (const width of WIDTHS) {
       if (t !== HEADER + 8) out.push(`帯が はりつかない(上から ${t}px)`);
       return out;
     }, HEADER);
-    const bad = [...r.bad, ...bar];
+    // もくじ: スマホは 押して 出す。PC の はばは さいごに 1回だけ 見る
+    const list = [];
+    if (r.map && (await page.locator(".mw-bar button").count())) {
+      if (width < 1100) {
+        await page.locator(".mw-bar button").click();
+        await page.waitForSelector(".mw-sheet .mw-ar");
+        list.push(...(await page.evaluate(mokuji, ".mw-sheet")));
+        await page.locator(".mw-sheet .x").click();
+      }
+      if (width === WIDTHS.at(-1)) {
+        await page.setViewportSize({ width: Math.max(width, PC), height: 844 });
+        await page.waitForTimeout(500);
+        if (await page.locator(".mw-side").count()) list.push(...(await page.evaluate(mokuji, ".mw-side")).map((x) => `PC ${x}`));
+        await page.setViewportSize({ width, height: 844 });
+      }
+    }
+    const bad = [...r.bad, ...bar, ...list];
     total += bad.length;
     console.log(`${bad.length ? "NG" : "OK"} ${width} ${path}${r.map ? "" : "(地図なし)"} ${bad.length ? `${bad.length}件` : ""}`);
     for (const x of bad.slice(0, 20)) console.log(`   ${x}`);
