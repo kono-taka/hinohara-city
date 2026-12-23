@@ -218,11 +218,19 @@
 :root .mx .mw.on .up-u .up-tag.l { right: calc(50% - var(--off) + 54px); max-width: calc(50% + var(--off) - 58px); }
 :root .mx .mw.on .up-u.sub { min-height: 112px; }
 :root .mx .mw.on .up-u.sub .up-tag { top: 74px; }
+/* ふだの 字は わくの 外へ 出さない: スマホは ふだを 画面の はしの 近くまで 広げ、それでも 入らない 長い 文節だけ 途中で 折る */
+:root .mx .up-tag > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+:root .mx .up-tag .mx-bun { white-space: normal; }
+:root .mx .up-tag .up-tail { white-space: nowrap; }
+@media (max-width: 480px) {
+  :root .mx .mw.on .up-u .up-tag { padding-inline: 9px 8px; }
+  :root .mx .mw.on .up-u .up-tag.r { left: calc(50% + var(--off) + 50px); max-width: calc(50% - var(--off) - 34px); }
+  :root .mx .mw.on .up-u .up-tag.l { right: calc(50% - var(--off) + 50px); max-width: calc(50% + var(--off) - 34px); }
+}
 /* 小物・道の 線が ふきだしの 下に くるので、小さな ふだの 読み(ふりがな)は ふだの 白い 面の 中に おさめる(check:ruby「絵に かぶる」) */
 :root .mx .mw.on .up-tag.mini:has(ruby) { padding-top: 9px; }
 /* 小さな ふだの「…」の まとまりは、ふだの はばに 入らない ときは 中で 折る(折らないと 字が ふだの 外へ はみ出す) */
 :root .mx .mw.on .up-tag.mini .mx-q { display: inline; }
-:root .mx .mw.on .up-tag.mini .mx-bun { white-space: normal; }
 .mx .mw-ar-nen { margin: 16px 4px 6px; font-size: 14px; font-weight: 700; color: var(--mx-ink-2); }
 .mx .mw-sheet li:first-child .mw-ar-nen { margin-top: 4px; }
 

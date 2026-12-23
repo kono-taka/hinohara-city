@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { idOfPath, useProgress } from "@/lib/manabi/progress";
 import { MICHI_TITLE } from "@/lib/manabi/koma";
 import { bun, plain } from "./bun";
+import { fuda } from "./fuda";
 import { Fragment } from "react";
 import { Dekita } from "./Marks";
 import NazoZu from "./NazoZu";
@@ -223,12 +224,12 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
                       </div>
                     ) : x.first ? (
                       <Link href={nHref(x)} className={`up-tag ${side}`} tabIndex={-1} aria-hidden="true">
-                        <span>{bun(u.title)}</span>
+                        <span>{fuda(u.title)}</span>
                       </Link>
                     ) : u.koma ? (
                       // こまの 丸にも 小さな ふだ(★・本・えんぴつだけでは「同じのを 3回?」と 迷う。子ども役レビュー 12/19)
                       <Link href={nHref(x)} className={`up-tag mini k-${u.koma[x.ki!].kind} ${side}`} tabIndex={-1} aria-hidden="true">
-                        <span>{bun(u.koma[x.ki!].label)}</span>
+                        <span>{fuda(u.koma[x.ki!].label)}</span>
                       </Link>
                     ) : null}
                   </li>
