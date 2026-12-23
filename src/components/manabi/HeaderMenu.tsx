@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/manabi/progress";
@@ -9,6 +9,7 @@ import { gkPage } from "@/lib/manabi/gakunen-ji";
 import { Illust, type IllustName } from "./Illust";
 import { bun } from "./bun";
 import { MICHI_GROUPS, MONO } from "@/lib/manabi/sitemap";
+import { closeSoft } from "@/lib/manabi/kirikae";
 import { otoOn, setOto } from "@/lib/manabi/oto";
 
 /*
@@ -62,7 +63,8 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
   const k = (s: string) => bun(gkPage(s, kanjiOk));
 
   // ページが かわったら とじる
-  useEffect(() => {
+  // (ページの うごきが はじまる 前に。メニューが 右へ 帰る うごきは kirikae.css の mx-menu)
+  useLayoutEffect(() => {
     ref.current?.close();
   }, [path]);
 
@@ -108,15 +110,21 @@ export default function HeaderMenu({ grade, kanjiOk, areas }: { /** いまの �
         ref={ref}
         className="mx-menu"
         aria-label="メニュー"
+        onCancel={(e) => {
+          e.preventDefault();
+          closeSoft(e.currentTarget);
+        }}
         onClick={(e) => {
           // そとの くらい ところ・中の リンクを おしたら とじる
-          if (e.target === e.currentTarget || (e.target as HTMLElement).closest("a")) ref.current?.close();
+          if (e.target === e.currentTarget) closeSoft(ref.current);
+          // リンクは ページが かわる ときに 一緒に とじる。いまの ページの リンクや、読みこみが おそい ときは 先に とじる
+          else if ((e.target as HTMLElement).closest("a")) window.setTimeout(() => closeSoft(ref.current), 300);
         }}
       >
         <div className="mx-menu-in">
           <div className="mx-menu-top">
             <b>メニュー</b>
-            <button type="button" className="mx-menu-close" onClick={() => ref.current?.close()} autoFocus>
+            <button type="button" className="mx-menu-close" onClick={() => closeSoft(ref.current)} autoFocus>
               <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" /></svg>
               とじる
             </button>

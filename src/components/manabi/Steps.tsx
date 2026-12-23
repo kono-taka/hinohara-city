@@ -4,6 +4,7 @@ import { bun, plain } from "./bun";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exercise } from "@/lib/manabi/types";
 import { markStep, useProgress, useShowAll } from "@/lib/manabi/progress";
+import { fadeIn, useSlide } from "@/lib/manabi/kirikae";
 import { gkBtn } from "@/lib/manabi/gakunen-ji";
 import { StepChecks } from "./Practice";
 import { useFlow } from "./UnitFlow";
@@ -46,6 +47,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
   const done = steps.map((_, i) => now[i] || !!saved?.includes(base + i));
   const n = done.filter(Boolean).length;
   const root = useRef<HTMLDivElement>(null);
+  useSlide(root, cur);
   // たしかめの いまの もんだい(ステップごと)と、それが できたか
   const [chk, setChk] = useState<number[]>(() => steps.map(() => 0));
   const [chkOk, setChkOk] = useState<number[]>(() => steps.map(() => -1));
@@ -54,7 +56,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
     setCur(i);
     setFar((f) => Math.max(f, i));
     if (!scroll) return;
-    requestAnimationFrame(() => root.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    requestAnimationFrame(() => root.current?.scrollIntoView({ block: "start" }));
   }, []);
 
   // #step-3 の リンクで 来たときは その ステップを ひらく
@@ -107,7 +109,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
     setChk((v) => v.map((x, j) => (j === cur ? x + 1 : x)));
     requestAnimationFrame(() => {
       const el = root.current?.querySelector(`#step-${base + cur + 1} .mn-step-try`);
-      el?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      el?.scrollIntoView({ block: "start" });
     });
   };
   const reveal = () => {
@@ -121,6 +123,7 @@ export default function Steps({ steps, id, after = "まとめへ", label = "ス�
     setShown((v) => v.map((x, j) => (j === cur ? k + 1 : x)));
     requestAnimationFrame(() => {
       const el = root.current?.querySelector(`#step-${base + cur + 1} [data-part="${k}"]`);
+      fadeIn(el);
       el?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   };

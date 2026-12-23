@@ -1,7 +1,8 @@
 "use client";
 
+import { useSlide } from "@/lib/manabi/kirikae";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore, type ComponentProps } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from "react";
 import type { Exercise, Nazo } from "@/lib/manabi/types";
 import { ExItem } from "./Practice";
 import { markDone, markTobi, useProgress } from "@/lib/manabi/progress";
@@ -67,10 +68,12 @@ export function FuriRun({ items, id, tobi }: { items: FuriItem[]; /** ふりか�
     flow.next();
   };
   const nz = it.nazo;
+  const root = useRef<HTMLDivElement>(null);
+  useSlide(root, cur);
   const pick = picks[cur];
   const long = nz ? nz.choices.some((c) => c !== "わからない" && plain(c).length > 4) : false;
   return (
-    <div className="nz-run">
+    <div className="nz-run" ref={root}>
       <p className="nz-k">{`${tobi ? "たしかめ" : "ふりかえり"} ${cur + 1}/${items.length}`}</p>
       {nz ? (
         <>

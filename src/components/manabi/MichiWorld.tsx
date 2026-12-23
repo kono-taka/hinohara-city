@@ -1,7 +1,9 @@
 "use client";
 
+import { useLeave } from "@/lib/manabi/kirikae";
 import { bun, plain, ruby } from "./bun";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import "./michi-world.css";
 import { CHIKEI, meander, roadX, type Zone } from "./michi-world-chikei";
 import { AREAS, commonItems, DOUGU, douguSrc, routeOf, termRouteOf, type Area, type Item, type Sozai } from "./michi-world-sozai";
@@ -458,7 +460,7 @@ function measure(root: HTMLElement, roadKey: string, route0: readonly Area[], te
     // 丘・ちがう 地面は 奥に、川・池は その 上に
     const ord = (f: Feat) => (f.k === "patch" ? 0 : f.k === "river" ? 2 : 1);
     feats.sort((p, q) => ord(p) - ord(q));
-    secs.push({ y0: bnd[gi], y1: bnd[gi + 1] ?? root.scrollHeight, fog: goalIsl < 0 || areaOf[gi] <= areaOf[goalIsl] ? 0 : 2, tex: area.tex, deco, sign, edge, feats, fx, fusen, area: ia === 0 ? area.key : undefined, nazo });
+    secs.push({ y0: bnd[gi], y1: bnd[gi + 1] ?? root.clientHeight, fog: goalIsl < 0 || areaOf[gi] <= areaOf[goalIsl] ? 0 : 2, tex: area.tex, deco, sign, edge, feats, fx, fusen, area: ia === 0 ? area.key : undefined, nazo });
   });
   const g = rows.find((r) => r.goal);
   const goalAt = g ? rows.indexOf(g) : -1;
@@ -475,7 +477,8 @@ function measure(root: HTMLElement, roadKey: string, route0: readonly Area[], te
     lit: rows.flatMap((r, i) => (i + 1 < rows.length && r.li.classList.contains("done") ? [roadD(c, r.cy, rows[i + 1].cy)] : [])),
   };
   const ky = rows.filter((r) => !r.li.classList.contains("up-bamen")).map((r) => Math.round(r.cy));
-  return { w: W, h: root.scrollHeight, secs, noppy, goalAt, obis, pads, road, ky };
+  // scrollHeight は じぶんの 描いた 背景の はみ出しを ふくみ、はかり直す たびに のびるので 使わない
+  return { w: W, h: root.clientHeight, secs, noppy, goalAt, obis, pads, road, ky };
 }
 
 const TEX = [...new Set(["iwa", "koke", ...AREAS.flatMap((a) => [a.tex, ACCENT[a.tex] ?? "tsuchi"])])];
@@ -787,6 +790,13 @@ function hop(e: MouseEvent<HTMLButtonElement>) {
   el.classList.add("hop");
 }
 
+/** まえに ひらいた ときの 丸の 高さ(道ごと)。もどって きた とき、はじめから ほぼ 合った 場所に 置ける */
+const kyMemo = new globalThis.Map<string, number[]>();
+/** 地図の 形が 前と 同じか くらべる ための 文字(要素は のぞく) */
+const sigOf = (m: ReturnType<typeof measure>) => (m ? JSON.stringify(m, (k, v) => (k === "el" ? undefined : v)) : "");
+/** はかり直しの 上限(ここまでに 落ちつかなければ、そのまま 見せる) */
+const MAX_PASS = 8;
+
 export default function MichiWorld({ road, kukiri, tobi = false, children }: { road: string; /** エリアの 区切り(学期の まとまり、みちの 順) */ kukiri?: readonly Kukiri[]; /** 先の エリアに「ここへ とびこす?」を 出す */ tobi?: boolean; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const smogB = useRef<HTMLDivElement>(null);
@@ -794,11 +804,15 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
   const [map, setMap] = useState<Map | null>(null);
   const [walk, setWalk] = useState<Pt | null>(null);
   // 丸の 高さ。はかり直して 4px より 動いた ときだけ かえる(丸を よこに 動かすと 高さも 少し かわるので、ゆれ続けない ように)
-  const [ky, setKy] = useState<number[] | null>(null);
+  const [ky, setKy] = useState<number[] | null>(() => kyMemo.get(road) ?? null);
+  // 地図の 形が 落ちつくまで 見せない(12/23 たか「一回動いた後に ガグガグって 調整が入る」)。落ちついてから 1回だけ ふわっと 出す
+  const [ready, setReady] = useState(false);
+  const settled = useRef(false);
   // 丸を 道の 線に のせたら(丸が よこに 動いたら)、小物の 置き場所を はかり直す
   const rerun = useRef<() => void>(() => {});
   // (丸の よこの 動きには 0.2秒の transition が ある ので、動き おわってから もう 一度)
   useLayoutEffect(() => {
+    if (!settled.current) return; // 落ちつくまでは transition が なく、run が 自分で くり返す
     rerun.current();
     const t = window.setTimeout(() => rerun.current(), 260);
     return () => window.clearTimeout(t);
@@ -810,14 +824,78 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
     const b = body.current;
     if (!el || !b) return;
     let raf = 0;
+    let sig: string | null = null;
+    let pass = 0;
+    let shown = false;
+    let geo = "";
+    let put: Pad[] = [];
+    // 地図を 描く 前に、すき間だけ 先に あけて はかる(描き直しは 重いので、場所が 決まってから 1回に する)
+    const putPads = (ps: Pad[]) => {
+      put.forEach((p) => { p.el.style[p.k] = ""; });
+      ps.forEach((p) => { p.el.style[p.k] = `${p.px}px`; });
+      put = ps;
+    };
+    const show = () => {
+      shown = true;
+      settled.current = true;
+      // つぎの 丸が 画面の 外なら、見せる 前に そこへ 合わせる(UnitPath が しるしを つける)
+      const goal = el.querySelector<HTMLElement>("li[data-go]");
+      if (goal) {
+        delete goal.dataset.go;
+        const r = goal.getBoundingClientRect();
+        if (r.top <= 120 || r.bottom >= window.innerHeight) goal.scrollIntoView({ block: "center" });
+      }
+      setReady(true);
+    };
     const run = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const m = measure(el, road, routeOf(road), termRouteOf(road), kukiri, tobi);
-        setMap(m);
+      raf = requestAnimationFrame(once);
+    };
+    // かくして いる 間の はかり直しは、1コマの 中で 続けて する(1回ごとに 画面へ 描くと、そのぶん 待たせる)
+    const once = () => {
+      const m = measure(el, road, routeOf(road), termRouteOf(road), kukiri, tobi);
+      const now = sigOf(m);
+      const same = now === sig;
+      // みちが 出て いなかった(はじめの 問い・一覧)所から 地図に なる ときも、落ちつくまで かくす
+      if (m && !sig && shown) {
+        shown = false;
+        settled.current = false;
+        pass = 0;
+        geo = "";
+        setReady(false);
+      }
+      if (m && !shown && pass < MAX_PASS) {
+        const g = JSON.stringify([m.ky.map(Math.round), m.pads.map((p) => p.px)]);
+        if (g !== geo) {
+          geo = g;
+          pass++;
+          // 地図の ときの 余白・字の 形で はかる(あとから つけると、また 場所が かわる)
+          el.classList.add("on");
+          if (m.obis.length > 1) el.classList.add("bar");
+          putPads(m.pads);
+          // すき間を あける 前の 高さは 使わない(前に ひらいた ときの 場所を くずさない)
+          if (pass > 1) {
+            kyMemo.set(road, m.ky);
+            // つぎに はかる 前に 画面へ 反映して おく
+            flushSync(() => setKy((p) => (p && p.length === m.ky.length && p.every((v, i) => Math.abs(v - m.ky[i]) <= 1) ? p : m.ky)));
+          }
+          once();
+          return;
+        }
+      }
+      sig = now;
+      if (!same) {
+        if (shown) setMap(m);
+        else flushSync(() => setMap(m));
         const y = m?.ky;
-        if (y) setKy((p) => (p && p.length === y.length && p.every((v, i) => Math.abs(v - y[i]) <= 4) ? p : y));
-      });
+        if (y) {
+          kyMemo.set(road, y);
+          setKy((p) => (p && p.length === y.length && p.every((v, i) => Math.abs(v - y[i]) <= (shown ? 4 : 1)) ? p : y));
+        }
+      }
+      if (shown) return;
+      if (!m || same || ++pass >= MAX_PASS) show();
+      else once();
     };
     run();
     rerun.current = run;
@@ -845,7 +923,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
   // のっぴーが 歩く: まえに 見た ときの 丸より 先に 進んで いたら、そこから 歩いて くる
   const goalAt = map?.goalAt ?? -1;
   useEffect(() => {
-    if (goalAt < 0 || !root.current) return;
+    if (!ready || goalAt < 0 || !root.current) return;
     let prev: { at: number; x: number; y: number } | null = null;
     try {
       prev = JSON.parse(sessionStorage.getItem(`${KEY}:${road}`) ?? "null");
@@ -865,7 +943,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
     const t = window.setTimeout(() => setWalk(null), 450);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 丸が かわった ときだけ 歩く
-  }, [goalAt]);
+  }, [goalAt, ready]);
 
   // 下の もやは スマホでは 画面に 固定(sticky の bottom は iOS Safari で ツールバーが かくれる とき ついて こず、カクッと ずれる)。地図の 下の はしが 画面より 下に ある 間だけ 出す
   const hasMap = !!map;
@@ -895,7 +973,7 @@ export default function MichiWorld({ road, kukiri, tobi = false, children }: { r
   const np = walk ?? map?.noppy;
   return (
     <div className="mw-pc">
-    <div ref={root} className={`mw${map ? " on" : ""}`}>
+    <div ref={root} className={`mw${map ? " on" : ""}${ready ? " ready" : ""}`}>
       {/* 上下の うすい もや: 画面の まん中(いま 見て いる 所)に 目が いき、上と 下は 奥へ つづいて 見える(たか 12/20「道の 画面 上下に 微妙な スモッグ」。Apple の scroll edge effect の soft と 同じ 考え) */}
       {map && <div className="mw-smog top" aria-hidden="true" />}
       {/* 題は もやの あと(同じ 段なので、あとに 置いた ほうが 上に なる) */}
@@ -1094,6 +1172,7 @@ function Side({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElemen
 
 function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElement | null> }) {
   const [open, setOpen] = useState(false);
+  const [sheet, sheetOut] = useLeave(open);
   const see = useSee(obis, root);
   const go = (o: Obi) => {
     setOpen(false);
@@ -1112,8 +1191,8 @@ function Course({ obis, root }: { obis: Obi[]; root: React.RefObject<HTMLDivElem
           もくじ
         </button>
       </div>
-      {open && (
-        <div className="mw-sheet-bg" onClick={() => setOpen(false)}>
+      {sheet && (
+        <div className={`mw-sheet-bg${sheetOut ? " is-leaving" : ""}`} onClick={() => setOpen(false)}>
           <div className="mw-sheet" role="dialog" aria-modal="true" aria-label="もくじ" onClick={(e) => e.stopPropagation()}>
             <div className="mw-sheet-top">
               <b>もくじ</b>

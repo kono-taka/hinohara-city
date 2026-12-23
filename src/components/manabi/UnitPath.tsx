@@ -94,12 +94,17 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
   const nazoZu = (x: Node) => !!x.u.nazo && x.first && !(x.u.nazo.zu.k === "fig" && x.u.nazo.zu.flash);
   // とちゅうから ひらいた ときは、つぎの 丸まで みちを すすめて 見せる(さわって 下へ うごかさなくても「つづける」が 見える)
   const goalRef = useRef<HTMLLIElement>(null);
+  const moved = useRef(false);
   const goalSlug = goal ? nHref(goal) : undefined;
   useEffect(() => {
     if ((!started && !startAt && !jump) || !goalSlug || !goalRef.current) return;
+    // 開いた ときは すぐ その 場所に(ページが 入って きた あとに 画面が 動きだすと 落ちつかない)。地図が 落ちついた ときに もう 一度 合わせる(MichiWorld)
+    const first = !moved.current;
+    moved.current = true;
+    if (first) goalRef.current.dataset.go = "";
     const r = goalRef.current.getBoundingClientRect();
     if (r.top > 120 && r.bottom < window.innerHeight) return;
-    goalRef.current.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    goalRef.current.scrollIntoView({ block: "center", behavior: first || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [started, startAt, jump, goalSlug]);
   const bamenLi = (b: PathBamen, lineLit: boolean, off: number) => {
                     const bDone = !!units[`bamen/${b.slug}`]?.done;
