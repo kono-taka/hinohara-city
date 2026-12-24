@@ -74,12 +74,12 @@ html.mx-menu-open:has(.mx) { overflow: hidden; scrollbar-gutter: stable; }
 ::view-transition { pointer-events: none; }
 ::view-transition-new(.mx-page) { animation: page-in var(--mx-page-in) var(--mx-ease-page) 80ms both; }
 ::view-transition-old(.mx-page) { animation: page-out var(--mx-page-out) ease-in both; }
-/* ヘッダーは 動かない 目じるし */
-::view-transition-group(mx-header) { animation: none; z-index: 10; }
+/* ヘッダーは 動かない 目じるし(z-index は 切りかわりの 絵の 中だけの 順。ページ < ヘッダー < 窓) */
+::view-transition-group(mx-header) { animation: none; z-index: 1; }
 ::view-transition-old(mx-header) { display: none; }
 ::view-transition-new(mx-header) { animation: none; }
 /* 窓の 中から 移動した とき、窓は 出た 方へ 帰る */
-::view-transition-group(mx-mado), ::view-transition-group(mx-menu) { z-index: 20; }
+::view-transition-group(mx-mado), ::view-transition-group(mx-menu) { z-index: 2; }
 ::view-transition-old(mx-mado) { animation: mado-shita-out var(--mx-mado-out) var(--mx-ease-in) both; }
 ::view-transition-old(mx-menu) { animation: mado-migi-out var(--mx-mado-out) var(--mx-ease-in) both; }
 :root[data-nav="none"]::view-transition-new(.mx-page), :root[data-nav="none"]::view-transition-old(.mx-page) { animation-duration: 0s; animation-delay: 0s; }
