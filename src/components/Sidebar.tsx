@@ -51,7 +51,7 @@ export default function Sidebar() {
           <li><a href="/kurashi/bousai">ハザードマップ</a></li>
           <li><a href="/kurashi/bousai">避難所一覧</a></li>
           <li><a href="/kurashi/bousai">防災行政無線</a></li>
-          <li><a href="/bousai">防災訓練日程</a></li>
+          <li><a href="/kurashi/bousai">防災訓練日程</a></li>
         </ul>
       </div>
 

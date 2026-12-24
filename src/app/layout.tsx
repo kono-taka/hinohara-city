@@ -23,6 +23,10 @@ export const metadata: Metadata = {
   authors: [{ name: "日野原市" }],
   creator: "日野原市",
   publisher: "日野原市",
+  // どのページにも「このページの正しいURLは自分」と書く（"./" は開いているページのパスになる）。
+  // 抜けると Google が別のURLを正規と判断し、登録から外すことがある（/kurashi/bousai、2026-12）。
+  // 自分で alternates を書いたページは、そちらが使われる
+  alternates: { canonical: "./" },
   robots: {
     index: true,
     follow: true,
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "日野原市｜日々に、まなざしを。",
     locale: "ja_JP",
     type: "website",
-    url: BASE_URL,
+    url: "./",
     title: "日野原市｜日々に、まなざしを。",
     description: "日野原市の公式ホームページです。施設や行政サービスの案内、イベント情報、観光情報などについてご紹介しています。",
     images: [

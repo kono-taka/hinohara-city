@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useProgress } from "@/lib/manabi/progress";
-import { nazoHref, nazoState, STATE_WORD, type RoadNazo } from "@/lib/manabi/michi-next";
+import { komaHref, nazoHref, nazoState, STATE_WORD, type RoadNazo } from "@/lib/manabi/michi-next";
 import NazoZu from "./NazoZu";
 import { findRoad, setFrom } from "@/lib/manabi/michi-road";
 import { closeSoft } from "@/lib/manabi/kirikae";
@@ -72,10 +72,10 @@ export default function NazoSheet({ road, n, mae, back, onBack, onClose, onPick 
           {back && <button type="button" className="ob-back" onClick={onBack}>{bun(`「${hasZu(back) ? back.nazo!.line : back.title}」に もどる`)}</button>}
           <NazoFace n={n} />
           <p className={`ob-st ${st}`}>{STATE_WORD[st]}</p>
-          <Link href={st === "tochuu" ? nazoHref(n, store) : n.koma ? `${n.href}?k=1` : n.href} className="mx-btn ob-go" autoFocus>{go}</Link>
+          <Link href={st === "tochuu" ? nazoHref(n, store) : n.href} className="mx-btn ob-go" autoFocus>{go}</Link>
           {/* する ことは 少なく: はじめる 前は「もう わかる? 3もんで とばす」、といた あとは「れんしゅう」(12/19 子ども役レビュー「とく と れんしゅうの ちがいが わからない」) */}
           {st === "mada" && n.tobi && <Link href={n.tobi} className="ob-act"><span>{bun("もう わかる? 3問{もん}で とばす")}</span></Link>}
-          {(st === "toketa" || st === "tobikoeta") && n.renshu !== undefined && <Link href={`${n.href}?k=${n.renshu + 1}`} className="ob-act">れんしゅう</Link>}
+          {(st === "toketa" || st === "tobikoeta") && n.renshu !== undefined && <Link href={komaHref(n.href, n.renshu)} className="ob-act">れんしゅう</Link>}
           {mae && st !== "toketa" && (
             <button type="button" className="ob-mae" onClick={() => onPick(mae.id)}>
               {mae.photo && <Image src={mae.photo} alt="" width={96} height={96} sizes="48px" quality={75} />}

@@ -42,13 +42,19 @@ export function nazoState(n: RoadNazo, k: Kiroku): NazoState {
   return "tochuu";
 }
 
+/**
+ * こま(0はじまり)の URL。1つめの こまは ?k= を つけない(単元の URL と 同じ ところ)。
+ * つけると 同じ 中身の URL が 2つに なり、検索が 単元の ページを 見つけにくい(2026-12)
+ */
+export const komaHref = (href: string, i: number) => (i > 0 ? `${href}?k=${i + 1}` : href);
+
 /** とちゅうの なぞは、まだの こまから。こまに 分けない 単元は 単元の 頭から */
 export function nazoHref(n: RoadNazo, k: Kiroku): string {
   if (!n.koma) return n.href;
   const got = k.units[n.id]?.koma ?? [];
   let i = 0;
   while (i < n.koma - 1 && got.includes(i)) i++;
-  return `${n.href}?k=${i + 1}`;
+  return komaHref(n.href, i);
 }
 
 const idOf = (path: string) => path.replace(/[?#].*$/, "").replace(/^\/manabi\//, "").replace(/\/+$/, "");

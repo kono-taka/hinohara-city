@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/tools", destination: "/commons", permanent: true },
       { source: "/tools/:slug", destination: "/commons/:slug", permanent: true },
+      // 防災のページは「くらし」の下に1つ
+      { source: "/bousai", destination: "/kurashi/bousai", permanent: true },
+      { source: "/kenko/kenshin", destination: "/kenko/yobosesshu", permanent: true },
       // コモンズのカテゴリーを8つから2つにまとめた(2026-12-13)。前のカテゴリーのURLは、まとめた先へ
       ...[["mitoshi", "okane"], ["zeikin", "okane"], ["kazoku", "okane"], ["sumai", "okane"], ["shisan", "okane"], ["shigoto", "shorui"]]
         .map(([from, to]) => ({ source: `/commons/category/${from}`, destination: `/commons/category/${to}`, permanent: true })),
