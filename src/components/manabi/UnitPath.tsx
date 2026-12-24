@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { idOfPath, useProgress } from "@/lib/manabi/progress";
+import { komaHref } from "@/lib/manabi/michi-next";
 import { MICHI_TITLE } from "@/lib/manabi/koma";
 import { bun, plain } from "./bun";
 import { fuda } from "./fuda";
@@ -75,7 +76,7 @@ export default function UnitPath({ course, terms, grade, startAt, jump, tobi, sw
   ];
   const nodes = all.flatMap(nodesOf);
   const nDone = (x: Node) => (x.f ? !!units[x.f.id]?.done : done(x.u)) || (x.ki !== undefined && !!units[uid(x.u)]?.koma?.includes(x.ki));
-  const nHref = (x: Node) => (x.f ? x.f.href : x.ki === undefined ? href(x.u) : `${href(x.u)}?k=${x.ki + 1}`);
+  const nHref = (x: Node) => (x.f ? x.f.href : komaHref(href(x.u), x.ki ?? 0));
   // とちゅうで さいごに ひらいた 単元が あれば その つぎの 丸、なければ まだの 1つめ
   const nowUnit = all.find((u) => !done(u) && units[uid(u)] && last && idOfPath(last.path) === uid(u));
   const now = nowUnit && nodes.find((x) => x.u === nowUnit && !x.f && !nDone(x));

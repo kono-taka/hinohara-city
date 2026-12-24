@@ -12,7 +12,7 @@ test("ようす: まだ・とちゅう・とけた・とびこえた", () => {
 });
 
 test("とちゅうの なぞは まだの こまから", () => {
-  assert.equal(nazoHref(list[2], { units: {} }), "/manabi/sansu1/c?k=1");
+  assert.equal(nazoHref(list[2], { units: {} }), "/manabi/sansu1/c");
   assert.equal(nazoHref(list[2], { units: { "sansu1/c": { koma: [0] } } }), "/manabi/sansu1/c?k=2");
   assert.equal(nazoHref(list[2], { units: { "sansu1/c": { koma: [0, 1, 2] } } }), "/manabi/sansu1/c?k=3");
   assert.equal(nazoHref(list[0], { units: {} }), "/manabi/sansu1/a");

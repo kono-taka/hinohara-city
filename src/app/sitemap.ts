@@ -57,7 +57,6 @@ const pages: PageDef[] = [
   { path: "/kurashi/nenkin",                freq: "monthly", priority: 0.7 },
   { path: "/kurashi/jutaku",                freq: "monthly", priority: 0.7 },
   { path: "/kurashi/bousai",                freq: "weekly",  priority: 0.8 },
-  { path: "/bousai",                        freq: "daily",   priority: 0.9 },
   { path: "/bousai/keikai",                 freq: "daily",   priority: 0.9 },
   { path: "/faq",                           freq: "monthly", priority: 0.7 },
 
@@ -240,16 +239,15 @@ const blogPages: PageDef[] = [
 
 // ひのはらコモンズのツールとカテゴリは一覧（src/lib/commons.ts）から自動で入れる
 const commonsPages: PageDef[] = [
-  ...TOOLS.map((t): PageDef => ({ path: `/commons/${t.slug}`, freq: "monthly", priority: 0.7, lastmod: "2026-12-13" })),
-  { path: "/commons/shikumi", freq: "monthly", priority: 0.7, lastmod: "2026-12-13" },
+  ...TOOLS.map((t): PageDef => ({ path: `/commons/${t.slug}`, freq: "monthly", priority: 0.7 })),
+  { path: "/commons/shikumi", freq: "monthly", priority: 0.7 },
   ...GUIDES.map((g): PageDef => ({ path: guidePath(g.slug), freq: "monthly", priority: 0.8, lastmod: g.updatedIso })),
-  ...visibleCategories().map((c): PageDef => ({ path: categoryPath(c.slug), freq: "monthly", priority: 0.6, lastmod: "2026-12-13" })),
+  ...visibleCategories().map((c): PageDef => ({ path: categoryPath(c.slug), freq: "monthly", priority: 0.6 })),
 ];
 
 // まなびのはらっぱ も 教材の 一覧(src/lib/manabi)から 自動で 入れる。
 // ちず・なかまカード(進みぐあいを 見る ページ)と デザインシステムは noindex なので 入れない
-const MANABI_LASTMOD = "2026-12-14";
-const m = (path: string, priority: number, freq: Freq = "monthly"): PageDef => ({ path, freq, priority, lastmod: MANABI_LASTMOD });
+const m = (path: string, priority: number, freq: Freq = "monthly"): PageDef => ({ path, freq, priority });
 const manabiPages: PageDef[] = [
   m("/manabi", 0.9, "weekly"),
   m("/manabi/about", 0.6),
@@ -272,8 +270,6 @@ const manabiPages: PageDef[] = [
   ...EIGO.map((x) => m(`/manabi/eigo/${x.slug}`, 0.6)),
 ];
 
-const DEFAULT_LASTMOD = new Date("2026-06-10T00:00:00.000Z");
-
 export default function sitemap(): MetadataRoute.Sitemap {
   // /faq が重複しているので dedupe
   const seen = new Set<string>();
@@ -285,7 +281,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
     .map(({ path, freq, priority, lastmod }) => ({
       url: `${BASE}${path}`,
-      lastModified: lastmod ? new Date(lastmod) : DEFAULT_LASTMOD,
+      // 更新日は、わかっているページにだけ付ける。Google は実際と合わない更新日があると、サイト全体の更新日を見なくなる
+      // https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+      ...(lastmod ? { lastModified: new Date(lastmod) } : {}),
       changeFrequency: freq,
       priority,
     }));
