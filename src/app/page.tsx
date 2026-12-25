@@ -26,6 +26,7 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2026.12.25", tag: "info",      label: "お知らせ",   text: "令和9年 市民税・県民税の申告と確定申告の受付について（2月16日〜3月15日）",              href: "/news/r9-shinkoku-junbi" },
   { date: "2026.12.22", tag: "event",     label: "イベント",   text: "令和9年 日野原市 二十歳を祝う会のご案内（1月10日開催・参加無料）",                         href: "/news/r9-hatachi-iwaukai" },
   { date: "2026.12.18", tag: "info",      label: "お知らせ",   text: "年末年始の公共施設の休館日について（図書館・文化センターなど、再開は1月3日〜5日）",   href: "/news/r8-nenmatsu-shisetsu" },
   { date: "2026.12.15", tag: "info",      label: "お知らせ",   text: "令和8年度 高齢者肺炎球菌ワクチン定期接種のご案内（65歳以上、令和9年3月31日まで）",        href: "/news/r8-haienkyukin-yobo" },
