@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE_ABOUT } from "@/lib/site-about";
+import { UTABANA } from "@/lib/utabana";
 
 export const metadata: Metadata = {
   title: "このサイトについて(日野原市は架空のまちです)",
@@ -28,11 +29,12 @@ export default function AboutSitePage() {
           </div>
 
           <div className="content-box">
-            <h2 className="section-title">ツールと教材は、実際に使えます</h2>
-            <p>次の2つは、物語の中の飾りではなく、どなたでも実際に使えるものとして作っています。どちらも無料で、登録は要りません。広告もありません。</p>
+            <h2 className="section-title">ツールと教材、歌バナは、実際に使えます</h2>
+            <p>次の3つは、物語の中の飾りではなく、どなたでも実際に使えるものとして作っています。どれも無料で、登録は要りません。広告もありません。</p>
             <ul style={{ paddingLeft: 18, lineHeight: 1.9 }}>
               <li><Link href="/commons">ひのはらコモンズ</Link>: 手取りや年収の壁などのお金の計算、請求書づくり、写真やPDFの加工に使える道具です。入力した内容や写真は、お使いの端末の中で処理し、外には送りません。</li>
               <li><Link href="/manabi">まなびのはらっぱ</Link>: 小学1〜6年の学習指導要領にそったWeb教材です。子どもが一人でも進められるように作っています。</li>
+              <li><Link href={UTABANA.path}>{UTABANA.name}</Link>: 昭和と平成の歌にまつわる思い出を、匿名で書き残せるウェブサイトです。書いた内容は{UTABANA.name}に保存され、だれでも読めます。</li>
             </ul>
             <p>税や社会保険の計算は、公的な資料をもとに年度ごとに確かめていますが、目安としてお使いください。大切な手続きの前には、勤務先・税務署・お住まいの市区町村などの実際の窓口でお確かめください。</p>
           </div>

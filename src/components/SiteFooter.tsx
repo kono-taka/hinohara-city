@@ -52,6 +52,7 @@ export default function SiteFooter() {
               <li><a href="/kyoiku/shogaigakushu">生涯学習</a></li>
               <li><a href="/kyoiku/toshokan">図書館</a></li>
               <li><Link href="/manabi">まなびのはらっぱ（Web教科書）</Link></li>
+              <li><Link href="/kyoiku/utabana">歌バナ（歌の思い出）</Link></li>
               <li><a href="/kanko/bunka">文化財・歴史</a></li>
               <li><a href="/kyoiku/sport">スポーツ</a></li>
             </ul>

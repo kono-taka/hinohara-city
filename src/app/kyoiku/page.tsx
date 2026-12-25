@@ -131,6 +131,7 @@ export default function KyoikuPage() {
               { label: "市立中央図書館", href: "/kyoiku/toshokan", desc: "蔵書約14万冊。月曜休館。インターネット端末・複写サービスあり。 電話 0100-88-4500" },
               { label: "市民文化センター（ホール・会議室）", href: "/shisetsu/bunka-center", desc: "大ホール800席・中ホール250席。各種公演・市民活動に。 電話 0100-88-3800" },
               { label: "生涯学習センター（まなびの館）", href: "/kyoiku/shogaigakushu", desc: "各種講座・サークル活動の拠点。陶芸室・音楽室・調理実習室あり。" },
+              { label: "歌バナ（歌の思い出を書き残す）", href: "/kyoiku/utabana", desc: "昭和と平成の歌にまつわる思い出を、匿名で書き残せるウェブサイトのご案内。無料・登録不要。" },
               { label: "日野原市歴史民俗資料館", href: "/shisetsu/rekishi-shiryokan", desc: "縄文〜近代の地域の歴史を展示。下原遺跡出土品の常設展示。入館300円。" },
               { label: "青少年育成・子どもの居場所づくり", href: "/kyoiku/shogaigakushu", desc: "放課後子供教室・青少年センター・ジュニアリーダー養成事業。" },
               { label: "市民大学・各種講座", href: "/kyoiku/shogaigakushu", desc: "令和8年度 前期市民大学（6月〜9月）受講者募集中。" },
