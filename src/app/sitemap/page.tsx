@@ -181,6 +181,7 @@ const SITEMAP: Section[] = [
           { href: "/kyoiku/hoiku",         label: "保育所・幼稚園" },
           { href: "/kyoiku/shogaigakushu", label: "生涯学習・文化活動" },
           { href: "/kyoiku/toshokan",      label: "市立中央図書館" },
+          { href: "/kyoiku/utabana",       label: "歌バナ（歌の思い出を書き残す）" },
           { href: "/kyoiku/sport",         label: "スポーツ振興" },
           { href: "/manabi",               label: "まなびのはらっぱ（小学1〜6年の無料Web教科書）" },
         ],

@@ -119,6 +119,7 @@ const pages: PageDef[] = [
   { path: "/kyoiku/hoiku",                  freq: "monthly", priority: 0.7 },
   { path: "/kyoiku/shogaigakushu",          freq: "monthly", priority: 0.6 },
   { path: "/kyoiku/toshokan",               freq: "monthly", priority: 0.7 },
+  { path: "/kyoiku/utabana",                freq: "monthly", priority: 0.7, lastmod: "2026-12-25" },
   { path: "/kyoiku/sport",                  freq: "monthly", priority: 0.6 },
 
   // ── 産業・環境 ──
