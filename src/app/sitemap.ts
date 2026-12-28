@@ -62,6 +62,7 @@ const pages: PageDef[] = [
 
   // ── 子育て ──
   { path: "/kosodate",                      freq: "monthly", priority: 0.8 },
+  { path: "/kosodate/nenrei",               freq: "monthly", priority: 0.7 },
   { path: "/kenko/kosodate",                freq: "monthly", priority: 0.8 },
   { path: "/kenko/kosodate/nyusho",         freq: "monthly", priority: 0.7 },
   { path: "/kenko/kosodate/jidoteate",      freq: "monthly", priority: 0.7 },
