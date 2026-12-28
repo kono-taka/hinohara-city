@@ -3,6 +3,7 @@
 /* ===== デザインシステム変数 ===== */
 :root {
   --city-primary: #1a6e5a;        /* 千葉の緑・房総の森 */
+  --city-blue: var(--city-primary); /* 前の色の名前。24ファイルで使っていて、定義がないとボタンが白地に白字になる */
   --city-primary-dark: #135448;
   --city-primary-light: #238c72;
   --city-secondary: #2a7fc1;      /* アクセントブルー */
@@ -239,6 +240,24 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
   opacity: 0.92;
 }
 
+/* ===== 「見出し＋説明」の行・お礼の品の見出し・活動紹介（スマホでは縦に並べる） ===== */
+.product-head { display: flex; gap: 16px; margin-bottom: 16px; }
+.gift-grid, .stack-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gift-grid { margin-bottom: 16px; }
+.mascot-activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) {
+  .desc-row { flex-wrap: wrap; gap: 4px 12px !important; }
+  .desc-row > * { min-width: 0 !important; }
+  .desc-row > :last-child { flex-basis: 100% !important; }
+  .desc-row--koho > :last-child { flex-direction: row !important; gap: 10px !important; }
+  .product-head { flex-direction: column; }
+  .gift-grid, .stack-2col { grid-template-columns: minmax(0, 1fr); }
+  .hinopon-banner, .file-row { flex-wrap: wrap; }
+  .hinopon-banner > a { margin-left: auto; }
+  .facility-item > .facility-info { min-width: 0; }
+  .mascot-activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ===== お知らせ一覧 ===== */
 .news-list {
   border: 1px solid var(--border-light); border-top: none;
@@ -260,7 +279,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 
 /* ===== サービス案内グリッド ===== */
 .service-grid {
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px; margin-bottom: 20px;
 }
 .service-item {
@@ -279,7 +298,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 .service-label { font-size: 11.5px; line-height: 1.4; color: var(--text-main); font-weight: 600; }
 
 /* ===== 2カラムセクション ===== */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
 
 /* ===== イベントリスト ===== */
 .event-list {
@@ -300,7 +319,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 
 /* ===== 注目情報 ===== */
 .pickup-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px; margin-bottom: 20px;
 }
 .pickup-item {
@@ -380,6 +399,11 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 .breadcrumb span { color: var(--text-muted); }
 
 /* ===== よく見られているページ ===== */
+/* 列は minmax(0, 1fr) で作る。1fr だけだと、折れない語の幅まで列が広がり、ページごと横にはみ出す */
+.popular-grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--border-light); background: #fff; margin-bottom: 24px;
+}
 .popular-item {
   display: flex; align-items: center; gap: 5px;
   padding: 9px 10px; font-size: 12px; color: #333;
@@ -395,7 +419,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 .life-event-section { margin-bottom: 24px; }
 .life-event-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin-top: 0;
   border-top: none;
@@ -435,7 +459,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 }
 .bousai-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 .bousai-item {
@@ -460,7 +484,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 }
 .online-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
@@ -587,7 +611,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 }
 
 /* ===== 観光 ===== */
-.spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.spot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .spot-card {
   border: 1px solid var(--border-light); background: var(--bg-card);
   border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm);
@@ -629,7 +653,7 @@ a:hover { color: var(--city-primary-dark); text-decoration: underline; }
 .mayor-name { text-align: right; font-size: 15px; font-weight: bold; margin-top: 14px; color: var(--city-primary); }
 
 /* ===== 各種グリッド ===== */
-.info-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.info-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
 .info-card { border: 1px solid var(--border-light); background: var(--bg-card); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); overflow: hidden; }
 .info-card-head {
   background: var(--bg-section); padding: 7px 12px;
@@ -834,35 +858,42 @@ ruby rt:not(.mx *) {
   .hero-caption p { font-size: 11px; }
 
   /* サービスグリッド */
-  .service-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px; overflow: hidden; }
+  .service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px; overflow: hidden; }
   .service-item { padding: 10px 2px !important; min-width: 0; }
   .service-label { font-size: 9.5px !important; word-break: keep-all; }
 
   /* お知らせ */
   .news-list .news-date { font-size: 11px; min-width: 80px; }
   .news-list .news-tag { display: none; }
+  /* 担当課まで出す一覧は、1行目に日付と課、2行目に題 */
+  .news-list--dept .news-item { flex-wrap: wrap; row-gap: 2px; }
+  .news-list--dept .news-link { flex-basis: 100%; }
+
+  /* よく見られているページ */
+  .popular-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .popular-item { min-height: 44px; font-size: 13px; }
 
   /* イベント・市長グリッド */
-  .two-col { grid-template-columns: 1fr !important; }
+  .two-col { grid-template-columns: minmax(0, 1fr) !important; }
 
   /* スポットグリッド */
-  .spot-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .spot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
 
   /* 施設グリッド */
-  .info-card-grid { grid-template-columns: 1fr !important; }
+  .info-card-grid { grid-template-columns: minmax(0, 1fr) !important; }
 
   /* ピックアップ */
-  .pickup-grid { grid-template-columns: 1fr 1fr !important; }
+  .pickup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 
   /* ライフイベント */
-  .life-event-grid { grid-template-columns: repeat(4, 1fr) !important; }
+  .life-event-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   .life-event-icon { width: 40px; height: 40px; font-size: 18px; }
 
   /* もしものとき */
-  .bousai-grid { grid-template-columns: 1fr 1fr !important; }
+  .bousai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 
   /* オンラインサービス */
-  .online-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .online-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 
   /* ページタイトル */
   .page-title { font-size: 18px; }
@@ -878,6 +909,8 @@ ruby rt:not(.mx *) {
   .content-table td { font-size: 12px; }
   /* 列の多い表はスマホ幅に収まらない。ページ全体を横にずらさず、表だけを横にスクロールさせる */
   .content-table:not(.content-table--pairs) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .main-content table:not(.content-table):has(thead, tr > :nth-child(3)) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .main-content table:not(.content-table):not(:has(thead, tr > :nth-child(3))) th { white-space: normal !important; width: 36% !important; }
   .content-table thead th { white-space: normal; min-width: 4.5em; width: auto; }
 
   /* フッター */
@@ -887,12 +920,12 @@ ruby rt:not(.mx *) {
 }
 
 @media (max-width: 480px) {
-  .service-grid { grid-template-columns: repeat(3, 1fr) !important; }
-  .spot-grid { grid-template-columns: 1fr !important; }
-  .pickup-grid { grid-template-columns: 1fr 1fr !important; }
-  .life-event-grid { grid-template-columns: repeat(3, 1fr) !important; }
-  .bousai-grid { grid-template-columns: 1fr !important; }
-  .online-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .spot-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .pickup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .life-event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .bousai-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .online-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .footer-nav-col { min-width: 100%; }
   .header-top-links a:nth-child(n+3) { display: none; }
   .hero-area { height: 150px; }

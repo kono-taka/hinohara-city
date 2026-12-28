@@ -19,7 +19,7 @@ export default function Page() {
             <a href="/furusato">ふるさと納税</a><span>›</span>
             <span>ぽんなわびわ 1kg詰め</span>
           </div>
-          <div style={{ display: "flex", gap: 16, marginBottom: 16 }}>
+          <div className="product-head">
             <div style={{ width: 200, height: 200, flexShrink: 0, border: "1px solid var(--border-light)", overflow: "hidden", position: "relative" }}>
               <Image src="/images/furusato/furusato-h001.png" alt="ぽんなわびわ 1kg詰め" fill style={{ objectFit: "cover" }} />
             </div>

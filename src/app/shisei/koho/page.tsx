@@ -66,7 +66,7 @@ export default function KohoPage() {
           <div className="section-title">バックナンバー一覧</div>
           <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff", marginBottom: 16 }}>
             {issues.map((issue, i) => (
-              <div key={i} style={{ display: "flex", gap: 12, padding: "10px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
+              <div key={i} className="desc-row desc-row--koho" style={{ display: "flex", gap: 12, padding: "10px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                 <div style={{ flexShrink: 0, width: 110 }}>
                   <div style={{ fontWeight: "bold", fontSize: 13, color: "var(--city-blue)" }}>{issue.year} {issue.month}</div>
                   <div style={{ fontSize: 11, color: "#888" }}>{issue.no}　{issue.pages}ページ</div>

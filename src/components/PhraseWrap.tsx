@@ -26,6 +26,9 @@ const ALNUM = /[0-9A-Za-z\uff10-\uff19\uff21-\uff3a\uff41-\uff5a]/;
 const SKIP = "script,style,noscript,code,pre,textarea,input,select,option,svg,rt,rp,[data-nophrase],[contenteditable]";
 const JA = /[\u3040-\u30ff\u3400-\u9fff\uff01-\uff60]/;
 
+// BudouX が途中で切ってしまう語。この中では折らない（「燃や｜すごみ」「注｜意」など。見つけたら足す）
+const KEEP_WORDS = ["燃やす", "燃やせ", "注意"];
+
 type Parser = { parse(s: string): string[] };
 let parser: Parser | null = null;
 let loading: Promise<Parser> | null = null;
@@ -116,6 +119,15 @@ function applyTo(root: Element, p: Parser) {
     // 電話番号・数字・英単語の中（0100-88-|1161 など）では折らない
     const TOKEN = /[0-9A-Za-z\-.,:@_]/;
     for (const k of [...cuts]) if (TOKEN.test(whole[k - 1] ?? "") && TOKEN.test(whole[k] ?? "")) cuts.delete(k);
+    // とじかっこ・句読点の前と、始めかっこの後では折らない（行の終わりに「（」だけ残さない）
+    for (const k of [...cuts]) if (OPENS.test(whole[k - 1] ?? "") || CLOSES.test(whole[k] ?? "")) cuts.delete(k);
+    // 「〜」の前では折れないので、期間などの「〜」は後ろを境目にする（「11月下旬〜｜4月下旬」。「8:30〜17:00」は離さない）
+    for (let k = 1; k < whole.length - 1; k++) {
+      if (!/[〜～]/.test(whole[k])) continue;
+      cuts.delete(k);
+      if (/[\u4e00-\u9fff）)]/.test(whole[k - 1]) && /[0-9\u4e00-\u9fff]/.test(whole[k + 1])) cuts.add(k + 1);
+    }
+    for (const w of KEEP_WORDS) for (let i = whole.indexOf(w); i >= 0; i = whole.indexOf(w, i + 1)) for (let k = i + 1; k < i + w.length; k++) cuts.delete(k);
     // アイコン（svg・画像）をはさんだ所は、文字がつながって見えても境目にする（例「15号[電話]0100-…」）
     let at = 0;
     nodes.forEach((node, i) => { if (i > 0 && afterObject(node, block)) cuts.add(at); at += texts[i].length; });
@@ -124,6 +136,7 @@ function applyTo(root: Element, p: Parser) {
       if (k <= 0 || k >= whole.length) return "";
       if (cuts.has(k)) return ZWSP;
       const a = whole[k - 1], b = whole[k];
+      if (a === "\u3000" && /[〜～]/.test(b)) return ZWSP; // 「振り返る　〜合併から…〜」は空白の所で折れてよい
       if (/\s/.test(a) || /\s/.test(b)) return "";
       if (CJK.test(a) && CJK.test(b)) return ""; // keep-all が折らない
       if (ALNUM.test(a) && ALNUM.test(b)) return ""; // 英数字の語の中はもともと折れない

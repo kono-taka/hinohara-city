@@ -31,7 +31,7 @@ export default function MascotPage() {
                 alt="日野原市マスコットキャラクター ひのぽん"
                 width={320}
                 height={320}
-                style={{ display: "block" }}
+                style={{ display: "block", maxWidth: "100%", height: "auto" }}
               />
             </div>
             <div style={{ flex: 1, minWidth: 220 }}>
@@ -65,7 +65,7 @@ export default function MascotPage() {
           {/* 活動紹介 */}
           <div className="section-title">ひのぽんの活動</div>
           <div className="content-box" style={{ borderTop: "none" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
+            <div className="mascot-activity-grid">
               {[
                 { icon: "event" as const, title: "イベントPR", desc: "日野原びわまつり・落花生フェスタ・やまびこ祭りなど、市内のイベントに出て、会場をもりあげるぽん！" },
                 { icon: "iju" as const, title: "移住促進", desc: "東京や横浜の移住相談会に出かけて、「ぽんなわびわを食べに来てぽん！」と呼びかけているよ。" },

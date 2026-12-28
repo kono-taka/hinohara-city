@@ -125,7 +125,7 @@ export default function GikaiPage() {
               { label: "請願・陳情の提出", href: "", desc: "市議会への請願・陳情の提出方法についてご案内します。" },
               { label: "議会だより ひのはら", href: "", desc: "「議会だより ひのはら」のバックナンバーをPDFで公開しています。" },
             ].map((item, i) => (
-              <div key={i} style={{ display: "flex", gap: 12, padding: "10px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
+              <div key={i} className="desc-row" style={{ display: "flex", gap: 12, padding: "10px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                 <div style={{ minWidth: 200 }}>{!item.href ? <strong style={{ fontSize: 13 }}>{item.label}</strong> : <a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a>}</div>
                 <div style={{ fontSize: 12, color: "#555", lineHeight: 1.5 }}>{item.desc}</div>
               </div>

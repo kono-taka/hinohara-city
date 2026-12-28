@@ -40,6 +40,16 @@ export function inspect() {
     groups.get(b).push(n);
   }
   const issues = [];
+  // 横はみ出し: ページが画面の幅より広い（iPhone では全体が縮んで、右に空白ができる）。広げている要素を1つ出す
+  const vw = document.documentElement.clientWidth;
+  if (document.documentElement.scrollWidth > vw + 1) {
+    const clipped = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== "visible") return true;
+      return false;
+    };
+    const over = [...document.body.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > vw + 1 && !clipped(el)).pop();
+    issues.push({ kind: "横はみ出し", text: (over?.textContent ?? "").replace(/[\u200b\u2060]/g, "").trim().slice(0, 20), tag: over?.tagName.toLowerCase() ?? "body", gap: Math.round(document.documentElement.scrollWidth - vw) });
+  }
   const range = document.createRange();
   for (const [block, nodes] of groups) {
     if (!nodes.some((t) => t.nodeType === 3 && JA.test(t.nodeValue ?? ""))) continue;
@@ -142,6 +152,8 @@ export function inspect() {
     for (let i = 0; i < chars.length - 1; i++) {
       const a = chars[i], b = chars[i + 1];
       if (b.top < a.top + a.h - 2 && a.top < b.top + b.h - 2) continue; // 縦に重なっていれば同じ行（大きさのちがう字が並んでも）
+      // 始めかっこが行の終わりに残る・とじかっこや句読点が行の頭に来る（間にアイコンがある「（[電話]｜0100-…」は数えない）
+      if (!flexish && !b.forced && !b.obj && (/[「『（(［\[【〈《]/.test(a.c) || /[、。，．」』）)］\]】〉》]/.test(b.c))) issues.push({ kind: "かっこの折れ", text: snip(i), tag: block.tagName.toLowerCase() });
       // 語の途中
       if ((phrased || keepAll) && !flexish) { // flex・grid の中は、部品の並び方で行が分かれる（改行ではない）
         const okHere = b.before || CLOSE_OK.test(a.c) || OPEN_OK.test(b.c);

@@ -221,7 +221,8 @@ export default function SiteHeader({ current }: { current?: string }) {
         <div key={alert.id} className={`alert-bar alert-bar-${alert.level}`}>
           <span className="alert-bar-badge">{ALERT_LABELS[alert.level]}</span>
           <span className="alert-bar-body">
-            {alert.text}
+            {/* 日付のあとの曜日「（火）」は、iPhone で「（｜火）」と折れるので1かたまりにする */}
+            {alert.text.split(/(（[日月火水木金土]）)/).map((t, i) => (i % 2 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{t}</span> : t))}
             {alert.href && (
               <a href={alert.href} className="alert-bar-link">▶ 詳しくはこちら</a>
             )}

@@ -63,5 +63,7 @@
 - 日本語の文は、ことばのまとまり（文節）の境目でだけ折る。しくみは `src/components/PhraseWrap.tsx` の1か所（ルートの layout に置いてある）。ページごとに `word-break` や `<wbr>` を足さない。
 - 使わないもの: `text-wrap: pretty` / `balance`（iPhone で行の右に大きな余白ができる）、本文の `max-width` を em で細く詰めること、`overflow-wrap: anywhere`（表の列が1文字幅に縮む）。
 - 電話番号・金額・英単語の中では折らない（PhraseWrap が自動で守る）。
+- 横に並べる列は `repeat(5, 1fr)` でなく `repeat(5, minmax(0, 1fr))` で書き、スマホでの列の数も CSS で決める（`1fr` だけだと、折れない語の幅まで列が広がって、ページごと横にはみ出す）。
+- 文節の区切りがまちがう語（「燃や｜すごみ」など）を見つけたら、`PhraseWrap.tsx` の `KEEP_WORDS` に足す。
 - 自分で折り返しを決める所（1行に固定したい見出しなど）は `white-space: nowrap` か `data-nophrase` を付ける。
-- 点検: `npm run build && npx next start -p 3100` のあと `npm run check:wrap`。375px・390px で全ページ（まなび・ひのぽんも、リンクをたどって集める）を見て、「語の途中」「早すぎる改行」「狭い段落」「文節の印なし」を数える。PR ごとに GitHub Actions（`.github/workflows/check-wrap.yml`）でも回る。既知の残りは `scripts/check-wrap-allow.json`。
+- 点検: `npm run build && npx next start -p 3100` のあと `npm run check:wrap`。375px・390px で全ページ（まなび・ひのぽんも、リンクをたどって集める）を見て、「横はみ出し」「かっこの折れ」「語の途中」「早すぎる改行」「狭い段落」「文節の印なし」を数える。PR ごとに GitHub Actions（`.github/workflows/check-wrap.yml`）でも回る。既知の残りは `scripts/check-wrap-allow.json`。

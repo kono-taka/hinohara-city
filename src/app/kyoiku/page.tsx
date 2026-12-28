@@ -136,7 +136,7 @@ export default function KyoikuPage() {
               { label: "青少年育成・子どもの居場所づくり", href: "/kyoiku/shogaigakushu", desc: "放課後子供教室・青少年センター・ジュニアリーダー養成事業。" },
               { label: "市民大学・各種講座", href: "/kyoiku/shogaigakushu", desc: "令和8年度 前期市民大学（6月〜9月）受講者募集中。" },
             ].map((item, i) => (
-              <div key={i} style={{ display: "flex", gap: 12, padding: "9px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
+              <div key={i} className="desc-row" style={{ display: "flex", gap: 12, padding: "9px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                 <div style={{ minWidth: 230 }}><a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a></div>
                 <div style={{ fontSize: 12, color: "#666", lineHeight: 1.5 }}>{item.desc}</div>
               </div>
@@ -151,7 +151,7 @@ export default function KyoikuPage() {
               { label: "ひのはらスポーツクラブ（総合型地域SC）", href: "/kyoiku/sport", desc: "子どもから高齢者まで、30種類以上の教室・チームが活動中。" },
               { label: "令和8年度 市民体育祭（9月6日開催予定）", href: "/kyoiku/sport", desc: "参加チーム・種目の申込は8月1日から受付。" },
             ].map((item, i) => (
-              <div key={i} style={{ display: "flex", gap: 12, padding: "9px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
+              <div key={i} className="desc-row" style={{ display: "flex", gap: 12, padding: "9px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                 <div style={{ minWidth: 280 }}><a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a></div>
                 <div style={{ fontSize: 12, color: "#666", lineHeight: 1.5 }}>{item.desc}</div>
               </div>
