@@ -118,11 +118,28 @@ export default function KosodatePage() {
           {/* キャッチ */}
           <div className="content-box" style={{ borderLeft: "4px solid #e91e63", background: "#fce4ec22", marginBottom: 20 }}>
             <p style={{ fontSize: 13, lineHeight: 1.9, margin: 0 }}>
-              妊娠・出産、保育所、学童保育、手当、移住支援（子育て加算）などの手続きと窓口を、お子さんの年齢ごとにまとめています。
+              妊娠・出産、保育所、学童保育、手当、移住支援（子育て加算）などの手続きと窓口を、テーマごとにまとめています。
               わからないことは<strong>子育て支援課（<Glyph name="phone" /> 0100-88-1172）</strong>にお気軽にご相談ください。
             </p>
           </div>
 
+          {/* 年齢・時期からさがす */}
+          <div className="content-box" style={{ border: "2px solid #e91e63", marginBottom: 20 }}>
+            <h2 className="section-title" style={{ marginTop: 0 }}>お子さんの年齢・時期からさがす</h2>
+            <p style={{ fontSize: 13, lineHeight: 1.9, margin: "0 0 8px" }}>
+              「うちの子は今○歳。何を、いつまでにすればいい？」から探せます。児童手当は、出生・転入の翌日から15日以内に申請します。
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              {[
+                ["妊娠中", "ninshin"], ["0歳", "umareta"], ["1〜2歳", "ichi-ni"], ["3〜5歳", "san-go"], ["小学生", "shogakusei"], ["中学生・高校生年代", "chukosei"], ["引っ越してきた方", "tennyu"],
+              ].map(([l, id]) => (
+                <a key={id} href={`/kosodate/nenrei#${id}`} style={{ padding: "6px 12px", border: "1px solid #e91e63", background: "#fff", fontSize: 13, fontWeight: "bold", color: "#c2185b" }}>{l}</a>
+              ))}
+            </div>
+            <p style={{ fontSize: 13, margin: "10px 0 0" }}>
+              <Link href="/kosodate/nenrei" style={{ color: "var(--link-color)" }}>年齢・時期ごとの一覧を見る</Link>
+            </p>
+          </div>
           {/* 統計カード */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10, marginBottom: 24 }}>
             {[
@@ -221,7 +238,7 @@ export default function KosodatePage() {
             </table>
           </div>
 
-          <PageInfo department="子育て支援課" updated="令和8年4月1日" />
+          <PageInfo department="子育て支援課" updated="令和8年12月28日" />
         </main>
         <Sidebar />
       </div>
