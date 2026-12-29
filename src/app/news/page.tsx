@@ -94,7 +94,7 @@ export default function NewsPage() {
             ))}
           </div>
 
-          <div className="news-list" style={{ marginBottom: 16 }}>
+          <div className="news-list news-list--dept" style={{ marginBottom: 16 }}>
             {allNews.map((item, i) => (
               <div key={i} className="news-item">
                 <span className="news-date">{item.date}</span>

@@ -124,7 +124,7 @@ export default function FurusatoPage() {
               { no: "⑤", label: "移住・定住・関係人口の拡大", desc: "空き家バンクの運営・移住者支援金・UIJターン促進" },
               { no: "⑥", label: "市長にお任せ（最も必要な施策に活用）", desc: "緊急性・優先度の高い施策に柔軟に充当します" },
             ].map((item, i) => (
-              <div key={i} style={{ display: "flex", gap: 12, padding: "8px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
+              <div key={i} className="desc-row" style={{ display: "flex", gap: 12, padding: "8px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                 <div style={{ minWidth: 30, fontWeight: "bold", color: "var(--city-blue)", fontSize: 14 }}>{item.no}</div>
                 <div style={{ minWidth: 200, fontWeight: "bold", fontSize: 13 }}>{item.label}</div>
                 <div style={{ fontSize: 12, color: "#666", lineHeight: 1.5 }}>{item.desc}</div>
@@ -133,7 +133,7 @@ export default function FurusatoPage() {
           </div>
 
           <div className="section-title">お礼の品（一部ご紹介）</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, borderTop: "none", marginBottom: 16 }}>
+          <div className="gift-grid">
             {gifts.map((g) => (
               <div key={g.id} style={{ border: "1px solid var(--border-light)", background: "#fff" }}>
                 <div style={{ padding: "10px 12px" }}>

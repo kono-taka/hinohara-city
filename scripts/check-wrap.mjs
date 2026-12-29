@@ -1,9 +1,11 @@
 // スマホ幅で全ページの日本語の改行を点検する（npm run check:wrap）。
 //
-// 見るもの（どちらも 0 件にする）
+// 見るもの（どれも 0 件にする）
 //   語の途中: 文節（src/components/PhraseWrap.tsx が入れた境目）の途中で行が折れている。例「差し|引いた」
 //   早すぎる改行: 行の右に、次の行の最初の文節が入るだけの余白があるのに折れている（text-wrap: pretty や
 //                 max-width の詰めすぎで、右に大きな余白ができる）。
+//   横はみ出し: ページが画面の幅より広い（列が repeat(5, 1fr) のまま、表が広いなど。右に空白ができる）。
+//   かっこの折れ: 「（」が行の終わりに残る、「）」「。」が行の頭に来る。
 //
 // 使い方: npm run build && npx next start -p 3100 を別に立ててから
 //   node scripts/check-wrap.mjs [--base http://localhost:3100] [--width 390] [--only /commons] [--json out.json]
@@ -94,7 +96,7 @@ for (const r of results) {
   total += r.issues.length;
   console.log(`\n${r.path} (${r.width}px) ${r.issues.length}件`);
   for (const x of r.issues.slice(0, 6)) {
-    console.log(`  ${x.kind}  ${x.text}  <${x.tag}>${x.need ? ` 余白${x.gap}px/次の文節${x.need}px` : x.gap ? ` 狭い分${x.gap}px` : ""}`);
+    console.log(`  ${x.kind}  ${x.text}  <${x.tag}>${x.kind === "横はみ出し" ? ` ${x.gap}px はみ出し` : x.need ? ` 余白${x.gap}px/次の文節${x.need}px` : x.gap ? ` 狭い分${x.gap}px` : ""}`);
   }
   for (const x of r.issues) byKind[x.kind] = (byKind[x.kind] ?? 0) + 1;
 }

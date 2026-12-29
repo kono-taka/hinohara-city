@@ -87,7 +87,7 @@ export default function SangyoPage() {
               <div className="section-title" style={{ display: "flex", alignItems: "center", gap: 6 }}><cat.Icon />{cat.title}</div>
               <div style={{ border: "1px solid var(--border-light)", borderTop: "none", background: "#fff" }}>
                 {cat.items.map((item, j) => (
-                  <div key={j} style={{ display: "flex", gap: 12, padding: "9px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
+                  <div key={j} className="desc-row" style={{ display: "flex", gap: 12, padding: "9px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                     <div style={{ minWidth: 240 }}><a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a></div>
                     <div style={{ fontSize: 12, color: "#666", lineHeight: 1.5 }}>{item.desc}</div>
                   </div>

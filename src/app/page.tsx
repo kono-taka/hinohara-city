@@ -160,14 +160,7 @@ export default function Home() {
 
           {/* ③ よく見られているページ（20項目） */}
           <div className="section-title">よく見られているページ</div>
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(5, 1fr)",
-            gap: 0,
-            border: "1px solid var(--border-light)",
-            background: "#fff",
-            marginBottom: 24,
-          }}>
+          <div className="popular-grid">
             {[
               { label: "住民票・証明書",       href: "/kurashi/shomeisho" },
               { label: "転入・転出手続き",      href: "/kurashi/jumin" },
@@ -323,9 +316,9 @@ export default function Home() {
           </div>
 
           {/* ⑧ ひのぽんバナー */}
-          <div style={{ border: "1px solid #e8c840", background: "#fffbe8", borderRadius: 4, display: "flex", alignItems: "center", gap: 14, padding: "10px 16px", marginBottom: 18 }}>
+          <div className="hinopon-banner" style={{ border: "1px solid #e8c840", background: "#fffbe8", borderRadius: 4, display: "flex", alignItems: "center", gap: 14, padding: "10px 16px", marginBottom: 18 }}>
             <Image src="/hinopon.png" alt="ひのぽん" width={64} height={64} style={{ objectFit: "contain", flexShrink: 0 }} />
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: "1 1 200px" }}>
               <div style={{ fontSize: 12, fontWeight: "bold", color: "#a07000", marginBottom: 2 }}>日野原市マスコットキャラクター</div>
               <div style={{ fontSize: 15, fontWeight: "bold", color: "#333", marginBottom: 2 }}>ひのぽん</div>
               <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6 }}>ぽんなわびわの妖精だぽん！日野原市の魅力をみんなに届けるぽん！</div>

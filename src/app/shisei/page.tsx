@@ -54,7 +54,7 @@ export default function ShiseiPage() {
               { label: "採用情報（職員募集）", href: "/saiyo", desc: "職員採用試験・会計年度任用職員の募集情報です。" },
               { label: "ひのぽん（マスコットキャラクター）", href: "/shisei/mascot", desc: "日野原市のマスコットキャラクター「ひのぽん」のプロフィール・活動紹介・素材利用について。" },
             ].map((item, i) => (
-              <div key={i} style={{ display: "flex", gap: 12, padding: "10px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
+              <div key={i} className="desc-row" style={{ display: "flex", gap: 12, padding: "10px 14px", borderBottom: "1px solid #e8edf4", alignItems: "flex-start" }}>
                 <div style={{ minWidth: 180 }}>
                   <a href={item.href} style={{ fontSize: 13, fontWeight: "bold" }}>▶ {item.label}</a>
                 </div>

@@ -123,7 +123,7 @@ export default function ShikakuPage() {
           {/* 申請区分 */}
           <div className="content-box">
             <h3>申請区分・要件</h3>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+            <div className="stack-2col">
               <div style={{ border: "1px solid var(--border-light)", borderRadius: 4, overflow: "hidden" }}>
                 <div style={{ background: "#1a4494", color: "#fff", padding: "7px 12px", fontSize: 13, fontWeight: "bold" }}>
                   工事・測量・設計・コンサルタント
@@ -231,13 +231,13 @@ export default function ShikakuPage() {
                   {cat.category}
                 </div>
                 {cat.items.map((item, ii) => (
-                  <div key={ii} style={{
+                  <div key={ii} className="file-row" style={{
                     display: "flex", alignItems: "center", gap: 10,
                     padding: "9px 14px",
                     borderBottom: ii < cat.items.length - 1 ? "1px solid #e8edf4" : "none",
                   }}>
                     <FormatBadge format={item.format} />
-                    <a href={item.href} download style={{ fontSize: 13, flex: 1 }}>{item.title}</a>
+                    <a href={item.href} download style={{ fontSize: 13, flex: "1 1 180px" }}>{item.title}</a>
                     <span style={{ fontSize: 11, color: "#999", whiteSpace: "nowrap" }}>{item.size}</span>
                     <span style={{ fontSize: 11, color: "#bbb", whiteSpace: "nowrap" }}>更新：{item.updated}</span>
                   </div>

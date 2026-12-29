@@ -17,7 +17,7 @@ export default function Page() {
             <a href="/furusato">ふるさと納税</a><span>›</span>
             <span>日野原市産 旬の野菜詰め合わせ（8〜10種）</span>
           </div>
-          <div style={{ display: "flex", gap: 16, marginBottom: 16 }}>
+          <div className="product-head">
             <div style={{ width: 200, height: 200, flexShrink: 0, border: "1px solid var(--border-light)", overflow: "hidden", position: "relative" }}>
               <img src="/images/furusato/furusato-h006.png" alt="商品写真" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
