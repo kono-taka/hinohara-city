@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "お知らせ・新着情報", description: "日野原市からの最新のお知らせ、行政情報、イベント情報、緊急・重要情報を掲載しています。" };
 
 const allNews = [
+  { date: "2027.01.01", tag: "info", label: "お知らせ", text: "令和9年4月入所分 保育所・認定こども園の二次申込のご案内（1月6日〜1月31日）", dept: "子育て支援課", href: "/news/r9-hoikusho-2ji" },
   { date: "2026.12.29", tag: "info", label: "お知らせ", text: "冬の火災予防のお願い（暖房器具・住宅用火災警報器、年末年始は火の元にご注意ください）", dept: "総務課", href: "/news/r8-kasai-yobo" },
   { date: "2026.12.25", tag: "info", label: "お知らせ", text: "歌の思い出を書き残すウェブサイト「歌バナ」が公開されました", dept: "生涯学習課", href: "/kyoiku/utabana" },
   { date: "2026.12.25", tag: "info", label: "お知らせ", text: "令和9年 市民税・県民税の申告と確定申告の受付について（2月16日〜3月15日・準備のお願い）", dept: "税務課", href: "/news/r9-shinkoku-junbi" },

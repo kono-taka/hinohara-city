@@ -26,6 +26,7 @@ const latestPost = posts[0];
 const TOP_NEWS_COUNT = 10;
 
 const newsItems = [
+  { date: "2027.01.01", tag: "info",      label: "お知らせ",   text: "令和9年4月入所分 保育所・認定こども園の二次申込のご案内（1月6日〜1月31日）",   href: "/news/r9-hoikusho-2ji" },
   { date: "2026.12.29", tag: "info",      label: "お知らせ",   text: "冬の火災予防のお願い（暖房器具・住宅用火災警報器、年末年始は火の元にご注意ください）",     href: "/news/r8-kasai-yobo" },
   { date: "2026.12.25", tag: "info",      label: "お知らせ",   text: "歌の思い出を書き残すウェブサイト「歌バナ」が公開されました",                                   href: "/kyoiku/utabana" },
   { date: "2026.12.25", tag: "info",      label: "お知らせ",   text: "令和9年 市民税・県民税の申告と確定申告の受付について（2月16日〜3月15日）",              href: "/news/r9-shinkoku-junbi" },
